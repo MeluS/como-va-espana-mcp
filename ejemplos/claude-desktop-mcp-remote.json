@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "como-va-espana": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "https://comovaespana.es/mcp"]
+    }
+  }
+}
