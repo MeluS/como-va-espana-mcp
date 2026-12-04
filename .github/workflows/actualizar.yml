@@ -1,0 +1,28 @@
+# Rehace cada día la lista de herramientas e indicadores del README a partir del servidor MCP,
+# para que el README diga siempre lo mismo que https://comovaespana.es/mcp.
+name: Actualizar el README
+
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 scripts/actualizar_readme.py
+      - name: Guardar si ha cambiado
+        run: |
+          if git diff --quiet; then echo "Sin cambios"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "README: herramientas e indicadores al día con el servidor"
+          git push
