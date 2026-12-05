@@ -38,6 +38,12 @@ GRUPOS = [
         ("ver_dimensiones", "Variables y valores de una tabla del INE o de un conjunto de Eurostat, con el filtro listo para consultarla."),
         ("consultar_ine", "Cifras de cualquier tabla o serie del INE, pedidas a su API en ese momento (consulta directa sin revisar; remite al indicador revisado si existe)."),
         ("consultar_eurostat", "Cifras de cualquier conjunto de Eurostat, de España y la media de la UE por defecto, pedidas en ese momento (consulta directa sin revisar)."),
+        ("consultar_bde", "Series del Boletín Estadístico del Banco de España por su código (tipos de interés, crédito, morosidad, balanza de pagos...), pedidas en ese momento (consulta directa sin revisar)."),
+        ("buscar_datasets", "Busca conjuntos de datos abiertos en datos.gob.es (ministerios, comunidades y ayuntamientos) y data.europa.eu: quién los publica, cuándo se actualizaron y dónde descargarlos."),
+    ]),
+    ("En directo", [
+        ("en_directo", "Leído en ese momento de la fuente oficial: el BOE de hoy, los avisos meteorológicos de AEMET, los últimos terremotos del IGN y el precio mayorista de la luz."),
+        ("problemas_de_suministro", "Si un medicamento tiene un problema de suministro vigente según la AEMPS, desde cuándo, hasta cuándo y si hay alternativas."),
     ]),
     ("Presidentes del Gobierno", [
         ("comparar_presidentes", "Cómo se movió un indicador con Aznar, Zapatero, Rajoy y Sánchez, con las mismas reglas para todos y un aviso de contexto."),
@@ -127,7 +133,11 @@ def bloque_herramientas(tools):
     otras = [t for t in tools if t["name"] not in vistas]
     if otras:
         out += ["### Otras", "", "| Herramienta | Qué hace |", "|---|---|"]
-        out += [f"| `{t['name']}` | {celda(t.get('title') or t['description'].split('. ')[0])} |" for t in otras]
+        for t in otras:
+            desc = t["description"].split(". ")[0].rstrip(".") + "."
+            if len(desc) > 220:
+                desc = t.get("title") or desc[:217] + "..."
+            out.append(f"| `{t['name']}` | {celda(desc)} |")
         out.append("")
     return "\n".join(out).rstrip()
 

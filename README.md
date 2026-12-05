@@ -22,6 +22,12 @@
 https://comovaespana.es/mcp
 ```
 
+<p align="center">
+  <a href="https://cursor.com/install-mcp?name=como-va-espana&config=eyJ1cmwiOiJodHRwczovL2NvbW92YWVzcGFuYS5lcy9tY3AifQ%3D%3D"><img src="https://img.shields.io/badge/Cursor-A%C3%B1adir_en_un_clic-111314?style=for-the-badge&logo=cursor&logoColor=white" alt="Añadir a Cursor"></a>
+  <a href="https://vscode.dev/redirect/mcp/install?name=como-va-espana&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fcomovaespana.es%2Fmcp%22%7D"><img src="https://img.shields.io/badge/VS_Code-A%C3%B1adir_en_un_clic-0098FF?style=for-the-badge&logo=visualstudiocode&logoColor=white" alt="Añadir a VS Code"></a>
+  <a href="https://glama.ai/mcp/connectors/es.comovaespana/como-va-espana"><img src="https://img.shields.io/badge/Glama-ficha_verificada-FFD60A?style=for-the-badge" alt="Ficha en Glama"></a>
+</p>
+
 **Gratis, sin registro y sin clave.** Es un servidor remoto (Streamable HTTP): no hay que instalar nada, solo añadir la dirección en tu asistente. Funciona con Claude, ChatGPT, Gemini, Claude Code, Cursor, VS Code y cualquier cliente compatible con MCP.
 
 Está publicado en el [registro oficial de MCP](https://registry.modelcontextprotocol.io/v0.1/servers?search=es.comovaespana) como `es.comovaespana/como-va-espana`.
@@ -32,7 +38,7 @@ Está publicado en el [registro oficial de MCP](https://registry.modelcontextpro
 
 ## Qué es
 
-[¿Cómo va España?](https://comovaespana.es) reúne en una sola web los datos oficiales del país, sin opinión: <!-- inicio:n_es -->más de 380<!-- fin:n_es --> indicadores con su serie histórica, el dato de cada municipio, provincia y comunidad, la comparación con la Unión Europea, el balance de cada presidente, el Gobierno, el Congreso, las elecciones, las encuestas, el CIS, las leyes del BOE y los Presupuestos.
+[¿Cómo va España?](https://comovaespana.es) reúne en una sola web los datos oficiales del país, sin opinión: <!-- inicio:n_es -->más de 420<!-- fin:n_es --> indicadores con su serie histórica, el dato de cada municipio, provincia y comunidad, la comparación con la Unión Europea, el balance de cada presidente, el Gobierno, el Congreso, las elecciones, las encuestas, el CIS, las leyes del BOE y los Presupuestos.
 
 El servidor MCP da todo eso a tu asistente. En lugar de contestar de memoria, consulta el dato de hoy y te dice de dónde sale.
 
@@ -55,9 +61,9 @@ El servidor MCP da todo eso a tu asistente. En lugar de contestar de memoria, co
 La lista se rehace sola cada día a partir del propio servidor, así que siempre coincide con lo que da.
 
 <!-- inicio:datos -->
-**385 indicadores** en 14 secciones. Pulsa en una sección para ver sus indicadores, su fuente oficial, cada cuánto se publican, desde cuándo hay serie y a qué niveles se dan. Cada nombre enlaza a su ficha en la web, con el último dato y su periodo.
+**421 indicadores** en 14 secciones. Pulsa en una sección para ver sus indicadores, su fuente oficial, cada cuánto se publican, desde cuándo hay serie y a qué niveles se dan. Cada nombre enlaza a su ficha en la web, con el último dato y su periodo.
 
-<details><summary><b>Empleo</b> (41)</summary>
+<details><summary><b>Empleo</b> (45)</summary>
 
 | Indicador | Fuente | Frecuencia | Desde | También por |
 |---|---|---|---|---|
@@ -91,6 +97,10 @@ La lista se rehace sola cada día a partir del propio servidor, así que siempre
 | [Tasa de paro de las mujeres](https://comovaespana.es/indicador/tasa-paro-mujeres/) | INE, Encuesta de Población Activa | trimestral | 2002-Q1 | comunidad |
 | [Tasa de paro de 25 a 54 años](https://comovaespana.es/indicador/tasa-paro-25-54/) | INE, Encuesta de Población Activa | trimestral | 2002-Q1 | comunidad |
 | [Tasa de paro de los mayores de 55](https://comovaespana.es/indicador/tasa-paro-mayores-55/) | INE, Encuesta de Población Activa | trimestral | 2002-Q1 | comunidad |
+| [Ocupados que querrían trabajar más horas](https://comovaespana.es/indicador/subempleo/) | INE, Encuesta de Población Activa | trimestral | 2005-Q1 | España |
+| [Hogares con todos sus activos en paro](https://comovaespana.es/indicador/hogares-todos-parados/) | INE, Encuesta de Población Activa | trimestral | 2002-Q1 | comunidad |
+| [Tasa de paro con estudios superiores](https://comovaespana.es/indicador/paro-estudios-superiores/) | INE, Encuesta de Población Activa | trimestral | 2021-Q1 | España |
+| [Tasa de paro con estudios hasta la ESO](https://comovaespana.es/indicador/paro-estudios-basicos/) | INE, Encuesta de Población Activa | trimestral | 2021-Q1 | España |
 | [Personas con empleo](https://comovaespana.es/indicador/ocupados/) | INE, Encuesta de Población Activa | trimestral | 2002-Q1 | provincia |
 | [Ocupados en la agricultura](https://comovaespana.es/indicador/ocupados-agricultura/) | INE, Encuesta de Población Activa | trimestral | 2008-Q1 | provincia |
 | [Ocupados en la industria](https://comovaespana.es/indicador/ocupados-industria/) | INE, Encuesta de Población Activa | trimestral | 2008-Q1 | provincia |
@@ -105,13 +115,18 @@ La lista se rehace sola cada día a partir del propio servidor, así que siempre
 
 </details>
 
-<details><summary><b>Economía</b> (18)</summary>
+<details><summary><b>Economía</b> (23)</summary>
 
 | Indicador | Fuente | Frecuencia | Desde | También por |
 |---|---|---|---|---|
 | [Crecimiento del PIB](https://comovaespana.es/indicador/pib-variacion-anual/) | INE, Contabilidad Nacional Trimestral; por comunidad, estimación de la AIReF (METCAP) | trimestral | 1996-Q1 | comunidad, media UE, países UE |
 | [PIB por habitante](https://comovaespana.es/indicador/pib-per-capita/) | Eurostat; el último año, INE | anual | 1995 | media UE, países UE |
 | [Gasto en I+D](https://comovaespana.es/indicador/gasto-id-pib/) | Eurostat; el último año, INE (Estadística sobre Actividades de I+D) | anual | 1995 | media UE, países UE |
+| [Saldo de la balanza por cuenta corriente (últimos 12 meses)](https://comovaespana.es/indicador/balanza-cuenta-corriente/) | Banco de España, balanza de pagos (Boletín Estadístico, cuadro 17.1) | mensual | 1993-12 | España |
+| [Exportaciones de bienes](https://comovaespana.es/indicador/exportaciones-bienes/) | Agencia Tributaria (Departamento de Aduanas), estadísticas de comercio exterior | mensual | 2011-01 | comunidad, provincia |
+| [Importaciones de bienes](https://comovaespana.es/indicador/importaciones-bienes/) | Agencia Tributaria (Departamento de Aduanas), estadísticas de comercio exterior | mensual | 2011-01 | comunidad, provincia |
+| [Saldo comercial de bienes](https://comovaespana.es/indicador/saldo-comercial-bienes/) | Agencia Tributaria (Departamento de Aduanas), estadísticas de comercio exterior | mensual | 2011-01 | comunidad, provincia |
+| [Tasa de cobertura del comercio exterior](https://comovaespana.es/indicador/cobertura-comercial/) | Agencia Tributaria (Departamento de Aduanas), estadísticas de comercio exterior | mensual | 2011-01 | comunidad, provincia |
 | [Saldo con el exterior (cuenta corriente)](https://comovaespana.es/indicador/saldo-exterior/) | Eurostat | anual | 1995 | España |
 | [PIB en euros](https://comovaespana.es/indicador/pib-euros/) | INE, Contabilidad Nacional Trimestral | trimestral | 1995-Q4 | España |
 | [Consumo de los hogares, variación anual](https://comovaespana.es/indicador/pib-consumo-hogares/) | INE, Contabilidad Nacional Trimestral | trimestral | 1996-Q1 | media UE, países UE |
@@ -130,7 +145,7 @@ La lista se rehace sola cada día a partir del propio servidor, así que siempre
 
 </details>
 
-<details><summary><b>Empresas y hogares</b> (25)</summary>
+<details><summary><b>Empresas y hogares</b> (28)</summary>
 
 | Indicador | Fuente | Frecuencia | Desde | También por |
 |---|---|---|---|---|
@@ -155,6 +170,9 @@ La lista se rehace sola cada día a partir del propio servidor, así que siempre
 | [Inversión de las empresas](https://comovaespana.es/indicador/inversion-empresas/) | INE, Cuentas Trimestrales no Financieras de los Sectores Institucionales | trimestral | 1999-Q1 | media UE, países UE |
 | [Quiebras de empresas](https://comovaespana.es/indicador/quiebras-empresas/) | Eurostat | trimestral | 2015-Q1 | media UE, países UE |
 | [Empresas disueltas](https://comovaespana.es/indicador/sociedades-disueltas/) | INE, Estadística de Sociedades Mercantiles | mensual | 1995-01 | comunidad |
+| [Confianza del consumidor](https://comovaespana.es/indicador/confianza-consumidor/) | Comisión Europea (DG ECFIN), encuesta a los consumidores, vía Eurostat | mensual | 1986-06 | media UE, países UE |
+| [Indicador de sentimiento económico](https://comovaespana.es/indicador/sentimiento-economico/) | Comisión Europea (DG ECFIN), encuestas a empresas y consumidores, vía Eurostat | mensual | 1987-04 | media UE, países UE |
+| [Empresas activas](https://comovaespana.es/indicador/empresas-activas/) | INE, Directorio Central de Empresas (DIRCE) | anual | 1999 | comunidad, provincia |
 | [Concursos de acreedores presentados](https://comovaespana.es/indicador/concursos-acreedores/) | Consejo General del Poder Judicial, Efecto de la crisis en los órganos judiciales | trimestral | 2007-Q1 | comunidad, provincia |
 | [Concursos de empresas](https://comovaespana.es/indicador/concursos-empresas/) | Consejo General del Poder Judicial, Efecto de la crisis en los órganos judiciales | trimestral | 2021-Q1 | comunidad, provincia |
 | [Concursos de personas sin actividad empresarial](https://comovaespana.es/indicador/concursos-personas/) | Consejo General del Poder Judicial, Efecto de la crisis en los órganos judiciales | trimestral | 2016-Q1 | comunidad, provincia |
@@ -162,7 +180,7 @@ La lista se rehace sola cada día a partir del propio servidor, así que siempre
 
 </details>
 
-<details><summary><b>Precios</b> (37)</summary>
+<details><summary><b>Precios</b> (38)</summary>
 
 | Indicador | Fuente | Frecuencia | Desde | También por |
 |---|---|---|---|---|
@@ -203,6 +221,7 @@ La lista se rehace sola cada día a partir del propio servidor, así que siempre
 | [Cesta básica: Gasolina](https://comovaespana.es/indicador/cesta-gasolina/) | INE, Índice de Precios de Consumo | mensual | 2018-01 | España |
 | [Cesta básica: Alquiler](https://comovaespana.es/indicador/cesta-alquiler/) | INE, Índice de Precios de Consumo | mensual | 2002-01 | España |
 | [Cesta básica: Bares y restaurantes](https://comovaespana.es/indicador/cesta-restaurantes/) | INE, Índice de Precios de Consumo | mensual | 2018-01 | España |
+| [Precios industriales, variación anual](https://comovaespana.es/indicador/precios-industriales/) | INE, Índices de Precios Industriales | mensual | 1976-01 | comunidad, media UE, países UE |
 
 </details>
 
@@ -248,7 +267,7 @@ La lista se rehace sola cada día a partir del propio servidor, así que siempre
 
 </details>
 
-<details><summary><b>Cuentas públicas</b> (41)</summary>
+<details><summary><b>Cuentas públicas</b> (46)</summary>
 
 | Indicador | Fuente | Frecuencia | Desde | También por |
 |---|---|---|---|---|
@@ -269,6 +288,11 @@ La lista se rehace sola cada día a partir del propio servidor, así que siempre
 | [Deuda pública en euros](https://comovaespana.es/indicador/deuda-publica-euros/) | Banco de España, deuda según el Protocolo de Déficit Excesivo | trimestral | 1994-Q4 | España |
 | [Deuda del Estado y sus organismos](https://comovaespana.es/indicador/deuda-estado-euros/) | Banco de España, deuda según el Protocolo de Déficit Excesivo | trimestral | 1994-Q4 | España |
 | [Deuda del Estado y sus organismos (% del PIB)](https://comovaespana.es/indicador/deuda-estado-pib/) | Banco de España, deuda según el Protocolo de Déficit Excesivo | trimestral | 1995-Q1 | España |
+| [Interés medio de la deuda del Estado](https://comovaespana.es/indicador/deuda-estado-tipo-medio/) | Tesoro Público, estadísticas mensuales de la deuda del Estado | mensual | 2001-01 | España |
+| [Interés de la deuda nueva del Estado](https://comovaespana.es/indicador/deuda-estado-coste-emisiones/) | Tesoro Público, estadísticas mensuales de la deuda del Estado | mensual | 2001-01 | España |
+| [Vida media de la deuda del Estado](https://comovaespana.es/indicador/deuda-estado-vida-media/) | Tesoro Público, estadísticas mensuales de la deuda del Estado | mensual | 2025-01 | España |
+| [Deuda del Estado en manos de no residentes](https://comovaespana.es/indicador/deuda-estado-no-residentes/) | Tesoro Público, estadísticas mensuales de la deuda del Estado | mensual | 2016-01 | España |
+| [Deuda del Estado en manos del Banco de España](https://comovaespana.es/indicador/deuda-estado-banco-espana/) | Tesoro Público, estadísticas mensuales de la deuda del Estado | mensual | 2016-01 | España |
 | [Deuda de las comunidades autónomas](https://comovaespana.es/indicador/deuda-comunidades-euros/) | Banco de España, deuda según el Protocolo de Déficit Excesivo | trimestral | 1994-Q4 | comunidad |
 | [Deuda de las comunidades autónomas (% del PIB)](https://comovaespana.es/indicador/deuda-comunidades-pib/) | Banco de España, deuda según el Protocolo de Déficit Excesivo | trimestral | 1995-Q1 | comunidad |
 | [Déficit de las comunidades autónomas (% del PIB)](https://comovaespana.es/indicador/deficit-comunidades-pib/) | IGAE, contabilidad nacional de la administración regional (operaciones no financieras, trimestral por comunidad) | anual | 2004 | comunidad |
@@ -296,7 +320,7 @@ La lista se rehace sola cada día a partir del propio servidor, así que siempre
 
 </details>
 
-<details><summary><b>Infraestructuras</b> (29)</summary>
+<details><summary><b>Infraestructuras</b> (37)</summary>
 
 | Indicador | Fuente | Frecuencia | Desde | También por |
 |---|---|---|---|---|
@@ -329,10 +353,18 @@ La lista se rehace sola cada día a partir del propio servidor, así que siempre
 | [Inversiones del Ministerio de Transportes: ejecutado](https://comovaespana.es/indicador/inversion-transportes-ejecutada/) | IGAE, Estadísticas de ejecución del presupuesto del Estado | anual | 2003 | España |
 | [Inversiones del Ministerio de Transportes: parte ejecutada](https://comovaespana.es/indicador/inversion-transportes-ejecucion/) | IGAE, Estadísticas de ejecución del presupuesto del Estado | anual | 2003 | España |
 | [Inversiones del Estado: parte ejecutada](https://comovaespana.es/indicador/inversion-estado-ejecucion/) | IGAE, Estadísticas de ejecución del presupuesto del Estado | anual | 2003 | España |
+| [Hogares con fibra óptica disponible](https://comovaespana.es/indicador/cobertura-fibra/) | Ministerio para la Transformación Digital y de la Función Pública, informe de cobertura de banda ancha (situación a 30 de junio) | anual | 2023 | comunidad, provincia, municipio |
+| [Hogares con internet de 1 Gbps disponible](https://comovaespana.es/indicador/cobertura-1gbps/) | Ministerio para la Transformación Digital y de la Función Pública, informe de cobertura de banda ancha (situación a 30 de junio) | anual | 2023 | comunidad, provincia, municipio |
+| [Hogares con cobertura 5G](https://comovaespana.es/indicador/cobertura-5g/) | Ministerio para la Transformación Digital y de la Función Pública, informe de cobertura de banda ancha (situación a 30 de junio) | anual | 2023 | comunidad, provincia, municipio |
+| [Líneas de internet fijo por cada 100 habitantes](https://comovaespana.es/indicador/internet-fijo-100hab/) | Comisión Nacional de los Mercados y la Competencia (CNMC), estadísticas de telecomunicaciones (CNMCData, licencia CC BY-SA 4.0) | mensual | 2008-01 | comunidad, provincia |
+| [Líneas de internet fijo que son de fibra](https://comovaespana.es/indicador/fibra-lineas-pct/) | Comisión Nacional de los Mercados y la Competencia (CNMC), estadísticas de telecomunicaciones (CNMCData, licencia CC BY-SA 4.0) | mensual | 2008-01 | comunidad, provincia |
+| [Líneas de móvil por cada 100 habitantes](https://comovaespana.es/indicador/moviles-100hab/) | Comisión Nacional de los Mercados y la Competencia (CNMC), estadísticas de telecomunicaciones (CNMCData, licencia CC BY-SA 4.0) | mensual | 2008-01 | España |
+| [Números de móvil que se cambian de compañía](https://comovaespana.es/indicador/portabilidades-movil/) | Comisión Nacional de los Mercados y la Competencia (CNMC), estadísticas de telecomunicaciones (CNMCData, licencia CC BY-SA 4.0) | mensual | 2008-01 | España |
+| [Antenas de 5G](https://comovaespana.es/indicador/antenas-5g/) | Comisión Nacional de los Mercados y la Competencia (CNMC), estadísticas de telecomunicaciones (CNMCData, licencia CC BY-SA 4.0) | anual | 2019 | comunidad, provincia |
 
 </details>
 
-<details><summary><b>Bolsa y mercados</b> (9)</summary>
+<details><summary><b>Bolsa y mercados</b> (17)</summary>
 
 | Indicador | Fuente | Frecuencia | Desde | También por |
 |---|---|---|---|---|
@@ -341,6 +373,14 @@ La lista se rehace sola cada día a partir del propio servidor, así que siempre
 | [Prima de riesgo](https://comovaespana.es/indicador/prima-riesgo/) | Banco Central Europeo (rendimiento del bono a 10 años de España menos el de Alemania) | mensual | 1991-11 | España |
 | [Euríbor a 12 meses (diario)](https://comovaespana.es/indicador/euribor-12m-diario/) | Banco de España, tipos de interés (cuadro 1.7) | diaria | 1998-12-30 | España |
 | [Tipo de interés del BCE](https://comovaespana.es/indicador/tipo-bce/) | Banco Central Europeo | diaria | 1999-01-01 | España |
+| [Tipo de interés de las hipotecas nuevas](https://comovaespana.es/indicador/tipo-hipotecas-nuevas/) | Banco de España, tipos de interés de las entidades de crédito (Boletín Estadístico, capítulo 19) | mensual | 2003-01 | España |
+| [Tipo de interés del crédito al consumo](https://comovaespana.es/indicador/tipo-credito-consumo/) | Banco de España, tipos de interés de las entidades de crédito (Boletín Estadístico, capítulo 19) | mensual | 2003-01 | España |
+| [Tipo de interés de los préstamos a empresas](https://comovaespana.es/indicador/tipo-credito-empresas/) | Banco de España, tipos de interés de las entidades de crédito (Boletín Estadístico, capítulo 19) | mensual | 2010-06 | España |
+| [Tipo de interés de los depósitos a plazo](https://comovaespana.es/indicador/tipo-depositos-plazo/) | Banco de España, tipos de interés de las entidades de crédito (Boletín Estadístico, capítulo 19) | mensual | 2003-01 | España |
+| [Morosidad del crédito](https://comovaespana.es/indicador/morosidad-credito/) | Banco de España, balance de las entidades de crédito y establecimientos financieros de crédito (Boletín Estadístico, cuadro 4.3) | mensual | 1980-12 | España |
+| [Crédito de los bancos a familias y empresas](https://comovaespana.es/indicador/credito-hogares-empresas/) | Banco de España, crédito de las entidades de depósito por comunidades y provincias (Boletín Estadístico, cuadros 4.28 y 4.29) | trimestral | 1980-Q4 | comunidad, provincia |
+| [Depósitos de familias y empresas en los bancos](https://comovaespana.es/indicador/depositos-hogares-empresas/) | Banco de España, depósitos en las entidades de depósito por comunidades y provincias (Boletín Estadístico, cuadros 4.28 y 4.29) | trimestral | 1986-Q3 | comunidad, provincia |
+| [Oficinas bancarias](https://comovaespana.es/indicador/oficinas-bancarias/) | Banco de España, número de oficinas de las entidades de crédito y establecimientos financieros de crédito (Boletín Estadístico, cuadros 4.48 y 4.49) | trimestral | 1974-Q4 | comunidad, provincia |
 | [Cambio euro-dólar](https://comovaespana.es/indicador/euro-dolar/) | Banco Central Europeo, tipos de cambio de referencia | diaria | 1999-01-04 | España |
 | [Bono del Estado a 10 años](https://comovaespana.es/indicador/bono-10-anos/) | Eurostat | mensual | 1980-01 | media UE, países UE |
 | [Letras del Tesoro a 12 meses](https://comovaespana.es/indicador/letras-12-meses/) | Banco de España, Boletín Estadístico (mercado secundario de deuda) | mensual | 2019-01 | España |
@@ -493,7 +533,7 @@ La lista se rehace sola cada día a partir del propio servidor, así que siempre
 
 </details>
 
-<details><summary><b>Energía y clima</b> (20)</summary>
+<details><summary><b>Energía y clima</b> (22)</summary>
 
 | Indicador | Fuente | Frecuencia | Desde | También por |
 |---|---|---|---|---|
@@ -503,6 +543,8 @@ La lista se rehace sola cada día a partir del propio servidor, así que siempre
 | [Precio del gas natural para los hogares](https://comovaespana.es/indicador/precio-gas-hogares/) | Eurostat | semestral | 2007-S2 | media UE, países UE |
 | [Emisiones de gases de efecto invernadero](https://comovaespana.es/indicador/emisiones-gei/) | Eurostat; el último año, avance del inventario del MITECO y población del INE | anual | 1990 | España |
 | [Dependencia energética del exterior](https://comovaespana.es/indicador/dependencia-energetica/) | Eurostat | anual | 2000 | media UE, países UE |
+| [Partículas finas en el aire (PM2,5)](https://comovaespana.es/indicador/particulas-pm25/) | Ministerio para la Transición Ecológica, datos oficiales de calidad del aire (redes de las comunidades y los ayuntamientos); media de las estaciones, cálculo propio | anual | 2022 | comunidad, provincia, municipio |
+| [Partículas en el aire (PM10)](https://comovaespana.es/indicador/particulas-pm10/) | Ministerio para la Transición Ecológica, datos oficiales de calidad del aire (redes de las comunidades y los ayuntamientos); media de las estaciones, cálculo propio | anual | 2022 | comunidad, provincia, municipio |
 | [Agua embalsada](https://comovaespana.es/indicador/agua-embalsada/) | Ministerio para la Transición Ecológica, Boletín Hidrológico | semanal | 1988-01-05 | comunidad, provincia |
 | [Agua embalsada para consumo y riego](https://comovaespana.es/indicador/agua-embalsada-consumo/) | Ministerio para la Transición Ecológica, Boletín Hidrológico | semanal | 1988-01-05 | España |
 | [Agua embalsada para producir electricidad](https://comovaespana.es/indicador/agua-embalsada-hidroelectrica/) | Ministerio para la Transición Ecológica, Boletín Hidrológico | semanal | 1988-01-05 | España |
@@ -581,7 +623,7 @@ claude mcp add --transport http como-va-espana https://comovaespana.es/mcp
 
 ### Cursor
 
-`~/.cursor/mcp.json`:
+[Añadir en un clic](https://cursor.com/install-mcp?name=como-va-espana&config=eyJ1cmwiOiJodHRwczovL2NvbW92YWVzcGFuYS5lcy9tY3AifQ%3D%3D), o a mano en `~/.cursor/mcp.json`:
 
 ```json
 {
@@ -593,7 +635,7 @@ claude mcp add --transport http como-va-espana https://comovaespana.es/mcp
 
 ### VS Code (GitHub Copilot)
 
-`.vscode/mcp.json`:
+[Añadir en un clic](https://vscode.dev/redirect/mcp/install?name=como-va-espana&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fcomovaespana.es%2Fmcp%22%7D), o a mano en `.vscode/mcp.json`:
 
 ```json
 {
@@ -610,7 +652,7 @@ Hay más configuraciones listas para copiar (Windsurf, Gemini CLI, Codex, prueba
 ## Herramientas
 
 <!-- inicio:herramientas -->
-36 herramientas, todas de solo lectura y con título. El asistente elige cuál usar; no hace falta saber sus nombres.
+40 herramientas, todas de solo lectura y con título. El asistente elige cuál usar; no hace falta saber sus nombres.
 
 ### Indicadores y territorios
 
@@ -633,6 +675,15 @@ Hay más configuraciones listas para copiar (Windsurf, Gemini CLI, Codex, prueba
 | `ver_dimensiones` | Variables y valores de una tabla del INE o de un conjunto de Eurostat, con el filtro listo para consultarla. |
 | `consultar_ine` | Cifras de cualquier tabla o serie del INE, pedidas a su API en ese momento (consulta directa sin revisar; remite al indicador revisado si existe). |
 | `consultar_eurostat` | Cifras de cualquier conjunto de Eurostat, de España y la media de la UE por defecto, pedidas en ese momento (consulta directa sin revisar). |
+| `consultar_bde` | Series del Boletín Estadístico del Banco de España por su código (tipos de interés, crédito, morosidad, balanza de pagos...), pedidas en ese momento (consulta directa sin revisar). |
+| `buscar_datasets` | Busca conjuntos de datos abiertos en datos.gob.es (ministerios, comunidades y ayuntamientos) y data.europa.eu: quién los publica, cuándo se actualizaron y dónde descargarlos. |
+
+### En directo
+
+| Herramienta | Qué hace |
+|---|---|
+| `en_directo` | Leído en ese momento de la fuente oficial: el BOE de hoy, los avisos meteorológicos de AEMET, los últimos terremotos del IGN y el precio mayorista de la luz. |
+| `problemas_de_suministro` | Si un medicamento tiene un problema de suministro vigente según la AEMPS, desde cuándo, hasta cuándo y si hay alternativas. |
 
 ### Presidentes del Gobierno
 
@@ -669,7 +720,7 @@ Hay más configuraciones listas para copiar (Windsurf, Gemini CLI, Codex, prueba
 | `titulares_de_prensa` | Cómo titulan los medios la misma noticia, con la orientación de cada medio según el CIS. Solo titulares y enlaces. |
 | `medios_de_comunicacion` | Los medios y la orientación que les atribuye el público según el estudio 3511 del CIS (de 1 a 10). |
 | `contratos_y_subvenciones` | Licitaciones, adjudicatarios, convocatorias de ayudas y mayores beneficiarios. |
-| `datos_a_fondo` | Los apartados propios de la web: piramide de poblacion, nacidos en el extranjero, ejecucion de la inversion, propiedad del alquiler, viviendas sin residentes, inquilinos por nacionalidad, espana en el mundo, previsiones del fmi, generacion electrica, inflacion por hogar, mapa de la inflacion, lo que se lleva el alquiler, coste de vida, embalses, precios de los alimentos, consumo de alimentos, zonas tensionadas. |
+| `datos_a_fondo` | Los apartados propios de la web: piramide de poblacion, nacidos en el extranjero, ejecucion de la inversion, propiedad del alquiler, viviendas sin residentes, inquilinos por nacionalidad, espana en el mundo, previsiones del fmi, generacion electrica, inflacion por hogar, mapa de la inflacion, lo que se lleva el alquiler, coste de vida, embalses, precios de los alimentos, consumo de alimentos, zonas tensionadas, comercio exterior, telecomunicaciones. |
 | `calculadoras` | Cuánto ha subido la vida, sueldo frente a precios, cuota de la hipoteca y años de sueldo para un piso. |
 | `calcular_tu_inflacion` | La inflación de un hogar con su propia cesta, por provincia o comunidad. |
 | `parametros_oficiales` | Salario mínimo, IPREM, IRAV, IRPH, interés legal, pensiones, IVA, butano y gas, con la norma y el enlace al BOE. |
@@ -747,10 +798,10 @@ Si un dato no cuadra con su fuente, [avísanos en la web](https://comovaespana.e
 **¿Cómo va España?** ("How is Spain doing?") is a free, remote, read-only MCP server with Spain's official statistics, always with their source and period.
 
 - **URL:** `https://comovaespana.es/mcp` (Streamable HTTP, no authentication, no API key)
-- **What's inside:** <!-- inicio:n_en -->380+<!-- fin:n_en --> indicators (unemployment, GDP, inflation, housing, debt, pensions, wages, energy...) with full history, for every municipality, province and region, compared with the EU; each Prime Minister's term; Government, Congress votes, election results, polls, CIS surveys, laws (BOE), the state budget, public contracts and grants, and press headlines kept in separate tools.
+- **What's inside:** <!-- inicio:n_en -->420+<!-- fin:n_en --> indicators (unemployment, GDP, inflation, housing, debt, pensions, wages, energy...) with full history, for every municipality, province and region, compared with the EU; each Prime Minister's term; Government, Congress votes, election results, polls, CIS surveys, laws (BOE), the state budget, public contracts and grants, and press headlines kept in separate tools.
 - **Sources:** INE, Eurostat, Bank of Spain, ECB, Social Security, SEPE, BOE, Congress, Ministry of the Interior, CIS, OECD, IMF and other public bodies. Updated daily.
 - **Every answer** carries `fuente` (official source), `enlace` (link to the page), `como_citar` (ready-made citation), the exact source series code and whether the figure is provisional.
-- **<!-- inicio:h_en -->36<!-- fin:h_en --> tools**, including `search` and `fetch` for ChatGPT research connectors, and charts rendered in-chat via MCP Apps.
+- **<!-- inicio:h_en -->40<!-- fin:h_en --> tools**, including `search` and `fetch` for ChatGPT research connectors, and charts rendered in-chat via MCP Apps.
 - **Language:** responses are in Spanish; ask your assistant in any language and it will translate.
 
 Quick setup:
