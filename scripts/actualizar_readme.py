@@ -57,6 +57,7 @@ GRUPOS = [
         ("resultados_elecciones", "Generales desde 1977 (también por comunidad, provincia y municipio), autonómicas, europeas y municipales."),
         ("encuestas_electorales", "Últimas encuestas, media, cada empresa y cuál acertó más."),
         ("barometro_cis", "Barómetros del CIS: principales problemas, situación económica, estimación de voto y valoración de líderes."),
+        ("parlamento_europeo", "Los eurodiputados elegidos en España y lo que votó cada partido español en las votaciones finales del Pleno del Parlamento Europeo."),
     ]),
     ("Leyes y Presupuestos", [
         ("buscar_leyes", "Leyes, leyes orgánicas, decretos-leyes, la Constitución y los códigos, por asunto, año, Gobierno o estado."),
@@ -142,14 +143,25 @@ def bloque_herramientas(tools):
     return "\n".join(out).rstrip()
 
 
+def indicadores_de(seccion):
+    """Todos los indicadores de una sección, de 100 en 100 con `saltar`."""
+    lista, vistos = [], set()
+    while True:
+        datos = herramienta("buscar_indicadores", {"seccion": seccion, "limite": 100, "saltar": len(lista)})
+        nuevos = [i for i in datos.get("indicadores", []) if i["id"] not in vistos]
+        lista += nuevos
+        vistos.update(i["id"] for i in nuevos)
+        if len(lista) >= datos.get("encontrados", 0):
+            return lista
+        if not nuevos:
+            raise RuntimeError(f"La sección {seccion} tiene {datos.get('encontrados')} indicadores y solo se han podido leer {len(lista)}")
+
+
 def bloque_datos(indice):
     out = [f"**{indice['total_indicadores']} indicadores** en {len(indice['secciones'])} secciones. Pulsa en una sección para ver sus indicadores, su fuente oficial, cada cuánto se publican, desde cuándo hay serie y a qué niveles se dan. Cada nombre enlaza a su ficha en la web, con el último dato y su periodo.", ""]
     for s in indice["secciones"]:
-        datos = herramienta("buscar_indicadores", {"seccion": s["id"], "limite": 100})
-        if datos.get("encontrados", 0) > len(datos.get("indicadores", [])):
-            raise RuntimeError(f"La sección {s['id']} tiene más indicadores de los que da una consulta")
         filas = []
-        for i in datos.get("indicadores", []):
+        for i in indicadores_de(s["id"]):
             niveles = ", ".join(NIVELES.get(n, n) for n in i.get("tambien_por", [])) or "España"
             filas.append(f"| [{celda(i['nombre'])}]({i['enlace']}) | {celda(i.get('fuente', ''))} | {i.get('frecuencia', '')} | {i.get('desde', '')} | {niveles} |")
         out += [f"<details><summary><b>{s['nombre']}</b> ({len(filas)})</summary>", "",

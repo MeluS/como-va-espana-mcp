@@ -1,0 +1,98 @@
+# Recetas
+
+Qué herramientas encajan con cada tipo de pregunta. El asistente las elige solo; esta página sirve para entender qué hace por debajo, para escribir mejores preguntas y para quien programe contra el servidor. Los argumentos son ejemplos: la lista completa de cada herramienta está en [Herramientas](Herramientas.md).
+
+## Un dato de España
+
+> ¿Cómo está el paro? ¿Cuánto ha subido la luz en un año?
+
+1. `buscar_indicadores` con `{"consulta": "paro"}` da el identificador (`tasa-paro`), el último dato y a qué niveles existe.
+2. `consultar_indicador` con `{"indicador": "tasa-paro"}` da el último dato con su periodo, el cambio en un año, el máximo y el mínimo, la media de la UE, la fuente con el código de la serie y la gráfica.
+
+Para un tramo concreto: `{"indicador": "tasa-paro", "desde": "2008-T1", "hasta": "2014-T4"}`. Para comprobar una cita antigua: `{"indicador": "ipc-general", "publicado_el": "2026-12-01"}` da la serie tal como estaba publicada ese día (el historial se guarda desde el 30 de noviembre de 2026).
+
+## Una pregunta general
+
+> ¿Cómo va España? ¿Cómo va la economía?
+
+`resumen_de_espana` sin argumentos, o con `{"seccion": "economia"}`. Da las cifras principales con su último dato y su cambio en un año.
+
+## Un lugar
+
+> ¿Cómo está Soria? ¿Qué paro hay en mi pueblo?
+
+- `consultar_territorio` con `{"lugar": "Soria", "tipo": "provincia"}` da la ficha del lugar con el dato de España al lado. Con `seccion` solo una parte; con `indicador`, la serie de un dato en ese lugar: `{"lugar": "Gijón", "indicador": "paro-registrado"}`.
+- `ultimos_datos` con `{"territorio": "Cáceres"}` da lo que se ha publicado de ese lugar en los últimos días.
+- Si el lugar se llama igual que otro (Soria municipio y Soria provincia), sin `tipo` se entiende el municipio; con `"tipo": "provincia"` sale la provincia.
+
+## Comparar lugares
+
+> ¿Qué comunidad tiene más paro? ¿Dónde está España en la UE en deuda?
+
+`comparar_territorios` con `{"indicador": "tasa-paro", "nivel": "comunidades"}`, `"provincias"` o `"paises_ue"`, y `orden` si se quiere de menor a mayor.
+
+## Presidentes
+
+> ¿Cómo evolucionó la deuda con cada presidente? ¿Qué España deja Sánchez?
+
+- `comparar_presidentes` con `{"indicador": "deuda-publica-pib"}`: cómo se movió con cada presidente, con las mismas reglas para todos y un aviso de contexto que el asistente debe transmitir.
+- `balance_presidente` con `{"presidente": "Rajoy"}`: cómo estaba cada indicador al empezar y al acabar el mandato, por áreas y frente a la UE.
+
+## Política
+
+| Pregunta | Herramienta y argumentos |
+|---|---|
+| ¿Quién es el ministro de Hacienda? | `gobierno` con `{"consulta": "Hacienda"}` |
+| ¿Cuántos días lleva el Gobierno en funciones? | `seguimiento_del_gobierno` |
+| ¿Cómo votó cada grupo la ley de vivienda? | `buscar_votaciones` con `{"consulta": "vivienda"}` |
+| ¿Qué votó el PP en el Parlamento Europeo sobre Ucrania? | `parlamento_europeo` con `{"ver": "votaciones", "consulta": "Ucrania", "partido": "PP"}` |
+| ¿Quién ganó en Cuenca en las últimas generales? | `resultados_elecciones` con `{"convocatoria": "generales", "lugar": "Cuenca"}` |
+| ¿Qué dicen las encuestas y quién acertó más? | `encuestas_electorales` con `{"ver": "media"}` y luego `{"ver": "acierto"}` |
+| ¿Qué preocupa a los españoles según el CIS? | `barometro_cis` |
+
+## Leyes y dinero público
+
+| Pregunta | Herramienta y argumentos |
+|---|---|
+| ¿Qué leyes de vivienda se han aprobado desde 2020? | `buscar_leyes` con `{"consulta": "vivienda", "desde": "2020"}` |
+| ¿Qué dice la ley de amnistía, en llano? | `consultar_ley` con `{"ley": "amnistía", "estilo": "coloquial"}` (la explicación va marcada como hecha con IA) |
+| ¿En qué se gasta el Estado? | `presupuestos_del_estado` con `{"ver": "politicas"}` |
+| ¿Quién recibe más contratos públicos? | `contratos_y_subvenciones` con `{"ver": "adjudicatarios"}` |
+| ¿Cuánto es el salario mínimo o el IPREM? | `parametros_oficiales` con `{"parametro": "IPREM"}` |
+
+## Calendario y novedades
+
+- `proximas_publicaciones` con `{"dias": 7}`: qué datos salen y a qué hora. Con `indicador`, cuándo sale el siguiente de ese dato.
+- `ultimos_datos`: lo publicado en los últimos días.
+- `informes_de_organismos` con `{"organismo": "Banco de España"}`: los últimos informes y los próximos, con los datos oficiales al lado.
+
+## Lo que cambia cada día
+
+`en_directo` con `{"tipo": "boe_de_hoy"}`, `"avisos_meteorologicos"`, `"terremotos"`, `"precio_luz_mayorista"` o `"precio_luz_pvpc"`. Se lee de la fuente oficial en ese momento.
+
+`problemas_de_suministro` con `{"medicamento": "amoxicilina"}` dice si hay un problema de suministro vigente según la AEMPS.
+
+## Un dato que la web no tiene preparado
+
+Si `buscar_indicadores` no encuentra el dato, el servidor puede ir a la fuente:
+
+1. `buscar_catalogo` con `{"consulta": "hipotecas sobre viviendas"}` busca entre las tablas del INE, los conjuntos de Eurostat y las series del Banco de España, y avisa si ya hay un indicador revisado con ese dato.
+2. `ver_dimensiones` con `{"fuente": "ine", "codigo": "<tabla>"}` da las variables y el filtro listo.
+3. `consultar_ine`, `consultar_eurostat` o `consultar_bde` traen las cifras en ese momento.
+
+Estas consultas directas no pasan por las comprobaciones de la web: el asistente debe decirlo y, si existe, preferir el indicador revisado. Para conjuntos de datos de ministerios, comunidades y ayuntamientos, `buscar_datasets` busca en datos.gob.es y data.europa.eu.
+
+## Cuentas de bolsillo
+
+- `calculadoras` con `{"calculo": "lo_que_ha_subido_la_vida", "desde_ano": 2010, "importe": 1000}`: cuánto valen hoy 1.000 € de 2010.
+- `calcular_tu_inflacion` con `{"lugar": "Valencia", "alimentos": 30, "vivienda_y_luz": 25, "transporte": 15}`: la inflación de una cesta propia (pesos en %).
+
+## Prensa
+
+`titulares_de_prensa` con `{"consulta": "presupuestos"}` da cómo titula cada medio la misma noticia, con la orientación que le atribuye el público según el CIS. `medios_de_comunicacion` da la lista de medios. Son herramientas aparte a propósito: los titulares nunca se mezclan con los datos.
+
+## Para entender y citar
+
+- `glosario` con `{"termino": "prima de riesgo"}`.
+- `sobre_los_datos` con `{"ver": "erratas"}` o `{"ver": "revisiones"}`.
+- En ChatGPT con plan Pro solo están `search` y `fetch`: buscan en todo lo anterior.

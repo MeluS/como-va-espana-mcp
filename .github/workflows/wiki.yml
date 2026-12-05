@@ -1,0 +1,55 @@
+# Copia la carpeta wiki/ a la wiki de GitHub del repositorio cada vez que cambia en main.
+# La wiki se edita aquí, con revisión en PR; la de GitHub es solo el escaparate.
+#
+# GitHub no crea el repositorio de la wiki hasta que alguien guarda su primera página desde la web
+# (pestaña «Wiki» → «Create the first page» → «Save page»). Hasta entonces este paso no puede copiar
+# nada: lo dice en el resumen de la ejecución y termina sin error. Después, lánzalo a mano una vez
+# («Run workflow») o espera a la copia del día.
+#
+# Va también cada día, después de «Actualizar el README»: lo que ese paso guarda con el token de las Actions
+# no lanza otros flujos, así que la página «Herramientas» rehecha llega a la wiki por aquí.
+name: Publicar la wiki
+
+on:
+  push:
+    branches: [main]
+    paths: ["wiki/**"]
+  schedule:
+    - cron: "47 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: wiki
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copiar wiki/ a la wiki de GitHub
+        env:
+          TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          if ! git clone -q "https://x-access-token:${TOKEN}@github.com/${REPO}.wiki.git" "$RUNNER_TEMP/wiki" 2>/dev/null; then
+            echo "La wiki aún no existe: crea su primera página en https://github.com/${REPO}/wiki y vuelve a lanzar este paso." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          # Las páginas se enlazan entre sí como Pagina.md para que funcionen también en la carpeta del repositorio;
+          # en la wiki de GitHub el enlace va sin la extensión.
+          find "$RUNNER_TEMP/wiki" -maxdepth 1 -name '*.md' -delete
+          for f in wiki/*.md; do
+            sed -E 's/\]\(([A-Za-z0-9_-]+)\.md(#[^)]*)?\)/](\1\2)/g' "$f" > "$RUNNER_TEMP/wiki/$(basename "$f")"
+          done
+          cd "$RUNNER_TEMP/wiki"
+          git add -A
+          if git diff --cached --quiet; then echo "La wiki ya estaba al día." | tee -a "$GITHUB_STEP_SUMMARY"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Wiki: copia de wiki/ en ${GITHUB_SHA::7}"
+          git push -q
+          echo "Wiki publicada desde ${GITHUB_SHA::7}." | tee -a "$GITHUB_STEP_SUMMARY"
