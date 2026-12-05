@@ -15,6 +15,7 @@
   <a href="#cómo-se-conecta">Cómo se conecta</a> ·
   <a href="#herramientas">Herramientas</a> ·
   <a href="#qué-puedes-preguntar">Ejemplos</a> ·
+  <a href="wiki/Home.md">Wiki</a> ·
   <a href="#in-english">English</a>
 </p>
 
@@ -778,6 +779,7 @@ curl https://comovaespana.es/mcp \
 - **Uso razonable:** hay un tope de peticiones por minuto por dirección. Para descargas masivas, usa la [API abierta](https://comovaespana.es/datos-abiertos/#api).
 - **Registro oficial:** [`server.json`](server.json), publicado como `es.comovaespana/como-va-espana`.
 - **Este README:** las listas de herramientas e indicadores las rehace cada día [`scripts/actualizar_readme.py`](scripts/actualizar_readme.py) preguntando al propio servidor.
+- **Wiki:** guías para conectar, recetas por tipo de pregunta, qué significa cada campo de las respuestas y cómo se comprueban los datos, en la [wiki](https://github.com/MeluS/como-va-espana-mcp/wiki) (se edita en la carpeta [`wiki/`](wiki/Home.md)). La página de [herramientas](wiki/Herramientas.md), con los parámetros de cada una, se rehace sola cada día.
 
 ## Licencia y cita
 
