@@ -32,7 +32,7 @@ Está publicado en el [registro oficial de MCP](https://registry.modelcontextpro
 
 ## Qué es
 
-[¿Cómo va España?](https://comovaespana.es) reúne en una sola web los datos oficiales del país, sin opinión: <!-- inicio:n_es -->380<!-- fin:n_es --> indicadores con su serie histórica, el dato de cada municipio, provincia y comunidad, la comparación con la Unión Europea, el balance de cada presidente, el Gobierno, el Congreso, las elecciones, las encuestas, el CIS, las leyes del BOE y los Presupuestos.
+[¿Cómo va España?](https://comovaespana.es) reúne en una sola web los datos oficiales del país, sin opinión: <!-- inicio:n_es -->más de 380<!-- fin:n_es --> indicadores con su serie histórica, el dato de cada municipio, provincia y comunidad, la comparación con la Unión Europea, el balance de cada presidente, el Gobierno, el Congreso, las elecciones, las encuestas, el CIS, las leyes del BOE y los Presupuestos.
 
 El servidor MCP da todo eso a tu asistente. En lugar de contestar de memoria, consulta el dato de hoy y te dice de dónde sale.
 
@@ -55,7 +55,7 @@ El servidor MCP da todo eso a tu asistente. En lugar de contestar de memoria, co
 La lista se rehace sola cada día a partir del propio servidor, así que siempre coincide con lo que da.
 
 <!-- inicio:datos -->
-**380 indicadores** en 14 secciones. Pulsa en una sección para ver sus indicadores, su fuente oficial, cada cuánto se publican, desde cuándo hay serie y a qué niveles se dan. Cada nombre enlaza a su ficha en la web, con el último dato y su periodo.
+**385 indicadores** en 14 secciones. Pulsa en una sección para ver sus indicadores, su fuente oficial, cada cuánto se publican, desde cuándo hay serie y a qué niveles se dan. Cada nombre enlaza a su ficha en la web, con el último dato y su periodo.
 
 <details><summary><b>Empleo</b> (41)</summary>
 
@@ -379,7 +379,7 @@ La lista se rehace sola cada día a partir del propio servidor, así que siempre
 
 </details>
 
-<details><summary><b>Desigualdad y bienestar</b> (14)</summary>
+<details><summary><b>Desigualdad y bienestar</b> (18)</summary>
 
 | Indicador | Fuente | Frecuencia | Desde | También por |
 |---|---|---|---|---|
@@ -389,6 +389,10 @@ La lista se rehace sola cada día a partir del propio servidor, así que siempre
 | [Riesgo de pobreza o exclusión en mayores de 65 años](https://comovaespana.es/indicador/pobreza-mayores/) | Eurostat; el último año, INE | anual | 2015 | media UE, países UE |
 | [Renta del 20 % más rico frente al 20 % más pobre](https://comovaespana.es/indicador/renta-s80-s20/) | Eurostat; el último año, INE | anual | 2004 | comunidad, media UE, países UE |
 | [Brecha salarial entre hombres y mujeres](https://comovaespana.es/indicador/brecha-salarial/) | Eurostat | anual | 2002 | media UE, países UE |
+| [No pueden irse una semana de vacaciones](https://comovaespana.es/indicador/vacaciones-no-puede/) | INE, Encuesta de Condiciones de Vida | anual | 2004 | comunidad, media UE, países UE |
+| [No pueden afrontar un gasto imprevisto](https://comovaespana.es/indicador/gastos-imprevistos-no-puede/) | INE, Encuesta de Condiciones de Vida | anual | 2004 | comunidad, media UE, países UE |
+| [No pueden mantener la casa a una temperatura adecuada](https://comovaespana.es/indicador/temperatura-vivienda-no-puede/) | INE, Encuesta de Condiciones de Vida | anual | 2004 | comunidad, media UE, países UE |
+| [No pueden comer carne o pescado cada dos días](https://comovaespana.es/indicador/comida-proteinas-no-puede/) | INE, Encuesta de Condiciones de Vida | anual | 2004 | comunidad, media UE, países UE |
 | [Hogares con mucha dificultad para llegar a fin de mes](https://comovaespana.es/indicador/llegar-fin-de-mes/) | Eurostat; el último año, INE | anual | 2004 | media UE, países UE |
 | [Hogares con ingreso mínimo vital](https://comovaespana.es/indicador/imv-hogares/) | Seguridad Social, estadísticas del ingreso mínimo vital (dossier mensual por comunidad autónoma y provincia) | mensual | 2024-01 | comunidad, provincia |
 | [Personas que viven del ingreso mínimo vital](https://comovaespana.es/indicador/imv-beneficiarios/) | Seguridad Social, estadísticas del ingreso mínimo vital (dossier mensual por comunidad autónoma y provincia) | mensual | 2024-01 | comunidad, provincia |
@@ -400,7 +404,7 @@ La lista se rehace sola cada día a partir del propio servidor, así que siempre
 
 </details>
 
-<details><summary><b>Servicios públicos</b> (81)</summary>
+<details><summary><b>Servicios públicos</b> (82)</summary>
 
 | Indicador | Fuente | Frecuencia | Desde | También por |
 |---|---|---|---|---|
@@ -432,6 +436,7 @@ La lista se rehace sola cada día a partir del propio servidor, así que siempre
 | [Usuarias de ATENPRO](https://comovaespana.es/indicador/atenpro-usuarias/) | Ministerio de Igualdad, Delegación del Gobierno contra la Violencia de Género (boletín estadístico mensual) | mensual | 2025-01 | España |
 | [Pulseras de alejamiento activas](https://comovaespana.es/indicador/dispositivos-alejamiento/) | Ministerio de Igualdad, Delegación del Gobierno contra la Violencia de Género (boletín estadístico mensual) | mensual | 2025-01 | España |
 | [Casos activos en VioGén](https://comovaespana.es/indicador/viogen-casos-activos/) | Ministerio de Igualdad, Delegación del Gobierno contra la Violencia de Género (boletín estadístico mensual) | mensual | 2024-01 | España |
+| [Población con buena salud](https://comovaespana.es/indicador/salud-percibida-buena/) | INE, Indicadores de Calidad de Vida (Encuesta de Condiciones de Vida) | anual | 2004 | comunidad |
 | [Gasto sanitario público por habitante](https://comovaespana.es/indicador/gasto-sanitario-ccaa-habitante/) | Ministerio de Sanidad, Estadística de Gasto Sanitario Público | anual | 2002 | comunidad |
 | [Gasto sanitario de las comunidades](https://comovaespana.es/indicador/gasto-sanitario-ccaa-pib/) | Ministerio de Sanidad, Estadística de Gasto Sanitario Público | anual | 2002 | comunidad |
 | [Envases de medicamentos con receta del SNS](https://comovaespana.es/indicador/recetas-envases/) | Ministerio de Sanidad, Facturación de recetas médicas del SNS | mensual | 2003-01 | comunidad |
@@ -605,7 +610,7 @@ Hay más configuraciones listas para copiar (Windsurf, Gemini CLI, Codex, prueba
 ## Herramientas
 
 <!-- inicio:herramientas -->
-32 herramientas, todas de solo lectura y con título. El asistente elige cuál usar; no hace falta saber sus nombres.
+36 herramientas, todas de solo lectura y con título. El asistente elige cuál usar; no hace falta saber sus nombres.
 
 ### Indicadores y territorios
 
@@ -619,6 +624,15 @@ Hay más configuraciones listas para copiar (Windsurf, Gemini CLI, Codex, prueba
 | `proximas_publicaciones` | Qué datos oficiales salen en los próximos días y a qué hora (INE, Banco de España, SEPE, Seguridad Social). |
 | `ultimos_datos` | Lo publicado en los últimos días; con `territorio`, los datos nuevos de un lugar. |
 | `informes_de_organismos` | Calendario y últimos informes del Banco de España, BCE, OCDE, FMI, Comisión Europea, AIReF, CNMC y Funcas, explicados y con los datos oficiales al lado. |
+
+### Todo el INE y Eurostat, en directo
+
+| Herramienta | Qué hace |
+|---|---|
+| `buscar_catalogo` | Busca entre las unas 7.000 tablas del INE y 7.600 conjuntos de Eurostat, también los que la web no tiene preparados, y dice si ya hay un indicador revisado con ese dato. |
+| `ver_dimensiones` | Variables y valores de una tabla del INE o de un conjunto de Eurostat, con el filtro listo para consultarla. |
+| `consultar_ine` | Cifras de cualquier tabla o serie del INE, pedidas a su API en ese momento (consulta directa sin revisar; remite al indicador revisado si existe). |
+| `consultar_eurostat` | Cifras de cualquier conjunto de Eurostat, de España y la media de la UE por defecto, pedidas en ese momento (consulta directa sin revisar). |
 
 ### Presidentes del Gobierno
 
@@ -733,10 +747,10 @@ Si un dato no cuadra con su fuente, [avísanos en la web](https://comovaespana.e
 **¿Cómo va España?** ("How is Spain doing?") is a free, remote, read-only MCP server with Spain's official statistics, always with their source and period.
 
 - **URL:** `https://comovaespana.es/mcp` (Streamable HTTP, no authentication, no API key)
-- **What's inside:** <!-- inicio:n_en -->380<!-- fin:n_en --> indicators (unemployment, GDP, inflation, housing, debt, pensions, wages, energy...) with full history, for every municipality, province and region, compared with the EU; each Prime Minister's term; Government, Congress votes, election results, polls, CIS surveys, laws (BOE), the state budget, public contracts and grants, and press headlines kept in separate tools.
+- **What's inside:** <!-- inicio:n_en -->380+<!-- fin:n_en --> indicators (unemployment, GDP, inflation, housing, debt, pensions, wages, energy...) with full history, for every municipality, province and region, compared with the EU; each Prime Minister's term; Government, Congress votes, election results, polls, CIS surveys, laws (BOE), the state budget, public contracts and grants, and press headlines kept in separate tools.
 - **Sources:** INE, Eurostat, Bank of Spain, ECB, Social Security, SEPE, BOE, Congress, Ministry of the Interior, CIS, OECD, IMF and other public bodies. Updated daily.
 - **Every answer** carries `fuente` (official source), `enlace` (link to the page), `como_citar` (ready-made citation), the exact source series code and whether the figure is provisional.
-- **<!-- inicio:h_en -->32<!-- fin:h_en --> tools**, including `search` and `fetch` for ChatGPT research connectors, and charts rendered in-chat via MCP Apps.
+- **<!-- inicio:h_en -->36<!-- fin:h_en --> tools**, including `search` and `fetch` for ChatGPT research connectors, and charts rendered in-chat via MCP Apps.
 - **Language:** responses are in Spanish; ask your assistant in any language and it will translate.
 
 Quick setup:
