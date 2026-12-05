@@ -33,6 +33,12 @@ GRUPOS = [
         ("ultimos_datos", "Lo publicado en los últimos días; con `territorio`, los datos nuevos de un lugar."),
         ("informes_de_organismos", "Calendario y últimos informes del Banco de España, BCE, OCDE, FMI, Comisión Europea, AIReF, CNMC y Funcas, explicados y con los datos oficiales al lado."),
     ]),
+    ("Todo el INE y Eurostat, en directo", [
+        ("buscar_catalogo", "Busca entre las unas 7.000 tablas del INE y 7.600 conjuntos de Eurostat, también los que la web no tiene preparados, y dice si ya hay un indicador revisado con ese dato."),
+        ("ver_dimensiones", "Variables y valores de una tabla del INE o de un conjunto de Eurostat, con el filtro listo para consultarla."),
+        ("consultar_ine", "Cifras de cualquier tabla o serie del INE, pedidas a su API en ese momento (consulta directa sin revisar; remite al indicador revisado si existe)."),
+        ("consultar_eurostat", "Cifras de cualquier conjunto de Eurostat, de España y la media de la UE por defecto, pedidas en ese momento (consulta directa sin revisar)."),
+    ]),
     ("Presidentes del Gobierno", [
         ("comparar_presidentes", "Cómo se movió un indicador con Aznar, Zapatero, Rajoy y Sánchez, con las mismas reglas para todos y un aviso de contexto."),
         ("balance_presidente", "El balance de un mandato: cómo estaba cada indicador al empezar y al acabar, por áreas y frente a la UE."),
