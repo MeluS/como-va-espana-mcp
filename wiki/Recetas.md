@@ -95,4 +95,4 @@ Estas consultas directas no pasan por las comprobaciones de la web: el asistente
 
 - `glosario` con `{"termino": "prima de riesgo"}`.
 - `sobre_los_datos` con `{"ver": "erratas"}` o `{"ver": "revisiones"}`.
-- En ChatGPT con plan Pro solo están `search` y `fetch`: buscan en todo lo anterior.
+- En ChatGPT puedes pedir «Busca la tasa de paro y abre su ficha». `search` encuentra resultados y `fetch` abre la ficha por su identificador. También puedes pedir una herramienta especializada, como `consultar_indicador`, cuando esté habilitada en tu cuenta. [Conectar ChatGPT y comprobar los permisos](Conectar.md#chatgpt)
