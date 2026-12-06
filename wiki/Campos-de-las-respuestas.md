@@ -44,6 +44,8 @@ Las respuestas son JSON en español. Cada herramienta da lo suyo, pero los campo
 
 `serie.columnas` y `serie.puntos` traen la serie (60 puntos por defecto, los más recientes). `total_puntos` dice cuántos hay. Para otro tramo: `desde`, `hasta` y `max_puntos`.
 
+Con `hasta` el último dato y los extremos corresponden al intervalo solicitado. `publicado_el` utiliza la edición reconstruida para esa fecha. La respuesta indica los campos disponibles en cada corte histórico.
+
 ## Para seguir
 
 - `tambien_por`: a qué niveles existe el dato (comunidad, provincia, municipio, media de la UE, países de la UE). Con eso se sabe si tiene sentido `consultar_territorio` o `comparar_territorios`.
