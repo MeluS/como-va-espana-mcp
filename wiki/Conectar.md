@@ -13,11 +13,11 @@ El plan gratuito admite un conector personalizado. En los planes de equipo lo a�
 
 ## ChatGPT
 
-1. En la web de ChatGPT, ajustes → «Aplicaciones» → «Crear».
-2. Nombre y URL `https://comovaespana.es/mcp`; autenticación «Sin autenticación».
-3. «Escanear herramientas» → «Crear». En una conversación, escribe @ para elegirlo.
+1. En ChatGPT web, abre la página de complementos y pulsa **+**. Elige la opción para añadir un servidor MCP personalizado (*Add custom MCP server*). Si tu cuenta muestra la interfaz anterior, busca **Crear** en la sección **Aplicaciones** de los ajustes. [Abrir complementos de ChatGPT](https://chatgpt.com/plugins)
+2. Escribe el nombre **Cómo va España** y la dirección `https://comovaespana.es/mcp`. En autenticación, elige **Ninguna** (*No authentication*).
+3. Revisa el aviso de conexión, crea el complemento e instálalo. En la interfaz anterior, pulsa **Escanear herramientas** y después **Crear**. Abre una conversación nueva, escribe `@` y selecciona **Cómo va España**.
 
-Según la ayuda de OpenAI, Business, Enterprise y Edu usan todas las herramientas; Pro solo `search` y `fetch` (por eso el servidor tiene esas dos, que buscan en todo). Plus y la versión gratuita no admiten servidores propios.
+OpenAI documenta permisos de lectura para Pro y compatibilidad MCP completa para Business, Enterprise y Edu. Todas las herramientas de Cómo va España son de lectura. Si falta la opción para añadir el servidor, comprueba los permisos de tu cuenta o consulta con quien administra tu espacio de trabajo. Guía revisada el 6 de diciembre de 2026. [Permisos y pasos oficiales de OpenAI](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt)
 
 ## Gemini
 
@@ -71,7 +71,7 @@ curl https://comovaespana.es/mcp \
 |---|---|
 | El programa pide iniciar sesión o una clave | Elige «sin autenticación» o deja vacíos los campos de OAuth: el servidor no tiene cuenta ni clave. |
 | «No se han encontrado herramientas» | Comprueba que la dirección termina en `/mcp`, sin barra final ni `/sse`. |
-| ChatGPT solo usa `search` y `fetch` | Es lo que permite el plan Pro; con Business, Enterprise o Edu salen todas. |
+| ChatGPT solo usa `search` y `fetch` | Esas dos herramientas permiten buscar y abrir fichas. Para una consulta especializada, selecciona **Cómo va España** con `@` en un chat nuevo y revisa las herramientas habilitadas en tu espacio. |
 | Gemini no muestra el botón para añadir | Abre los conectores con `?hl=en` (interfaz en inglés). |
 | Límite de consultas alcanzado | Cada conexión comparte 450 unidades por minuto: hasta 450 consultas sencillas o 75 externas; en uso mixto consumen 1 y 6 unidades, respectivamente. Espera al siguiente minuto. [Detalle y ejemplo](Preguntas-frecuentes.md#hay-límite-de-uso). Para descargas masivas, usa la [API abierta](https://comovaespana.es/datos-abiertos/#api). |
 | El asistente no usa el servidor | Nómbralo en la pregunta («según Cómo va España...») o, en ChatGPT y Gemini, elígelo con @. |

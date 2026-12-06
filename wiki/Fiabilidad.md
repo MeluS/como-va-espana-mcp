@@ -1,46 +1,45 @@
 # Fiabilidad
 
-Un dato viejo o mal copiado es peor que no tener dato. Esta página cuenta qué se hace para que lo que da el servidor sea lo mismo que ha publicado el organismo, y lo más reciente.
+Para comprobar una cifra, busca el periodo que describe, el lugar al que corresponde y el enlace al original. Una consulta hecha hoy puede devolver un dato de otro año si es el último que ha publicado el organismo. La [verificación del 6 de diciembre de 2026](Verificacion.md) recoge ejemplos de las 41 herramientas con las fuentes que se usaron para contrastarlos.
 
-## Una sola copia de los datos
+## De dónde sale la respuesta
 
-El servidor MCP no tiene datos propios: lee los mismos ficheros que las páginas de [comovaespana.es](https://comovaespana.es). Lo que se ve en la web y lo que recibe el asistente es lo mismo, con el mismo periodo. Una prueba diaria lo comprueba contra la web en producción y avisa si algo de la web no llega al MCP o llega con otro periodo.
+Los indicadores del catálogo se preparan antes de la consulta. La web y el MCP usan los mismos ficheros. La recogida nocturna y las recogidas previstas al publicarse ciertos datos buscan novedades. Cuando una descarga falla, el sistema vuelve a intentarlo y puede seguir mostrando el último periodo disponible. [Estado de los datos](https://comovaespana.es/estado/)
 
-## Cuándo se actualiza
+Algunas herramientas consultan directamente al INE, Eurostat, el Banco de España u otros organismos. Pueden reutilizar respuestas recientes. Si una pregunta necesita varias peticiones, `consulta_externa.cache_max_segundos` indica el mayor plazo de reutilización que ha solicitado el MCP. La fecha del dato se comprueba en la propia fuente. [Campos de las respuestas](Campos-de-las-respuestas.md)
 
-- **En cuanto se publica.** Para los datos con fecha en el calendario oficial (INE, Banco de España, SEPE, Seguridad Social...), el dato se recoge a la hora de su publicación, sin esperar a la noche.
-- **Cada noche.** Se vuelve a descargar todo de su fuente: las series estadísticas y cada script de las fuentes que no tienen API.
-- **En directo.** Las herramientas de consulta directa (`consultar_ine`, `consultar_eurostat`, `consultar_bde`, `en_directo`, `problemas_de_suministro`) leen la fuente en el momento de la pregunta.
+El buscador de conjuntos de datos pregunta al portal en cada consulta, sin caché propia. `mostrados` cuenta las fichas que recibes. `encontrados` aparece cuando el portal comunica el total de coincidencias. El 6 de diciembre de 2026, dos consultas a data.europa.eu sobre incendios forestales devolvieron los mismos tres primeros conjuntos y totales de 52.131 y 52.134. Puedes repetir la búsqueda abriendo `fuente.consulta`. [Búsqueda en el portal europeo](https://data.europa.eu/api/hub/search/search?q=forest+fires&filter=dataset&limit=3)
 
-## Ningún dato viejo si la fuente ya ha publicado otro
+## Cómo citar una serie o un territorio
 
-- **Cada fuente tiene un plazo.** Cada serie sabe cada cuánto publica su fuente y cuánto suele tardar. Si pasa el plazo y no ha llegado el dato nuevo, se abre un aviso que se atiende el mismo día.
-- **La fuente original primero.** Si un intermediario (Eurostat, el Banco de España) va por detrás del organismo que publica primero (el INE, un ministerio), los periodos que faltan se toman del original.
-- **Reintentos.** Si una fuente falla (una página caída, una tabla que aún no está), el dato entra en una lista y se vuelve a pedir solo, primero a la hora y luego con esperas que crecen, durante una semana. Lo que lleva 20 horas fallando abre una incidencia; cuando se recupera, se cierra sola.
-- **El periodo, siempre a la vista.** Cada cifra va con su periodo, y `antiguedad` avisa cuando el último dato publicado es de un año anterior. Así, aunque la fuente tarde, nadie lo confunde con un dato de este año.
+Anota el indicador, la unidad, el territorio, el periodo y la fuente de ese desglose. Para la **ciudad de Madrid** en 2024, el INE publicó una esperanza de vida al nacer de **85,30 años** para ambos sexos. El código `IDB411819` identifica esa serie municipal. El organismo que publica el dato nacional puede ser otro. [Serie municipal del INE para 2024](https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/IDB411819?date=20240101:20241231&tip=A)
 
-## Comprobaciones
+Si un valor lleva la marca **provisional**, el organismo puede revisarlo. Conserva esa marca al citarlo. Si comparas dos series, escoge periodos y unidades comunes. En los indicadores con historial, `publicado_el` recupera los valores de España que constaban al cierre del día elegido. La descripción de la serie y el organismo corresponden al catálogo actual. El campo `revisiones_de_la_fuente` recoge los cambios registrados. [Cómo leer las cifras](https://comovaespana.es/metodologia/#leer-las-cifras)
 
-| Qué | Cada cuánto |
-|---|---|
-| Cada script comprueba lo que descarga antes de guardarlo: que estén todas las comunidades y provincias, que sumen lo mismo que España y que la cifra esté en un rango razonable. Si algo no cuadra, no escribe nada. | En cada descarga |
-| Contraste con una segunda fuente oficial (por ejemplo, la tasa de paro del INE frente a la de Eurostat). | Cada noche |
-| Las cifras de la web en producción frente a los ficheros de datos, en una muestra de páginas e indicadores, también por el MCP. | Cada día |
-| El MCP da todo lo que enseña la web, con el mismo periodo. | Cada día |
-| Más de 800 llamadas de prueba a las herramientas, con los enlaces que devuelven. | En cada cambio |
-| Ninguna página con texto roto («NaN», «undefined», gráficas vacías). | En cada cambio |
+## Cómo se calcula el precio diario de la luz
 
-## Cuando la fuente corrige
+El indicador mide el precio **mayorista** del mercado diario de OMIE, en euros por megavatio hora. Suma los precios de la **zona española** y divide por el número de intervalos del día de entrega, según la hora peninsular. Hasta el 30 de septiembre de 2025 los intervalos eran horas. Desde el 1 de octubre son cuartos de hora, normalmente 96 por día, 92 al adelantar el reloj y 100 al atrasarlo. [Precios por zona y periodo en OMIE](https://www.omie.es/es/market-results/daily/daily-market/day-ahead-price)
 
-Los organismos revisan cifras ya publicadas. Cada noche se guarda qué ha cambiado y cuándo: `revisiones_de_la_fuente` lo cuenta en `consultar_indicador`, y con `publicado_el` se ve la serie tal como estaba un día concreto. Las correcciones de errores propios se publican en la [fe de erratas](https://comovaespana.es/erratas/), también accesible con `sobre_los_datos` (`{"ver": "erratas"}`).
+El **6 de diciembre de 2026** la media se muestra como **210,25 €/MWh** y un año antes como **33,07 €/MWh**. Para calcular la variación se divide la media de 2026 por la de 2025, se resta uno y se multiplica por cien. Usando los 96 precios de cada día y redondeando solo al final, el resultado es **+535,7 %**. [Fichero de OMIE de 2025](https://www.omie.es/es/file-download?parents=marginalpdbc&filename=marginalpdbc_20251206.1) · [Fichero de OMIE de 2026](https://www.omie.es/es/file-download?parents=marginalpdbc&filename=marginalpdbc_20261206.1)
 
-## Lo que no hace
+## Qué cubren los barómetros del CIS
 
-- **No explica causas.** Los datos dicen qué pasó, no por qué. Los récords (`contexto_historico`) se dan sin causas.
-- **No opina.** Las mismas reglas para todos los gobiernos. Las comparaciones entre presidentes llevan un aviso de contexto.
-- **No mezcla prensa y datos.** Los titulares van en herramientas aparte, y la orientación de cada medio es la que le atribuye el público según el CIS, no una etiqueta propia.
-- **Los textos hechos con IA van marcados.** Los resúmenes de las fichas y las explicaciones de las leyes se generan solo a partir de los datos y del texto del BOE, y lo dicen.
+El 6 de diciembre de 2026 el proyecto reunía **185 estudios distintos**. Había 99 en el archivo histórico y 90 en la colección principal, con cuatro en ambas. Un máximo se calcula entre los **barómetros incorporados con dato para esa pregunta**. Por ejemplo, 163 recogían menciones al paro. De ellos, la proporción más alta fue el **83,6 %** del estudio 2229, con entrevistas del 22 de noviembre al 1 de diciembre de 1996. Para buscar un mes o una pregunta que falte, consulta el catálogo oficial. [Resultados del estudio 2229](https://www.cis.es/documents/20117/1551761/es2229marpdf.pdf/7e6b4716-5d1c-ce14-2222-f2fc2e75bb5d?version=1.0&t=1696343780782) · [Ficha técnica con las fechas](https://www.cis.es/documents/d/cis/ft2229pdf) · [Catálogo del CIS](https://www.cis.es/es/estudios/catalogo?catalogo=estudio)
 
-## Si un dato no cuadra
+En el balance de un presidente cuentan las fechas en que se hicieron las entrevistas. El primer barómetro del segundo Gobierno de Rajoy fue el **3159**, realizado del 1 al 11 de noviembre de 2016, después de su toma de posesión el 31 de octubre. Las entrevistas del **3217** se hicieron del 1 al 10 de junio de 2018. Como el Gobierno cambió el día 2, ese estudio queda fuera del balance de ambos presidentes. [CIS de noviembre de 2016](https://www.cis.es/documents/d/cis/es3159mar_a) · [CIS de junio de 2018](https://www.cis.es/documents/d/cis/es3217mar_a)
 
-[Avísanos en la web](https://comovaespana.es/erratas/#avisar) o abre una [*issue*](https://github.com/MeluS/como-va-espana-mcp/issues) con el dato, el periodo y la fuente con la que no coincide.
+## Qué fecha cuenta en política
+
+- **Escaños.** Los resultados electorales muestran los escaños que se eligieron en esa convocatoria. En las europeas del 26 de mayo de 2019 España eligió 54. Los cinco adicionales entraron en vigor el 1 de febrero de 2020, tras la salida del Reino Unido de la UE. [Proclamación de 2019](https://www.boe.es/diario_boe/txt.php?id=BOE-A-2019-8954) · [Acuerdo sobre los cinco escaños adicionales](https://www.boe.es/diario_boe/txt.php?id=BOE-A-2020-1104)
+- **Leyes.** El Congreso aprobó definitivamente la ley sobre desperdicio alimentario el 20 de marzo de 2025. El BOE la publicó el 2 de abril y el expediente se cerró el 6 de mayo. Si solo consta el cierre administrativo, la fecha de aprobación queda sin determinar. [Aprobación en las Cortes](https://www.congreso.es/es/busqueda-de-publicaciones?_publicaciones_id_texto=BOCG-15-A-4-9.CODI.&_publicaciones_legislatura=XV&_publicaciones_mode=mostrarTextoIntegro&p_p_id=publicaciones&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal) · [Publicación en el BOE](https://www.boe.es/eli/es/l/2025/04/01/1) · [Expediente del Congreso](https://www.congreso.es/es/busqueda-de-iniciativas?_iniciativas_id=121%2F000004&_iniciativas_legislatura=XV&_iniciativas_mode=mostrarDetalle&p_p_id=iniciativas&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal)
+- **Presidencias autonómicas.** El inicio del mandato se fecha con la toma de posesión. El Parlamento de Canarias eligió a Fernando Clavijo el 12 de julio de 2023 y tomó posesión el día 14. [Votación en el Parlamento](https://www.parcan.es/noticias/2895/) · [Toma de posesión](https://www3.gobiernodecanarias.org/noticias/fernando-clavijo-aboga-por-construir-un-futuro-mejor-para-canarias/)
+
+## Cómo leer una noticia con varios titulares
+
+La herramienta de prensa agrupa titulares sobre un mismo suceso y enlaza al artículo de cada medio. El total cuenta las cabeceras que figuran en el grupo, aunque pidas ver solo dos titulares. La orientación de un medio procede de una encuesta del CIS. Para comprobar qué afirma cada periódico, abre su artículo. [Cómo se clasifican los medios y qué mide la encuesta](https://comovaespana.es/metodologia/#noticias)
+
+## Qué se comprueba y cómo avisar
+
+Antes de publicar se comprueban periodos, unidades y valores de las series. En determinados indicadores se contrasta el resultado con una segunda fuente. Las pruebas del MCP revisan también las respuestas y sus enlaces. Los balances describen cambios durante un mandato. Las explicaciones generadas con IA llevan una etiqueta y enlazan al dato o texto utilizado. [Metodología](https://comovaespana.es/metodologia/)
+
+Si encuentras una diferencia, indica qué preguntaste, el lugar, el periodo, la cifra recibida y el enlace al original. Puedes consultar las correcciones o enviar un aviso en la [fe de erratas](https://comovaespana.es/erratas/#avisar), o [abrir una incidencia en GitHub](https://github.com/MeluS/como-va-espana-mcp/issues).

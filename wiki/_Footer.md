@@ -1,1 +1,1 @@
-Datos con licencia CC BY 4.0: cita el organismo oficial y ¿Cómo va España? · [comovaespana.es](https://comovaespana.es) · Esta wiki se edita en la carpeta [`wiki/`](https://github.com/MeluS/como-va-espana-mcp/tree/main/wiki) del repositorio.
+Al reutilizar un dato, cita la fuente y el proyecto. [Condiciones de reutilización](https://comovaespana.es/datos-abiertos/#licencia) · [¿Cómo va España?](https://comovaespana.es) · [Archivos de esta wiki](https://github.com/MeluS/como-va-espana-mcp/tree/main/wiki)

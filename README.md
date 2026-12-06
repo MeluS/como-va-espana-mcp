@@ -715,11 +715,11 @@ El plan gratuito de Claude admite un conector personalizado. En los planes de eq
 
 ### ChatGPT
 
-1. En la web de ChatGPT, ajustes → «Aplicaciones» → «Crear».
-2. Nombre y URL `https://comovaespana.es/mcp`; autenticación «Sin autenticación».
-3. «Escanear herramientas» → «Crear». En una conversación, escribe @ para elegirlo.
+1. En ChatGPT web, abre la página de complementos y pulsa **+**. Elige la opción para añadir un servidor MCP personalizado (*Add custom MCP server*). Si tu cuenta muestra la interfaz anterior, busca **Crear** en la sección **Aplicaciones** de los ajustes. [Abrir complementos de ChatGPT](https://chatgpt.com/plugins)
+2. Escribe el nombre **Cómo va España** y la dirección `https://comovaespana.es/mcp`. En autenticación, elige **Ninguna** (*No authentication*).
+3. Revisa el aviso de conexión, crea el complemento e instálalo. En la interfaz anterior, pulsa **Escanear herramientas** y después **Crear**. Abre una conversación nueva, escribe `@` y selecciona **Cómo va España**.
 
-Según la ayuda de OpenAI, Business, Enterprise y Edu usan todas las herramientas; Pro solo `search` y `fetch`. Plus y la versión gratuita no admiten servidores propios.
+OpenAI documenta permisos de lectura para Pro y compatibilidad MCP completa para Business, Enterprise y Edu. Todas las herramientas de Cómo va España son de lectura. Si falta la opción para añadir el servidor, comprueba los permisos de tu cuenta o consulta con quien administra tu espacio de trabajo. Guía revisada el 6 de diciembre de 2026. [Permisos y pasos oficiales de OpenAI](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt)
 
 ### Gemini
 
@@ -892,11 +892,12 @@ curl https://comovaespana.es/mcp \
 - **Uso razonable:** cada conexión dispone de 450 unidades por minuto. Una consulta sencilla consume 1 y una consulta a una fuente externa consume 6. El máximo es de 450 sencillas o 75 externas, y puedes combinar ambas dentro del mismo saldo. Para descargas masivas, usa la [API abierta](https://comovaespana.es/datos-abiertos/#api).
 - **Registro oficial:** [`server.json`](server.json), publicado como `es.comovaespana/como-va-espana`.
 - **Este README:** las listas de herramientas e indicadores las rehace cada día [`scripts/actualizar_readme.py`](scripts/actualizar_readme.py) preguntando al propio servidor.
+- [Verificación pública de las 41 herramientas](https://github.com/MeluS/como-va-espana-mcp/wiki/Verificacion), con las dos rondas de consultas, fuentes y correcciones del 6 de diciembre de 2026.
 - **Wiki:** guías para conectar, recetas por tipo de pregunta, qué significa cada campo de las respuestas y cómo se comprueban los datos, en la [wiki](https://github.com/MeluS/como-va-espana-mcp/wiki) (se edita en la carpeta [`wiki/`](wiki/Home.md)). La página de [herramientas](wiki/Herramientas.md), con los parámetros de cada una, se rehace sola cada día.
 
 ## Licencia y cita
 
-Los datos y los textos de este repositorio se publican con licencia [Creative Commons Atribución 4.0 (CC BY 4.0)](LICENSE). Puedes usarlos libremente citando la fuente: el organismo oficial que publica cada dato y ¿Cómo va España?. Cada respuesta del servidor ya trae la cita escrita en `como_citar`.
+Los textos y datos propios del proyecto se publican con licencia [Creative Commons Atribución 4.0 (CC BY 4.0)](LICENSE). Los originales de terceros conservan sus condiciones de uso. Al citar una cifra, indica su fuente, el periodo y ¿Cómo va España?. Las fichas de indicadores incluyen una cita preparada en `como_citar`. [Condiciones de reutilización](https://comovaespana.es/datos-abiertos/#licencia)
 
 ## Privacidad
 
