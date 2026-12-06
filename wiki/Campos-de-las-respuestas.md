@@ -44,7 +44,7 @@ Las respuestas son JSON en español. Cada herramienta da lo suyo, pero los campo
 
 `serie.columnas` y `serie.puntos` traen la serie (60 puntos por defecto, los más recientes). `total_puntos` dice cuántos hay. Para otro tramo: `desde`, `hasta` y `max_puntos`.
 
-Con `hasta` el último dato y los extremos corresponden al intervalo solicitado. `publicado_el` utiliza la edición reconstruida para esa fecha. La respuesta indica los campos disponibles en cada corte histórico.
+En `consultar_indicador`, `desde` y `hasta` filtran los puntos de `serie`. Para citar el valor al final de ese intervalo, usa `serie.ultimo_del_intervalo`, con su periodo y valor. El campo general `ultimo_dato` identifica la última observación de la edición consultada. Para reconstruir lo que se conocía en una fecha, usa `publicado_el`. La respuesta indica qué datos se conservan de esa edición.
 
 ## Para seguir
 
