@@ -52,7 +52,7 @@ Da un indicador para el conjunto de España: su último dato, cuánto ha cambiad
 | `desde` | texto | no | Primer periodo de la serie: un año (2008), un trimestre (2008-T1), un mes (2008-01) o un día (2008-01-15). |
 | `hasta` | texto | no | Último periodo de la serie, con el mismo formato que `desde`. |
 | `max_puntos` | número entero, de 1 a 500 | no | Cuántos puntos de la serie como mucho (60 por defecto). Sin fechas se dan los más recientes; con fechas, repartidos por el rango. |
-| `publicado_el` | texto | no | Un día (AAAA-MM-DD) para ver la serie tal como estaba publicada ese día, antes de las revisiones posteriores de la fuente. Sirve para comprobar una cita antigua. |
+| `publicado_el` | texto | no | Un día (AAAA-MM-DD) para ver la serie tal como estaba publicada ese día, antes de las revisiones posteriores de la fuente. Reconstruye los valores españoles; omite UE, estados e imágenes no historizados y etiqueta los metadatos como actuales. Sirve para comprobar una cita antigua. |
 | `imagen` | sí o no (`true`/`false`) | no | `true` para adjuntar la imagen PNG de la gráfica (unos 30 KB) dentro de la respuesta. Por defecto no va: la respuesta queda en unos 13 KB y la dirección de la imagen sigue en `grafica.imagen`. |
 
 ### `consultar_territorio`
