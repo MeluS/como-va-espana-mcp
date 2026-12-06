@@ -73,5 +73,5 @@ curl https://comovaespana.es/mcp \
 | «No se han encontrado herramientas» | Comprueba que la dirección termina en `/mcp`, sin barra final ni `/sse`. |
 | ChatGPT solo usa `search` y `fetch` | Es lo que permite el plan Pro; con Business, Enterprise o Edu salen todas. |
 | Gemini no muestra el botón para añadir | Abre los conectores con `?hl=en` (interfaz en inglés). |
-| Límite de consultas alcanzado | Hay un tope de peticiones por minuto y dirección; espera un minuto. Para descargas masivas, usa la [API abierta](https://comovaespana.es/datos-abiertos/#api). |
+| Límite de consultas alcanzado | Cada conexión comparte 450 unidades por minuto: hasta 450 consultas sencillas o 75 externas; en uso mixto consumen 1 y 6 unidades, respectivamente. Espera al siguiente minuto. [Detalle y ejemplo](Preguntas-frecuentes.md#hay-límite-de-uso). Para descargas masivas, usa la [API abierta](https://comovaespana.es/datos-abiertos/#api). |
 | El asistente no usa el servidor | Nómbralo en la pregunta («según Cómo va España...») o, en ChatGPT y Gemini, elígelo con @. |
