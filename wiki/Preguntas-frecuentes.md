@@ -6,7 +6,7 @@ No. Es gratis, sin registro y sin clave. Basta con añadir `https://comovaespana
 
 ## ¿Qué guarda de mí?
 
-Nada personal. El servidor no guarda quién pregunta, ni la pregunta, ni la respuesta, ni la dirección IP. Solo suma uno a un contador por día, herramienta y tipo de programa, para saber qué se usa. Más en la [política de privacidad](https://comovaespana.es/privacidad/#mcp).
+El servidor cuenta las consultas por día, herramienta y tipo de programa. Para limitar el uso calcula una huella diaria de la conexión y registra su consumo por minuto hasta la limpieza de las ventanas vencidas. La dirección IP completa, las preguntas y las respuestas quedan fuera de estos registros. Más en la [política de privacidad](https://comovaespana.es/privacidad/#mcp).
 
 ## ¿Puede cambiar algo?
 
@@ -38,7 +38,7 @@ Sí, con licencia [CC BY 4.0](https://github.com/MeluS/como-va-espana-mcp/blob/m
 
 ## ¿Hay límite de uso?
 
-Hay un tope de peticiones por minuto y dirección, alto a propósito, para frenar programas desbocados. Si salta, la respuesta dice «Demasiadas peticiones seguidas» y basta con esperar un minuto. Para descargar mucho, usa la [API abierta](https://comovaespana.es/datos-abiertos/#api) en CSV y JSON.
+Cada conexión tiene un presupuesto por minuto. Las consultas que leen fuentes externas consumen más que las que leen datos ya preparados. Si salta, la respuesta dice «Demasiadas peticiones seguidas» y basta con esperar un minuto. Para descargar mucho, usa la [API abierta](https://comovaespana.es/datos-abiertos/#api) en CSV y JSON.
 
 ## ¿Qué versión del protocolo usa?
 

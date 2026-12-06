@@ -900,7 +900,7 @@ Los datos y los textos de este repositorio se publican con licencia [Creative Co
 
 ## Privacidad
 
-El servidor no guarda quién pregunta, ni la pregunta, ni la respuesta, ni la dirección IP. Solo suma uno a un contador por día, herramienta y tipo de programa, para saber qué se usa. Más en la [política de privacidad](https://comovaespana.es/privacidad/#mcp).
+El servidor cuenta las consultas por día, herramienta y tipo de programa. Para limitar el uso calcula una huella diaria de la conexión y registra su consumo por minuto hasta la limpieza de las ventanas vencidas. La dirección IP completa, las preguntas y las respuestas quedan fuera de estos registros. Más en la [política de privacidad](https://comovaespana.es/privacidad/#mcp).
 
 ## Si algo falla
 

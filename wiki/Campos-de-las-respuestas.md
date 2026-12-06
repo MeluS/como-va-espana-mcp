@@ -52,6 +52,8 @@ Las respuestas son JSON en español. Cada herramienta da lo suyo, pero los campo
 - `grafica.imagen`: la imagen PNG de la gráfica, que se rehace con cada dato nuevo; `grafica.insertable`, la gráfica para insertar en otra web. En los programas que admiten MCP Apps, la gráfica se dibuja dentro del chat.
 - `licencia`: CC BY 4.0, citando la fuente original y ¿Cómo va España?.
 
+Con `hasta` el último dato y los extremos corresponden al intervalo solicitado. `publicado_el` utiliza la edición reconstruida para esa fecha. La respuesta indica los campos disponibles en cada corte histórico.
+
 ## En las fichas de un lugar
 
 En `consultar_territorio`, cada fila lleva `texto` con el periodo entre paréntesis. Cuando se pide la ficha entera sin `seccion`, el periodo va solo dentro de `texto` (para que la respuesta quepa); con `seccion` o `indicador` también va aparte en `periodo`. `espana_ya_tiene` avisa cuando España ya tiene un mes más reciente que el lugar (el paro por municipio sale una semana después que el de España).
