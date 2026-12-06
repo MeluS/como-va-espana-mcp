@@ -38,7 +38,7 @@ Sí, con licencia [CC BY 4.0](https://github.com/MeluS/como-va-espana-mcp/blob/m
 
 ## ¿Hay límite de uso?
 
-Cada conexión tiene un presupuesto por minuto. Las consultas que leen fuentes externas consumen más que las que leen datos ya preparados. Si salta, la respuesta dice «Demasiadas peticiones seguidas» y basta con esperar un minuto. Para descargar mucho, usa la [API abierta](https://comovaespana.es/datos-abiertos/#api) en CSV y JSON.
+Cada conexión tiene un presupuesto por minuto. Las consultas que leen fuentes externas consumen más que las que leen datos ya preparados. Si se agota, el servidor devuelve un aviso y se puede reintentar al minuto siguiente. Para descargar mucho, usa la [API abierta](https://comovaespana.es/datos-abiertos/#api) en CSV y JSON.
 
 ## ¿Qué versión del protocolo usa?
 

@@ -44,6 +44,8 @@ Las respuestas son JSON en español. Cada herramienta da lo suyo, pero los campo
 
 `serie.columnas` y `serie.puntos` traen la serie (60 puntos por defecto, los más recientes). `total_puntos` dice cuántos hay. Para otro tramo: `desde`, `hasta` y `max_puntos`.
 
+Con `hasta` el último dato y los extremos corresponden al intervalo solicitado. `publicado_el` utiliza la edición reconstruida para esa fecha. La respuesta indica los campos disponibles en cada corte histórico.
+
 ## Para seguir
 
 - `tambien_por`: a qué niveles existe el dato (comunidad, provincia, municipio, media de la UE, países de la UE). Con eso se sabe si tiene sentido `consultar_territorio` o `comparar_territorios`.
@@ -51,8 +53,6 @@ Las respuestas son JSON en español. Cada herramienta da lo suyo, pero los campo
 - `descargas`: el CSV y el JSON del dato.
 - `grafica.imagen`: la imagen PNG de la gráfica, que se rehace con cada dato nuevo; `grafica.insertable`, la gráfica para insertar en otra web. En los programas que admiten MCP Apps, la gráfica se dibuja dentro del chat.
 - `licencia`: CC BY 4.0, citando la fuente original y ¿Cómo va España?.
-
-Con `hasta` el último dato y los extremos corresponden al intervalo solicitado. `publicado_el` utiliza la edición reconstruida para esa fecha. La respuesta indica los campos disponibles en cada corte histórico.
 
 ## En las fichas de un lugar
 
