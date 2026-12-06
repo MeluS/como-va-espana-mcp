@@ -38,7 +38,11 @@ Sí, con licencia [CC BY 4.0](https://github.com/MeluS/como-va-espana-mcp/blob/m
 
 ## ¿Hay límite de uso?
 
-Cada conexión tiene un presupuesto por minuto. Las consultas que leen fuentes externas consumen más que las que leen datos ya preparados. Si se agota, el servidor devuelve un aviso y se puede reintentar al minuto siguiente. Para descargar mucho, usa la [API abierta](https://comovaespana.es/datos-abiertos/#api) en CSV y JSON.
+Cada conexión dispone de **450 unidades por minuto**, compartidas entre los procesos del servidor. Eso permite hasta **450 consultas sencillas o 75 consultas a fuentes externas** por conexión y minuto.
+
+En uso mixto se descuenta todo del mismo presupuesto: una consulta sencilla, que lee datos ya preparados, consume **1 unidad**; una consulta externa consume **6 unidades**. Por ejemplo, **10 consultas externas consumen 60 unidades y dejan 390 para consultas sencillas** ese minuto. Las operaciones MCP de inicio (`initialize`) y listado de herramientas (`tools/list`) también consumen una unidad.
+
+El presupuesto se comparte entre los programas que salen por la misma conexión. Si se agota, el servidor devuelve un aviso (HTTP 429); espera al siguiente minuto para reintentar. Para descargar mucho, usa la [API abierta](https://comovaespana.es/datos-abiertos/#api) en CSV y JSON.
 
 ## ¿Qué versión del protocolo usa?
 
