@@ -82,7 +82,7 @@ Ordena las comunidades autónomas, las provincias o los 27 países de la UE seg�
 | `indicador` | texto | sí | Identificador del indicador (por ejemplo «tasa-paro»), tal como lo devuelve `buscar_indicadores`. También vale su nombre. |
 | `nivel` | uno de: `comunidades`, `provincias`, `paises_ue` | sí | Qué se compara: comunidades autónomas, provincias o países de la Unión Europea. |
 | `orden` | uno de: `mayor_a_menor`, `menor_a_mayor` | no | De mayor a menor por defecto. |
-| `limite` | número entero, de 1 a 60 | no | Cuántas filas como mucho (todas por defecto). |
+| `limite` | número entero, de 1 a 60 | no | Cuántos territorios mostrar como máximo (todos por defecto). Al poner un límite, la referencia nacional se da aparte. |
 
 ### `proximas_publicaciones`
 
@@ -334,11 +334,11 @@ Las encuestas de intención de voto para las elecciones generales: las últimas 
 
 **Barómetros del CIS**
 
-Los barómetros del Centro de Investigaciones Sociológicas: los principales problemas de España según los ciudadanos, la valoración de la situación económica, la estimación de voto del CIS, la nota de los líderes y de los ministros, la confianza en el presidente y en el líder de la oposición. Por defecto, el último barómetro; con `problema`, la evolución de un problema desde 1996; con `ver: "historico"`, los barómetros de 1996 a 2019. Úsalo para «¿cuál es el principal problema según el CIS?» o «¿cómo ha evolucionado la preocupación por la vivienda?».
+Principales problemas de España, valoración de la economía, estimación de voto, notas y confianza en líderes y ministros según los barómetros incorporados del Centro de Investigaciones Sociológicas. Por defecto devuelve la última ficha disponible. Con `problema` devuelve la evolución según los estudios con dato, y con `ver: "historico"` la selección de 1996 a 2019. Úsalo para «¿cuál es el principal problema según el CIS?» o «¿cómo ha evolucionado la preocupación por la vivienda?».
 
 | Parámetro | Tipo | Obligatorio | Qué es |
 |---|---|---|---|
-| `ver` | uno de: `resumen`, `completo`, `lista`, `problemas_en_el_tiempo`, `historico` | no | `resumen` (por defecto), `completo` (listas enteras), `lista` (todos los barómetros desde diciembre de 2019), `problemas_en_el_tiempo` (los problemas con su máximo y su último dato) o `historico` (los barómetros de 1996 a 2019, con sus problemas y la nota del presidente). |
+| `ver` | uno de: `resumen`, `completo`, `lista`, `problemas_en_el_tiempo`, `historico` | no | `resumen` (por defecto), `completo` (detalle), `lista` (colección principal), `problemas_en_el_tiempo` (máximo y último valor de los barómetros incorporados con dato) o `historico` (selección de 1996 a 2019). |
 | `problema` | texto | no | Un problema para ver su evolución: «vivienda», «paro», «inmigración», «corrupción». |
 | `estudio` | texto | no | Número de estudio del CIS (por ejemplo 3587) para ver ese barómetro. |
 | `fecha` | texto | no | Año y mes del barómetro (2025-06) en vez del número de estudio. |
