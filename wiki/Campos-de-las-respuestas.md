@@ -70,7 +70,7 @@ Cuando aparezcan `modo: "consulta_directa"` y `curado: false`, indica que se tra
 
 En las peticiones que acceden a una fuente externa, `consulta_externa.solicitada_el` indica cuándo se hizo la petición. La fuente puede responder desde caché. `cache_max_segundos` indica el mayor plazo de caché solicitado al consultar las fuentes y `edad_copia` explica el alcance de ese dato. Para fechar la cifra, usa el periodo de la observación.
 
-En `buscar_datasets`, `mostrados` cuenta los registros que recibes. `encontrados` solo se incluye si el portal europeo comunica el total de coincidencias. Puedes repetir la búsqueda con la misma URL en `fuente.consulta`. Al cambiar el catálogo pueden variar el total y los registros. Para citar un conjunto concreto, usa el organismo, la ficha y las fechas del propio conjunto.
+En `buscar_datasets`, `mostrados` cuenta los registros que recibes. `encontrados` solo se incluye si el portal europeo comunica el total de coincidencias. Puedes repetir la búsqueda con la misma URL en `fuente.consulta`. Al cambiar el catálogo pueden variar el total y los registros. Para citar un conjunto concreto, usa el organismo, la ficha y las fechas del propio conjunto. Los campos opcionales `fuente.fecha_respuesta_http` y `fuente.edad_cache_http_segundos` reproducen la fecha y la edad declaradas por el portal en las cabeceras de esa respuesta. El periodo de cada dato se consulta en su ficha.
 
 ## Errores
 
