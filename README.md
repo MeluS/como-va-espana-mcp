@@ -271,9 +271,9 @@ La lista se rehace sola cada día a partir del propio servidor, así que siempre
 | [Precio de compraventa de la vivienda por metro cuadrado](https://comovaespana.es/indicador/precio-compraventa-vivienda-m2/) | INE, Indicadores Urbanos (con las escrituras de compraventa del Consejo General del Notariado) | anual | 2010 | municipio |
 | [Viviendas nuevas visadas](https://comovaespana.es/indicador/visados-obra-nueva/) | Ministerio de Transportes, visados de dirección de obra (los últimos meses, de su Boletín Estadístico; la serie larga, vía Banco de España) | mensual | 1991-11 | comunidad, provincia |
 | [Edad de emancipación](https://comovaespana.es/indicador/edad-emancipacion/) | Eurostat | anual | 2000 | media UE, países UE |
-| [Hogares ahogados por la vivienda](https://comovaespana.es/indicador/sobrecarga-vivienda/) | Eurostat | anual | 2004 | media UE, países UE |
+| [Personas que viven en hogares con sobrecarga de gastos de vivienda](https://comovaespana.es/indicador/sobrecarga-vivienda/) | Eurostat | anual | 2004 | media UE, países UE |
 | [Parte de la renta que se va en el alquiler](https://comovaespana.es/indicador/alquiler-esfuerzo/) | INE, Encuesta de Condiciones de Vida (microdatos), cálculo propio | anual | 2013 | comunidad |
-| [Inquilinos que dedican más del 40 % de su renta a la vivienda](https://comovaespana.es/indicador/alquiler-sobrecarga/) | INE, Encuesta de Condiciones de Vida (microdatos), cálculo propio | anual | 2013 | comunidad |
+| [Personas en alquiler de mercado cuyo hogar destina más del 40 % de su renta disponible a la vivienda](https://comovaespana.es/indicador/alquiler-sobrecarga/) | INE, Encuesta de Condiciones de Vida (microdatos), cálculo propio | anual | 2013 | comunidad |
 | [Inquilinos en riesgo de pobreza](https://comovaespana.es/indicador/alquiler-riesgo-pobreza/) | INE, Encuesta de Condiciones de Vida (microdatos), cálculo propio | anual | 2013 | España |
 | [Hogares que se han retrasado en pagar el alquiler](https://comovaespana.es/indicador/alquiler-retrasos/) | INE, Encuesta de Condiciones de Vida (microdatos), cálculo propio | anual | 2013 | comunidad |
 | [Desahucios practicados](https://comovaespana.es/indicador/desahucios/) | Consejo General del Poder Judicial, Efecto de la crisis en los órganos judiciales | trimestral | 2013-Q1 | comunidad, provincia |
@@ -287,8 +287,8 @@ La lista se rehace sola cada día a partir del propio servidor, así que siempre
 | [Españoles que viven de alquiler](https://comovaespana.es/indicador/alquiler-nacionales/) | Eurostat | anual | 2007 | media UE, países UE |
 | [Viviendas turísticas](https://comovaespana.es/indicador/viviendas-turisticas/) | INE, Viviendas turísticas en España (estadística experimental) | semestral | 2020-08 | comunidad, provincia |
 | [Viviendas turísticas sobre el total](https://comovaespana.es/indicador/viviendas-turisticas-pct/) | INE, Viviendas turísticas en España (estadística experimental) | semestral | 2020-08 | comunidad, provincia, municipio |
-| [Viviendas vacías](https://comovaespana.es/indicador/viviendas-vacias-pct/) | INE, Censo de Población y Viviendas 2021 (viviendas según su intensidad de uso) | anual | 2021 | comunidad, provincia, municipio |
-| [Viviendas que no son residencia habitual](https://comovaespana.es/indicador/viviendas-no-principales-pct/) | INE, Censo de Población y Viviendas 2021 (viviendas principales y no principales) | anual | 2021 | provincia, municipio |
+| [Viviendas vacías](https://comovaespana.es/indicador/viviendas-vacias-pct/) | INE, Censo de Población y Viviendas 2021 (viviendas según su intensidad de uso) | censal | 2021 | comunidad, provincia, municipio |
+| [Viviendas que no son residencia habitual](https://comovaespana.es/indicador/viviendas-no-principales-pct/) | INE, Censo de Población y Viviendas 2021 (viviendas principales y no principales) | censal | 2021 | provincia, municipio |
 | [Viviendas alquiladas declaradas en el IRPF](https://comovaespana.es/indicador/viviendas-alquiladas-irpf/) | Agencia Tributaria, Estadística de viviendas declaradas en el IRPF (rentabilidad y precios de alquiler por comunidad autónoma y provincia) | anual | 2023 | comunidad, provincia |
 | [Viviendas de particulares alquiladas](https://comovaespana.es/indicador/viviendas-alquiladas-irpf-pct/) | Agencia Tributaria, Estadística de viviendas declaradas en el IRPF (rentabilidad y precios de alquiler por comunidad autónoma y provincia) | anual | 2023 | comunidad, provincia |
 | [Rentabilidad bruta del alquiler declarado en el IRPF](https://comovaespana.es/indicador/rentabilidad-alquiler-irpf/) | Agencia Tributaria, Estadística de viviendas declaradas en el IRPF (rentabilidad y precios de alquiler por comunidad autónoma y provincia) | anual | 2023 | comunidad, provincia |
@@ -303,8 +303,8 @@ La lista se rehace sola cada día a partir del propio servidor, así que siempre
 | [Déficit público](https://comovaespana.es/indicador/deficit-pib/) | Eurostat (notificación del Protocolo de Déficit Excesivo); el último año, IGAE (contabilidad nacional trimestral de las administraciones públicas) | anual | 1995 | media UE, países UE |
 | [Gasto público](https://comovaespana.es/indicador/gasto-publico-pib/) | Eurostat; el último año, IGAE (contabilidad nacional trimestral de las administraciones públicas) | anual | 1995 | media UE, países UE |
 | [Ingresos públicos](https://comovaespana.es/indicador/ingresos-publicos-pib/) | Eurostat; el último año, IGAE (contabilidad nacional trimestral de las administraciones públicas) | anual | 1995 | media UE, países UE |
-| [Gasto en protección social](https://comovaespana.es/indicador/gasto-pensiones-proteccion-pib/) | Eurostat; el último año, IGAE (gasto por funciones) y PIB del INE | anual | 1995 | media UE, países UE |
-| [Gasto en defensa](https://comovaespana.es/indicador/gasto-defensa-pib/) | Eurostat; el último año, IGAE (gasto por funciones) y PIB del INE | anual | 1995 | media UE, países UE |
+| [Gasto en protección social](https://comovaespana.es/indicador/gasto-pensiones-proteccion-pib/) | Eurostat; para los años que adelanta la IGAE, gasto por funciones de la IGAE y PIB del INE | anual | 1995 | media UE, países UE |
+| [Gasto en defensa](https://comovaespana.es/indicador/gasto-defensa-pib/) | Eurostat; para los años que adelanta la IGAE, gasto por funciones de la IGAE y PIB del INE | anual | 1995 | media UE, países UE |
 | [Saldo con el presupuesto de la UE](https://comovaespana.es/indicador/ue-saldo-presupuesto/) | Comisión Europea, DG de Presupuestos (EU spending and revenue) | anual | 2000 | países UE |
 | [Saldo con la UE, contando el Next Generation EU](https://comovaespana.es/indicador/ue-saldo-con-ngeu/) | Comisión Europea, DG de Presupuestos (EU spending and revenue) | anual | 2021 | países UE |
 | [Lo que gasta la UE en España](https://comovaespana.es/indicador/ue-gasto-espana/) | Comisión Europea, DG de Presupuestos (EU spending and revenue) | anual | 2000 | España |
@@ -323,7 +323,7 @@ La lista se rehace sola cada día a partir del propio servidor, así que siempre
 | [Pensiones no contributivas](https://comovaespana.es/indicador/pensiones-no-contributivas/) | IMSERSO, pensiones no contributivas de la Seguridad Social (informe mensual) | mensual | 2026-01 | comunidad, provincia |
 | [Pensión no contributiva media](https://comovaespana.es/indicador/pension-no-contributiva-media/) | IMSERSO, pensiones no contributivas de la Seguridad Social (informe mensual) | mensual | 2026-01 | comunidad, provincia |
 | [Pensión media de jubilación](https://comovaespana.es/indicador/pension-media-jubilacion/) | Seguridad Social (la serie nacional, vía Banco de España, Boletín Estadístico 24.21; el último mes y los territorios, de su estadística mensual) | mensual | 1981-01 | comunidad, provincia |
-| [Gasto en pensiones](https://comovaespana.es/indicador/gasto-pensiones-pib/) | Eurostat | anual | 1995 | media UE, países UE |
+| [Gasto en prestaciones monetarias de pensiones (ESSPROS)](https://comovaespana.es/indicador/gasto-pensiones-pib/) | Eurostat | anual | 1995 | media UE, países UE |
 | [Deuda pública en euros](https://comovaespana.es/indicador/deuda-publica-euros/) | Banco de España, deuda según el Protocolo de Déficit Excesivo | trimestral | 1994-Q4 | España |
 | [Deuda del Estado y sus organismos](https://comovaespana.es/indicador/deuda-estado-euros/) | Banco de España, deuda según el Protocolo de Déficit Excesivo | trimestral | 1994-Q4 | España |
 | [Deuda del Estado y sus organismos (% del PIB)](https://comovaespana.es/indicador/deuda-estado-pib/) | Banco de España, deuda según el Protocolo de Déficit Excesivo | trimestral | 1995-Q1 | España |
@@ -374,8 +374,8 @@ La lista se rehace sola cada día a partir del propio servidor, así que siempre
 | [Pasajeros de los puertos](https://comovaespana.es/indicador/pasajeros-puertos/) | Puertos del Estado, cuadros resumen mensuales | mensual | 2013-01 | comunidad, provincia |
 | [Cruceristas](https://comovaespana.es/indicador/cruceristas/) | Puertos del Estado, cuadros resumen mensuales | mensual | 2013-01 | comunidad, provincia |
 | [Mercancías de los puertos](https://comovaespana.es/indicador/mercancias-puertos/) | Puertos del Estado, cuadros resumen mensuales | mensual | 2013-01 | comunidad, provincia |
-| [Inversión pública en transporte](https://comovaespana.es/indicador/inversion-transporte-pib/) | Eurostat; el último año, IGAE (gasto por funciones) y PIB del INE | anual | 1995 | media UE, países UE |
-| [Gasto público en transporte](https://comovaespana.es/indicador/gasto-transporte-pib/) | Eurostat; el último año, IGAE (gasto por funciones) y PIB del INE | anual | 1995 | media UE, países UE |
+| [Inversión pública en transporte](https://comovaespana.es/indicador/inversion-transporte-pib/) | Eurostat; para los años que adelanta la IGAE, gasto por funciones de la IGAE y PIB del INE | anual | 1995 | media UE, países UE |
+| [Gasto público en transporte](https://comovaespana.es/indicador/gasto-transporte-pib/) | Eurostat; para los años que adelanta la IGAE, gasto por funciones de la IGAE y PIB del INE | anual | 1995 | media UE, países UE |
 | [Inversión en ferrocarril](https://comovaespana.es/indicador/inversion-ferrocarril/) | OCDE, Foro Internacional del Transporte (datos comunicados por España) | anual | 1995 | España |
 | [Inversión en carreteras](https://comovaespana.es/indicador/inversion-carreteras/) | OCDE, Foro Internacional del Transporte (datos comunicados por España) | anual | 1995 | España |
 | [Inversión en ferrocarril, descontando la inflación](https://comovaespana.es/indicador/inversion-ferrocarril-real/) | OCDE, Foro Internacional del Transporte (datos comunicados por España) | anual | 1995 | España |
@@ -499,8 +499,8 @@ La lista se rehace sola cada día a partir del propio servidor, así que siempre
 
 | Indicador | Fuente | Frecuencia | Desde | También por |
 |---|---|---|---|---|
-| [Gasto público en sanidad](https://comovaespana.es/indicador/gasto-sanidad-pib/) | Eurostat; el último año, IGAE (gasto por funciones) y PIB del INE | anual | 1995 | media UE, países UE |
-| [Gasto público en educación](https://comovaespana.es/indicador/gasto-educacion-pib/) | Eurostat; el último año, IGAE (gasto por funciones) y PIB del INE | anual | 1995 | media UE, países UE |
+| [Gasto público en sanidad](https://comovaespana.es/indicador/gasto-sanidad-pib/) | Eurostat; para los años que adelanta la IGAE, gasto por funciones de la IGAE y PIB del INE | anual | 1995 | media UE, países UE |
+| [Gasto público en educación](https://comovaespana.es/indicador/gasto-educacion-pib/) | Eurostat; para los años que adelanta la IGAE, gasto por funciones de la IGAE y PIB del INE | anual | 1995 | media UE, países UE |
 | [Abandono escolar temprano](https://comovaespana.es/indicador/abandono-escolar/) | Eurostat; el último año, Ministerio de Educación (EPA del INE) | anual | 1992 | comunidad, media UE, países UE |
 | [Jóvenes de 25 a 34 años con estudios superiores](https://comovaespana.es/indicador/estudios-superiores-25-34/) | Eurostat; el último año, Ministerio de Educación (EPA del INE) | anual | 1992 | comunidad, media UE, países UE |
 | [Gasto público en educación por habitante](https://comovaespana.es/indicador/gasto-educacion-habitante/) | Ministerio de Educación, Formación Profesional y Deportes (EDUCAbase) | anual | 2017 | comunidad |
@@ -512,7 +512,7 @@ La lista se rehace sola cada día a partir del propio servidor, así que siempre
 | [Jóvenes que acaban una FP de grado superior](https://comovaespana.es/indicador/graduacion-fp-superior/) | Ministerio de Educación, Formación Profesional y Deportes (EDUCAbase), resultados académicos | anual | 2018 | comunidad, provincia |
 | [Estudiantes universitarios](https://comovaespana.es/indicador/universitarios-matriculados/) | Ministerio de Ciencia, Innovación y Universidades, estadística de estudiantes universitarios (SIIU) | anual | 2015 | comunidad |
 | [Precio del crédito universitario](https://comovaespana.es/indicador/universidad-precio-credito/) | Ministerio de Ciencia, Innovación y Universidades, precios públicos universitarios (UNIVbase) | anual | 2014 | comunidad |
-| [Graduados universitarios con trabajo cuatro años después](https://comovaespana.es/indicador/egresados-afiliados/) | Ministerio de Ciencia, Innovación y Universidades, inserción laboral de los egresados universitarios (UNIVbase) | anual | 2009 | comunidad |
+| [Graduados universitarios afiliados a la Seguridad Social cuatro años después](https://comovaespana.es/indicador/egresados-afiliados/) | Ministerio de Ciencia, Innovación y Universidades, inserción laboral de los egresados universitarios (UNIVbase) | anual | 2009 | comunidad |
 | [Gasto público en becas y ayudas al estudio](https://comovaespana.es/indicador/becas-gasto/) | Ministerio de Educación, Formación Profesional y Deportes (EDUCAbase), estadística del gasto público en educación | anual | 1992 | España |
 | [Alumnos por profesor](https://comovaespana.es/indicador/alumnos-por-profesor/) | Ministerio de Educación, Formación Profesional y Deportes (EDUCAbase) | anual | 1990 | comunidad |
 | [Alumnos por profesor en la enseñanza pública](https://comovaespana.es/indicador/alumnos-por-profesor-publica/) | Ministerio de Educación, Formación Profesional y Deportes (EDUCAbase) | anual | 1990 | comunidad |
@@ -765,7 +765,7 @@ Hay más configuraciones listas para copiar (Windsurf, Gemini CLI, Codex, prueba
 ## Herramientas
 
 <!-- inicio:herramientas -->
-41 herramientas, todas de solo lectura y con título. El asistente elige cuál usar; no hace falta saber sus nombres.
+43 herramientas, todas de solo lectura y con título. El asistente elige cuál usar; no hace falta saber sus nombres.
 
 ### Indicadores y territorios
 
@@ -847,6 +847,13 @@ Hay más configuraciones listas para copiar (Windsurf, Gemini CLI, Codex, prueba
 | `sobre_los_datos` | Método, licencia, fuentes, fe de erratas, revisiones de las fuentes y contacto. |
 | `search` | Búsqueda general, para los conectores de investigación (ChatGPT). |
 | `fetch` | El documento completo de un resultado de `search`. |
+
+### Otras
+
+| Herramienta | Qué hace |
+|---|---|
+| `estudios_consumo` | Catálogo y resultados publicados de los estudios de consumo de OCU: supermercados, cesta de la compra, solvencia familiar, alimentos navideños y satisfacción. |
+| `fuentes_lgtbi` | Busca registros oficiales, encuestas, estudios, índices y directorios LGTBI+. |
 <!-- fin:herramientas -->
 
 Además trae cinco guiones (*prompts*): `como_va_espana`, `radiografia_de_un_lugar`, `comparar_presidentes`, `explicar_un_dato` y `que_dice_la_prensa`.
@@ -917,7 +924,7 @@ Si un dato no cuadra con su fuente, [avísanos en la web](https://comovaespana.e
 - **What's inside:** <!-- inicio:n_en -->530+<!-- fin:n_en --> indicators (unemployment, GDP, inflation, housing, debt, pensions, wages, energy...) with full history, for every municipality, province and region, compared with the EU; each Prime Minister's term; Government, Congress votes, election results, polls, CIS surveys, laws (BOE), the state budget, public contracts and grants, and press headlines kept in separate tools.
 - **Sources:** INE, Eurostat, Bank of Spain, ECB, Social Security, SEPE, BOE, Congress, Ministry of the Interior, CIS, OECD, IMF and other public bodies. Updated daily.
 - **Every answer** carries `fuente` (official source), `enlace` (link to the page), `como_citar` (ready-made citation), the exact source series code and whether the figure is provisional.
-- **<!-- inicio:h_en -->41<!-- fin:h_en --> tools**, including `search` and `fetch` for ChatGPT research connectors, and charts rendered in-chat via MCP Apps.
+- **<!-- inicio:h_en -->43<!-- fin:h_en --> tools**, including `search` and `fetch` for ChatGPT research connectors, and charts rendered in-chat via MCP Apps.
 - **Language:** responses are in Spanish; ask your assistant in any language and it will translate.
 
 Quick setup:
