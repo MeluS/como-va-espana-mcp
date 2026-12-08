@@ -1,4 +1,4 @@
-# Verificación de las 41 herramientas
+# Verificación del 6 de diciembre
 
 El 6 de diciembre de 2026 se probaron las 41 herramientas en el servidor público. Se repitieron las consultas después de corregir las diferencias y se volvió a los documentos originales en los casos dudosos. La batería de funcionamiento atendió 837 llamadas y comprobó 2.065 enlaces distintos. Las dos rondas de la tabla contrastan, además, el contenido de 82 respuestas. En los cálculos propios se indica el registro utilizado. Las comprobaciones externas enlazan las fuentes consultadas.
 

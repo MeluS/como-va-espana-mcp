@@ -1,35 +1,38 @@
-# Wiki del servidor MCP de ¿Cómo va España?
+# Guía del servidor MCP
 
-[¿Cómo va España?](https://comovaespana.es) reúne los datos oficiales de España sin opinión: indicadores con su serie histórica, el dato de cada municipio, provincia y comunidad, la comparación con la Unión Europea, el balance de cada presidente, el Gobierno, el Congreso, las elecciones, las encuestas, el CIS, las leyes y los Presupuestos.
+El servidor MCP de [¿Cómo va España?](https://comovaespana.es) lleva los datos oficiales de España a tu asistente de IA: indicadores con su serie histórica, cada municipio, provincia y comunidad, la comparación con la Unión Europea, el balance de cada presidente, el Gobierno, el Congreso, las elecciones, las encuestas, las leyes y los Presupuestos. Cada respuesta trae la fuente, el periodo y el enlace para comprobarla.
 
-Con el servidor MCP, un asistente compatible puede buscar la última cifra disponible o un dato histórico y abrir la fuente para comprobarlo. Cada estadística tiene su propio calendario de publicación.
+Gratis, sin registro y sin clave. No hay que instalar nada.
 
 ```
 https://comovaespana.es/mcp
 ```
 
-Gratis, sin registro y sin clave. No hay que instalar nada.
+## Empieza en tres pasos
 
-## Páginas de esta wiki
+1. **Conéctalo.** Añade el servidor en Claude, ChatGPT, Gemini o tu editor de código: [Conectar a tu asistente](Conectar.md).
+2. **Pregunta con tus palabras.** El asistente elige la herramienta. Si quieres afinar, mira qué encaja con cada tipo de pregunta en [Recetas](Recetas.md).
+3. **Comprueba y cita.** Cada cifra lleva su periodo, su fuente y una cita preparada. Qué significa cada campo: [Campos de las respuestas](Campos-de-las-respuestas.md).
+
+## Para consultar
 
 | Página | Para qué |
 |---|---|
-| [Conectar](Conectar.md) | Añadir el servidor en cada programa y comprobar que funciona. |
-| [Herramientas](Herramientas.md) | Todas las herramientas, con su descripción completa y sus parámetros, tal como las lee el asistente. La referencia se genera a partir del servidor. |
-| [Recetas](Recetas.md) | Qué herramientas usar para cada tipo de pregunta, con ejemplos de llamadas. |
+| [Herramientas](Herramientas.md) | Todas las herramientas, explicadas en pocas palabras y con su descripción completa y sus parámetros. Siempre al día con el servidor. |
 | [Campos de las respuestas](Campos-de-las-respuestas.md) | Qué significa cada campo (`texto`, `fuente`, `como_citar`, `estado`, `codigo_serie`...) y cómo citarlo bien. |
-| [Fiabilidad](Fiabilidad.md) | Cómo se mantienen los datos al día y cómo se comprueban contra sus fuentes. |
-| [Verificación de las 41 herramientas](Verificacion.md) | Qué consultas se probaron, cómo repetirlas y qué se corrigió al cotejarlas con los originales. |
-| [Preguntas frecuentes](Preguntas-frecuentes.md) | Límites, privacidad, idioma, errores y qué hacer si un dato no cuadra. |
+| [Preguntas frecuentes](Preguntas-frecuentes.md) | Coste, límites, privacidad, idioma y qué hacer si un dato no cuadra. |
 
-## Para citar un dato
+## Por qué fiarse
 
-En un indicador, comprueba el territorio, el periodo y la unidad. Si la fuente identifica la cifra como avance o estimación, indícalo al citarla. Las fichas de indicadores incluyen una cita preparada. Las búsquedas de documentos conducen a la ficha donde se pueden consultar los datos y la fuente. [Campos de las respuestas](Campos-de-las-respuestas.md)
+| Página | Para qué |
+|---|---|
+| [Fiabilidad](Fiabilidad.md) | Cómo se mantienen los datos al día y cómo se comprueban contra sus fuentes cada noche. |
+| [Verificación del 6 de diciembre](Verificacion.md) | Qué consultas se probaron aquel día, cómo repetirlas y qué se corrigió al cotejarlas con los originales. |
 
 ## Enlaces
 
 - Página del MCP, con los pasos al día para cada programa: [comovaespana.es/mcp](https://comovaespana.es/mcp/)
-- Repositorio público, con ejemplos de configuración: [github.com/MeluS/como-va-espana-mcp](https://github.com/MeluS/como-va-espana-mcp)
+- Código del servidor (licencia MIT) y ejemplos de configuración: [github.com/MeluS/como-va-espana-mcp](https://github.com/MeluS/como-va-espana-mcp)
 - Registro oficial de MCP: `es.comovaespana/como-va-espana`
 - Datos en CSV y JSON, sin MCP: [API abierta](https://comovaespana.es/datos-abiertos/#api)
 - Fe de erratas: [comovaespana.es/erratas](https://comovaespana.es/erratas/)

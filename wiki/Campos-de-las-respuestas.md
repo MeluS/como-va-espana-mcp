@@ -26,6 +26,8 @@ Para el precio anunciado del alquiler, cita el Índice Inmobiliario Fotocasa o i
 
 Junto a `ultimo_dato` puede venir `ayuda`: solo en los datos que la web da con un teléfono o un aviso al lado, como el suicidio (024). Hay que decirla siempre junto a la cifra, como hace la web.
 
+En los nacimientos y defunciones mensuales, conserva la palabra «estimado» en la cifra y en cualquier cita cuando el INE la indique. Las marcas de los periodos devueltos figuran en `serie.estado_por_periodo`. En las consultas territoriales se conservan las marcas disponibles para cada lugar.
+
 ## Para comprobar en el origen
 
 - `fuente.url`: la tabla o página de la fuente.
@@ -48,7 +50,9 @@ Junto a `ultimo_dato` puede venir `ayuda`: solo en los datos que la web da con u
 
 `serie.columnas` y `serie.puntos` contienen los puntos devueltos. Sin fechas se incluyen hasta 60 de los más recientes por defecto. Con `desde` o `hasta`, si los puntos exceden `max_puntos`, se ofrece una selección distribuida por el intervalo. `serie.total_puntos` cuenta toda la serie y `serie.puntos_en_el_rango` indica cuántas observaciones hay en el tramo.
 
-En `consultar_indicador`, `desde` y `hasta` filtran los puntos de `serie`. Para citar el valor al final de ese intervalo, usa `serie.ultimo_del_intervalo`, con su periodo y valor. Puede ser nulo si el intervalo está vacío. El campo general `ultimo_dato` identifica la última observación de la edición consultada.
+En `consultar_indicador`, `desde` y `hasta` filtran los puntos de `serie`. Para citar el intervalo, usa `dato_del_intervalo` y `como_citar`. El primero contiene la última observación del tramo, su unidad y su fuente. Si el tramo está vacío, el campo vale `null` y la cita explica la ausencia. `serie.ultimo_del_intervalo` conserva su formato de periodo y valor. El campo general `ultimo_dato` identifica la última observación de la edición consultada.
+
+En `consultar_territorio`, una consulta con fechas devuelve también `dato_del_intervalo.enlace`, que abre la observación del municipio, provincia o comunidad con su periodo exacto. Si el tramo está vacío, `dato_del_intervalo` vale `null`. La ficha general y el último dato publicado se conservan en `enlace` y `ultimo_dato`.
 
 Para reconstruir los valores de España que el proyecto tenía al cierre de un día, usa `publicado_el`. La cobertura empieza en la fecha que indica el historial de cada serie. `como_estaba_el_dia.alcance` explica qué se conserva. El nombre, la unidad y la procedencia corresponden a la edición actual. Los estados de revisión y las series de la UE quedan fuera de esa reconstrucción.
 
@@ -62,16 +66,42 @@ Para reconstruir los valores de España que el proyecto tenía al cierre de un d
 
 ## En las fichas de un lugar
 
-En la ficha completa de una comunidad o provincia, las filas de indicadores incluyen el periodo dentro de `texto`. Si pides una `seccion`, también aparecen `periodo` y `periodo_codigo`. En la ficha municipal, las filas incluyen `periodo`. Si pides un indicador concreto, usa `ultimo_dato.periodo`. Cuando aparezca `espana_ya_tiene`, España ya dispone de una observación posterior. Comprueba los dos periodos antes de comparar.
+En `consultar_territorio`, el parámetro `tipo` fija el ámbito. Al pedir por nombre una serie que tiene una alternativa municipal con otra definición, la respuesta identifica la alternativa. Para consultarla, pide su identificador o envía `aceptar_alternativa: true`. Los clientes que consultan por código INE de cinco cifras conservan el comportamiento anterior con un aviso. Para exigir la definición exacta también por código, pasa `aceptar_alternativa: false`.
+
+La ficha de un lugar va por niveles. Sin más parámetros da los datos principales de cada sección, los mismos que su página enseña a la vista, y `mas_datos` dice cuántos hay en cada sección (`por_seccion`, con `datos` y cuántos van `aqui`). Con `seccion` salen todos los de una sección, y con `detalle: "todo"`, la ficha entera. En la ficha por defecto y en la entera de una comunidad o provincia, las filas incluyen el periodo dentro de `texto`. Si pides una `seccion`, también aparecen `valor`, `periodo`, `periodo_codigo` (en comunidades y provincias) y `codigo_serie`. En un municipio, la sección trae además su desglose: el paro por sexo, edad y sector (`empleo`), el alquiler de los contratos por distritos (`vivienda`), la renta de cada distrito (`territorios`) y las empresas que más se adjudican (`cuentas-publicas`); la ficha por defecto da de cada apartado la cifra principal y, en `mas`, dónde está el resto. Si pides un indicador concreto, usa `ultimo_dato.periodo`. Cuando aparezca `espana_ya_tiene`, España ya dispone de una observación posterior. Comprueba los dos periodos antes de comparar.
 
 ## En las consultas directas
 
 Cuando aparezcan `modo: "consulta_directa"` y `curado: false`, indica que se trata de una consulta directa sin la revisión de los indicadores preparados. Si la respuesta enlaza un indicador revisado que mide la misma magnitud, puedes comprobar allí el dato.
 
+En `consultar_eurostat`, `resultado` distingue una respuesta `completo` o `parcial`, una consulta válida `sin_observaciones`, un `filtro_invalido` y un `fallo_fuente`. Si faltan códigos y el catálogo oficial no permite verificarlos, puede aparecer `filtros_sin_verificar`. Una respuesta parcial conserva las series recibidas e indica los filtros sin observaciones. Para el paro armonizado de todas las edades en `une_rt_m`, usa `age=TOTAL`, `sex=T`, `unit=PC_ACT` y `s_adj=SA`.
+
 En las peticiones que acceden a una fuente externa, `consulta_externa.solicitada_el` indica cuándo se hizo la petición. La fuente puede responder desde caché. `cache_max_segundos` indica el mayor plazo de caché solicitado al consultar las fuentes y `edad_copia` explica el alcance de ese dato. Para fechar la cifra, usa el periodo de la observación.
 
 En `buscar_datasets`, `mostrados` cuenta los registros que recibes. `encontrados` solo se incluye si el portal europeo comunica el total de coincidencias. Puedes repetir la búsqueda con la misma URL en `fuente.consulta`. Al cambiar el catálogo pueden variar el total y los registros. Para citar un conjunto concreto, usa el organismo, la ficha y las fechas del propio conjunto. Los campos opcionales `fuente.fecha_respuesta_http` y `fuente.edad_cache_http_segundos` reproducen la fecha y la edad declaradas por el portal en las cabeceras de esa respuesta. El periodo de cada dato se consulta en su ficha.
 
-## Errores
+## Contexto oficial de los informes
+
+En el detalle de `informes_de_organismos` y en `informe_de_ultima_hora`, `contexto_indicadores_oficiales` contiene las series oficiales relacionadas con el artículo. Cada una conserva su identificador, nombre, unidad, decimales, frecuencia, fuente, enlace y nota de método; `relacion` explica el vínculo cuando está disponible. Este contexto se actualiza con las series de la web y se distingue de las previsiones o valoraciones del informe original.
+
+`ultimo` lleva periodo, etiqueta legible, valor y estado. En `puntos`, cada observación mantiene su periodo canónico, valor numérico y estado: por ejemplo, `2026-11` o `2026-Q3`. Conserva las marcas de avance o provisionalidad. Un hueco no equivale a cero ni permite sustituir otro periodo. `fetch` incluye las mismas series y sus fuentes como texto.
+
+## Estudios de consumo de OCU
+
+`estudios_consumo` devuelve el catálogo y, con `estudio` o `edicion`, los resultados disponibles. `naturaleza` y `fuente.oficial: false` distinguen estos estudios de las estadísticas oficiales. Cada edición conserva `publicado_el`, el `periodo` observado, `trabajo_campo`, `muestra` y `metodologia`. No confundas el año de publicación con el de la observación.
+
+`datos_disponibles: false` mantiene la ficha y el enlace; `motivos_sin_datos` explica qué falta. No significa cero. Las tablas y series de `estudios_consumo` requieren validación y autorización documentada para el canal consultado. `derechos` y `licencia` recogen las condiciones de la fuente, sin atribuirles automáticamente CC BY 4.0. Las observaciones publicadas conservan `fuente_url`, `localizador`, `grupo_comparable` y, cuando corresponda, cesta, denominador y subgrupo. Una muestra territorial o de usuarios no representa por sí sola a toda la población.
+
+`desde` y `hasta` filtran el periodo observado; `territorio` y `entidad` seleccionan coincidencias explícitas. `limite` acota las observaciones devueltas entre todas las ediciones; `observaciones_omitidas` cuenta las que no caben. `search` devuelve IDs `estudio:ocu:<id>` que puede abrir `fetch`, también mediante la URL de la ficha.
+
+Los resúmenes propios de informes públicos de OCU siguen el flujo editorial normal y se consultan con `informes_de_organismos`. No dependen de la autorización para redistribuir tablas. En la lista y el detalle, `tipo: "articulo"` identifica el resumen y `generado_con_ia` conserva cómo se elaboró. La fuente original sigue siendo OCU, no oficial; la licencia del texto propio no se traslada al informe original ni a sus tablas.
+
+## Errores de consulta
 
 Una herramienta puede devolver `isError: true` y explicar el problema en `error`. Si aparece `parecidos`, prueba con uno de los nombres sugeridos. Una consulta histórica anterior al primer día conservado indica desde cuándo hay historial. Una búsqueda sin coincidencias también puede devolver una lista vacía. El límite de uso se comunica mediante HTTP 429.
+
+## Participación en las elecciones generales
+
+En `resultados_elecciones`, los campos `participacion`, `votantes` y `censo` corresponden al mismo escrutinio. El 29 de noviembre de 2026, Interior contó 28.593.848 votantes sobre 35.958.965 residentes en España (79,52 %). El corte de la noche electoral es del 30 de noviembre a las 02:12 UTC. La ficha de Gobierno, el mapa y el resultado nacional utilizan ese corte. El calendario de Interior sitúa el escrutinio general del 4 al 7 de diciembre. En esa etapa las juntas incorporan el voto exterior. La proclamación y la publicación de resultados definitivos requieren su propio documento. Los escaños de una candidatura conservan la etapa indicada en la respuesta. [Calendario de Interior](https://infoelectoral.interior.gob.es/export/sites/default/pdf/procesos_electorales/Elecciones-Generales-29-N/Triptico.pdf) · [Resultados de Interior](https://resultados.29neleccionesgenerales.es/) · [Metodología](https://infoelectoral.interior.gob.es/export/sites/default/pdf/metodologia/Metodologia.pdf)
+
+El INE anunció antes de la votación 38.728.356 electores, incluidos los residentes en el extranjero. La participación de la noche electoral se calcula con el censo del propio recuento. En las generales, Interior facilita detalle municipal y las juntas publican resultados por circunscripción. Para 2023 se puede consultar el acto de publicación de la Junta Electoral Central. [Censo previo del INE](https://www.ine.es/dyngs/Prensa/es/EG2026.htm) · [BOE de las elecciones de 2023](https://www.boe.es/diario_boe/txt.php?id=BOE-A-2023-18907)
