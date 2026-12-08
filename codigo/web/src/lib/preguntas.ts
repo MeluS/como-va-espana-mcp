@@ -95,6 +95,8 @@ const TOPICS: Topic[] = [
   { k: ['tasa empleo'], ids: ['tasa-empleo'] },
   { k: ['salario', 'sueldo', 'nomina', 'salario medio', 'sueldo medio', 'se cobra', 'se gana'], ids: ['salario-medio', 'salario-medio-epa', 'coste-salarial-trabajador'] },
   { k: ['coste laboral', 'coste salarial', 'salario trimestral', 'sueldo trimestral'], ids: ['coste-salarial-trabajador'] },
+  { k: ['discapacidad', 'discapacitados', 'personas con discapacidad', 'paro discapacidad', 'empleo discapacidad', 'trabajo discapacidad', 'minusvalia', 'diversidad funcional'], ids: ['discapacidad-tasa-paro', 'discapacidad-tasa-empleo', 'discapacidad-tasa-actividad', 'sin-discapacidad-tasa-paro'] },
+  { k: ['salario discapacidad', 'sueldo discapacidad', 'brecha salarial discapacidad', 'cobran personas con discapacidad'], ids: ['discapacidad-salario-medio', 'discapacidad-salario-ratio'] },
   { k: ['salario epa', 'salario mensual', 'sueldo mensual', 'sueldo al mes', 'salario al mes'], ids: ['salario-medio-epa'] },
   { k: ['salario minimo', 'sueldo minimo', 'smi'], ids: ['salario-minimo'] },
   { k: ['renta', 'renta media', 'ingreso', 'renta persona', 'renta habitante', 'rico', 'riqueza'], ids: ['renta-media', 'renta-hogar'] },
@@ -404,6 +406,8 @@ const topics = () => (compiled ??= TOPICS.flatMap((t, n) => t.k.map((k) => ({ ke
 // «energía renovable» y «viviendas turísticas», que son también la forma corriente de preguntar por el tema:
 // se da antes la electricidad renovable del mes (Red Eléctrica) y el porcentaje de viviendas.
 const SIN_NOMBRE_ENTERO = new Set(['precio-alquiler', 'alquiler-medio', 'alquiler-m2', 'alquiler-indice', 'renovables', 'viviendas-turisticas']);
+// Palabras del nombre de un dato que acotan a quién se mide: si la pregunta no las lleva, ese dato no vale por su nombre.
+const SOLO_SI_SE_NOMBRA = ['discapacidad'].map((w) => stem(w));
 const nombresCache = new WeakMap<AskIndex, { id: string; name: string[] }[]>();
 /** El indicador cuyo nombre completo (dos palabras o más, sin «de», «la»…) aparece seguido en la pregunta; el más largo. */
 function nombreEntero(ix: AskIndex, seq: string[]): { id: string; from: number; len: number } | null {
@@ -655,6 +659,8 @@ export function parse(q: string, ix: AskIndex): Parsed {
     // Todas las palabras tienen que estar en el nombre y cubrir al menos la mitad de él: «presupuesto» solo no es
     // «Inversiones del Ministerio de Transportes: presupuesto».
     .filter((x) => words.every((w) => x.name.some((n) => n === w || (w.length >= 4 && n.startsWith(w)))) && words.length * 2 >= x.name.length)
+    // Un dato de un grupo de población solo sale si se nombra el grupo: «tasa de actividad» no es la de las personas con discapacidad.
+    .filter((x) => SOLO_SI_SE_NOMBRA.every((g) => !x.name.includes(g) || words.includes(g)))
     .sort((a, b) => a.name.length - b.name.length)
     .slice(0, 4).map((h) => h.id) : []);
   const left = all.filter((w, k) => !used[k] && !STOP.has(w) && !FILLER.has(w));

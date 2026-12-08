@@ -41,6 +41,7 @@ export const SECTION_PAGES: Record<string, SectionPage> = {
       { title: 'Trabajo', ids: ['ocupados', 'afiliados-ss', 'afiliados-ss-ultimo-dia', 'tasa-empleo', 'empleados-publicos', 'personal-administraciones', 'personal-administraciones-por-mil', 'temporalidad', 'subempleo', 'ninis'] },
       { title: 'Contratos y despidos', ids: ['contratos-firmados', 'contratos-indefinidos', 'contratos-temporales', 'contratos-indefinidos-pct', 'demandas-despido', 'despidos-colectivos', 'erte-trabajadores'] },
       { title: 'Salarios', ids: ['salario-medio', 'salario-medio-epa', 'coste-salarial-trabajador', 'salario-minimo', 'convenios-subida-salarial', 'convenios-jornada'] },
+      { title: 'Personas con discapacidad', ids: ['discapacidad-tasa-actividad', 'discapacidad-tasa-empleo', 'discapacidad-tasa-paro', 'sin-discapacidad-tasa-paro', 'discapacidad-salario-medio', 'discapacidad-salario-ratio'] },
       { title: 'Huelgas', ids: ['huelgas-jornadas', 'huelgas-participantes', 'huelgas-numero'] },
       { title: 'Bajas por enfermedad o accidente', ids: ['bajas-incidencia', 'bajas-prevalencia', 'bajas-duracion'] },
       { title: 'Accidentes de trabajo', ids: ['accidentes-trabajo-mortales', 'accidentes-trabajo-mortales-incidencia', 'accidentes-trabajo-incidencia'] },
