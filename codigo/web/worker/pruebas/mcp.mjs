@@ -6,6 +6,7 @@
 // y, si hay una compilación en web/dist, que cada enlace a la web existe (también su ancla).
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
+import { EJEMPLOS } from '../../src/lib/mcp-ejemplos.js';
 
 const URL_MCP = process.env.MCP_URL ?? 'http://127.0.0.1:8787/mcp';
 const DIST = new URL('../../dist/', import.meta.url).pathname;
@@ -1180,6 +1181,13 @@ await caso('consultar_ley', { ley: 'BOE-A-2021-4628' }, 'ok', (o) => {
 for (const u of ['/legislatura/', '/indicador/tasa-paro/', '/municipio/zaragoza/', '/territorios/andalucia/', '/leyes/BOE-A-2023-12203/', '/balance/sanchez/', '/empleo/', '/gobierno/elecciones/', '/gobierno/elecciones/autonomicas/', '/gobierno/elecciones/europeas/', '/gobierno/elecciones/municipales/', '/presupuestos/2023/', '/']) await caso('fetch', { id: `https://comovaespana.es${u}` }, 'ok');
 
 // ---------- Herramientas sin probar ----------
+// Las llamadas de ejemplo de la guía (/mcp/guia/herramientas/): cada herramienta tiene una y funciona.
+const EXTERNAS = new Set(lista.filter((t) => t.annotations?.openWorldHint).map((t) => t.name));
+for (const t of nombres) if (!EJEMPLOS[t]) fallos.push(`La herramienta ${t} no tiene llamada de ejemplo en src/lib/mcp-ejemplos.js`);
+for (const [t, args] of Object.entries(EJEMPLOS)) {
+  if (!nombres.includes(t)) { fallos.push(`Ejemplo de una herramienta que no existe: ${t}`); continue; }
+  if (EXTERNAS.has(t)) await directo(t, args, 'ok'); else await caso(t, args, 'ok', null, true);
+}
 for (const t of nombres) if (!probadas.has(t)) fallos.push(`La herramienta ${t} no tiene ninguna prueba`);
 
 // ---------- Enlaces a la web ----------

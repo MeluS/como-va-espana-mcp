@@ -14,7 +14,6 @@ export function gruposMcp(indicadores: number): [string, [string, string][]][] {
     ['ultimos_datos', 'Lo que se ha publicado en los últimos días, con el dato nuevo. Con `territorio`, los datos nuevos de un municipio, provincia o comunidad, como el botón «Avísame de este lugar» de su ficha.'],
     ['informes_de_organismos', 'Cuándo publican sus informes el Banco de España, el BCE, la OCDE, el FMI o la Comisión, los últimos que han salido y el artículo que explica cada uno, con su PDF original y los datos oficiales al lado. El del último día sale también en `resumen_de_espana`, como en la portada.'],
   ]],
-  ['Fuentes LGTBI+', [['fuentes_lgtbi', 'Registros, encuestas, índices, estudios y directorios con tipo, verificación, alcance, límites y cita. Filtra por consulta, tipo, estado o identificador. Una ficha de referencia no ofrece cifras.']]],
   ['Presidentes del Gobierno', [
     ['comparar_presidentes', 'Cómo se movió un indicador con cada presidente, con las mismas reglas para todos.'],
     ['balance_presidente', 'El balance de un mandato: cómo estaba cada indicador al empezar y al acabar.'],
@@ -38,6 +37,7 @@ export function gruposMcp(indicadores: number): [string, [string, string][]][] {
   ]],
   ['Actualidad y dinero público', [
     ['estudios_consumo', 'Estudios y encuestas de consumo de OCU: fichas, ediciones, muestra, método y resultados permitidos para este canal. Con estudio o edicion devuelve observaciones; territorio y entidad seleccionan solo la cobertura publicada. Son fuentes no oficiales con condiciones de uso propias. Las ediciones pendientes de autorización o validación mantienen ficha y enlace sin cifras.'],
+    ['fuentes_lgtbi', 'Registros, encuestas, índices, estudios y directorios con tipo, verificación, alcance, límites y cita. Filtra por consulta, tipo, estado o identificador. Una ficha de referencia no ofrece cifras.'],
     ['titulares_de_prensa', 'Cómo titula cada medio la misma noticia. Solo titulares y enlaces, sin resumir.'],
     ['medios_de_comunicacion', 'Los medios que se siguen y dónde sitúa el CIS a cada uno, del 1 al 10.'],
     ['contratos_y_subvenciones', 'Todo lo adjudicado en los doce últimos meses (importe, contratos menores, ofertas únicas, procedimientos, empresas y órganos que más adjudican), licitaciones recientes, convocatorias de ayudas y mayores beneficiarios.'],
