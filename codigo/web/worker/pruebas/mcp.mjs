@@ -245,6 +245,29 @@ await caso('consultar_territorio', { lugar: 'Teruel', tipo: 'provincia' }, 'ok',
 await caso('consultar_territorio', { lugar: 'Región de Murcia', indicador: 'dependencia-dias-espera' }, 'ok', (o) => assert.ok(o.ultimo_dato?.valor > 50 && /^\d{4}-\d{2}$/.test(o.ultimo_dato?.periodo ?? '') && /IMSERSO/.test(JSON.stringify(o)), `días de espera de la dependencia en Murcia: ${JSON.stringify(o).slice(0, 300)}`));
 // Mapa interactivo (/mapa/): la clasificación de una tasa por provincias enlaza el mismo dato pintado en el mapa; un total (habitantes) no se pinta.
 await caso('comparar_territorios', { indicador: 'tasa-paro', nivel: 'provincias' }, 'ok', (o) => assert.ok(o.mapa?.startsWith('https://comovaespana.es/mapa/?d=tasa-paro&n=prov&t=') && o.mapa.endsWith(encodeURIComponent(o.periodo)), `enlace al mapa: ${o.mapa}`));
+// En el resumen de vivienda, el alquiler de referencia (anuncios, Índice Inmobiliario Fotocasa) va delante del oficial.
+await caso('resumen_de_espana', { seccion: 'vivienda' }, 'ok', (o) => {
+  const ids = o.datos_principales.map((x) => x.id), f = ids.indexOf('alquiler-fotocasa'), of = ids.indexOf('precio-alquiler');
+  assert.ok(f >= 0 && (of < 0 || f < of), `Fotocasa en ${f}, oficial en ${of}: ${ids}`);
+  assert.ok(/Fotocasa/.test(o.datos_principales[f].nombre) && /Fotocasa/.test(o.datos_principales[f].fuente) && /\(\w+ de \d{4}\)$/.test(o.datos_principales[f].ultimo_dato), JSON.stringify(o.datos_principales[f]));
+});
+// Los municipios: la misma clasificación que /clasificacion/ (los de más de 20.000 habitantes, con el último dato), con
+// su periodo, el dato de España, el último de la lista y los extremos entre todos los municipios.
+await caso('comparar_territorios', { indicador: 'renta-media', nivel: 'municipios' }, 'ok', (o) => {
+  assert.equal(o.nivel, 'municipios'); assert.equal(o.ambito, 'Municipios de más de 20.000 habitantes'); assert.match(o.periodo_texto, /^\d{4}$/);
+  assert.ok(o.territorios_con_dato > 300 && o.clasificacion.length === 20 && o.clasificacion[0].puesto === 1 && o.clasificacion[0].provincia, JSON.stringify(o.clasificacion[0]));
+  assert.ok(o.clasificacion.every((x, i, a) => !i || x.valor <= a[i - 1].valor), 'no va de mayor a menor');
+  assert.ok(o.el_ultimo.puesto >= o.territorios_con_dato - 5 && o.el_ultimo.valor <= o.clasificacion.at(-1).valor, JSON.stringify(o.el_ultimo));
+  assert.ok(o.espana?.referencia && /€ al año$/.test(o.espana.texto) && /€ al año$/.test(o.clasificacion[0].texto));
+  const t = o.entre_todos_los_municipios; assert.ok(t.municipios_con_dato > 7000 && t.los_primeros.length === 10 && t.los_ultimos.length === 10 && t.los_ultimos[0].puesto === t.municipios_con_dato && t.los_primeros[0].valor >= o.clasificacion[0].valor);
+  assert.equal(o.enlace, 'https://comovaespana.es/clasificacion/municipios-mas-ricos/'); assert.match(o.como_citar, /^Los municipios más ricos de España \(\d{4}\)\. Fuente: /);
+});
+await caso('comparar_territorios', { indicador: 'poblacion', nivel: 'municipios', orden: 'menor_a_mayor', limite: 3 }, 'ok', (o) => assert.ok(o.clasificacion.length === 3 && o.clasificacion[0].valor >= 20000 && o.clasificacion[0].valor <= o.clasificacion[2].valor && !o.espana && o.el_ultimo.nombre === 'Madrid', JSON.stringify(o).slice(0, 400)));
+// El paro se ordena por parados por cada 100 habitantes, y lo dice; el alquiler oficial avisa de que la referencia son los anuncios.
+await caso('comparar_territorios', { indicador: 'paro-registrado', nivel: 'municipios', limite: 2 }, 'ok', (o) => assert.ok(o.indicador.nombre === 'Paro registrado por cada 100 habitantes' && o.indicador.unidad === 'parados por cada 100 habitantes' && /parados por cada 100 habitantes$/.test(o.clasificacion[0].texto) && /cálculo propio/.test(o.como_se_mide), JSON.stringify(o).slice(0, 400)));
+await caso('comparar_territorios', { indicador: 'alquiler-medio', nivel: 'municipios', limite: 2 }, 'ok', (o) => assert.ok(/Fotocasa e idealista/.test(o.aviso_alquiler) && /alquiler_anunciado/.test(o.aviso_alquiler), JSON.stringify(o).slice(0, 300)));
+await caso('comparar_territorios', { indicador: 'deuda-pib', nivel: 'municipios' }, 'aviso', (o) => assert.ok(/no tiene clasificación de municipios/.test(JSON.stringify(o)) && JSON.stringify(o).includes('municipios-mas-ricos') === false && JSON.stringify(o).includes('renta-media'), JSON.stringify(o).slice(0, 300)));
+await caso('comparar_territorios', { indicador: 'renta-media', nivel: 'municipios', periodo: '2019' }, 'aviso', (o) => assert.ok(/solo con el último dato/.test(JSON.stringify(o)), JSON.stringify(o).slice(0, 300)));
 await caso('comparar_territorios', { indicador: 'poblacion', nivel: 'comunidades' }, 'ok', (o) => assert.ok(!o.mapa, `un total no se pinta en el mapa: ${o.mapa}`));
 await caso('comparar_territorios', { indicador: 'tasa-paro', nivel: 'paises_ue' }, 'ok', (o) => assert.ok(!o.mapa, `el mapa no tiene países: ${o.mapa}`));
 await caso('comparar_territorios', { indicador: 'dependencia-lista-espera-pct', nivel: 'comunidades' }, 'ok', (o) => assert.ok(JSON.stringify(o).includes('Melilla'), `lista de espera de la dependencia por comunidad: ${JSON.stringify(o).slice(0, 300)}`));

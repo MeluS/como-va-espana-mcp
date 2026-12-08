@@ -1139,7 +1139,51 @@ async function consultarTerritorio(ctx, args) {
 
 const NIVEL_CLAS = { comunidades: 'ccaa', provincias: 'prov', paises_ue: 'paises' };
 
+/**
+ * Los municipios: la misma clasificación que la página /clasificacion/ de la web. La lista es la de los municipios de más
+ * de 20.000 habitantes; entre todos mandan los pueblos pequeños, y de esos se dan aparte los primeros y los últimos.
+ */
+async function compararMunicipios(ctx, args) {
+  const I = await cargar(ctx, '/mcp-datos/clasificacion-municipios/indice.json');
+  if (!I?.ids) throw new Aviso('No se han podido leer las clasificaciones de municipios.');
+  let { ix, x, entendido } = await indicadorDe(ctx, args.indicador);
+  if (!I.ids[x.id] && !ix.porId.has(String(args.indicador).trim().toLowerCase())) {
+    const otra = buscar(ix, args.indicador).lista.slice(0, 8).find((o) => I.ids[o.id]);
+    if (otra) { x = otra; entendido = { texto: `«${args.indicador}» se ha entendido como el indicador «${x.n}» (${x.id}), que es el que tiene clasificación de municipios.` }; }
+  }
+  const disponibles = { clasificaciones_de_municipios: Object.entries(I.ids).map(([id, titulo]) => ({ indicador: id, titulo })) };
+  const C = I.ids[x.id] ? await cargar(ctx, `/mcp-datos/clasificacion-municipios/${x.id}.json`) : null;
+  if (!C?.grandes?.length) throw new Aviso(`«${x.n}» no tiene clasificación de municipios.`, disponibles);
+  if (args.periodo && args.periodo !== C.t) throw new Aviso(`La clasificación de municipios se da solo con el último dato (${C.periodo}). Para otro año, \`consultar_territorio\` con \`indicador\` da la serie de cada municipio.`);
+  const asc = args.orden === 'menor_a_mayor';
+  const puestos = (lista) => { let puesto = 0, contados = 0, anterior; return lista.map(([, nombre, provincia, valor, texto]) => { contados++; if (valor !== anterior) puesto = contados; anterior = valor; return { puesto, nombre, ...(provincia && provincia !== nombre ? { provincia } : {}), valor, texto }; }); };
+  const todas = puestos(asc ? C.grandes.slice().reverse() : C.grandes);
+  const clasificacion = todas.slice(0, args.limite ?? 20);
+  const alquiler = x.id === 'alquiler-medio' || x.id === 'alquiler-m2';
+  const enlace = `${SITE}/clasificacion/${C.slug}/`;
+  const fuente = fuenteDe(x, 'muni');
+  return {
+    indicador: { id: x.id, nombre: C.nombre, unidad: C.unidad ?? x.u }, ...(entendido ? { aviso: entendido } : {}),
+    nivel: 'municipios', ambito: `Municipios de más de ${n(C.umbral)} habitantes`, que_se_ordena: C.que,
+    periodo: C.t, periodo_texto: C.periodo, ...(C.estado ? { estado: C.estado } : {}), orden: asc ? 'de menor a mayor' : 'de mayor a menor',
+    territorios_con_dato: todas.length, clasificacion,
+    // El último de la lista entera, para decir los dos extremos sin pedirla completa.
+    ...(clasificacion.length < todas.length ? { el_ultimo: todas.at(-1) } : {}),
+    ...(clasificacion.length < todas.length ? { nota: `Se muestran ${clasificacion.length} de los ${todas.length} municipios de más de ${n(C.umbral)} habitantes con dato. Con \`limite\` se piden hasta 60; la lista entera está en \`enlace\`.` } : {}),
+    ...(C.es != null ? { espana: { referencia: true, nombre: 'España', valor: C.es, texto: C.es_texto } } : {}),
+    entre_todos_los_municipios: {
+      municipios_con_dato: C.total, los_primeros: puestos(C.primeros.slice(0, 10)), los_ultimos: puestos(C.ultimos.slice(0, 10)).map(({ puesto, ...f }) => ({ puesto: C.total - puesto + 1, ...f })),
+      nota: 'Entre todos los municipios con dato, los extremos suelen ser pueblos muy pequeños, donde unas pocas personas mueven mucho la cifra. `los_ultimos` va del último hacia arriba.',
+    },
+    ...(C.nota ? { como_se_mide: C.nota } : {}),
+    ...(alquiler ? { aviso_alquiler: 'Es el alquiler de los contratos declarados a Hacienda (dato oficial, SERPAVI), que sale con unos dos años de retraso. La referencia del precio de hoy es el de los anuncios (Índice Inmobiliario Fotocasa e idealista): `consultar_territorio` lo da en `alquiler_anunciado`, y la página de `enlace` pone primero esa lista.' } : {}),
+    fuente, mejor_si: x.b === 'up' ? 'sube' : x.b === 'down' ? 'baja' : 'ni una cosa ni otra (indicador neutral)',
+    enlace, como_citar: `${C.titulo} (${C.periodo}). Fuente: ${fuenteCita(x, fuente.nombre)}, ${VIA} (${enlace}).`, licencia: licenciaDato(x),
+  };
+}
+
 async function compararTerritorios(ctx, args) {
+  if (args.nivel === 'municipios') return compararMunicipios(ctx, args);
   let { ix, x, entendido } = await indicadorDe(ctx, args.indicador);
   // «PIB por habitante» tiene una ficha frente a la UE y otra por comunidades: se elige la que tiene el nivel pedido.
   const bit = NIVELES.find(([, nombre]) => nombre === args.nivel)?.[0] ?? 0;
@@ -1548,14 +1592,14 @@ export const INDICADORES = [
   },
   {
     nombre: 'comparar_territorios',
-    titulo: 'Clasificación por comunidades, provincias o países de la UE',
-    descripcion: 'Ordena las comunidades autónomas, las provincias o los 27 países de la UE según un indicador, con su último dato. Con comunidades o provincias, `mapa` enlaza ese mismo dato pintado en el mapa interactivo de la web, para que el usuario lo vea y se mueva por él. Úsalo para «¿qué comunidad tiene más paro?», «provincias con la vivienda más cara» o «¿qué puesto ocupa España en la UE en deuda pública?».',
+    titulo: 'Clasificación por comunidades, provincias, municipios o países de la UE',
+    descripcion: 'Ordena las comunidades autónomas, las provincias, los municipios o los 27 países de la UE según un indicador, con su último dato. Con comunidades o provincias, `mapa` enlaza ese mismo dato pintado en el mapa interactivo de la web, para que el usuario lo vea y se mueva por él. Con `municipios`, la lista es la de los de más de 20.000 habitantes (población, renta, paro, vivienda, criminalidad, cuentas del ayuntamiento y otras 25 cifras) y `entre_todos_los_municipios` da los primeros y los últimos de los 8.100. Úsalo para «¿qué comunidad tiene más paro?», «provincias con la vivienda más cara», «municipios más ricos» o «¿qué puesto ocupa España en la UE en deuda pública?».',
     entrada: z.object({
       indicador: texto().describe(INDICADOR),
       periodo: texto(10).optional().describe('Corte exacto de la clasificación, por ejemplo 2026-11, 2025-Q2 o 2024. Si falta, se indica sin sustituir el periodo.'),
-      nivel: z.enum(['comunidades', 'provincias', 'paises_ue']).describe('Qué se compara: comunidades autónomas, provincias o países de la Unión Europea.'),
+      nivel: z.enum(['comunidades', 'provincias', 'municipios', 'paises_ue']).describe('Qué se compara: comunidades autónomas, provincias, municipios (los de más de 20.000 habitantes, con el último dato) o países de la Unión Europea.'),
       orden: z.enum(['mayor_a_menor', 'menor_a_mayor']).optional().describe('De mayor a menor por defecto.'),
-      limite: z.coerce.number().int().min(1).max(60).optional().describe('Cuántos territorios mostrar como máximo (todos por defecto). Al poner un límite, la referencia nacional se da aparte.'),
+      limite: z.coerce.number().int().min(1).max(60).optional().describe('Cuántos territorios mostrar como máximo (todos por defecto; 20 en los municipios). Al poner un límite, la referencia nacional se da aparte.'),
     }),
     salida: SALIDA_COMPARAR,
     hacer: compararTerritorios,

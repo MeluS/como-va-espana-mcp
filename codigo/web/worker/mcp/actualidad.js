@@ -51,10 +51,14 @@ async function resumen(ctx, args) {
     if (!s) throw new Aviso(`No hay ninguna sección «${args.seccion}».`, { secciones: P.secciones.map((x) => ({ id: x.id, nombre: x.nombre })) });
     const enlace = `${SITE}/${s.id}/`;
     const todos = ix.lista.filter((x) => x.s === s.id);
+    // En vivienda, el alquiler de referencia es el de los anuncios (Índice Inmobiliario Fotocasa): va delante del oficial.
+    const FOTOCASA = 'alquiler-fotocasa';
+    const principales = s.id === 'vivienda' && !s.principales.includes(FOTOCASA) && ix.porId.has(FOTOCASA)
+      ? (s.principales.includes('precio-alquiler') ? s.principales.flatMap((id) => (id === 'precio-alquiler' ? [FOTOCASA, id] : [id])) : [s.principales[0], FOTOCASA, ...s.principales.slice(1)]) : s.principales;
     return sinVacios({
       seccion: s.nombre, de_que_va: s.de_que_va,
       resumen: s.resumen, nota_del_resumen: s.resumen ? (s.resumen_automatico ? 'Resumen calculado directamente con las observaciones de las series.' : NOTA_IA) : null,
-      datos_principales: datos(s.principales),
+      datos_principales: datos(principales),
       indicadores_de_la_seccion: todos.length || null,
       como_seguir: s.especial ? `Los datos de esta sección se consultan con \`${HERRAMIENTA_DE[s.id]}\`.` : '`buscar_indicadores` con `seccion` lista todos sus indicadores; `consultar_indicador` da la serie de cada uno.',
       datos_actualizados: ix.actualizado, enlace,

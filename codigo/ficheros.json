@@ -1,6 +1,6 @@
 {
   "que_es": "Copia del código del servidor MCP de ¿Cómo va España? (https://comovaespana.es/mcp), hecha sola desde el repositorio de la web.",
-  "ficheros": 133,
+  "ficheros": 138,
   "paquetes_npm": {
     "@modelcontextprotocol/server": "2.4.0",
     "astro": "^7.4.13",
@@ -38,6 +38,8 @@
     "web/src/lib/calculadoras.ts",
     "web/src/lib/calendario.ts",
     "web/src/lib/chart.ts",
+    "web/src/lib/clasificaciones-datos.ts",
+    "web/src/lib/clasificaciones.ts",
     "web/src/lib/comercio.ts",
     "web/src/lib/compare-chart.ts",
     "web/src/lib/compare.ts",
@@ -65,6 +67,7 @@
     "web/src/lib/inflacion.ts",
     "web/src/lib/informes.ts",
     "web/src/lib/instante.ts",
+    "web/src/lib/lastmod.mjs",
     "web/src/lib/legislatura.ts",
     "web/src/lib/leyes.ts",
     "web/src/lib/lgtbi.js",
@@ -108,6 +111,8 @@
     "web/src/pages/mcp-datos/[...ruta].ts",
     "web/src/pages/mcp-datos/balance/[id].json.ts",
     "web/src/pages/mcp-datos/calendario.json.ts",
+    "web/src/pages/mcp-datos/clasificacion-municipios/[id].json.ts",
+    "web/src/pages/mcp-datos/clasificacion-municipios/indice.json.ts",
     "web/src/pages/mcp-datos/clasificacion/[id].json.ts",
     "web/src/pages/mcp-datos/comparar.json.ts",
     "web/src/pages/mcp-datos/indice.json.ts",

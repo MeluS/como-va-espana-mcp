@@ -167,7 +167,7 @@ const PAGINAS = {
   'municipio': ['consultar_territorio', { lugar: 'Getafe' }, 'datos'],
   'mapas': ['comparar_territorios', { indicador: 'tasa-paro', nivel: 'provincias' }, null],
   'mapa': ['comparar_territorios', { indicador: 'tasa-paro', nivel: 'provincias' }, 'mapa'],
-  'clasificacion': ['comparar_territorios', { indicador: 'tasa-paro', nivel: 'provincias' }, null],
+  'clasificacion': ['comparar_territorios', { indicador: 'renta-media', nivel: 'municipios' }, 'entre_todos_los_municipios'],
   'comparar': ['comparar_territorios', { indicador: 'renta-media', nivel: 'comunidades' }, null],
   'europa': ['comparar_territorios', { indicador: 'tasa-paro', nivel: 'paises_ue' }, null],
   'mundo': ['datos_a_fondo', { tema: 'espana_en_el_mundo' }, null],
