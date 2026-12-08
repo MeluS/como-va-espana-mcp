@@ -47,10 +47,12 @@ El servidor MCP da todo eso a tu asistente. En lugar de contestar de memoria, co
 - **La fuente, siempre.** Cada respuesta lleva el organismo oficial (`fuente`), el enlace a la página del dato (`enlace`) y una frase lista para citar (`como_citar`).
 - **El periodo junto a la cifra.** El campo `texto` lleva el periodo entre paréntesis y `antiguedad` avisa si el último dato es de un año anterior.
 - **Comprobable en el origen.** `fuente.codigo_serie` da el código exacto de la serie en el organismo (serie del INE, conjunto de Eurostat con sus filtros, serie del Banco de España o del BCE) y su dirección. `ultimo_dato.estado` dice si la fuente lo da como provisional, avance o definitivo.
+- **Las cifras como las da la fuente.** Con sus mismos decimales y, cuando la fuente pide más que la cita (CNMC, Red Eléctrica), sus condiciones en `licencia_fuente`.
+- **Revisado cada noche.** Antes de publicar, cada serie se compara con la ya publicada y las cifras clave con las de un segundo organismo oficial ([estado de los datos](https://comovaespana.es/estado/)).
 - **Historial de revisiones.** Con `publicado_el`, la serie tal como estaba publicada un día concreto.
 - **Con gráfica.** En los programas que admiten MCP Apps la serie se dibuja dentro del chat; en los demás llega la dirección de la imagen PNG (y la imagen misma con `imagen: true`).
 - **Sin opinión.** Las mismas reglas para todos los gobiernos. Los titulares de prensa van en herramientas aparte y nunca se mezclan con los datos.
-- **Solo lectura y privado.** No pide cuenta, no guarda quién pregunta ni qué pregunta, y no puede cambiar nada.
+- **Solo lectura y privado.** No pide cuenta, no guarda tu dirección IP, ni tus preguntas ni las respuestas, y no puede cambiar nada. Su código es abierto, con licencia MIT, en [`codigo/`](codigo/LEEME.md), y se copia solo desde la web en cada cambio.
 
 <p align="center">
   <img src="https://comovaespana.es/grafica/tasa-paro.png" width="560" alt="Gráfica de la tasa de paro que devuelve consultar_indicador (se actualiza sola)">
@@ -778,8 +780,8 @@ Hay más configuraciones listas para copiar (Windsurf, Gemini CLI, Codex, prueba
 | `resumen_de_espana` | Las cifras principales de España (o de una sección) con su último dato, su cambio en un año y lo último publicado. El punto de partida para «¿cómo va España?». |
 | `buscar_indicadores` | Busca entre los indicadores y devuelve su identificador, último dato, fuente y a qué niveles existe (comunidad, provincia, municipio, UE). |
 | `consultar_indicador` | Último dato, serie histórica, máximo y mínimo, récords sin causas, media de la UE, código de la serie de origen, estado provisional o definitivo, revisiones y gráfica. |
-| `consultar_territorio` | La ficha de cualquier municipio, provincia o comunidad, con el dato de España al lado; en los municipios también las cuentas del ayuntamiento y si es zona tensionada. |
-| `comparar_territorios` | Clasificación de comunidades, provincias o los 27 países de la UE según un indicador. |
+| `consultar_territorio` | La ficha de cualquier municipio, provincia o comunidad, con el dato de España al lado; en los municipios también por encima de qué parte de los municipios de España queda cada dato, las cuentas del ayuntamiento, si es zona tensionada y el alquiler anunciado según Fotocasa e idealista, con lo que cuesta al mes un piso de 80 m². |
+| `comparar_territorios` | Clasificación de comunidades, provincias o los 27 países de la UE según un indicador, con el mapa de ese dato. |
 | `proximas_publicaciones` | Qué datos oficiales salen en los próximos días y a qué hora (INE, Banco de España, SEPE, Seguridad Social). |
 | `ultimos_datos` | Lo publicado en los últimos días; con `territorio`, los datos nuevos de un lugar. |
 | `informes_de_organismos` | Calendario y últimos informes del Banco de España, BCE, OCDE, FMI, Comisión Europea, AIReF, CNMC y Funcas, explicados y con los datos oficiales al lado. |
@@ -840,7 +842,7 @@ Hay más configuraciones listas para copiar (Windsurf, Gemini CLI, Codex, prueba
 | `medios_de_comunicacion` | Los medios y la orientación que les atribuye el público según el estudio 3511 del CIS (de 1 a 10). |
 | `contratos_y_subvenciones` | Licitaciones, adjudicatarios, convocatorias de ayudas y mayores beneficiarios. |
 | `datos_a_fondo` | Los apartados propios de la web: piramide de poblacion, nacidos en el extranjero, ejecucion de la inversion, propiedad del alquiler, viviendas sin residentes, inquilinos por nacionalidad, espana en el mundo, previsiones del fmi, generacion electrica, inflacion por hogar, mapa de la inflacion, lo que se lleva el alquiler, coste de vida, embalses, precios de los alimentos, consumo de alimentos, zonas tensionadas, comercio exterior, telecomunicaciones. |
-| `calculadoras` | Cuánto ha subido la vida, sueldo frente a precios, cuota de la hipoteca y años de sueldo para un piso. |
+| `calculadoras` | El sueldo neto de un bruto anual (IRPF y cotización de 2026), cuánto ha subido la vida, sueldo frente a precios, cuota de la hipoteca y años de sueldo para un piso. |
 | `calcular_tu_inflacion` | La inflación de un hogar con su propia cesta, por provincia o comunidad. |
 | `parametros_oficiales` | Salario mínimo, IPREM, IRAV, IRPH, interés legal, pensiones, IVA, butano y gas, con la norma y el enlace al BOE. |
 | `historias` | Historias con datos cruzados: dos datos frente a frente en las ciudades de más de 50.000 habitantes, sin decir por qué pasa. |

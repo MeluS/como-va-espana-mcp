@@ -49,10 +49,12 @@ The MCP server gives all of that to your assistant. Instead of answering from me
 - **Always the source.** Every answer carries the official body (`fuente`), the link to the figure's page (`enlace`) and a ready-made citation (`como_citar`).
 - **The period next to the figure.** The `texto` field carries the period in brackets, and `antiguedad` warns when the latest figure is from a previous year.
 - **Checkable at the origin.** `fuente.codigo_serie` gives the exact series code at the source (INE series, Eurostat dataset with its filters, Bank of Spain or ECB series) and its address. `ultimo_dato.estado` says whether the source gives it as provisional, flash or final.
+- **Figures as the source gives them.** With the same decimals and, when the source asks for more than attribution (CNMC, Red Eléctrica), its terms in `licencia_fuente`.
+- **Checked every night.** Before publishing, each series is compared with the one already published, and key figures with those of a second official body ([data status](https://comovaespana.es/estado/)).
 - **Revision history.** With `publicado_el`, the series as it was published on a given day.
 - **With charts.** In clients that support MCP Apps the series is drawn inside the chat; elsewhere you get the PNG image's address (and the image itself with `imagen: true`).
 - **No opinion.** The same rules for every government. Press headlines live in separate tools and are never mixed with the data.
-- **Read-only and private.** No account needed, it does not store who asks or what they ask, and it cannot change anything.
+- **Read-only and private.** No account needed, it does not store your IP address, your questions or the answers, and it cannot change anything. Its code is open, under the MIT licence, in [`codigo/`](codigo/LEEME.md), copied automatically from the website on every change.
 
 <p align="center">
   <img src="https://comovaespana.es/grafica/tasa-paro.png" width="560" alt="Unemployment rate chart returned by consultar_indicador (updates itself)">
@@ -780,8 +782,8 @@ There are more ready-to-copy configurations (Windsurf, Gemini CLI, Codex, a `cur
 | `resumen_de_espana` | Spain's headline figures (or one section's), with the latest value, its change over a year and what was just published. The starting point for "how is Spain doing?". |
 | `buscar_indicadores` | Searches the indicators and returns their id, latest value, source and the levels they exist at (region, province, municipality, EU). |
 | `consultar_indicador` | Latest value, full series, highs and lows, records (without causes), EU average, source series code, provisional or final status, revisions and chart. |
-| `consultar_territorio` | The profile of any municipality, province or region, with Spain's figure alongside; for municipalities, also the town hall's accounts and whether it is a stressed housing area. |
-| `comparar_territorios` | Ranking of regions, provinces or the 27 EU countries by an indicator. |
+| `consultar_territorio` | The profile of any municipality, province or region, with Spain's figure alongside; for municipalities, also where each figure ranks among Spain's municipalities, the town hall's accounts, whether it is a stressed housing area and advertised rent according to Fotocasa and idealista, with the monthly cost of an 80 m² flat. |
+| `comparar_territorios` | Ranking of regions, provinces or the 27 EU countries by an indicator, with the map of that figure. |
 | `proximas_publicaciones` | Which official figures come out in the next few days and at what time (INE, Bank of Spain, SEPE, Social Security). |
 | `ultimos_datos` | What was published in the last few days; with `territorio`, the new figures for a place. |
 | `informes_de_organismos` | Calendar and latest reports from the Bank of Spain, ECB, OECD, IMF, European Commission, AIReF, CNMC and Funcas, explained and with the official data alongside. |
@@ -842,7 +844,7 @@ There are more ready-to-copy configurations (Windsurf, Gemini CLI, Codex, a `cur
 | `medios_de_comunicacion` | The media and the orientation the public attributes to them according to CIS study 3511 (from 1 to 10). |
 | `contratos_y_subvenciones` | Tenders, contractors, grant calls and largest beneficiaries. |
 | `datos_a_fondo` | The website's in-depth sections: piramide de poblacion, nacidos en el extranjero, ejecucion de la inversion, propiedad del alquiler, viviendas sin residentes, inquilinos por nacionalidad, espana en el mundo, previsiones del fmi, generacion electrica, inflacion por hogar, mapa de la inflacion, lo que se lleva el alquiler, coste de vida, embalses, precios de los alimentos, consumo de alimentos, zonas tensionadas, comercio exterior, telecomunicaciones. |
-| `calculadoras` | How much prices have risen, wages against prices, mortgage payment and years of salary to buy a flat. |
+| `calculadoras` | Net salary from a gross annual salary (2026 income tax and contributions), how much prices have risen, wages against prices, mortgage payment and years of salary to buy a flat. |
 | `calcular_tu_inflacion` | A household's inflation with its own basket, by province or region. |
 | `parametros_oficiales` | Minimum wage, IPREM, IRAV, IRPH, legal interest rate, pensions, VAT, butane and gas, with the regulation and the BOE link. |
 | `historias` | Stories with crossed data: two figures side by side in cities of over 50,000 inhabitants, without saying why it happens. |
