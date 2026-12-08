@@ -1,0 +1,44 @@
+// Lo que necesita el buscador para entender una pregunta: los indicadores en corto y los nombres de lugar.
+// Lo usan /preguntas.json (el buscador de la web) y los ficheros de apoyo del servidor MCP (lib/mcp-data.ts).
+import { loadCatalog, HIDDEN, PROVINCIAS } from './data';
+import { CCAA, territoryHref, territories } from './territories';
+import { loadMunicipios } from './municipios-data';
+import { hasPage, slugOf } from './municipios';
+import { countryList } from './compare';
+import { balancePresidents, shortName } from './balance';
+import { fuenteDelLugar } from './serie-origen';
+import type { AskIndex, AskInd } from './preguntas';
+
+// Indicadores que ya son una variación anual: su valor dice cuánto sube o baja, no hay que comparar dos fechas.
+const VAR = new Set(['precio-vivienda', 'precio-alquiler', 'pib-variacion-anual', 'comercio-minorista', 'pib-consumo-hogares', 'pib-consumo-publico', 'pib-inversion', 'pib-exportaciones', 'pib-importaciones', 'productividad-hora-variacion', 'produccion-industrial']);
+export const isVar = (id: string) => VAR.has(id) || id.startsWith('ipc-') || id.startsWith('cesta-');
+
+let cache: AskIndex | null = null;
+export function askIndex(): AskIndex {
+  if (cache) return cache;
+  const cat = loadCatalog();
+  const ind: AskIndex['ind'] = {};
+  const fuentesTerritoriales: NonNullable<AskIndex['fuentesTerritoriales']> = {};
+  const cortesTerritoriales: NonNullable<AskIndex['cortesTerritoriales']> = {};
+  for (const i of cat) {
+    const row: AskInd = [i.name, i.unit, i.decimals ?? 1, (i.has_ccaa ? 1 : 0) | (i.has_prov ? 2 : 0) | (i.has_muni ? 4 : 0), isVar(i.id) ? 'v' : 'n', i.delta ?? (i.unit.startsWith('%') ? 'pp' : 'pct'), i.source, i.better ?? 'neutral'];
+    if (i.moment) row.push(i.moment === 'curso' ? 2 : 1);
+    ind[i.id] = row;
+    for (const nivel of ['ccaa', 'prov', 'muni'] as const) {
+      const ref = i.series_regions?.[nivel];
+      const fuente = fuenteDelLugar(i, nivel);
+      if (ref?.latest_scope) (cortesTerritoriales[i.id] ??= {})[nivel] = ref.latest_scope;
+      if (fuente !== i.source) (fuentesTerritoriales[i.id] ??= {})[nivel] = fuente;
+    }
+  }
+  const provCcaa = new Map(territories().filter((t) => t.level === 'ccaa').flatMap((t) => t.provs.map((p) => [p, t.code] as const)));
+  const mu = loadMunicipios();
+  return (cache = {
+    ind, fuentesTerritoriales, cortesTerritoriales,
+    ccaa: Object.entries(CCAA).map(([code, name]) => [code, name, territoryHref('ccaa', code)!]),
+    prov: Object.entries(PROVINCIAS).map(([code, name]) => [code, name, territoryHref('prov', code)!, provCcaa.get(code) ?? '']),
+    muni: mu.rows.slice().sort((a, b) => (b[2] ?? 0) - (a[2] ?? 0)).map((r) => [r[0], r[1], !hasPage(r) ? 0 : mu.meta.dup.includes(slugOf(r[1])) ? 2 : 1]),
+    pais: countryList(cat).map((c) => [c.name, c.href]),
+    pres: HIDDEN.has('balance') ? [] : balancePresidents().map((p) => [shortName(p.key), `/balance/${p.key}/`, `¿Qué España ${p.end ? 'dejó' : 'deja'} ${shortName(p.key)}?`]),
+  });
+}

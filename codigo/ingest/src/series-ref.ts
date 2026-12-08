@@ -1,0 +1,277 @@
+// Código exacto de cada serie en su fuente oficial, para que cualquiera pueda comprobar el dato en el origen.
+// Se deduce de la definición de descarga (`fetch`) de cada indicador, sin pedir nada a la red.
+import { readFileSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import type { Fetch, IndicatorDef, RegionFetch } from "./types.ts";
+
+const DATA = resolve(process.env.DATA_DIR ?? join(dirname(fileURLToPath(import.meta.url)), "../../data"));
+
+/** Una serie de origen: organismo, código tal como lo usa el organismo, qué es y dónde se consulta. */
+export interface SeriesRef {
+  /** Organismo que publica la serie. */
+  org: string;
+  /** Código de la serie o del conjunto de datos en la fuente (con sus filtros, si los hay). */
+  code: string;
+  /** Qué parte del dato es esta serie, cuando el indicador se calcula con varias. */
+  role?: string;
+  /** Alcance del último dato cuando el desglose solo ofrece una edición específica. */
+  latest_scope?: string;
+  /** Dirección donde se descarga exactamente esa serie. */
+  url?: string;
+}
+
+/** Quién marca cada dato como provisional, avance o definitivo: el INE en todos sus datos, y Eurostat y el BCE con su marca de estado. */
+export type StatusFrom = "INE" | "Eurostat" | "BCE" | null;
+
+const EUROSTAT_API = "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data";
+const CGPJ = "https://www.poderjudicial.es/stfls/ESTADISTICA/FICHEROS/3002 Series estadisticas";
+const MIR = "https://estadisticasdecriminalidad.ses.mir.es/sec/jaxiPx/files/_px/es/csv_bdsc";
+
+/** Lo que lee cada script de `ingest/scripts` para las series que no se descargan cada noche desde una API con códigos. */
+const SCRIPT: Record<string, Omit<SeriesRef, "role">> = {
+  "scripts/criminalidad.py": { org: "Ministerio del Interior", code: "Balance de Criminalidad trimestral (infracciones penales conocidas; últimos 12 meses entre población del INE)", url: "https://estadisticasdecriminalidad.ses.mir.es/publico/portalestadistico/balances.html" },
+  "scripts/fotocasa_alquiler.py": { org: "Fotocasa", code: "Índice Inmobiliario Fotocasa, nota de prensa mensual del alquiler (precio medio anunciado, €/m² al mes; tablas de España, comunidades, provincias y capitales)", url: "https://www.fotocasa.es/es/maps/" },
+  "scripts/idealista_alquiler.py": { org: "idealista", code: "Informe de precios del alquiler de idealista (precio medio anunciado, €/m² al mes), consultado a mano", url: "https://www.idealista.com/sala-de-prensa/informes-precio-vivienda/alquiler/" },
+  "scripts/serpavi.py": { org: "Ministerio de Vivienda y Agenda Urbana", code: "SERPAVI, base de datos del Sistema Estatal de Índices de Alquiler de Vivienda (vivienda colectiva, mediana)", url: "https://serpavi.mivau.gob.es/" },
+  "scripts/carburantes.py": { org: "MITECO", code: "ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres (media simple de las estaciones)", url: "https://energia.serviciosmin.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/" },
+  "scripts/recetas_sns.py": { org: "Ministerio de Sanidad", code: "Facturación de receta médica del SNS, datos mensuales por comunidad (CCAA e INGESA)", url: "https://www.sanidad.gob.es/areas/farmacia/consumoMedicamentos/facturacionRecetas/home.htm" },
+  "scripts/gasto_sanitario.py": { org: "Ministerio de Sanidad", code: "EGSP, egspGastoReal..xls, Anexo I.1 (% del PIB) y Anexo I.2 (euros por habitante), sector comunidades autónomas", url: "https://www.sanidad.gob.es/estadEstudios/estadisticas/inforRecopilaciones/gastoSanitario2005/home.htm" },
+  "scripts/momo.py": { org: "Instituto de Salud Carlos III", code: "MoMo, momo.csv (todos los sexos y edades: defunciones observadas, esperadas y atribuibles a la temperatura)", url: "https://momo.isciii.es/public/momo/data" },
+  "scripts/transacciones_vivienda.py": { org: "Ministerio de Vivienda y Agenda Urbana", code: "Boletín estadístico, tablas 34010110 (España, comunidades y provincias) y 34010210 (municipios)", url: "https://boletinestadistico.transportes.gob.es/2?orden=34000000" },
+  "scripts/metcap.py": { org: "Autoridad Independiente de Responsabilidad Fiscal (AIReF)", code: "METCAP, comparador interactivo, hoja «PIB trim CCAA», tasas interanuales", url: "https://www.airef.es/es/datalab/estimacion-pib-trimestral-por-ccaa/" },
+  "scripts/valor_tasado.py": { org: "Ministerio de Vivienda y Agenda Urbana", code: "Boletín estadístico, tablas 35101000 (España, comunidades y provincias) y 35103500 (municipios de más de 25.000 habitantes)", url: "https://boletinestadistico.transportes.gob.es/2?orden=35000000" },
+  "scripts/cultura_deporte.py": { org: "Ministerio de Cultura y Ministerio de Educación, Formación Profesional y Deportes", code: "Tabla PC-Axis de cada indicador: cine T2001006, libros T1602001 y museos T11P1010 (CULTURAbase); gasto en cultura de las comunidades T301005 (valores medios por habitante); licencias federadas federado_01 (DEPORTEbase)", url: "https://estadisticas.cultura.gob.es/CulturaDynPx/culturabase/index.htm" },
+  "scripts/carburantes_consumo.py": { org: "CORES", code: "consumos-pp-ccaa-provincias.xlsx, hoja «Consumos» (toneladas): gasolinas 95, 97 y 98, y gasóleo A, por comunidad y provincia", url: "https://www.cores.es/sites/default/files/archivos/estadisticas/consumos-pp-ccaa-provincias.xlsx" },
+  "scripts/agricultura_mapa.py": { org: "Ministerio de Agricultura, Pesca y Alimentación", code: "Estadísticas agrarias: Cuentas Económicas de la Agricultura, Encuesta de Precios de la Tierra y Encuestas Ganaderas", url: "https://www.mapa.gob.es/es/estadistica/temas/estadisticas-agrarias/" },
+  "scripts/puntos_recarga.py": { org: "Ministerio para la Transición Ecológica (registro de puntos de recarga) en el Punto de Acceso Nacional de la DGT", code: "electrolineras.xml (DATEX II, EnergyInfrastructureTablePublication): puntos (refillPoint) de cada estación por provincia; rápidos, los de 50 kW o más", url: "https://nap.dgt.es/datex2/v3/miterd/EnergyInfrastructureTablePublication/electrolineras.xml" },
+  "scripts/autoconsumo.py": { org: "Ministerio para la Transición Ecológica", code: "Estadística anual de autoconsumo y almacenamiento energético (operación 23106), hoja «Autoconsumo», tabla «PV <año>»: potencia acumulada (MW) por comunidad y energía neta (GWh) de España", url: "https://www.miteco.gob.es/es/energia/estrategia-normativa/balances/publicaciones/estadistica-de-autoconsumo-y-almacenamiento-energetico-anual.html" },
+  "scripts/gas_crudo_cores.py": { org: "CORES", code: "consumos-gas.xlsx (hoja «Consumo por mercados», GWh), importaciones-gas.xlsx (hoja «Todos», GWh) e importaciones-crudo.xlsx (hoja «Todos», miles de toneladas)", url: "https://www.cores.es/es/estadisticas" },
+  "scripts/educacion_graduacion.py": { org: "Ministerio de Educación, Formación Profesional y Deportes", code: "EDUCAbase: no-universitaria/alumnado/resultados/<curso>-rd/resumen/l0/resumen_02 (tasa bruta de graduación, ambos sexos)", url: "https://estadisticas.educacion.gob.es/EducaDynPx/educabase/index.htm?type=pcaxis&path=/no-universitaria/alumnado/resultados&file=pcaxis&l=s0" },
+  "scripts/educacion.py": { org: "Ministerio de Educación, Formación Profesional y Deportes", code: "EDUCAbase: economicas/gasto/<año>/gasto01, economicas/gasto/series/series_06 (becas), no-universitaria/alumnado/matriculado/series/gen-escolar/escolar_05 (0 a 2 años), no-universitaria/profesorado/estadistica/series/series07, laborales/epa/indi/indi_01 e indi_05", url: "https://estadisticas.educacion.gob.es/EducaDynPx/educabase/index.htm" },
+  "scripts/universidades.py": { org: "Ministerio de Ciencia, Innovación y Universidades", code: "Matriculados.xlsx enlazado desde Estudiantes.html (grado, máster y doctorado); UNIVbase: Universitaria/PreciosPublicos/<año>/Grado/PM_Grado_Rama_CA (todas las ramas, primera matrícula, precio medio) y Universitaria/AFIL/GRADO_TASAAFIL/px_afil_grado_tasaafil_rama_sexo_ca (tasa de afiliación a los 4 años)", url: "https://www.ciencia.gob.es/Ministerio/Estadisticas/SIIU/Estudiantes.html" },
+  "scripts/violencia_genero.py": { org: "Ministerio de Igualdad (DGVG) y CGPJ", code: "Fichas VMortales_AAAA (tabla 2.1), boletín «Principales datos» mensual y Excel «Series trimestrales Procesos de Violencia de Género» del CGPJ", url: "https://violenciagenero.igualdad.gob.es/violenciaencifras/" },
+  "scripts/drogas.py": { org: "Ministerio de Sanidad (Plan Nacional sobre Drogas)", code: "ESTUDES y EDADES, informe nacional en PDF (tablas de evolución y por comunidad autónoma)", url: "https://pnsd.sanidad.gob.es/profesionales/sistemasInformacion/sistemaInformacion/encuestas_ESTUDES.htm" },
+  "scripts/encuesta_salud.py": { org: "Ministerio de Sanidad", code: "ESdE, libros MOD1 y MOD3 (tablas por sexo y comunidad autónoma: IMC, consumo de tabaco, sedentarismo y cuadros depresivos)", url: "https://www.sanidad.gob.es/estadEstudios/estadisticas/encuestaSaludEspana/ESdE_2025/ESdE2025Detalles.htm" },
+  "scripts/corrupcion.py": { org: "CGPJ", code: "Repositorio de datos sobre procesos por corrupción, resumen nacional de cada trimestre (tipo=RN), suma de cuatro trimestres", url: "https://www.poderjudicial.es/cgpj/es/Temas/Transparencia/Repositorio-de-datos-sobre-procesos-por-corrupcion/Consulta-de-datos/" },
+  "scripts/condenados.py": { org: "INE", code: "Tablas 25703 y 25707 (condenados, ambos sexos, 18 o más años) y 59238 y 59589 (población a 1 de julio por edad simple)", url: "https://www.ine.es/jaxiT3/Tabla.htm?t=25703" },
+  "scripts/ive.py": { org: "Ministerio de Sanidad", code: "Página de datos estadísticos de IVE: tabla de España (tasa por 1.000 mujeres de 15 a 44 años) y tasa por comunidad autónoma de residencia", url: "https://www.sanidad.gob.es/areas/promocionPrevencion/embarazo/datosEstadisticos.htm" },
+  "scripts/causas_muerte.py": { org: "INE", code: "Tabla 73035 (capítulos II, IX y X; ambos sexos; todas las edades; por provincia)", url: "https://www.ine.es/jaxiT3/Tabla.htm?t=73035" },
+  "scripts/sivira.py": { org: "Instituto de Salud Carlos III", code: "SiVIRA, informe semanal (tasas ponderadas tasa_iras_pond, tasa_sdgripal_pond, tasa_scov_pond y tasa_irag_pond)", url: "https://cne.isciii.es/es/servicios/enfermedades-transmisibles/enfermedades-a-z/gripe-covid-19-y-otros-virus-respiratorios" },
+  "scripts/vih_its.py": { org: "Ministerio de Sanidad", code: "Informes anuales de vigilancia del VIH (tabla 1) y de las ITS (tablas 1, 3, II.2 y II.3)", url: "https://www.sanidad.gob.es/areas/DCVIHT/vihSida/vigilancia/home.htm" },
+  "scripts/listas_espera.py": { org: "Ministerio de Sanidad", code: "SISLE-SNS, informe semestral de listas de espera (tablas por comunidad)", url: "https://www.sanidad.gob.es/estadEstudios/estadisticas/inforRecopilaciones/listaEspera.htm" },
+  "scripts/pvpc.py": { org: "Red Eléctrica", code: "REData mercados/precios-mercados-tiempo-real, serie PVPC del mercado peninsular (horaria; media de cada día)", url: "https://apidatos.ree.es/es/datos/mercados/precios-mercados-tiempo-real" },
+  "scripts/demanda_electrica.py": { org: "Red Eléctrica", code: "REData demanda/evolucion (mensual; comunidades con geo_limit y geo_ids)", url: "https://apidatos.ree.es/es/datos/demanda/evolucion" },
+  "scripts/generacion_electrica.py": { org: "Red Eléctrica", code: "REData generacion/estructura-generacion (mensual)", url: "https://apidatos.ree.es/es/datos/generacion/estructura-generacion" },
+  "scripts/infraestructuras.py": { org: "IGAE", code: "Estadísticas de ejecución del presupuesto del Estado, capítulo 6 y programas 453A, 453B y 453C (datos a 31 de diciembre)", url: "https://www.igae.pap.hacienda.gob.es/sitios/igae/es-ES/Contabilidad/ContabilidadPublica/CPE/EjecucionPresupuestaria/Paginas/imejecucionpresupuesto.aspx" },
+  "scripts/censo_municipios.py": { org: "INE", code: "Censo de Población anual, tablas 68541 y 68540", url: "https://www.ine.es/jaxiT3/Tabla.htm?t=68540" },
+  "scripts/renta_municipios.py": { org: "INE", code: "Atlas de Distribución de Renta de los Hogares, tablas 30824 (renta) y 37677 (desigualdad)", url: "https://www.ine.es/jaxiT3/Tabla.htm?t=30824" },
+  "scripts/poblacion_municipios.py": { org: "INE", code: "Cifras oficiales de población de los municipios, tabla 29005", url: "https://www.ine.es/jaxiT3/Tabla.htm?t=29005" },
+  "scripts/ecv_microdatos.py": { org: "INE", code: "Encuesta de Condiciones de Vida, microdatos transversales base 2013 (ficheros esudbAAd/h/r/p; variables HH021, HH060, HH070, HY020, HY070G, HS011, vhPobreza, vhRentaa, DB040)", url: "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176807&menu=resultados&idp=1254735976608" },
+  "scripts/pensiones_territorios.py": { org: "Seguridad Social", code: "Pensiones en vigor por comunidades autónomas y provincias, fichero mensual CAaaaamm.xlsx", url: "https://www.seg-social.es/wps/portal/wss/internet/EstadisticasPresupuestosEstudios/Estadisticas/EST23" },
+  "scripts/afiliados_municipios.py": { org: "Seguridad Social (Tesorería General)", code: "Afiliados en alta laboral, Datos Municipios, último día del mes: Total afiliados por régimen (AfiliadosMuni-MM-AAAA.xlsx)", url: "https://www.seg-social.es/wps/portal/wss/internet/EstadisticasPresupuestosEstudios/Estadisticas/EST8/EST10/EST305/c43ad8ea-fe79-4329-ac8e-e5758f3c4d7a/6609c55f-65e4-4e64-b1ab-8917fce27a84" },
+  "scripts/incendios_effis.py": { org: "Comisión Europea, Copernicus EFFIS (evaluación rápida de daños)", code: "API burntareas/current, country=ES, area_ha >= 30, sumando area_ha por año de firedate y provincia", url: "https://api.effis.emergency.copernicus.eu/rest/2/burntareas/current/?country=ES&area_ha__gte=30&ordering=-area_ha" },
+  "scripts/presupuesto_ue.py": { org: "Comisión Europea, DG de Presupuestos", code: "eu_budget_spending_and_revenue_<desde>-<hasta>.xlsx, una hoja por año: TOTAL EXPENDITURE, TOTAL NGEU, TOTAL own resources + TOTAL Balances and adjustments y Gross National Income de cada país", url: "https://commission.europa.eu/strategy-and-policy/eu-budget/long-term-eu-budget/2021-2027/spending-and-revenue_en" },
+  "scripts/fondos_cohesion.py": { org: "Comisión Europea, DG de Política Regional (cohesiondata)", code: "conjunto pbbz-hmfu (2021-2027 EU payment details), ms=ES, fondos ERDF, ESF+, JTF y CF: total_net_payments y actual_plan_eu_amt_latest_adop por año", url: "https://cohesiondata.ec.europa.eu/resource/pbbz-hmfu.json?$where=ms=%27ES%27" },
+  "scripts/eurobarometro.py": { org: "Comisión Europea, Eurobarómetro estándar", code: "volumen A (xlsx) de cada oleada desde la 94, en el Portal de Datos Abiertos de la UE (conjuntos sNNNN_NNN_N_stdNNN_eng); cada pregunta se busca por su texto en inglés", url: "https://data.europa.eu/api/hub/search/datasets/s3613_105_2_std105_eng" },
+  "scripts/sueldos_alcaldes.py": { org: "Ministerio para la Transformación Digital y de la Función Pública (ISPA)", code: "retribuciones_alcaldes.xlsx de cada edición del ISPA (ispa<N + 1>/retrib_<N>): «TOTAL PERCIBIDO» y «RÉGIMEN DEDICACIÓN» por ayuntamiento", url: "https://digital.gob.es/content/dam/portal-mtdfp/funcion-publica/dgfp/ispa/ispa2025/retrib_2024/retribuciones_alcaldes.xlsx" },
+  "scripts/deficit_ccaa_igae.py": { org: "IGAE", code: "Contabilidad nacional trimestral de la administración regional, T_CCAA_Det.xlsx: fila B.9 (capacidad o necesidad de financiación) del cuarto trimestre acumulado, hojas «b» (% del PIB)", url: "https://www.igae.pap.hacienda.gob.es/sitios/igae/es-ES/Contabilidad/ContabilidadNacional/Publicaciones/Documents/CCAA-Trimestral/T_CCAA_Det.xlsx" },
+  "scripts/contratacion_placsp.py": { org: "Ministerio de Hacienda (Plataforma de Contratación del Sector Público)", code: "Datos abiertos de la Plataforma: ZIP mensuales sindicacion_643 (licitaciones de los perfiles, sin menores), sindicacion_1044 (plataformas agregadas) y sindicacion_1143 (contratos menores); resultados ResultCode 1, 2, 8 y 9 con adjudicatario, la primera vez que se publican; importe TaxExclusiveAmount del lote adjudicado; ofertas ReceivedTenderQuantity; procedimiento ProcedureCode 3 = negociado sin publicidad", url: "https://www.hacienda.gob.es/es-ES/GobiernoAbierto/Datos%20Abiertos/Paginas/LicitacionesContratante.aspx" },
+  "scripts/cnmc_telecom.py": { org: "Comisión Nacional de los Mercados y la Competencia (CNMC)", code: "CNMCData, conjuntos ds_24495_1 «Telecomunicaciones Mensual» (España, mes a mes) y ds_24375_1 «Telecomunicaciones Geográfico» (provincias, a 31 de diciembre): líneas de banda ancha fija minorista (y las FTTH), líneas de telefonía móvil sin las asociadas a máquinas, portabilidades móviles importadas y estaciones base 5G (NSA, NSA DSS y SA). Licencia CC BY-SA 4.0", url: "https://catalogodatos.cnmc.es/dataset/ds_24495_1" },
+  "scripts/cobertura_banda_ancha.py": { org: "Ministerio para la Transformación Digital y de la Función Pública", code: "Informe de cobertura de banda ancha, Excel Cobertura_BA_España_AAAA-AAAA_MUN_PROV_CCAA_Nacional_datosgob: hojas Municipio_%hogar, Provincia_%hogar, CCAA_%hogar y Nacional_%hogar, columnas «FTTH», «Cob. 1Gbps descarga condiciones máxima demanda» y «5G» de cada junio", url: "https://digital.gob.es/en/telecomunicaciones-infraestructuras-digitales/areas-interes/banda-ancha/informacion-cobertura" },
+  "scripts/tesoro_deuda.py": { org: "Tesoro Público", code: "Estadísticas mensuales de la deuda del Estado: hojas 2 (vida media, columna «Total vida media»), 3 (tipo de interés medio, «Tipo interés medio total»), 9 (distribución por tenedores, saldos de «Banco de España», «No residentes» y «Total») y 12 (tipos de las nuevas emisiones, «Rendimiento efectivo medio»), con sus históricos desde 2001", url: "https://www.tesoro.es/deuda-publica/estad%C3%ADsticas-mensuales" },
+  "scripts/comercio_exterior.py": { org: "Agencia Tributaria (Aduanas)", code: "Ficheros territoriales mensuales, por provincia de origen o destino. Comercio declarado sin las posiciones WWWWWWWW e YYYYYYYY", url: "https://sede.agenciatributaria.gob.es/Sede/estadisticas/estadisticas-comercio-exterior.html" },
+  "scripts/calidad_aire.py": { org: "Ministerio para la Transición Ecológica", code: "Datos oficiales de calidad del aire del año AAAA (página datos-oficiales-AAAA.html): ficheros PM2.5_DD_AAAA.csv y PM10_DD_AAAA.csv del ZIP de datos diarios y PM25_HH_AAAA.csv y PM10_HH_AAAA.csv del de datos horarios, para los puntos de muestreo que no están en el diario", url: "https://www.miteco.gob.es/es/calidad-y-evaluacion-ambiental/temas/atmosfera-y-calidad-del-aire/evaluacion-y-datos-de-calidad-del-aire/datos.html" },
+  "scripts/dgt_municipios.py": { org: "Dirección General de Tráfico", code: "Datos municipales de información general, DatosMunicipalesGeneral_AAAA.xlsx (columnas Población Total, Parque Turismos, Parque Turismos (<15 años), Parque Total y Distintivo 0)", url: "https://www.dgt.es/menusecundario/dgt-en-cifras/dgt-en-cifras-resultados/dgt-en-cifras-detalle/Datos-municipales-informacion-general-2025/" },
+  "scripts/cgpj_duraciones.py": { org: "Consejo General del Poder Judicial", code: "Estimación de los tiempos medios de los asuntos terminados, un Excel por órgano (AAAAMMDD <órgano> - Duraciones.xlsx): hoja del total del órgano y hoja «despidos» de lo social, fila de cada Tribunal Superior de Justicia y de España", url: "https://www.poderjudicial.es/cgpj/es/Temas/Estadistica-Judicial/Estadistica-por-temas/Actividad-de-los-organos-judiciales/Estimacion-de-los-tiempos-medios-de-los-asuntos-terminados/" },
+  "scripts/personal_aapp.py": { org: "Ministerio para la Transformación Digital y de la Función Pública", code: "Boletín estadístico del personal al servicio de las Administraciones Públicas (Registro Central de Personal), tabla 1.6 «Distribución territorial de efectivos por administración pública»: columna Total", url: "https://digital.gob.es/funcion-publica/dgfp/registro-central-personal/boletin" },
+  "scripts/delitos_odio.py": { org: "Ministerio del Interior", code: "Portal Estadístico de Criminalidad, tabla 06001 «Hechos conocidos por causa de delitos de odio desglosado por tipo hecho» (carpetas Datos6, Datos62124 y Datos6historico): fila Total general, total de ámbitos y de calificación", url: "https://estadisticasdecriminalidad.ses.mir.es/publico/portalestadistico/delitosOdio" },
+  "scripts/prestaciones_desempleo.py": { org: "Ministerio de Trabajo", code: "Prestaciones por Desempleo (PRD), prd_MM_AA.xlsx y su republicación con datos definitivos: hoja PRD-E1 (beneficiarios por nivel y tasa de cobertura de cada mes) y hoja PRD-7 (beneficiarios por comunidad y provincia)", url: "https://www.mites.gob.es/es/estadisticas/prestaciones_SS_otra_proteccion/PRD/welcome.htm" },
+  "scripts/bajas_it.py": { org: "Seguridad Social", code: "Estadística de incapacidad temporal, Excel mensual de todo el sistema (Publicacion_IT_SISTEMA_<año>_<mes>.xlsx el año en curso; «mcss+inss+ism» los cerrados), hoja «Datos mensuales»: indicadores 25 (procesos iniciados), 21 (en vigor al final del mes), 19 y 20 (finalizados y sus días) y 22 (trabajadores protegidos por contingencias comunes), por provincia", url: "https://www.seg-social.es/wps/portal/wss/internet/EstadisticasPresupuestosEstudios/Estadisticas/EST45/EST46" },
+  "scripts/accidentes_trabajo.py": { org: "Ministerio de Trabajo", code: "Estadística de Accidentes de Trabajo, datos anuales definitivos: ATR_AAAA_I.xlsx, hojas ATR-I.1.2 (índice de incidencia de los accidentes con baja en jornada) y ATR-I.4.2 (de los mortales en jornada), y ATR_AAAA_A.xlsx, hoja ATR-A.1.1 (accidentes en jornada por gravedad), por comunidad y provincia", url: "https://www.mites.gob.es/es/estadisticas/condiciones_trabajo_relac_laborales/EAT/welcome.htm" },
+  "scripts/cuentas_ayuntamientos.py": { org: "Ministerio de Hacienda", code: "CONPREL, liquidaciones de los presupuestos de las entidades locales, base Access de cada año (LiquidacionesAAAA.accdb): tablas tb_economica_cons (derechos y obligaciones reconocidas por capítulo, consolidados) y tb_funcional_cons (gasto por área), de los ayuntamientos (código «AA» de tb_inventario)", url: "https://serviciostelematicosext.hacienda.gob.es/SGFAL/CONPREL" },
+  "scripts/tipos_municipales.py": { org: "Ministerio de Hacienda", code: "Consulta de información impositiva municipal, ImpuestosExcel.aspx?provincia=TODAS&anosel=AAAA: columnas «Urbana» (tipo del IBI), «De 12 a 15,99 CV» (cuota del IVTM de turismos) y «Tipo Gravamen» del ICIO", url: "https://serviciostelematicosext.hacienda.gob.es/SGFAL/ConsultaTipos" },
+  "scripts/viajeros_ine.py": { org: "INE", code: "Estadística de Transporte de Viajeros, tablas 20239 (España por tipo de transporte), 20240 (autobús urbano por comunidad) y 20193 (metro y autobús de las ciudades con metro), viajeros transportados", url: "https://www.ine.es/jaxiT3/Tabla.htm?t=20239" },
+  "scripts/precios_alimentos.py": { org: "Ministerio de Agricultura, Pesca y Alimentación", code: "Precios medios nacionales (Excel precios_medios_nacionales_AAAA, hoja «Precios semanales»): Aceite de oliva virgen extra, <0,8º (€/100kg), salida de almazara, dividido entre 100", url: "https://www.mapa.gob.es/es/estadistica/temas/estadisticas-agrarias/economia/precios-medios-nacionales/" },
+  "scripts/panel_consumo.py": { org: "Ministerio de Agricultura, Pesca y Alimentación", code: "Panel de consumo alimentario en hogares: <año>-datos-mensuales-panel-consumo-hogares-ccaa-base2021.xlsx (fila .TOTAL ALIMENTACION, columna GASTO X CAPITA)", url: "https://www.mapa.gob.es/es/alimentacion/temas/consumo-tendencias/panel-de-consumo-alimentario/series-anuales/" },
+  "scripts/embalses.py": { org: "Ministerio para la Transición Ecológica", code: "Boletín Hidrológico, servicio ArcGIS Embalses_Total (agua_actual y agua_total de cada embalse cada semana), sumado por la provincia donde cae cada embalse (capa Provincias_de_España)", url: "https://www.miteco.gob.es/es/agua/temas/evaluacion-de-los-recursos-hidricos/boletin-hidrologico.html" },
+  "scripts/aeropuertos_aena.py": { org: "AENA", code: "Informe mensual de tráfico de la red de AENA (Excel de informes-mensuales.html?anio=AAAA): hoja del mes, columna «Total» de pasajeros de cada aeropuerto español", url: "https://www.aena.es/es/estadisticas/informes-mensuales.html" },
+  "scripts/puertos.py": { org: "Puertos del Estado", code: "Cuadros resumen mensuales del tráfico portuario: hojas «Total tráfico» (toneladas), «Pasajeros total» y «Pasajeros crucero» por autoridad portuaria, mes del año", url: "https://www.puertos.es/datos/estadisticas/mensuales" },
+  "scripts/regulacion_empleo.py": { org: "Ministerio de Trabajo", code: "Estadística de Regulación de Empleo, reg_MM_AAAA.xlsx: hoja REG-1, fila TOTAL (trabajadores afectados por despidos colectivos, suspensión de contrato y reducción de jornada del mes)", url: "https://www.mites.gob.es/es/estadisticas/condiciones_trabajo_relac_laborales/REG/welcome.htm" },
+  "scripts/huelgas.py": { org: "Ministerio de Trabajo", code: "Estadística de Huelgas y Cierres Patronales, hue_MM_AA.xls: hoja HUE-E1 (huelgas, participantes y jornadas no trabajadas de cada mes)", url: "https://www.mites.gob.es/es/estadisticas/condiciones_trabajo_relac_laborales/HUE/welcome.htm" },
+  "scripts/convenios_colectivos.py": { org: "Ministerio de Trabajo", code: "Estadística de Convenios Colectivos, avance CCT_MM_AAAA.xls: hoja CCT-2.1 (variación salarial media pactada y jornada media pactada del total de convenios, por año de efectos económicos)", url: "https://www.mites.gob.es/es/estadisticas/condiciones_trabajo_relac_laborales/CCT/welcome.htm" },
+  "scripts/irpf_alquiler.py": { org: "Agencia Tributaria", code: "Estadística de viviendas declaradas en el IRPF, irpfvivienda/<año>/mapa.html → cuadro «Rentabilidad y precios de alquiler (como vivienda habitual) por Comunidad autónoma y provincia»", url: "https://sede.agenciatributaria.gob.es/Sede/estadisticas/estadisticas-impuesto/estadistica-viviendas-declaradas-irpf.html" },
+  "scripts/reclamaciones_bde.py": { org: "Banco de España", code: "Memoria de Reclamaciones, MSR<año>.pdf o MSR<año>_Anejos.pdf, cuadro A1.1 (reclamaciones presentadas por provincia)", url: "https://www.bde.es/wbe/es/publicaciones/informes-memorias-anuales/memoria-reclamaciones/" },
+  "scripts/residencias_imserso.py": { org: "IMSERSO", code: "Censo de Centros Residenciales, datos abiertos cenres_<año>_agregado_provincia (CSV por provincia: N_CENTROS, RES_PERM, RES_PERM_H/M, GES_*, residentes por edad ED2-ED4)", url: "https://imserso.es/el-imserso/documentacion/estadisticas/censo-de-centros-residenciales-en-espana" },
+  "scripts/dependencia_saad.py": { org: "IMSERSO", code: "Informe mensual del SAAD, estsisaad_AAAAMMDD.xlsx: hojas EVO_derecho y EVO_resolPIA (personas con derecho y con prestación; la lista de espera es la resta), 9TiempoEspera (días de la solicitud a la resolución de prestación) y 41benpresaad (prestaciones por tipo)", url: "https://imserso.es/el-imserso/documentacion/estadisticas/sistema-autonomia-atencion-dependencia-saad/estadisticas-mensual" },
+  "scripts/pnc_imserso.py": { org: "IMSERSO", code: "Pensiones no contributivas, informe mensual: evolpncs.csv (España) y provpncs.csv (comunidades y provincias)", url: "https://imserso.es/documents/20123/121856/provpncs.csv" },
+};
+
+/**
+ * De dónde salen los periodos más recientes de un fichero de adelanto (`con-adelanto`): el organismo y la página que
+ * apunta el script que lo escribe (`organismo` o lo que va antes de la primera coma de `source`, y `source_url`).
+ * Así el MCP y la ficha citan la fuente original del último dato (el BOE, el SEPE…), no la ruta del fichero.
+ */
+/** Lo que lee un script para cada uno de sus indicadores, cuando cada uno sale de un fichero distinto. Manda sobre `SCRIPT`. */
+const POR_INDICADOR: Record<string, Omit<SeriesRef, "role">> = {
+  "egresados-afiliados": {"org": "Ministerio de Ciencia, Innovación y Universidades", "code": "px_afil_grado_tasaafil_rama_sexo_ca (territorio correspondiente; tipo de universidad, modalidad y rama: Total; 4 años; ambos sexos; tasa de afiliación de todos los egresados)", "url": "https://estadisticas.ciencia.gob.es/jaxiPx/Tabla.htm?L=0&file=px_afil_grado_tasaafil_rama_sexo_ca.px&path=/Universitaria/AFIL/GRADO_TASAAFIL/l0/"},
+  "muertes-suicidio": { org: "INE", code: "Tabla 9936 (lista reducida, causa 098 «Suicidio y lesiones autoinfligidas»; ambos sexos; todas las edades; por provincia)", url: "https://www.ine.es/jaxiT3/Tabla.htm?t=9936" },
+  "renta-agraria": { org: "Ministerio de Agricultura, Pesca y Alimentación", code: "Cuentas Económicas de la Agricultura: cea-resultados-nacionales-1990-<año>, cea-<año>-avance y cea-resultados-regionales-<año> (fila «G = (C-D+E-F) RENTA AGRARIA»)", url: "https://www.mapa.gob.es/es/estadistica/temas/estadisticas-agrarias/economia/cuentas-economicas-agricultura/" },
+  "precio-tierra": { org: "Ministerio de Agricultura, Pesca y Alimentación", code: "Encuesta de Precios de la Tierra: precios-medios-de-las-tierras-de-uso-agrario--resultados-<año>, Cuadro 1 (euros por hectárea)", url: "https://www.mapa.gob.es/es/estadistica/temas/estadisticas-agrarias/economia/tierra-precios/" },
+  "cabezas-porcino": { org: "Ministerio de Agricultura, Pesca y Alimentación", code: "Encuestas Ganaderas: efectivos_ganado.xlsx (variable 01Tanimales, porcino) y resultados_<mes><año>_<especie>.xlsx del último periodo", url: "https://www.mapa.gob.es/es/estadistica/temas/estadisticas-agrarias/ganaderia/encuestas-ganaderas/" },
+  "cabezas-bovino": { org: "Ministerio de Agricultura, Pesca y Alimentación", code: "Encuestas Ganaderas: efectivos_ganado.xlsx (variable 01Tanimales, bovino) y resultados_<mes><año>_<especie>.xlsx del último periodo", url: "https://www.mapa.gob.es/es/estadistica/temas/estadisticas-agrarias/ganaderia/encuestas-ganaderas/" },
+  "cabezas-ovino": { org: "Ministerio de Agricultura, Pesca y Alimentación", code: "Encuestas Ganaderas: efectivos_ganado.xlsx (variable 01Tanimales, ovino) y resultados_<mes><año>_<especie>.xlsx del último periodo", url: "https://www.mapa.gob.es/es/estadistica/temas/estadisticas-agrarias/ganaderia/encuestas-ganaderas/" },
+  "cabezas-caprino": { org: "Ministerio de Agricultura, Pesca y Alimentación", code: "Encuestas Ganaderas: efectivos_ganado.xlsx (variable 01Tanimales, caprino) y resultados_<mes><año>_<especie>.xlsx del último periodo", url: "https://www.mapa.gob.es/es/estadistica/temas/estadisticas-agrarias/ganaderia/encuestas-ganaderas/" },
+};
+
+function adelanto(file: string, def: IndicatorDef): Omit<SeriesRef, "role"> {
+  try {
+    const f = JSON.parse(readFileSync(join(DATA, file), "utf8")) as { organismo?: string; source?: string; source_url?: string };
+    if (f.source) {
+      const org = f.organismo ?? f.source.split(",")[0].trim();
+      const code = f.source.startsWith(`${org}, `) ? f.source.slice(org.length + 2) : f.source;
+      return { org, code, ...(f.source_url ? { url: f.source_url } : {}) };
+    }
+  } catch {
+    // sin fichero todavía: se cita la ruta
+  }
+  return { org: def.source, code: `periodos más recientes: data/${file}` };
+}
+
+const filtros = (f: Record<string, string>) => Object.entries(f).map(([k, v]) => `${k}=${v}`).join(", ");
+
+function refs(f: Fetch, def: IndicatorDef, role?: string): SeriesRef[] {
+  const r = (x: SeriesRef): SeriesRef[] => [role ? { ...x, role } : x];
+  switch (f.kind) {
+    case "ine-serie":
+      return r({ org: "INE", code: f.code, url: `https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/${f.code}?nult=24&tip=A` });
+    case "eurostat": {
+      const q = new URLSearchParams({ ...f.filters, geo: f.geo });
+      return r({ org: "Eurostat", code: `${f.dataset} (${filtros({ ...f.filters, geo: f.geo })})`, url: `${EUROSTAT_API}/${f.dataset}?${q}` });
+    }
+    case "ecb":
+      return r({ org: "BCE", code: f.key, url: `https://data.ecb.europa.eu/data/datasets/${f.key.split(".")[0]}/${f.key}` });
+    case "bde":
+      return r({ org: "Banco de España", code: `${f.code} (cuadro ${f.table})`, url: `https://www.bde.es/webbe/es/estadisticas/compartido/datos/csv/${f.table}.csv` });
+    case "con-historia":
+      return [...refs(f.of, def, role), { org: def.source, code: `años anteriores: data/${f.file}`, role: "años anteriores a la serie actual" }];
+    case "con-adelanto":
+      return [...refs(f.of, def, role), { ...adelanto(f.file, def), role: "periodos más recientes, que esta fuente publica antes" }];
+    case "y-despues":
+      return [...refs(f.of, def, role), ...refs(f.then, def, "periodos más recientes, que esta fuente publica antes")];
+    case "ratio":
+      return [...refs(f.a, def, "numerador"), ...refs(f.b, def, "denominador")];
+    case "diff":
+      return [...refs(f.a, def, "A, en A − B"), ...refs(f.b, def, "B, en A − B")];
+    case "suma":
+      return f.of.flatMap((x, k) => refs(x, def, `sumando ${k + 1} de ${f.of.length}`));
+    case "rolling":
+      return refs(f.of, def, role ?? `suma de los últimos ${f.n} periodos`);
+    case "aeat":
+      return r({ org: "Agencia Tributaria", code: `Informe de Recaudación Tributaria, hoja «Ingresos tributarios», bloque ${f.tax}`, url: "https://sede.agenciatributaria.gob.es/static_files/Sede/Tema/Estadisticas/Recaudacion_Tributaria/Informes_mensuales/Cuadros_estadisticos_series_es_es.xlsx" });
+    case "embalses":
+      return r({ org: "MITECO", code: `Boletín Hidrológico, Embalses_Total${f.uso ? ` (uso ${f.uso})` : ""}`, url: "https://services-eu1.arcgis.com/RvnYk1PBUJ9rrAuT/arcgis/rest/services/Embalses_Total/FeatureServer/0" });
+    case "cgpj":
+      return r({ org: "CGPJ", code: `${f.file}, hoja «${f.sheet}»${f.block ? `, bloque «${f.block}»` : ""}`, url: encodeURI(`${CGPJ}/${f.file}.xlsx`) });
+    case "cgpj-crisis":
+      return r({ org: "CGPJ", code: `Efecto de la crisis en los órganos judiciales, hoja ${f.sheet}`, url: "https://www.poderjudicial.es/cgpj/es/Temas/Estadistica-Judicial/Estudios-e-Informes/Efecto-de-la-Crisis-en-los-organos-judiciales/" });
+    case "mir-anual":
+      return r({ org: "Ministerio del Interior", code: f.path, url: `${MIR}/${f.path}.csv_bdsc` });
+    case "eia":
+      return r({ org: "EIA (Estados Unidos)", code: f.series, url: `https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=${f.series}&f=M` });
+    case "omie":
+      return r({ org: "OMIE", code: "marginalpdbc (precio marginal del mercado diario peninsular, zona española de OMIE, columna española)", url: "https://www.omie.es/es/file-access-list?parents%5B0%5D=/&parents%5B1%5D=Mercado%20Diario&parents%5B2%5D=1.%20Precios&dir=Precios%20horarios%20del%20mercado%20diario%20en%20Espa%C3%B1a&realdir=marginalpdbc" });
+    case "oecd-infra":
+      return r({ org: "OCDE (Foro Internacional del Transporte)", code: `OECD.ITF,DSD_INFRINV@DF_INFRINV,1.0 / ESP.A.INV.EUR.${f.mode}.${f.real ? "Q" : "V"}`, url: `https://sdmx.oecd.org/public/rest/data/OECD.ITF,DSD_INFRINV@DF_INFRINV,1.0/ESP.A.INV.EUR.${f.mode}.${f.real ? "Q" : "V"}?format=csvfile` });
+    case "oil":
+      return r({ org: "Comisión Europea", code: `Weekly Oil Bulletin, «Prices with taxes», ${f.area === "ES" ? "España" : "media de la UE"}, ${f.product === "euro95" ? "Euro-super 95" : "gasóleo de automoción"}`, url: "https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en" });
+    case "ss-afiliacion-media":
+      return r({ org: "Seguridad Social", code: "Serie de afiliación media por regímenes, total sistema", url: "https://www.seg-social.es/wps/portal/wss/internet/EstadisticasPresupuestosEstudios/Estadisticas/EST8/EST10/EST290/EST291" });
+    case "ss-nacional":
+      return r({ org: "Seguridad Social", code: `banco de datos PX «Afiliados en alta laboral», total nacional${f.regimen ? ", regímenes de autónomos (con y sin SETA)" : ""} (${f.cuenta === "media" ? "media mensual" : "último día del mes"})`, url: "https://w6.seg-social.es/PXWeb/pxweb/es/" });
+    case "static":
+      return r(POR_INDICADOR[def.id] ?? SCRIPT[f.script] ?? { org: def.source, code: `elaborada con ${f.script} a partir de la fuente`, ...(def.source_url ? { url: def.source_url } : {}) });
+  }
+}
+
+/** Las series de origen del dato de España de un indicador. */
+export function seriesRefs(def: IndicatorDef): SeriesRef[] {
+  if (def.fetch.kind === "static" && def.fetch.script === "scripts/comercio_exterior.py") {
+    return [{org: "Agencia Tributaria (Aduanas)", code: "Serie Ccio total. Comercio declarado de terceros países y de la UE. Serie histórica hasta diciembre de 2023 y nueva metodología desde enero de 2024", url: "https://sede.agenciatributaria.gob.es/Sede/estadisticas/estadisticas-comercio-exterior/principales-resultados.html"}];
+  }
+  return refs(def.fetch, def);
+}
+
+/** Las series de origen de la media de la UE (y, si es de Eurostat, de cada país, con su código de país en `geo`). */
+export function euRefs(def: IndicatorDef): SeriesRef[] {
+  return def.eu ? refs(def.eu, def) : [];
+}
+
+/** La serie de origen del dato de cada territorio (comunidades, provincias o municipios). */
+export function regionRef(spec: RegionFetch, def: IndicatorDef): SeriesRef {
+  const corte = def.id === "poblacion" && ((spec.kind === "ine-tabla" && spec.table === 56940)
+    || (spec.kind === "ine-csv-poblacion" && spec.table === 56945))
+    ? { role: "Resultados definitivos detallados", latest_scope: "Último definitivo de este desglose" } : {};
+  switch (spec.kind) {
+    case "ine-tabla":
+      return {
+        ...corte,
+        org: "INE",
+        code: `tabla ${spec.table} (${spec.match.join(" · ")}${spec.plus ? ` + ${spec.plus.map((x) => x.join(" · ")).join(" + ")}` : ""}${spec.div ? `, dividido entre ${spec.div.join(" · ")}` : ""})`,
+        url: `https://www.ine.es/jaxiT3/Tabla.htm?t=${spec.table}`,
+      };
+    case "ine-csv-poblacion":
+      return { ...corte, org: "INE", code: `tabla ${spec.table} (todas las edades, total)`, url: `https://www.ine.es/jaxiT3/Tabla.htm?t=${spec.table}` };
+    case "bde-ccaa":
+      return { org: "Banco de España", code: `${spec.prefix}_<comunidad> (cuadro ${spec.table})`, url: `https://www.bde.es/webbe/es/estadisticas/compartido/datos/csv/${spec.table}.csv` };
+    case "bde-nombres":
+      return { org: "Banco de España", code: `«${spec.prefix}. <territorio>» (cuadro ${spec.table})`, url: `https://www.bde.es/webbe/es/estadisticas/compartido/datos/csv/${spec.table}.csv` };
+    case "sepe-paro":
+      return { org: "SEPE", code: "Paro_por_municipios_<año>_csv (datos abiertos)", url: "https://sede.sepe.gob.es/es/portaltrabaja/resources/sede/datos_abiertos/datos/" };
+    case "ss-afiliados":
+      return { org: "Seguridad Social", code: `banco de datos PX «Afiliados en alta laboral», por provincia (${spec.cuenta === "media" ? "media mensual" : "último día del mes"})`, url: "https://w6.seg-social.es/PXWeb/pxweb/es/" };
+    case "cgpj":
+    case "cgpj-crisis":
+    case "mir-anual":
+      return refs(spec, def)[0];
+    case "suma-provincias": {
+      const p = def.prov && def.prov.kind !== "suma-provincias" ? regionRef(def.prov, def) : { org: def.source, code: "provincias" };
+      return { ...p, code: `${p.code}, suma de las provincias de cada comunidad` };
+    }
+    case "ine-op":
+      return { org: "INE", code: `series «<comunidad>. ${spec.nombre}. Dato base» de la operación ${spec.op}`, url: `https://servicios.ine.es/wstempus/js/ES/SERIES_OPERACION/${spec.op}` };
+    case "static":
+      return POR_INDICADOR[def.id] ?? SCRIPT[spec.script] ?? { org: def.source, code: `elaborada con ${spec.script} a partir de la fuente`, ...(def.source_url ? { url: def.source_url } : {}) };
+  }
+}
+
+/** Quién marca el estado de los datos de una descarga; null si la fuente no lo dice o si se mezclan fuentes que no lo dicen. */
+export function statusFrom(f: Fetch): StatusFrom {
+  switch (f.kind) {
+    case "ine-serie":
+      return "INE";
+    case "eurostat":
+      return "Eurostat";
+    case "ecb":
+      return "BCE";
+    case "con-historia":
+    case "con-adelanto":
+    case "rolling":
+      return statusFrom(f.of);
+    case "y-despues": {
+      const [a, b] = [statusFrom(f.of), statusFrom(f.then)];
+      return a && a === b ? a : null;
+    }
+    case "ratio":
+    case "diff": {
+      const [a, b] = [statusFrom(f.a), statusFrom(f.b)];
+      return a && a === b ? a : null;
+    }
+    case "suma": {
+      const st = f.of.map((x) => statusFrom(x));
+      return st[0] && st.every((x) => x === st[0]) ? st[0] : null;
+    }
+    default:
+      return null;
+  }
+}

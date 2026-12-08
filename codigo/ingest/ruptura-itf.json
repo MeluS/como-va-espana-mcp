@@ -1,0 +1,15 @@
+{
+  "periodo": "2006",
+  "indicadores": [
+    "inversion-ferrocarril",
+    "inversion-carreteras",
+    "inversion-ferrocarril-real",
+    "inversion-carreteras-real",
+    "inversion-ferrocarril-km",
+    "inversion-ferrocarril-habitante",
+    "inversion-carreteras-habitante",
+    "inversion-carreteras-km"
+  ],
+  "nota": "La OCDE marca 2006 como ruptura de serie (OBS_STATUS B) en la inversión española en ferrocarril y carreteras. La marca también afecta a los cocientes que utilizan esa inversión. Las variaciones entre observaciones anteriores y posteriores a la ruptura no son comparables.",
+  "fuente": "https://sdmx.oecd.org/public/rest/data/OECD.ITF,DSD_INFRINV@DF_INFRINV,1.0/ESP.A.INV.EUR.RAIL+ROAD.V+Q?startPeriod=2005&endPeriod=2007&format=csvfile"
+}

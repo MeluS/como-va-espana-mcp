@@ -1,0 +1,38 @@
+import comercio from '../../../ingest/comercio-aeat.json' with { type: 'json' };
+import itf from '../../../ingest/ruptura-itf.json' with { type: 'json' };
+
+export const rupturaITF = (id: string) => itf.indicadores.includes(id) ? itf : null;
+
+export const esComercioAEAT = (id: string) => comercio.indicadores.includes(id);
+export const desdeMetodoAEAT = comercio.desde;
+export const notaMetodoAEAT = comercio.nota;
+
+/** Cambios de definición que parten una serie: se marcan en la gráfica del indicador y se explican debajo. */
+export const RUPTURAS: Record<string, { t: number; when: string; text: string }> = {
+  ...Object.fromEntries(comercio.indicadores.map(id => [id, {
+    t: Number(comercio.desde.slice(0, 4)), when: 'Enero de 2024', text: comercio.nota,
+  }])),
+  ...Object.fromEntries(itf.indicadores.map(id => [id, { t: Number(itf.periodo), when: itf.periodo, text: itf.nota }])),
+  'viviendas-turisticas-pct': { t: 2023 + 7 / 12, when: 'Agosto de 2023', text: 'Desde agosto de 2023 el denominador utiliza el Censo de 2021. El porcentaje anterior pertenece a otro tramo metodológico.' },
+  'egresados-afiliados': { t: 2014, when: 'Curso 2014-15', text: 'Desde esta cohorte se observa el alta en cualquier día de marzo. Hasta la cohorte 2013-14 solo se observaba el 23 de marzo.' },
+  'tasa-paro': {
+    t: 2001,
+    when: 'Primer trimestre de 2001',
+    text: 'Empieza a aplicarse una definición de parado más estricta (Reglamento 1897/2000 de la CE). El INE avisa de que los datos de antes y de después no son directamente comparables: parte del escalón de ese trimestre es del cambio de definición. Los datos de 1976 a 2001 son las series de ese periodo que publica el INE; desde 2002, la EPA actual.',
+  },
+  'personal-administraciones': {
+    t: 2023,
+    when: 'Enero de 2023',
+    text: 'El Registro Central de Personal empezó a contar organismos que antes faltaban y actualizó el personal de las universidades. Por eso de julio de 2022 a enero de 2023 la cifra sube unas 240.000 personas, cuando lo normal es que cambie unas decenas de miles en un semestre: casi todo el salto es del cambio. En agosto de 2026 el ministerio revisó además las ediciones de julio de 2023 a enero de 2026.',
+  },
+  'personal-administraciones-por-mil': {
+    t: 2023,
+    when: 'Enero de 2023',
+    text: 'El Registro Central de Personal empezó a contar organismos que antes faltaban y actualizó el personal de las universidades. Por eso de julio de 2022 a enero de 2023 la cifra sube más de cuatro puntos: casi todo el salto es del cambio, no de nuevas contrataciones.',
+  },
+  'solicitudes-asilo': {
+    t: 2026.5,
+    when: 'Julio de 2026',
+    text: 'Con el Pacto de Migración y Asilo de la UE, en vigor desde el 12 de junio de 2026, se cuentan las solicitudes registradas y no las formalizadas. Eurostat avisa de que junio de 2026 está incompleto en España (solo recoge las solicitudes hasta el día 12) y de que las cifras de antes y de después no son comparables.',
+  },
+};
