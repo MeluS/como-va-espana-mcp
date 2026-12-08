@@ -13,6 +13,7 @@ import { buscarEmbalses, textoEmbalse, sequiaDe } from '../../src/lib/embalses.t
 import { buscarAlimento, textoOrigen, textoOM, periodoConsumo, unidadConsumo, textoConsumo } from '../../src/lib/alimentos.ts';
 import { zonasResumen } from '../../src/lib/zonas-tensionadas.ts';
 import { buscarSocios } from '../../src/lib/comercio.ts';
+import { recogida } from './recogida.js';
 import { Aviso, VIA, n, pct, eur, fechaLarga, fechaHora, slug, sinVacios, terminos, registroDe, buscarLineas, texto, limite } from './comun.js';
 import { datoCorto, buscar } from './herramientas.js';
 import { SALIDA_RESUMEN } from './contratos.js';
@@ -1194,6 +1195,7 @@ async function parametrosOficiales(ctx, args) {
 
 // --- Sobre los datos ----------------------------------------------------------------------------------------------
 
+
 /** Lo que ha llegado este mes por Buy Me a Coffee, como la barra «Este mes» de /apoya/. Nada si aún no hay avisos. */
 async function aportadoEsteMes(ctx) {
   try {
@@ -1270,6 +1272,7 @@ async function sobre(ctx, args) {
       no_coinciden: ix.calidad?.no_coinciden?.length ? ix.calidad.no_coinciden : null,
       indicadores_que_no_estan_al_dia: ix.calidad?.no_al_dia,
       se_esta_reintentando: ix.calidad?.reintentando?.length ? ix.calidad.reintentando.map(([que, desde]) => ({ que, falla_desde: desde })) : null,
+      recogida: await recogida(ctx),
       otros_datos: ix.calidad?.ficheros?.[0] ? { vigilados: ix.calidad.ficheros[0], fuera_de_plazo: ix.calidad.ficheros[1].length ? ix.calidad.ficheros[1].map(([que, desde]) => ({ que, sin_novedad_desde: desde })) : null } : null,
       enlace: `${SITE}/estado/`,
     }),
@@ -1512,7 +1515,7 @@ export const ACTUALIDAD = [
   {
     nombre: 'sobre_los_datos',
     titulo: 'Sobre los datos: método, licencia y erratas',
-    descripcion: 'De dónde salen los datos de ¿Cómo va España? y cómo usarlos: las reglas de la web, la licencia (CC BY 4.0), cómo citar, los organismos de origen, la fe de erratas y las revisiones que hacen las fuentes oficiales de datos ya publicados. Úsalo cuando haga falta explicar la fiabilidad, el origen o la licencia de un dato, cuánto cuesta la web y cómo se paga, o cómo escribir a la web (correo de contacto para prensa, propuestas y colaboradores, y qué perfiles se buscan).',
+    descripcion: 'De dónde salen los datos de ¿Cómo va España? y cómo usarlos: las reglas de la web, la licencia (CC BY 4.0), cómo citar, los organismos de origen, la fe de erratas, las revisiones que hacen las fuentes oficiales de datos ya publicados y cuándo terminó la última descarga completa de los datos (`control_de_calidad.recogida`). Úsalo cuando haga falta explicar la fiabilidad, el origen o la licencia de un dato, si los datos están al día, cuánto cuesta la web y cómo se paga, o cómo escribir a la web (correo de contacto para prensa, propuestas y colaboradores, y qué perfiles se buscan).',
     entrada: z.object({
       ver: z.enum(['general', 'fuentes', 'erratas', 'revisiones']).optional().describe('`general` (por defecto), `fuentes` (organismos), `erratas` (correcciones de la web) o `revisiones` (cambios de las fuentes).'),
       limite: limite(50, 20),
