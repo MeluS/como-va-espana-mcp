@@ -1,0 +1,8 @@
+{
+  "id": "renta-total-hogar-v1",
+  "descripcion": "Cada persona se ordena por la renta total de su hogar, sin ajustar por su tamaño. Los cortes forman cinco grupos de población. Dentro de cada grupo se muestra el esfuerzo mediano de los hogares que alquilan a precio de mercado.",
+  "variable_ordenacion": "vhRentaa",
+  "peso_cortes_personas": "RB050",
+  "peso_mediana_hogares": "DB090",
+  "formula_esfuerzo_pct": "1200 × HH060 / HY020"
+}

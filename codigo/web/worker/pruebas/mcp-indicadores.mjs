@@ -1,0 +1,192 @@
+import assert from 'node:assert/strict';
+import { yearAgo, computeDelta } from '../../src/lib/format.ts';
+import { leerInversionOCDE } from '../../../ingest/src/sources/oecd.ts';
+import { mediaDiariaOmie } from '../../../ingest/src/sources/omie.ts';
+
+export async function probarIndicadores({ caso, llamar, leer }) {
+  await caso('OCDE conserva ruptura y provisionalidad como marcas independientes', async () => {
+    const cabecera = 'TRANSPORT_MODE,PRICE_BASE,TIME_PERIOD,OBS_VALUE,UNIT_MULT,OBS_STATUS,OBS_STATUS2';
+    for (const [primaria, secundaria] of [['B', 'P'], ['P', 'B'], ['B', ''], ['A', '']]) {
+      const dato = leerInversionOCDE(cabecera + '\n' + ['ROAD', 'V', '2006', '8411', '6', primaria, secundaria].join(',')).get('ROAD.V')[0];
+      assert.equal(dato.v, 8411);
+      assert.equal(dato.obs_status_ocde, [primaria, secundaria].includes('B') ? 'B' : undefined);
+      assert.equal(dato.s, [primaria, secundaria].includes('P') ? 'provisional' : undefined);
+    }
+  });
+  await caso('IGAE conserva el estado de cada cierre y atribuye el gasto por funciones a su edición', async () => {
+    const consulta = async (id, t) => (await llamar('consultar_indicador', { indicador: id, desde: t, hasta: t })).o;
+    const ejecucion = await consulta('inversion-transportes-ejecutada-real', '2025');
+    assert.equal(ejecucion.dato_del_intervalo.estado, 'provisional');
+    assert.match(ejecucion.como_citar, /IGAE.*IPC del INE/);
+    const anterior = await consulta('inversion-transportes-presupuesto', '2003');
+    assert.equal(anterior.dato_del_intervalo.estado, 'sin indicar');
+    const almacen = await leer('data/series/gasto-sanidad-pib.json');
+    for (const { t, origen } of almacen.points.filter(p => p.t === '2024' || p.t === '2025')) {
+      const respuesta = await consulta('gasto-sanidad-pib', t);
+      assert.equal(respuesta.dato_del_intervalo.fuente.organismo, origen.organismo);
+      assert.match(respuesta.como_citar, new RegExp('Fuente: ' + origen.organismo));
+    }
+  });
+  await caso('ruptura de la inversión ITF en datos, cita y balance; control de alta velocidad', async () => {
+    const { o: dato } = await llamar('consultar_indicador', { indicador: 'inversion-ferrocarril-real', desde: '2006', hasta: '2006' });
+    assert.equal(dato.dato_del_intervalo.obs_status_ocde, 'B');
+    assert.match(dato.como_citar, /OCDE.*ruptura/);
+    assert.deepEqual(dato.serie.obs_status_ocde_por_periodo, { 2006: 'B' });
+    assert.equal(dato.periodo_de_extremos.desde, '2006');
+    const { o: bal } = await llamar('balance_presidente', { presidente: 'Zapatero', area: 'Infraestructuras', max_filas: 100 });
+    const cruces = bal.indicadores.filter(r => r.metodologia_ocde?.rupturas.includes('2006'));
+    assert.equal(cruces.length, 8);
+    assert.ok(cruces.every(r => r.cambio === 'Sin comparación' && r.valoracion === 'sin valorar' && !r.metodologia_eurostat));
+    const { o: av } = await llamar('consultar_indicador', { indicador: 'inversion-ferrocarril-km-av' });
+    assert.equal(av.ruptura_de_serie, undefined);
+  });
+  await caso('agua, gasto ESSPROS, afiliación universitaria y sobrecarga del hogar', async () => {
+    const nacional = async (indicador, args={}) => (await llamar('consultar_indicador',{indicador,...args})).o;
+    const agua = await nacional('consumo-agua-hogares');
+    assert.equal(agua.indicador.frecuencia,'anual');
+    assert.equal(agua.indicador.cadencia_publicacion,'bienal');
+    assert.equal(agua.contexto_historico.tipo,'mínimo');
+    assert.match(agua.contexto_historico.texto,/2022/);
+    const hueco = await nacional('consumo-agua-hogares',{desde:'2023',hasta:'2023'});
+    assert.equal(hueco.dato_del_intervalo,null);
+    const pension = await nacional('gasto-pensiones-pib');
+    assert.match(pension.indicador.descripcion,/ESSPROS/);
+    if (pension.media_ue.periodo === '2024') {
+      assert.equal(pension.media_ue.estado,'provisional');
+      assert.equal(pension.media_ue.valor,12.57);
+      assert.equal(pension.ultimo_dato.valor,13.19);
+      assert.notEqual(pension.ultimo_dato.estado,'provisional');
+    }
+    const canarias = (await llamar('consultar_territorio',{lugar:'Canarias',tipo:'comunidad',indicador:'egresados-afiliados',desde:'2018',hasta:'2018'})).o;
+    assert.equal(canarias.dato_del_intervalo.valor,76.8);
+    assert.match(canarias.como_citar,/afiliados a la Seguridad Social/);
+    assert.match(canarias.fuente.url,/px_afil_grado_tasaafil_rama_sexo_ca/);
+    const grados = await nacional('egresados-afiliados');
+    assert.equal(grados.indicador.edicion_cohorte.publicada,'2026-03-13');
+    assert.match(grados.ultimo_dato.antiguedad,/marzo de 2024/);
+    assert.match((await nacional('alquiler-sobrecarga')).como_citar,/cuyo hogar/);
+  });
+  await caso('referencia interanual por calendario y sin mezclar frecuencias', async () => {
+    const puntos = (...ts) => ts.map((t, v) => ({ t, v }));
+    assert.equal(yearAgo(puntos('2025-12-05', '2025-12-06', '2025-12-13', '2026-12-06')).t, '2025-12-06');
+    assert.equal(yearAgo(puntos('2025-12-05', '2025-12-07', '2026-12-06')).t, '2025-12-05');
+    assert.equal(yearAgo(puntos('2025-12-01', '2025-12-07', '2026-12-06')).t, '2025-12-07');
+    assert.equal(yearAgo(puntos('2025-11-28', '2025-12-14', '2026-12-06')), null);
+    assert.equal(yearAgo(puntos('2023-02-28', '2023-03-01', '2024-02-29')).t, '2023-02-28');
+    for (const t of ['07', 'S2', 'Q1']) assert.equal(yearAgo(puntos(`2024-${t}`, `2025-${t}`)).t, `2024-${t}`);
+    assert.equal(yearAgo(puntos('2025-10', '2025-12', '2026-11')), null);
+    const precios = (await leer('data/series/precio-electricidad.json')).points;
+    const omie = precios.filter((p) => p.t <= '2026-12-06');
+    assert.equal(omie.at(-1).v, 2018359 / 9600);
+    assert.equal(yearAgo(omie).v, 317497 / 9600);
+    assert.match(computeDelta(omie, { unit: '€/MWh' }).text, /535,7/);
+    const { o } = await llamar('consultar_indicador', { indicador: 'precio-electricidad', max_puntos: 1 });
+    assert.equal(o.variacion_anual.texto, computeDelta(precios, { unit: '€/MWh' }).text.replace(/^[▲▼] /, ''));
+  });
+
+  await caso('OMIE compara el aniversario exacto y distingue el mercado peninsular', async () => {
+    const id = 'precio-electricidad';
+    const opts = { id, unit: '€/MWh' };
+    const precios = (await leer('data/series/precio-electricidad.json')).points;
+    for (const dia of ['04','07']) {
+      const corte = precios.filter(p => p.t <= '2026-12-' + dia);
+      assert.equal(yearAgo(corte, id).t, '2025-12-' + dia);
+      if (dia === '04') assert.match(computeDelta(corte, opts).text, /269,3/);
+    }
+    const fechas = (...ts) => ts.map((t, i) => ({t, v:i + 1}));
+    const hueco = fechas('2025-12-11','2026-12-04');
+    assert.equal(computeDelta(hueco, opts), null);
+    assert.equal(yearAgo(hueco, 'brent').t, '2025-12-11');
+    assert.equal(yearAgo(fechas('2023-02-28','2024-02-29'), id), null);
+    assert.equal(yearAgo(fechas('2024-02-28','2024-02-29','2025-02-28'), id).t, '2024-02-28');
+    const { o, r } = await llamar('consultar_indicador', { indicador:id, max_puntos:1 });
+    assert.match(o.indicador.ambito,/peninsular.*OMIE/);
+    assert.match(o.como_citar,/peninsular.*OMIE/);
+    assert.deepEqual(r._meta['comovaespana/grafica'].variacion,computeDelta(precios,{ ...opts, ...r._meta['comovaespana/grafica'].ind }));
+  });
+
+  await caso('OMIE suma los precios españoles en céntimos y exige el día completo', async () => {
+    for (const [fecha, n] of [['2025-03-30', 23], ['2025-05-08', 24], ['2026-03-29', 92], ['2026-10-25', 100]]) {
+      const datos = Array.from({ length: n }, (_, i) => `${fecha.replaceAll('-', ';')};${i + 1};999;${i ? '-0.01' : '0.12'};`);
+      assert.equal(mediaDiariaOmie(fecha, datos.join('\n')).v, (12 - (n - 1)) / (100 * n));
+      assert.throws(() => mediaDiariaOmie(fecha, datos.slice(1).join('\n')), /periodo/);
+      assert.throws(() => mediaDiariaOmie(fecha, datos.slice(0, -1).join('\n')), /periodos/);
+    }
+  });
+
+  await caso('el barómetro y las notas del presidente pertenecen al Gobierno pedido', async () => {
+    const { o } = await llamar('balance_presidente', { presidente: 'Rajoy', desde_gobierno: '2016', area: 'Cuentas públicas' });
+    const cis = o.lo_que_preocupaba_segun_el_cis;
+    const historico = (await leer('data/encuestas/cis-historico.json')).barometers;
+    for (const b of historico) {
+      assert.ok(b.fieldwork_start <= b.date && b.date <= b.fieldwork_end, `Periodo de entrevistas del estudio ${b.study}`);
+    }
+    const estudios = historico
+      .filter((b) => b.fieldwork_start >= '2016-10-31' && b.fieldwork_end <= '2018-06-02')
+      .sort((a, b) => a.date.localeCompare(b.date));
+    const conProblemas = estudios.filter((b) => b.problems?.length && !b.problems_incomplete);
+    assert.equal(cis.primer_barometro.estudio, String(conProblemas[0].study));
+    assert.equal(cis.ultimo_barometro.estudio, String(conProblemas.at(-1).study));
+    assert.equal(cis.primer_barometro.estudio, '3159');
+    assert.equal(cis.primer_barometro.entrevistas_desde, '2016-11-01');
+    assert.equal(cis.primer_barometro.entrevistas_hasta, '2016-11-11');
+    assert.equal(cis.ultimo_barometro.estudio, '3213');
+    assert.deepEqual(cis.problemas.find((p) => p.problema === 'El paro'), { problema: 'El paro', al_empezar: '72,9 %', al_acabar: '63,6 %' });
+    const conNota = estudios.filter((b) => b.president?.key === 'rajoy' && Number.isFinite(b.president.score));
+    assert.equal(cis.nota_del_presidente.primera, conNota[0].date);
+    assert.equal(cis.nota_del_presidente.valoraciones, conNota.length);
+  });
+
+  await caso('los barómetros que atraviesan la toma de posesión quedan fuera de ese balance', async () => {
+    const primeroDe = async (desde_gobierno) => {
+      const { o } = await llamar('balance_presidente', { presidente: 'Sánchez', desde_gobierno });
+      return o.lo_que_preocupaba_segun_el_cis.primer_barometro;
+    };
+    // El 3217 abarca el 1–10 de junio de 2018. El 3271 abarca el 2–13 de enero de 2020.
+    assert.equal((await primeroDe('2018')).estudio, '3219');
+    assert.equal((await primeroDe('2020')).estudio, '3273');
+  });
+
+  await caso('medias, periodos y recorrido en los balances nacionales', async () => {
+    const { o: deuda } = await llamar('comparar_presidentes', { indicador: 'deuda-pib' });
+    const aznar = deuda.mandatos.find((r) => r.presidente.endsWith('Aznar'));
+    assert.deepEqual(aznar.periodos_nacionales.al_acabar, { desde: '2003-Q2', hasta: '2004-Q1', observaciones: 4 });
+    const { o: precios } = await llamar('comparar_presidentes', { indicador: 'ipc-general' });
+    for (const mandato of precios.mandatos) {
+      assert.match(mandato.recorrido, /Entre .+ y .+/);
+      assert.ok(mandato.periodos_nacionales.media.observaciones > 0);
+    }
+    const { o: balance } = await llamar('balance_presidente', { presidente: 'Aznar', area: 'Cuentas públicas' });
+    assert.deepEqual(balance.indicadores.find((r) => r.indicador === 'deuda-pib').periodos_nacionales, aznar.periodos_nacionales);
+  });
+
+  await caso('el dato de Madrid enlaza y cita la tabla municipal del INE', async () => {
+    const { o } = await llamar('consultar_territorio', { lugar: '28079', tipo: 'municipio', indicador: 'esperanza-vida' });
+    assert.equal(o.fuente.nombre, 'INE');
+    assert.equal(new URL(o.fuente.url).searchParams.get('t'), '30687');
+    assert.match(o.como_citar, /Fuente: INE,/);
+    assert.doesNotMatch(o.como_citar, /Eurostat/);
+  });
+
+  await caso('la referencia de España no ocupa un puesto en una selección territorial', async () => {
+    const args = { indicador: 'tasa-paro', nivel: 'comunidades' };
+    const { o: completa } = await llamar('comparar_territorios', args);
+    const regiones = completa.clasificacion.filter((f) => !f.referencia);
+    assert.equal(completa.territorios_con_dato, regiones.length);
+    const { o } = await llamar('comparar_territorios', { ...args, limite: regiones.length - 1 });
+    assert.deepEqual(o.clasificacion, regiones.slice(0, -1));
+    assert.equal(o.espana.referencia, true);
+    assert.match(o.nota, new RegExp(`de ${regiones.length} territorios`));
+  });
+
+  await caso('las dos calculadoras transmiten el estado vigente del IPC', async () => {
+    const serie = await leer('data/series/ipc-general.json');
+    const t = serie.points.at(-1).t;
+    const estado = serie.estado?.[t];
+    for (const args of [{ calculo: 'lo_que_ha_subido_la_vida', importe: 480 }, { calculo: 'sueldo_frente_a_precios', sueldo_entonces: 1800, sueldo_ahora: 2200 }]) {
+      const { o } = await llamar('calculadoras', args);
+      assert.equal(o.estado_del_ultimo_ipc, estado === 'definitivo' ? undefined : estado);
+      if (estado && estado !== 'definitivo') { assert.match(o.aviso, new RegExp(estado)); assert.match(o.como_citar, new RegExp(estado)); }
+    }
+  });
+}

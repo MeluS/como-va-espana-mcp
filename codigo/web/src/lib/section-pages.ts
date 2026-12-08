@@ -1,0 +1,307 @@
+import { ambitoIndicador } from './ambito-indicador';
+// Cómo se cuenta cada sección de datos: la cifra que da el titular, las gráficas que la acompañan
+// y en qué bloques se agrupan sus tarjetas. Los titulares solo dicen el dato, sin valorarlo.
+import { fmtNumber } from './format';
+
+export type Ctx = { v: number; prev: number | null; period: string };
+export type ChartSpec = { a: string; b?: string; title?: string; aLabel?: string; bLabel?: string; note?: string; govs?: boolean };
+/**
+ * Lista de barras con varios indicadores de la misma familia: los que empiezan por `prefix` o los de `ids`.
+ * `ref` añade uno de referencia resaltado; `second` enseña debajo de cada nombre el valor de otro indicador
+ * (la misma deuda en % del PIB); `shareOf` enseña el peso sobre un total y añade la fila del resto;
+ * `regionsOf` saca las filas de un reparto del indicador que no son comunidades (las cuencas de los embalses).
+ */
+export type BarsSpec = { title: string; note: string; prefix?: string; ids?: string[]; ref?: string; refName?: string; names?: Record<string, string>; signed?: boolean; second?: Record<string, string>; shareOf?: string; restName?: string; regionsOf?: string; level?: string };
+export type SectionPage = { main: string; headline: (c: Ctx) => [string, string, string]; charts?: ChartSpec[]; groups?: { title: string; ids: string[] }[]; bars?: BarsSpec[]; rank?: { id: string; title: string; lead?: string }; tool?: { href: string; label: string } };
+
+const n = fmtNumber;
+/** «, 0,27 puntos menos que hace un año», o nada si no hay dato de hace un año. */
+const points = (c: Ctx, dec: number, more = 'más', less = 'menos', tail = 'que hace un año') => {
+  if (c.prev === null) return '';
+  const d = c.v - c.prev;
+  if (Math.abs(d) < 0.5 * 10 ** -dec) return ', igual que hace un año';
+  return `, ${n(Math.abs(d), dec)} ${Math.abs(d) === 1 ? 'punto' : 'puntos'} ${d > 0 ? more : less} ${tail}`;
+};
+const pct = (c: Ctx) => {
+  if (c.prev === null || c.prev === 0) return '';
+  const d = ((c.v - c.prev) / Math.abs(c.prev)) * 100;
+  if (Math.abs(d) < 0.05) return ', lo mismo que un año antes';
+  return `, un ${n(Math.abs(d), 1)} % ${d > 0 ? 'más' : 'menos'} que un año antes`;
+};
+
+// Cada titular va en tres trozos: antes de la cifra, la cifra (que se resalta) y después.
+export const SECTION_PAGES: Record<string, SectionPage> = {
+  empleo: {
+    main: 'tasa-paro',
+    headline: (c) => ['El paro está en el ', `${n(c.v, 2)} %`, points(c, 2)],
+    charts: [{ a: 'afiliados-ss' }, { a: 'contratos-indefinidos-pct' }, { a: 'salario-medio' }],
+    groups: [
+      { title: 'Paro', ids: ['tasa-paro', 'tasa-paro-juvenil', 'paro-registrado', 'paro-larga-duracion', 'hogares-todos-parados', 'tasa-paro-municipios'] },
+      { title: 'El paro según los estudios', ids: ['paro-estudios-basicos', 'paro-estudios-superiores'] },
+      { title: 'Trabajo', ids: ['ocupados', 'afiliados-ss', 'afiliados-ss-ultimo-dia', 'tasa-empleo', 'empleados-publicos', 'personal-administraciones', 'personal-administraciones-por-mil', 'temporalidad', 'subempleo', 'ninis'] },
+      { title: 'Contratos y despidos', ids: ['contratos-firmados', 'contratos-indefinidos', 'contratos-temporales', 'contratos-indefinidos-pct', 'demandas-despido', 'despidos-colectivos', 'erte-trabajadores'] },
+      { title: 'Salarios', ids: ['salario-medio', 'salario-medio-epa', 'coste-salarial-trabajador', 'salario-minimo', 'convenios-subida-salarial', 'convenios-jornada'] },
+      { title: 'Huelgas', ids: ['huelgas-jornadas', 'huelgas-participantes', 'huelgas-numero'] },
+      { title: 'Bajas por enfermedad o accidente', ids: ['bajas-incidencia', 'bajas-prevalencia', 'bajas-duracion'] },
+      { title: 'Accidentes de trabajo', ids: ['accidentes-trabajo-mortales', 'accidentes-trabajo-mortales-incidencia', 'accidentes-trabajo-incidencia'] },
+      { title: 'Quién cobra el paro', ids: ['prestaciones-desempleo', 'prestaciones-desempleo-contributiva', 'prestaciones-desempleo-cobertura'] },
+    ],
+    bars: [
+      {
+        title: 'El paro, según quién',
+        note: 'Tasa de paro por sexo y por edad, frente a la del conjunto.',
+        ids: ['tasa-paro-hombres', 'tasa-paro-mujeres', 'tasa-paro-juvenil', 'tasa-paro-25-54', 'tasa-paro-mayores-55'],
+        names: { 'tasa-paro-hombres': 'Hombres', 'tasa-paro-mujeres': 'Mujeres', 'tasa-paro-juvenil': 'Menores de 25 años', 'tasa-paro-25-54': 'De 25 a 54 años', 'tasa-paro-mayores-55': 'Mayores de 55 años' },
+        ref: 'tasa-paro', refName: 'Total',
+      },
+      {
+        title: 'En qué trabaja la gente',
+        note: 'Personas con empleo en cada sector y su peso en el total.',
+        ids: ['ocupados-servicios', 'ocupados-industria', 'ocupados-construccion', 'ocupados-agricultura'],
+        names: { 'ocupados-servicios': 'Servicios', 'ocupados-industria': 'Industria', 'ocupados-construccion': 'Construcción', 'ocupados-agricultura': 'Agricultura' },
+        shareOf: 'ocupados',
+      },
+    ],
+  },
+  economia: {
+    main: 'pib-variacion-anual',
+    headline: (c) => [c.v >= 0 ? 'La economía crece un ' : 'La economía cae un ', `${n(Math.abs(c.v), 1)} %`, ' en un año'],
+    charts: [{ a: 'pib-per-capita' }, { a: 'produccion-industrial' }, { a: 'productividad-hora' }, { a: 'saldo-exterior' }],
+    groups: [
+      { title: 'Crecimiento', ids: ['pib-variacion-anual', 'pib-euros', 'pib-per-capita', 'produccion-industrial'] },
+      { title: 'Productividad e innovación', ids: ['productividad-hora', 'productividad-hora-variacion', 'gasto-id-pib'] },
+      { title: 'Con el exterior', ids: ['balanza-cuenta-corriente', 'saldo-exterior'] },
+      { title: 'Lo que se vende y se compra fuera', ids: ['exportaciones-bienes', 'importaciones-bienes', 'saldo-comercial-bienes', 'cobertura-comercial'] },
+    ],
+    bars: [
+      {
+        title: 'Qué crece y qué no',
+        note: 'Cambio en un año de cada parte de la economía, frente al del PIB.',
+        ids: ['pib-consumo-hogares', 'pib-consumo-publico', 'pib-inversion', 'pib-exportaciones', 'pib-importaciones'],
+        names: { 'pib-consumo-hogares': 'Consumo de los hogares', 'pib-consumo-publico': 'Consumo público', 'pib-inversion': 'Inversión', 'pib-exportaciones': 'Exportaciones', 'pib-importaciones': 'Importaciones' },
+        signed: true, ref: 'pib-variacion-anual', refName: 'PIB',
+      },
+      {
+        title: 'En qué se va el PIB',
+        note: 'Peso de cada parte en el PIB. Las cuatro primeras suman más de 100 porque hay que restar las importaciones, que se producen fuera.',
+        ids: ['consumo-hogares-pib', 'consumo-publico-pib', 'inversion-pib', 'exportaciones-pib', 'importaciones-pib'],
+        names: { 'consumo-hogares-pib': 'Consumo de los hogares', 'consumo-publico-pib': 'Consumo público', 'inversion-pib': 'Inversión', 'exportaciones-pib': 'Exportaciones', 'importaciones-pib': 'Importaciones (restan)' },
+      },
+    ],
+  },
+  'empresas-hogares': {
+    main: 'sociedades-creadas',
+    headline: (c) => [`En ${c.period} se crearon `, n(c.v, 0), ` empresas${pct(c)}`],
+    charts: [{ a: 'turistas-internacionales' }, { a: 'ahorro-hogares' }],
+    groups: [
+      { title: 'Empresas', ids: ['empresas-activas', 'sociedades-creadas', 'sociedades-disueltas', 'autonomos', 'margen-empresas', 'inversion-empresas'] },
+      { title: 'Confianza', ids: ['confianza-consumidor', 'sentimiento-economico'] },
+      { title: 'Quiebras y deudas sin pagar', ids: ['quiebras-empresas', 'concursos-acreedores', 'concursos-empresas', 'concursos-personas', 'monitorios'] },
+      { title: 'Hogares y consumo', ids: ['ahorro-hogares', 'deuda-hogares', 'comercio-minorista', 'cifra-negocios-servicios'] },
+      { title: 'Coches y vehículos', ids: ['matriculaciones-turismos', 'matriculaciones-electrificados', 'turismos-por-mil-habitantes', 'parque-etiqueta-cero-pct', 'turismos-15-anos-pct'] },
+      { title: 'Turismo', ids: ['turistas-internacionales', 'gasto-turistico', 'gasto-turista-medio'] },
+      { title: 'Hoteles', ids: ['pernoctaciones-hoteleras', 'viajeros-hoteles', 'ocupacion-hotelera', 'precio-habitacion-hotel'] },
+      { title: 'Los viajes de los que viven en España', ids: ['viajes-residentes', 'personas-viajeras'] },
+      { title: 'El campo: agricultura y ganadería', ids: ['renta-agraria', 'precio-tierra', 'cabezas-porcino', 'cabezas-bovino', 'cabezas-ovino', 'cabezas-caprino'] },
+      { title: 'Cultura y deporte', ids: ['cine-espectadores', 'cine-cuota-espanola', 'libros-editados', 'museos-visitantes', 'gasto-cultura-ccaa-habitante', 'licencias-federadas', 'licencias-federadas-por-mil'] },
+    ],
+  },
+  precios: {
+    tool: { href: '/inflacion/', label: 'El mapa de la inflación y la calculadora de tu propia inflación' },
+    main: 'ipc-general',
+    headline: (c) => [c.v >= 0 ? 'Los precios suben un ' : 'Los precios bajan un ', `${n(Math.abs(c.v), 1)} %`, ' en un año'],
+    charts: [
+      { a: 'ipc-general', b: 'ipc-subyacente', title: 'La inflación general y la subyacente', aLabel: 'General', bLabel: 'Subyacente', note: 'La subyacente deja fuera los alimentos frescos y la energía, que son los precios que más oscilan, y enseña la tendencia de fondo.' },
+      { a: 'gasolina-95', title: 'Gasolina 95: España frente a la UE' },
+    ],
+    groups: [
+      { title: 'La inflación', ids: ['ipc-general', 'ipc-subyacente', 'ipc-energia', 'ipc-servicios', 'precios-industriales'] },
+      { title: 'Del campo a la mesa', ids: ['aceite-oliva-origen'] },
+      { title: 'Carburantes', ids: ['gasolina-95-estaciones', 'gasoleo-a-estaciones'] },
+      // El Boletín petrolero de la UE va por detrás de las gasolineras (Ministerio): solo para comparar con Europa.
+      { title: 'Carburantes: para comparar con la UE', ids: ['gasolina-95', 'gasoleo-a'] },
+    ],
+    bars: [
+      { title: 'Qué sube y qué baja', note: 'Cambio de los precios en un año en cada uno de los trece grupos de gasto del IPC, de mayor a menor.', prefix: 'ipc-grupo-', signed: true, ref: 'ipc-general', refName: 'Inflación general' },
+      { title: 'La cesta de básicos', note: 'Cambio en un año del precio de catorce cosas que casi todos los hogares pagan, según el IPC.', prefix: 'cesta-', signed: true, ref: 'ipc-general', refName: 'Inflación general' },
+    ],
+  },
+  'cuentas-publicas': {
+    main: 'deuda-pib',
+    headline: (c) => ['La deuda pública equivale al ', `${n(c.v, 1)} %`, ` del PIB${points(c, 1)}`],
+    charts: [
+      { a: 'gasto-publico-pib', b: 'ingresos-publicos-pib', title: 'Lo que gastan y lo que ingresan las administraciones', aLabel: 'Gasto', bLabel: 'Ingresos', note: 'En porcentaje del PIB. La distancia entre las dos líneas es el déficit o el superávit de cada año.' },
+      { a: 'deficit-pib' },
+    ],
+    groups: [
+      { title: 'Deuda y déficit', ids: ['deuda-pib', 'deuda-publica-euros', 'deuda-publica-por-habitante', 'deficit-pib', 'deficit-comunidades-pib', 'deuda-publica-exterior'] },
+      { title: 'Lo que cuesta la deuda del Estado y quién la tiene', ids: ['deuda-estado-tipo-medio', 'deuda-estado-coste-emisiones', 'deuda-estado-vida-media', 'deuda-estado-no-residentes', 'deuda-estado-banco-espana'] },
+      { title: 'Ingresos', ids: ['ingresos-publicos-pib', 'presion-fiscal', 'recaudacion-total'] },
+      { title: 'Gasto', ids: ['gasto-publico-pib', 'gasto-pensiones-proteccion-pib', 'gasto-pensiones-pib', 'gasto-defensa-pib'] },
+      { title: 'España y el presupuesto de la UE', ids: ['ue-saldo-presupuesto', 'ue-saldo-con-ngeu', 'ue-gasto-espana', 'ue-ngeu-espana', 'ue-aportacion-espana'] },
+      { title: 'Fondos de cohesión 2021-2027', ids: ['fondos-cohesion-pagado-pct', 'fondos-cohesion-pagado'] },
+      { title: 'Cuentas de los ayuntamientos', ids: ['sueldo-alcalde', 'ayto-gasto-habitante', 'ayto-ingresos-habitante', 'ayto-saldo-habitante', 'ayto-impuestos-habitante', 'ayto-personal-habitante', 'ayto-inversion-habitante', 'ayto-gasto-social-habitante'] },
+      { title: 'Contratos públicos', ids: ['contratos-adjudicados-importe', 'contratos-menores-importe', 'contratos-una-oferta-pct', 'contratos-sin-publicidad-pct'] },
+      { title: 'Impuestos de los ayuntamientos', ids: ['ibi-tipo-urbana', 'ivtm-turismo', 'icio-tipo'] },
+      { title: 'Pensiones', ids: ['pensiones-numero', 'pensiones-jubilacion', 'pension-media', 'pension-media-jubilacion', 'pensiones-no-contributivas', 'pension-no-contributiva-media'] },
+    ],
+    bars: [
+      {
+        title: 'De quién es la deuda',
+        note: 'Lo que debe cada administración. Las cuatro suman más que el total porque una parte es deuda de unas administraciones con otras.',
+        ids: ['deuda-estado-euros', 'deuda-comunidades-euros', 'deuda-seguridad-social-euros', 'deuda-ayuntamientos-euros'],
+        names: { 'deuda-estado-euros': 'Estado y sus organismos', 'deuda-comunidades-euros': 'Comunidades autónomas', 'deuda-seguridad-social-euros': 'Seguridad Social', 'deuda-ayuntamientos-euros': 'Ayuntamientos y diputaciones' },
+        second: { 'deuda-estado-euros': 'deuda-estado-pib', 'deuda-comunidades-euros': 'deuda-comunidades-pib', 'deuda-seguridad-social-euros': 'deuda-seguridad-social-pib', 'deuda-ayuntamientos-euros': 'deuda-ayuntamientos-pib' },
+      },
+      {
+        title: 'Qué impuestos recaudan más',
+        note: 'Lo que ha ingresado la Agencia Tributaria por cada impuesto en los últimos doce meses, y su peso en el total.',
+        ids: ['recaudacion-irpf', 'recaudacion-iva', 'recaudacion-sociedades', 'recaudacion-especiales'],
+        names: { 'recaudacion-irpf': 'IRPF', 'recaudacion-iva': 'IVA', 'recaudacion-sociedades': 'Impuesto de sociedades', 'recaudacion-especiales': 'Impuestos especiales' },
+        shareOf: 'recaudacion-total', restName: 'Otros impuestos y tasas',
+      },
+    ],
+    rank: { id: 'deuda-comunidades-pib', title: 'La deuda de cada comunidad autónoma', lead: 'En porcentaje del PIB de cada comunidad.' },
+  },
+  mercados: {
+    tool: { href: '/calculadoras/#hipoteca', label: 'Calcula la cuota de una hipoteca con el euríbor de hoy' },
+    main: 'euribor-12m',
+    headline: (c) => ['El euríbor está en el ', `${n(c.v, 3)} %`, points(c, 2, 'por encima', 'por debajo', 'de hace un año')],
+    charts: [{ a: 'ibex-35' }, { a: 'prima-riesgo' }],
+    groups: [
+      { title: 'Tipos de interés', ids: ['euribor-12m', 'euribor-12m-diario', 'tipo-bce'] },
+      { title: 'Lo que cobran y pagan los bancos', ids: ['tipo-hipotecas-nuevas', 'tipo-credito-consumo', 'tipo-credito-empresas', 'tipo-depositos-plazo', 'morosidad-credito'] },
+      { title: 'Los bancos en cada territorio', ids: ['credito-hogares-empresas', 'depositos-hogares-empresas', 'oficinas-bancarias'] },
+      { title: 'Reclamaciones de los clientes', ids: ['reclamaciones-bancos-10mil', 'reclamaciones-bancos'] },
+      { title: 'Deuda del Estado', ids: ['prima-riesgo', 'bono-10-anos', 'letras-12-meses'] },
+      { title: 'Bolsa, divisa y petróleo', ids: ['ibex-35', 'euro-dolar', 'brent'] },
+    ],
+  },
+  demografia: {
+    main: 'poblacion',
+    headline: (c) => ['En España viven ', `${n(c.v / 1e6, 1)} millones`, ` de personas${c.prev === null ? '' : `, ${n(Math.abs(c.v - c.prev), 0)} ${c.v >= c.prev ? 'más' : 'menos'} que hace un año`}`],
+    charts: [
+      { a: 'nacimientos', b: 'defunciones', title: 'Nacimientos y defunciones', aLabel: 'Nacimientos', bLabel: 'Defunciones', note: 'Cuando mueren más personas de las que nacen, la población solo crece si llega gente de fuera.' },
+      { a: 'saldo-migratorio' },
+      { a: 'esperanza-vida' },
+      { a: 'fecundidad' },
+    ],
+    groups: [
+      { title: 'Cuántos somos', ids: ['poblacion', 'poblacion-nacida-extranjero', 'poblacion-extranjera-pct', 'nacidos-extranjero'] },
+      { title: 'Quién llega y quién se va', ids: ['saldo-migratorio', 'migracion-exterior', 'espanoles-extranjero'] },
+      { title: 'Asilo', ids: ['solicitudes-asilo', 'solicitudes-asilo-100mil', 'asilo-reconocimiento-pct'] },
+      { title: 'Hogares', ids: ['hogares', 'tamano-hogar', 'hogares-unipersonales-pct'] },
+      { title: 'Nacer y morir', ids: ['nacimientos', 'defunciones', 'natalidad', 'fecundidad', 'edad-media-maternidad', 'ive-tasa', 'esperanza-vida'] },
+      { title: 'De qué se muere', ids: ['muertes-cancer', 'muertes-circulatorio', 'muertes-respiratorio', 'muertes-suicidio'] },
+      { title: 'Exceso de mortalidad, calor y frío', ids: ['exceso-mortalidad', 'muertes-calor', 'muertes-frio'] },
+      { title: 'Bodas y divorcios', ids: ['nupcialidad', 'edad-primer-matrimonio', 'divorcios-tasa'] },
+    ],
+  },
+  desigualdad: {
+    main: 'riesgo-pobreza',
+    headline: (c) => ['El ', `${n(c.v, 1)} %`, ' de la población está en riesgo de pobreza o exclusión'],
+    charts: [
+      { a: 'gini' },
+      { a: 'llegar-fin-de-mes' },
+      { a: 'riqueza-10-mas-rico', b: 'riqueza-50-mas-pobre', title: 'La riqueza del 10 % más rico y la de la mitad más pobre', aLabel: '10 % más rico', bLabel: 'Mitad más pobre', note: 'Parte de toda la riqueza de los hogares (casas, ahorros e inversiones, menos deudas) que tiene cada grupo.' },
+    ],
+    groups: [
+      { title: 'Pobreza', ids: ['riesgo-pobreza', 'pobreza-infantil', 'pobreza-mayores', 'llegar-fin-de-mes'] },
+      { title: 'Lo que no se pueden permitir', ids: ['gastos-imprevistos-no-puede', 'vacaciones-no-puede', 'temperatura-vivienda-no-puede', 'comida-proteinas-no-puede'] },
+      { title: 'Ingreso mínimo vital', ids: ['imv-hogares', 'imv-beneficiarios', 'imv-cuantia-hogar'] },
+      { title: 'Reparto de la renta', ids: ['gini', 'renta-s80-s20', 'brecha-salarial'] },
+      { title: 'Reparto de la riqueza', ids: ['riqueza-10-mas-rico', 'riqueza-50-mas-pobre', 'gini-riqueza', 'riqueza-mediana-hogar'] },
+    ],
+  },
+  'servicios-publicos': {
+    main: 'espera-quirurgica-dias',
+    headline: (c) => ['Para operarse en la sanidad pública se esperan ', `${n(c.v, 0)} días`, ' de media'],
+    charts: [{ a: 'abandono-escolar' }, { a: 'justicia-asuntos-pendientes' }, { a: 'criminalidad-tasa' }, { a: 'muertes-trafico' }],
+    groups: [
+      { title: 'Sanidad', ids: ['gasto-sanidad-pib', 'espera-quirurgica-dias', 'espera-quirurgica-pacientes', 'espera-consultas-dias', 'espera-consultas-tasa', 'necesidades-medicas-no-atendidas', 'necesidades-medicas-lista-espera', 'medicos', 'enfermeras', 'camas-hospital', 'salud-percibida-buena'] },
+      { title: 'Salud y hábitos', ids: ['obesidad-adultos', 'fumadores-diarios', 'sedentarismo-ocio', 'depresion'] },
+      { title: 'Alcohol, tabaco y drogas', ids: ['estudiantes-alcohol', 'estudiantes-borracheras', 'estudiantes-tabaco', 'estudiantes-cannabis', 'cannabis-adultos', 'cocaina-adultos', 'hipnosedantes-adultos'] },
+      { title: 'Gripe, COVID-19 y virus respiratorios, cada semana', ids: ['ira-atencion-primaria', 'gripe-atencion-primaria', 'covid-atencion-primaria', 'irag-hospital'] },
+      { title: 'VIH e infecciones de transmisión sexual', ids: ['vih-diagnosticos', 'its-gonorrea', 'its-sifilis'] },
+      { title: 'Gasto sanitario y recetas', ids: ['gasto-sanitario-ccaa-habitante', 'gasto-sanitario-ccaa-pib', 'recetas-gasto-habitante', 'recetas-gasto', 'recetas-envases', 'recetas-gasto-envase'] },
+      { title: 'Dependencia', ids: ['dependencia-lista-espera', 'dependencia-lista-espera-pct', 'dependencia-dias-espera', 'dependencia-con-derecho', 'dependencia-con-prestacion', 'dependencia-teleasistencia', 'dependencia-ayuda-domicilio', 'dependencia-residencial', 'dependencia-cuidados-familiares'] },
+      { title: 'Residencias', ids: ['residencias-mayores-pct', 'residencias-plazas', 'residencias-centros', 'residencias-ocupacion', 'residencias-publicas-pct'] },
+      { title: 'Educación', ids: ['gasto-educacion-pib', 'gasto-educacion-habitante', 'becas-gasto', 'escolarizacion-0-2', 'idoneidad-15', 'graduacion-eso', 'graduacion-bachillerato', 'graduacion-fp-medio', 'graduacion-fp-superior', 'universitarios-matriculados', 'universidad-precio-credito', 'egresados-afiliados', 'abandono-escolar', 'estudios-superiores-25-34', 'pisa-matematicas', 'pisa-lectura', 'pisa-ciencias'] },
+      { title: 'Alumnos por profesor', ids: ['alumnos-por-profesor', 'alumnos-por-profesor-publica', 'alumnos-por-profesor-privada', 'alumnos-por-profesor-primaria', 'alumnos-por-profesor-eso'] },
+      { title: 'Justicia', ids: ['justicia-asuntos-pendientes', 'justicia-asuntos-ingresados', 'justicia-asuntos-resueltos', 'justicia-pendencia', 'justicia-congestion', 'justicia-resolucion', 'justicia-litigiosidad', 'condenados-tasa'] },
+      { title: 'Corrupción en los tribunales', ids: ['corrupcion-acusados', 'corrupcion-sentencias', 'corrupcion-condenas-pct'] },
+      { title: 'Cuánto tarda la justicia', ids: ['justicia-duracion-civil', 'justicia-duracion-instruccion', 'justicia-duracion-penal', 'justicia-duracion-contencioso', 'justicia-duracion-social', 'justicia-duracion-despidos'] },
+      { title: 'Seguridad', ids: ['criminalidad-tasa', 'criminalidad-infracciones', 'criminalidad-homicidios', 'delitos-odio', 'delitos-odio-tasa', 'muertes-trafico'] },
+      // Eurostat va años por detrás de Interior: solo para comparar con la UE.
+      { title: 'Seguridad: para comparar con la UE', ids: ['homicidios'] },
+      { title: 'Violencia contra las mujeres', ids: ['victimas-mortales-violencia-genero', 'huerfanos-violencia-genero', 'violencia-genero-denuncias', 'violencia-genero-victimas', 'violencia-genero-ordenes-proteccion', 'llamadas-016', 'atenpro-usuarias', 'dispositivos-alejamiento', 'viogen-casos-activos'] },
+    ],
+    bars: [
+      {
+        title: 'Dónde se acumulan los asuntos',
+        note: 'Asuntos pendientes en los juzgados al acabar el año, por tipo de justicia, y su peso en el total.',
+        ids: ['justicia-pendientes-civil', 'justicia-pendientes-penal', 'justicia-pendientes-social', 'justicia-pendientes-contencioso'],
+        names: { 'justicia-pendientes-civil': 'Civil', 'justicia-pendientes-penal': 'Penal', 'justicia-pendientes-social': 'Social (laboral)', 'justicia-pendientes-contencioso': 'Contencioso-administrativa' },
+        shareOf: 'justicia-asuntos-pendientes',
+      },
+      {
+        title: 'Qué delitos se registran más',
+        note: 'Casos conocidos por la policía en los últimos doce meses, por cada 100.000 habitantes.',
+        ids: ['criminalidad-hurtos', 'criminalidad-ciber', 'criminalidad-robos-domicilios', 'criminalidad-robos-violencia', 'criminalidad-vehiculos', 'criminalidad-drogas', 'criminalidad-sexual', 'criminalidad-violaciones', 'criminalidad-homicidios'],
+      },
+    ],
+  },
+  infraestructuras: {
+    main: 'inversion-publica-pib',
+    headline: (c) => ['La inversión pública equivale al ', `${n(c.v, 1)} %`, ` del PIB${points(c, 1)}`],
+    charts: [
+      { a: 'inversion-ferrocarril-real', b: 'inversion-carreteras-real', title: 'Lo que se invierte en ferrocarril y en carreteras, descontando la inflación', aLabel: 'Ferrocarril', bLabel: 'Carreteras', govs: true, note: 'Millones de euros a precios constantes de 2015, para que la subida de precios no distorsione la comparación entre años. Obra nueva, ampliación y renovación de la red, de todas las administraciones y de entidades públicas como Adif, sin el mantenimiento ordinario.' },
+      { a: 'inversion-ferrocarril-km-av', title: 'Inversión en ferrocarril por cada kilómetro de alta velocidad' },
+      { a: 'red-alta-velocidad' },
+      { a: 'inversion-transportes-ejecutada-real' },
+      { a: 'inversion-transporte-pib' },
+      { a: 'inversion-transportes-ejecucion' },
+    ],
+    groups: [
+      { title: 'Cuánto se invierte', ids: ['inversion-publica-pib', 'inversion-transporte-pib', 'gasto-transporte-pib', 'inversion-ferrocarril-real', 'inversion-carreteras-real', 'inversion-ferrocarril-habitante', 'inversion-carreteras-habitante', 'inversion-ferrocarril', 'inversion-carreteras'] },
+      { title: 'La red y lo invertido por kilómetro', ids: ['red-alta-velocidad', 'red-ferroviaria', 'red-autovias', 'inversion-ferrocarril-km', 'inversion-ferrocarril-km-av', 'inversion-carreteras-km'] },
+      { title: 'Viajeros del transporte público', ids: ['viajeros-transporte-urbano', 'viajeros-metro', 'viajeros-autobus-urbano', 'viajeros-cercanias', 'viajeros-alta-velocidad'] },
+      { title: 'Aeropuertos y puertos', ids: ['pasajeros-aeropuertos', 'pasajeros-puertos', 'cruceristas', 'mercancias-puertos'] },
+      { title: 'Internet: fibra, 1 Gbps y 5G', ids: ['cobertura-fibra', 'cobertura-1gbps', 'cobertura-5g'] },
+      { title: 'Internet y móvil contratados', ids: ['internet-fijo-100hab', 'fibra-lineas-pct', 'moviles-100hab', 'portabilidades-movil', 'antenas-5g'] },
+      { title: 'Presupuesto y ejecución', ids: ['inversion-transportes-presupuesto', 'inversion-transportes-ejecutada', 'inversion-transportes-ejecutada-real', 'inversion-transportes-ejecucion', 'inversion-estado-ejecucion'] },
+    ],
+    tool: { href: '#ejecucion', label: 'Ver lo presupuestado y lo ejecutado, año a año' },
+  },
+  'energia-clima': {
+    main: 'renovables',
+    headline: (c) => ['El ', `${n(c.v, 1)} %`, ' de la energía que se consume es renovable'],
+    charts: [{ a: 'electricidad-renovables', title: 'Electricidad renovable: España frente a la UE' }, { a: 'precio-electricidad', title: 'Precio de la electricidad · ' + ambitoIndicador('precio-electricidad'), aLabel: ambitoIndicador('precio-electricidad') }, { a: 'agua-embalsada' }, { a: 'emisiones-gei' }],
+    groups: [
+      { title: 'Energía y clima', ids: ['renovables', 'dependencia-energetica', 'emisiones-gei', 'emisiones-gei-trimestre'] },
+      { title: 'Calidad del aire', ids: ['particulas-pm25', 'particulas-pm10'] },
+      { title: 'Electricidad', ids: ['demanda-electrica', 'demanda-electrica-hab', 'generacion-electrica-ree', 'generacion-renovable-ree', 'precio-electricidad', 'precio-luz-pvpc', 'electricidad-fosiles'] },
+      { title: 'Lo que pagan los hogares por la energía', ids: ['precio-luz-hogares', 'precio-gas-hogares'] },
+      // Eurostat llega un mes después que Red Eléctrica: sus cifras de España quedan para comparar con la UE.
+      { title: 'Electricidad: para comparar con la UE', ids: ['electricidad-generada', 'electricidad-renovables'] },
+      { title: 'Agua embalsada', ids: ['agua-embalsada', 'agua-embalsada-consumo', 'agua-embalsada-hidroelectrica'] },
+      { title: 'El agua del grifo: consumo y precio', ids: ['consumo-agua-hogares', 'precio-agua'] },
+      { title: 'Basura y reciclaje', ids: ['residuos-municipales-hab', 'reciclaje-residuos-municipales', 'residuos-mezclados-hab'] },
+      { title: 'Incendios forestales', ids: ['superficie-quemada'] },
+      { title: 'Gasolina y gasóleo que se venden', ids: ['consumo-gasolina', 'consumo-gasoleo-a'] },
+      { title: 'Gas natural y petróleo: cuánto se consume y de dónde viene', ids: ['consumo-gas-natural', 'consumo-gas-generacion', 'importaciones-gas', 'importaciones-crudo'] },
+      { title: 'Coche eléctrico: puntos de recarga', ids: ['puntos-recarga', 'puntos-recarga-rapida', 'puntos-recarga-100mil'] },
+      { title: 'Autoconsumo con placas solares', ids: ['autoconsumo-fotovoltaico', 'autoconsumo-fotovoltaico-hab', 'autoconsumo-fotovoltaico-energia'] },
+    ],
+    bars: [
+      {
+        title: 'Con qué se genera la electricidad',
+        note: 'Peso de cada tecnología en la electricidad generada en el mes. No suman 100 porque faltan otras fuentes menores.',
+        ids: ['electricidad-solar', 'electricidad-gas', 'electricidad-nuclear', 'electricidad-eolica', 'electricidad-hidraulica', 'electricidad-carbon'],
+        names: { 'electricidad-solar': 'Solar', 'electricidad-gas': 'Gas natural', 'electricidad-nuclear': 'Nuclear', 'electricidad-eolica': 'Eólica', 'electricidad-hidraulica': 'Hidráulica', 'electricidad-carbon': 'Carbón' },
+      },
+      { title: 'El agua de los embalses, por cuencas', note: 'Agua embalsada en cada cuenca hidrográfica, en porcentaje de su capacidad.', regionsOf: 'agua-embalsada', level: 'cuencas', ref: 'agua-embalsada', refName: 'España' },
+    ],
+    tool: { href: '#generacion', label: 'Ver con qué se produce la electricidad en cada comunidad' },
+  },
+};

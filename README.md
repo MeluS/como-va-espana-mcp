@@ -33,7 +33,7 @@ https://comovaespana.es/mcp
 
 Está publicado en el [registro oficial de MCP](https://registry.modelcontextprotocol.io/v0.1/servers?search=es.comovaespana) como `es.comovaespana/como-va-espana`.
 
-> Este repositorio es la guía pública del servidor. El servidor ya está en marcha en `comovaespana.es/mcp`; no hace falta descargar ni ejecutar nada de aquí.
+> Este repositorio es la guía pública del servidor y, por transparencia, su [código](codigo/LEEME.md). El servidor ya está en marcha en `comovaespana.es/mcp`; no hace falta descargar ni ejecutar nada de aquí.
 
 ---
 
@@ -898,13 +898,14 @@ curl https://comovaespana.es/mcp \
 - **Gráficas:** extensión MCP Apps (`ui://como-va-espana/grafica.html`) e imagen PNG en `/grafica/<indicador>.png`.
 - **Uso razonable:** cada conexión dispone de 450 unidades por minuto. Una consulta sencilla consume 1 y una consulta a una fuente externa consume 6. El máximo es de 450 sencillas o 75 externas, y puedes combinar ambas dentro del mismo saldo. Para descargas masivas, usa la [API abierta](https://comovaespana.es/datos-abiertos/#api).
 - **Registro oficial:** [`server.json`](server.json), publicado como `es.comovaespana/como-va-espana`.
+- **Código:** el del servidor está en [`codigo/`](codigo/LEEME.md), copiado solo desde el repositorio de la web cada vez que cambia, con licencia MIT.
 - **Este README:** las listas de herramientas e indicadores las rehace cada día [`scripts/actualizar_readme.py`](scripts/actualizar_readme.py) preguntando al propio servidor.
 - [Verificación pública de las 41 herramientas](https://github.com/MeluS/como-va-espana-mcp/wiki/Verificacion), con las dos rondas de consultas, fuentes y correcciones del 6 de diciembre de 2026.
 - **Wiki:** guías para conectar, recetas por tipo de pregunta, qué significa cada campo de las respuestas y cómo se comprueban los datos, en la [wiki](https://github.com/MeluS/como-va-espana-mcp/wiki) (se edita en la carpeta [`wiki/`](wiki/Home.md)). La página de [herramientas](wiki/Herramientas.md), con los parámetros de cada una, se rehace sola cada día.
 
 ## Licencia y cita
 
-Los textos y datos propios del proyecto se publican con licencia [Creative Commons Atribución 4.0 (CC BY 4.0)](LICENSE). Los originales de terceros conservan sus condiciones de uso. Al citar una cifra, indica su fuente, el periodo y ¿Cómo va España?. Las fichas de indicadores incluyen una cita preparada en `como_citar`. [Condiciones de reutilización](https://comovaespana.es/datos-abiertos/#licencia)
+Los textos y datos propios del proyecto se publican con licencia [Creative Commons Atribución 4.0 (CC BY 4.0)](LICENSE). El código del servidor, en [`codigo/`](codigo/LEEME.md), con licencia [MIT](codigo/LICENSE). Los originales de terceros conservan sus condiciones de uso. Al citar una cifra, indica su fuente, el periodo y ¿Cómo va España?. Las fichas de indicadores incluyen una cita preparada en `como_citar`. [Condiciones de reutilización](https://comovaespana.es/datos-abiertos/#licencia)
 
 ## Privacidad
 
@@ -925,6 +926,7 @@ Si un dato no cuadra con su fuente, [avísanos en la web](https://comovaespana.e
 - **Sources:** INE, Eurostat, Bank of Spain, ECB, Social Security, SEPE, BOE, Congress, Ministry of the Interior, CIS, OECD, IMF and other public bodies. Updated daily.
 - **Every answer** carries `fuente` (official source), `enlace` (link to the page), `como_citar` (ready-made citation), the exact source series code and whether the figure is provisional.
 - **<!-- inicio:h_en -->43<!-- fin:h_en --> tools**, including `search` and `fetch` for ChatGPT research connectors, and charts rendered in-chat via MCP Apps.
+- **Source code:** the server's code is in [`codigo/`](codigo/LEEME.md) (MIT), mirrored automatically from the website's repository.
 - **Language:** responses are in Spanish; ask your assistant in any language and it will translate.
 
 Quick setup:

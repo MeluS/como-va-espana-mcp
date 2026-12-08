@@ -1,0 +1,696 @@
+import type { Point } from './format';
+
+// Entiende una pregunta escrita con palabras corrientes («¿ha subido el alquiler en Málaga?») y la convierte en
+// un dato (indicador) y un lugar. Sin inteligencia artificial: una lista de temas con sus sinónimos y los nombres
+// de comunidades, provincias y municipios. Funciones puras: las usan el buscador (navegador) y las pruebas.
+
+/** Indicador en corto: [nombre, unidad, decimales, niveles (1 comunidades, 2 provincias, 4 municipios), tipo (v: ya es una variación anual), cambio, fuente, qué es mejor, momento]. */
+/** Filas por código INE, alineadas con los periodos del indicador en la provincia. */
+export type HistoricoMunicipal = {
+  periodos: string[];
+  municipios: Record<string, (number | [number, NonNullable<Point['s']>] | null)[]>;
+};
+
+export type AskInd = [name: string, unit: string, dec: number, levels: number, kind: 'n' | 'v', delta: 'pp' | 'pct', source: string, better: 'up' | 'down' | 'neutral', moment?: 1 | 2];
+export type AskIndex = {
+  ind: Record<string, AskInd>;
+  fuentesTerritoriales?: Record<string, Partial<Record<'ccaa' | 'prov' | 'muni', string>>>;
+  cortesTerritoriales?: Record<string, Partial<Record<'ccaa' | 'prov' | 'muni', string>>>;
+  /** Comunidades: [código, nombre, dirección de su ficha]. */
+  ccaa: [string, string, string][];
+  /** Provincias: [código, nombre, dirección de su ficha, código de su comunidad]. */
+  prov: [string, string, string, string][];
+  /** Municipios, del más al menos poblado: [código INE, nombre, 0 sin ficha | 1 con ficha | 2 con ficha y la provincia en la dirección]. */
+  muni: [string, string, 0 | 1 | 2][];
+  /** Países de la UE con página de comparación: [nombre, dirección]. */
+  pais: [string, string][];
+  /** Presidentes con balance: [nombre corto, dirección, título]. */
+  pres: [string, string, string][];
+};
+
+export type Level = 'es' | 'ccaa' | 'prov' | 'muni';
+export type Place = { level: Level; code: string; name: string; href: string; kind: string; prov?: string; ccaa?: string; /** Puesto por población entre los municipios. */ rank?: number };
+export type Parsed = {
+  /** Indicadores del tema, por orden de preferencia. Vacío si la pregunta no nombra ningún dato. */
+  ids: string[];
+  place: Place | null;
+  /** El mismo nombre en otros niveles (Málaga es municipio y provincia). */
+  also: Place[];
+  /** Año solicitado o año de referencia si se pregunta «desde». */
+  year: number | null;
+  periodo?: { prefijo: string; desde: boolean; otro?: string };
+  avisoConsulta?: string;
+  /** La pregunta lleva entero el nombre de este indicador; `resto` son las demás palabras, sin las fechas. */
+  nombre?: { id: string; resto: string };
+  enlaceParoInsular?: boolean;
+  serpavi?: boolean;
+  nivelPedido?: Level;
+  /** Otras páginas que responden: un país, el balance de un presidente. */
+  links: { t: string; u: string; k: string }[];
+  /** Palabras de la pregunta que no se han entendido («ley» en «ley de vivienda»). */
+  unknown: string[];
+};
+
+export const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+const tokens = (s: string) => norm(s).replace(/[^a-z0-9ñ]+/g, ' ').trim().split(' ').filter(Boolean);
+/** Un nombre de lugar tal como se guarda en la lista de nombres: «A Coruña» es «a coruna». */
+export const placeKey = (s: string) => tokens(s).join(' ');
+/** Raíz aproximada de una palabra, para que «alquileres» y «alquiler» o «parados» y «parado» cuenten igual. */
+export function stem(w: string): string {
+  if (w.length > 4 && w.endsWith('s') && !/[iu]s$/.test(w)) w = w.slice(0, -1);
+  if (w.length > 4 && w.endsWith('e')) w = w.slice(0, -1);
+  return w;
+}
+
+const STOP = new Set(['de', 'del', 'la', 'el', 'los', 'las', 'en', 'y', 'a', 'al', 'por', 'para', 'un', 'una', 'lo', 'le', 'se', 'que', 'con', 'o', 'e', 'su', 'sus', 'mi', 'es']);
+// Palabras de la pregunta que no nombran ni un dato ni un lugar.
+const FILLER = new Set(('cuanto cuanta cuantos cuantas cual cuales como que donde cuando quien por porque ha han he hemos habia hay es son esta estan estaba va van fue sido ser estar sigue siguen '
+  + 'subido subida sube suben subir subiendo bajado bajada baja bajan bajar bajando aumentado aumenta aumentan aumento crecido crece crecen caido cae caen reducido reduce cambiado cambia cambio '
+  + 'evolucion evoluciona evolucionado dato datos cifra cifras numero mucho poco mas menos ahora hoy actual actualmente ultimo ultima ultimos ano anos mes meses desde hasta hace tiene tienen tener '
+  + 'cuesta cuestan vale valen costar caro cara barato alto alta bajo medio media nivel total situacion verdad cierto si no ya muy tan sobre entre respecto frente contra durante antes despues '
+  + 'vive viven vivir gente personas persona ciudad pueblo municipio provincia comunidad autonoma region zona pais nacional mi me nos tu').split(' '));
+const PREP = new Set(['en', 'de', 'del', 'para', 'a']);
+// Palabras de medida que no cambian de qué dato se habla.
+const GENERICAS = new Set(['precio', 'precios', 'tasa', 'tasas', 'cantidad', 'porcentaje', 'indice', 'coste', 'costes', 'valor', 'importe']);
+// Municipios cuyo nombre es también una palabra corriente: solo cuentan como lugar detrás de «en» («paro en Camas»).
+const AMBIG = new Set(('alameda alamo aldea antigua ares barrios blanca camas campana campos carlota carolina casar casares consell dolores frontera fortuna grado guarda herrera ingenio '
+  + 'molinos mora muela mula muro muros nava navas oliva paso pino pinto pizarra posadas rambla rosal rosario rota salas selva silla solana toro union vera real viso valle sierra '
+  + 'puerto villa casas torre torres pozo monte campo rio vega luz pinos olivos encinas robledo carpio espinar escorial estrada').split(' '));
+
+type Topic = { k: string[]; ids: string[]; weak?: boolean };
+/** Temas: cómo lo dice la gente y a qué indicadores lleva, del más general al más concreto. */
+const TOPICS: Topic[] = [
+  { k: ['alquiler', 'alquilar', 'precio alquiler', 'renta alquiler', 'alquiler piso', 'alquiler vivienda', 'arrendamiento'], ids: ['alquiler-fotocasa', 'alquiler-idealista', 'alquiler-piso-fotocasa', 'alquiler-piso-idealista', 'alquiler-medio', 'alquiler-m2', 'precio-alquiler', 'alquiler-indice'] },
+  { k: ['alquiler metro cuadrado', 'alquiler m2', 'alquiler metro', 'metro cuadrado alquiler'], ids: ['alquiler-fotocasa', 'alquiler-idealista', 'alquiler-m2', 'alquiler-medio'] },
+  { k: ['tasa de paro', 'paro EPA'], ids: ['tasa-paro'] },
+  { k: ['paro', 'parado', 'desempleo', 'desempleado', 'sin trabajo'], ids: ['tasa-paro', 'paro-registrado'] },
+  { k: ['paro registrado', 'apuntado paro', 'lista paro', 'sepe'], ids: ['paro-registrado'] },
+  { k: ['tasa de paro municipal', 'tasa de paro por municipio', 'tasa de paro de mi ciudad', 'tasa de paro de la ciudad', 'paro por ciudades', 'paro en las ciudades'], ids: ['tasa-paro-municipios'] },
+  { k: ['paro juvenil', 'paro joven', 'desempleo juvenil', 'desempleo joven', 'joven paro', 'joven parado', 'tasa paro juvenil', 'tasa paro joven', 'paro menor 25'], ids: ['tasa-paro-juvenil'] },
+  { k: ['paro mujer', 'paro femenino', 'mujer paro', 'tasa paro mujer', 'tasa paro femenino'], ids: ['tasa-paro-mujeres'] },
+  { k: ['paro hombre', 'paro masculino', 'tasa paro hombre'], ids: ['tasa-paro-hombres'] },
+  { k: ['paro larga duracion'], ids: ['paro-larga-duracion'] },
+  { k: ['afiliado', 'afiliacion', 'seguridad social', 'empleo', 'trabajador', 'trabajo', 'gente trabajando', 'cotizante'], ids: ['afiliados-ss', 'ocupados', 'tasa-empleo'] },
+  { k: ['ocupado', 'persona empleo'], ids: ['ocupados', 'afiliados-ss'] },
+  { k: ['tasa empleo'], ids: ['tasa-empleo'] },
+  { k: ['salario', 'sueldo', 'nomina', 'salario medio', 'sueldo medio', 'se cobra', 'se gana'], ids: ['salario-medio', 'salario-medio-epa', 'coste-salarial-trabajador'] },
+  { k: ['coste laboral', 'coste salarial', 'salario trimestral', 'sueldo trimestral'], ids: ['coste-salarial-trabajador'] },
+  { k: ['salario epa', 'salario mensual', 'sueldo mensual', 'sueldo al mes', 'salario al mes'], ids: ['salario-medio-epa'] },
+  { k: ['salario minimo', 'sueldo minimo', 'smi'], ids: ['salario-minimo'] },
+  { k: ['renta', 'renta media', 'ingreso', 'renta persona', 'renta habitante', 'rico', 'riqueza'], ids: ['renta-media', 'renta-hogar'] },
+  { k: ['renta hogar', 'ingreso hogar', 'renta familia'], ids: ['renta-hogar', 'renta-media'] },
+  { k: ['poblacion', 'habitante', 'vecino', 'censo', 'padron', 'cuanta gente', 'gente vive'], ids: ['poblacion'] },
+  { k: ['vivienda', 'piso', 'casa', 'precio vivienda', 'precio piso', 'precio casa', 'comprar casa', 'comprar piso', 'comprar vivienda', 'inmobiliario'], ids: ['precio-vivienda', 'precio-vivienda-m2', 'precio-compraventa-vivienda'] },
+  { k: ['precio escriturado', 'precio de compraventa', 'cuanto cuesta una casa', 'cuanto cuesta un piso', 'precio notarial', 'notarios vivienda', 'escrituras vivienda'], ids: ['precio-compraventa-vivienda', 'precio-compraventa-vivienda-m2'] },
+  { k: ['precio metro cuadrado', 'metro cuadrado', 'precio m2', 'vivienda metro cuadrado'], ids: ['precio-vivienda-m2', 'alquiler-fotocasa', 'alquiler-idealista'] },
+  { k: ['compraventa', 'venta vivienda', 'venta piso', 'venta casa', 'se vende'], ids: ['compraventas-vivienda', 'transacciones-vivienda'] },
+  { k: ['transaccion inmobiliaria', 'transacciones vivienda', 'notario', 'notaria', 'viviendas vendidas'], ids: ['transacciones-vivienda', 'compraventas-vivienda'] },
+  { k: ['hipoteca', 'hipoteca firmada'], ids: ['hipotecas-vivienda', 'euribor-12m'] },
+  { k: ['anos de sueldo', 'anos de renta', 'anos de salario', 'anos sueldo vivienda', 'anos sueldo casa', 'anos sueldo piso', 'accesibilidad vivienda', 'vivienda asequible', 'precio vivienda renta', 'precio vivienda sueldo', 'precio vivienda salario', 'poder comprar casa', 'poder comprar vivienda'], ids: ['vivienda-anos-renta', 'hipoteca-esfuerzo'] },
+  { k: ['esfuerzo hipoteca', 'esfuerzo compra', 'esfuerzo comprar', 'cuota hipoteca renta', 'renta hipoteca', 'sueldo hipoteca', 'cuanto se va hipoteca', 'esfuerzo financiero'], ids: ['hipoteca-esfuerzo', 'vivienda-anos-renta'] },
+  { k: ['rentabilidad del alquiler por provincia', 'rentabilidad alquiler irpf', 'viviendas alquiladas', 'pisos alquilados', 'alquiler en la renta', 'alquiler declarado', 'caseros'], ids: ['rentabilidad-alquiler-irpf', 'viviendas-alquiladas-irpf-pct', 'viviendas-alquiladas-irpf'] },
+  { k: ['reclamaciones a los bancos', 'reclamaciones bancarias', 'quejas bancos', 'reclamar al banco', 'reclamaciones banco de espana'], ids: ['reclamaciones-bancos-10mil', 'reclamaciones-bancos'] },
+  { k: ['morosidad', 'morosidad hipoteca', 'impago hipoteca', 'hipoteca impagada', 'hipoteca sin pagar', 'credito dudoso', 'dudosidad'], ids: ['hipotecas-morosidad'] },
+  { k: ['rentabilidad alquiler', 'rentabilidad vivienda', 'rentabilidad piso', 'rendimiento alquiler', 'rentable alquilar', 'invertir vivienda', 'invertir piso', 'inversion vivienda'], ids: ['alquiler-rentabilidad-bruta'] },
+  { k: ['euribor'], ids: ['euribor-12m', 'euribor-12m-diario'] },
+  { k: ['obra nueva', 'vivienda nueva', 'construccion vivienda', 'se construye'], ids: ['visados-obra-nueva'] },
+  { k: ['desahucio', 'lanzamiento'], ids: ['desahucios', 'desahucios-alquiler', 'desahucios-hipoteca'] },
+  { k: ['okupa', 'okupacion', 'ocupacion ilegal', 'usurpacion', 'ocupacion vivienda', 'casa okupada'], ids: ['usurpaciones', 'ocupacion-ilegal-juicios'] },
+  { k: ['piso turistico', 'vivienda turistica', 'apartamento turistico', 'airbnb', 'alquiler turistico', 'vivienda uso turistico'], ids: ['viviendas-turisticas-pct', 'viviendas-turisticas'] },
+  { k: ['emancipacion', 'irse casa', 'emancipar', 'independizar', 'independizarse'], ids: ['edad-emancipacion'] },
+  { k: ['inflacion', 'ipc', 'coste vida', 'precio', 'la vida', 'carestia'], ids: ['ipc-general', 'ipc-subyacente'], weak: true },
+  { k: ['inflacion subyacente', 'ipc subyacente', 'subyacente'], ids: ['ipc-subyacente'] },
+  { k: ['alimento', 'comida', 'supermercado', 'cesta compra', 'compra', 'alimentacion'], ids: ['ipc-grupo-alimentos'] },
+  { k: ['gasto en comida', 'gasto en alimentacion', 'gastan en comida', 'gastan los hogares en comida', 'gasto en el supermercado', 'gasto en la compra', 'consumo de alimentos', 'consumo alimentario', 'panel de consumo', 'que comen los espanoles', 'cuanto se come', 'cuanto aceite se consume'], ids: ['gasto-alimentacion-hogar', 'ipc-grupo-alimentos'] },
+  { k: ['sector servicios', 'facturacion servicios', 'ventas servicios', 'cifra de negocios', 'facturacion empresas'], ids: ['cifra-negocios-servicios', 'comercio-minorista'] },
+  { k: ['luz', 'electricidad', 'factura luz', 'recibo luz', 'precio luz'], ids: ['cesta-electricidad', 'precio-electricidad', 'precio-luz-pvpc'] },
+  { k: ['omie', 'electricidad omie', 'precio electricidad omie', 'precio luz omie', 'electricidad mayorista', 'mercado mayorista de electricidad', 'precio mayorista de la luz'], ids: ['precio-electricidad'] },
+  { k: ['pvpc', 'luz regulada', 'tarifa regulada', 'precio regulado', 'precio de la luz hoy', 'precio luz hoy', 'luz manana', 'precio de la luz manana'], ids: ['precio-luz-pvpc'] },
+  { k: ['gasolina', 'carburante', 'combustible'], ids: ['gasolina-95-estaciones', 'gasolina-95', 'cesta-gasolina'] },
+  { k: ['diesel', 'gasoil', 'gasoleo'], ids: ['gasoleo-a-estaciones', 'gasoleo-a'] },
+  { k: ['aceite', 'aceite oliva'], ids: ['cesta-aceite-oliva', 'aceite-oliva-origen'] },
+  { k: ['aceite en origen', 'precio en origen', 'precios en origen', 'cobra el agricultor', 'agricultor', 'almazara', 'del campo a la mesa', 'mercas'], ids: ['aceite-oliva-origen'] },
+  { k: ['huevo'], ids: ['cesta-huevos'] },
+  { k: ['leche'], ids: ['cesta-leche'] },
+  { k: ['pan'], ids: ['cesta-pan'] },
+  { k: ['carne'], ids: ['cesta-carne'] },
+  { k: ['pescado'], ids: ['cesta-pescado'] },
+  { k: ['fruta'], ids: ['cesta-fruta'] },
+  { k: ['patata'], ids: ['cesta-patatas'] },
+  { k: ['cafe'], ids: ['cesta-cafe'] },
+  { k: ['gas', 'gas natural', 'calefaccion'], ids: ['cesta-gas'] },
+  { k: ['restaurante', 'bar', 'comer fuera', 'hosteleria'], ids: ['cesta-restaurantes'] },
+  { k: ['petroleo', 'brent', 'barril'], ids: ['brent'] },
+  { k: ['deuda', 'deuda publica', 'debe espana', 'deuda estado'], ids: ['deuda-pib', 'deuda-publica-euros', 'deuda-comunidades-pib'] },
+  { k: ['fibra', 'fibra optica', 'llega la fibra', 'banda ancha', 'cobertura de internet', 'internet en mi pueblo', 'ftth', 'internet rapido', '1 gbps', 'gigabit'], ids: ['cobertura-fibra', 'cobertura-1gbps'] },
+  { k: ['5g', 'cobertura 5g', 'cobertura movil'], ids: ['cobertura-5g', 'antenas-5g'] },
+  { k: ['antenas 5g', 'antenas de movil', 'estaciones base', 'antenas de telefonia'], ids: ['antenas-5g', 'cobertura-5g'] },
+  { k: ['lineas de internet', 'internet contratado', 'conexiones a internet', 'internet en casa', 'lineas de banda ancha', 'banda ancha contratada'], ids: ['internet-fijo-100hab', 'fibra-lineas-pct'] },
+  { k: ['fibra contratada', 'lineas de fibra', 'cuantos tienen fibra', 'adsl'], ids: ['fibra-lineas-pct', 'cobertura-fibra'] },
+  { k: ['lineas de movil', 'moviles por habitante', 'cuantos moviles', 'telefonia movil', 'lineas moviles'], ids: ['moviles-100hab'] },
+  { k: ['portabilidad', 'portabilidades', 'cambiar de compania', 'cambia de compania', 'cambian de compania', 'compania de movil', 'cambia de compania de movil', 'cambian de compania de movil', 'cambiar de compania de movil', 'cambiarse de compania de movil', 'cambio de compania de movil', 'cambiar de operador', 'cambiarse de operador', 'cambio de compania de movil', 'operadores de movil', 'cuota de mercado movil', 'companias telefonicas', 'operadoras', 'movistar', 'vodafone', 'orange'], ids: ['portabilidades-movil', 'moviles-100hab'] },
+  { k: ['intereses de la deuda', 'cuanto cuesta la deuda', 'coste de la deuda', 'tipo medio de la deuda', 'interes de la deuda', 'coste de financiacion del estado'], ids: ['deuda-estado-tipo-medio', 'deuda-estado-coste-emisiones'] },
+  { k: ['vida media de la deuda', 'vencimiento de la deuda'], ids: ['deuda-estado-vida-media'] },
+  { k: ['quien tiene la deuda', 'quien compra la deuda', 'tenedores de la deuda', 'deuda en manos de extranjeros', 'no residentes', 'deuda del banco de espana', 'compras del bce'], ids: ['deuda-estado-no-residentes', 'deuda-estado-banco-espana'] },
+  { k: ['deuda habitante', 'deuda persona', 'deuda cada espanol'], ids: ['deuda-publica-por-habitante'] },
+  { k: ['deuda comunidad', 'deuda autonomica', 'deuda autonomia'], ids: ['deuda-comunidades-pib', 'deuda-comunidades-euros'] },
+  { k: ['deuda ayuntamiento', 'deuda municipal'], ids: ['deuda-ayuntamientos-euros'] },
+  { k: ['deficit', 'deficit publico'], ids: ['deficit-pib'] },
+  { k: ['pib', 'economia', 'crecimiento', 'crecimiento economico', 'crece economia', 'recesion'], ids: ['pib-variacion-anual', 'pib-per-capita-territorios'] },
+  { k: ['pib per capita', 'pib habitante', 'pib persona', 'riqueza habitante'], ids: ['pib-per-capita', 'pib-per-capita-territorios'] },
+  { k: ['pension', 'pension media', 'pensionista'], ids: ['pension-media', 'pensiones-numero'] },
+  { k: ['jubilacion', 'jubilado', 'pension jubilacion'], ids: ['pension-media-jubilacion', 'pensiones-jubilacion'] },
+  { k: ['gasto pension'], ids: ['gasto-pensiones-pib'] },
+  { k: ['impuesto', 'recaudacion', 'recauda hacienda', 'recauda'], ids: ['recaudacion-total', 'presion-fiscal'] },
+  { k: ['iva'], ids: ['recaudacion-iva'] },
+  { k: ['irpf'], ids: ['recaudacion-irpf'] },
+  { k: ['incendios', 'incendios forestales', 'hectareas quemadas', 'superficie quemada', 'cuanto se ha quemado', 'fuegos forestales'], ids: ['superficie-quemada'] },
+  { k: ['fondos de cohesion', 'fondos feder', 'fondo social europeo', 'fondos europeos 2021-2027', 'fondos europeos de mi comunidad', 'ejecucion de fondos europeos', 'feder'], ids: ['fondos-cohesion-pagado-pct', 'fondos-cohesion-pagado'] },
+  { k: ['eurobarometro', 'confianza en la ue', 'confianza en europa', 'confianza en el gobierno', 'confianza en el parlamento', 'satisfaccion con la democracia', 'imagen de la ue', 'que opinan los espanoles de europa'], ids: ['confianza-ue', 'confianza-gobierno', 'confianza-parlamento', 'imagen-ue-positiva', 'satisfaccion-democracia', 'rumbo-pais-correcto'] },
+  { k: ['presupuesto de la ue', 'contribuyente neto', 'cuanto aporta espana a la ue', 'cuanto recibe espana de la ue', 'saldo con la ue', 'fondos europeos', 'dinero de europa', 'next generation'], ids: ['ue-saldo-presupuesto', 'ue-saldo-con-ngeu', 'ue-gasto-espana', 'ue-ngeu-espana', 'ue-aportacion-espana'] },
+  { k: ['sueldo del alcalde', 'sueldo alcalde', 'cuanto cobra el alcalde', 'cuanto gana el alcalde', 'salario del alcalde', 'sueldo de los alcaldes', 'alcaldes que mas cobran'], ids: ['sueldo-alcalde'] },
+  { k: ['proyeccion de poblacion', 'proyecciones de poblacion', 'cuantos seremos', 'poblacion en 2050', 'poblacion futura', 'cuantos habitantes habra'], ids: ['poblacion', 'mayores-65-pct'] },
+  { k: ['cine', 'espectadores de cine', 'ir al cine', 'entradas de cine', 'taquilla', 'salas de cine'], ids: ['cine-espectadores', 'cine-cuota-espanola'] },
+  { k: ['cine espanol', 'peliculas espanolas', 'cuota del cine espanol'], ids: ['cine-cuota-espanola', 'cine-espectadores'] },
+  { k: ['libros', 'libros publicados', 'libros editados', 'isbn', 'editoriales', 'titulos publicados'], ids: ['libros-editados'] },
+  { k: ['museos', 'visitantes de museos', 'visitas a museos'], ids: ['museos-visitantes'] },
+  { k: ['gasto en cultura', 'gasto cultural', 'presupuesto de cultura', 'dinero para cultura'], ids: ['gasto-cultura-ccaa-habitante'] },
+  { k: ['licencias federadas', 'federados', 'deporte federado', 'deportistas federados', 'federaciones deportivas', 'licencias deportivas'], ids: ['licencias-federadas', 'licencias-federadas-por-mil'] },
+  { k: ['consumo de gasolina', 'consumo de gasoleo', 'consumo de carburantes', 'consumo de combustible', 'litros de gasolina', 'cuanta gasolina se vende', 'venta de carburantes', 'diesel vendido'], ids: ['consumo-gasolina', 'consumo-gasoleo-a'] },
+  { k: ['renta agraria', 'cuanto ganan los agricultores', 'ingresos del campo', 'renta del campo', 'beneficio agrario'], ids: ['renta-agraria'] },
+  { k: ['precio de la tierra', 'precio de la hectarea', 'cuanto vale una hectarea', 'precio del suelo rustico', 'tierra agricola', 'tierras de cultivo'], ids: ['precio-tierra'] },
+  { k: ['cerdos', 'porcino', 'granjas de cerdos', 'cabaña porcina', 'cuantos cerdos hay'], ids: ['cabezas-porcino'] },
+  { k: ['vacas', 'vacuno', 'bovino', 'cabaña ganadera', 'ganado', 'ganaderia', 'cuantas vacas hay'], ids: ['cabezas-bovino', 'cabezas-porcino', 'cabezas-ovino', 'cabezas-caprino'] },
+  { k: ['ovejas', 'ovino', 'pastoreo'], ids: ['cabezas-ovino', 'cabezas-caprino'] },
+  { k: ['cabras', 'caprino'], ids: ['cabezas-caprino', 'cabezas-ovino'] },
+  { k: ['cuota de renovables', 'renovables sobre el consumo de energia', 'renovables en el consumo final'], ids: ['renovables'] },
+  { k: ['numero de viviendas turisticas', 'cuantas viviendas turisticas', 'cuantos pisos turisticos'], ids: ['viviendas-turisticas', 'viviendas-turisticas-pct'] },
+  { k: ['numero de huelgas', 'huelgas convocadas', 'cuantas huelgas'], ids: ['huelgas-numero', 'huelgas-jornadas', 'huelgas-participantes'] },
+  { k: ['numero de residencias', 'cuantas residencias', 'centros residenciales'], ids: ['residencias-centros', 'residencias-plazas'] },
+  { k: ['puntos de recarga', 'cargadores', 'electrolineras', 'recargar el coche', 'cargar el coche electrico', 'donde cargar el coche', 'recarga rapida', 'puntos de carga'], ids: ['puntos-recarga', 'puntos-recarga-100mil', 'puntos-recarga-rapida'] },
+  { k: ['autoconsumo', 'placas solares', 'paneles solares', 'autoconsumo solar', 'placas en el tejado', 'autoconsumo fotovoltaico'], ids: ['autoconsumo-fotovoltaico', 'autoconsumo-fotovoltaico-hab', 'autoconsumo-fotovoltaico-energia'] },
+  { k: ['consumo de electricidad', 'consumo electrico', 'demanda electrica', 'demanda de electricidad', 'cuanta electricidad se consume', 'electricidad por habitante'], ids: ['demanda-electrica', 'demanda-electrica-hab'] },
+  { k: ['consumo de gas', 'consumo de gas natural', 'cuanto gas se consume', 'gas para generar electricidad', 'ciclos combinados'], ids: ['consumo-gas-natural', 'consumo-gas-generacion'] },
+  { k: ['importaciones de gas', 'de donde viene el gas', 'gas de argelia', 'gas ruso', 'gas de estados unidos', 'gnl', 'gas natural licuado'], ids: ['importaciones-gas', 'consumo-gas-natural'] },
+  { k: ['importaciones de petroleo', 'importaciones de crudo', 'de donde viene el petroleo', 'petroleo crudo', 'crudo importado', 'quien vende petroleo a espana'], ids: ['importaciones-crudo'] },
+  { k: ['baja laboral', 'bajas laborales', 'baja medica', 'bajas medicas', 'incapacidad temporal', 'absentismo', 'de baja', 'bajas por enfermedad'], ids: ['bajas-prevalencia', 'bajas-incidencia', 'bajas-duracion'] },
+  { k: ['presion fiscal'], ids: ['presion-fiscal'] },
+  { k: ['gasto publico'], ids: ['gasto-publico-pib'] },
+  { k: ['gasto defensa', 'defensa', 'gasto militar'], ids: ['gasto-defensa-pib'] },
+  { k: ['salud percibida', 'buena salud', 'estado de salud', 'como se siente la gente de salud', 'salud de la poblacion', 'cuanta gente tiene buena salud'], ids: ['salud-percibida-buena'] },
+  { k: ['gasto sanidad', 'gasto sanitario'], ids: ['gasto-sanidad-pib', 'gasto-sanitario-ccaa-habitante'] },
+  { k: ['gasto sanitario por habitante', 'gasto sanitario por comunidad', 'gasto en sanidad por habitante', 'cuanto gasta en sanidad', 'cuanto se gasta en sanidad'], ids: ['gasto-sanitario-ccaa-habitante', 'gasto-sanitario-ccaa-pib'] },
+  { k: ['recetas', 'receta medica', 'medicamentos', 'gasto farmaceutico', 'gasto en farmacia', 'farmacia', 'envases de medicamentos'], ids: ['recetas-gasto', 'recetas-gasto-habitante', 'recetas-envases', 'recetas-gasto-envase'] },
+  { k: ['gasto educacion', 'gasto educativo'], ids: ['gasto-educacion-pib'] },
+  { k: ['criminalidad', 'delincuencia', 'delito', 'crimen', 'inseguridad', 'seguridad', 'infraccion penal'], ids: ['criminalidad-tasa', 'criminalidad-infracciones'] },
+  { k: ['robo', 'atraco', 'robo violencia'], ids: ['criminalidad-robos-violencia', 'criminalidad-robos-domicilios'] },
+  { k: ['robo casa', 'robo vivienda', 'robo domicilio', 'robo piso'], ids: ['criminalidad-robos-domicilios'] },
+  { k: ['robo coche', 'robo vehiculo'], ids: ['criminalidad-vehiculos'] },
+  { k: ['hurto', 'carterista'], ids: ['criminalidad-hurtos'] },
+  { k: ['homicidio', 'asesinato'], ids: ['criminalidad-homicidios', 'homicidios'] },
+  { k: ['violacion', 'agresion sexual'], ids: ['criminalidad-violaciones', 'criminalidad-sexual'] },
+  { k: ['delito sexual'], ids: ['criminalidad-sexual'] },
+  { k: ['droga', 'trafico droga', 'narcotrafico'], ids: ['criminalidad-drogas'] },
+  { k: ['corrupcion', 'casos de corrupcion', 'juicios por corrupcion', 'condenas por corrupcion', 'corruptos', 'cohecho', 'malversacion', 'prevaricacion', 'trafico de influencias'], ids: ['corrupcion-acusados', 'corrupcion-sentencias', 'corrupcion-condenas-pct'] },
+  { k: ['condenados', 'condenas', 'personas condenadas', 'sentencias condenatorias', 'penados', 'registro de penados'], ids: ['condenados-tasa'] },
+  { k: ['ciberdelincuencia', 'estafa', 'ciberdelito', 'estafa internet'], ids: ['criminalidad-ciber'] },
+  { k: ['turista', 'turismo', 'visitante'], ids: ['turistas-internacionales', 'gasto-turistico', 'pernoctaciones-hoteleras'] },
+  { k: ['viajes de los espanoles', 'cuantos viajes', 'viajan los espanoles', 'personas que viajan', 'irse de vacaciones', 'viajes de los residentes', 'turismo de residentes'], ids: ['viajes-residentes', 'personas-viajeras'] },
+  { k: ['hotel', 'pernoctacion', 'ocupacion hotelera', 'noche hotel'], ids: ['pernoctaciones-hoteleras', 'ocupacion-hotelera', 'viajeros-hoteles'] },
+  { k: ['precio hotel', 'habitacion hotel', 'cuanto cuesta hotel', 'tarifa hotel'], ids: ['precio-habitacion-hotel'] },
+  { k: ['inmigrante', 'inmigracion', 'extranjero', 'nacido extranjero', 'migrante', 'migracion'], ids: ['poblacion-nacida-extranjero', 'poblacion-extranjera-pct', 'saldo-migratorio', 'migracion-exterior'] },
+  { k: ['nacionalidad extranjera', 'extranjeros', 'poblacion extranjera', 'cuantos extranjeros', 'porcentaje de extranjeros', 'extranjeros por provincia'], ids: ['poblacion-extranjera-pct', 'poblacion-nacida-extranjero'] },
+  { k: ['asilo', 'refugiado', 'refugiados', 'proteccion internacional', 'solicitantes de asilo', 'peticiones de asilo', 'solicitudes de asilo'], ids: ['solicitudes-asilo', 'asilo-reconocimiento-pct', 'solicitudes-asilo-100mil'] },
+  { k: ['llegan del extranjero', 'saldo migratorio', 'cuantos llegan', 'cuantos se van', 'emigracion', 'emigrante'], ids: ['migracion-exterior', 'saldo-migratorio', 'espanoles-extranjero'] },
+  { k: ['espanol en el extranjero', 'espanoles fuera', 'espanoles extranjero', 'pere', 'espanoles residentes extranjero'], ids: ['espanoles-extranjero'] },
+  { k: ['hogar', 'hogares', 'cuantos hogares', 'familia', 'personas por hogar', 'tamano hogar'], ids: ['hogares', 'tamano-hogar', 'hogares-unipersonales-pct'], weak: true },
+  { k: ['vive solo', 'viven solos', 'hogar unipersonal', 'una persona hogar', 'soledad'], ids: ['hogares-unipersonales-pct'] },
+  { k: ['bodas', 'matrimonios', 'cuanta gente se casa', 'edad para casarse', 'a que edad se casan', 'divorcios', 'cuantos divorcios'], ids: ['nupcialidad', 'divorcios-tasa', 'edad-primer-matrimonio'] },
+  { k: ['edad madre', 'edad maternidad', 'edad primer hijo', 'madre primeriza', 'a que edad se tienen hijos'], ids: ['edad-media-maternidad', 'fecundidad'] },
+  { k: ['nacimiento', 'nace', 'bebe', 'nino nace'], ids: ['nacimientos', 'natalidad'] },
+  { k: ['natalidad'], ids: ['natalidad', 'nacimientos'] },
+  { k: ['aborto', 'abortos', 'interrupcion voluntaria del embarazo', 'interrupciones voluntarias del embarazo', 'interrupcion del embarazo', 'ive'], ids: ['ive-tasa'] },
+  { k: ['hijo mujer', 'fecundidad', 'hijo'], ids: ['fecundidad'] },
+  { k: ['defuncion', 'muerte', 'fallecido', 'fallecimiento', 'muere', 'mortalidad'], ids: ['defunciones'] },
+  { k: ['muertes por cancer', 'mueren de cancer', 'cancer', 'tumores', 'causas de muerte', 'de que se muere'], ids: ['muertes-cancer', 'muertes-circulatorio', 'muertes-respiratorio'] },
+  { k: ['suicidio', 'suicidios', 'suicidas', 'muertes por suicidio', 'tasa de suicidio', 'se suicidan', 'conducta suicida'], ids: ['muertes-suicidio'] },
+  { k: ['infarto', 'ictus', 'enfermedades del corazon', 'enfermedades cardiovasculares', 'muertes por el corazon'], ids: ['muertes-circulatorio'] },
+  { k: ['neumonia', 'epoc', 'enfermedades respiratorias'], ids: ['muertes-respiratorio'] },
+  { k: ['exceso de mortalidad', 'exceso de muertes', 'sobremortalidad', 'momo', 'mueren mas de lo normal'], ids: ['exceso-mortalidad'] },
+  { k: ['muertes por calor', 'muertos por calor', 'ola de calor', 'calor mata', 'mortalidad por calor', 'golpe de calor'], ids: ['muertes-calor'] },
+  { k: ['muertes por frio', 'muertos por frio', 'ola de frio', 'mortalidad por frio'], ids: ['muertes-frio'] },
+  { k: ['esperanza vida'], ids: ['esperanza-vida'] },
+  { k: ['pensiones no contributivas', 'pension no contributiva media', 'pnc'], ids: ['pensiones-no-contributivas', 'pension-no-contributiva-media'] },
+  { k: ['precio de la luz para los hogares', 'cuanto paga un hogar por la luz', 'factura de la luz', 'luz en europa', 'precio del gas', 'factura del gas', 'kwh'], ids: ['precio-luz-hogares', 'precio-gas-hogares'] },
+  { k: ['coches por habitante', 'cuantos coches hay', 'parque de vehiculos', 'motorizacion', 'coches electricos', 'etiqueta cero', 'coches viejos', 'antiguedad de los coches'], ids: ['turismos-por-mil-habitantes', 'parque-etiqueta-cero-pct', 'turismos-15-anos-pct'] },
+  { k: ['deficit de las comunidades', 'deficit autonomico', 'deficit de mi comunidad', 'que comunidad tiene mas deficit'], ids: ['deficit-comunidades-pib'] },
+  { k: ['ingreso minimo vital', 'imv', 'cuantos cobran el ingreso minimo vital', 'cuanto se cobra del ingreso minimo vital'], ids: ['imv-hogares', 'imv-beneficiarios', 'imv-cuantia-hogar'] },
+  { k: ['viviendas vacias', 'pisos vacios', 'casas vacias', 'vivienda vacia'], ids: ['viviendas-vacias-pct'] },
+  { k: ['segundas residencias', 'segunda residencia', 'viviendas no principales', 'vivienda no principal', 'viviendas sin residentes'], ids: ['viviendas-no-principales-pct'] },
+  { k: ['edad media', 'envejecimiento', 'envejecida'], ids: ['edad-media', 'mayores-65-pct'] },
+  { k: ['mayor 65', 'persona mayor', 'anciano', 'tercera edad'], ids: ['mayores-65-pct'] },
+  { k: ['nino', 'menor 16', 'joven'], ids: ['menores-16-pct'], weak: true },
+  { k: ['pobreza', 'pobre', 'exclusion social', 'arope', 'riesgo de pobreza'], ids: ['riesgo-pobreza'] },
+  { k: ['pobreza infantil'], ids: ['pobreza-infantil'] },
+  { k: ['desigualdad', 'gini'], ids: ['gini', 'renta-s80-s20', 'gini-renta'] },
+  { k: ['desigualdad renta', 'gini municipal', 'gini municipio', 'p80 p20', 'p80'], ids: ['gini-renta', 'renta-p80-p20'] },
+  { k: ['llegar fin mes', 'fin mes'], ids: ['llegar-fin-de-mes'] },
+  { k: ['vacaciones', 'irse de vacaciones', 'permitirse vacaciones', 'no puede ir de vacaciones'], ids: ['vacaciones-no-puede'] },
+  { k: ['gasto imprevisto', 'gastos imprevistos', 'imprevisto', 'colchon', 'ahorros para imprevistos'], ids: ['gastos-imprevistos-no-puede'] },
+  { k: ['pobreza energetica', 'calefaccion', 'temperatura adecuada', 'pasar frio en casa', 'calentar la casa'], ids: ['temperatura-vivienda-no-puede'] },
+  { k: ['comer carne', 'comer pescado', 'carne o pescado', 'comer proteinas', 'pasar hambre', 'carencia material', 'privacion material'], ids: ['comida-proteinas-no-puede', 'gastos-imprevistos-no-puede'] },
+  { k: ['lista espera', 'operacion', 'operarse', 'espera quirurgica', 'espera operarse'], ids: ['espera-quirurgica-dias', 'espera-quirurgica-pacientes'] },
+  { k: ['especialista', 'espera especialista', 'espera consulta'], ids: ['espera-consultas-dias'] },
+  { k: ['obesidad', 'obesos', 'sobrepeso'], ids: ['obesidad-adultos'] },
+  { k: ['fumadores', 'fuman', 'tabaco', 'fumar'], ids: ['fumadores-diarios', 'estudiantes-tabaco'] },
+  { k: ['drogas', 'consumo de drogas', 'cannabis', 'porros', 'marihuana', 'hachis', 'cocaina', 'estudes', 'edades'], ids: ['estudiantes-cannabis', 'cannabis-adultos', 'cocaina-adultos'] },
+  { k: ['alcohol', 'beber', 'borracheras', 'botellon', 'jovenes beben', 'adolescentes alcohol', 'menores alcohol'], ids: ['estudiantes-alcohol', 'estudiantes-borracheras'] },
+  { k: ['tranquilizantes', 'somniferos', 'hipnosedantes', 'pastillas para dormir', 'ansioliticos', 'benzodiacepinas'], ids: ['hipnosedantes-adultos'] },
+  { k: ['sedentarismo', 'sedentarios', 'hacen deporte', 'ejercicio fisico'], ids: ['sedentarismo-ocio'] },
+  { k: ['depresion', 'salud mental', 'deprimidos'], ids: ['depresion'] },
+  { k: ['gripe', 'cuanta gripe hay', 'epidemia de gripe', 'sindrome gripal'], ids: ['gripe-atencion-primaria', 'ira-atencion-primaria'] },
+  { k: ['covid', 'coronavirus', 'casos de covid'], ids: ['covid-atencion-primaria', 'irag-hospital'] },
+  { k: ['infecciones respiratorias', 'virus respiratorios', 'catarros', 'resfriados', 'vrs', 'bronquiolitis'], ids: ['ira-atencion-primaria', 'irag-hospital', 'gripe-atencion-primaria'] },
+  { k: ['vih', 'sida', 'diagnosticos de vih', 'infeccion por vih'], ids: ['vih-diagnosticos'] },
+  { k: ['gonorrea', 'gonococo', 'infeccion gonococica'], ids: ['its-gonorrea'] },
+  { k: ['sifilis'], ids: ['its-sifilis'] },
+  { k: ['enfermedades de transmision sexual', 'infecciones de transmision sexual', 'its', 'ets'], ids: ['its-gonorrea', 'its-sifilis', 'vih-diagnosticos'] },
+  { k: ['no pudieron ir al medico', 'necesidades medicas no atendidas', 'necesidad medica no cubierta', 'no ir al medico por la lista de espera', 'no ir al medico por dinero'], ids: ['necesidades-medicas-no-atendidas', 'necesidades-medicas-lista-espera'] },
+  { k: ['medico'], ids: ['medicos'] },
+  { k: ['cama hospital', 'cama'], ids: ['camas-hospital'] },
+  { k: ['enfermera', 'enfermero'], ids: ['enfermeras'] },
+  { k: ['abandono escolar', 'fracaso escolar'], ids: ['abandono-escolar'] },
+  { k: ['violencia de genero', 'violencia machista', 'asesinadas', 'mujeres asesinadas', 'feminicidios', 'feminicidio', 'victimas mortales de violencia de genero'], ids: ['victimas-mortales-violencia-genero', 'violencia-genero-denuncias'] },
+  { k: ['denuncias por violencia de genero', 'denuncias violencia machista', 'ordenes de proteccion'], ids: ['violencia-genero-denuncias', 'violencia-genero-ordenes-proteccion'] },
+  { k: ['016', 'llamadas al 016'], ids: ['llamadas-016'] },
+  { k: ['pulseras', 'pulseras antimaltrato', 'pulseras de alejamiento', 'dispositivos de alejamiento'], ids: ['dispositivos-alejamiento'] },
+  { k: ['viogen', 'atenpro', 'huerfanos violencia de genero'], ids: ['viogen-casos-activos', 'atenpro-usuarias', 'huerfanos-violencia-genero'] },
+  { k: ['alumnos por profesor', 'alumnos por aula', 'ratio de alumnos', 'ratio profesor', 'profesores', 'docentes'], ids: ['alumnos-por-profesor', 'alumnos-por-profesor-publica', 'alumnos-por-profesor-privada'] },
+  { k: ['gasto en educacion por habitante', 'gasto educativo', 'cuanto gasta en educacion', 'gasto por alumno'], ids: ['gasto-educacion-habitante', 'gasto-educacion-pib'] },
+  { k: ['guarderia', 'guarderias', 'escuela infantil', 'escuelas infantiles', 'escoleta', 'primer ciclo de infantil', 'educacion infantil', '0 a 2 anos', 'de 0 a 3', 'escolarizacion', 'escolarizados', 'bebes escolarizados'], ids: ['escolarizacion-0-2'] },
+  { k: ['graduados en la eso', 'acaban la eso', 'titulan en la eso', 'tasa de graduacion', 'graduacion en bachillerato', 'acaban bachillerato', 'titulados de fp', 'graduados en fp', 'formacion profesional', 'fp de grado medio', 'fp de grado superior'], ids: ['graduacion-eso', 'graduacion-bachillerato', 'graduacion-fp-medio', 'graduacion-fp-superior'] },
+  { k: ['repetir curso', 'repetidores', 'repeticion de curso', 'repiten curso', 'tasa de idoneidad', 'idoneidad', 'curso que les toca', 'alumnos que repiten'], ids: ['idoneidad-15'] },
+  { k: ['universitarios', 'estudiantes universitarios', 'alumnos universitarios', 'matriculados en la universidad', 'cuantos universitarios', 'estudiantes de grado', 'estudiantes de master', 'doctorandos'], ids: ['universitarios-matriculados', 'universidad-precio-credito'] },
+  { k: ['insercion laboral', 'salidas profesionales', 'graduados con trabajo', 'egresados', 'trabajo al acabar la carrera', 'empleabilidad', 'encuentran trabajo los graduados', 'universitarios con trabajo'], ids: ['egresados-afiliados', 'estudios-superiores-25-34'] },
+  { k: ['precio del credito', 'credito universitario', 'matricula universitaria', 'precio de la matricula', 'cuanto cuesta la universidad', 'precio universidad', 'tasas universitarias', 'cuanto cuesta un grado', 'precio de la carrera'], ids: ['universidad-precio-credito'] },
+  { k: ['beca', 'becas', 'ayudas al estudio', 'becarios', 'gasto en becas', 'beca universitaria'], ids: ['becas-gasto'] },
+  { k: ['estudios superiores', 'titulados', 'graduados universitarios', 'educacion superior', 'jovenes con carrera'], ids: ['estudios-superiores-25-34'] },
+  { k: ['pisa'], ids: ['pisa-matematicas', 'pisa-lectura', 'pisa-ciencias'] },
+  { k: ['juzgado', 'justicia', 'asunto pendiente', 'atasco judicial'], ids: ['justicia-asuntos-pendientes', 'justicia-congestion'] },
+  { k: ['prestacion por desempleo', 'prestaciones por desempleo', 'cobran el paro', 'cuantos cobran el paro', 'cobrar el paro', 'subsidio de desempleo', 'tasa de cobertura', 'cobertura del paro', 'paro contributivo'], ids: ['prestaciones-desempleo', 'prestaciones-desempleo-cobertura', 'prestaciones-desempleo-contributiva'] },
+  { k: ['metro', 'viajeros del metro', 'autobus urbano', 'autobuses urbanos', 'transporte publico', 'transporte urbano', 'cercanias', 'alta velocidad', 'ave', 'cuanta gente usa el metro'], ids: ['viajeros-metro', 'viajeros-autobus-urbano', 'viajeros-transporte-urbano', 'viajeros-cercanias', 'viajeros-alta-velocidad'] },
+  { k: ['aeropuerto', 'aeropuertos', 'pasajeros de avion', 'barajas', 'el prat', 'aena'], ids: ['pasajeros-aeropuertos', 'pasajeros-puertos', 'cruceristas', 'mercancias-puertos'] },
+  { k: ['puerto', 'puertos', 'trafico portuario', 'pasajeros de barco'], ids: ['pasajeros-puertos', 'mercancias-puertos', 'cruceristas'] },
+  { k: ['cruceros', 'cruceristas'], ids: ['cruceristas', 'pasajeros-puertos'] },
+  { k: ['ibi', 'impuesto de bienes inmuebles', 'contribucion urbana', 'tipo del ibi', 'impuesto de circulacion', 'impuesto de vehiculos', 'ivtm', 'sello del coche', 'icio', 'impuesto de obras', 'impuesto de construcciones'], ids: ['ibi-tipo-urbana', 'ivtm-turismo', 'icio-tipo'] },
+  { k: ['ayuntamiento', 'cuentas del ayuntamiento', 'cuanto gasta mi ayuntamiento', 'gasto municipal', 'presupuesto municipal', 'presupuesto del ayuntamiento', 'deficit del ayuntamiento', 'superavit del ayuntamiento', 'impuestos municipales', 'gasto social municipal', 'inversion municipal'], ids: ['ayto-gasto-habitante', 'ayto-ingresos-habitante', 'ayto-saldo-habitante', 'ayto-impuestos-habitante', 'ayto-inversion-habitante', 'ayto-gasto-social-habitante', 'ayto-personal-habitante'] },
+  { k: ['erte', 'ertes', 'expediente de regulacion', 'regulacion de empleo', 'regulacion temporal de empleo', 'despido colectivo', 'despidos colectivos'], ids: ['erte-trabajadores', 'despidos-colectivos'] },
+  { k: ['huelga', 'huelgas', 'jornadas perdidas por huelga', 'jornadas no trabajadas', 'conflictividad laboral', 'cuantas huelgas hay', 'huelguistas'], ids: ['huelgas-jornadas', 'huelgas-participantes', 'huelgas-numero'] },
+  { k: ['accidentes de trabajo', 'accidente laboral', 'accidentes laborales', 'siniestralidad laboral', 'muertos en el trabajo', 'mueren trabajando', 'muertes en el trabajo', 'accidentes mortales en el trabajo'], ids: ['accidentes-trabajo-mortales', 'accidentes-trabajo-mortales-incidencia', 'accidentes-trabajo-incidencia'] },
+  { k: ['convenio', 'convenios colectivos', 'subida salarial', 'subida de sueldos', 'cuanto suben los sueldos', 'cuanto suben los salarios', 'salario pactado', 'jornada laboral', 'horas de trabajo al año', 'jornada pactada'], ids: ['convenios-subida-salarial', 'convenios-jornada', 'coste-salarial-trabajador'] },
+  { k: ['residencias', 'residencia de mayores', 'residencias de ancianos', 'plazas de residencia', 'residencias publicas', 'geriatricos', 'residencias de la tercera edad'], ids: ['residencias-mayores-pct', 'residencias-plazas', 'residencias-publicas-pct', 'residencias-ocupacion'] },
+  { k: ['dependencia', 'ley de dependencia', 'lista de espera de la dependencia', 'limbo de la dependencia', 'cuanto tarda la dependencia', 'ayuda a domicilio', 'teleasistencia', 'cuidador familiar'], ids: ['dependencia-lista-espera', 'dependencia-dias-espera', 'dependencia-con-prestacion', 'dependencia-ayuda-domicilio'] },
+  { k: ['delitos de odio', 'delito de odio', 'racismo', 'xenofobia', 'homofobia', 'agresiones racistas'], ids: ['delitos-odio', 'delitos-odio-tasa'] },
+  { k: ['cuanto tarda la justicia', 'cuanto tarda un juicio', 'duracion de los juicios', 'lentitud de la justicia', 'cuanto dura un pleito', 'juicio por despido'], ids: ['justicia-duracion-civil', 'justicia-duracion-social', 'justicia-duracion-despidos', 'justicia-duracion-penal'] },
+  { k: ['embalse', 'pantano', 'agua embalsada', 'sequia', 'reserva agua', 'agua'], ids: ['agua-embalsada'] },
+  { k: ['renovable', 'energia renovable', 'energia limpia'], ids: ['generacion-renovable-ree', 'renovables', 'electricidad-renovables'] },
+  { k: ['solar', 'fotovoltaica'], ids: ['electricidad-solar'] },
+  { k: ['eolica'], ids: ['electricidad-eolica'] },
+  { k: ['nuclear'], ids: ['electricidad-nuclear'] },
+  { k: ['emision', 'co2', 'gas efecto invernadero', 'gases de efecto invernadero', 'emisiones trimestrales'], ids: ['emisiones-gei', 'emisiones-gei-trimestre'] },
+  { k: ['consumo de agua', 'litros de agua', 'cuanta agua gasta', 'gasto de agua', 'agua por persona', 'agua del grifo'], ids: ['consumo-agua-hogares', 'precio-agua'] },
+  { k: ['precio del agua', 'tarifa del agua', 'factura del agua', 'recibo del agua', 'cuanto cuesta el agua', 'metro cubico de agua'], ids: ['precio-agua', 'consumo-agua-hogares'] },
+  { k: ['residuos', 'basura', 'reciclaje', 'reciclar', 'recicla', 'residuos urbanos', 'contenedor', 'separar la basura', 'vertedero'], ids: ['reciclaje-residuos-municipales', 'residuos-municipales-hab', 'residuos-mezclados-hab'] },
+  { k: ['calidad del aire', 'contaminacion del aire', 'contaminacion atmosferica', 'particulas', 'pm2,5', 'pm2.5', 'pm25', 'pm10', 'polucion', 'aire contaminado'], ids: ['particulas-pm25', 'particulas-pm10'] },
+  { k: ['empresa', 'empresa creada', 'nueva empresa', 'sociedad creada', 'creacion de empresas'], ids: ['sociedades-creadas', 'sociedades-disueltas'] },
+  { k: ['precios industriales', 'ipri', 'precios de la industria', 'precios de fabrica', 'precios de produccion', 'precios mayoristas'], ids: ['precios-industriales'] },
+  { k: ['confianza del consumidor', 'confianza consumidor', 'optimismo', 'pesimismo', 'confianza de los consumidores'], ids: ['confianza-consumidor', 'sentimiento-economico'] },
+  { k: ['sentimiento economico', 'clima economico', 'confianza empresarial', 'confianza de las empresas'], ids: ['sentimiento-economico', 'confianza-consumidor'] },
+  { k: ['tipo de las hipotecas', 'interes de las hipotecas', 'tipo hipotecario', 'interes hipoteca', 'a que tipo se dan las hipotecas', 'tipo medio hipotecas'], ids: ['tipo-hipotecas-nuevas', 'euribor-12m'] },
+  { k: ['credito al consumo', 'prestamo personal', 'prestamos personales', 'interes prestamo', 'tipo credito consumo'], ids: ['tipo-credito-consumo'] },
+  { k: ['prestamos a empresas', 'credito a empresas', 'financiacion empresas', 'interes prestamos empresas'], ids: ['tipo-credito-empresas'] },
+  { k: ['depositos', 'deposito a plazo', 'plazo fijo', 'cuanto pagan los bancos', 'rentabilidad depositos', 'interes depositos'], ids: ['tipo-depositos-plazo'] },
+  { k: ['morosidad', 'creditos dudosos', 'impagos bancos', 'morosidad bancaria', 'tasa de morosidad'], ids: ['morosidad-credito', 'hipotecas-morosidad'] },
+  { k: ['oficinas bancarias', 'sucursales bancarias', 'cierre de oficinas', 'cierre de sucursales', 'bancos en los pueblos', 'exclusion financiera', 'cuantas oficinas'], ids: ['oficinas-bancarias'] },
+  { k: ['credito bancario', 'credito a empresas', 'prestamos de los bancos', 'deuda con los bancos', 'credito por provincia', 'cuanto prestan los bancos'], ids: ['credito-hogares-empresas'] },
+  { k: ['depositos bancarios', 'ahorro en los bancos', 'dinero en los bancos', 'depositos por provincia', 'cuanto dinero hay en los bancos'], ids: ['depositos-hogares-empresas'] },
+  { k: ['balanza de pagos', 'cuenta corriente', 'balanza por cuenta corriente', 'superavit exterior', 'deficit exterior', 'saldo exterior'], ids: ['balanza-cuenta-corriente', 'saldo-exterior'] },
+  { k: ['subempleo', 'subempleados', 'quieren trabajar mas horas', 'trabajar mas horas', 'jornada parcial no deseada'], ids: ['subempleo'] },
+  { k: ['hogares con todos en paro', 'hogares con todos los activos en paro', 'hogares sin trabajo', 'familias en paro', 'hogares en paro', 'todos en paro'], ids: ['hogares-todos-parados'] },
+  { k: ['paro por estudios', 'paro segun estudios', 'paro universitarios', 'paro con carrera', 'paro titulados', 'paro estudios superiores'], ids: ['paro-estudios-superiores', 'paro-estudios-basicos'] },
+  { k: ['paro sin estudios', 'paro con la eso', 'paro estudios basicos'], ids: ['paro-estudios-basicos', 'paro-estudios-superiores'] },
+  { k: ['cuantas empresas hay', 'empresas activas', 'numero de empresas', 'empresas que hay', 'tejido empresarial', 'dirce'], ids: ['empresas-activas'] },
+  { k: ['autonomo'], ids: ['autonomos'] },
+  { k: ['quiebra', 'concurso acreedor', 'empresa cierra'], ids: ['concursos-acreedores', 'concursos-empresas'] },
+  { k: ['despido', 'demanda despido'], ids: ['demandas-despido'] },
+  { k: ['contratos publicos', 'contratacion publica', 'licitaciones', 'adjudicaciones', 'contratos de la administracion', 'importe adjudicado'], ids: ['contratos-adjudicados-importe', 'contratos-una-oferta-pct', 'contratos-menores-importe'] },
+  { k: ['contratos menores', 'contrato menor', 'contratos a dedo', 'adjudicacion directa'], ids: ['contratos-menores-importe', 'contratos-sin-publicidad-pct'] },
+  { k: ['una sola oferta', 'oferta unica', 'competencia en los contratos', 'un solo licitador'], ids: ['contratos-una-oferta-pct'] },
+  { k: ['negociado sin publicidad', 'sin publicidad', 'procedimiento negociado'], ids: ['contratos-sin-publicidad-pct'] },
+  { k: ['temporalidad', 'contrato temporal', 'empleo temporal'], ids: ['temporalidad', 'contratos-temporales'] },
+  { k: ['contrato indefinido', 'indefinido'], ids: ['contratos-indefinidos-pct', 'contratos-indefinidos'] },
+  { k: ['funcionario', 'funcionarios', 'empleado publico', 'empleados publicos', 'empleo publico', 'personal de la administracion', 'trabajadores publicos', 'registro central de personal'], ids: ['empleados-publicos', 'personal-administraciones', 'personal-administraciones-por-mil'] },
+  { k: ['nini'], ids: ['ninis'] },
+  { k: ['brecha salarial'], ids: ['brecha-salarial'] },
+  { k: ['ibex', 'bolsa'], ids: ['ibex-35'] },
+  { k: ['prima riesgo'], ids: ['prima-riesgo'] },
+  { k: ['tipo interes', 'bce', 'tipo bce'], ids: ['tipo-bce', 'euribor-12m'] },
+  { k: ['dolar', 'euro dolar', 'cambio euro'], ids: ['euro-dolar'] },
+  { k: ['coche', 'matriculacion', 'venta coche'], ids: ['matriculaciones-turismos'] },
+  { k: ['coche electrico', 'electrico', 'hibrido'], ids: ['matriculaciones-electrificados'] },
+  { k: ['accidente trafico', 'muerte carretera', 'muerto carretera', 'accidente'], ids: ['muertes-trafico'] },
+  { k: ['ave', 'alta velocidad'], ids: ['red-alta-velocidad'] },
+  { k: ['autovia', 'autopista'], ids: ['red-autovias'] },
+  { k: ['ahorro'], ids: ['ahorro-hogares'] },
+  { k: ['productividad'], ids: ['productividad-hora'] },
+  { k: ['exportacion', 'exportaciones', 'cuanto exporta', 'ventas al extranjero', 'exportaciones de mercancias'], ids: ['exportaciones-bienes', 'exportaciones-pib'] },
+  { k: ['importacion', 'importaciones', 'cuanto importa', 'compras al extranjero', 'importaciones de mercancias'], ids: ['importaciones-bienes'] },
+  { k: ['deficit comercial', 'balanza comercial', 'saldo comercial', 'superavit comercial'], ids: ['saldo-comercial-bienes', 'cobertura-comercial'] },
+  { k: ['tasa de cobertura', 'cobertura comercial'], ids: ['cobertura-comercial'] },
+  { k: ['exportaciones sobre el pib', 'exportaciones pib', 'peso de las exportaciones'], ids: ['exportaciones-pib'] },
+  { k: ['importaciones sobre el pib', 'importaciones pib', 'peso de las importaciones'], ids: ['importaciones-pib'] },
+  { k: ['comercio exterior', 'con quien comercia', 'a quien vende', 'a que paises exporta', 'socios comerciales'], ids: ['exportaciones-bienes', 'importaciones-bienes'] },
+  { k: ['i d', 'investigacion', 'ciencia', 'innovacion', 'inversion en i d', 'gasto en i d'], ids: ['gasto-id-pib'] },
+];
+
+/** Páginas que no son un dato: se enlazan cuando la pregunta las nombra. */
+const PAGES: { k: string[]; t: string; u: string }[] = [
+  { k: ['quien gobierna', 'gobierna', 'gobierno autonomico', 'presidente autonomico', 'presidenta'], t: 'Quién gobierna en cada comunidad', u: '/gobierno/comunidades/' },
+  { k: ['ministros', 'ministro', 'ministra', 'consejo de ministros', 'gobierno'], t: 'El Gobierno y sus ministros', u: '/gobierno/' },
+  { k: ['renta y edad', 'ciudades mas ricas y mas jovenes', 'ciudades envejecidas y renta', 'historias con datos'], t: 'Renta y edad media en las ciudades grandes, una frente a otra', u: '/historias/renta-y-edad/' },
+  { k: ['simulador de escanos', 'simular escanos', 'ley d hondt', 'dhondt', 'reparto de escanos', 'ultimo escano'], t: 'Simulador de escaños del Congreso', u: '/gobierno/elecciones/simulador/' },
+  { k: ['elecciones autonomicas', 'elecciones andaluzas', 'elecciones catalanas', 'elecciones vascas', 'elecciones gallegas', 'elecciones regionales', 'parlamento autonomico'], t: 'Elecciones autonómicas: resultados en cada comunidad', u: '/gobierno/elecciones/autonomicas/' },
+  { k: ['elecciones municipales', 'concejales', 'elecciones locales'], t: 'Elecciones municipales desde 1979', u: '/gobierno/elecciones/municipales/' },
+  { k: ['elecciones europeas', 'parlamento europeo', 'eurodiputados'], t: 'Elecciones europeas en España desde 1987', u: '/gobierno/elecciones/europeas/' },
+  { k: ['nuevo gobierno', 'legislatura', 'investidura', 'en funciones', 'formar gobierno', 'toma de posesion', 'constitucion de las cortes'], t: 'Nueva legislatura: los pasos hasta el Gobierno y sus datos', u: '/legislatura/' },
+  { k: ['resultados electorales', 'elecciones generales', 'elecciones', 'quien gano', 'votos', 'voto'], t: 'Elecciones generales por territorio', u: '/gobierno/elecciones/' },
+  { k: ['encuestas', 'encuesta', 'sondeos', 'sondeo', 'intencion de voto', 'cis'], t: 'Encuestas electorales', u: '/encuestas/' },
+  { k: ['presupuestos generales', 'presupuestos', 'presupuesto', 'pge'], t: 'Presupuestos Generales del Estado', u: '/presupuestos/' },
+  { k: ['votaciones', 'votacion', 'congreso'], t: 'Votaciones del Congreso', u: '/gobierno/votaciones/' },
+  { k: ['noticias', 'periodicos', 'medios'], t: 'Noticias, por medios', u: '/noticias/' },
+  { k: ['mapa de la inflacion', 'inflacion por provincias', 'ipc por provincias', 'mi inflacion', 'tu inflacion', 'ipc personal', 'inflacion por hogar', 'inflacion de cada hogar', 'inflacion de los hogares', 'cuanto me suben los precios'], t: 'El mapa de la inflación y tu propia inflación', u: '/inflacion/' },
+  { k: ['coste de vida', 'coste de vida real', 'inflacion real', 'ipc real', 'ipc real con vivienda', 'inflacion del alquiler', 'ipc con alquiler', 'inflacion inquilinos', 'inflacion hipoteca', 'cuota hipoteca media'], t: 'El coste de vida real según cómo pagas tu casa', u: '/inflacion/#coste-vida' },
+  { k: ['iprem', 'irph', 'irav', 'interes legal', 'interes legal del dinero', 'interes de demora', 'parametros oficiales', 'pension maxima', 'pension no contributiva', 'ingreso minimo vital', 'base maxima de cotizacion', 'precio del butano', 'bombona de butano', 'tarifa de ultimo recurso', 'tur del gas', 'cuanto puede subir el alquiler', 'tope del alquiler', 'subida del alquiler este ano'], t: 'Parámetros oficiales: IPREM, IRAV, IRPH, interés legal y más', u: '/parametros/' },
+  { k: ['hipoteca', 'calculadora', 'calcular'], t: 'Calculadoras: inflación, hipoteca y piso', u: '/calculadoras/' },
+  { k: ['previsiones del fmi', 'prevision del fmi', 'previsiones', 'prevision', 'pronostico', 'fondo monetario internacional', 'fmi'], t: 'Previsiones del FMI para España', u: '/mundo/#previsiones' },
+  { k: ['paises de la ocde', 'la ocde', 'ocde', 'g20', 'en el mundo', 'banco mundial', 'estados unidos', 'eeuu', 'reino unido', 'japon', 'china'], t: 'España en el mundo: frente a la OCDE y el G20', u: '/mundo/' },
+];
+
+const keyOf = (phrase: string) => tokens(phrase).filter((w) => !STOP.has(w)).map(stem);
+let compiled: { key: string[]; t: Topic; n: number }[] | null = null;
+const topics = () => (compiled ??= TOPICS.flatMap((t, n) => t.k.map((k) => ({ key: keyOf(k), t, n }))).filter((x) => x.key.length > 0));
+
+// En el alquiler la referencia son los portales: el nombre del dato oficial no cambia ese orden. Tampoco en
+// «energía renovable» y «viviendas turísticas», que son también la forma corriente de preguntar por el tema:
+// se da antes la electricidad renovable del mes (Red Eléctrica) y el porcentaje de viviendas.
+const SIN_NOMBRE_ENTERO = new Set(['precio-alquiler', 'alquiler-medio', 'alquiler-m2', 'alquiler-indice', 'renovables', 'viviendas-turisticas']);
+const nombresCache = new WeakMap<AskIndex, { id: string; name: string[] }[]>();
+/** El indicador cuyo nombre completo (dos palabras o más, sin «de», «la»…) aparece seguido en la pregunta; el más largo. */
+function nombreEntero(ix: AskIndex, seq: string[]): { id: string; from: number; len: number } | null {
+  let lista = nombresCache.get(ix);
+  if (!lista) {
+    lista = Object.entries(ix.ind).filter(([id]) => !SIN_NOMBRE_ENTERO.has(id))
+      .map(([id, i]) => ({ id, name: tokens(i[0].replace(/\b[12]\d{3}\b/g, ' ')).filter((w) => !STOP.has(w)).map(stem) })).filter((x) => x.name.length >= 2);
+    nombresCache.set(ix, lista);
+  }
+  let mejor: { id: string; from: number; len: number } | null = null;
+  for (const { id, name } of lista) {
+    if (name.length > seq.length || (mejor && name.length <= mejor.len)) continue;
+    for (let s = 0; s + name.length <= seq.length; s++) {
+      if (name.every((w, j) => seq[s + j] === w)) { mejor = { id, from: s, len: name.length }; break; }
+    }
+  }
+  return mejor;
+}
+
+const ARTICLE = /^(el|la|los|las|a|o|l|els|les|es|sa|ses|as|os) /;
+type Names = Map<string, Place[]>;
+const namesCache = new WeakMap<AskIndex, Names>();
+/** Nombres de lugar, ya normalizados, con todos los lugares que se llaman así. */
+export function namesOf(ix: AskIndex): Names {
+  let m = namesCache.get(ix);
+  if (m) return m;
+  m = new Map();
+  const add = (name: string, p: Place) => {
+    for (const part of name.split('/')) {
+      const k = tokens(part).join(' ');
+      if (!k) continue;
+      for (const alias of [k, k.replace(ARTICLE, '')]) {
+        if (alias.length < 3 && alias !== k) continue;
+        const list = m!.get(alias);
+        if (!list) m!.set(alias, [p]);
+        else if (!list.includes(p)) list.push(p);
+      }
+    }
+  };
+  add('España', { level: 'es', code: '', name: 'España', href: '/', kind: 'España' });
+  const EXTRA: Record<string, string[]> = { '04': ['Islas Baleares', 'Illes Balears'], '05': ['Islas Canarias'], '09': ['Catalunya'], '10': ['Comunitat Valenciana', 'País Valenciano'], '12': ['Galiza'], '13': ['Comunidad de Madrid'], '14': ['Región de Murcia'], '16': ['Euskadi'], '03': ['Principado de Asturias'], '15': ['Comunidad Foral de Navarra'], '08': ['Castilla La Mancha'] };
+  for (const [code, name, href] of ix.ccaa) {
+    const p: Place = { level: 'ccaa', code, name, href, kind: Number(code) >= 18 ? 'ciudad autónoma' : 'comunidad autónoma', ccaa: code };
+    add(name, p);
+    for (const x of EXTRA[code] ?? []) add(x, p);
+  }
+  const PROV_EXTRA: Record<string, string[]> = { '01': ['Araba'], '15': ['La Coruña'], '17': ['Gerona'], '20': ['Guipúzcoa'], '25': ['Lérida'], '32': ['Orense'], '48': ['Vizcaya'], '38': ['Tenerife'], '07': ['Illes Balears'], '03': ['Alacant'], '12': ['Castelló'], '46': ['València'] };
+  // El INE también publica estas cuatro provincias con el nombre bilingüe completo (tabla 65349).
+  const oficialBilingue: Record<string, string> = {
+    '01': 'Araba/Álava', '03': 'Alicante/Alacant', '12': 'Castellón/Castelló', '46': 'Valencia/València',
+  };
+  const provName = new Map(ix.prov.map((p) => [p[0], p[1]]));
+  for (const [code, name, href, ccaa] of ix.prov) {
+    // Las provincias que son toda su comunidad (Madrid, Murcia...) ya están como comunidad.
+    if (ix.ccaa.some((c) => c[2] === href)) continue;
+    const p: Place = { level: 'prov', code, name, href, kind: 'provincia', prov: code, ccaa };
+    add(name, p);
+    for (const x of PROV_EXTRA[code] ?? []) add(x, p);
+    if (oficialBilingue[code]) add(placeKey(oficialBilingue[code]), p);
+  }
+  const provCcaa = new Map(ix.prov.map((p) => [p[0], p[3]]));
+  const slug = (x: string) => norm(x).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const MUNI_EXTRA: Record<string, string[]> = { '15030': ['La Coruña'], '17079': ['Gerona'], '25120': ['Lérida'], '32054': ['Orense'], '20069': ['San Sebastián', 'Donostia'], '01059': ['Vitoria', 'Gasteiz'], '31201': ['Pamplona', 'Iruña'], '07040': ['Palma de Mallorca'], '35016': ['Las Palmas'], '12040': ['Castellón'], '03065': ['Elche'], '08101': ['Hospitalet'], '38023': ['La Laguna'], '38038': ['Santa Cruz'], '11020': ['Jerez'] };
+  let rank = 0;
+  for (const [code, name, flag] of ix.muni) {
+    const pv = code.slice(0, 2);
+    const href = flag === 0 ? `/territorios/municipios/?m=${code}` : `/municipio/${slug(name)}${flag === 2 ? `-${slug(provName.get(pv) ?? code)}` : ''}/`;
+    const p: Place = { level: 'muni', code, name, href, kind: `municipio de ${provName.get(pv) ?? ''}`, prov: pv, ccaa: provCcaa.get(pv), rank };
+    add(name, p);
+    for (const x of MUNI_EXTRA[code] ?? []) add(x, p);
+    // Las ciudades grandes también por su nombre corto: «Pozuelo» (de Alarcón), «Jerez» (de la Frontera).
+    if (rank++ <= 300) for (const part of name.split('/')) { const cut = part.split(/ de(?: |l )/i)[0]; if (cut !== part && cut.length > 4) add(cut, p); }
+  }
+  namesCache.set(ix, m);
+  return m;
+}
+
+/** ¿Tiene el indicador datos en ese nivel? */
+export function hasLevel(ix: AskIndex, id: string, level: Level): boolean {
+  const i = ix.ind[id];
+  if (!i) return false;
+  return level === 'es' ? true : !!(i[3] & (level === 'ccaa' ? 1 : level === 'prov' ? 2 : 4));
+}
+
+/** Comparación de ida y vuelta: Date normaliza, por ejemplo, el 31 de febrero. */
+export function diaValido(iso: string): boolean {
+  const d = new Date(iso + 'T00:00:00Z');
+  return Number.isFinite(d.getTime()) && d.toISOString().slice(0, 10) === iso;
+}
+
+/** «Isla Cristina» y «Isla Mayor» son municipios. La petición explícita usa «isla de». */
+export function pideIsla(q: string): boolean {
+  const texto = norm(q);
+  if (/\b(?:municipio|provincia)\s+(?:de\s+)?(?:la\s+)?isla\b/.test(texto)) return false;
+  return /\bisla\s+(?:de|del)\s+\S/.test(texto)
+    || /\bisla\s+(?:tenerife|gran canaria|lanzarote|fuerteventura|la palma|la gomera|el hierro|la graciosa|mallorca|menorca|ibiza|formentera)\b/.test(texto)
+    || /\b(?:tenerife|gran canaria|lanzarote|fuerteventura|la palma|la gomera|el hierro|la graciosa|mallorca|menorca|ibiza|formentera)\s*\(isla\)/.test(texto);
+}
+
+// Cobertura insular de E30308B_000002: ES709, ES705, ES708, ES704, ES707, ES706 y ES703.
+export const visorParoIstac = 'https://www3.gobiernodecanarias.org/istac/statistical-visualizer/visualizer/data.html?agencyId=ISTAC&resourceId=E30308B_000002&resourceType=dataset&version=~latest';
+export function islaConParoIstac(texto: string, tipoIsla = false): boolean {
+  const isla = '(?:tenerife|gran canaria|lanzarote|fuerteventura|la palma|la gomera|el hierro)';
+  const lugar = norm(texto).trim();
+  const finNombre = '(?=$|[,.?!;:]|\\s+(?:[0-9]|[tq][1-4]\\b|en\\b|desde\\b|hasta\\b|entre\\b|hoy\\b))';
+  return new RegExp('\\bisla\\s+(?:de\\s+)?' + isla + finNombre + '|\\b' + isla + '\\s*\\(isla\\)').test(lugar)
+    || (tipoIsla && new RegExp('^' + isla + '$').test(lugar));
+}
+
+export function parse(q: string, ix: AskIndex): Parsed {
+  const consulta = norm(q);
+  const meses = 'enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split(' ');
+  const nombreMes = meses.map(m => m + '|' + m.slice(0, 3)).join('|');
+  const mesAnio = new RegExp('\\b(' + nombreMes + ')[.\\s-]+(?:de\\s+)?([12]\\d{3})\\b', 'g');
+  const diaMesAnio = new RegExp('\\b(\\d{1,2})\\s+de\\s+(' + nombreMes + ')\\s+de\\s+([12]\\d{3})\\b', 'g');
+  const ordinales = ['primer','segundo','tercer','cuarto'];
+  const normalizada = consulta
+    .replace(diaMesAnio, (_, d, m, y) => y + '-' + String(meses.findIndex(mes => mes.startsWith(m)) + 1).padStart(2, '0') + '-' + d.padStart(2, '0'))
+    .replace(/\b([12]\d{3})-(\d{1,2})-(\d{1,2})\b/g, (_, y, m, d) => y + '-' + m.padStart(2,'0') + '-' + d.padStart(2,'0'))
+    .replace(/\b(primer|segundo|tercer|cuarto) trimestre\s+(?:de\s+)?([12]\d{3})\b/g,
+      (_, ordinal, anio) => anio + '-Q' + (ordinales.indexOf(ordinal) + 1))
+    .replace(/\b([12]\d{3})[-\s]*([1-4])[º.ª]*\s*[tq]\b/g, '$1-Q$2')
+    .replace(/\b([12]\d{3})[-\s]*[tq]\s*(\d)\b/g, '$1-Q$2')
+    .replace(/\b[tq]\s*(\d)[-\s]*(?:de\s+)?([12]\d{3})\b/g, '$2-Q$1')
+    .replace(/\b(\d)[º.ª]*\s*(?:trimestre|t|q)[-\s]*(?:de\s+)?([12]\d{3})\b/g, '$2-Q$1')
+    .replace(mesAnio, (_, mes, anio) => anio + '-' + String(meses.findIndex(m => m.startsWith(mes)) + 1).padStart(2, '0'));
+  const fechas: string[] = [];
+  const sinFechas = normalizada.replace(/\b[12]\d{3}(?:-Q\d|-\d{2}(?:-\d{2})?)?\b/g, fecha => {
+    fechas.push(fecha);
+    return ' ';
+  });
+  const serpavi = /\bserpavi\b/.test(consulta) || /\balquiler\b/.test(consulta) && /\b(?:oficial|pagado)\b/.test(consulta);
+  const all = tokens(sinFechas);
+  const used = all.map(() => false);
+  const out: Parsed = { ids: [], place: null, also: [], year: null, links: [], unknown: [], serpavi };
+  const imposible = fechas.find(t => t.length === 10 && !diaValido(t));
+  if (imposible) out.avisoConsulta = 'La fecha ' + imposible + ' no existe en el calendario.';
+  else if (pideIsla(consulta)) out.avisoConsulta = 'La serie territorial no ofrece datos para la isla solicitada. Puedes consultar su provincia por separado.';
+  if (fechas.length) {
+    out.year = Number(fechas[0].slice(0, 4));
+    out.periodo = { prefijo: fechas[0], desde: /\bdesde\b/.test(consulta), otro: fechas[1] };
+  }
+
+  // Tema: la frase más larga de la lista que aparece en la pregunta (sin contar «de», «la»...).
+  const content = all.map((w, k) => ({ w: stem(w), k })).filter((x) => !STOP.has(all[x.k]) && !used[x.k]);
+  let best: { len: number; weak: boolean; n: number; at: number[]; t: Topic } | null = null;
+  for (const c of topics()) {
+    const len = c.key.length;
+    for (let s = 0; s + len <= content.length; s++) {
+      if (!c.key.every((w, j) => content[s + j].w === w)) continue;
+      const cand = { len, weak: !!c.t.weak, n: c.n, at: content.slice(s, s + len).map((x) => x.k), t: c.t };
+      if (!best || cand.len > best.len || (cand.len === best.len && best.weak && !cand.weak)) best = cand;
+      break;
+    }
+  }
+  // Nombre completo: si la pregunta lleva entero el nombre de un indicador («confianza en el Gobierno»,
+  // «trabajadores de baja»), ese dato va antes que el primero del tema. Solo nombres de dos palabras o más,
+  // y nunca en el alquiler, donde mandan los portales (se dice de quién es cada cifra).
+  const entero = nombreEntero(ix, content.map((x) => x.w));
+  if (entero && entero.len >= (best?.len ?? 0)) {
+    const delTema = best && best.t.ids.includes(entero.id);
+    const ids = delTema ? [entero.id, ...best!.t.ids.filter((id) => id !== entero.id)] : [entero.id];
+    best = { len: entero.len, weak: false, n: best?.n ?? 0, at: content.slice(entero.from, entero.from + entero.len).map((x) => x.k), t: { k: [ix.ind[entero.id][0]], ids } };
+    const desde = best.at[0], hasta = best.at[best.at.length - 1];
+    out.nombre = { id: entero.id, resto: all.filter((_, k) => k < desde || k > hasta).join(' ') };
+  }
+  if (best) {
+    out.ids = best.t.ids.filter((id) => ix.ind[id]);
+    for (const k of best.at) used[k] = true;
+    // «¿Ha subido…?» se contesta mejor con el indicador que ya mide la subida; «¿cuánto cuesta…?», con el que da el precio.
+    const text = all.join(' ');
+    const first = /(^| )(subi|sube|baja|baj[oó]|bajad|aument|crec|caid|cae|encarec|abarat|dispar|increment)/.test(text) ? 'v' : /(^| )(cuesta|cuestan|vale|valen|precio|precios|coste)( |$)/.test(text) ? 'n' : null;
+    if (first) out.ids = [...out.ids.filter((id) => ix.ind[id][4] === first), ...out.ids.filter((id) => ix.ind[id][4] !== first)];
+  }
+
+  // Países, la Unión Europea y presidentes: llevan a su página (y sus palabras ya no pueden ser un municipio: «La Unión»).
+  const consume = (phrase: string): boolean => {
+    const want = tokens(phrase);
+    if (!want.length) return false;
+    for (let s = 0; s + want.length <= all.length; s++) {
+      if (want.every((w, j) => !used[s + j] && all[s + j] === w)) { for (let j = 0; j < want.length; j++) used[s + j] = true; return true; }
+    }
+    return false;
+  };
+  if (['la union europea', 'union europea', 'eurozona', 'zona euro', 'europa', 'la ue', 'ue'].some(consume)) out.links.push({ t: 'España en Europa', u: '/europa/', k: 'Sección' });
+  for (const [name, href] of ix.pais) if (consume(name)) out.links.push({ t: `España frente a ${name}`, u: href, k: 'Europa' });
+  for (const [name, href, title] of ix.pres) if (consume(name)) out.links.push({ t: title, u: href, k: 'Balance de mandato' });
+  for (const pg of PAGES) if (pg.k.some(consume)) out.links.push({ t: pg.t, u: pg.u, k: 'Página' });
+
+  // Lugar: el nombre más largo entre las palabras que quedan.
+  const names = namesOf(ix);
+  let found: { places: Place[]; from: number; len: number } | null = null;
+  for (let len = Math.min(7, all.length); len >= 1 && !found; len--) {
+    for (let s = 0; s + len <= all.length; s++) {
+      if (used.slice(s, s + len).some(Boolean)) continue;
+      if (len === 1 && (STOP.has(all[s]) || FILLER.has(all[s]))) continue;
+      const places = names.get(all.slice(s, s + len).join(' '));
+      if (!places) continue;
+      // Una sola palabra que solo es un pueblo pequeño («Viver») cuenta si va detrás de «en» o «de»; si además es
+      // una palabra corriente («Camas», «Oliva»), solo detrás de «en» (o de «de» si es una ciudad grande: «población de Pinto»).
+      const big = places.filter((p) => p.level !== 'muni' || (p.rank ?? 0) < 1500);
+      const prep = s > 0 && PREP.has(all[s - 1]);
+      const ok = len > 1 ? places : AMBIG.has(all[s]) ? (s > 0 && all[s - 1] === 'en' ? places : places.filter((p) => p.level !== 'muni' || (prep && (p.rank ?? 999) < 300))) : prep ? places : big;
+      if (!ok.length) continue;
+      found = { places: ok, from: s, len };
+      break;
+    }
+  }
+  if (found) {
+    for (let k = found.from; k < found.from + found.len; k++) used[k] = true;
+    const before = all.slice(Math.max(0, found.from - 3), found.from).join(' ');
+    const nivel = before + ' ' + (all[found.from + found.len] ?? '');
+    const want: Level | null = /provincia/.test(nivel) ? 'prov' : /comunidad|region/.test(nivel) ? 'ccaa' : /municipio|ciudad|pueblo|ayuntamiento/.test(nivel) ? 'muni' : null;
+    const order: Level[] = ['es', 'muni', 'prov', 'ccaa'];
+    const first = new Map<Level, Place>();
+    for (const p of found.places) if (!first.has(p.level)) first.set(p.level, p);
+    // Una provincia uniprovincial comparte ficha con la comunidad, pero conserva su propia serie.
+    if (want === 'prov' && !first.has('prov') && first.has('ccaa')) {
+      const row = ix.prov.find((p) => p[2] === first.get('ccaa')?.href);
+      if (row) {
+        const [code, name, href, ccaa] = row;
+        first.set('prov', { level: 'prov', code, name, href, kind: 'provincia', prov: code, ccaa });
+      }
+    }
+    const list = order.map((l) => first.get(l)).filter((p): p is Place => !!p);
+    // Si el nombre vale para varios niveles se elige el que se ha dicho («provincia de Málaga»); si no, el más
+    // pequeño que tenga el dato pedido: la ciudad antes que la provincia.
+    const id = out.ids[0];
+    const pick = (want && list.find((p) => p.level === want)) || (id && list.find((p) => out.ids.some((x) => hasLevel(ix, x, p.level)))) || list[0];
+    if (want) out.nivelPedido = want;
+    out.place = pick;
+    out.also = list.filter((p) => p !== pick);
+  }
+
+  // Por nombre: un indicador cuyo nombre tenga todas las palabras. Se usa si no hay tema de la lista, o si lo hay
+  // pero sobran palabras («hipotecas a tipo fijo» es más que «hipotecas»).
+  const byName = (words: string[]) => (words.length ? Object.entries(ix.ind)
+    .map(([id, i]) => ({ id, name: tokens(i[0]).filter((w) => !STOP.has(w)).map(stem) }))
+    // Todas las palabras tienen que estar en el nombre y cubrir al menos la mitad de él: «presupuesto» solo no es
+    // «Inversiones del Ministerio de Transportes: presupuesto».
+    .filter((x) => words.every((w) => x.name.some((n) => n === w || (w.length >= 4 && n.startsWith(w)))) && words.length * 2 >= x.name.length)
+    .sort((a, b) => a.name.length - b.name.length)
+    .slice(0, 4).map((h) => h.id) : []);
+  const left = all.filter((w, k) => !used[k] && !STOP.has(w) && !FILLER.has(w));
+  if (left.length || !out.ids.length) {
+    const hits = byName([...(best ? best.at.map((k) => all[k]) : []), ...left].map(stem));
+    if (hits.length) out.ids = [...hits, ...out.ids.filter((id) => !hits.includes(id))];
+    // Con un tema ya reconocido no cuentan como «sin entender» ni las palabras genéricas de medida
+    // («precio de la gasolina», «tasa de pobreza») ni otro nombre del mismo tema («emisiones de CO2»).
+    else if (best) {
+      const delTema = new Set(best.t.k.flatMap((k) => tokens(k)).map(stem));
+      out.unknown = left.filter((w) => !GENERICAS.has(w) && !delTema.has(stem(w)));
+    }
+    else out.unknown = left;
+  }
+  if (serpavi) {
+    out.ids = [/(?:m[²2]\b|m²|metro cuadrado)/.test(consulta) ? 'alquiler-m2' : 'alquiler-medio'];
+    out.unknown = out.unknown.filter(w => !/^(?:serpavi|segun|oficial|pagado|pagada|mediana|metro|metros|cuadrado|cuadrados|m2|m)$/.test(w));
+  }
+  if (!imposible && out.avisoConsulta && out.ids[0] === 'tasa-paro' && islaConParoIstac(q)) out.enlaceParoInsular = true;
+  return out;
+}
+
+/** El indicador del tema que mejor responde en ese lugar, y en qué nivel hay que mirarlo. */
+export function target(p: Parsed, ix: AskIndex): { id: string; level: Level; code: string; fallback: boolean } | null {
+  if (!p.ids.length) return null;
+  // Con palabras sin entender y sin lugar («ley de vivienda») es más probable que se busque una página que un dato.
+  if (p.unknown.length && !p.place) return null;
+  const place = p.place;
+  if (!place || place.level === 'es') return { id: p.ids[0], level: 'es', code: '', fallback: false };
+  const direct = p.ids.find((id) => hasLevel(ix, id, place.level));
+  if (direct) return { id: direct, level: place.level, code: place.code, fallback: false };
+  // No hay dato a ese nivel: el de su provincia o, si tampoco, el de su comunidad.
+  if (place.level === 'muni' && place.prov) { const id = p.ids.find((x) => hasLevel(ix, x, 'prov')); if (id) return { id, level: 'prov', code: place.prov, fallback: true }; }
+  if (place.level !== 'ccaa' && place.ccaa) { const id = p.ids.find((x) => hasLevel(ix, x, 'ccaa')); if (id) return { id, level: 'ccaa', code: place.ccaa, fallback: true }; }
+  return { id: p.ids[0], level: 'es', code: '', fallback: true };
+}
+
+export function enlaceObservacion(id: string, nivel: string, codigo: string, periodo: string) {
+  const params = new URLSearchParams({ serie: id, nivel, codigo, periodo });
+  return '/buscar/?' + params.toString();
+}
+
+export function puntosMunicipales(d: HistoricoMunicipal, codigo: string): Point[] {
+  return (d.municipios[codigo] ?? []).flatMap((valor, i) => {
+    if (valor === null) return [];
+    const t = d.periodos[i];
+    return [Array.isArray(valor) ? { t, v: valor[0], s: valor[1] } : { t, v: valor }];
+  });
+}
