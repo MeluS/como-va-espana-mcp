@@ -642,7 +642,7 @@ await caso('consultar_indicador', { indicador: 'tasa-paro' }, 'ok', (o) => asser
 // condiciones en lugar de la licencia abierta, y el oficial remite a ellos en `datos_mas_recientes`.
 await caso('buscar_indicadores', { consulta: 'alquiler' }, 'ok', (o) => {
   const ids = o.indicadores.map((x) => x.id);
-  // El buscador de la web y el de buscador.comovaespana.es parten de alquiler-fotocasa (con el piso de 80 m² en su respuesta).
+  // El buscador de la web y el de chat.comovaespana.es parten de alquiler-fotocasa (con el piso de 80 m² en su respuesta).
   assert.ok(['alquiler-fotocasa', 'alquiler-piso-fotocasa'].includes(ids[0]) && ids.slice(0, 4).includes('alquiler-piso-fotocasa'), `el primer alquiler no es Fotocasa: ${ids.slice(0, 5)}`);
   assert.ok(ids.indexOf('alquiler-idealista') >= 0 && ids.indexOf('alquiler-idealista') < Math.max(ids.indexOf('alquiler-medio'), ids.indexOf('alquiler-m2')), `idealista va detrás del SERPAVI: ${ids.slice(0, 6)}`);
 });

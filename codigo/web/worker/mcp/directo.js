@@ -892,7 +892,16 @@ async function precioPvpc(ctx, args, dia) {
 async function enDirecto(ctx, args) {
   const dia = diaMadrid(ctx.ahora);
   if (args.fecha && !/^\d{4}-\d{2}-\d{2}$/.test(args.fecha)) throw new Aviso('La fecha va como AAAA-MM-DD («2026-12-04»).', { ...MODO });
-  if (args.tipo === 'boe_de_hoy') return boeDelDia(ctx, args, dia);
+  if (args.tipo === 'boe_de_hoy') {
+    if (args.fecha) return boeDelDia(ctx, args, dia);
+    // Sin fecha, «el BOE de hoy» de madrugada (sale hacia las 7:30) o en domingo es el último publicado, y se dice.
+    for (let atras = 0; ; atras++) {
+      try {
+        const r = await boeDelDia(ctx, args, masDias(dia, -atras));
+        return atras ? { ...r, aviso: `Todavía no hay BOE del ${dia} (sale hacia las 7:30 y no se publica los domingos): se da el último, del ${r.fecha}.` } : r;
+      } catch (e) { if (!(e instanceof Aviso) || !/^No hay BOE del /.test(e.message) || atras >= 3) throw e; }
+    }
+  }
   if (args.tipo === 'avisos_meteorologicos') return avisosAemet(ctx, args, dia);
   if (args.tipo === 'terremotos') return terremotosIgn(ctx, args, dia);
   if (args.tipo === 'precio_luz_pvpc') return precioPvpc(ctx, args, dia);

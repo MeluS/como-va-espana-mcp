@@ -64,9 +64,9 @@ export function stem(w: string): string {
 
 const STOP = new Set(['de', 'del', 'la', 'el', 'los', 'las', 'en', 'y', 'a', 'al', 'por', 'para', 'un', 'una', 'lo', 'le', 'se', 'que', 'con', 'o', 'e', 'su', 'sus', 'mi', 'es']);
 // Palabras de la pregunta que no nombran ni un dato ni un lugar.
-const FILLER = new Set(('cuanto cuanta cuantos cuantas cual cuales como que donde cuando quien por porque ha han he hemos habia hay es son esta estan estaba va van fue sido ser estar sigue siguen '
+const FILLER = new Set(('cuanto cuanta cuantos cuantas cual cuales como que donde cuando quien por porque ha han he hemos habia hay hubo habra hubieron es son esta estan estaba va van fue sido ser estar sigue siguen '
   + 'subido subida sube suben subir subiendo bajado bajada baja bajan bajar bajando aumentado aumenta aumentan aumento crecido crece crecen caido cae caen reducido reduce cambiado cambia cambio '
-  + 'evolucion evoluciona evolucionado dato datos cifra cifras numero mucho poco mas menos ahora hoy actual actualmente ultimo ultima ultimos ano anos mes meses desde hasta hace tiene tienen tener '
+  + 'evolucion evoluciona evolucionado dato datos cifra cifras numero mucho poco mas menos ahora hoy actual actualmente ultimo ultima ultimos ano anos mes meses desde hasta hace tiene tienen tener espanol espanola espanoles espanolas crece crecen '
   + 'cuesta cuestan vale valen costar caro cara barato alto alta bajo medio media nivel total situacion verdad cierto si no ya muy tan sobre entre respecto frente contra durante antes despues '
   + 'vive viven vivir gente personas persona ciudad pueblo municipio provincia comunidad autonoma region zona pais nacional mi me nos tu').split(' '));
 const PREP = new Set(['en', 'de', 'del', 'para', 'a']);
@@ -93,7 +93,7 @@ const TOPICS: Topic[] = [
   { k: ['afiliado', 'afiliacion', 'seguridad social', 'empleo', 'trabajador', 'trabajo', 'gente trabajando', 'cotizante'], ids: ['afiliados-ss', 'ocupados', 'tasa-empleo'] },
   { k: ['ocupado', 'persona empleo'], ids: ['ocupados', 'afiliados-ss'] },
   { k: ['tasa empleo'], ids: ['tasa-empleo'] },
-  { k: ['salario', 'sueldo', 'nomina', 'salario medio', 'sueldo medio', 'se cobra', 'se gana'], ids: ['salario-medio', 'salario-medio-epa', 'coste-salarial-trabajador'] },
+  { k: ['salario', 'sueldo', 'nomina', 'salario medio', 'sueldo medio', 'se cobra', 'se gana', 'cobra de media', 'cobran de media', 'gana de media', 'ganan de media', 'cobra un trabajador', 'cobra un espanol'], ids: ['salario-medio', 'salario-medio-epa', 'coste-salarial-trabajador'] },
   { k: ['coste laboral', 'coste salarial', 'salario trimestral', 'sueldo trimestral'], ids: ['coste-salarial-trabajador'] },
   { k: ['discapacidad', 'discapacitados', 'personas con discapacidad', 'paro discapacidad', 'empleo discapacidad', 'trabajo discapacidad', 'minusvalia', 'diversidad funcional'], ids: ['discapacidad-tasa-paro', 'discapacidad-tasa-empleo', 'discapacidad-tasa-actividad', 'sin-discapacidad-tasa-paro'] },
   { k: ['salario discapacidad', 'sueldo discapacidad', 'brecha salarial discapacidad', 'cobran personas con discapacidad'], ids: ['discapacidad-salario-medio', 'discapacidad-salario-ratio'] },
@@ -143,6 +143,7 @@ const TOPICS: Topic[] = [
   { k: ['gas', 'gas natural', 'calefaccion'], ids: ['cesta-gas'] },
   { k: ['restaurante', 'bar', 'comer fuera', 'hosteleria'], ids: ['cesta-restaurantes'] },
   { k: ['petroleo', 'brent', 'barril'], ids: ['brent'] },
+  { k: ['debe cada espanol', 'deuda por espanol', 'deuda por habitante', 'deuda por persona', 'tocamos de deuda'], ids: ['deuda-publica-por-habitante', 'deuda-pib'] },
   { k: ['deuda', 'deuda publica', 'debe espana', 'deuda estado'], ids: ['deuda-pib', 'deuda-publica-euros', 'deuda-comunidades-pib'] },
   { k: ['fibra', 'fibra optica', 'llega la fibra', 'banda ancha', 'cobertura de internet', 'internet en mi pueblo', 'ftth', 'internet rapido', '1 gbps', 'gigabit'], ids: ['cobertura-fibra', 'cobertura-1gbps'] },
   { k: ['5g', 'cobertura 5g', 'cobertura movil'], ids: ['cobertura-5g', 'antenas-5g'] },
@@ -261,7 +262,7 @@ const TOPICS: Topic[] = [
   { k: ['gasto imprevisto', 'gastos imprevistos', 'imprevisto', 'colchon', 'ahorros para imprevistos'], ids: ['gastos-imprevistos-no-puede'] },
   { k: ['pobreza energetica', 'calefaccion', 'temperatura adecuada', 'pasar frio en casa', 'calentar la casa'], ids: ['temperatura-vivienda-no-puede'] },
   { k: ['comer carne', 'comer pescado', 'carne o pescado', 'comer proteinas', 'pasar hambre', 'carencia material', 'privacion material'], ids: ['comida-proteinas-no-puede', 'gastos-imprevistos-no-puede'] },
-  { k: ['lista espera', 'operacion', 'operarse', 'espera quirurgica', 'espera operarse'], ids: ['espera-quirurgica-dias', 'espera-quirurgica-pacientes'] },
+  { k: ['lista espera', 'listas espera', 'listas de espera', 'lista de espera', 'operacion', 'operarse', 'espera quirurgica', 'espera operarse'], ids: ['espera-quirurgica-dias', 'espera-quirurgica-pacientes'] },
   { k: ['especialista', 'espera especialista', 'espera consulta'], ids: ['espera-consultas-dias'] },
   { k: ['obesidad', 'obesos', 'sobrepeso'], ids: ['obesidad-adultos'] },
   { k: ['fumadores', 'fuman', 'tabaco', 'fumar'], ids: ['fumadores-diarios', 'estudiantes-tabaco'] },
