@@ -43,15 +43,17 @@ export function nextObservedState(dataDir: string, now = new Date()): { indicado
   const catalog = Array.isArray(raw) ? raw : raw.indicators ?? [];
   const previous = readEditorialJson<any>(join(dataDir, 'ia', 'estado.json'), { indicadores: {} });
   const records = { ...previous.indicadores } as Record<string, EditorialSeen>;
-  const initial = Object.keys(records).length === 0;
   for (const ind of catalog) {
     if (!/^[a-z0-9][a-z0-9-]*$/.test(ind.id)) continue;
     const series = readEditorialJson<EditorialSeries | null>(join(dataDir, 'series', `${ind.id}.json`), null);
     const latest = series?.points?.at(-1);
     if (!latest || !Number.isFinite(latest.v) || typeof latest.t !== 'string') continue;
     const old = records[ind.id];
-    if (!old || old.t !== latest.t) {
-      records[ind.id] = { t: latest.t, v: latest.v, visto: initial ? null : now.toISOString() };
+    if (!old) {
+      // Un indicador que la web añade hoy no es un dato que la fuente publique hoy: entra sin fecha de observación.
+      records[ind.id] = { t: latest.t, v: latest.v, visto: null };
+    } else if (old.t !== latest.t) {
+      records[ind.id] = { t: latest.t, v: latest.v, visto: now.toISOString() };
     } else {
       records[ind.id] = { ...old, v: latest.v };
       // El historial de fuente conserva antes/después; esto solo registra cuándo lo observó el lector.

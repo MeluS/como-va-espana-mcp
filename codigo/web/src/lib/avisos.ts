@@ -152,7 +152,9 @@ export function loadNovedadesLugar(dias = 3): NovedadLugar[] {
     if (!e.desde || Date.parse(e.desde) < desde) continue;
     const [id, nivel] = clave.split('.') as [string, NivelLugar];
     const i = cat.get(id);
-    if (!i) continue;
+    // Las series que cambian cada día o cada semana (los carburantes por provincia) no se avisan: quien sigue un
+    // lugar recibía un correo diario con el precio del gasóleo. El dato sigue en la ficha del lugar y en el MCP.
+    if (!i || ['diaria', 'semanal'].includes(i.frequency ?? '')) continue;
     const unidad = i.unit.startsWith('%') ? '%' : i.unit.startsWith('índice') ? '' : i.unit;
     const valores: NovedadLugar['valores'] = {};
     for (const r of loadRegions(id, nivel)) {
