@@ -16,7 +16,7 @@
   <a href="#herramientas">Herramientas</a> ·
   <a href="#qué-puedes-preguntar">Ejemplos</a> ·
   <a href="wiki/Home.md">Wiki</a> ·
-  <a href="#in-english">English</a>
+  <a href="README.en.md">English</a>
 </p>
 
 ```
@@ -62,7 +62,7 @@ El servidor MCP da todo eso a tu asistente. En lugar de contestar de memoria, co
 La lista se rehace sola cada día a partir del propio servidor, así que siempre coincide con lo que da.
 
 <!-- inicio:datos -->
-**533 indicadores** en 14 secciones. Pulsa en una sección para ver sus indicadores, su fuente oficial, cada cuánto se publican, desde cuándo hay serie y a qué niveles se dan. Cada nombre enlaza a su ficha en la web, con el último dato y su periodo.
+**537 indicadores** en 14 secciones. Pulsa en una sección para ver sus indicadores, su fuente oficial, cada cuánto se publican, desde cuándo hay serie y a qué niveles se dan. Cada nombre enlaza a su ficha en la web, con el último dato y su periodo.
 
 <details><summary><b>Empleo</b> (51)</summary>
 
@@ -164,7 +164,7 @@ La lista se rehace sola cada día a partir del propio servidor, así que siempre
 | [Vacas y terneros](https://comovaespana.es/indicador/cabezas-bovino/) | Ministerio de Agricultura, Pesca y Alimentación, Encuestas ganaderas | semestral | 2010-05 | comunidad, provincia |
 | [Ovejas](https://comovaespana.es/indicador/cabezas-ovino/) | Ministerio de Agricultura, Pesca y Alimentación, Encuestas ganaderas | anual | 2010-11 | comunidad, provincia |
 | [Cabras](https://comovaespana.es/indicador/cabezas-caprino/) | Ministerio de Agricultura, Pesca y Alimentación, Encuestas ganaderas | anual | 2010-11 | comunidad, provincia |
-| [Autónomos](https://comovaespana.es/indicador/autonomos/) | Seguridad Social (el último mes, de su banco de datos; la serie larga, vía Banco de España) | mensual | 1982-01 | España |
+| [Afiliación de autónomos al RETA el último día del mes](https://comovaespana.es/indicador/autonomos/) | Seguridad Social (el último mes, de su banco de datos; la serie larga, vía Banco de España) | mensual | 1982-01 | España |
 | [Coches matriculados](https://comovaespana.es/indicador/matriculaciones-turismos/) | Dirección General de Tráfico (vía Banco de España) | mensual | 1960-12 | España |
 | [Vehículos eléctricos e híbridos matriculados](https://comovaespana.es/indicador/matriculaciones-electrificados/) | Dirección General de Tráfico (vía Banco de España) | mensual | 2021-12 | España |
 | [Turismos por cada 1.000 habitantes](https://comovaespana.es/indicador/turismos-por-mil-habitantes/) | Dirección General de Tráfico, datos municipales de información general (parque de vehículos a 31 de diciembre y población del padrón a 1 de enero) | anual | 2023 | comunidad, provincia, municipio |
@@ -248,7 +248,7 @@ La lista se rehace sola cada día a partir del propio servidor, así que siempre
 
 </details>
 
-<details><summary><b>Vivienda</b> (40)</summary>
+<details><summary><b>Vivienda</b> (44)</summary>
 
 | Indicador | Fuente | Frecuencia | Desde | También por |
 |---|---|---|---|---|
@@ -261,8 +261,12 @@ La lista se rehace sola cada día a partir del propio servidor, así que siempre
 | [Rentabilidad bruta del alquiler](https://comovaespana.es/indicador/alquiler-rentabilidad-bruta/) | Banco de España, indicadores de accesibilidad de la vivienda (cuadro 1.5 de la Síntesis de indicadores) | trimestral | 1987-Q4 | España |
 | [Morosidad de las hipotecas de los hogares](https://comovaespana.es/indicador/hipotecas-morosidad/) | Banco de España, indicadores de accesibilidad de la vivienda (cuadro 1.5 de la Síntesis de indicadores) | trimestral | 1988-Q4 | España |
 | [Ejecuciones hipotecarias sobre vivienda habitual](https://comovaespana.es/indicador/ejecuciones-hipotecarias/) | INE, Estadística sobre Ejecuciones Hipotecarias | trimestral | 2014-Q1 | España |
-| [Alquiler mensual](https://comovaespana.es/indicador/alquiler-medio/) | Ministerio de Vivienda y Agenda Urbana, Sistema Estatal de Índices de Alquiler de Vivienda | anual | 2011 | comunidad, provincia, municipio |
-| [Alquiler por metro cuadrado](https://comovaespana.es/indicador/alquiler-m2/) | Ministerio de Vivienda y Agenda Urbana, Sistema Estatal de Índices de Alquiler de Vivienda | anual | 2011 | comunidad, provincia, municipio |
+| [Alquiler de un piso de 80 m² (Fotocasa)](https://comovaespana.es/indicador/alquiler-piso-fotocasa/) | Índice Inmobiliario Fotocasa | mensual | 2019-10 | comunidad, provincia, municipio |
+| [Alquiler de un piso de 80 m² (idealista)](https://comovaespana.es/indicador/alquiler-piso-idealista/) | idealista, informe de precios del alquiler | mensual | 2026-11 | comunidad, provincia, municipio |
+| [Alquiler anunciado (Fotocasa)](https://comovaespana.es/indicador/alquiler-fotocasa/) | Índice Inmobiliario Fotocasa | mensual | 2019-10 | comunidad, provincia, municipio |
+| [Alquiler anunciado (idealista)](https://comovaespana.es/indicador/alquiler-idealista/) | idealista, informe de precios del alquiler | mensual | 2026-11 | comunidad, provincia, municipio |
+| [Alquiler mensual de los contratos (oficial, SERPAVI)](https://comovaespana.es/indicador/alquiler-medio/) | Ministerio de Vivienda y Agenda Urbana, Sistema Estatal de Índices de Alquiler de Vivienda | anual | 2011 | comunidad, provincia, municipio |
+| [Alquiler por metro cuadrado de los contratos (oficial, SERPAVI)](https://comovaespana.es/indicador/alquiler-m2/) | Ministerio de Vivienda y Agenda Urbana, Sistema Estatal de Índices de Alquiler de Vivienda | anual | 2011 | comunidad, provincia, municipio |
 | [Índice del alquiler](https://comovaespana.es/indicador/alquiler-indice/) | INE, Índice de Precios de Vivienda en Alquiler | anual | 2011 | comunidad, provincia, municipio |
 | [Precio de la vivienda por metro cuadrado](https://comovaespana.es/indicador/precio-vivienda-m2/) | Ministerio de Vivienda y Agenda Urbana, valor tasado de la vivienda libre | trimestral | 1995-Q1 | comunidad, provincia, municipio |
 | [Compraventas de vivienda](https://comovaespana.es/indicador/compraventas-vivienda/) | INE, Estadística de Transmisiones de Derechos de la Propiedad | mensual | 2007-01 | comunidad, provincia |
@@ -409,7 +413,7 @@ La lista se rehace sola cada día a partir del propio servidor, así que siempre
 | Indicador | Fuente | Frecuencia | Desde | También por |
 |---|---|---|---|---|
 | [Euríbor a 12 meses](https://comovaespana.es/indicador/euribor-12m/) | Banco Central Europeo | mensual | 1994-01 | España |
-| [IBEX 35](https://comovaespana.es/indicador/ibex-35/) | Bolsa de Madrid (vía Banco de España, Boletín Estadístico 22.25) | mensual | 1987-01 | España |
+| [IBEX 35](https://comovaespana.es/indicador/ibex-35/) | Bolsa de Madrid (BME y Banco de España, Boletín Estadístico 22.25) | mensual | 1987-01 | España |
 | [Prima de riesgo](https://comovaespana.es/indicador/prima-riesgo/) | Banco Central Europeo (rendimiento del bono a 10 años de España menos el de Alemania) | mensual | 1991-11 | España |
 | [Euríbor a 12 meses (diario)](https://comovaespana.es/indicador/euribor-12m-diario/) | Banco de España, tipos de interés (cuadro 1.7) | diaria | 1998-12-30 | España |
 | [Tipo de interés del BCE](https://comovaespana.es/indicador/tipo-bce/) | Banco Central Europeo | diaria | 1999-01-01 | España |
@@ -765,7 +769,7 @@ Hay más configuraciones listas para copiar (Windsurf, Gemini CLI, Codex, prueba
 ## Herramientas
 
 <!-- inicio:herramientas -->
-43 herramientas, todas de solo lectura y con título. El asistente elige cuál usar; no hace falta saber sus nombres.
+45 herramientas, todas de solo lectura y con título. El asistente elige cuál usar; no hace falta saber sus nombres.
 
 ### Indicadores y territorios
 
@@ -817,6 +821,7 @@ Hay más configuraciones listas para copiar (Windsurf, Gemini CLI, Codex, prueba
 | `encuestas_electorales` | Últimas encuestas, media, cada empresa y cuál acertó más. |
 | `barometro_cis` | Barómetros del CIS: principales problemas, situación económica, estimación de voto y valoración de líderes. |
 | `parlamento_europeo` | Los eurodiputados elegidos en España y lo que votó cada partido español en las votaciones finales del Pleno del Parlamento Europeo. |
+| `simular_escanos` | Cuántos diputados tendría cada candidatura con otro porcentaje de voto, con la ley D'Hondt por provincia y los votos de las últimas generales. |
 
 ### Leyes y Presupuestos
 
@@ -838,6 +843,9 @@ Hay más configuraciones listas para copiar (Windsurf, Gemini CLI, Codex, prueba
 | `calculadoras` | Cuánto ha subido la vida, sueldo frente a precios, cuota de la hipoteca y años de sueldo para un piso. |
 | `calcular_tu_inflacion` | La inflación de un hogar con su propia cesta, por provincia o comunidad. |
 | `parametros_oficiales` | Salario mínimo, IPREM, IRAV, IRPH, interés legal, pensiones, IVA, butano y gas, con la norma y el enlace al BOE. |
+| `historias` | Historias con datos cruzados: dos datos frente a frente en las ciudades de más de 50.000 habitantes, sin decir por qué pasa. |
+| `estudios_consumo` | Estudios de consumo de OCU (supermercados, cesta de la compra, solvencia familiar...), marcados como fuente no oficial. |
+| `fuentes_lgtbi` | Registros oficiales, encuestas, estudios e índices sobre personas LGTBI+, con su método, alcance y límites. |
 
 ### Para entender y citar
 
@@ -847,13 +855,6 @@ Hay más configuraciones listas para copiar (Windsurf, Gemini CLI, Codex, prueba
 | `sobre_los_datos` | Método, licencia, fuentes, fe de erratas, revisiones de las fuentes y contacto. |
 | `search` | Búsqueda general, para los conectores de investigación (ChatGPT). |
 | `fetch` | El documento completo de un resultado de `search`. |
-
-### Otras
-
-| Herramienta | Qué hace |
-|---|---|
-| `estudios_consumo` | Catálogo y resultados publicados de los estudios de consumo de OCU: supermercados, cesta de la compra, solvencia familiar, alimentos navideños y satisfacción. |
-| `fuentes_lgtbi` | Busca registros oficiales, encuestas, estudios, índices y directorios LGTBI+. |
 <!-- fin:herramientas -->
 
 Además trae cinco guiones (*prompts*): `como_va_espana`, `radiografia_de_un_lugar`, `comparar_presidentes`, `explicar_un_dato` y `que_dice_la_prensa`.
@@ -919,14 +920,16 @@ Si un dato no cuadra con su fuente, [avísanos en la web](https://comovaespana.e
 
 ## In English
 
+Full English version: **[README.en.md](README.en.md)**.
+
 **¿Cómo va España?** ("How is Spain doing?") is a free, remote, read-only MCP server with Spain's official statistics, always with their source and period.
 
 - **URL:** `https://comovaespana.es/mcp` (Streamable HTTP, no authentication, no API key)
 - **What's inside:** <!-- inicio:n_en -->530+<!-- fin:n_en --> indicators (unemployment, GDP, inflation, housing, debt, pensions, wages, energy...) with full history, for every municipality, province and region, compared with the EU; each Prime Minister's term; Government, Congress votes, election results, polls, CIS surveys, laws (BOE), the state budget, public contracts and grants, and press headlines kept in separate tools.
 - **Sources:** INE, Eurostat, Bank of Spain, ECB, Social Security, SEPE, BOE, Congress, Ministry of the Interior, CIS, OECD, IMF and other public bodies. Updated daily.
 - **Every answer** carries `fuente` (official source), `enlace` (link to the page), `como_citar` (ready-made citation), the exact source series code and whether the figure is provisional.
-- **<!-- inicio:h_en -->43<!-- fin:h_en --> tools**, including `search` and `fetch` for ChatGPT research connectors, and charts rendered in-chat via MCP Apps.
-- **Source code:** the server's code is in [`codigo/`](codigo/LEEME.md) (MIT), mirrored automatically from the website's repository.
+- **<!-- inicio:h_en -->45<!-- fin:h_en --> tools**, including `search` and `fetch` for ChatGPT research connectors, and charts rendered in-chat via MCP Apps.
+- **Source code:** the server's code is in [`codigo/`](codigo/LEEME.en.md) (MIT), mirrored automatically from the website's repository.
 - **Language:** responses are in Spanish; ask your assistant in any language and it will translate.
 
 Quick setup:
