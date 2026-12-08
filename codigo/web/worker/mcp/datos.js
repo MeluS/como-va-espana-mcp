@@ -5,14 +5,22 @@
 // así que nunca quedan datos viejos. Se guarda el resultado, no la petición en curso (una promesa no se puede
 // compartir entre dos visitas en Workers).
 import { CacheBytes, leerAcotado } from './limites.js';
+import { MCP_NOTICIAS, noticiasMcp } from '../noticias.js';
 // Un presupuesto compartido para JSON y listas; cuatro bytes por byte de JSON aproximan objetos y claves.
 const cache = new CacheBytes(16 * 1024 * 1024);
 const MAX_ARCHIVO = 8 * 1024 * 1024;
 
 /** Un fichero JSON de la web, o null si no existe. */
 export async function cargar(ctx, ruta) {
-  const guardado = cache.get(ruta);
+  const viva = await noticiasVivas(ctx, ruta);
+  const clave = viva ? `${ruta}@${viva.version}` : ruta;
+  const guardado = cache.get(clave);
   if (guardado !== undefined) return guardado;
+  if (viva) {
+    const v = JSON.parse(viva.texto);
+    cache.set(clave, v, viva.texto.length * 4);
+    return v;
+  }
   const r = await ctx.env.ASSETS.fetch(new Request(new URL(ruta, ctx.origen)));
   if (r.status !== 200 || !(r.headers.get('content-type') ?? '').includes('json')) { await r.body?.cancel(); return null; }
   const b = await leerAcotado(r, MAX_ARCHIVO);
@@ -23,19 +31,37 @@ export async function cargar(ctx, ruta) {
 
 /** Un fichero de texto, o null. No se guarda. */
 export async function cargarTexto(ctx, ruta, tipo = 'text/plain') {
+  const viva = await noticiasVivas(ctx, ruta);
+  if (viva) return viva.texto;
   const r = await ctx.env.ASSETS.fetch(new Request(new URL(ruta, ctx.origen)));
   if (r.status !== 200 || !(r.headers.get('content-type') ?? '').includes(tipo)) { await r.body?.cancel(); return null; }
   return new TextDecoder().decode(await leerAcotado(r, MAX_ARCHIVO));
 }
 
+// Las noticias se ponen al día cada hora sin recompilar la web (worker/noticias.js): sus tres ficheros se leen de R2
+// si allí hay unos al menos tan nuevos como los compilados, igual que las páginas de /noticias/ y la portada.
+let alCompilado;
+async function noticiasVivas(ctx, ruta) {
+  if (!MCP_NOTICIAS.has(ruta) || !ctx.env?.VIDEOS) return null;
+  if (alCompilado === undefined) {
+    try {
+      const r = await ctx.env.ASSETS.fetch(new Request(new URL('/mcp-datos/noticias.json', ctx.origen)));
+      alCompilado = r.status === 200 ? (await r.json())?.updated_at ?? '' : '';
+    } catch { alCompilado = ''; }
+  }
+  return noticiasMcp(ctx.env, ruta, alCompilado);
+}
+
 /** Una lista en líneas (votaciones, leyes, encuestas, titulares...), ya partida. Se guarda dentro del presupuesto compartido de memoria. */
 export async function cargarLineas(ctx, ruta) {
-  const guardado = cache.get(ruta);
+  const viva = await noticiasVivas(ctx, ruta);
+  const clave = viva ? `${ruta}@${viva.version}` : ruta;
+  const guardado = cache.get(clave);
   if (guardado !== undefined) return guardado;
-  const t = await cargarTexto(ctx, ruta);
+  const t = viva ? viva.texto : await cargarTexto(ctx, ruta);
   if (t === null) return null;
   const L = t ? t.split('\n') : [];
-  cache.set(ruta, L, t.length * 2 + L.length * 32);
+  cache.set(clave, L, t.length * 2 + L.length * 32);
   return L;
 }
 
