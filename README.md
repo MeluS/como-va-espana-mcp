@@ -39,7 +39,7 @@ Está publicado en el [registro oficial de MCP](https://registry.modelcontextpro
 
 ## Qué es
 
-[¿Cómo va España?](https://comovaespana.es) reúne en una sola web los datos oficiales del país, sin opinión: <!-- inicio:n_es -->más de 530<!-- fin:n_es --> indicadores con su serie histórica, el dato de cada municipio, provincia y comunidad, la comparación con la Unión Europea, el balance de cada presidente, el Gobierno, el Congreso, las elecciones, las encuestas, el CIS, las leyes del BOE y los Presupuestos.
+[¿Cómo va España?](https://comovaespana.es) reúne en una sola web los datos oficiales del país, sin opinión: <!-- inicio:n_es -->más de 540<!-- fin:n_es --> indicadores con su serie histórica, el dato de cada municipio, provincia y comunidad, la comparación con la Unión Europea, el balance de cada presidente, el Gobierno, el Congreso, las elecciones, las encuestas, el CIS, las leyes del BOE y los Presupuestos.
 
 El servidor MCP da todo eso a tu asistente. En lugar de contestar de memoria, consulta el dato de hoy y te dice de dónde sale.
 
@@ -64,9 +64,9 @@ El servidor MCP da todo eso a tu asistente. En lugar de contestar de memoria, co
 La lista se rehace sola cada día a partir del propio servidor, así que siempre coincide con lo que da.
 
 <!-- inicio:datos -->
-**537 indicadores** en 14 secciones. Pulsa en una sección para ver sus indicadores, su fuente oficial, cada cuánto se publican, desde cuándo hay serie y a qué niveles se dan. Cada nombre enlaza a su ficha en la web, con el último dato y su periodo.
+**543 indicadores** en 14 secciones. Pulsa en una sección para ver sus indicadores, su fuente oficial, cada cuánto se publican, desde cuándo hay serie y a qué niveles se dan. Cada nombre enlaza a su ficha en la web, con el último dato y su periodo.
 
-<details><summary><b>Empleo</b> (51)</summary>
+<details><summary><b>Empleo</b> (57)</summary>
 
 | Indicador | Fuente | Frecuencia | Desde | También por |
 |---|---|---|---|---|
@@ -76,6 +76,12 @@ La lista se rehace sola cada día a partir del propio servidor, así que siempre
 | [Salario medio anual](https://comovaespana.es/indicador/salario-medio/) | INE, Encuesta Anual de Estructura Salarial | anual | 2008 | comunidad |
 | [Salario medio mensual (EPA)](https://comovaespana.es/indicador/salario-medio-epa/) | INE, Encuesta de Población Activa (salarios del empleo principal) | anual | 2006 | comunidad |
 | [Coste salarial por trabajador al mes](https://comovaespana.es/indicador/coste-salarial-trabajador/) | INE, Encuesta Trimestral de Coste Laboral | trimestral | 2000-Q1 | comunidad |
+| [Tasa de actividad de las personas con discapacidad](https://comovaespana.es/indicador/discapacidad-tasa-actividad/) | INE, El Empleo de las Personas con Discapacidad | anual | 2014 | España |
+| [Tasa de empleo de las personas con discapacidad](https://comovaespana.es/indicador/discapacidad-tasa-empleo/) | INE, El Empleo de las Personas con Discapacidad | anual | 2014 | España |
+| [Tasa de paro de las personas con discapacidad](https://comovaespana.es/indicador/discapacidad-tasa-paro/) | INE, El Empleo de las Personas con Discapacidad | anual | 2014 | España |
+| [Tasa de paro de las personas sin discapacidad](https://comovaespana.es/indicador/sin-discapacidad-tasa-paro/) | INE, El Empleo de las Personas con Discapacidad | anual | 2014 | España |
+| [Salario medio anual de las personas con discapacidad](https://comovaespana.es/indicador/discapacidad-salario-medio/) | INE, Salario de las Personas con Discapacidad | anual | 2011 | España |
+| [Salario de las personas con discapacidad frente a las que no la tienen](https://comovaespana.es/indicador/discapacidad-salario-ratio/) | INE, Salario de las Personas con Discapacidad | anual | 2011 | España |
 | [Paro juvenil (menores de 25)](https://comovaespana.es/indicador/tasa-paro-juvenil/) | INE, Encuesta de Población Activa | trimestral | 2002-Q1 | comunidad, media UE, países UE |
 | [Paro registrado](https://comovaespana.es/indicador/paro-registrado/) | SEPE (el último mes, de sus datos de avance; la serie larga, vía Banco de España, Boletín Estadístico 24.15) | mensual | 1933-07 | municipio |
 | [Tasa de paro de los municipios grandes](https://comovaespana.es/indicador/tasa-paro-municipios/) | INE, Indicadores Urbanos | anual | 2010 | municipio |
@@ -927,7 +933,7 @@ Full English version: **[README.en.md](README.en.md)**.
 **¿Cómo va España?** ("How is Spain doing?") is a free, remote, read-only MCP server with Spain's official statistics, always with their source and period.
 
 - **URL:** `https://comovaespana.es/mcp` (Streamable HTTP, no authentication, no API key)
-- **What's inside:** <!-- inicio:n_en -->530+<!-- fin:n_en --> indicators (unemployment, GDP, inflation, housing, debt, pensions, wages, energy...) with full history, for every municipality, province and region, compared with the EU; each Prime Minister's term; Government, Congress votes, election results, polls, CIS surveys, laws (BOE), the state budget, public contracts and grants, and press headlines kept in separate tools.
+- **What's inside:** <!-- inicio:n_en -->540+<!-- fin:n_en --> indicators (unemployment, GDP, inflation, housing, debt, pensions, wages, energy...) with full history, for every municipality, province and region, compared with the EU; each Prime Minister's term; Government, Congress votes, election results, polls, CIS surveys, laws (BOE), the state budget, public contracts and grants, and press headlines kept in separate tools.
 - **Sources:** INE, Eurostat, Bank of Spain, ECB, Social Security, SEPE, BOE, Congress, Ministry of the Interior, CIS, OECD, IMF and other public bodies. Updated daily.
 - **Every answer** carries `fuente` (official source), `enlace` (link to the page), `como_citar` (ready-made citation), the exact source series code and whether the figure is provisional.
 - **<!-- inicio:h_en -->45<!-- fin:h_en --> tools**, including `search` and `fetch` for ChatGPT research connectors, and charts rendered in-chat via MCP Apps.
