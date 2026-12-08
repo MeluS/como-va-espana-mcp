@@ -12,7 +12,7 @@ import { datoPublicado, loadCalendario, loadRecogidas } from './calendario';
 import { loadHistorial } from './historial';
 import { TEMPLATES, headlineParts, type PortadaHeadline } from './titular';
 // Las piezas del correo las comparten el boletín, los avisos y las confirmaciones.
-import { MAIL, F, MONO, MAIL_DARK, PREHEADER_PAD, mailLogo, chip, recordTag, tone as tonePiece } from '../../worker/plantilla-correo.js';
+import { MAIL, F, SERIF, chip, recordTag, tone as tonePiece, kicker, h2Fila, cifraGrande, boton, esqueleto } from '../../worker/plantilla-correo.js';
 
 export const SITE = 'https://comovaespana.es';
 const MAX_DATOS = 10;
@@ -58,9 +58,12 @@ export type Issue = {
   agenda: IssueAgenda[];
   /** Publicaciones de esos siete días que no caben en la agenda. */
   agendaMore: number;
+  /** La media de la luz de los últimos siete días completos frente a la misma semana de hace un año. */
+  luz: IssueLuz | null;
   /** Semana sin nada que contar: no se envía. */
   empty: boolean;
 };
+export type IssueLuz = { value: string; what: string; period: string; change: string | null; tone: Tone; note: string; href: string; source: { name: string; url: string } };
 
 function addDays(iso: string, n: number): string {
   const d = new Date(`${iso}T12:00:00Z`);
@@ -181,6 +184,47 @@ const lower = (s: string) => (/^\p{Lu}\p{Ll}/u.test(s) ? s[0].toLowerCase() + s.
 
 const DIAS = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
 
+/**
+ * La media de una serie diaria en los siete días que acaban en `end`, y la de los mismos días de la semana de hace un
+ * año (364 días antes, para comparar lunes con lunes: la luz baja los fines de semana). Si falta algún día, null:
+ * una media con huecos no es la de la semana.
+ */
+export function mediaSemanal(points: { t: string; v: number }[], end: string): { start: string; end: string; media: number; anterior: number | null } | null {
+  const by = new Map(points.map((p) => [p.t, p.v]));
+  const dias = Array.from({ length: 7 }, (_, k) => addDays(end, k - 6));
+  const media = (ds: string[]) => (ds.every((d) => Number.isFinite(by.get(d))) ? ds.reduce((a, d) => a + by.get(d)!, 0) / ds.length : null);
+  const m = media(dias);
+  if (m == null) return null;
+  return { start: dias[0], end, media: m, anterior: media(dias.map((d) => addDays(d, -364))) };
+}
+
+/** La fila de la luz del boletín: el PVPC (lo que paga por la energía quien tiene la tarifa regulada) y el mayorista. */
+function issueLuz(generated: string, byId: Map<string, any>): IssueLuz | null {
+  const pvpc = byId.get('precio-luz-pvpc'), omie = byId.get('precio-electricidad');
+  if (!pvpc) return null;
+  // Los siete días completos que acaban la víspera del número: el del día puede no estar entero.
+  const end = addDays(generated, -1);
+  const w = mediaSemanal(loadSeries('precio-luz-pvpc').points, end);
+  if (!w) return null;
+  const pct = w.anterior ? (w.media / w.anterior - 1) * 100 : null;
+  const anoAntes = addDays(w.start, -364).slice(0, 4);
+  const sube = pct != null && pct > 0.05, baja = pct != null && pct < -0.05;
+  const change = pct == null ? null : `${sube ? '▲ Sube' : baja ? '▼ Baja' : 'Igual que'} ${sube || baja ? `un ${fmtNumber(Math.abs(pct), 1)} % frente a` : ''} la misma semana de ${anoAntes}`.replace('  ', ' ');
+  const wo = omie ? mediaSemanal(loadSeries('precio-electricidad').points, end) : null;
+  const pctO = wo?.anterior ? (wo.media / wo.anterior - 1) * 100 : null;
+  const mayorista = wo ? ` En el mercado mayorista (OMIE), ${fmtNumber(wo.media, 2)} €/MWh de media${pctO != null ? `, un ${fmtNumber(Math.abs(pctO), 1)} % ${pctO >= 0 ? 'más' : 'menos'} que hace un año` : ''}.` : '';
+  return {
+    value: `${fmtNumber(w.media, 2)} €/MWh`,
+    what: 'Precio medio de la luz regulada (PVPC), término de energía',
+    period: `Media ${issueRange(w.start, w.end).replace(/^Del/, 'del')}`,
+    change,
+    tone: sube ? 'bad' : baja ? 'good' : 'neutral',
+    note: `Media de los siete días del término de energía del PVPC 2.0TD en la península, con peajes y cargos y sin impuestos; la factura depende también de la potencia y de a qué horas se consume.${mayorista}`,
+    href: '/indicador/precio-luz-pvpc/',
+    source: { name: omie ? 'Red Eléctrica (PVPC) y OMIE' : 'Red Eléctrica', url: pvpc.source_url },
+  };
+}
+
 export function buildIssue(): Issue {
   const now = instanteCompilacion(); // el mismo instante que la portada y el MCP
   const generated = now.toISOString().slice(0, 10);
@@ -281,6 +325,7 @@ export function buildIssue(): Issue {
     laws: newLaws,
     agenda,
     agendaMore: proximas.length - agenda.length,
+    luz: issueLuz(generated, byId),
     empty: !hasWeek && rows.length === 0 && newLaws.length === 0,
   };
 }
@@ -292,7 +337,7 @@ export function issueSubject(n: Issue): string {
   return n.subject || `La semana en datos · ${fmtDate(n.generated)}`;
 }
 
-// ---------- El correo, con el diseño «Anuario» de la web: papel, tinta y el amarillo solo en la cifra ----------
+// ---------- El correo, con el diseño «Institucional» de la web: serifa en los títulos, la cifra aparte ----------
 const tone = (t: string, k: Tone, px = 13): string => tonePiece(t, k, px);
 export { MAIL };
 
@@ -304,40 +349,48 @@ export { MAIL };
  */
 export const TUYO = '<!--TUYO-->';
 export const TUYO_TEXTO = '{{TUYO}}';
+const PIE_BOLETIN = 'Recibes «La semana en datos» porque te apuntaste en comovaespana.es y confirmaste la dirección. Sale los lunes y no lleva publicidad. El servicio de envío registra si lo abres y qué enlaces pulsas; la web no usa esos datos.';
 export function issueHtml(n: Issue): string {
-  const h2 = (t: string) => `<tr><td class="d-ink d-bar" style="padding:26px 0 6px;border-bottom:3px solid ${MAIL.ink};${F};font-size:18px;line-height:1.3;font-weight:bold;color:${MAIL.ink}">${esc(t)}</td></tr>`;
   const small = (html: string, pad = '8px 0 0') => `<tr><td class="d-mut" style="padding:${pad};${F};font-size:12px;line-height:1.5;color:${MAIL.muted}">${html}</td></tr>`;
-  const src = (p: IssuePoint) => `Fuente: <a class="d-mut" href="${esc(p.source.url)}" style="color:${MAIL.muted}">${esc(p.source.name)}</a>`;
+  const src = (p: { source: { name: string; url: string } }) => `Fuente: <a class="d-mut" href="${esc(p.source.url)}" style="color:${MAIL.muted}">${esc(p.source.name)}</a>`;
   const parts: string[] = [];
   const [lead, ...others] = n.points;
   if (lead) {
-    // La cifra de la semana: el subrayado amarillo va en el borde de su celda, que es lo que todos los programas pintan.
-    const px = lead.num.length > 13 ? 30 : lead.num.length > 10 ? 38 : 46;
-    parts.push(`<tr><td class="d-bar" style="padding:22px 0 20px;border-bottom:3px solid ${MAIL.ink}">
-<div class="d-mut" style="${F};font-size:11px;line-height:1.4;letter-spacing:.08em;text-transform:uppercase;color:${MAIL.muted}">La cifra de la semana</div>
-<table role="presentation" cellpadding="0" cellspacing="0" style="margin-top:8px"><tr><td class="d-num" style="${F};font-size:${px}px;line-height:1.05;font-weight:bold;color:${MAIL.ink};border-bottom:8px solid ${MAIL.yellow}">${esc(lead.num)}</td></tr></table>
-<div class="d-ink" style="${F};font-size:18px;line-height:1.35;color:${MAIL.ink};margin-top:10px">${esc(lead.what)}</div>
-<div style="margin-top:10px">${chip(lead.period)}</div>
-${lead.change ? `<div style="margin-top:6px">${tone(lead.change, lead.tone)}</div>` : ''}
+    // La cifra de la semana: el filete amarillo encima (una celda pintada, que es lo que todos los programas respetan)
+    // y el periodo al lado, tan visible como ella.
+    parts.push(`<tr><td class="d-rule" style="padding:26px 0 24px;border-bottom:1px solid ${MAIL.rule}">
+${kicker('La cifra de la semana')}
+<div style="margin-top:14px">${cifraGrande(lead.num, lead.period)}</div>
+<div class="d-ink" style="${SERIF};font-size:21px;line-height:1.3;font-weight:600;color:${MAIL.ink};margin-top:12px">${esc(cap(lead.what))}</div>
+${lead.change ? `<div style="margin-top:6px">${tone(lead.change, lead.tone, 14)}</div>` : ''}
 ${lead.record ? `<div style="margin-top:8px">${recordTag(lead.record)}</div>` : ''}
-<div class="d-mut" style="${F};font-size:12px;line-height:1.5;color:${MAIL.muted};margin-top:10px">${esc(lead.note)} ${src(lead)}</div>
-<div style="margin-top:12px"><a class="d-ink" href="${abs(lead.href)}" style="${F};font-size:14px;font-weight:bold;color:${MAIL.ink}">Ver el dato y su serie</a></div>
+<div class="d-mut" style="${F};font-size:12.5px;line-height:1.55;color:${MAIL.muted};margin-top:10px">${esc(lead.note)} ${src(lead)}</div>
+<div style="margin-top:12px"><a class="d-ink" href="${abs(lead.href)}" style="${F};font-size:14px;font-weight:bold;color:${MAIL.ink}">Ver el dato y su serie →</a></div>
 </td></tr>`);
   }
   if (others.length) {
-    parts.push(`<tr><td class="d-ink" style="padding:22px 0 0;${F};font-size:18px;line-height:1.3;font-weight:bold;color:${MAIL.ink}">También esta semana</td></tr>`);
-    parts.push(...others.map((p) => `<tr><td class="d-rule" style="padding:14px 0;border-bottom:1px solid ${MAIL.rule}">
-<div class="d-ink" style="${F};font-size:24px;line-height:1.15;font-weight:bold;color:${MAIL.ink}">${esc(p.num)}</div>
-<div style="${F};font-size:15px;line-height:1.4;margin-top:3px"><a class="d-ink" href="${abs(p.href)}" style="color:${MAIL.ink}">${esc(p.what)}</a></div>
-<div style="margin-top:7px">${chip(p.period)}</div>
-${p.change ? `<div style="margin-top:5px">${tone(p.change, p.tone)}</div>` : ''}
+    parts.push(h2Fila('También esta semana'));
+    parts.push(...others.map((p) => `<tr><td class="d-rule" style="padding:16px 0;border-bottom:1px solid ${MAIL.rule}">
+${cifraGrande(p.num, p.period, { protagonista: false, px: 26 })}
+<div style="${F};font-size:15px;line-height:1.4;margin-top:6px"><a class="d-ink" href="${abs(p.href)}" style="color:${MAIL.ink}">${esc(cap(p.what))}</a></div>
+${p.change ? `<div style="margin-top:4px">${tone(p.change, p.tone)}</div>` : ''}
 ${p.record ? `<div style="margin-top:6px">${recordTag(p.record)}</div>` : ''}
-<div class="d-mut" style="${F};font-size:12px;line-height:1.5;color:${MAIL.muted};margin-top:7px">${esc(p.note)} ${src(p)}</div>
+<div class="d-mut" style="${F};font-size:12px;line-height:1.5;color:${MAIL.muted};margin-top:6px">${esc(p.note)} ${src(p)}</div>
 </td></tr>`));
   }
   if (n.points.length) parts.push(small('Selección automática mediante reglas y plantillas, con el periodo y la fuente de cada dato. La fecha de recogida no acredita que la fuente lo haya publicado ese día.', '10px 0 0'));
+  if (n.luz) {
+    const l = n.luz;
+    parts.push(h2Fila('La luz esta semana'));
+    parts.push(`<tr><td class="d-rule" style="padding:16px 0;border-bottom:1px solid ${MAIL.rule}">
+${cifraGrande(l.value, l.period, { protagonista: false, px: 26 })}
+<div style="${F};font-size:15px;line-height:1.4;margin-top:6px"><a class="d-ink" href="${abs(l.href)}" style="color:${MAIL.ink}">${esc(l.what)}</a></div>
+${l.change ? `<div style="margin-top:4px">${tone(l.change, l.tone)}</div>` : ''}
+<div class="d-mut" style="${F};font-size:12px;line-height:1.5;color:${MAIL.muted};margin-top:6px">${esc(l.note)} ${src(l)}</div>
+</td></tr>`);
+  }
   if (n.rows.length) {
-    parts.push(h2('Publicado esta semana'));
+    parts.push(h2Fila('Publicado esta semana'));
     // La cifra no lleva «nowrap» en toda la celda: en un móvil empujaba la tabla fuera de la pantalla y dejaba el nombre
     // en una columna de 80 px. Solo el número queda en una línea; la unidad y el cambio pueden partirse.
     parts.push(`<tr><td><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;table-layout:fixed">${n.rows.map((r) => {
@@ -346,49 +399,36 @@ ${p.record ? `<div style="margin-top:6px">${recordTag(p.record)}</div>` : ''}
       let m = unit[0] === 'M' ? ` ${unit.shift()}` : '';
       if (unit[0] === '%' || unit[0]?.startsWith('€')) m += ` ${unit.shift()}`;
       return `<tr>
-<td class="d-ink d-rule" width="62%" style="padding:10px 12px 10px 0;border-bottom:1px solid ${MAIL.rule};${F};font-size:15px;line-height:1.3;color:${MAIL.ink};vertical-align:top;word-wrap:break-word"><a class="d-ink" href="${abs(r.href)}" style="color:${MAIL.ink};font-weight:bold">${esc(r.name)}</a><br><span class="d-mut" style="font-size:12px;line-height:1.4;color:${MAIL.muted}">${esc(r.period)} · ${esc(r.source)}</span>${r.record ? `<br><span style="display:inline-block;margin-top:5px">${recordTag(r.record)}</span>` : ''}</td>
-<td class="d-ink d-rule" width="38%" align="right" style="padding:10px 0;border-bottom:1px solid ${MAIL.rule};${F};font-size:15px;line-height:1.3;color:${MAIL.ink};vertical-align:top;word-wrap:break-word"><b><span style="white-space:nowrap">${esc(num + m)}</span>${unit.length ? ` ${esc(unit.join(' ').replace(/ €$/, ' €'))}` : ''}</b>${r.delta ? `<br>${tone(r.delta.replace(' en un año', ''), r.tone, 12)}` : ''}</td>
+<td class="d-ink d-rule" width="62%" style="padding:11px 12px 11px 0;border-bottom:1px solid ${MAIL.rule};${F};font-size:15px;line-height:1.35;color:${MAIL.ink};vertical-align:top;word-wrap:break-word"><a class="d-ink" href="${abs(r.href)}" style="color:${MAIL.ink};font-weight:bold">${esc(r.name)}</a><br><span class="d-mut" style="font-size:12px;line-height:1.4;color:${MAIL.muted}">${chip(r.period)} · ${esc(r.source)}</span>${r.record ? `<br><span style="display:inline-block;margin-top:5px">${recordTag(r.record)}</span>` : ''}</td>
+<td class="d-ink d-rule" width="38%" align="right" style="padding:11px 0;border-bottom:1px solid ${MAIL.rule};${F};font-size:15px;line-height:1.35;color:${MAIL.ink};vertical-align:top;word-wrap:break-word"><b class="d-num" style="color:${MAIL.ink}"><span style="white-space:nowrap">${esc(num + m)}</span>${unit.length ? ` ${esc(unit.join(' ').replace(/ €$/, ' €'))}` : ''}</b>${r.delta ? `<br>${tone(r.delta.replace(' en un año', ''), r.tone, 12)}` : ''}</td>
 </tr>`;
     }).join('')}</table></td></tr>`);
     parts.push(small(`Son los datos que cada fuente ha publicado en los últimos siete días. El cambio es respecto al mismo periodo de hace un año.${n.more > 0 ? ` Esta semana ${n.more === 1 ? 'se ha publicado 1 dato más' : `se han publicado ${n.more} datos más`}.` : ''} <a class="d-mut" href="${abs('/novedades/')}" style="color:${MAIL.muted}">Ver todo lo último publicado</a>`));
   }
   if (n.laws.length) {
-    parts.push(h2('Leyes nuevas'));
-    parts.push(...n.laws.map((l) => `<tr><td class="d-ink d-rule" style="padding:10px 0;border-bottom:1px solid ${MAIL.rule};${F};font-size:15px;line-height:1.4;color:${MAIL.ink}"><a class="d-ink" href="${abs(l.href)}" style="color:${MAIL.ink}">${esc(l.title)}</a><br><span class="d-mut" style="font-size:12px;color:${MAIL.muted}">Publicada en el BOE el ${esc(l.date)}</span></td></tr>`));
+    parts.push(h2Fila('Leyes nuevas'));
+    parts.push(...n.laws.map((l) => `<tr><td class="d-ink d-rule" style="padding:11px 0;border-bottom:1px solid ${MAIL.rule};${F};font-size:15px;line-height:1.4;color:${MAIL.ink}"><a class="d-ink" href="${abs(l.href)}" style="color:${MAIL.ink}">${esc(l.title)}</a><br><span class="d-mut" style="font-size:12px;color:${MAIL.muted}">Publicada en el BOE el ${esc(l.date)}</span></td></tr>`));
   }
   if (n.agenda.length) {
-    parts.push(`<tr><td style="padding:28px 0 0"><table class="d-soft" role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="${MAIL.soft}" style="background:${MAIL.soft}"><tr><td style="padding:16px">
-<div class="d-ink" style="${F};font-size:18px;line-height:1.3;font-weight:bold;color:${MAIL.ink};margin-bottom:6px">Los próximos siete días</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse">${n.agenda.map((a) => `<tr>
-<td class="d-ink d-rule" width="104" style="width:104px;padding:8px 10px 8px 0;border-bottom:1px solid ${MAIL.rule};${MONO};font-size:12px;line-height:1.5;color:${MAIL.ink};vertical-align:top"><span style="white-space:nowrap">${esc(a.day)} · ${esc(a.time)}</span></td>
-<td class="d-ink d-rule" style="padding:8px 0;border-bottom:1px solid ${MAIL.rule};${F};font-size:14px;line-height:1.35;color:${MAIL.ink};vertical-align:top"><b>${esc(a.name)}</b> <span class="d-mut" style="font-size:12px;color:${MAIL.muted}">${esc(a.sub)}</span></td>
+    parts.push(`<tr><td style="padding:30px 0 0"><table class="d-soft" role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="${MAIL.soft}" style="background:${MAIL.soft}"><tr><td style="padding:18px 16px">
+${kicker('Calendario')}
+<div class="d-ink" style="${SERIF};font-size:21px;line-height:1.25;font-weight:600;color:${MAIL.ink};margin:4px 0 8px">Los próximos siete días</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;border-top:1px solid ${MAIL.ink}" class="d-bar">${n.agenda.map((a) => `<tr>
+<td class="d-ink d-rule" width="104" style="width:104px;padding:9px 10px 9px 0;border-bottom:1px solid ${MAIL.rule};${F};font-size:12.5px;line-height:1.5;font-weight:bold;color:${MAIL.ink};vertical-align:top"><span style="white-space:nowrap">${esc(a.day)} · ${esc(a.time)}</span></td>
+<td class="d-ink d-rule" style="padding:9px 0;border-bottom:1px solid ${MAIL.rule};${F};font-size:14px;line-height:1.4;color:${MAIL.ink};vertical-align:top"><b>${esc(a.name)}</b> <span class="d-mut" style="font-size:12px;color:${MAIL.muted}">${esc(a.sub)}</span></td>
 </tr>`).join('')}</table>
 <div class="d-mut" style="margin-top:12px;${F};font-size:13px;line-height:1.5;color:${MAIL.muted}"><a class="d-ink" href="${abs('/avisos/')}" style="color:${MAIL.ink};font-weight:bold">Avísame en cuanto salgan</a> · Hora peninsular${n.agendaMore > 0 ? ` · <a class="d-mut" href="${abs('/calendario/')}" style="color:${MAIL.muted}">${n.agendaMore === 1 ? 'Y 1 publicación más' : `Y ${n.agendaMore} publicaciones más`}</a>` : ` · <a class="d-mut" href="${abs('/calendario/')}" style="color:${MAIL.muted}">Calendario completo</a>`}</div>
 </td></tr></table></td></tr>`);
   }
   const pie = (href: string, t: string, fuerte = false) => `<a class="${fuerte ? 'd-ink' : 'd-mut'}" href="${href}" style="color:${fuerte ? MAIL.ink : MAIL.muted}${fuerte ? ';font-weight:bold' : ''}">${t}</a>`;
-  return `<!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">${MAIL_DARK}<title>${esc(issueSubject(n))}</title></head>
-<body class="d-bg" style="margin:0;padding:0;background:${MAIL.soft}">
-<div style="display:none;max-height:0;overflow:hidden;mso-hide:all">${esc(n.preheader)}${PREHEADER_PAD}</div>
-<table class="d-bg" role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="${MAIL.soft}" style="background:${MAIL.soft}"><tr><td align="center" style="padding:0">
-<table class="d-paper" role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="${MAIL.paper}" style="max-width:600px;background:${MAIL.paper}"><tr><td style="padding:22px 20px 28px">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0">
-<tr><td class="d-bar" style="padding-bottom:14px;border-bottom:3px solid ${MAIL.ink}"><table role="presentation" cellpadding="0" cellspacing="0"><tr><td width="44" valign="middle" style="width:44px"><a href="${SITE}/" style="color:${MAIL.paper};text-decoration:none">${mailLogo(34)}</a></td><td valign="middle"><div class="d-ink" style="${F};font-size:16px;line-height:1.2;font-weight:bold;color:${MAIL.ink}">La semana en datos</div><div class="d-mut" style="${F};font-size:12px;line-height:1.4;color:${MAIL.muted};margin-top:2px">${esc(n.range)}</div></td></tr></table></td></tr>
-${TUYO}
-${lead ? '' : `<tr><td class="d-ink" style="${F};font-size:26px;line-height:1.2;font-weight:bold;color:${MAIL.ink};padding-top:22px">Datos oficiales, con su fuente y periodo</td></tr>`}
+  const filas = `${TUYO}
+${lead ? '' : `<tr><td class="d-ink" style="${SERIF};font-size:28px;line-height:1.2;font-weight:600;color:${MAIL.ink};padding-top:24px">Datos oficiales, con su fuente y periodo</td></tr>`}
 ${parts.join('\n')}
-<tr><td style="padding:24px 0 0"><a href="${SITE}/" style="display:block;text-align:center;background:${MAIL.yellow};color:${MAIL.ink};${F};font-size:15px;font-weight:bold;text-decoration:none;padding:15px 20px">Ver todos los datos en la web</a></td></tr>
-<tr><td style="padding:28px 0 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td class="d-bar" style="padding-top:18px;border-top:3px solid ${MAIL.ink}">
-<table role="presentation" cellpadding="0" cellspacing="0"><tr><td width="38" valign="middle" style="width:38px">${mailLogo(28)}</td><td class="d-ink" valign="middle" style="${F};font-size:15px;font-weight:bold;color:${MAIL.ink}">¿Cómo va España?</td></tr></table>
-<p class="d-ink" style="margin:12px 0 0;${F};font-size:14px;line-height:1.5;color:${MAIL.ink}">¿Ves un error o echas algo en falta? <b>Responde a este correo</b>: lo lee una persona.</p>
-<p class="d-mut" style="margin:10px 0 0;${F};font-size:12px;line-height:1.55;color:${MAIL.muted}">Recibes «La semana en datos» porque te apuntaste en comovaespana.es y confirmaste la dirección. Sale los lunes y no lleva publicidad. El servicio de envío registra si lo abres y qué enlaces pulsas; la web no usa esos datos.</p>
-<p class="d-mut" style="margin:12px 0 0;${F};font-size:13px;line-height:1.9;color:${MAIL.muted}">${pie('{{BAJA}}', 'Darme de baja', true)} · ${pie(abs('/avisos/'), 'Avisos de datos')} · ${pie(abs('/boletin/correo.html'), 'Verlo en la web')} · ${pie(abs('/metodologia/'), 'Cómo se hace')} · ${pie(abs('/erratas/'), 'Fe de erratas')} · ${pie(abs('/privacidad/#boletin'), 'Privacidad')} · ${pie(abs('/apoya/'), 'Apoyar la web')}</p>
-</td></tr></table></td></tr>
-</table>
-</td></tr></table>
-</td></tr></table>
-</body></html>`;
+<tr><td style="padding:28px 0 0">${boton(`${SITE}/`, 'Ver todos los datos en la web')}</td></tr>`;
+  return esqueleto({
+    asunto: issueSubject(n), vista: n.preheader, titulo: 'La semana en datos', linea: n.range, filas,
+    pie: `${PIE_BOLETIN}<br><br>${pie('{{BAJA}}', 'Darme de baja', true)} · ${pie(abs('/avisos/'), 'Avisos de datos')} · ${pie(abs('/boletin/correo.html'), 'Verlo en la web')} · ${pie(abs('/boletin/numeros/'), 'Números anteriores')} · ${pie(abs('/metodologia/'), 'Cómo se hace')} · ${pie(abs('/erratas/'), 'Fe de erratas')} · ${pie(abs('/privacidad/#boletin'), 'Privacidad')} · ${pie(abs('/apoya/'), 'Apoyar la web')}`,
+  });
 }
 
 /** El mismo correo en texto sin formato, para quien lo lee así. */
@@ -400,6 +440,7 @@ export function issueText(n: Issue): string {
   else out.push('Datos oficiales, con su fuente y periodo', '');
   if (others.length) { out.push('TAMBIÉN ESTA SEMANA', ''); for (const p of others) out.push(...punto(p)); out.push(''); }
   if (n.points.length) out.push('Selección automática mediante reglas y plantillas, con el periodo y la fuente de cada dato. La fecha de recogida no acredita que la fuente lo haya publicado ese día.', '');
+  if (n.luz) out.push('LA LUZ ESTA SEMANA', '', `- ${n.luz.what}: ${n.luz.value} (${n.luz.period.toLowerCase()})`, ...(n.luz.change ? [`  ${n.luz.change}`] : []), `  ${n.luz.note}`, `  Fuente: ${n.luz.source.name} · ${n.luz.source.url}`, `  ${abs(n.luz.href)}`, '');
   if (n.rows.length) {
     out.push('PUBLICADO ESTA SEMANA', '');
     for (const r of n.rows) out.push(`- ${r.name}: ${r.value} (${r.period[0].toLowerCase()}${r.period.slice(1)})${r.delta ? `. ${r.delta}` : ''}${r.record ? `. ${r.record}` : ''}`, `  ${abs(r.href)}`);
