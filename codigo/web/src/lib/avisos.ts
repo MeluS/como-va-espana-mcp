@@ -1,7 +1,11 @@
-// Avisos de datos: cada lector elige qué publicaciones del calendario quiere que se le avisen (por correo, en el
-// navegador, por RSS o en su calendario). Un «tema» es un tipo de publicación del calendario («Paro registrado»,
-// «IPC», «EPA»…), con una clave fija sacada de su nombre. Lo que llega a la web se publica en /avisos/novedades.json
-// y el Worker (worker/alertas.js) lo reparte a quien lo pidió.
+// Avisos de datos: cada lector elige qué quiere seguir y se le avisa por correo, en el navegador, por RSS o en su
+// calendario. Se puede seguir (replanteamiento del 8-12-2026, opciones A y B del lienzo):
+//   · un tema entero, que es una sección de la web («sec-empleo»): todo dato nuevo de esa sección;
+//   · una publicación del calendario («paro-registrado», «ipc»…), con una clave fija sacada de su nombre;
+//   · un dato suelto («dato-euribor-12m»), desde su ficha: cualquiera de los indicadores que no cambian a diario;
+//   · un lugar («lugar-muni-34120»), desde su ficha.
+// Lo que llega a la web se publica en /avisos/novedades.json, cada novedad con las claves a las que responde
+// (`claves`), y el Worker (worker/alertas.js) lo reparte a quien sigue alguna.
 import { loadCatalog, loadRegions, loadSeries, readData } from './data';
 import { contextoDe } from './contexto-historico';
 import { territories, CCAA_PROV, territoryHref } from './territories';
@@ -10,6 +14,7 @@ import { muniHref, hasPage } from './municipios';
 import { fmtValue, computeDelta, periodOf } from './format';
 import { SECTIONS } from './sections';
 import { loadCalendario, loadRecogidas, datoPublicado, type Publicacion } from './calendario';
+import { publishedSince } from './boletin';
 
 /** «Encuesta de Población Activa (EPA)» -> «encuesta-de-poblacion-activa-epa». El Worker no la recalcula: la lee de aquí. */
 export const claveTema = (nombre: string) =>
@@ -35,8 +40,32 @@ export function loadTemas(): Tema[] {
   return [...temas.values()].sort((a, b) => (orden.get(a.seccion) ?? 99) - (orden.get(b.seccion) ?? 99) || a.nombre.localeCompare(b.nombre, 'es'));
 }
 
+export const claveSeccion = (slug: string) => `sec-${slug}`;
+export const claveDato = (id: string) => `dato-${id}`;
+
+/** Los indicadores que se pueden seguir uno a uno: todos menos los que cambian cada día o cada semana (darían un correo diario). */
+export function loadSeguibles() {
+  return loadCatalog().filter((i) => !['diaria', 'semanal'].includes(i.frequency ?? '') && !i.sin_difusion);
+}
+export const esSeguible = (i: { frequency?: string; sin_difusion?: boolean }) => !['diaria', 'semanal'].includes(i.frequency ?? '') && !i.sin_difusion;
+
+export type SeccionAviso = { clave: string; slug: string; nombre: string; /** Cuántos datos de la sección se pueden seguir. */ datos: number; /** Sus publicaciones con fecha en el calendario. */ temas: Tema[] };
+
+/** Los temas grandes: cada sección de la web que tiene datos, con sus publicaciones del calendario. */
+export function loadSeccionesAviso(): SeccionAviso[] {
+  const temas = loadTemas();
+  const n = new Map<string, number>();
+  for (const i of loadSeguibles()) n.set(i.section, (n.get(i.section) ?? 0) + 1);
+  return SECTIONS.filter((s) => n.has(s.slug)).map((s) => ({ clave: claveSeccion(s.slug), slug: s.slug, nombre: s.name, datos: n.get(s.slug)!, temas: temas.filter((t) => t.seccion === s.slug) }));
+}
+
 export type Novedad = {
   uid: string;
+  /** Las claves de suscripción a las que responde: la publicación, su sección y el dato. */
+  claves: string[];
+  seccion: string;
+  /** Cuántos datos más trae la misma publicación. */
+  mas?: number;
   tema: string;
   nombre: string;
   fuente: string;
@@ -84,8 +113,10 @@ export function loadNovedades(dias = 7): Novedad[] {
     const d = datoPublicado(id, p.periodo);
     if (!ind || !d || !p.periodo || vistas.has(p.uid)) return;
     vistas.add(p.uid);
+    const mas = p.ids.filter((x) => x !== id && cat.has(x)).length;
     out.push({
-      uid: p.uid, tema: claveTema(p.nombre), nombre: p.nombre, fuente: p.fuente, periodo: p.periodo, periodo_texto: p.periodo_texto,
+      uid: p.uid, claves: [claveTema(p.nombre), claveSeccion(ind.section), claveDato(id)], seccion: ind.section, ...(mas ? { mas } : {}),
+      tema: claveTema(p.nombre), nombre: p.nombre, fuente: p.fuente, periodo: p.periodo, periodo_texto: p.periodo_texto,
       indicador: id, indicador_nombre: ind.name, valor: d.valor, cambio: d.delta?.text ?? null, tono: d.delta?.tone ?? null,
       ...recordDe(ind, p.periodo),
       enlace: `${SITIO}${d.href}`, prevista, recogida, ...(p.sin_cambios ? { sin_cambios: true } : {}),
@@ -98,6 +129,45 @@ export function loadNovedades(dias = 7): Novedad[] {
     if (d && Date.parse(d.descargado) > Date.parse(p.inicio)) anadir(p, p.inicio, d.descargado);
   }
   return out.sort((a, b) => b.recogida.localeCompare(a.recogida));
+}
+
+/**
+ * Los datos sueltos que han recibido su último periodo de la fuente en los últimos `dias`, con prueba de ello (la misma
+ * regla que el boletín, `publishedSince`: una publicación del calendario recogida esos días o un periodo nuevo apuntado
+ * por la descarga de la fuente). Es la señal de novedad de los indicadores que no tienen fecha en el calendario
+ * (servicios públicos, energía, infraestructuras…) y la de los datos secundarios de cada publicación.
+ * `publicaciones` son las de `loadNovedades`: el dato principal de cada una ya va en ella y no se repite.
+ */
+export function loadDatosNuevos(dias: number, publicaciones: Novedad[]): Novedad[] {
+  const ahora = new Date();
+  const desde = new Date(ahora.getTime() - dias * 86400e3).toISOString();
+  const seguibles = loadSeguibles();
+  const ultimo = seguibles.map((i) => { const pts = loadSeries(i.id).points; return { i, last: pts.at(-1)!, prev: pts.at(-2)?.v, pts }; }).filter((x) => x.last);
+  const publicados = publishedSince(desde, ahora, ultimo.map((x) => ({ id: x.i.id, t: x.last.t, frequency: x.i.frequency, v: x.last.v, prev: x.prev })));
+  const yaVa = new Set(publicaciones.map((n) => `${n.indicador}:${n.periodo}`));
+  // Los demás datos de una publicación del calendario no llegan a quien sigue la sección (ya recibe la publicación,
+  // que dice cuántos más trae): solo a quien sigue ese dato.
+  const dePublicacion = new Set((loadCalendario()?.publicaciones ?? []).flatMap((p) => p.ids));
+  const out: Novedad[] = [];
+  for (const x of ultimo) {
+    const p = publicados.get(x.i.id);
+    if (!p || yaVa.has(`${x.i.id}:${x.last.t}`)) continue;
+    const d = datoPublicado(x.i.id, x.last.t);
+    if (!d) continue;
+    out.push({
+      uid: `dato:${x.i.id}:${x.last.t}`, claves: [claveDato(x.i.id), ...(dePublicacion.has(x.i.id) ? [] : [claveSeccion(x.i.section)])], seccion: x.i.section,
+      tema: claveDato(x.i.id), nombre: x.i.name, fuente: x.i.source.split(',')[0].split('(')[0].trim(), periodo: x.last.t, periodo_texto: periodOf(x.i, x.last.t),
+      indicador: x.i.id, indicador_nombre: x.i.name, valor: d.valor, cambio: d.delta?.text ?? null, tono: d.delta?.tone ?? null,
+      ...recordDe(x.i, x.last.t), enlace: `${SITIO}${d.href}`, prevista: p.at, recogida: p.at,
+    });
+  }
+  return out.sort((a, b) => b.recogida.localeCompare(a.recogida));
+}
+
+/** Todo lo que se avisa: las publicaciones del calendario y, detrás, los datos sueltos. */
+export function loadAvisos(dias = 3): Novedad[] {
+  const pubs = loadNovedades(dias);
+  return [...pubs, ...loadDatosNuevos(dias, pubs)].sort((a, b) => b.recogida.localeCompare(a.recogida));
 }
 
 // ---------- Avisos de un lugar («Avísame de este lugar», en la ficha de cada municipio, provincia y comunidad) ----------

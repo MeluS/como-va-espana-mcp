@@ -1114,6 +1114,9 @@ await caso('barometro_cis', { estudio: '2415' }, 'ok', (o) => assert.ok(o.princi
 await caso('barometro_cis', { fecha: '2001-04' }, 'ok', (o) => assert.equal(o.barometro.estudio, '2415'));
 await caso('consultar_indicador', { indicador: 'tasa-paro' }, 'ok', (o) => { if (o.resumen) assert.ok(/inteligencia artificial/.test(o.resumen.aviso) && o.resumen.texto.length > 50, 'el resumen con IA tiene que ir marcado'); });
 await caso('proximas_publicaciones', { dias: 30 }, 'ok', (o) => assert.ok(o.avisos && o.publicaciones.every((p) => p.avisame.startsWith('https://comovaespana.es/avisos/?tema=')), 'faltan los avisos'));
+// «Seguir este dato»: cualquier indicador que no cambie a diario lleva el enlace para seguirlo, tenga o no fecha en el calendario.
+await caso('consultar_indicador', { indicador: 'espera-quirurgica-dias', max_puntos: 2 }, 'ok', (o) => assert.equal(o.seguir_este_dato, 'https://comovaespana.es/avisos/?dato=espera-quirurgica-dias'));
+await caso('consultar_indicador', { indicador: 'tasa-paro', max_puntos: 2 }, 'ok', (o) => assert.equal(o.seguir_este_dato, 'https://comovaespana.es/avisos/?dato=tasa-paro'));
 // Generación eléctrica por tecnología (Red Eléctrica).
 await caso('datos_a_fondo', { tema: 'generacion_electrica' }, 'ok', (o) => {
   const e = o.espana_ultimos_12_meses;
