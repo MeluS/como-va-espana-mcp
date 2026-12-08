@@ -1,5 +1,5 @@
 // Lo que cuesta mantener la web cada mes y cómo se paga: la página /apoya/ y `sobre_los_datos` del MCP.
-// Daniel dio las cifras el 4-12-2026. Al cambiar un gasto, cambiar también `REVISADO`.
+// Cifras dadas el 4-12-2026. Al cambiar un gasto, cambiar también `REVISADO`.
 export const SUPPORT_URL = 'https://buymeacoffee.com/comovaespana';
 export const REVISADO = '2026-12-04';
 
@@ -15,7 +15,7 @@ export const GASTOS: Gasto[] = [
   { que: 'Personal', para: 'Parte del trabajo de quien hace la web', euros_mes: 20 },
 ];
 
-// Pedido por Daniel el 4-12-2026: lo que sobre de un mes se dedica a mejorar la web.
+// Pedido el 4-12-2026: lo que sobre de un mes se dedica a mejorar la web.
 export const EXCEDENTE = 'Si un mes se recoge más de lo que cuesta la web, lo que sobre se dedicará a mejorarla y a mejorar el servicio.';
 
 export const TOTAL_MES = GASTOS.reduce((s, g) => s + g.euros_mes, 0);

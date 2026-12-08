@@ -31,7 +31,7 @@ export type LineOpts = {
   mark?: { a: number; b: number | null };
   /** Sucesos que se señalan con una raya y su número; la lista con los nombres va fuera de la gráfica. */
   events?: { t: number; label: string }[];
-  /** Ficha del indicador (gráfica A del lienzo, elegida por Daniel el 4-12-2026): área amarilla bajo España,
+  /** Ficha del indicador (gráfica A del lienzo, elegida el 4-12-2026): área amarilla bajo España,
    * máximo y mínimo del periodo señalados y la última cifra en un recuadro. */
   realce?: boolean;
 };

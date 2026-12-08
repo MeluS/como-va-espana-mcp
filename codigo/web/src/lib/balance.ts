@@ -291,7 +291,7 @@ export function balSpark(r: Row, i: Indicator, from: string, w = 112, h = 28): S
 }
 
 export type Aligned = { key: string; label: string; party: string; end: string; pts: { x: number; y: number }[] };
-/** Clase del color del partido para el nombre de cada presidente (las líneas siguen en gris; decisión de Daniel, 2026-12-03). */
+/** Clase del color del partido para el nombre de cada presidente (las líneas siguen en gris; 2026-12-03). */
 export const partyClass = (party: string) => `pt-${party.toLowerCase().replace(/[^a-z]/g, '')}`;
 /**
  * El mismo indicador para varios presidentes, contado desde su toma de posesión: años en el cargo en horizontal

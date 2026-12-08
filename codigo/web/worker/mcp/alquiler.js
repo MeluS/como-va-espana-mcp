@@ -1,6 +1,6 @@
 // El alquiler en el servidor MCP: la referencia de ¿Cómo va España? es el Índice Inmobiliario Fotocasa (lo que
 // piden hoy los anuncios), con idealista al lado. El dato oficial (SERPAVI) llega con unos dos años de retraso y
-// mide contratos firmados: se sigue dando, pero como mención. Decisión de Daniel (3-12-2026). Los dos portales
+// mide contratos firmados: se sigue dando, pero como mención. Decisión (3-12-2026). Los dos portales
 // dieron permiso por escrito para reproducir sus cifras citando la fuente y el periodo y enlazando su página: cada
 // cifra lleva «según…», su periodo, `fuente` con la dirección que pide cada uno y `como_citar`. No es oficial.
 import { fmtNumber, periodOf } from '../../src/lib/format.ts';
@@ -10,7 +10,7 @@ import { VIA, abs } from './comun.js';
 
 /** Los datos oficiales del alquiler (con retraso): se dan, pero con `alquiler_anunciado` delante y una nota. */
 export const ALQUILER = new Set(['alquiler-medio', 'alquiler-m2', 'precio-alquiler', 'alquiler-indice']);
-/** Los del alquiler anunciado, ya en el catálogo (decisión de Daniel, 8-12-2026): llevan también `alquiler_anunciado`, con los dos portales. */
+/** Los del alquiler anunciado, ya en el catálogo (8-12-2026): llevan también `alquiler_anunciado`, con los dos portales. */
 export const ANUNCIOS = new Set(['alquiler-piso-fotocasa', 'alquiler-piso-idealista', 'alquiler-fotocasa', 'alquiler-idealista']);
 const FC = 'Índice Inmobiliario Fotocasa';
 const mes = (t) => periodOf(null, t);

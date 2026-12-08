@@ -1,5 +1,5 @@
 // Nueva legislatura y seguimiento del Gobierno (/legislatura/ y la herramienta `seguimiento_del_gobierno` del MCP).
-// Pedido por Daniel el 3-12-2026: «la página donde haremos el seguimiento con datos de todo su gobierno».
+// Pedido el 3-12-2026: «la página donde haremos el seguimiento con datos de todo su gobierno».
 //
 // - Los pasos hasta tener Gobierno salen de data/gobierno/legislatura.json (ingest/politica/legislatura.py, que lee
 //   el BOE cada noche y cada mañana).

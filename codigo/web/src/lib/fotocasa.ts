@@ -1,5 +1,5 @@
 // Índice Inmobiliario Fotocasa: el precio medio del alquiler anunciado. Es la referencia de la web para el alquiler
-// (decisión de Daniel, 3-12-2026). El dato oficial del SERPAVI, que llega con unos dos años de retraso, se menciona
+// (3-12-2026). El dato oficial del SERPAVI, que llega con unos dos años de retraso, se menciona
 // al lado. Se reproduce con permiso por escrito de Fotocasa (3-12-2026): solo en la web, siempre con la fuente, el
 // periodo y el enlace a Fotocasa Maps. No va a /datos/ ni al servidor MCP.
 import { readData } from './data';

@@ -1,6 +1,6 @@
 // Correo de contacto y lo que se busca en colaboradores: la página /contacto/, el pie, /apoya/, /medios-y-centros/,
-// la privacidad y `sobre_los_datos` del MCP (campo `contacto`). Pedido por Daniel el 4-12-2026.
-// contacto@ es un alias del usuario boletin@ de Google Workspace: lo que llega se copia al correo de Daniel.
+// la privacidad y `sobre_los_datos` del MCP (campo `contacto`). Pedido el 4-12-2026.
+// contacto@ es un alias del usuario boletin@ de Google Workspace: lo que llega se copia al correo del responsable de la web.
 export const CONTACTO = 'contacto@comovaespana.es';
 export const mailto = (asunto?: string) => `mailto:${CONTACTO}${asunto ? `?subject=${encodeURIComponent(asunto)}` : ''}`;
 

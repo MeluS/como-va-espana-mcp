@@ -1,4 +1,4 @@
-// Que el servidor MCP tenga todo lo que tiene la web, y con el mismo periodo. Decidido por Daniel el 3-12-2026:
+// Que el servidor MCP tenga todo lo que tiene la web, y con el mismo periodo. Decidido el 3-12-2026:
 // «hay que asegurarse de que el mcp siempre está actualizado con los datos de la web y si hay que ampliar las
 // herramientas se amplían».
 //

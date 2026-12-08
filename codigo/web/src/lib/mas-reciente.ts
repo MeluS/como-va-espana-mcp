@@ -3,7 +3,7 @@
  * más recientes que miden lo mismo de otra manera. La ficha y el MCP (`datos_mas_recientes` de `consultar_indicador`)
  * remiten a ellas sin sustituir la serie, porque no se comparan cifra a cifra.
  *
- * Petición de Daniel (2026-12-03), al ver el salario medio de 2024: «no hay datos de salarios más recientes?».
+ * Petición (2026-12-03), al ver el salario medio de 2024: «no hay datos de salarios más recientes?».
  */
 export interface MasReciente { nota: string; ids: { id: string; que_es: string }[] }
 
@@ -19,7 +19,7 @@ export const MAS_RECIENTE: Record<string, MasReciente> = {
     nota: 'Las emisiones del año completo salen con el avance del inventario del MITECO. El INE da cada trimestre las de la economía y los hogares residentes, con unos cinco meses de retraso; se cuentan de otra manera (por quién emite y no por dónde), así que sirven para ver hacia dónde van, no para compararlas cifra a cifra:',
     ids: [{ id: 'emisiones-gei-trimestre', que_es: 'emisiones de cada trimestre según la cuenta de emisiones a la atmósfera del INE' }],
   },
-  // El alquiler: la referencia de la web, el buscador, los mapas y el MCP son los portales (decisión de Daniel, 3 y 8-12-2026).
+  // El alquiler: la referencia de la web, el buscador, los mapas y el MCP son los portales (3 y 8-12-2026).
   ...Object.fromEntries(['alquiler-medio', 'alquiler-m2', 'alquiler-indice', 'precio-alquiler'].map((id) => [id, {
     nota: 'Este es un dato oficial que mide los contratos firmados y sale con mucho retraso, así que solo se menciona. El alquiler que da ¿Cómo va España? en toda la web es el de los anuncios, mes a mes. No es oficial ni se compara cifra con cifra con este:',
     ids: [

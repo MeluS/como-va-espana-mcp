@@ -147,7 +147,7 @@ export interface IndicatorDef {
   /** Teléfono o recurso de ayuda que va siempre junto a la cifra, en la web y en el MCP (el 024 en el suicidio). */
   ayuda?: string;
   /** Dato delicado: no sale en la portada, el boletín ni los posts automáticos (X, Bluesky, Telegram). Sigue en su
-   * ficha, su sección, las fichas de territorio, el buscador y el MCP. Decisión de Daniel (2026-12-05). */
+   * ficha, su sección, las fichas de territorio, el buscador y el MCP. Decisión (2026-12-05). */
   sin_difusion?: true;
   /** Dato de un tercero que se puede reproducir con su permiso pero no redistribuir con licencia abierta (los portales
    * inmobiliarios): no va a las descargas de /datos/ y lleva estas condiciones en lugar de CC BY 4.0. */
