@@ -611,7 +611,7 @@ async function aFondo(ctx, args) {
   if (tema === 'zonas_tensionadas') {
     const r = zonasResumen(await cargar(ctx, '/mcp-datos/zonas-tensionadas.json'), args.consulta);
     if (!r) throw new Aviso('No se ha podido leer la lista de zonas tensionadas.');
-    if (args.consulta && !r.por_comunidad.length) throw new Aviso(`Ningún municipio de «${args.consulta}» está declarado zona de mercado residencial tensionado (lista del Ministerio de Vivienda hasta la resolución del ${fechaLarga(r.lista_a)}). Solo están los que ha pedido su comunidad autónoma.`);
+    if (args.consulta && !r.por_comunidad.length) throw new Aviso(`«${args.consulta}» no está declarado zona de mercado residencial tensionado: no aparece en la lista del Ministerio de Vivienda (hasta la resolución del ${fechaLarga(r.lista_a)}). Solo están los municipios que ha pedido su comunidad autónoma.`);
     const enlace = `${SITE}/vivienda/#zonas-tensionadas`;
     return {
       ...r,
