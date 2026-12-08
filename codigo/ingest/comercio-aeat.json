@@ -1,0 +1,11 @@
+{
+  "indicadores": [
+    "exportaciones-bienes",
+    "importaciones-bienes",
+    "saldo-comercial-bienes",
+    "cobertura-comercial"
+  ],
+  "desde": "2024-01",
+  "nota": "En la serie nacional de comercio declarado, la AEAT publica la metodología nueva desde enero de 2024. El cierre continuo incorpora revisiones, envíos de bajo valor y exportaciones declaradas en aduanas de otros Estados miembros. Los periodos anteriores corresponden a la metodología histórica.",
+  "url": "https://sede.agenciatributaria.gob.es/static_files/Sede/Tema/Aduanas/Comercio_exterior/Nuevo_formato_2026_max_des/Nota_inf_cierre_continuo26.pdf"
+}

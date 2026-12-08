@@ -1,0 +1,556 @@
+// Que el servidor MCP tenga todo lo que tiene la web, y con el mismo periodo. Decidido el 3-12-2026:
+// «hay que asegurarse de que el mcp siempre está actualizado con los datos de la web y si hay que ampliar las
+// herramientas se amplían».
+//
+//   node web/worker/pruebas/cobertura.mjs        contra `npx wrangler dev --port 8787 --local`, con web/dist recién compilada
+//   WEB_URL=https://comovaespana.es node web/worker/pruebas/cobertura.mjs     contra producción (lo lanza produccion.py --mcp)
+//
+// Falla si:
+//  1. Hay un fichero de data/ o un apartado de la web (una carpeta de primer nivel de dist/) que no está en COBERTURA,
+//     con la herramienta del MCP que lo da o con el motivo por el que no hace falta. Un fichero o una página nuevos
+//     obligan a decidir aquí cómo llegan al MCP. Solo en local, porque mira el repositorio.
+//  2. La herramienta que se declara para cada uno da error o no trae el campo que se pide.
+//  3. Un indicador que enlaza la web no existe en el MCP.
+//  4. El periodo que da el MCP no es el que enseña la web: cada ficha de indicador, cada comunidad y provincia, una
+//     muestra de municipios, la portada, las secciones, el mapa de la inflación, el alquiler anunciado y la ECV.
+import fs from 'node:fs';
+import path from 'node:path';
+
+const WEB = (process.env.WEB_URL ?? 'http://127.0.0.1:8787').replace(/\/$/, '');
+const URL_MCP = process.env.MCP_URL ?? `${WEB}/mcp`;
+const LOCAL = ['127.0.0.1', 'localhost', '[::1]'].includes(new URL(WEB).hostname);
+const RAIZ = new URL('../../../', import.meta.url).pathname;
+const DIST = path.join(RAIZ, 'web/dist');
+// En producción se hacen unas 200 consultas por minuto para dejar margen al resto del tráfico.
+const PAUSA = LOCAL ? 0 : 300;
+const MUESTRA_MUNICIPIOS = Number(process.env.MUNICIPIOS ?? (LOCAL ? 60 : 12));
+
+// --- Lo que se declara a mano ---------------------------------------------------------------------------------
+// Cada entrada: [herramienta, argumentos, campo que tiene que venir] o { fuera: 'por qué no hace falta en el MCP' }.
+// Las claves admiten «*» (cualquier texto sin barras).
+
+const DATOS = {
+  'lgtbi/fuentes.json': ['fuentes_lgtbi', {}, 'fuentes'],
+  'lgtbi/evidencia/cis-3568-2026.csv': ['fuentes_lgtbi', {id:'cis-3568'}, 'fuentes.0.evidencia_encuesta.hash_csv'],
+  'lgtbi/evidencia/fra-d1_1-espana-2023.csv': ['fuentes_lgtbi', {id:'fra-iii-2023'}, 'fuentes.0.agregado_verificado.hash_csv'],
+  'catalog.json': ['buscar_indicadores', { consulta: 'paro' }, 'indicadores'],
+  'adelantos/*.json': { fuera: 'la descarga nocturna completa con ellos la serie del indicador; llegan al MCP dentro de cada indicador' },
+  'historico/*.json': { fuera: 'la descarga nocturna los une a la serie (paro desde 1976); llegan dentro de consultar_indicador' },
+  'estado/reintentos.json': { fuera: 'lista interna del revisor de datos (reintentos.py); lo que se está reintentando lo da sobre_los_datos en control_de_calidad.se_esta_reintentando' },
+  'cambios.json': { fuera: 'registro interno de qué cambió cada noche (fechas de las páginas para los buscadores)' },
+  'cuentas-locales/conprel.json': { fuera: 'registro interno de qué año de CONPREL se leyó y en qué estado (avance o definitivo); el estado de cada año llega en ultimo_dato.estado de los indicadores ayto-*' },
+  'balance/index.json': ['comparar_presidentes', {}, 'presidentes'],
+  'balance/*.json': ['balance_presidente', { presidente: 'Sánchez' }, 'indicadores'],
+  'balance/ipc-indice.json': { fuera: 'índice de precios que usa el cálculo del balance; llega dentro de cada balance' },
+  'calendario/calendario.json': ['proximas_publicaciones', { dias: 30 }, 'publicaciones'],
+  'calendario/ultimas.json': ['ultimos_datos', {}, null],
+  'informes/calendario.json': ['informes_de_organismos', { dias: 400 }, 'proximos'],
+  'informes/recientes.json': ['informes_de_organismos', {}], // la lista puede estar vacía si no ha salido nada
+  'informes/articulos/*.json': ['informes_de_organismos', {}], // `articulos`, y el texto entero con `articulo`
+  'ocu/catalogo.json': ['estudios_consumo', { fuente: 'ocu' }, 'estudios'],
+  'ocu/ediciones/*.json': ['estudios_consumo', { fuente: 'ocu' }, 'estudios'], // cifras solo con permiso del canal y validación
+  'ocu/estado.json': { fuera: 'vigilancia y revisiones internas; la ficha pública comunica las ediciones y los motivos de ausencia de resultados' },
+  'parametros/parametros.json': ['parametros_oficiales', {}, 'grupos'],
+  'vivienda/censo-viviendas.json': ['datos_a_fondo', { tema: 'viviendas_sin_residentes' }, 'vacias'],
+  'europa/regiones-ue.json': ['consultar_territorio', { lugar: 'Andalucía' }, 'europa'],
+  'trafico/fallecidos-24h.json': ['consultar_indicador', { indicador: 'muertes-trafico' }, 'en_lo_que_va_de_ano'],
+  'trabajo/nomina.json': ['calculadoras', { calculo: 'sueldo_neto', sueldo: 30000 }, 'entre_los_asalariados'],
+  'trabajo/accidentes-avance.json': ['consultar_indicador', { indicador: 'accidentes-trabajo-mortales' }, 'en_lo_que_va_de_ano'],
+  'alimentos/precios-origen.json': ['datos_a_fondo', { tema: 'precios_de_los_alimentos', consulta: 'aceite' }, 'precios_en_origen'],
+  'alimentos/origen-mercas.json': ['datos_a_fondo', { tema: 'precios_de_los_alimentos' }, 'origen_y_mercas'],
+  'alimentos/consumo-hogares.json': ['datos_a_fondo', { tema: 'consumo_de_alimentos' }, 'categorias'],
+  'catalogo-fuentes/catalogo.json': ['buscar_catalogo', { consulta: 'defunciones causa' }, 'tablas'],
+  'catalogo-fuentes/estado.json': { fuera: 'fecha de la última comprobación del índice del INE y Eurostat; la da buscar_catalogo en sus resultados y la vigila frescura.py' },
+  'agua/sequia.json': ['consultar_indicador', { indicador: 'agua-embalsada' }, 'sequia_y_escasez'],
+  'medio-ambiente/incendios-effis/mayores.json': ['consultar_indicador', { indicador: 'superficie-quemada' }, 'mayores_incendios'],
+  'medio-ambiente/incendios-effis/*.json': { fuera: 'incendios de cada año sin la geometría, que incendios_effis.py guarda para sumar; lo que suman llega en consultar_indicador y consultar_territorio (superficie-quemada)' },
+  'europa/presupuesto-ue.json': ['consultar_indicador', { indicador: 'ue-saldo-presupuesto' }, 'presupuesto_ue'],
+  'justicia/balances-criminalidad.json': ['consultar_indicador', { indicador: 'criminalidad-infracciones', desde:'2025-Q4', hasta:'2025-Q4' }, 'dato_del_intervalo'],
+  'justicia/corrupcion-trimestres.json': ['consultar_indicador', { indicador: 'corrupcion-acusados' }, 'por_trimestre'],
+  'europa/fondos-cohesion.json': ['consultar_indicador', { indicador: 'fondos-cohesion-pagado-pct' }, 'por_programa'],
+  'europa/eurobarometro.json': { fuera: 'oleadas del Eurobarómetro que eurobarometro.py guarda para no volver a bajarlas; sus cifras llegan en consultar_indicador (confianza-ue, confianza-gobierno…), con la UE y los 27 países' },
+  'igualdad/victimas-mortales.json': ['consultar_indicador', { indicador: 'victimas-mortales-violencia-genero' }, 'fecha_de_corte'],
+  'vivienda/zonas-tensionadas.json': ['datos_a_fondo', { tema: 'zonas_tensionadas' }, 'por_comunidad'],
+  'agua/embalses.json': ['datos_a_fondo', { tema: 'embalses', consulta: 'Almendra' }, 'embalses'],
+  'comercio/socios.json': ['datos_a_fondo', { tema: 'comercio_exterior', consulta: 'Huelva' }, 'territorios'],
+  'comercio/meses/*.csv.gz': { fuera: 'resumen de cada uno de los doce últimos meses que comercio_exterior.py guarda para no volver a bajar 120 ficheros de la AEAT; lo que suman llega en datos_a_fondo (comercio_exterior)' },
+  'empleo/personal-administraciones.json': ['consultar_indicador', { indicador: 'personal-administraciones' }, 'por_administracion'],
+  'telecom/operadores.json': ['datos_a_fondo', { tema: 'telecomunicaciones' }, 'movil'],
+  'comercio/paises.json': { fuera: 'nombres de los países de la clasificación de la AEAT, que comercio_exterior.py guarda para no volver a bajarla; llegan dentro de cada país en datos_a_fondo' },
+  'agua/embalses-provincia.json': { fuera: 'la provincia de cada embalse, que embalses.py guarda para no volver a preguntarla; llega dentro de cada embalse en datos_a_fondo' },
+  'demografia/proyecciones.json': ['consultar_indicador', { indicador: 'poblacion' }, 'proyeccion_ine'],
+  'energia/importaciones-origen.json': ['consultar_indicador', { indicador: 'importaciones-crudo' }, 'origen_por_pais'],
+  'transporte/aeropuertos.json': ['consultar_indicador', { indicador: 'pasajeros-aeropuertos' }, 'por_aeropuerto'],
+  'transporte/puertos.json': ['consultar_indicador', { indicador: 'mercancias-puertos' }, 'por_autoridad_portuaria'],
+  'transporte/aeropuertos-meses.json': { fuera: 'Histórico mes a mes de cada aeropuerto que guarda el script para no volver a descargar los años ya leídos; la serie de España, comunidad y provincia ya está en consultar_indicador y consultar_territorio' },
+  'transporte/puertos-meses.json': { fuera: 'Histórico mes a mes de cada autoridad portuaria que guarda el script para no volver a descargar los años ya leídos; la serie de España, comunidad y provincia ya está en consultar_indicador y consultar_territorio' },
+  'calidad/calidad.json': ['sobre_los_datos', {}, 'control_de_calidad'],
+  'calidad/contraste.json': ['sobre_los_datos', {}, 'control_de_calidad'],
+  'calidad/frescura.json': ['sobre_los_datos', {}, 'control_de_calidad'],
+  'calidad/produccion.json': ['sobre_los_datos', {}, 'control_de_calidad'],
+  'contratos/contratos.json': ['contratos_y_subvenciones', { ver: 'licitaciones', consulta: 'obras' }, null],
+  'contratos/placsp.json': ['contratos_y_subvenciones', { ver: 'doce_meses' }, 'por_procedimiento'],
+  'contratos/placsp/*.json.gz': { fuera: 'resumen de cada mes que contratacion_placsp.py guarda para no volver a bajar los ficheros de la Plataforma de Contratación; lo que suman los doce últimos llega en contratos_y_subvenciones (doce_meses, organos, adjudicatarios) y en consultar_territorio (contratos_del_ayuntamiento)' },
+  'contratos/placsp/*.claves': { fuera: 'huellas de las adjudicaciones ya contadas, que contratacion_placsp.py guarda para no contar dos veces una que se vuelve a publicar; no son datos' },
+  'subvenciones/subvenciones.json': ['contratos_y_subvenciones', { ver: 'convocatorias' }, null],
+  'demografia/demografia.json': ['datos_a_fondo', { tema: 'piramide_de_poblacion' }, null],
+  'elecciones/*.json': ['resultados_elecciones', {}, null],
+  'elecciones/*.ccaa.json': ['resultados_elecciones', { fecha: '2026-11-29', lugar: 'Andalucía' }, 'comparado_con'],
+  'elecciones/*.prov.json': ['resultados_elecciones', { fecha: '2026-11-29', lugar: 'Soria' }, 'comparado_con'],
+  'elecciones/*.muni.json': ['resultados_elecciones', { fecha: '2026-11-29', lugar: 'Getafe' }, 'comparado_con'],
+  'elecciones/autonomicas.json': ['resultados_elecciones', { convocatoria: 'autonomicas' }, null],
+  'elecciones/europeas.json': ['resultados_elecciones', { convocatoria: 'europeas' }, null],
+  'elecciones/municipales.json': ['resultados_elecciones', { convocatoria: 'municipales' }, null],
+  'empleo/municipios.json': ['consultar_territorio', { lugar: '28065' }, 'empleo'],
+  'renta/barrios.json': ['consultar_territorio', { lugar: '28079' }, 'renta_por_barrios'],
+  'vivienda/serpavi-detalle.json': ['consultar_territorio', { lugar: '28079' }, 'alquiler_en_contratos.distritos'],
+  'encuestas/encuestas.json': ['encuestas_electorales', {}, null],
+  'encuestas/cis.json': ['barometro_cis', {}, 'principales_problemas_de_espana'],
+  'encuestas/cis-historico.json': ['barometro_cis', { ver: 'historico' }, 'barometros'],
+  'energia/generacion.json': ['datos_a_fondo', { tema: 'generacion_electrica' }, null],
+  'erratas/erratas.json': ['sobre_los_datos', { ver: 'erratas' }, null],
+  'erratas/revisiones.json': ['sobre_los_datos', { ver: 'revisiones' }, null],
+  'gobierno/gobierno.json': ['gobierno', {}, null],
+  'gobierno/historico.json': ['gobierno', { ver: 'historico' }, null],
+  'gobierno/ccaa.json': ['gobierno', { ver: 'comunidades' }, null],
+  'gobierno/congreso.json': ['congreso_de_los_diputados', {}, null],
+  'gobierno/legislatura.json': ['seguimiento_del_gobierno', {}, 'pasos_hasta_el_gobierno'],
+  'gobierno/votaciones.json': ['buscar_votaciones', {}, null],
+  'europa/parlamento-europeo.json': ['parlamento_europeo', {}, 'eurodiputados'],
+  'europa/parlamento-europeo/plenos/*.json': { fuera: 'Copia de cada sesión del Pleno que guarda el script para no volver a bajarla; lo que se vota y el voto de cada partido están en parlamento_europeo' },
+  'ia/indicadores.json': ['consultar_indicador', { indicador: 'tasa-paro' }, 'resumen'],
+  'ia/balance.json': ['balance_presidente', { presidente: 'Sánchez' }, 'resumen'],
+  'ia/leyes.json': ['buscar_leyes', {}, null],
+  'ia/secciones.json': ['resumen_de_espana', {}, null],
+  'ia/semana.json': ['resumen_de_espana', {}, 'lo_ultimo'],
+  'ia/estado.json': { fuera: 'control interno de qué textos con IA hay que rehacer' },
+  'ia/leyes-cotejo.json': { fuera: 'control interno del cotejo de las explicaciones de leyes con el BOE; las que no lo pasan no salen en ia/leyes.json' },
+  'ia/demanda.json': { fuera: 'recuento interno de visitas para decidir qué leyes se explican' },
+  'inflacion/hogares.json': ['datos_a_fondo', { tema: 'inflacion_por_hogar' }, null],
+  'inflacion/coste-vida.json': ['datos_a_fondo', { tema: 'coste_de_vida' }, 'quien_busca_alquiler'],
+  'inflacion/cestas.json': ['calcular_tu_inflacion', { tipo_de_hogar: 'alquiler' }, 'tu_inflacion'],
+  'infraestructuras/ejecucion.json': ['datos_a_fondo', { tema: 'ejecucion_de_la_inversion' }, null],
+  'leyes/leyes.json': ['buscar_leyes', { consulta: 'vivienda' }, null],
+  'leyes/normas.json': ['buscar_leyes', {}, null],
+  'leyes/tramitacion.json': ['iniciativas_legislativas', {}, null],
+  'mundo/comparativa.json': ['datos_a_fondo', { tema: 'espana_en_el_mundo' }, null],
+  'mundo/previsiones-fmi.json': ['datos_a_fondo', { tema: 'previsiones_del_fmi' }, null],
+  'noticias/titulares.json': ['titulares_de_prensa', {}, null],
+  'noticias/historias.json': ['titulares_de_prensa', {}, null],
+  'noticias/medios.json': ['medios_de_comunicacion', {}, null],
+  'presupuestos/*.json': ['presupuestos_del_estado', {}, null],
+  'vivienda/alquiler-anuncio-fotocasa.json': ['consultar_indicador', { indicador: 'alquiler-medio' }, 'alquiler_anunciado.segun_fotocasa'],
+  'vivienda/alquiler-anuncio-idealista.json': ['consultar_indicador', { indicador: 'alquiler-medio' }, 'alquiler_anunciado.segun_idealista'],
+  'vivienda/ecv-alquiler.json': ['datos_a_fondo', { tema: 'lo_que_se_lleva_el_alquiler' }, 'esfuerzo_por_renta'],
+  'vivienda/propiedad-alquiler.json': ['datos_a_fondo', { tema: 'propiedad_del_alquiler' }, null],
+  // Las series y su historial se comprueban indicador a indicador más abajo; los borradores de X no son de la web.
+  'series/*': { fuera: 'cada serie se comprueba aparte, indicador a indicador' },
+  'historial/*.json': ['consultar_indicador', { indicador: 'tasa-paro' }, 'revisiones_de_la_fuente'],
+  'historial/territorios.json': ['ultimos_datos', { territorio: 'Palencia', tipo: 'municipio', dias: 45 }, 'lugar'],
+  'x/*': { fuera: 'borradores de los posts de X, no son de la web' },
+};
+
+const SECCION = (slug) => ['resumen_de_espana', {}, null, slug];
+const PAGINAS = {
+  'lgtbi': ['fuentes_lgtbi', {}, 'fuentes'],
+  'index.html': ['resumen_de_espana', {}, 'cifras_principales'],
+  'indicador': ['consultar_indicador', { indicador: 'ipc-general' }, 'ultimo_dato'],
+  'grafica': ['consultar_indicador', { indicador: 'ipc-general' }, 'grafica'],
+  'insertar': ['consultar_indicador', { indicador: 'ipc-general' }, 'ultimo_dato'],
+  'datos': ['consultar_indicador', { indicador: 'ipc-general' }, 'ultimo_dato'],
+  'buscar': ['buscar_indicadores', { consulta: 'paro juvenil' }, 'indicadores'],
+  'buscador': { fuera: 'interfaz que orquesta las herramientas MCP existentes; no incorpora otra fuente ni nuevos datos' },
+  'buscar.json': ['buscar_indicadores', { consulta: 'paro juvenil' }, 'indicadores'],
+  'preguntas': ['search', { query: 'tasa de paro en Sevilla' }, null],
+  'preguntas.json': ['search', { query: 'tasa de paro en Sevilla' }, null],
+  'territorios': ['consultar_territorio', { lugar: 'Soria', tipo: 'provincia' }, 'datos'],
+  'municipio': ['consultar_territorio', { lugar: 'Getafe' }, 'datos'],
+  'mapas': ['comparar_territorios', { indicador: 'tasa-paro', nivel: 'provincias' }, null],
+  'mapa': ['comparar_territorios', { indicador: 'tasa-paro', nivel: 'provincias' }, 'mapa'],
+  'clasificacion': ['comparar_territorios', { indicador: 'tasa-paro', nivel: 'provincias' }, null],
+  'comparar': ['comparar_territorios', { indicador: 'renta-media', nivel: 'comunidades' }, null],
+  'europa': ['comparar_territorios', { indicador: 'tasa-paro', nivel: 'paises_ue' }, null],
+  'mundo': ['datos_a_fondo', { tema: 'espana_en_el_mundo' }, null],
+  'inflacion': ['datos_a_fondo', { tema: 'mapa_de_la_inflacion' }, 'provincias'],
+  'calculadoras': ['calculadoras', { calculo: 'cuota_hipoteca', importe: 200000, anos: 30 }, 'cuota_al_mes'],
+  'historias': ['historias', {}, 'titular'],
+  'parametros': ['parametros_oficiales', {}, 'grupos'],
+  'alquiler-fotocasa.json': ['consultar_indicador', { indicador: 'alquiler-medio' }, 'alquiler_anunciado'],
+  'balance': ['balance_presidente', { presidente: 'Sánchez' }, 'video'],
+  'gobierno': ['gobierno', {}, null],
+  'legislatura': ['seguimiento_del_gobierno', {}, 'marcador'],
+  'leyes': ['buscar_leyes', { ano: 2025 }, null],
+  'presupuestos': ['presupuestos_del_estado', {}, null],
+  'contratos-subvenciones': ['contratos_y_subvenciones', {}, null],
+  'encuestas': ['encuestas_electorales', {}, null],
+  'encuestas.json': ['encuestas_electorales', {}, null],
+  // También noticias/pagina/[pagina]: navegación por lotes de los mismos artículos y titulares.
+  // Incluye contexto estadístico relacionado; resaltado, plegado y marcas locales son presentación del navegador.
+  'noticias': ['titulares_de_prensa', {}, null],
+  'calendario': ['proximas_publicaciones', {}, null],
+  'informes': ['informes_de_organismos', {}], // `articulos` (vacía hasta el primer informe)
+  'calendario.ics': ['proximas_publicaciones', {}, null],
+  'avisos': ['proximas_publicaciones', { dias: 30 }, 'avisos'],
+  'novedades': ['ultimos_datos', {}, null],
+  'glosario': ['glosario', { termino: 'IPC' }, null],
+  'metodologia': ['sobre_los_datos', {}, null],
+  'estado': ['sobre_los_datos', {}, 'control_de_calidad'],
+  'erratas': ['sobre_los_datos', { ver: 'erratas' }, null],
+  'datos-abiertos': ['sobre_los_datos', {}, 'licencia'],
+  'medios-y-centros': ['sobre_los_datos', {}, 'licencia'],
+  'boletin': { fuera: 'alta en el boletín por correo: lo que cuenta son los mismos datos' },
+  'mcp': { fuera: 'el propio servidor MCP y su página' },
+  'mcp-datos': { fuera: 'los ficheros que lee el servidor MCP' },
+  'panel-salud.json': { fuera: 'estado interno de la publicación' },
+  'apoya': ['sobre_los_datos', {}, 'financiacion'],
+  'contacto': ['sobre_los_datos', {}, 'contacto'],
+  'privacidad': { fuera: 'política de privacidad' },
+  'sin-conexion': { fuera: 'aviso de la app cuando no hay conexión' },
+  'app': { fuera: 'pasos para instalar la web como app en el móvil; no es un dato' },
+  '404.html': { fuera: 'página de error' },
+  'fuentes': ['estudios_consumo', { fuente: 'ocu' }, 'estudios'], // /fuentes/ocu; los woff2 no son contenido
+  '.well-known': { fuera: 'ficheros técnicos para navegadores y buscadores' },
+};
+// Ficheros de la web que no son contenido: estilos, iconos, el manifiesto, el sitemap...
+const ACTIVO = /^(_astro|recursos|_headers|.*\.(png|svg|ico|txt|xml|webmanifest|js|woff2))$/;
+
+// --- Llamadas -----------------------------------------------------------------------------------------------------
+
+const fallos = [];
+const falla = (m) => { fallos.push(m); if (fallos.length <= 60) console.error(`✗ ${m}`); };
+const espera = (ms) => new Promise((r) => setTimeout(r, ms));
+let id = 0;
+const memo = new Map();
+
+async function llamar(name, args = {}) {
+  const k = `${name} ${JSON.stringify(args)}`;
+  if (memo.has(k)) return memo.get(k);
+  if (PAUSA) await espera(PAUSA);
+  let o = null;
+  let error = null;
+  for (let intento = 0; intento < 3; intento++) {
+    try {
+      const r = await fetch(URL_MCP, { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json, text/event-stream' }, body: JSON.stringify({ jsonrpc: '2.0', id: ++id, method: 'tools/call', params: { name, arguments: args } }) });
+      if (r.status === 429) { await espera(20_000); continue; }
+      const t = await r.text();
+      const j = JSON.parse(t.includes('\ndata: ') || t.startsWith('event:') || t.startsWith('data: ') ? t.split('\n').filter((l) => l.startsWith('data: ')).pop().slice(6) : t);
+      if (j.error) error = JSON.stringify(j.error);
+      else {
+        const texto = j.result?.content?.[0]?.text ?? '';
+        if (j.result?.isError) error = texto.slice(0, 300);
+        else { try { o = JSON.parse(texto); } catch { o = { texto }; } }
+      }
+      break;
+    } catch (e) { error = String(e); await espera(2000); }
+  }
+  const res = { o, error };
+  memo.set(k, res);
+  return res;
+}
+
+const campo = (o, ruta) => ruta.split('.').reduce((x, k) => (x == null ? undefined : x[k]), o);
+const vacio = (v) => v === undefined || v === null || v === '' || (Array.isArray(v) && !v.length) || (typeof v === 'object' && !Array.isArray(v) && !Object.keys(v).length);
+
+/** Una página de la web, en HTML: de dist/ en local y de la web publicada en producción. */
+async function pagina(ruta) {
+  if (LOCAL) {
+    const f = path.join(DIST, ruta.replace(/^\//, ''), ruta.endsWith('/') ? 'index.html' : '');
+    return fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : null;
+  }
+  if (PAUSA) await espera(100);
+  const r = await fetch(`${WEB}${ruta}`, { headers: { 'user-agent': 'comovaespana-pruebas' } });
+  return r.ok ? r.text() : null;
+}
+
+// --- El periodo, tal como lo enseña la web --------------------------------------------------------------------------
+
+/** «Dato de tercer trimestre de 2026, el último publicado por la fuente (…)» → «tercer trimestre de 2026». */
+const periodoDe = (title) => title.replace(/^Dato del? /, '').replace(/, el último publicado.*$/, '').trim();
+const PTAG = /class="ptag[^"]*" title="([^"]*)"/;
+const desescapar = (s) => s.replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"');
+
+/** Las cifras de una página con `id="dato-<indicador>"`: el periodo de la primera etiqueta que lleva cada una. */
+function cifrasConId(html) {
+  const out = new Map();
+  const marcas = [...html.matchAll(/id="dato-([a-z0-9-]+)"/g)];
+  marcas.forEach((m, k) => {
+    const trozo = html.slice(m.index, marcas[k + 1]?.index ?? m.index + 4000);
+    const p = trozo.match(PTAG);
+    if (p && !out.has(m[1])) out.set(m[1], periodoDe(desescapar(p[1])));
+  });
+  return out;
+}
+
+/** Las tarjetas que enlazan a la ficha de un indicador y llevan su periodo dentro del enlace. */
+function tarjetas(html) {
+  const out = [];
+  for (const m of html.matchAll(/<a\b[^>]*href="\/indicador\/([a-z0-9-]+)\/"[^>]*>((?:(?!<\/a>)[\s\S]){0,3000}?)<\/a>/g)) {
+    const p = m[2].match(PTAG);
+    if (p) out.push([m[1], periodoDe(desescapar(p[1]))]);
+  }
+  return out;
+}
+
+// --- 1 y 2. Lo declarado --------------------------------------------------------------------------------------------
+
+const patron = (k) => new RegExp(`^${k.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '[^/]*')}$`);
+const quien = (mapa, ruta) => {
+  // La clave sin comodines manda sobre la que los tiene.
+  if (mapa[ruta]) return mapa[ruta];
+  const k = Object.keys(mapa).filter((x) => x.includes('*') && patron(x).test(ruta)).sort((a, b) => b.length - a.length)[0];
+  return k ? mapa[k] : null;
+};
+const listar = (dir, base = dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? (e.name === 'fotos' ? [] : listar(path.join(dir, e.name), base)) : [path.relative(base, path.join(dir, e.name))]));
+
+async function comprobarDeclarada(que, d) {
+  if (!d) return falla(`${que}: no está en COBERTURA de web/worker/pruebas/cobertura.mjs. Añade la herramienta del MCP que lo da (o amplía el MCP) o el motivo por el que no hace falta.`);
+  if (d.fuera) return;
+  const [h, args, c] = d;
+  const r = await llamar(h, args);
+  if (r.error) return falla(`${que}: ${h}(${JSON.stringify(args)}) da error: ${r.error}`);
+  if (c && vacio(campo(r.o, c))) falla(`${que}: ${h}(${JSON.stringify(args)}) no trae «${c}».`);
+}
+
+async function cobertura() {
+  if (!LOCAL) return;
+  const datos = listar(path.join(RAIZ, 'data')).filter((f) => !f.startsWith('series/') && !f.startsWith('x/'));
+  for (const f of datos) await comprobarDeclarada(`data/${f}`, quien(DATOS, f));
+  // Las series: cada una tiene que ser un indicador del catálogo (o su desglose por territorios o por la UE).
+  const cat = JSON.parse(fs.readFileSync(path.join(RAIZ, 'data/catalog.json'), 'utf8'));
+  const ids = new Set(cat.map((i) => i.id));
+  for (const f of fs.readdirSync(path.join(RAIZ, 'data/series'))) {
+    const base = f.replace(/\.(ccaa|prov|muni|eu|paises|cuencas)?\.?json$/, '').replace(/\.json$/, '');
+    if (!ids.has(base)) falla(`data/series/${f}: no es de ningún indicador del catálogo, así que el MCP no lo da.`);
+  }
+  // Los apartados de la web.
+  const secciones = new Set(((await llamar('resumen_de_espana', {})).o?.secciones ?? []).map((s) => s.id));
+  if (!secciones.size) falla('resumen_de_espana no da la lista de secciones.');
+  for (const e of fs.readdirSync(DIST)) {
+    if (ACTIVO.test(e)) continue;
+    const d = PAGINAS[e] ?? (secciones.has(e) ? SECCION(e) : null);
+    await comprobarDeclarada(`web/${e}`, d);
+  }
+  console.log(`Cobertura: ${datos.length} ficheros de datos y ${fs.readdirSync(DIST).filter((e) => !ACTIVO.test(e)).length} apartados de la web declarados.`);
+}
+
+// --- 3 y 4. Indicadores y periodos -------------------------------------------------------------------------------
+
+const igual = (a, b) => a.replace(/\s+/g, ' ').toLowerCase() === b.replace(/\s+/g, ' ').toLowerCase();
+const periodoMcp = new Map();
+
+async function indicadores() {
+  const lista = await (await fetch(`${WEB}/datos/indicadores.json`)).json();
+  let n = 0;
+  let records = 0;
+  for (const ind of lista.indicators) {
+    const r = await llamar('consultar_indicador', { indicador: ind.id, max_puntos: 1 });
+    if (r.error) { falla(`Indicador ${ind.id}: el MCP da error: ${r.error}`); continue; }
+    const p = r.o?.ultimo_dato?.periodo_texto;
+    if (!p) { falla(`Indicador ${ind.id}: el MCP no da el periodo del último dato.`); continue; }
+    const u = r.o.ultimo_dato;
+    if (u.periodo !== ind.last.t || u.valor !== ind.last.v) falla(`Indicador ${ind.id}: valor o periodo distinto de la descarga pública.`);
+    if (r.o.indicador?.unidad !== ind.unit || r.o.fuente?.nombre !== ind.source || r.o.fuente?.url !== ind.source_url) falla(`Indicador ${ind.id}: unidad o procedencia distinta de la descarga pública.`);
+    if (u.estado !== (ind.last.status ?? 'sin indicar')) falla(`Indicador ${ind.id}: estado distinto de la descarga pública.`);
+    if (ind.last.origen && (u.fuente?.organismo !== ind.last.origen.organismo || u.fuente?.url !== ind.last.origen.url)) falla(`Indicador ${ind.id}: la procedencia del periodo difiere de la descarga.`);
+    for (const parte of [u.periodo_texto, ind.last.origen?.nombre ?? r.o.fuente?.nombre, r.o.enlace, u.texto?.replace(/ \([^)]*\)$/, '')]) if (!parte || !r.o.como_citar?.includes(parte)) falla(`Indicador ${ind.id}: la cita no conserva cifra, periodo, fuente y enlace.`);
+    periodoMcp.set(ind.id, p);
+    const html = await pagina(`/indicador/${ind.id}/`);
+    if (!html) { falla(`Indicador ${ind.id}: la web no tiene su ficha.`); continue; }
+    const m = html.match(/class="ptag ptag-grande[^"]*" title="([^"]*)"/);
+    if (!m) { falla(`Indicador ${ind.id}: su ficha no enseña el periodo con la etiqueta grande.`); continue; }
+    const w = periodoDe(desescapar(m[1]));
+    if (!igual(w, p)) falla(`Indicador ${ind.id}: la web enseña ${w} y el MCP da ${p}.`);
+    else n++;
+    // El récord del último dato («Mínimo en un tercer trimestre desde 2007»): el mismo en la ficha y en el MCP, o en ninguno.
+    const rw = html.match(/class="record-tag" title="([^"]*)"/);
+    const rm = r.o?.contexto_historico?.texto ?? null;
+    if ((rw ? desescapar(rw[1]) : null) !== rm) falla(`Indicador ${ind.id}: la ficha dice «${rw ? desescapar(rw[1]) : 'nada'}» del récord y el MCP «${rm ?? 'nada'}».`);
+    else if (rm) records++;
+  }
+  console.log(`Indicadores: ${n} de ${lista.indicators.length} con el mismo valor, unidad, fuente, estado, cita y periodo; ${records} con el mismo récord.`);
+}
+
+/** Toda la web enlaza solo indicadores que el MCP conoce (en local se mira cada página). */
+function enlacesDeLaWeb() {
+  if (!LOCAL) return;
+  const vistos = new Set();
+  const recorrer = (dir) => {
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      const f = path.join(dir, e.name);
+      if (e.isDirectory()) { if (!['_astro', 'recursos', 'mcp-datos', 'datos', 'grafica'].includes(e.name)) recorrer(f); continue; }
+      if (!e.name.endsWith('.html')) continue;
+      for (const m of fs.readFileSync(f, 'utf8').matchAll(/href="\/indicador\/([a-z0-9-]+)\//g)) vistos.add(m[1]);
+    }
+  };
+  recorrer(DIST);
+  for (const idInd of vistos) if (!periodoMcp.has(idInd)) falla(`La web enlaza el indicador ${idInd} y el MCP no lo da.`);
+  console.log(`Enlaces: ${vistos.size} indicadores enlazados desde la web, todos en el MCP.`);
+}
+
+/** Portada y secciones: cada tarjeta con un dato de España y su periodo. */
+async function tarjetasNacionales() {
+  const secciones = ((await llamar('resumen_de_espana', {})).o?.secciones ?? []).map((s) => s.id);
+  let n = 0;
+  for (const ruta of ['/', '/calculadoras/', ...secciones.map((s) => `/${s}/`)]) {
+    const html = await pagina(ruta);
+    if (!html) continue;
+    for (const [idInd, w] of tarjetas(html)) {
+      const p = periodoMcp.get(idInd);
+      if (!p) continue; // ya se avisa en los enlaces
+      // El alquiler de la cabecera de vivienda es el de Fotocasa, que tiene su propia prueba.
+      if (igual(w, p) || (ruta === '/territorios/' || ruta === '/europa/' || ruta === '/mundo/')) { n++; continue; }
+      falla(`${ruta}: la tarjeta de ${idInd} enseña ${w} y el MCP da ${p}.`);
+    }
+  }
+  console.log(`Portada y secciones: ${n} tarjetas con el mismo periodo que el MCP.`);
+}
+
+/** Comunidades y provincias: cada cifra de su página frente a consultar_territorio. */
+async function territorios() {
+  let n = 0;
+  const vistas = new Set();
+  for (const [nivel, tipo] of [['ccaa', 'comunidad'], ['prov', 'provincia']]) {
+    const T = await (await fetch(`${WEB}/mcp-datos/territorios/${nivel}.json`)).json();
+    for (const reg of Object.values(T.regions)) {
+      // Las comunidades de una sola provincia (Madrid, Murcia…) tienen una sola página: ya se ha mirado.
+      if (!reg.h.startsWith('/territorios/') || reg.h === '/territorios/' || vistas.has(reg.h)) continue;
+      vistas.add(reg.h);
+      const html = await pagina(reg.h);
+      if (!html) { falla(`${reg.n}: la web no tiene su página (${reg.h}).`); continue; }
+      const web = cifrasConId(html);
+      const r = await llamar('consultar_territorio', { lugar: reg.n, tipo });
+      if (r.error) { falla(`${reg.n}: consultar_territorio da error: ${r.error}`); continue; }
+      if (!String(r.o?.lugar?.tipo ?? '').startsWith(tipo === 'comunidad' ? (reg.n === 'Ceuta' || reg.n === 'Melilla' ? 'ciudad' : 'comunidad') : 'provincia')) { falla(`${reg.n}: consultar_territorio con tipo «${tipo}» devuelve un ${r.o?.lugar?.tipo}.`); continue; }
+      const mcp = new Map((r.o.datos ?? []).map((d) => [d.indicador, periodoFila(d)]));
+      for (const [idInd, w] of web) {
+        if (!mcp.has(idInd)) falla(`${reg.h}: la web enseña ${idInd} y consultar_territorio no lo da.`);
+        else if (!igual(w, mcp.get(idInd))) falla(`${reg.h}: ${idInd} es de ${w} en la web y de ${mcp.get(idInd)} en el MCP.`);
+        else n++;
+      }
+    }
+  }
+  console.log(`Comunidades y provincias: ${n} cifras con el mismo periodo en la web y en el MCP.`);
+}
+
+/** El periodo de una fila de la ficha de un lugar: sin `seccion` no va aparte, sino entre paréntesis al final de `texto`. */
+const periodoFila = (d) => d.periodo ?? d.texto?.match(/\(([^()]*)\)$/)?.[1];
+
+/** Una muestra de municipios, siempre los mismos en un mismo día (para poder repetir un fallo). */
+async function municipios() {
+  const pv = ['28', '08', '41', '46', '15', '33', '50', '35', '07', '30', '48', '42', '05', '29', '03', '38'];
+  let n = 0;
+  let k = 0;
+  const dia = Number(new Date().toISOString().slice(8, 10));
+  for (const p of pv) {
+    if (k >= MUESTRA_MUNICIPIOS) break;
+    const M = await (await fetch(`${WEB}/mcp-datos/municipios/${p}.json`)).json();
+    const conPagina = M.rows.map((r, i) => [r, M.href[i]]).filter(([, h]) => h.startsWith('/municipio/'));
+    const cuantos = Math.max(1, Math.ceil(MUESTRA_MUNICIPIOS / pv.length));
+    for (let j = 0; j < cuantos && conPagina.length; j++) {
+      const [r, h] = conPagina[(dia * 7 + j * 31) % conPagina.length];
+      k++;
+      const html = await pagina(h);
+      if (!html) { falla(`Municipio ${r[0]}: la web no tiene ${h}.`); continue; }
+      const web = cifrasConId(html);
+      const res = await llamar('consultar_territorio', { lugar: r[0] });
+      if (res.error) { falla(`Municipio ${r[0]}: consultar_territorio da error: ${res.error}`); continue; }
+      const mcp = new Map((res.o.datos ?? []).map((d) => [d.indicador, periodoFila(d)]));
+      for (const [idInd, w] of web) {
+        if (!mcp.has(idInd)) falla(`${h}: la web enseña ${idInd} y consultar_territorio no lo da.`);
+        else if (!igual(w, mcp.get(idInd))) falla(`${h}: ${idInd} es de ${w} en la web y de ${mcp.get(idInd)} en el MCP.`);
+        else n++;
+      }
+      // El alquiler anunciado del municipio.
+      const fc = res.o.alquiler_anunciado?.segun_fotocasa?.periodo;
+      const fw = html.match(/Índice Inmobiliario Fotocasa[\s\S]{0,1500}?class="ptag[^"]*" title="([^"]*)"/);
+      if (fc && fw && !igual(periodoDe(desescapar(fw[1])), fc)) falla(`${h}: Fotocasa es de ${periodoDe(fw[1])} en la web y de ${fc} en el MCP.`);
+    }
+  }
+  console.log(`Municipios: ${k} comprobados, ${n} cifras con el mismo periodo.`);
+}
+
+/** Los apartados con datos propios: mapa de la inflación, alquiler anunciado y lo que se lleva el alquiler. */
+async function apartados() {
+  const vistos = [];
+  const comparar = (que, w, p) => {
+    if (!w) falla(`${que}: la web no enseña el periodo.`);
+    else if (!p) falla(`${que}: el MCP no da el periodo.`);
+    else if (!igual(w, p)) falla(`${que}: la web enseña ${w} y el MCP da ${p}.`);
+    else vistos.push(`${que} (${p})`);
+  };
+  const inf = await pagina('/inflacion/');
+  const mapa = (await llamar('datos_a_fondo', { tema: 'mapa_de_la_inflacion' })).o;
+  if (inf && mapa) {
+    // La cifra de España junto al mapa lleva el mes del mapa; el adelanto, el suyo.
+    const fig = inf.match(/<a class="figure"[^>]*href="\/indicador\/ipc-general\/"[\s\S]{0,800}?class="ptag[^"]*" title="([^"]*)"/);
+    comparar('Mapa de la inflación', fig && periodoDe(desescapar(fig[1])), mapa.periodo);
+    const ad = inf.match(/class="adelanto"[\s\S]{0,600}?class="ptag[^"]*" title="([^"]*)"/);
+    if (ad || mapa.adelanto_de_espana) comparar('Adelanto del IPC en /inflacion/', ad && periodoDe(desescapar(ad[1])), mapa.adelanto_de_espana?.periodo);
+    const calc = inf.match(/Tu inflación[\s\S]{0,600}?class="ptag[^"]*" title="([^"]*)"/);
+    comparar('«Tu inflación»', calc && periodoDe(desescapar(calc[1])), (await llamar('calcular_tu_inflacion', {})).o?.periodo);
+    const cv = (await llamar('datos_a_fondo', { tema: 'coste_de_vida' })).o;
+    const cvw = inf.slice(inf.indexOf('id="coste-vida"')).match(PTAG);
+    comparar('Coste de vida real (quien busca alquiler)', cvw && periodoDe(desescapar(cvw[1])), cv?.periodo?.quien_busca_alquiler);
+  } else falla('Mapa de la inflación: no se ha podido leer la página o el MCP.');
+  const viv = await pagina('/vivienda/');
+  const alq = (await llamar('consultar_indicador', { indicador: 'alquiler-medio', max_puntos: 1 })).o?.alquiler_anunciado;
+  if (viv && alq) {
+    const fc = viv.slice(viv.indexOf('id="anuncios"')).match(PTAG);
+    comparar('Alquiler anunciado de España (Fotocasa)', fc && periodoDe(desescapar(fc[1])), alq.segun_fotocasa?.periodo);
+    const ecv = viv.slice(viv.indexOf('id="esfuerzo"')).match(PTAG);
+    comparar('Lo que se lleva el alquiler (ECV)', ecv && periodoDe(desescapar(ecv[1])), String((await llamar('datos_a_fondo', { tema: 'lo_que_se_lleva_el_alquiler' })).o?.encuesta_de ?? ''));
+  } else falla('Vivienda: no se ha podido leer la página o el alquiler anunciado del MCP.');
+  // La participación de las últimas generales: la misma cifra en /gobierno/, en /gobierno/elecciones/ y en el MCP.
+  const num = (t) => (t ? Number(String(t).replace(/\./g, '').replace(',', '.').match(/-?\d+(\.\d+)?/)?.[0]) : null);
+  const plano = (h) => (h ?? '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;|\s+/g, ' ');
+  const cong = (await llamar('congreso_de_los_diputados', {})).o;
+  const gob = plano(await pagina('/gobierno/'));
+  const pg = gob.match(/Participación: ([\d,]+) %/);
+  if (pg && cong?.participacion) comparar('Participación en /gobierno/', pg[1], cong.participacion.split(' %')[0]);
+  else if (pg) falla('Participación en /gobierno/: congreso_de_los_diputados no la da.');
+  const res = (await llamar('resultados_elecciones', {})).o;
+  const pe = plano(await pagina('/gobierno/elecciones/')).match(/Participación en \d{4}(?: \(provisional\))? ([\d,]+) %/);
+  if (pe && res) {
+    const m = res.participacion;
+    if (Math.abs(num(pe[1]) - num(m)) > 0.05) falla(`Participación en /gobierno/elecciones/: la web enseña ${pe[1]} % y el MCP da ${m}.`);
+    else vistos.push(`participación de las generales (${pe[1]} %)`);
+    if (pg && Math.abs(num(pe[1]) - num(pg[1])) > 0.05) falla(`Participación: /gobierno/ dice ${pg[1]} % y /gobierno/elecciones/ ${pe[1]} %.`);
+  }
+  // Un informe anunciado que ya ha salido (tiene artículo o la web lo ha visto) no sigue como «próximo».
+  const io = (await llamar('informes_de_organismos', { dias: 30 })).o;
+  if (io) {
+    const ya = new Set([...(io.ultimos_publicados ?? []).map((v) => `${v.organismo}|${v.informe}`)]);
+    const hoy = new Date().toISOString().slice(0, 10);
+    for (const p of io.proximos ?? []) if (p.fecha <= hoy && ya.has(`${p.organismo}|${p.informe}`)) falla(`Informes: «${p.informe}» (${p.organismo}) ya ha salido y el MCP lo sigue dando como próximo.`);
+    vistos.push(`${(io.proximos ?? []).length} informes próximos`);
+  }
+  // Las claves de los avisos: el enlace «avisame» del MCP tiene que llevar a un tema que existe.
+  const cal = (await llamar('proximas_publicaciones', { dias: 30 })).o;
+  const av = await pagina('/avisos/');
+  if (av && cal?.publicaciones?.length) {
+    for (const p of cal.publicaciones.slice(0, 20)) {
+      if (!p.avisame) { falla(`Avisos: «${p.que_se_publica}» no trae el enlace \`avisame\`.`); break; }
+      const clave = new URL(p.avisame).searchParams.get('tema');
+      if (!av.includes(`"${clave}"`) && !av.includes(`=${clave}"`) && !av.includes(`value="${clave}"`)) falla(`Avisos: «${p.que_se_publica}» lleva al tema ${clave}, que no está en /avisos/.`);
+    }
+    vistos.push(`${Math.min(20, cal.publicaciones.length)} enlaces de avisos`);
+  }
+  console.log(`Apartados: ${vistos.join('; ')}.`);
+}
+
+// --- En marcha ---------------------------------------------------------------------------------------------------
+
+const inicio = Date.now();
+await cobertura();
+await indicadores();
+enlacesDeLaWeb();
+await tarjetasNacionales();
+await territorios();
+await municipios();
+await apartados();
+const s = Math.round((Date.now() - inicio) / 1000);
+if (fallos.length) {
+  console.log(`\n${fallos.length} fallos de cobertura del MCP (${s} s).${fallos.length > 60 ? ' Se enseñan los 60 primeros.' : ''}`);
+  process.exit(1);
+}
+console.log(`\nParidad de indicadores y cobertura declarada correctas (${s} s). Los municipios se comprueban por muestra; la disponibilidad de fuentes externas no forma parte de este control.`);
