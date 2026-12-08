@@ -1,8 +1,10 @@
 # Código del servidor MCP
 
+*[English](LEEME.en.md)*
+
 Este es el código con el que funciona el servidor MCP de ¿Cómo va España? en `https://comovaespana.es/mcp`. Se publica por transparencia: para que cualquiera pueda ver de dónde sale cada respuesta, cómo se calcula y qué se guarda de quien lo usa.
 
-**Es una copia automática.** El código vive en el repositorio de la web, que es privado, y cada vez que cambia algo del MCP se copia aquí solo, con las mismas rutas. Lo que ves es lo que está publicado. Antes de cada copia se comprueba que no se cuela ningún secreto, clave ni dato privado. [`ficheros.json`](ficheros.json) lista lo que se copia y las versiones de los paquetes de npm.
+**Es una copia automática.** El código vive en el repositorio de la web, que es privado, y cada vez que cambia algo del MCP se copia aquí solo, con las mismas rutas. Lo que ves es lo que está publicado. Antes de cada copia se comprueba que no se cuela ningún secreto, clave ni dato privado, y se quitan los nombres de personas de los comentarios. [`ficheros.json`](ficheros.json) lista lo que se copia y las versiones de los paquetes de npm.
 
 ## Qué hay
 

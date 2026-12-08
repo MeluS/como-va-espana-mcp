@@ -19,6 +19,7 @@ from pathlib import Path
 
 URL = "https://comovaespana.es/mcp"
 README = Path(__file__).resolve().parent.parent / "README.md"
+README_EN = Path(__file__).resolve().parent.parent / "README.en.md"
 
 # Lo que hace cada herramienta, dicho para una persona y por grupos.
 # Una herramienta nueva que no esté aquí sale en «Otras» con su título.
@@ -58,6 +59,7 @@ GRUPOS = [
         ("encuestas_electorales", "Últimas encuestas, media, cada empresa y cuál acertó más."),
         ("barometro_cis", "Barómetros del CIS: principales problemas, situación económica, estimación de voto y valoración de líderes."),
         ("parlamento_europeo", "Los eurodiputados elegidos en España y lo que votó cada partido español en las votaciones finales del Pleno del Parlamento Europeo."),
+        ("simular_escanos", "Cuántos diputados tendría cada candidatura con otro porcentaje de voto, con la ley D'Hondt por provincia y los votos de las últimas generales."),
     ]),
     ("Leyes y Presupuestos", [
         ("buscar_leyes", "Leyes, leyes orgánicas, decretos-leyes, la Constitución y los códigos, por asunto, año, Gobierno o estado."),
@@ -73,6 +75,9 @@ GRUPOS = [
         ("calculadoras", "Cuánto ha subido la vida, sueldo frente a precios, cuota de la hipoteca y años de sueldo para un piso."),
         ("calcular_tu_inflacion", "La inflación de un hogar con su propia cesta, por provincia o comunidad."),
         ("parametros_oficiales", "Salario mínimo, IPREM, IRAV, IRPH, interés legal, pensiones, IVA, butano y gas, con la norma y el enlace al BOE."),
+        ("historias", "Historias con datos cruzados: dos datos frente a frente en las ciudades de más de 50.000 habitantes, sin decir por qué pasa."),
+        ("estudios_consumo", "Estudios de consumo de OCU (supermercados, cesta de la compra, solvencia familiar...), marcados como fuente no oficial."),
+        ("fuentes_lgtbi", "Registros oficiales, encuestas, estudios e índices sobre personas LGTBI+, con su método, alcance y límites."),
     ]),
     ("Para entender y citar", [
         ("glosario", "Qué significa cada término: tasa de paro, IPC, déficit, prima de riesgo..."),
@@ -81,6 +86,92 @@ GRUPOS = [
         ("fetch", "El documento completo de un resultado de `search`."),
     ]),
 ]
+
+# Lo mismo en inglés, para README.en.md. Los nombres de indicadores y fuentes llegan del servidor en español.
+GRUPOS_EN = [
+    ("Indicators and territories", [
+        ("resumen_de_espana", "Spain's headline figures (or one section's), with the latest value, its change over a year and what was just published. The starting point for \"how is Spain doing?\"."),
+        ("buscar_indicadores", "Searches the indicators and returns their id, latest value, source and the levels they exist at (region, province, municipality, EU)."),
+        ("consultar_indicador", "Latest value, full series, highs and lows, records (without causes), EU average, source series code, provisional or final status, revisions and chart."),
+        ("consultar_territorio", "The profile of any municipality, province or region, with Spain's figure alongside; for municipalities, also the town hall's accounts and whether it is a stressed housing area."),
+        ("comparar_territorios", "Ranking of regions, provinces or the 27 EU countries by an indicator."),
+        ("proximas_publicaciones", "Which official figures come out in the next few days and at what time (INE, Bank of Spain, SEPE, Social Security)."),
+        ("ultimos_datos", "What was published in the last few days; with `territorio`, the new figures for a place."),
+        ("informes_de_organismos", "Calendar and latest reports from the Bank of Spain, ECB, OECD, IMF, European Commission, AIReF, CNMC and Funcas, explained and with the official data alongside."),
+    ]),
+    ("All of INE and Eurostat, live", [
+        ("buscar_catalogo", "Searches some 7,000 INE tables and 7,600 Eurostat datasets, including those the website has not prepared, and says whether a reviewed indicator already has that figure."),
+        ("ver_dimensiones", "Variables and values of an INE table or a Eurostat dataset, with the filter ready to query it."),
+        ("consultar_ine", "Figures from any INE table or series, fetched from its API at that moment (unreviewed direct query; points to the reviewed indicator if there is one)."),
+        ("consultar_eurostat", "Figures from any Eurostat dataset, for Spain and the EU average by default, fetched at that moment (unreviewed direct query)."),
+        ("consultar_bde", "Series from the Bank of Spain's Statistical Bulletin by code (interest rates, credit, bad loans, balance of payments...), fetched at that moment (unreviewed direct query)."),
+        ("buscar_datasets", "Searches open datasets on datos.gob.es (ministries, regions and town halls) and data.europa.eu: who publishes them, when they were updated and where to download them."),
+    ]),
+    ("Live", [
+        ("en_directo", "Read at that moment from the official source: today's BOE, AEMET weather warnings, the latest IGN earthquakes and the wholesale electricity price."),
+        ("problemas_de_suministro", "Whether a medicine has a current supply problem according to AEMPS, since when, until when and whether there are alternatives."),
+    ]),
+    ("Prime Ministers", [
+        ("comparar_presidentes", "How an indicator moved under Aznar, Zapatero, Rajoy and Sánchez, with the same rules for all and a context note."),
+        ("balance_presidente", "The record of a term: how each indicator stood at the start and at the end, by area and against the EU."),
+    ]),
+    ("Government, Congress and elections", [
+        ("gobierno", "Prime Minister, deputy PMs and ministers (La Moncloa), governments since 1977 and who governs each region."),
+        ("seguimiento_del_gobierno", "The new legislature: steps until a Government is formed, days as caretaker and its data since taking office, also by ministry."),
+        ("congreso_de_los_diputados", "Seat distribution, support for the Government and how each group votes."),
+        ("buscar_votaciones", "Plenary votes: what each group voted, result, count and link to the Diario de Sesiones."),
+        ("resultados_elecciones", "General elections since 1977 (also by region, province and municipality), regional, European and local elections."),
+        ("encuestas_electorales", "Latest polls, average, each pollster and which was most accurate."),
+        ("barometro_cis", "CIS barometers: main problems, economic situation, vote estimate and leader ratings."),
+        ("parlamento_europeo", "The MEPs elected in Spain and how each Spanish party voted in the final votes of the European Parliament plenary."),
+        ("simular_escanos", "How many seats each party would get with a different vote share, with the D'Hondt rule by province and the votes of the last general election."),
+    ]),
+    ("Laws and the state budget", [
+        ("buscar_leyes", "Laws, organic laws, decree-laws, the Constitution and the codes, by subject, year, Government or status."),
+        ("consultar_ley", "A law's record: dates, what it repeals and amends, BOE link and a plain-language explanation (marked as made with AI)."),
+        ("iniciativas_legislativas", "Government bills and private members' bills in Congress and what became of them."),
+        ("presupuestos_del_estado", "The state budget (Presupuestos Generales del Estado) by spending policy, ministry and programme."),
+    ]),
+    ("Current affairs and public money", [
+        ("titulares_de_prensa", "How the media headline the same story, with each outlet's orientation according to the CIS. Headlines and links only."),
+        ("medios_de_comunicacion", "The media and the orientation the public attributes to them according to CIS study 3511 (from 1 to 10)."),
+        ("contratos_y_subvenciones", "Tenders, contractors, grant calls and largest beneficiaries."),
+        ("datos_a_fondo", "The website's in-depth sections: {temas}."),
+        ("calculadoras", "How much prices have risen, wages against prices, mortgage payment and years of salary to buy a flat."),
+        ("calcular_tu_inflacion", "A household's inflation with its own basket, by province or region."),
+        ("parametros_oficiales", "Minimum wage, IPREM, IRAV, IRPH, legal interest rate, pensions, VAT, butane and gas, with the regulation and the BOE link."),
+        ("historias", "Stories with crossed data: two figures side by side in cities of over 50,000 inhabitants, without saying why it happens."),
+        ("estudios_consumo", "Consumer studies by OCU (supermarkets, shopping basket, household solvency...), marked as a non-official source."),
+        ("fuentes_lgtbi", "Official records, surveys, studies and indices on LGTBI+ people, with their method, scope and limits."),
+    ]),
+    ("To understand and cite", [
+        ("glosario", "What each term means: unemployment rate, CPI, deficit, risk premium..."),
+        ("sobre_los_datos", "Method, licence, sources, corrections, source revisions and contact."),
+        ("search", "General search, for research connectors (ChatGPT)."),
+        ("fetch", "The full document of a `search` result."),
+    ]),
+]
+
+SECCIONES_EN = {"empleo": "Employment", "economia": "Economy", "empresas-hogares": "Businesses and households", "precios": "Prices",
+                "vivienda": "Housing", "cuentas-publicas": "Public finances", "infraestructuras": "Infrastructure",
+                "mercados": "Stock market and markets", "demografia": "Demography", "desigualdad": "Inequality and well-being",
+                "servicios-publicos": "Public services", "energia-clima": "Energy and climate", "territorios": "Territories",
+                "europa": "Spain in Europe"}
+FRECUENCIAS_EN = {"diaria": "daily", "semanal": "weekly", "mensual": "monthly", "trimestral": "quarterly",
+                  "semestral": "half-yearly", "anual": "annual", "censal": "census"}
+NIVELES_EN = {"comunidades": "region", "provincias": "province", "municipios": "municipality",
+              "media_ue": "EU average", "paises_ue": "EU countries"}
+
+TEXTOS = {
+    "es": {"grupos": None, "herramientas": "{n} herramientas, todas de solo lectura y con título. El asistente elige cuál usar; no hace falta saber sus nombres.",
+           "cab_h": "| Herramienta | Qué hace |", "otras": "Otras", "temas": "población, alquiler, inflación, electricidad y más",
+           "datos": "**{n} indicadores** en {s} secciones. Pulsa en una sección para ver sus indicadores, su fuente oficial, cada cuánto se publican, desde cuándo hay serie y a qué niveles se dan. Cada nombre enlaza a su ficha en la web, con el último dato y su periodo.",
+           "cab_d": "| Indicador | Fuente | Frecuencia | Desde | También por |", "espana": "España"},
+    "en": {"grupos": None, "herramientas": "{n} tools, all read-only and with a title. The assistant picks which one to use; you don't need to know their names.",
+           "cab_h": "| Tool | What it does |", "otras": "Other", "temas": "population, rent, inflation, electricity and more",
+           "datos": "**{n} indicators** in {s} sections. Click a section to see its indicators, their official source, how often they are published, since when there is a series and at which levels they are given. Each name links to its page on the website, with the latest value and its period. Indicator and source names are in Spanish, as the server gives them.",
+           "cab_d": "| Indicator | Source | Frequency | Since | Also by |", "espana": "Spain"},
+}
 
 NIVELES = {"comunidades": "comunidad", "provincias": "provincia", "municipios": "municipio",
            "media_ue": "media UE", "paises_ue": "países UE"}
@@ -112,31 +203,33 @@ def celda(texto):
     return texto.replace("|", "\\|").replace("\n", " ")
 
 
-def bloque_herramientas(tools):
+def bloque_herramientas(tools, idioma="es"):
+    T = TEXTOS[idioma]
+    grupos = GRUPOS_EN if idioma == "en" else GRUPOS
     por_nombre = {t["name"]: t for t in tools}
     temas = []
     if "datos_a_fondo" in por_nombre:
         enum = por_nombre["datos_a_fondo"]["inputSchema"]["properties"].get("tema", {}).get("enum", [])
         temas = [t.replace("_", " ") for t in enum]
-    out = [f"{len(tools)} herramientas, todas de solo lectura y con título. El asistente elige cuál usar; no hace falta saber sus nombres.", ""]
+    out = [T["herramientas"].format(n=len(tools)), ""]
     vistas = set()
-    for grupo, lista in GRUPOS:
+    for grupo, lista in grupos:
         filas = []
         for nombre, desc in lista:
             if nombre not in por_nombre:
                 continue
             vistas.add(nombre)
             if "{temas}" in desc:
-                desc = desc.replace("{temas}", ", ".join(temas) if temas else "población, alquiler, inflación, electricidad y más")
+                desc = desc.replace("{temas}", ", ".join(temas) if temas else T["temas"])
             filas.append(f"| `{nombre}` | {celda(desc)} |")
         if filas:
-            out += [f"### {grupo}", "", "| Herramienta | Qué hace |", "|---|---|", *filas, ""]
+            out += [f"### {grupo}", "", T["cab_h"], "|---|---|", *filas, ""]
     otras = [t for t in tools if t["name"] not in vistas]
     if otras:
-        out += ["### Otras", "", "| Herramienta | Qué hace |", "|---|---|"]
+        out += [f"### {T['otras']}", "", T["cab_h"], "|---|---|"]
         for t in otras:
             desc = t["description"].split(". ")[0].rstrip(".") + "."
-            if len(desc) > 220:
+            if len(desc) > 220 or idioma == "en":
                 desc = t.get("title") or desc[:217] + "..."
             out.append(f"| `{t['name']}` | {celda(desc)} |")
         out.append("")
@@ -157,22 +250,29 @@ def indicadores_de(seccion):
             raise RuntimeError(f"La sección {seccion} tiene {datos.get('encontrados')} indicadores y solo se han podido leer {len(lista)}")
 
 
-def bloque_datos(indice):
-    out = [f"**{indice['total_indicadores']} indicadores** en {len(indice['secciones'])} secciones. Pulsa en una sección para ver sus indicadores, su fuente oficial, cada cuánto se publican, desde cuándo hay serie y a qué niveles se dan. Cada nombre enlaza a su ficha en la web, con el último dato y su periodo.", ""]
+def bloque_datos(indice, por_seccion, idioma="es"):
+    T = TEXTOS[idioma]
+    en = idioma == "en"
+    niv = NIVELES_EN if en else NIVELES
+    out = [T["datos"].format(n=indice["total_indicadores"], s=len(indice["secciones"])), ""]
     for s in indice["secciones"]:
         filas = []
-        for i in indicadores_de(s["id"]):
-            niveles = ", ".join(NIVELES.get(n, n) for n in i.get("tambien_por", [])) or "España"
-            filas.append(f"| [{celda(i['nombre'])}]({i['enlace']}) | {celda(i.get('fuente', ''))} | {i.get('frecuencia', '')} | {i.get('desde', '')} | {niveles} |")
-        out += [f"<details><summary><b>{s['nombre']}</b> ({len(filas)})</summary>", "",
-                "| Indicador | Fuente | Frecuencia | Desde | También por |", "|---|---|---|---|---|", *filas, "", "</details>", ""]
+        for i in por_seccion[s["id"]]:
+            niveles = ", ".join(niv.get(n, n) for n in i.get("tambien_por", [])) or T["espana"]
+            frecuencia = i.get("frecuencia", "")
+            if en:
+                frecuencia = FRECUENCIAS_EN.get(frecuencia, frecuencia)
+            filas.append(f"| [{celda(i['nombre'])}]({i['enlace']}) | {celda(i.get('fuente', ''))} | {frecuencia} | {i.get('desde', '')} | {niveles} |")
+        nombre = SECCIONES_EN.get(s["id"], s["nombre"]) if en else s["nombre"]
+        out += [f"<details><summary><b>{nombre}</b> ({len(filas)})</summary>", "",
+                T["cab_d"], "|---|---|---|---|---|", *filas, "", "</details>", ""]
     return "\n".join(out).rstrip()
 
 
 def poner(texto, clave, contenido, en_linea=False):
     patron = re.compile(rf"(<!-- inicio:{clave} -->)(.*?)(<!-- fin:{clave} -->)", re.S)
     if not patron.search(texto):
-        sys.exit(f"Falta la marca {clave} en el README")
+        sys.exit(f"Falta la marca {clave} en el README ({clave})")
     relleno = contenido if en_linea else f"\n{contenido}\n"
     return patron.sub(lambda m: m.group(1) + relleno + m.group(3), texto)
 
@@ -182,14 +282,22 @@ def main():
     indice = herramienta("buscar_indicadores", {})
     total = indice["total_indicadores"]
     redondo = total // 10 * 10
+    por_seccion = {s["id"]: indicadores_de(s["id"]) for s in indice["secciones"]}
+    n_en = f"{redondo}+" if redondo < total else f"{total}"
     texto = README.read_text(encoding="utf-8")
     texto = poner(texto, "herramientas", bloque_herramientas(tools))
-    texto = poner(texto, "datos", bloque_datos(indice))
+    texto = poner(texto, "datos", bloque_datos(indice, por_seccion))
     texto = poner(texto, "n_es", f"más de {redondo}" if redondo < total else f"{total}", en_linea=True)
-    texto = poner(texto, "n_en", f"{redondo}+" if redondo < total else f"{total}", en_linea=True)
+    texto = poner(texto, "n_en", n_en, en_linea=True)
     texto = poner(texto, "h_en", str(len(tools)), en_linea=True)
     README.write_text(texto, encoding="utf-8")
-    print(f"README al día: {len(tools)} herramientas, {total} indicadores")
+    # La versión en inglés: mismas marcas, mismos datos.
+    texto = README_EN.read_text(encoding="utf-8")
+    texto = poner(texto, "herramientas", bloque_herramientas(tools, "en"))
+    texto = poner(texto, "datos", bloque_datos(indice, por_seccion, "en"))
+    texto = poner(texto, "n_en", n_en, en_linea=True)
+    README_EN.write_text(texto, encoding="utf-8")
+    print(f"README y README.en al día: {len(tools)} herramientas, {total} indicadores")
 
 
 if __name__ == "__main__":
