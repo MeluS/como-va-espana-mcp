@@ -8,8 +8,14 @@ export type EmpleoMeta = {
   contratos: { periodo: string; anterior: string };
 };
 
-/** Una fila de un reparto: `v` vacío es «menos de 5» o que no se puede saber; `es` es el porcentaje de España. */
-export type Fila = { k: string; name: string; v: number | null; pct: number | null; es?: number | null };
+/**
+ * Una fila de un reparto. Con `v` vacío, `menos5` dice si se sabe al menos que son menos de 5 (la casilla que el SEPE
+ * oculta) o si no se puede saber (la fila suma varias casillas y alguna está oculta: «mujeres» son tres tramos de edad).
+ * `es` es el porcentaje de España.
+ */
+export type Fila = { k: string; name: string; v: number | null; pct: number | null; menos5?: boolean; es?: number | null };
+/** Lo que se escribe en una fila sin cifra. */
+export const sinCifra = (x: Pick<Fila, 'menos5'>) => (x.menos5 ? 'menos de 5' : 'no se publica');
 export type Reparto = { k: string; name: string; rows: Fila[] };
 export type EmpleoMuni = {
   paro: { total: number; antes: number | null; repartos: Reparto[] } | null;
@@ -26,19 +32,28 @@ export type EmpleoMuni = {
 const ok = (v: number | undefined | null): v is number => v != null && v >= 0;
 /** Suma de celdas; vacío si alguna está oculta. */
 const suma = (...v: (number | undefined)[]) => (v.every(ok) ? (v as number[]).reduce((a, b) => a + b, 0) : null);
-/**
- * Si de un reparto que suma `total` solo falta una parte, se calcula restando. Si sale menos de 5 se deja vacía:
- * es justo la cifra que el SEPE no publica.
- */
-function completa(total: number, partes: (number | null)[]): (number | null)[] {
-  const faltan = partes.filter((x) => x == null).length;
-  if (faltan !== 1) return partes;
-  const resto = total - partes.reduce<number>((a, x) => a + (x ?? 0), 0);
-  return partes.map((x) => x ?? (resto >= 5 ? resto : null));
-}
+/** Con casillas ocultas (cada una, de 1 a 4), ¿se sabe al menos que la suma queda por debajo de 5? */
+const seguroMenos5 = (v: (number | undefined)[]) => {
+  const ocultas = v.filter((x) => !ok(x)).length;
+  return ocultas > 0 && (v.filter(ok) as number[]).reduce((a, b) => a + b, 0) + 4 * ocultas < 5;
+};
 const pct = (v: number | null, total: number) => (v == null || !total ? null : (v / total) * 100);
-const filas = (total: number, defs: [string, string][], valores: (number | null)[], es?: (number | null | undefined)[]): Fila[] =>
-  completa(total, valores).map((v, i) => ({ k: defs[i][0], name: defs[i][1], v, pct: pct(v, total), ...(es ? { es: es[i] ?? null } : {}) }));
+/**
+ * Las filas de un reparto que suma `total`; cada una es la suma de sus casillas. Si solo falta una fila, se calcula
+ * restando; si sale menos de 5 se deja vacía, porque es justo la cifra que el SEPE no publica.
+ */
+function filas(total: number, defs: [string, string][], casillas: (number | undefined)[][], es?: (number | null | undefined)[]): Fila[] {
+  const valores = casillas.map((c) => suma(...c));
+  const resto = valores.filter((x) => x == null).length === 1 ? total - valores.reduce<number>((a, x) => a + (x ?? 0), 0) : null;
+  return valores.map((x, i) => {
+    const v = x ?? (resto != null && resto >= 5 ? resto : null);
+    return {
+      k: defs[i][0], name: defs[i][1], v, pct: pct(v, total),
+      ...(v == null ? { menos5: resto != null ? resto < 5 : seguroMenos5(casillas[i]) } : {}),
+      ...(es ? { es: es[i] ?? null } : {}),
+    };
+  });
+}
 
 const SEXO: [string, string][] = [['mujeres', 'Mujeres'], ['hombres', 'Hombres']];
 const EDAD: [string, string][] = [['menos_25', 'Menores de 25 años'], ['25_44', 'De 25 a 44 años'], ['45_mas', 'De 45 años o más']];
@@ -56,9 +71,9 @@ export function empleoDe(x: EmpleoCrudo | undefined, meta: EmpleoMeta): EmpleoMu
     paro = {
       total: t, antes: x.pa && ok(x.pa[0]) ? x.pa[0] : null,
       repartos: [
-        { k: 'sexo', name: 'Por sexo', rows: filas(t, SEXO, [suma(p[4], p[5], p[6]), suma(p[1], p[2], p[3])], [ep('mujeres'), ep('hombres')]) },
-        { k: 'edad', name: 'Por edad', rows: filas(t, EDAD, [suma(p[1], p[4]), suma(p[2], p[5]), suma(p[3], p[6])], [ep('menores_25'), null, null]) },
-        { k: 'sector', name: 'Por sector del último empleo', rows: filas(t, SECTOR_PARO, [suma(p[10]), suma(p[8]), suma(p[9]), suma(p[7]), suma(p[11])], [ep('servicios'), ep('industria'), ep('construccion'), ep('agricultura'), ep('sin_empleo_anterior')]) },
+        { k: 'sexo', name: 'Por sexo', rows: filas(t, SEXO, [[p[4], p[5], p[6]], [p[1], p[2], p[3]]], [ep('mujeres'), ep('hombres')]) },
+        { k: 'edad', name: 'Por edad', rows: filas(t, EDAD, [[p[1], p[4]], [p[2], p[5]], [p[3], p[6]]], [ep('menores_25'), null, null]) },
+        { k: 'sector', name: 'Por sector del último empleo', rows: filas(t, SECTOR_PARO, [[p[10]], [p[8]], [p[9]], [p[7]], [p[11]]], [ep('servicios'), ep('industria'), ep('construccion'), ep('agricultura'), ep('sin_empleo_anterior')]) },
       ],
     };
   }
@@ -72,9 +87,12 @@ export function empleoDe(x: EmpleoCrudo | undefined, meta: EmpleoMeta): EmpleoMu
       total: t, antes: x.ca && ok(x.ca[0]) ? x.ca[0] : null,
       indef, indefPct: pct(indef, t),
       repartos: [
-        { k: 'tipo', name: 'Por tipo de contrato', rows: filas(t, [['indefinidos', 'Indefinidos'], ['temporales', 'Temporales']], [indef, temporales]) },
-        { k: 'sexo', name: 'Por sexo', rows: filas(t, SEXO, [suma(c[4], c[5], c[6]), suma(c[1], c[2], c[3])]) },
-        { k: 'sector', name: 'Por sector', rows: filas(t, SECTOR_CONTR, [suma(c[10]), suma(c[8]), suma(c[9]), suma(c[7])]) },
+        { k: 'tipo', name: 'Por tipo de contrato', rows: [
+          { k: 'indefinidos', name: 'Indefinidos', v: indef, pct: pct(indef, t), ...(indef == null ? { menos5: temporales != null } : {}) },
+          { k: 'temporales', name: 'Temporales', v: temporales, pct: pct(temporales, t), ...(temporales == null ? { menos5: seguroMenos5([c[2], c[5]]) } : {}) },
+        ] },
+        { k: 'sexo', name: 'Por sexo', rows: filas(t, SEXO, [[c[4], c[5], c[6]], [c[1], c[2], c[3]]]) },
+        { k: 'sector', name: 'Por sector', rows: filas(t, SECTOR_CONTR, [[c[10]], [c[8]], [c[9]], [c[7]]]) },
       ],
       doce: x.c12 ?? null, doceAntes: x.c12a ?? null,
     };

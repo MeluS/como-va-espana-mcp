@@ -17,7 +17,7 @@ import { sequiaDe } from '../../src/lib/embalses.ts';
 import { aeropuertosDe, puertosDe, AEROPUERTOS_IDS, PUERTOS_IDS } from '../../src/lib/transporte-detalle.ts';
 const UE_PRESUPUESTO_IDS = ['ue-saldo-presupuesto', 'ue-saldo-con-ngeu', 'ue-gasto-espana', 'ue-ngeu-espana', 'ue-aportacion-espana'];
 import { METRICS, valueOf, capText, ladoTexto } from '../../src/lib/municipios.ts';
-import { empleoDe } from '../../src/lib/empleo.ts';
+import { empleoDe, sinCifra } from '../../src/lib/empleo.ts';
 import { cargar, cargarIndice, cargarTexto } from './datos.js';
 import { ALQUILER, ANUNCIOS, alquilerAnunciado } from './alquiler.js';
 import { Aviso, abs, VIA, palabras, texto, fechaLarga, sinVacios, GRAFICA, IMAGEN } from './comun.js';
@@ -855,7 +855,7 @@ async function fichaMunicipio(ctx, ix, l, seccion, detalle) {
   const emp = f.em && con('empleo') ? empleoDe(f.e?.[l.codigo], f.em) : null;
   let empleo = null;
   if (emp) {
-    const reparto = (g, unidad) => g.rows.map((x) => ({ grupo: x.name, [unidad]: x.v ?? 'menos de 5', ...(x.pct != null ? { porcentaje: `${n(x.pct, 1)} %` } : {}), ...(x.es != null ? { espana: `${n(x.es, 1)} %` } : {}) }));
+    const reparto = (g, unidad) => g.rows.map((x) => ({ grupo: x.name, [unidad]: x.v ?? sinCifra(x), ...(x.pct != null ? { porcentaje: `${n(x.pct, 1)} %` } : {}), ...(x.es != null ? { espana: `${n(x.es, 1)} %` } : {}) }));
     const doce = (d) => ({ contratos: d[0], ...(d[1] != null ? { indefinidos: `${n((d[1] / d[0]) * 100, 1)} %` } : {}) });
     empleo = {
       ...(emp.paro ? { paro_registrado: {
@@ -870,7 +870,7 @@ async function fichaMunicipio(ctx, ix, l, seccion, detalle) {
         ...(emp.contratos.doce ? { ultimos_doce_meses: doce(emp.contratos.doce) } : {}),
         ...(emp.contratos.doceAntes ? { doce_meses_anteriores: doce(emp.contratos.doceAntes) } : {}),
       } } : {}),
-      nota: 'El sector del paro es el del último trabajo. Los contratos indefinidos incluyen los temporales convertidos en indefinidos. El SEPE no publica las cifras de menos de 5 personas o contratos. El porcentaje de España es el del mismo mes.',
+      nota: 'El sector del paro es el del último trabajo. Los contratos indefinidos incluyen los temporales convertidos en indefinidos. El SEPE no publica las cifras de menos de 5 personas o contratos; si eso oculta una parte de un grupo (un tramo de edad de las mujeres, por ejemplo), el total del grupo tampoco se puede dar y se dice «no se publica». El porcentaje de España es el del mismo mes.',
       fuente: 'SEPE, paro registrado y contratos por municipios',
       descarga_csv: `${SITE}/datos/empleo-municipios.csv`,
       ...(l.href.includes('/municipio/') ? { enlace: `${abs(l.href)}#empleo` } : {}),

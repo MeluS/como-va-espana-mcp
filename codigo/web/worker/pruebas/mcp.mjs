@@ -696,6 +696,19 @@ await caso('consultar_territorio', { lugar: 'Madrid', tipo: 'municipio', detalle
 await caso('consultar_territorio', { lugar: 'Getafe', indicador: 'gini-renta' });
 // Un pueblo pequeño: las cifras de menos de 5 no se publican y no deben aparecer calculadas.
 await caso('consultar_territorio', { lugar: '04001' }, 'ok', (o) => assert.ok(!JSON.stringify(o.empleo ?? {}).match(/"(personas|contratos)":[1-4][,}]/), `cifra de menos de 5 a la vista: ${JSON.stringify(o.empleo).slice(0, 300)}`));
+// «Menos de 5» solo donde se sabe: un grupo que suma varias casillas ocultas (las mujeres, de tres tramos de edad) no
+// se puede dar, y las filas de un reparto nunca pueden quedar por debajo del total (19 parados no son «menos de 5» mujeres
+// y «menos de 5» hombres).
+await caso('consultar_territorio', { lugar: 'Villar de Cañas', seccion: 'empleo' }, 'ok', (o) => {
+  const p = o.empleo?.paro_registrado; assert.ok(p?.personas >= 5, 'falta el paro de Villar de Cañas');
+  for (const k of ['por_sexo', 'por_edad', 'por_sector']) {
+    const filas = p[k] ?? []; assert.ok(filas.length, `falta ${k}`);
+    for (const x of filas) assert.ok(typeof x.personas === 'number' || ['menos de 5', 'no se publica'].includes(x.personas), `${k}: ${JSON.stringify(x)}`);
+    if (filas.some((x) => x.personas === 'no se publica')) continue;
+    const tope = filas.reduce((a, x) => a + (typeof x.personas === 'number' ? x.personas : 4), 0);
+    assert.ok(tope >= p.personas, `${k}: con «menos de 5» en ${filas.filter((x) => x.personas === 'menos de 5').length} filas no se llega a ${p.personas}: ${JSON.stringify(filas)}`);
+  }
+});
 await caso('consultar_territorio', { lugar: 'Madrid', tipo: 'provincia', indicador: 'paro' });
 await caso('consultar_territorio', { lugar: 'Sevilla', tipo: 'municipio', indicador: 'población', desde: '2010' });
 await caso('consultar_territorio', { lugar: 'Zaragoza', seccion: 'vivienda' });

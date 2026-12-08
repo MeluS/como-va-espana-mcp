@@ -549,11 +549,21 @@ export function parse(q: string, ix: AskIndex): Parsed {
 
   // Tema: la frase más larga de la lista que aparece en la pregunta (sin contar «de», «la»...).
   const content = all.map((w, k) => ({ w: stem(w), k })).filter((x) => !STOP.has(all[x.k]) && !used[x.k]);
+  // «Puerto Real», «Puerto de la Cruz», «Arroyo de la Luz»: una palabra corriente que es parte del nombre entero de
+  // un lugar no es el tema de la pregunta (los puertos, la luz).
+  const enNombre = new Set<number>();
+  const nombres = namesOf(ix);
+  for (let len = Math.min(7, all.length); len >= 2; len--) {
+    for (let s = 0; s + len <= all.length; s++) {
+      if (nombres.has(all.slice(s, s + len).join(' '))) for (let k = s; k < s + len; k++) if (AMBIG.has(all[k])) enNombre.add(k);
+    }
+  }
   let best: { len: number; weak: boolean; n: number; at: number[]; t: Topic } | null = null;
   for (const c of topics()) {
     const len = c.key.length;
     for (let s = 0; s + len <= content.length; s++) {
       if (!c.key.every((w, j) => content[s + j].w === w)) continue;
+      if (len === 1 && enNombre.has(content[s].k)) continue;
       const cand = { len, weak: !!c.t.weak, n: c.n, at: content.slice(s, s + len).map((x) => x.k), t: c.t };
       if (!best || cand.len > best.len || (cand.len === best.len && best.weak && !cand.weak)) best = cand;
       break;
