@@ -6,7 +6,7 @@ import { avisoEurostat } from '../../src/lib/metodologia-eurostat.ts';
 // Cada respuesta lleva la fuente oficial del dato, el enlace a su página en la web y una frase lista para citar.
 // Las cifras se escriben con las mismas funciones que usan las páginas (src/lib/), así que coinciden con la web.
 import { z } from 'zod';
-import { SALIDA_INDICADOR, SALIDA_TERRITORIO } from './contratos.js';
+import { SALIDA_INDICADOR, SALIDA_TERRITORIO, SALIDA_BUSCAR, SALIDA_COMPARAR, SALIDA_ULTIMOS } from './contratos.js';
 import { diaValido, pideIsla, islaConParoIstac, visorParoIstac, parse, norm, placeKey, puntosMunicipales, enlaceObservacion } from '../../src/lib/preguntas.ts';
 import { periodOf, periodLabel, computeDelta, esVut, observacionesVut, fmtNumber, tNum, signOf, datoAntiguo, haceCuanto, mesesDe, datoDe } from '../../src/lib/format.ts';
 import { notaEurostat, SITE, SITE_NAME, LICENSE, indicatorUrl, citeText, valueText } from '../../src/lib/reuse.ts';
@@ -61,7 +61,10 @@ function variacionAnual(x, puntos) {
   if (x.k === 'v') return { texto: 'Este indicador ya es una variación anual: el propio valor dice cuánto sube o baja en un año.' };
   const c = computeDelta(puntos, x.ind);
   if (!c) return null;
-  return { texto: c.text.replace(/^[▲▼] /, ''), comparado_con: c.ref, sentido: c.dir === 'up' ? 'sube' : c.dir === 'down' ? 'baja' : 'igual' };
+  const sentido = c.dir === 'up' ? 'sube' : c.dir === 'down' ? 'baja' : 'igual';
+  // El déficit se guarda en negativo: el valor sube cuando el déficit se reduce, y hay que decirlo para que no se lea al revés.
+  const aclara = c.text.startsWith('El déficit') ? { sobre_el_sentido: 'El saldo va en negativo: «sube» quiere decir que se acerca a cero, es decir, que hay menos déficit.' } : {};
+  return { texto: c.text.replace(/^[▲▼] /, ''), comparado_con: c.ref, sentido, ...aclara };
 }
 
 /** «2018», «2018-T3», «2018-Q3», «2018-03» o «2018-03-15» como periodo de la web, o null. */
@@ -203,6 +206,10 @@ const fuenteDe = (x, nivel) => {
   const url = ref ? ref.url : x.su;
   return { nombre: nombreFuenteTerritorial(x.src, ref), ...(ref?.latest_scope ? { alcance_del_ultimo: ref.latest_scope } : {}), ...(url ? { url } : {}), ...(series.length ? { codigo_serie: series.map(serieOrigen) } : {}) };
 };
+/** Las fuentes con condiciones propias (portales inmobiliarios) se citan con su nombre completo y su enlace, igual en todas las herramientas. */
+const fuenteCita = (x, nombre) => (x.lp ? `${x.src}${x.su ? ` (${x.su})` : ''}` : nombre);
+/** Las condiciones de uso del dato: las de la fuente si las tiene propias y, si no, la licencia general de la web. */
+const licenciaDato = (x) => (x.lp ? `No es un dato oficial ni tiene licencia abierta. ${x.lp}` : x.lf ? `${x.lf.nombre} (${x.lf.url}). ${x.lf.condiciones}` : `${LICENSE.name}: se puede usar citando la fuente original y a ${SITE_NAME}.`);
 /** «, provisional» detrás del periodo cuando la fuente marca así el último dato. */
 const marca = (x) => (x.le && x.le !== 'definitivo' ? `, ${x.le}` : '');
 // Recurso de ayuda que va siempre junto a un dato delicado (el 024 en el suicidio), como en la web.
@@ -418,7 +425,7 @@ async function consultarIndicador(ctx, args) {
       como_estaba_el_dia: { ...comoEstaba, alcance },
       fuente: { ...fuenteDe(x), alcance: 'Procedencia de la edición actual; no acredita el organismo ni los códigos que figuraban en la fecha del corte.' },
       enlace, como_citar: `${x.n}: ${valueText(x.ind, last.v)} (${periodOf(x.ind, last.t)}), según el historial de ${SITE_NAME} al cierre del ${comoEstaba.dia} (${enlace}). La unidad y la procedencia publicadas corresponden a la edición actual: ${x.src}.`,
-      licencia: x.lp ?? LICENSE.name, ...ayudaDe(x),
+      licencia: x.lp ?? (x.lf ? `${x.lf.nombre}. ${x.lf.condiciones}` : LICENSE.name), ...ayudaDe(x),
       [GRAFICA]: { ...graficaDe(x, x.w ?? 'España', null, pts, null, { puntos: serie.puntos, pedido: conFechas(args) }, enlace), publicado_el: comoEstaba.dia, fuente: `${x.src} (procedencia actual; corte de valores: ${comoEstaba.dia})` },
     }, x, null, null, comoEstaba.dia);
   }
@@ -598,7 +605,7 @@ async function consultarIndicador(ctx, args) {
   out.descargas = { csv: `${SITE}/datos/${x.id}.csv`, json: `${SITE}/datos/${x.id}.json` };
   out.como_citar = citeText(x.ind, { ...last, status: d.status?.[last.t] });
   if (last.comparacion_interior) out.como_citar += ' ' + citaBalance(last.comparacion_interior);
-  out.licencia = x.lp ? `No es un dato oficial ni tiene licencia abierta. ${x.lp}` : `${LICENSE.name}: se puede usar citando la fuente original y a ${SITE_NAME}.`;
+  out.licencia = licenciaDato(x);
   // La imagen de la gráfica (toda la serie) y los datos de la gráfica que se puede mover dentro del chat.
   // La web genera el PNG solo si hay al menos dos observaciones en la serie completa.
   const imagen = pts.length > 1 ? `/grafica/${x.id}.png` : null;
@@ -1053,7 +1060,8 @@ async function consultarTerritorio(ctx, args) {
   const ancla = nivel === 'muni' ? (METRICS.some((m) => m.id === x.id) && donde.enlace.includes('/municipio/') ? `${donde.enlace}#dato-${x.id}` : donde.enlace) : `${donde.enlace}#dato-${x.id}`;
   out.enlace = ancla;
   out.enlace_indicador = indicatorUrl(x.id);
-  out.como_citar = `${x.n} en ${donde.nombre}: ${valueText(x.ind, last.v)} (${periodOf(x.ind, last.t)}). ${last.s ? `Estado: ${last.s}. ` : ''}Fuente: ${out.fuente.nombre}, ${VIA} (${ancla}).`;
+  out.como_citar = `${x.n} en ${donde.nombre}: ${valueText(x.ind, last.v)} (${periodOf(x.ind, last.t)}). ${last.s ? `Estado: ${last.s}. ` : ''}Fuente: ${fuenteCita(x, out.fuente.nombre)}, ${VIA} (${ancla}).`;
+  out.licencia = licenciaDato(x);
   if (last.comparacion_interior) out.como_citar += ' ' + citaBalance(last.comparacion_interior);
   if (out.serie && Object.hasOwn(out.serie, 'ultimo_del_intervalo')) {
     const p = out.serie.ultimo_del_intervalo;
@@ -1062,7 +1070,7 @@ async function consultarTerritorio(ctx, args) {
       const enlace = SITE + enlaceObservacion(x.id,nivel,codigo,p.periodo);
       const estado = out.serie.estado_por_periodo?.[p.periodo];
       out.dato_del_intervalo = { ...dato(x,p.periodo,p.valor), ...(p.comparacion_interior ? {comparacion_interior:p.comparacion_interior} : {}), ...(p.calculo ? {calculo: p.calculo} : {}), unidad:x.u, fuente:out.fuente, enlace, ...(estado ? {estado} : {}) };
-      out.como_citar = `${x.n} en ${donde.nombre}: ${valueText(x.ind,p.valor)} (${periodOf(x.ind,p.periodo)}). ${estado ? 'Estado: ' + estado + '. ' : ''}Fuente: ${out.fuente.nombre}, ${VIA} (${enlace}).`;
+      out.como_citar = `${x.n} en ${donde.nombre}: ${valueText(x.ind,p.valor)} (${periodOf(x.ind,p.periodo)}). ${estado ? 'Estado: ' + estado + '. ' : ''}Fuente: ${fuenteCita(x, out.fuente.nombre)}, ${VIA} (${enlace}).`;
       if (p.comparacion_interior) out.como_citar += ' ' + citaBalance(p.comparacion_interior);
     } else {
       out.como_citar = `Sin observaciones de «${x.n}» en ${donde.nombre} en el intervalo solicitado.`;
@@ -1162,7 +1170,8 @@ async function compararTerritorios(ctx, args) {
   out.descargas = { csv: `${SITE}/datos/${x.id}.${k}.csv` };
   // El mismo dato pintado en el mapa interactivo de la web, en ese periodo (solo comunidades y provincias).
   if (k !== 'paises' && x.mp) out.mapa = `${SITE}/mapa/?d=${encodeURIComponent(x.id)}&n=${k}&t=${encodeURIComponent(c.t)}`;
-  out.como_citar = `${x.n} por ${k === 'ccaa' ? 'comunidades autónomas' : k === 'prov' ? 'provincias' : 'países de la UE'} (${periodOf(x.ind, c.t)}). Fuente: ${out.fuente.nombre}, ${VIA} (${indicatorUrl(x.id)}).`;
+  out.como_citar = `${x.n} por ${k === 'ccaa' ? 'comunidades autónomas' : k === 'prov' ? 'provincias' : 'países de la UE'} (${periodOf(x.ind, c.t)}). Fuente: ${fuenteCita(x, out.fuente.nombre)}, ${VIA} (${indicatorUrl(x.id)}).`;
+  out.licencia = licenciaDato(x);
   Object.assign(out, ayudaDe(x));
   if (k === 'paises') out.como_citar = `${out.medida ?? x.n}, ${c.cohorte}, ${out.periodo_texto}${out.fase_publicacion ? ', ' + out.fase_publicacion : ''} (${c.total} países con dato${c.estimados ? ', ' + c.estimados + ' estimados' : ''}). Fuente: Eurostat, ${VIA} (${out.enlace}).`;
   return out;
@@ -1440,6 +1449,7 @@ export const INDICADORES = [
       limite: z.coerce.number().int().min(1).max(100).optional().describe('Cuántos resultados como mucho (10 por defecto; 60 con solo `seccion`).'),
       saltar: z.coerce.number().int().min(0).max(1000).optional().describe('Cuántos resultados saltar, para ver los siguientes cuando hay más que `limite` (0 por defecto): con `limite: 100`, `saltar: 100` da del 101 en adelante.'),
     }),
+    salida: SALIDA_BUSCAR,
     hacer: buscarIndicadores,
   },
   {
@@ -1485,6 +1495,7 @@ export const INDICADORES = [
       orden: z.enum(['mayor_a_menor', 'menor_a_mayor']).optional().describe('De mayor a menor por defecto.'),
       limite: z.coerce.number().int().min(1).max(60).optional().describe('Cuántos territorios mostrar como máximo (todos por defecto). Al poner un límite, la referencia nacional se da aparte.'),
     }),
+    salida: SALIDA_COMPARAR,
     hacer: compararTerritorios,
   },
   {
@@ -1528,6 +1539,7 @@ export const INDICADORES = [
       territorio: texto(120).optional().describe('Solo los datos nuevos de un lugar: nombre del municipio, la provincia o la comunidad autónoma («Palencia», «Getafe», «Castilla y León»), o el código INE de cinco cifras de un municipio.'),
       tipo: z.enum(['municipio', 'provincia', 'comunidad', 'isla']).optional().describe('Con `territorio`, para elegir cuando el nombre vale para varios (Palencia es municipio y provincia). Sin él, el más pequeño.'),
     }),
+    salida: SALIDA_ULTIMOS,
     hacer: ultimosDatos,
   },
 ];

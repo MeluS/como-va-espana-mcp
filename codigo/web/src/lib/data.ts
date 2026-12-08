@@ -40,6 +40,8 @@ export type Indicator = {
   sin_difusion?: true;
   /** Dato de un portal privado (Fotocasa, idealista): se reproduce con su permiso, sin licencia abierta. Son sus condiciones. */
   licencia_propia?: string;
+  /** Fuente oficial con condiciones más estrictas que la CC BY 4.0 de la web (CNMC, Red Eléctrica): van en su lugar. */
+  licencia_fuente?: { nombre: string; url: string; condiciones: string };
   has_eu?: boolean;
   has_ccaa?: boolean;
   has_prov?: boolean;

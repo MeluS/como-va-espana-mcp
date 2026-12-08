@@ -15,6 +15,7 @@ import { zonasResumen } from '../../src/lib/zonas-tensionadas.ts';
 import { buscarSocios } from '../../src/lib/comercio.ts';
 import { Aviso, VIA, n, pct, eur, fechaLarga, fechaHora, slug, sinVacios, terminos, registroDe, buscarLineas, texto, limite } from './comun.js';
 import { datoCorto, buscar } from './herramientas.js';
+import { SALIDA_RESUMEN } from './contratos.js';
 import { aportacionesDelMes } from '../apoyo.js';
 import { sueldoNeto, puestoSalario, frasePuesto, COTIZACION } from '../../src/lib/nomina.ts';
 import { portadaVigente } from './titulares-portada.js';
@@ -81,8 +82,23 @@ async function resumen(ctx, args) {
     como_seguir: 'Pasa `seccion` para el resumen y los datos principales de una. `buscar_indicadores` encuentra cualquier indicador.',
     datos_actualizados: ix.actualizado, enlace: SITE,
     como_citar: `Datos oficiales de España, con la fuente indicada en cada cifra, ${VIA} (${SITE}).`,
-  }), lo_ultimo: portadaVigente(P.semana, ctx.ahora) };
+  }), lo_ultimo: ultimoSinRepetir(portadaVigente(P.semana, ctx.ahora)) };
 }
+
+/** `puntos` ya cuenta cada titular con su periodo, fuente y fechas: la lista `titulares` (la de la portada) lo repetía y pesaba la mitad de la respuesta. */
+function ultimoSinRepetir(vigente) {
+  if (!vigente) return null;
+  const { titulares: _repetido, ...resto } = vigente;
+  return resto;
+}
+
+/** El mismo organismo escrito de dos maneras en el catálogo cuenta una sola vez en `sobre_los_datos`. */
+const MISMO_ORGANISMO = {
+  'Instituto Nacional de Estadística': 'INE',
+  CGPJ: 'Consejo General del Poder Judicial',
+  'Ministerio de Sanidad e INE': 'Ministerio de Sanidad',
+  'Ministerio de Sanidad y Centro Nacional de Epidemiología': 'Ministerio de Sanidad',
+};
 
 // --- Titulares de prensa -----------------------------------------------------------------------------------------
 
@@ -723,7 +739,7 @@ async function aFondo(ctx, args) {
     const reparto = (r, tope) => (tope ? r.mix.slice(0, tope) : r.mix).map((m) => ({ tecnologia: m.tech, renovable: m.renewable, gwh: m.gwh, porcentaje: m.pct }));
     const resumen = (r) => ({ gwh: r.total_gwh, renovable_pct: r.renewable_pct, texto: `${n(r.total_gwh)} GWh, el ${n(r.renewable_pct, 1)} % renovable` });
     const como_leer = 'Es la electricidad que se produce (generación neta, en GWh), no la que se consume. «Renovable» es la clasificación de Red Eléctrica: hidráulica, eólica, solar, biocombustibles, otras renovables y la mitad de los residuos urbanos. Se suman 12 meses porque el reparto cambia con la estación. Los últimos meses son provisionales y el reparto por comunidades llega con dos o tres meses de retraso, así que su periodo puede acabar antes que el de España.';
-    const pie = { fuente: fuente(G.source, G.source_url), enlace, descarga_csv: `${SITE}/datos/generacion-electrica.csv`, como_citar: `Generación eléctrica por tecnología. Fuente: ${G.source}, ${VIA} (${enlace}).` };
+    const pie = { fuente: fuente(G.source, G.source_url), enlace, descarga_csv: `${SITE}/datos/generacion-electrica.csv`, como_citar: `Generación eléctrica por tecnología. Fuente: ${G.source}, ${VIA} (${enlace}).`, licencia: 'Datos de Red Eléctrica: su aviso legal (https://www.ree.es/es/aviso-legal) permite publicarlos con fines informativos y no comerciales, citándola como fuente, sin alterar su sentido y con la fecha de la última actualización; para otros usos hace falta su autorización.' };
     if (args.consulta) {
       const q = norm(args.consulta);
       const alias = (r) => norm(`${r.name} ${r.corto}`);
@@ -1213,9 +1229,15 @@ async function sobre(ctx, args) {
   }
   if (ver === 'fuentes') {
     const cuenta = new Map();
-    for (const x of ix.lista) { const k = x.src.split(/[,(;]/)[0].trim(); cuenta.set(k, (cuenta.get(k) ?? 0) + 1); }
+    const noOficial = new Set();
+    for (const x of ix.lista) {
+      const corto = x.src.split(/[,(;]/)[0].trim();
+      const k = MISMO_ORGANISMO[corto] ?? corto;
+      cuenta.set(k, (cuenta.get(k) ?? 0) + 1);
+      if (x.lp) noOficial.add(k);
+    }
     return {
-      fuentes_de_los_indicadores: [...cuenta].sort((a, b) => b[1] - a[1]).map(([organismo, indicadores]) => ({ organismo, indicadores })),
+      fuentes_de_los_indicadores: [...cuenta].sort((a, b) => b[1] - a[1]).map(([organismo, indicadores]) => ({ organismo, indicadores, ...(noOficial.has(organismo) ? { oficial: false } : {}) })),
       estudios_de_consumo: { fuente: 'OCU', oficial: false, herramienta: 'estudios_consumo', enlace: `${SITE}/fuentes/ocu/`, condiciones: 'Metodología, revisión y derechos por edición y canal.' },
       otras_fuentes: ['Boletín Oficial del Estado (leyes)', 'Congreso de los Diputados (votaciones e iniciativas)', 'La Moncloa (Gobierno)', 'Ministerio del Interior (resultados electorales)', 'CIS (barómetros y orientación de los medios)', 'Ministerio de Hacienda (Presupuestos, subvenciones y ejecución)', 'Plataforma de Contratación del Sector Público (contratos)', 'Wikipedia (recopilación de encuestas y de resultados históricos, CC BY-SA 4.0)'],
       enlace: `${SITE}/metodologia/`, como_citar: `Fuentes de ${SITE_NAME} (${SITE}/metodologia/).`,
@@ -1256,7 +1278,7 @@ async function sobre(ctx, args) {
       enlace: `${SITE}/mcp/guia/`,
       paginas: { conectar: `${SITE}/mcp/guia/conectar/`, recetas: `${SITE}/mcp/guia/recetas/`, herramientas: `${SITE}/mcp/guia/herramientas/`, campos: `${SITE}/mcp/guia/campos/`, fiabilidad: `${SITE}/mcp/guia/fiabilidad/`, preguntas_frecuentes: `${SITE}/mcp/guia/preguntas-frecuentes/` },
     },
-    licencia: { nombre: LICENSE.name, texto: LICENSE.long, url: LICENSE.url, condiciones: `La licencia general se aplica a la elaboración propia de ${SITE_NAME}; cada fuente conserva sus condiciones. Los estudios de OCU tienen derechos por edición y canal y no heredan esta licencia. Las encuestas y los resultados históricos recopilados en Wikipedia llevan CC BY-SA 4.0.` },
+    licencia: { nombre: LICENSE.name, texto: LICENSE.long, url: LICENSE.url, condiciones: `La licencia general se aplica a la elaboración propia de ${SITE_NAME}; cada fuente conserva sus condiciones. Los estudios de OCU tienen derechos por edición y canal y no heredan esta licencia. Las encuestas y los resultados históricos recopilados en Wikipedia llevan CC BY-SA 4.0. Dos fuentes oficiales piden más que citar: los datos de la CNMC (telecomunicaciones) son CC BY-SA 4.0, así que lo derivado se comparte con la misma licencia, y los de Red Eléctrica (generación, demanda y PVPC) solo admiten uso informativo y no comercial; cada indicador lo dice en su campo «licencia».` },
     financiacion: sinVacios({
       como_se_paga: 'La paga quien la hace, con la ayuda de aportaciones voluntarias de los lectores en Buy Me a Coffee. No recibe dinero de partidos, gobiernos ni empresas, ni lleva publicidad. No hace falta pagar para usar la web, los datos ni este servidor.',
       gastos_al_mes: GASTOS_WEB.map((g) => sinVacios({ que: g.que, para: g.para, euros: Math.round(g.euros_mes * 100) / 100, estimado: g.estimado || null, nota: g.nota })),
@@ -1365,6 +1387,7 @@ export const ACTUALIDAD = [
     titulo: '¿Cómo va España? Resumen',
     descripcion: 'El punto de partida para una pregunta general («¿cómo va España?», «¿cómo va la economía?»): las cifras principales (paro, PIB, inflación, deuda, déficit, vivienda, euríbor, afiliación, salarios...) con su último dato y su cambio en un año, lo último que se ha publicado y la lista de secciones. Con `seccion`, el resumen de esa sección y sus datos principales.',
     entrada: z.object({ seccion: texto(60).optional().describe('Una sección: empleo, economia, precios, vivienda, cuentas-publicas, demografia, desigualdad, servicios-publicos, energia-clima, mercados, empresas-hogares, infraestructuras...') }),
+    salida: SALIDA_RESUMEN,
     hacer: resumen,
   },
   {

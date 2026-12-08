@@ -72,6 +72,8 @@ export function mcpIndex() {
         mp: enMapa.has(i.id) ? 1 : 0,
         // Dato de un portal (Fotocasa, idealista): sus condiciones de uso en lugar de la licencia abierta.
         ...(i.licencia_propia ? { lp: i.licencia_propia } : {}),
+        // Fuente oficial con condiciones más estrictas que la licencia de la web (CNMC, Red Eléctrica).
+        ...(i.licencia_fuente ? { lf: i.licencia_fuente } : {}),
         t0: s.points[0].t, np: s.points.length, last: [last.t, last.v], prev: prev ? [prev.t, prev.v] : null, up: s.updated_at ?? null,
         // Código de cada serie de origen (España y, si los hay, territorios), quién marca si un dato es provisional y cómo está el último.
         sc: i.series ?? [], sr: i.series_regions ?? null, se: i.series_eu ?? null, st: i.status_from ?? null, le: tipoDato(i, s, last.t, last.origen?.organismo),

@@ -152,6 +152,9 @@ export interface IndicatorDef {
   /** Dato de un tercero que se puede reproducir con su permiso pero no redistribuir con licencia abierta (los portales
    * inmobiliarios): no va a las descargas de /datos/ y lleva estas condiciones en lugar de CC BY 4.0. */
   licencia_propia?: string;
+  /** Fuente oficial cuyas condiciones de uso son más estrictas que la CC BY 4.0 de la web (la CNMC obliga a compartir igual;
+   * Red Eléctrica solo permite el uso informativo y no comercial): van en la ficha, las descargas y el MCP en su lugar. */
+  licencia_fuente?: { nombre: string; url: string; condiciones: string };
 }
 
 export type RegionFetch =

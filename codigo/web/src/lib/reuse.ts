@@ -11,6 +11,14 @@ export const SITE_NAME = '¿Cómo va España?';
 export const LICENSE = { name: 'CC BY 4.0', long: 'Creative Commons Atribución 4.0 Internacional', url: 'https://creativecommons.org/licenses/by/4.0/deed.es' };
 
 export type Citable = { id: string; name: string; unit: string; decimals?: number; moment?: string; source: string; source_url?: string; licencia_propia?: string };
+
+/** Condiciones de uso de un indicador: las del portal que lo cede, las de una fuente oficial más estricta que la web
+ * (CNMC, Red Eléctrica) o, si no hay otras, la licencia general. Es lo que dicen la ficha, el CSV, el JSON y el MCP. */
+export function licenciaDe(i: { licencia_propia?: string; licencia_fuente?: { nombre: string; url: string; condiciones: string } }): string {
+  if (i.licencia_propia) return i.licencia_propia;
+  if (i.licencia_fuente) return `${i.licencia_fuente.nombre} (${i.licencia_fuente.url}). ${i.licencia_fuente.condiciones}`;
+  return LICENSE.name;
+}
 export function notaEurostat(marca?: string): string {
   return [marca?.includes('b') && 'ruptura de serie', marca?.includes('d') && 'definición distinta']
     .filter(Boolean).join(' y ');

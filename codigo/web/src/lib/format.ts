@@ -202,6 +202,9 @@ export function computeDelta(
   }
   const better = opts.better ?? 'neutral';
   const tone = dir === 'flat' || better === 'neutral' ? 'neutral' : dir === better ? 'good' : 'bad';
+  // El déficit se guarda en negativo: «sube 0,8 puntos» de −3,2 a −2,4 se lee al revés de lo que pasa.
+  if (opts.id?.startsWith('deficit-') && last.v < 0 && prev.v < 0 && dir !== 'flat')
+    return { text: `El déficit ${dir === 'up' ? 'se reduce' : 'aumenta'} ${text} en un año`, dir, tone, ref: periodLabel(prev.t, true) };
   const word = dir === 'up' ? 'Sube' : dir === 'down' ? 'Baja' : 'Sin cambios';
   const arrow = dir === 'up' ? '▲ ' : dir === 'down' ? '▼ ' : '';
   return {
