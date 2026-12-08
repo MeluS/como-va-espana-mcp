@@ -292,6 +292,16 @@ function tarjetas(html) {
   return out;
 }
 
+/** Las filas de la tabla de indicadores (TablaCifras.astro): el periodo va en su celda, fuera del enlace. */
+function filasTabla(html) {
+  const out = [];
+  for (const m of html.matchAll(/<tr\b[^>]*data-update-key="dato-([a-z0-9-]+)"[^>]*>((?:(?!<\/tr>)[\s\S]){0,4000}?)<\/tr>/g)) {
+    const p = m[2].match(PTAG);
+    if (p) out.push([m[1], periodoDe(desescapar(p[1]))]);
+  }
+  return out;
+}
+
 // --- 1 y 2. Lo declarado --------------------------------------------------------------------------------------------
 
 const patron = (k) => new RegExp(`^${k.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '[^/]*')}$`);
@@ -395,7 +405,7 @@ async function tarjetasNacionales() {
   for (const ruta of ['/', '/calculadoras/', ...secciones.map((s) => `/${s}/`)]) {
     const html = await pagina(ruta);
     if (!html) continue;
-    for (const [idInd, w] of tarjetas(html)) {
+    for (const [idInd, w] of [...tarjetas(html), ...filasTabla(html)]) {
       const p = periodoMcp.get(idInd);
       if (!p) continue; // ya se avisa en los enlaces
       // El alquiler de la cabecera de vivienda es el de Fotocasa, que tiene su propia prueba.
