@@ -21,7 +21,7 @@ Para un tramo concreto: `{"indicador": "tasa-paro", "desde": "2008-T1", "hasta":
 
 > ¿Cómo está Soria? ¿Qué paro hay en mi pueblo?
 
-- `consultar_territorio` con `{"lugar": "Soria", "tipo": "provincia"}` da la ficha del lugar con el dato de España al lado. Con `seccion` solo una parte; con `indicador`, la serie de un dato en ese lugar: `{"lugar": "Gijón", "indicador": "paro-registrado"}`.
+- `consultar_territorio` con `{"lugar": "Soria", "tipo": "provincia"}` da la ficha del lugar con el dato de España al lado: por defecto, los datos principales de cada sección, y en `mas_datos` cuántos hay en cada una. Con `seccion` (`{"lugar": "Soria", "tipo": "provincia", "seccion": "vivienda"}`), todos los de esa sección con su cifra exacta y su desglose; con `detalle: "todo"`, la ficha entera; con `indicador`, la serie de un dato en ese lugar: `{"lugar": "Gijón", "indicador": "paro-registrado"}`.
 - `ultimos_datos` con `{"territorio": "Cáceres"}` da lo que se ha publicado de ese lugar en los últimos días.
 - Si el lugar se llama igual que otro (Soria municipio y Soria provincia), sin `tipo` se entiende el municipio; con `"tipo": "provincia"` sale la provincia.
 
@@ -47,6 +47,8 @@ Para un tramo concreto: `{"indicador": "tasa-paro", "desde": "2008-T1", "hasta":
 | ¿Cómo votó cada grupo la ley de vivienda? | `buscar_votaciones` con `{"consulta": "vivienda"}` |
 | ¿Qué votó el PP en el Parlamento Europeo sobre Ucrania? | `parlamento_europeo` con `{"ver": "votaciones", "consulta": "Ucrania", "partido": "PP"}` |
 | ¿Quién ganó en Cuenca en las últimas generales? | `resultados_elecciones` con `{"convocatoria": "generales", "lugar": "Cuenca"}` |
+| ¿Cuántos escaños tendría el PP con el 36 % del voto? | `simular_escanos` con `{"porcentajes": ["PP=36"]}` (es una simulación, no una predicción) |
+| ¿En qué provincias se decidió el último escaño por menos votos? | `simular_escanos` sin argumentos: mira `escanos_en_el_filo` |
 | ¿Qué dicen las encuestas y quién acertó más? | `encuestas_electorales` con `{"ver": "media"}` y luego `{"ver": "acierto"}` |
 | ¿Qué preocupa a los españoles según el CIS? | `barometro_cis` |
 
@@ -87,7 +89,15 @@ Estas consultas directas no pasan por las comprobaciones de la web: el asistente
 - `calculadoras` con `{"calculo": "lo_que_ha_subido_la_vida", "desde_ano": 2010, "importe": 1000}`: cuánto valen hoy 1.000 € de 2010.
 - `calcular_tu_inflacion` con `{"lugar": "Valencia", "alimentos": 30, "vivienda_y_luz": 25, "transporte": 15}`: la inflación de una cesta propia (pesos en %).
 
-## Prensa
+## Estudios de consumo de OCU
+
+1. `estudios_consumo` con `{"fuente":"ocu","consulta":"supermercados"}` encuentra las fichas y sus ediciones.
+2. Usa el `id` devuelto como `estudio`, y una `edicion` si quieres una concreta. Añade `territorio` o `entidad` solo para observaciones de ese ámbito.
+3. Conserva el periodo, la muestra, la cesta y el método al citar «según OCU». Si no hay autorización o validación, la respuesta ofrece ficha y enlace sin cifras. No representa una estadística oficial ni autoriza a unir ediciones incompatibles.
+
+`search` con `{"query":"OCU solvencia familiar"}` y después `fetch` permite consultar las mismas fichas. `informes_de_organismos` con `{"organismo":"OCU"}` reúne las publicaciones y sus explicaciones. Los resúmenes propios de informes públicos siguen el flujo editorial normal, sin esperar el permiso para redistribuir tablas; `tipo` y `generado_con_ia` distinguen el artículo de la ficha y su elaboración.
+
+## Titulares de prensa
 
 `titulares_de_prensa` con `{"consulta": "presupuestos"}` da cómo titula cada medio la misma noticia, con la orientación que le atribuye el público según el CIS. `medios_de_comunicacion` da la lista de medios. Son herramientas aparte a propósito: los titulares nunca se mezclan con los datos.
 

@@ -43,3 +43,20 @@ La herramienta de prensa agrupa titulares sobre un mismo suceso y enlaza al art�
 Antes de publicar se comprueban periodos, unidades y valores de las series. En determinados indicadores se contrasta el resultado con una segunda fuente. Las pruebas del MCP revisan también las respuestas y sus enlaces. Los balances describen cambios durante un mandato. Las explicaciones generadas con IA llevan una etiqueta y enlazan al dato o texto utilizado. [Metodología](https://comovaespana.es/metodologia/)
 
 Si encuentras una diferencia, indica qué preguntaste, el lugar, el periodo, la cifra recibida y el enlace al original. Puedes consultar las correcciones o enviar un aviso en la [fe de erratas](https://comovaespana.es/erratas/#avisar), o [abrir una incidencia en GitHub](https://github.com/MeluS/como-va-espana-mcp/issues).
+
+## Estudios de consumo de OCU
+
+Los estudios de OCU se identifican como fuentes no oficiales y conservan la muestra, la metodología y el periodo observado de cada edición. Una ficha puede estar disponible sin resultados numéricos: los campos de derechos y validación explican el motivo. Los permisos se comprueban por canal y sus datos no se incorporan a las comparaciones de presidentes ni al catálogo de indicadores oficiales. No se presupone que una muestra de usuarios o establecimientos represente a toda la población.
+
+Los resúmenes propios de informes públicos de OCU siguen el flujo editorial normal, con atribución y comprobación de sus cifras y citas. No necesitan que esté resuelta la redistribución de las tablas del estudio. La marca `generado_con_ia` describe cómo se elaboró cada resumen.
+
+## Fuentes LGTBI+
+Usa `fuentes_lgtbi` para encontrar fuentes por consulta, tipo, estado o id.
+`search("lgtbi")` y `fetch("lgtbi:interior-hechos")` conservan las limitaciones.
+En cada ficha, `tipo`, `estado_verificacion`, `alcance`, `limitacion` y `aviso`
+acompañan a la cita. `observaciones` queda vacío si no hay cifra publicable.
+No sustituyas esos avisos por una etiqueta genérica de dato oficial.
+Interior cuenta registros policiales; victimizaciones no son personas únicas.
+FRA y FELGTBI usan muestras voluntarias/no probabilísticas: no extrapoles.
+Rainbow Map mide leyes y políticas, no seguridad. Los directorios no acreditan cobertura exhaustiva.
+La fecha de consulta, el periodo del dato, la calidad de evidencia y la provisionalidad son conceptos distintos.
