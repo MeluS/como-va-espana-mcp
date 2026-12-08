@@ -28,6 +28,7 @@ import { fuentesCalendarioCensal, tipoDato, tipoFrase, codigoTexto, nombreFuente
 import { serieEnFecha } from '../../src/lib/historial-calc.ts';
 import { contextoDe } from '../../src/lib/contexto-historico.ts';
 import { zonaDeMunicipio } from '../../src/lib/zonas-tensionadas.ts';
+import { agrupar, ESENCIALES } from '../../src/lib/temas.ts';
 
 // Indicador equivalente que sí se publica por municipio (`consultar_territorio`).
 const EN_MUNICIPIOS = { 'tasa-paro': 'tasa-paro-municipios' };
@@ -727,22 +728,49 @@ const otrosLugares = (lista, elegido) => {
 const n = (v, d = 0) => fmtNumber(v, d);
 const signo = (v, d) => `${signOf(v, d)}${n(Math.abs(v), d)}`;
 
+/**
+ * La ficha por niveles. Sin `seccion` ni `detalle: "todo"`, van los datos que la página del lugar enseña sin desplegar nada:
+ * «Lo esencial» (comunidades y provincias) y los que cada tema deja a la vista (`agrupar` de lib/temas.ts, lo mismo que pinta
+ * la web). `mas_datos` dice cuántos hay en cada sección para pedirlos con `seccion`. Una comunidad tiene más de 280 datos:
+ * dárselos todos a quien pregunta por el paro de Andalucía gastaba 67 KB en cada respuesta.
+ */
+function aLaVista(ix, l, datos, conEsenciales) {
+  const seccionDe = (f) => ix.porId.get(f.indicador)?.s ?? 'demografia';
+  const esenciales = conEsenciales ? ESENCIALES.map((id) => datos.find((f) => f.indicador === id)).filter(Boolean).slice(0, 8) : [];
+  const vista = new Set([...esenciales, ...agrupar(datos, (f) => f.indicador, seccionDe).flatMap((g) => g.vista)]);
+  if (vista.size === datos.length) return { datos };
+  const por = new Map();
+  for (const f of datos) { const c = por.get(seccionDe(f)) ?? por.set(seccionDe(f), { datos: 0, aqui: 0 }).get(seccionDe(f)); c.datos++; if (vista.has(f)) c.aqui++; }
+  return {
+    datos: datos.filter((f) => vista.has(f)),
+    mas_datos: {
+      texto: `Aquí van ${vista.size} de los ${datos.length} datos de ${l.nombre}: los principales de cada sección, los que su página enseña a la vista. Los demás se piden con \`seccion\` (todos los de una sección, con la cifra exacta, la fuente completa y el código de cada serie), con \`indicador\` (uno, con su evolución) o con \`detalle: "todo"\` (la ficha entera).`,
+      por_seccion: [...por].map(([id, c]) => ({ seccion: id, nombre: ix.secciones.get(id) ?? id, ...c })),
+    },
+  };
+}
+
 /** La ficha de un municipio: los mismos datos que su página, y la renta de sus distritos y secciones censales. */
-async function fichaMunicipio(ctx, ix, l) {
+async function fichaMunicipio(ctx, ix, l, seccion, detalle) {
   const f = await cargar(ctx, `/mcp-datos/municipios/${l.codigo.slice(0, 2)}.json`);
   const r = f?.rows.find((x) => x[0] === l.codigo);
   if (!r) throw new Aviso(`No hay datos del municipio ${l.nombre}.`);
   const datos = [];
   const sin = [];
   const fi = f.rows.indexOf(r);
+  // Con `detalle: "principales"` y sin sección, filas cortas (sin la cifra suelta, el puesto en la provincia ni el código de
+  // la serie, que van con `seccion`, `indicador` o `detalle: "todo"`) y solo los datos que la página deja a la vista.
+  const corta = !seccion && detalle === 'principales';
+  const seccionDe = (id) => ix.porId.get(id)?.s ?? 'demografia';
   for (const [mi, m] of METRICS.entries()) {
     const v = r[m.col];
     const x = ix.porId.get(m.id);
+    if (seccion && seccionDe(m.id) !== seccion) continue;
     if (v == null) { sin.push(`${m.name}: ${m.none}`); continue; }
     const tope = capText(f, m.id, v);
     const tr = f.tr?.[m.k];
-    const fila = { indicador: m.id, nombre: m.name, valor: v, texto: `${n(v, m.dec)}${m.suffix}${tope} (${f.t[m.k]})`, periodo: f.t[m.k] };
-    if (tr && antiguedad(null, tr)) fila.antiguedad = antiguedad(null, tr);
+    const fila = { indicador: m.id, nombre: m.name, ...(corta ? {} : { valor: v }), texto: `${n(v, m.dec)}${m.suffix}${tope} (${f.t[m.k]})`, ...(corta ? {} : { periodo: f.t[m.k] }) };
+    if (tr && antiguedad(null, tr)) fila.antiguedad = corta ? `${datoDe(f.t[m.k])}, ${haceCuanto(tr)}` : antiguedad(null, tr);
     if (f.st?.[m.k]) fila.estado = `${f.st[m.k]}: la fuente aún puede cambiarlo`;
     if (tope) fila.aviso = `El INE no publica los valores extremos de este dato: la cifra real es igual o ${tope === ' o más' ? 'mayor' : 'menor'}.`;
     if (m.abs != null && r[m.abs] != null) fila[(m.absU ?? 'personas').replace(/ /g, '_')] = r[m.abs];
@@ -755,15 +783,18 @@ async function fichaMunicipio(ctx, ix, l) {
     // Puesto entre los municipios de su provincia con dato, de mayor a menor.
     const cmp = valueOf(r, m);
     const lista = f.rows.map((o) => valueOf(o, m)).filter((o) => o != null);
-    if (cmp != null && lista.length > 1) fila.puesto_en_la_provincia = `${lista.filter((o) => o > cmp).length + 1} de ${lista.length}, de mayor a menor`;
+    if (!corta && cmp != null && lista.length > 1) fila.puesto_en_la_provincia = `${lista.filter((o) => o > cmp).length + 1} de ${lista.length}, de mayor a menor`;
     // Frente a todos los municipios de España con dato: el lado mayor, como en la ficha de la web.
     const lado = f.pe?.[fi]?.[mi];
     if (lado) fila.en_espana = `${ladoTexto(lado, `los ${n(f.pn[mi])} municipios de España con dato`)}${m.k === 'paro' ? ', en parados por habitante' : ''}`;
-    if (x) fila.fuente = nombreFuenteTerritorial(x.src, x.sr?.muni);
-    if (x?.sr?.muni) fila.codigo_serie = codigoTexto(x.sr.muni);
+    if (x) fila.fuente = corta ? x.sr?.muni?.org ?? x.src : nombreFuenteTerritorial(x.src, x.sr?.muni);
+    if (!corta && x?.sr?.muni) fila.codigo_serie = codigoTexto(x.sr.muni);
     datos.push(fila);
   }
-  const b = f.b?.[l.codigo];
+  // Los apartados propios del municipio salen con su sección: el empleo en «empleo», la renta por barrios con la renta, el
+  // alquiler de los contratos en «vivienda» y los contratos del ayuntamiento en «cuentas-publicas».
+  const con = (s) => !seccion || seccion === s;
+  const b = con(seccionDe('renta-media')) ? f.b?.[l.codigo] : null;
   let barrios = null;
   if (b) {
     const eur = (v, id) => (v == null ? null : `${n(v)} €${capText(f, id, v)}`);
@@ -782,7 +813,7 @@ async function fichaMunicipio(ctx, ix, l) {
     };
   }
   // Lo que se pagó de alquiler en los contratos (SERPAVI): reparto, distritos y secciones de los extremos.
-  const sv = f.sv?.[l.codigo];
+  const sv = con('vivienda') ? f.sv?.[l.codigo] : null;
   let alquilerContratos = null;
   if (sv) {
     const [fila, dis, caras, baratas, nsec] = sv;
@@ -802,7 +833,7 @@ async function fichaMunicipio(ctx, ix, l) {
     });
   }
   // Lo que adjudica el ayuntamiento en doce meses (Plataforma de Contratación).
-  const ct = f.ct?.[l.codigo];
+  const ct = con('cuentas-publicas') ? f.ct?.[l.codigo] : null;
   let contratosAyto = null;
   if (ct && f.ctp) {
     const MES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
@@ -821,7 +852,7 @@ async function fichaMunicipio(ctx, ix, l) {
     });
   }
   // Paro por sexo, edad y sector, y contratos del mes (SEPE).
-  const emp = f.em ? empleoDe(f.e?.[l.codigo], f.em) : null;
+  const emp = f.em && con('empleo') ? empleoDe(f.e?.[l.codigo], f.em) : null;
   let empleo = null;
   if (emp) {
     const reparto = (g, unidad) => g.rows.map((x) => ({ grupo: x.name, [unidad]: x.v ?? 'menos de 5', ...(x.pct != null ? { porcentaje: `${n(x.pct, 1)} %` } : {}), ...(x.es != null ? { espana: `${n(x.es, 1)} %` } : {}) }));
@@ -845,11 +876,23 @@ async function fichaMunicipio(ctx, ix, l) {
       ...(l.href.includes('/municipio/') ? { enlace: `${abs(l.href)}#empleo` } : {}),
     };
   }
-  return { datos, ...(empleo ? { empleo } : {}), ...(barrios ? { renta_por_barrios: barrios } : {}), ...(alquilerContratos ? { alquiler_en_contratos: alquilerContratos } : {}), ...(contratosAyto ? { contratos_del_ayuntamiento: contratosAyto } : {}), ...(sin.length ? { sin_dato: sin } : {}) };
+  if (corta) {
+    // De cada apartado, la cifra principal; el desglose (por sexo, edad y sector, por distritos y secciones, las empresas)
+    // se pide con su sección.
+    const sinClaves = (o, claves, mas) => ({ ...Object.fromEntries(Object.entries(o).filter(([k]) => !claves.includes(k) && !k.startsWith('por_'))), mas });
+    if (empleo) {
+      for (const k of ['paro_registrado', 'contratos']) if (empleo[k]) empleo[k] = sinVacios(sinClaves(empleo[k], [], null));
+      empleo = sinClaves(empleo, ['nota', 'descarga_csv'], 'Con `seccion: "empleo"`, el paro y los contratos por sexo, edad y sector.');
+    }
+    if (barrios) barrios = sinClaves(barrios, ['que_es', 'distritos', 'descarga_csv'], `Con \`seccion: "${seccionDe('renta-media')}"\`, la renta de cada distrito.`);
+    if (alquilerContratos) alquilerContratos = sinClaves(alquilerContratos, ['distritos', 'secciones_con_el_alquiler_mas_alto', 'secciones_con_el_alquiler_mas_bajo'], 'Con `seccion: "vivienda"`, el alquiler de cada distrito y las secciones censales de los extremos.');
+    if (contratosAyto) contratosAyto = sinClaves(contratosAyto, ['que_es', 'empresas_que_mas_se_adjudican'], 'Con `seccion: "cuentas-publicas"`, las empresas que más se adjudican.');
+  }
+  return { ...(corta ? aLaVista(ix, l, datos, false) : { datos }), ...(empleo ? { empleo } : {}), ...(barrios ? { renta_por_barrios: barrios } : {}), ...(alquilerContratos ? { alquiler_en_contratos: alquilerContratos } : {}), ...(contratosAyto ? { contratos_del_ayuntamiento: contratosAyto } : {}), ...(sin.length ? { sin_dato: sin } : {}) };
 }
 
 /** La ficha de una comunidad o provincia: el último dato de cada indicador que se publica a ese nivel. */
-async function fichaTerritorio(ctx, ix, l, seccion) {
+async function fichaTerritorio(ctx, ix, l, seccion, detalle) {
   const T = await cargar(ctx, `/mcp-datos/territorios/${l.nivel}.json`);
   const reg = T?.regions[l.codigo];
   if (!reg) throw new Aviso(`No hay datos de ${l.nombre}.`);
@@ -876,10 +919,12 @@ async function fichaTerritorio(ctx, ix, l, seccion) {
     } else fila.fuente = x.sr?.[l.nivel]?.org ?? x.src;
     datos.push(fila);
   }
-  return { datos };
+  return !seccion && detalle === 'principales' ? aLaVista(ix, l, datos, true) : { datos };
 }
 
 const COMPARABLE = /%|€|por |índice|años|‰|veces|puntos|alumnos|hijos|días|UE = 100/;
+// Caracteres de `datos` a partir de los cuales la ficha entera de un lugar se aligera (la respuesta admite 70.000 en total).
+const FICHA_ENTERA_MAX = 60_000;
 
 async function consultarTerritorio(ctx, args) {
   if (!args.indicador && conFechas(args)) rango(args);
@@ -911,7 +956,14 @@ async function consultarTerritorio(ctx, args) {
       seccion = [...ix.secciones].find(([slug, nombre]) => slug === s || norm(nombre) === norm(args.seccion))?.[0] ?? null;
       if (!seccion) throw new Aviso(`No hay ninguna sección «${args.seccion}».`, { secciones: [...ix.secciones].map(([id, nombre]) => ({ id, nombre })) });
     }
-    const ficha = l.nivel === 'muni' ? await fichaMunicipio(ctx, ix, l) : await fichaTerritorio(ctx, ix, l, seccion);
+    const ficha = l.nivel === 'muni' ? await fichaMunicipio(ctx, ix, l, seccion, args.detalle) : await fichaTerritorio(ctx, ix, l, seccion, args.detalle);
+    // La ficha entera de una comunidad roza lo que cabe en una respuesta (MAX_TEXTO). Antes de que un indicador más la haga
+    // fallar, se queda sin el dato de hace un año de cada fila, que sigue saliendo con `seccion` o con `indicador`.
+    let recortada = null;
+    if (args.detalle === 'todo' && !seccion && JSON.stringify(ficha.datos).length > FICHA_ENTERA_MAX) {
+      ficha.datos = ficha.datos.map(({ hace_un_anio: _h, ...fila }) => fila);
+      recortada = 'Para que la ficha entera quepa en una respuesta, las filas van sin `hace_un_anio`. Pide una `seccion` para verlo.';
+    }
     const anunciado = !seccion || seccion === 'vivienda' ? await alquilerAnunciado(ctx, l.nivel, l.codigo, l.nombre, l.href) : null;
     // Una comunidad, frente a las regiones de la UE (Eurostat, NUTS 2).
     const europa = l.nivel === 'ccaa' && !seccion ? europaDe(await cargar(ctx, '/mcp-datos/regiones-ue.json'), l.codigo) : [];
@@ -920,12 +972,13 @@ async function consultarTerritorio(ctx, args) {
     // Un municipio: si es zona de mercado residencial tensionado (Ministerio de Vivienda, Ley 12/2023).
     const zona = l.nivel === 'muni' && (!seccion || seccion === 'vivienda') ? zonaDeMunicipio(await cargar(ctx, '/mcp-datos/zonas-tensionadas.json'), l.codigo, l.nombre) : null;
     return {
-      lugar: cabeceraLugar(l), ...(nota ? { aviso: nota } : {}), ...(anunciado ? { alquiler_anunciado: anunciado } : {}), ...ficha,
+      lugar: cabeceraLugar(l), ...(nota ? { aviso: nota } : {}), ...(anunciado ? { alquiler_anunciado: anunciado } : {}), ...ficha, ...(recortada ? { aviso_de_tamano: recortada } : {}),
       ...(europa.length ? { europa: { que_es: 'Esta comunidad entre las regiones NUTS 2 de los 27 países de la Unión Europea, con la misma definición en todas (Eurostat). Para el dato de España por comunidad, el del INE en `datos`, que puede ser más reciente.', fuente: 'Eurostat, estadísticas regionales', indicadores: europa.map(({ indicador_web: _w, ...e }) => e), enlace: `${abs(l.href)}#europa` } } : {}),
       ...(trafico ? { muertes_en_carretera_este_ano: trafico } : {}),
       ...(zona ? { zona_tensionada: { ...zona, enlace: zona.declarada ? `${abs(l.href)}#zona-tensionada` : `${SITE}/vivienda/#zonas-tensionadas` } } : {}),
+      ...(seccion && !ficha.datos.length && Object.keys(ficha).length === 1 && !anunciado && !trafico && !zona ? { sin_datos: `No hay datos de «${ix.secciones.get(seccion)}» en ${l.nombre}. Sin \`seccion\`, la ficha dice qué secciones tienen datos de este lugar.` } : {}),
       ...otrosLugares(lista, l),
-      como_seguir: l.nivel === 'muni' || seccion ? 'Pasa también `indicador` para ver la evolución de un dato en este lugar.' : 'Cada `texto` lleva su periodo entre paréntesis al final. En `fuente` va el organismo que da cada dato de este lugar. Si un dato trae `antiguedad`, es el último que ha publicado la fuente: di siempre el año junto a la cifra. Pasa también `indicador` para ver la evolución de un dato en este lugar, o `seccion` para ver solo una sección con la cifra exacta (`valor`), la fuente completa y el código de cada serie.',
+      como_seguir: seccion || (l.nivel === 'muni' && args.detalle !== 'principales') ? 'Pasa también `indicador` para ver la evolución de un dato en este lugar.' : 'Cada `texto` lleva su periodo entre paréntesis al final. En `fuente` va el organismo que da cada dato de este lugar. Si un dato trae `antiguedad`, es el último que ha publicado la fuente: di siempre el año junto a la cifra. Pasa también `indicador` para ver la evolución de un dato en este lugar, o `seccion` para ver solo una sección con la cifra exacta (`valor`), la fuente completa y el código de cada serie.',
       enlace: abs(l.href),
       como_citar: `Datos de ${l.nombre} según las fuentes oficiales indicadas en cada dato, ${VIA} (${abs(l.href)}).`,
     };
@@ -1455,7 +1508,10 @@ export const INDICADORES = [
   {
     nombre: 'consultar_indicador',
     titulo: 'Serie y último dato de un indicador',
-    descripcion: 'Da un indicador para el conjunto de España: su último dato, cuánto ha cambiado en un año, si es un récord (`contexto_historico`: «el más bajo en un tercer trimestre desde 2007», «máximo de toda la serie», solo con datos comparables y sin causas), el máximo y el mínimo de la serie, la serie histórica (con la media de la UE al lado cuando existe), la fuente oficial con el código exacto de la serie de origen (serie del INE, conjunto y filtros de Eurostat, serie del Banco de España o del BCE) para comprobarlo, si el dato es provisional, avance o definitivo cuando la fuente lo marca, cómo está medida la serie (ajuste estacional, precios, base), si la parte un cambio de definición, las cifras ya publicadas que la fuente ha revisado, el enlace a su página y una frase lista para citar. Si la fuente sale con mucho retraso y el organismo ya da cifras más recientes en otra estadística, `datos_mas_recientes` las trae con su periodo (el salario medio anual de 2024 remite al salario de la EPA de 2025 y al coste salarial del último trimestre). En `muertes-trafico` (la cifra oficial a 30 días, que tarda año y medio), `en_lo_que_va_de_ano` da los fallecidos de este año hasta ayer, a 24 horas, frente al mismo periodo del anterior y por comunidad (DGT, provisional); en los `accidentes-trabajo-*`, los accidentes y muertos en el trabajo de este año hasta el último mes publicado, frente al mismo periodo del anterior (avance del Ministerio de Trabajo, provisional). En `victimas-mortales-violencia-genero` y `huerfanos-violencia-genero` la serie trae los años cerrados y `fecha_de_corte`, lo que va del año en curso y por comunidad, con la fecha de la última actualización de la Delegación del Gobierno contra la Violencia de Género. En `agua-embalsada`, `sequia_y_escasez` da la parte del territorio con escasez de agua en emergencia y en alerta y los párrafos del informe mensual de sequía del ministerio. En `poblacion`, `mayores-65-pct` y `edad-media`, `proyeccion_ine` da la proyección del INE (cuántos habitantes habría, qué parte con 65 años o más y su edad media, en España hasta dentro de 50 años y en cada comunidad a 15): es una proyección, no un dato, y así hay que decirlo; con `consultar_territorio` sale la de una comunidad o provincia. En `personal-administraciones` y `personal-administraciones-por-mil` (Registro Central de Personal, a 1 de enero y a 1 de julio), `por_administracion` da cuántos trabajan para el Estado, las comunidades autónomas y la administración local, en España (con su serie) y en cada comunidad y provincia. En `fondos-cohesion-pagado` y `fondos-cohesion-pagado-pct`, `por_programa` da lo asignado y lo pagado de cada fondo europeo 2021-2027 (FEDER, FSE+, FEADER…) y de cada programa, regional o nacional. En `superficie-quemada` (hectáreas quemadas al año por satélite, el año en curso como avance), `mayores_incendios` da los mayores incendios del año y del anterior con su municipio, fecha y hectáreas. En `importaciones-crudo`, `importaciones-gas` y `consumo-gas-natural`, `origen_por_pais` dice de qué países vienen el petróleo y el gas, el último mes y en los últimos doce. En los indicadores del presupuesto de la UE (`ue-saldo-presupuesto`, `ue-gasto-espana`…), `presupuesto_ue` da en qué gasta la UE en España por rúbrica (política agraria, cohesión…) y el saldo de los 27 países el último año. En `pasajeros-aeropuertos`, `por_aeropuerto` da los pasajeros del último mes en cada uno de los aeropuertos de AENA, de mayor a menor y con su variación en un año; en `mercancias-puertos`, `pasajeros-puertos` y `cruceristas`, `por_autoridad_portuaria` da lo mismo para cada autoridad portuaria (Puertos del Estado). Si la serie tiene al menos dos observaciones, la dirección de la imagen va en `grafica.imagen`; la imagen en sí (un PNG de unos 30 KB) solo se adjunta con `imagen: true`. En los programas que admiten MCP Apps la gráfica se dibuja igualmente dentro del chat. Si el dato trae `ayuda` (como el suicidio, con el teléfono 024), dila siempre junto a la cifra. Úsalo para «¿cuál es la tasa de paro?», «¿cómo ha evolucionado la deuda desde 2008?» o «¿cuánto ha subido el alquiler?», «¿cuál es el salario medio?» o «¿cuántos pasajeros tiene el aeropuerto de Barajas?» o «¿cuántos funcionarios hay en Extremadura?» o «¿cuántas hectáreas se han quemado este año?» o «¿es España contribuyente neto a la UE?».',
+    descripcion: 'Da un indicador para el conjunto de España: el último dato con su periodo, el cambio en un año, si es un récord (`contexto_historico`), el máximo y el mínimo, la serie histórica (con la media de la UE cuando existe), la fuente oficial con el código exacto de la serie de origen, si el dato es provisional o definitivo, cómo está medida la serie, sus rupturas y revisiones, el enlace a su página y una frase lista para citar. Según el indicador, trae además su desglose o su avance: `datos_mas_recientes` (otra estadística del organismo con cifras más nuevas), lo que va de año (tráfico, accidentes de trabajo, violencia de género), la proyección del INE (población), el reparto por administración, por aeropuerto o puerto, por país de origen (crudo y gas) o por programa (fondos europeos) y los mayores incendios. Una proyección o un avance se dicen como tales. Si el dato trae `ayuda` (como el suicidio, con el teléfono 024), dila siempre junto a la cifra. La gráfica va como dirección en `grafica.imagen`; el PNG, solo con `imagen: true`. Úsalo para «¿cuál es la tasa de paro?», «¿cómo ha evolucionado la deuda desde 2008?», «¿cuál es el salario medio?», «¿cuántos pasajeros tiene el aeropuerto de Barajas?» o «¿cuántas hectáreas se han quemado este año?».',
+    // La descripción completa queda para la guía de la web (/mcp/guia/). La que lee el asistente va resumida: la lista de
+    // herramientas se manda entera al empezar cada conversación.
+    guia: 'Da un indicador para el conjunto de España: su último dato, cuánto ha cambiado en un año, si es un récord (`contexto_historico`: «el más bajo en un tercer trimestre desde 2007», «máximo de toda la serie», solo con datos comparables y sin causas), el máximo y el mínimo de la serie, la serie histórica (con la media de la UE al lado cuando existe), la fuente oficial con el código exacto de la serie de origen (serie del INE, conjunto y filtros de Eurostat, serie del Banco de España o del BCE) para comprobarlo, si el dato es provisional, avance o definitivo cuando la fuente lo marca, cómo está medida la serie (ajuste estacional, precios, base), si la parte un cambio de definición, las cifras ya publicadas que la fuente ha revisado, el enlace a su página y una frase lista para citar. Si la fuente sale con mucho retraso y el organismo ya da cifras más recientes en otra estadística, `datos_mas_recientes` las trae con su periodo (el salario medio anual de 2024 remite al salario de la EPA de 2025 y al coste salarial del último trimestre). En `muertes-trafico` (la cifra oficial a 30 días, que tarda año y medio), `en_lo_que_va_de_ano` da los fallecidos de este año hasta ayer, a 24 horas, frente al mismo periodo del anterior y por comunidad (DGT, provisional); en los `accidentes-trabajo-*`, los accidentes y muertos en el trabajo de este año hasta el último mes publicado, frente al mismo periodo del anterior (avance del Ministerio de Trabajo, provisional). En `victimas-mortales-violencia-genero` y `huerfanos-violencia-genero` la serie trae los años cerrados y `fecha_de_corte`, lo que va del año en curso y por comunidad, con la fecha de la última actualización de la Delegación del Gobierno contra la Violencia de Género. En `agua-embalsada`, `sequia_y_escasez` da la parte del territorio con escasez de agua en emergencia y en alerta y los párrafos del informe mensual de sequía del ministerio. En `poblacion`, `mayores-65-pct` y `edad-media`, `proyeccion_ine` da la proyección del INE (cuántos habitantes habría, qué parte con 65 años o más y su edad media, en España hasta dentro de 50 años y en cada comunidad a 15): es una proyección, no un dato, y así hay que decirlo; con `consultar_territorio` sale la de una comunidad o provincia. En `personal-administraciones` y `personal-administraciones-por-mil` (Registro Central de Personal, a 1 de enero y a 1 de julio), `por_administracion` da cuántos trabajan para el Estado, las comunidades autónomas y la administración local, en España (con su serie) y en cada comunidad y provincia. En `fondos-cohesion-pagado` y `fondos-cohesion-pagado-pct`, `por_programa` da lo asignado y lo pagado de cada fondo europeo 2021-2027 (FEDER, FSE+, FEADER…) y de cada programa, regional o nacional. En `superficie-quemada` (hectáreas quemadas al año por satélite, el año en curso como avance), `mayores_incendios` da los mayores incendios del año y del anterior con su municipio, fecha y hectáreas. En `importaciones-crudo`, `importaciones-gas` y `consumo-gas-natural`, `origen_por_pais` dice de qué países vienen el petróleo y el gas, el último mes y en los últimos doce. En los indicadores del presupuesto de la UE (`ue-saldo-presupuesto`, `ue-gasto-espana`…), `presupuesto_ue` da en qué gasta la UE en España por rúbrica (política agraria, cohesión…) y el saldo de los 27 países el último año. En `pasajeros-aeropuertos`, `por_aeropuerto` da los pasajeros del último mes en cada uno de los aeropuertos de AENA, de mayor a menor y con su variación en un año; en `mercancias-puertos`, `pasajeros-puertos` y `cruceristas`, `por_autoridad_portuaria` da lo mismo para cada autoridad portuaria (Puertos del Estado). Si la serie tiene al menos dos observaciones, la dirección de la imagen va en `grafica.imagen`; la imagen en sí (un PNG de unos 30 KB) solo se adjunta con `imagen: true`. En los programas que admiten MCP Apps la gráfica se dibuja igualmente dentro del chat. Si el dato trae `ayuda` (como el suicidio, con el teléfono 024), dila siempre junto a la cifra. Úsalo para «¿cuál es la tasa de paro?», «¿cómo ha evolucionado la deuda desde 2008?» o «¿cuánto ha subido el alquiler?», «¿cuál es el salario medio?» o «¿cuántos pasajeros tiene el aeropuerto de Barajas?» o «¿cuántos funcionarios hay en Extremadura?» o «¿cuántas hectáreas se han quemado este año?» o «¿es España contribuyente neto a la UE?».',
     entrada: z.object({
       indicador: texto().describe(INDICADOR),
       desde: fecha.describe('Primer periodo de la serie: un año (2008), un trimestre (2008-T1), un mes (2008-01) o un día (2008-01-15).'),
@@ -1470,18 +1526,24 @@ export const INDICADORES = [
   {
     nombre: 'consultar_territorio',
     titulo: 'Datos de un municipio, provincia o comunidad',
-    descripcion: 'Da los datos de un lugar de España: un municipio (los 8.100 que hay), una provincia o una comunidad autónoma. Sin `indicador`, devuelve su ficha: población, paro, renta, desigualdad, alquiler, criminalidad y el resto de datos que se publican de ese lugar, con el de España al lado; en los municipios, cada dato trae `en_espana` («Por encima del 67 % de los 8.052 municipios de España con dato», el lado mayor y redondeado hacia abajo) y `puesto_en_la_provincia`, y también las cuentas del ayuntamiento por habitante (gasto, impuestos y tasas, superávit o déficit, gasto social), el tipo del IBI y el impuesto de circulación, el paro por sexo, edad y sector, los contratos del mes, la renta de sus distritos y secciones censales, `contratos_del_ayuntamiento` (lo que adjudicó en los doce últimos meses, los contratos menores y las empresas que más se adjudican), `alquiler_en_contratos` (lo que se pagó de alquiler en los contratos declarados a Hacienda, SERPAVI: cuánto paga la mitad, uno de cada cuatro por abajo y por arriba, y por distritos y secciones; la referencia del precio de hoy sigue siendo `alquiler_anunciado`) y `zona_tensionada`: si es zona de mercado residencial tensionado de la Ley de Vivienda, desde cuándo, hasta cuándo y si es solo una parte (Ministerio de Vivienda); en las comunidades, `europa`: su puesto entre las regiones de la UE en PIB por habitante, paro, pobreza, esperanza de vida y abandono escolar. En comunidades y provincias, `muertes_en_carretera_este_ano`: los fallecidos en lo que va de año frente al mismo periodo del anterior (DGT, a 24 horas, provisional). Con `indicador`, devuelve ese dato en ese lugar con su evolución; si pides un tipo de territorio explícito, respeta ese ámbito. Por nombre, una serie municipal con otra definición requiere aceptar_alternativa. Sin tipo explícito, puede ofrecer el dato de la provincia o comunidad con un aviso. Úsalo para «¿cuánto paro hay en Málaga?», «datos de Getafe», «¿cuánto gasta el ayuntamiento de Soria por habitante?», «alquiler en Baleares desde 2015», «¿es Gijón zona tensionada?», «¿cuánto se pagaba de alquiler en cada distrito de Valladolid?» o «¿qué puesto tiene Andalucía entre las regiones europeas?».',
+    descripcion: 'Da los datos de un lugar de España: un municipio (los 8.100 que hay), una provincia o una comunidad autónoma. Sin `indicador`, devuelve su ficha con el dato de España al lado: por defecto, los datos principales de cada sección (población, paro, renta, vivienda, precios, cuentas públicas, servicios...) y, en `mas_datos`, cuántos más hay en cada una; con `seccion`, todos los de esa sección con su desglose, y con `detalle: "todo"`, la ficha entera. Van siempre el alquiler de referencia (`alquiler_anunciado`, Índice Inmobiliario Fotocasa) y, según el lugar: en los municipios, `en_espana` (su posición entre todos los municipios), el paro y los contratos del mes, la renta por barrios, `alquiler_en_contratos` (SERPAVI; por distritos, con `seccion: "vivienda"`), las cuentas y los contratos del ayuntamiento y `zona_tensionada`; en las comunidades, `europa` (su puesto entre las regiones de la UE); en comunidades y provincias, `muertes_en_carretera_este_ano` (DGT, provisional). Con `indicador`, devuelve ese dato en ese lugar con su evolución; si el lugar no lo tiene, puede ofrecer el de su provincia o comunidad con un aviso, y una serie municipal con otra definición requiere `aceptar_alternativa`. Úsalo para «¿cuánto paro hay en Málaga?», «datos de Getafe», «¿cuánto gasta el ayuntamiento de Soria por habitante?», «alquiler en Baleares desde 2015», «¿es Gijón zona tensionada?» o «¿qué puesto tiene Andalucía entre las regiones europeas?».',
+    // La descripción completa queda para la guía de la web (/mcp/guia/). La que lee el asistente va resumida: la lista de
+    // herramientas se manda entera al empezar cada conversación.
+    guia: 'Da los datos de un lugar de España: un municipio (los 8.100 que hay), una provincia o una comunidad autónoma. Sin `indicador`, devuelve su ficha: población, paro, renta, desigualdad, alquiler, criminalidad y el resto de datos que se publican de ese lugar, con el de España al lado; en los municipios, cada dato trae `en_espana` («Por encima del 67 % de los 8.052 municipios de España con dato», el lado mayor y redondeado hacia abajo) y `puesto_en_la_provincia`, y también las cuentas del ayuntamiento por habitante (gasto, impuestos y tasas, superávit o déficit, gasto social), el tipo del IBI y el impuesto de circulación, el paro por sexo, edad y sector, los contratos del mes, la renta de sus distritos y secciones censales, `contratos_del_ayuntamiento` (lo que adjudicó en los doce últimos meses, los contratos menores y las empresas que más se adjudican), `alquiler_en_contratos` (lo que se pagó de alquiler en los contratos declarados a Hacienda, SERPAVI: cuánto paga la mitad, uno de cada cuatro por abajo y por arriba, y por distritos y secciones; la referencia del precio de hoy sigue siendo `alquiler_anunciado`) y `zona_tensionada`: si es zona de mercado residencial tensionado de la Ley de Vivienda, desde cuándo, hasta cuándo y si es solo una parte (Ministerio de Vivienda); en las comunidades, `europa`: su puesto entre las regiones de la UE en PIB por habitante, paro, pobreza, esperanza de vida y abandono escolar. En comunidades y provincias, `muertes_en_carretera_este_ano`: los fallecidos en lo que va de año frente al mismo periodo del anterior (DGT, a 24 horas, provisional). La ficha va por niveles: por defecto, los datos principales de cada sección (los que la página del lugar enseña a la vista) y, en `mas_datos`, cuántos hay en cada una; con `seccion`, todos los de una sección con su desglose (en los municipios, el paro por sexo, edad y sector con `empleo`, el alquiler por distritos con `vivienda`, la renta de cada distrito con `territorios` y las empresas que más se adjudican con `cuentas-publicas`); con `detalle: "todo"`, la ficha entera. Con `indicador`, devuelve ese dato en ese lugar con su evolución; si pides un tipo de territorio explícito, respeta ese ámbito. Por nombre, una serie municipal con otra definición requiere aceptar_alternativa. Sin tipo explícito, puede ofrecer el dato de la provincia o comunidad con un aviso. Úsalo para «¿cuánto paro hay en Málaga?», «datos de Getafe», «¿cuánto gasta el ayuntamiento de Soria por habitante?», «alquiler en Baleares desde 2015», «¿es Gijón zona tensionada?», «¿cuánto se pagaba de alquiler en cada distrito de Valladolid?» o «¿qué puesto tiene Andalucía entre las regiones europeas?».',
     entrada: z.object({
       lugar: texto(120).describe('Nombre del municipio, la provincia o la comunidad autónoma («Getafe», «Málaga», «Castilla y León»), o el código INE de cinco cifras de un municipio.'),
       aceptar_alternativa: z.boolean().optional().describe('Acepta una serie municipal con otra definición si la pedida no existe. Por compatibilidad, un código INE de cinco cifras la acepta por defecto; false exige la serie exacta.'),
       tipo: z.enum(['municipio', 'provincia', 'comunidad', 'isla']).optional().describe('Para elegir cuando el nombre vale para varios (Málaga es municipio y provincia; Madrid, municipio y comunidad). Sin él se elige el más pequeño que tenga el dato.'),
       indicador: texto().optional().describe(`${INDICADOR} Opcional: sin él se devuelve la ficha del lugar.`),
-      seccion: texto(60).optional().describe('En la ficha de una comunidad o provincia, solo los datos de una sección (empleo, vivienda, demografia...), con la fuente completa y el código de cada serie en su fuente (`codigo_serie`). Sin sección, la ficha da todos los datos y en `fuente` solo el organismo.'),
+      seccion: texto(60).optional().describe('En la ficha, solo los datos de una sección (empleo, vivienda, demografia...), todos y con la cifra exacta, la fuente completa y el código de cada serie (`codigo_serie`). Las secciones de cada lugar, en `mas_datos.por_seccion`.'),
+      detalle: z.enum(['principales', 'todo']).optional().describe('En la ficha: `principales` (por defecto), los datos principales de cada sección; `todo`, la ficha entera (hasta 280 datos en una comunidad: mejor una `seccion`).'),
       desde: fecha.describe('Con `indicador`: primer periodo de la serie (2015, 2015-T1, 2015-01).'),
       hasta: fecha.describe('Con indicador: último periodo de la serie. Con un intervalo, cita dato_del_intervalo y como_citar. ultimo_dato conserva el último de toda la edición.'),
       max_puntos: z.coerce.number().int().min(1).max(500).optional().describe('Con `indicador`: cuántos puntos de la serie como mucho (40 por defecto).'),
     }),
     salida: SALIDA_TERRITORIO,
+    // Lo que se aplica solo a quien llama por MCP: el buscador y `fetch` siguen leyendo la ficha entera.
+    publico: { detalle: 'principales' },
     hacer: consultarTerritorio,
   },
   {

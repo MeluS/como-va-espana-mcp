@@ -340,7 +340,9 @@ export const CONECTORES = [
     titulo: 'Search Spain data (¿Cómo va España?)',
     descripcion: 'Busca en todo lo que ofrece ¿Cómo va España? y devuelve una lista de documentos con su título y su dirección: indicadores, municipios, provincias y comunidades, balances de mandato, leyes, Gobierno, elecciones, encuestas, CIS, Presupuestos, noticias y glosario. Es la herramienta genérica para conectores de investigación; después se lee cada documento con `fetch`. La consulta va en español. / Generic search over Spain\'s official statistics, laws, government, elections and polls (query in Spanish); read each result with `fetch`.',
     entrada: z.object({ query: z.string().trim().max(200).describe('Qué se busca, en español: «paro», «alquiler en Málaga», «balance de Rajoy», «ley de vivienda», «encuestas».') }),
+    // OpenAI pide el resultado como `structuredContent` y, además, como texto: estas dos herramientas mandan las dos formas.
     salida: z.object({ results: z.array(z.object({ id: z.string(), title: z.string(), url: z.string() })) }),
+    copia: true,
     hacer: search,
   },
   {
@@ -349,6 +351,7 @@ export const CONECTORES = [
     descripcion: 'Devuelve el documento completo de un resultado de `search`: los datos, su fuente y la dirección de su página para citarla. Los estudios de OCU se identifican como no oficiales y conservan sus condiciones de uso. / Returns the full document for a `search` result id.',
     entrada: z.object({ id: z.string().trim().min(1).max(160).describe('El `id` de un resultado de `search`, por ejemplo «indicador:tasa-paro» o «ley:BOE-A-2023-12203». También vale la dirección de una página de la web.') }),
     salida: z.object({ id: z.string(), title: z.string(), text: z.string(), url: z.string(), metadata: z.record(z.string(), z.string()).optional() }),
+    copia: true,
     hacer: fetchDoc,
   },
 ];

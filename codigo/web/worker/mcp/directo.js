@@ -980,7 +980,7 @@ async function verDimensiones(ctx, args) {
 // --- Herramientas ----------------------------------------------------------------------------------------------
 
 const ULTIMOS = z.coerce.number().int().min(1).max(24).optional().describe('Cuántos periodos, los más recientes (12 por defecto, 24 como mucho).');
-const DIRECTA = 'Es una consulta directa a la fuente: las cifras no las ha revisado ¿Cómo va España? (`modo: "consulta_directa"`, `curado: false`). Si la respuesta trae `indicadores_curados`, usa antes esos con `consultar_indicador`.';
+const DIRECTA = 'Consulta directa a la fuente, sin revisar por ¿Cómo va España? (`modo: "consulta_directa"`): si la respuesta trae `indicadores_curados`, usa antes esos con `consultar_indicador`.';
 
 export const DIRECTO = [
   {

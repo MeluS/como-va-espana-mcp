@@ -103,7 +103,7 @@ const DATOS = {
   'elecciones/municipales.json': ['resultados_elecciones', { convocatoria: 'municipales' }, null],
   'empleo/municipios.json': ['consultar_territorio', { lugar: '28065' }, 'empleo'],
   'renta/barrios.json': ['consultar_territorio', { lugar: '28079' }, 'renta_por_barrios'],
-  'vivienda/serpavi-detalle.json': ['consultar_territorio', { lugar: '28079' }, 'alquiler_en_contratos.distritos'],
+  'vivienda/serpavi-detalle.json': ['consultar_territorio', { lugar: '28079', seccion: 'vivienda' }, 'alquiler_en_contratos.distritos'],
   'encuestas/encuestas.json': ['encuestas_electorales', {}, null],
   'encuestas/cis.json': ['barometro_cis', {}, 'principales_problemas_de_espana'],
   'encuestas/cis-historico.json': ['barometro_cis', { ver: 'historico' }, 'barometros'],
@@ -418,7 +418,8 @@ async function territorios() {
       const html = await pagina(reg.h);
       if (!html) { falla(`${reg.n}: la web no tiene su página (${reg.h}).`); continue; }
       const web = cifrasConId(html);
-      const r = await llamar('consultar_territorio', { lugar: reg.n, tipo });
+      // La ficha entera: por defecto el MCP da solo los datos principales de cada sección.
+      const r = await llamar('consultar_territorio', { lugar: reg.n, tipo, detalle: 'todo' });
       if (r.error) { falla(`${reg.n}: consultar_territorio da error: ${r.error}`); continue; }
       if (!String(r.o?.lugar?.tipo ?? '').startsWith(tipo === 'comunidad' ? (reg.n === 'Ceuta' || reg.n === 'Melilla' ? 'ciudad' : 'comunidad') : 'provincia')) { falla(`${reg.n}: consultar_territorio con tipo «${tipo}» devuelve un ${r.o?.lugar?.tipo}.`); continue; }
       const mcp = new Map((r.o.datos ?? []).map((d) => [d.indicador, periodoFila(d)]));
@@ -452,7 +453,7 @@ async function municipios() {
       const html = await pagina(h);
       if (!html) { falla(`Municipio ${r[0]}: la web no tiene ${h}.`); continue; }
       const web = cifrasConId(html);
-      const res = await llamar('consultar_territorio', { lugar: r[0] });
+      const res = await llamar('consultar_territorio', { lugar: r[0], detalle: 'todo' });
       if (res.error) { falla(`Municipio ${r[0]}: consultar_territorio da error: ${res.error}`); continue; }
       const mcp = new Map((res.o.datos ?? []).map((d) => [d.indicador, periodoFila(d)]));
       for (const [idInd, w] of web) {

@@ -130,7 +130,7 @@ for (const x of recursos) {
 // Contrato LGTBI+ en el transporte HTTP utilizado por los clientes.
 await caso('fuentes_lgtbi', {}, 'ok', (o,r) => {
   assert.equal(o.fuentes.length,21);
-  assert.ok(r.estructurado?.fuentes);
+  assert.equal(r.estructurado, undefined, 'fuentes_lgtbi manda la respuesta dos veces');
   for(const f of o.fuentes){
     assert.ok(f.aviso.includes(f.limitacion));
     assert.ok(f.como_citar.includes(f.aviso));
@@ -545,7 +545,7 @@ await caso('buscar_indicadores', { consulta: 'viajeros del metro' }, 'ok', (o) =
 await caso('buscar_indicadores', { consulta: 'cruceros' }, 'ok', (o) => assert.ok(JSON.stringify(o).includes('cruceristas'), 'el buscador no encuentra los cruceristas'));
 await caso('consultar_indicador', { indicador: 'huelgas-jornadas' }, 'ok', (o) => assert.ok(/^\d{4}-\d{2}$/.test(o.ultimo_dato?.periodo ?? '') && o.ultimo_dato?.estado === 'provisional', `jornadas perdidas por huelgas: ${JSON.stringify(o).slice(0, 400)}`));
 await caso('consultar_territorio', { lugar: 'Palencia', tipo: 'municipio' }, 'ok', (o) => { const r = (o.datos ?? []).find((d) => d.indicador === 'renta-media'); assert.ok(/^Por (encima|debajo) del \d{1,2} % de los [\d.]+ municipios de España con dato$/.test(r?.en_espana ?? ''), `percentil de la renta de Palencia: ${JSON.stringify(r).slice(0, 300)}`); const p = (o.datos ?? []).find((d) => d.indicador === 'poblacion'); assert.ok(/^Por encima del 9\d %/.test(p?.en_espana ?? ''), `percentil de la población de Palencia: ${p?.en_espana}`); });
-await caso('consultar_territorio', { lugar: 'Palencia', tipo: 'municipio' }, 'ok', (o) => { const g = (o.datos ?? []).find((d) => d.indicador === 'ayto-gasto-habitante'); assert.ok(g?.valor > 300 && /€ por habitante/.test(g.texto) && /Hacienda/.test(g.fuente ?? ''), `cuentas del ayuntamiento de Palencia: ${JSON.stringify(g ?? o).slice(0, 400)}`); });
+await caso('consultar_territorio', { lugar: 'Palencia', tipo: 'municipio', seccion: 'cuentas-publicas' }, 'ok', (o) => { const g = (o.datos ?? []).find((d) => d.indicador === 'ayto-gasto-habitante'); assert.ok(g?.valor > 300 && /€ por habitante/.test(g.texto) && /Hacienda/.test(g.fuente ?? ''), `cuentas del ayuntamiento de Palencia: ${JSON.stringify(g ?? o).slice(0, 400)}`); });
 await caso('consultar_territorio', { lugar: 'Soria', indicador: 'ayto-saldo-habitante' }, 'ok', (o) => assert.ok(/^\d{4}$/.test(o.ultimo_dato?.periodo ?? '') && /CONPREL/.test(JSON.stringify(o)), `superávit del ayuntamiento de Soria: ${JSON.stringify(o).slice(0, 400)}`));
 await caso('consultar_territorio', { lugar: 'Albacete', tipo: 'municipio', indicador: 'ibi-tipo-urbana' }, 'ok', (o) => assert.ok(o.ultimo_dato?.valor > 0.3 && o.ultimo_dato?.valor < 1.2 && /Hacienda/.test(JSON.stringify(o)), `IBI de Albacete: ${JSON.stringify(o).slice(0, 400)}`));
 await caso('buscar_indicadores', { consulta: 'cuánto es el IBI' }, 'ok', (o) => assert.ok(JSON.stringify(o).includes('ibi-tipo-urbana'), 'el buscador no encuentra el IBI'));
@@ -647,8 +647,10 @@ await caso('consultar_territorio', { lugar: 'Madrid', tipo: 'municipio', indicad
 await caso('comparar_territorios', { indicador: 'alquiler-idealista', nivel: 'provincias' }, 'ok', (o) => assert.ok(/Fuente: idealista, informe de precios del alquiler \(https:\/\/www\.idealista\.com/.test(o.como_citar) && /No es un dato oficial/.test(o.licencia), `cita de idealista en la clasificación: ${o.como_citar}`));
 await caso('consultar_territorio', { lugar: 'Soria', indicador: 'fibra-lineas-pct' }, 'ok', (o) => assert.match(o.licencia ?? '', /^CC BY-SA 4\.0/, 'la fibra por provincia no lleva la licencia de la CNMC'));
 await caso('comparar_territorios', { indicador: 'tasa-paro', nivel: 'comunidades' }, 'ok', (o) => assert.match(o.licencia ?? '', /^CC BY 4\.0/));
-// Las herramientas de entrada declaran lo que devuelven.
-for (const nombre of ['buscar_indicadores', 'resumen_de_espana', 'comparar_territorios', 'ultimos_datos', 'consultar_indicador', 'consultar_territorio']) assert.ok(lista.find((t) => t.name === nombre)?.outputSchema?.properties, `${nombre} no declara su salida`);
+// Una sola copia de cada respuesta: el contrato de salida se comprueba por dentro, pero ni se anuncia en la lista ni se
+// repite la respuesta en `structuredContent`. Solo `search` y `fetch` mandan las dos formas, que es lo que pide OpenAI.
+for (const t of lista) assert.equal(Boolean(t.outputSchema?.properties), ['search', 'fetch'].includes(t.name), `${t.name}: ${t.outputSchema ? 'anuncia su salida y mandaría la respuesta dos veces' : 'tiene que anunciar su salida'}`);
+for (const [nombre, args] of [['buscar_indicadores', { consulta: 'paro' }], ['resumen_de_espana', {}], ['comparar_territorios', { indicador: 'tasa-paro', nivel: 'comunidades' }], ['ultimos_datos', {}], ['consultar_indicador', { indicador: 'tasa-paro' }], ['consultar_territorio', { lugar: 'Soria' }]]) await caso(nombre, args, 'ok', (o, r) => assert.equal(r.estructurado, undefined, `${nombre} manda la respuesta dos veces`));
 await caso('consultar_indicador', { indicador: 'alquiler-medio' }, 'ok', (o) => assert.deepEqual(o.datos_mas_recientes?.indicadores?.map((x) => x.id), ['alquiler-piso-fotocasa', 'alquiler-piso-idealista'], 'el SERPAVI no remite a los anuncios'));
 await caso('comparar_territorios', { indicador: 'alquiler-fotocasa', nivel: 'provincias' }, 'ok', (o) => assert.ok(JSON.stringify(o).includes('Fotocasa'), `comparar Fotocasa: ${JSON.stringify(o).slice(0, 300)}`));
 await caso('consultar_territorio', { lugar: 'Sevilla', tipo: 'municipio', indicador: 'alquiler-idealista' }, 'ok', (o) => assert.ok(o.ultimo_dato?.valor > 5 && o.alquiler_anunciado?.segun_fotocasa && !o.indicador?.nota, `idealista en Sevilla: ${JSON.stringify(o).slice(0, 300)}`));
@@ -671,7 +673,7 @@ await caso('consultar_territorio', { lugar: 'Madrid', tipo: 'comunidad' }, 'ok')
     if (es && p.espana_ya_tiene) assert.equal(p.espana_ya_tiene.periodo, es);
   });
 }
-await caso('consultar_territorio', { lugar: 'Madrid', tipo: 'municipio' }, 'ok', (o) => {
+await caso('consultar_territorio', { lugar: 'Madrid', tipo: 'municipio', detalle: 'todo' }, 'ok', (o) => {
   const ac = o.alquiler_en_contratos;
   assert.ok(ac && ac.distritos?.length === 21 && /^\d{4}$/.test(ac.periodo) && /la mitad de los pisos/.test(ac.texto) && ac.secciones_con_el_alquiler_mas_alto?.length === 3 && /Fotocasa/.test(ac.que_es), `alquiler en contratos de Madrid: ${JSON.stringify(ac).slice(0, 300)}`);
   const b = o.renta_por_barrios;
@@ -702,6 +704,51 @@ await caso('consultar_territorio', { lugar: 'Asturias', seccion: 'empleo' }, 'ok
 // `fetch` la da en una línea por dato.
 await caso('consultar_territorio', { lugar: 'Aragón' }, 'ok', (o) => { const d = (o.datos ?? []).find((x) => x.indicador === 'salario-medio'); assert.ok(d && d.valor === undefined && /^Dato de \d{4}, hace /.test(d.antiguedad ?? '') && /di siempre el año/.test(o.como_seguir), `ficha corta de Aragón: ${JSON.stringify(d)}`); });
 await caso('consultar_territorio', { lugar: 'Aragón', seccion: 'empleo' }, 'ok', (o) => assert.ok(o.datos?.every((x) => typeof x.valor === 'number'), 'con sección, cada dato con su valor exacto'));
+// Fichas por niveles: por defecto, los datos principales de cada sección (los que la página del lugar deja a la vista) y
+// cuántos hay en cada una; el resto, con `seccion` o con `detalle: "todo"`. Lo que no puede pasar: que un dato de la ficha
+// entera no se pueda pedir por su sección, o que la ficha por defecto vuelva a pesar como la entera.
+{
+  for (const [lugar, tipo, tope] of [['Andalucía', 'comunidad', 25_000], ['Zaragoza', 'provincia', 22_000], ['Zaragoza', 'municipio', 18_000], ['Villanueva de la Serena', 'municipio', 18_000]]) {
+    const corta = await llamar('consultar_territorio', { lugar, tipo });
+    const entera = await llamar('consultar_territorio', { lugar, tipo, detalle: 'todo' });
+    await caso('consultar_territorio', { lugar, tipo }, 'ok', (o, r) => {
+      const m = o.mas_datos;
+      assert.ok(m && /`seccion`/.test(m.texto) && /`detalle: "todo"`/.test(m.texto), `${lugar}: la ficha por defecto no dice cómo pedir el resto`);
+      assert.ok(r.texto.length < tope, `${lugar}: la ficha por defecto pesa ${r.texto.length} caracteres (tope ${tope})`);
+      assert.equal(m.por_seccion.reduce((a, x) => a + x.datos, 0), entera.o.datos.length, `${lugar}: las secciones no suman la ficha entera`);
+      assert.equal(m.por_seccion.reduce((a, x) => a + x.aqui, 0), o.datos.length, `${lugar}: los datos a la vista no cuadran con su recuento`);
+      assert.ok(o.datos.length < entera.o.datos.length && o.datos.every((d) => entera.o.datos.some((e) => e.indicador === d.indicador && e.texto === d.texto)), `${lugar}: un dato principal no coincide con el de la ficha entera`);
+      assert.ok(o.datos.every((d) => d.valor === undefined && !d.codigo_serie && /\)$/.test(d.texto) && d.fuente), `${lugar}: las filas principales van cortas, con el periodo en el texto y su fuente`);
+    }, false, corta);
+    assert.ok(!entera.o.mas_datos && entera.texto.length > corta.texto.length * 1.8, `${lugar}: la ficha entera no pesa más que la principal`);
+    // Cada sección da todos sus datos, con la cifra exacta y el código de la serie: ninguno se queda sin forma de pedirlo.
+    const vistos = new Set();
+    for (const sec of corta.o.mas_datos.por_seccion) {
+      await caso('consultar_territorio', { lugar, tipo, seccion: sec.seccion }, 'ok', (o) => {
+        assert.equal(o.datos.length, sec.datos, `${lugar}, ${sec.seccion}: ${o.datos.length} datos y la ficha anuncia ${sec.datos}`);
+        assert.ok(o.datos.every((d) => typeof d.valor === 'number' && d.periodo), `${lugar}, ${sec.seccion}: con sección, cada dato lleva su cifra exacta y su periodo`);
+        assert.ok(!o.mas_datos, 'con sección no hay más datos que anunciar');
+        for (const d of o.datos) vistos.add(d.indicador);
+      });
+    }
+    assert.deepEqual([...vistos].sort(), entera.o.datos.map((d) => d.indicador).sort(), `${lugar}: las secciones juntas no dan la ficha entera`);
+  }
+  // En un municipio, la sección filtra también los apartados propios, y la ficha principal da de cada uno la cifra y dice dónde está el desglose.
+  await caso('consultar_territorio', { lugar: 'Zaragoza', tipo: 'municipio' }, 'ok', (o) => {
+    assert.ok(o.empleo?.paro_registrado?.personas > 1000 && !o.empleo.paro_registrado.por_sexo && /seccion: "empleo"/.test(o.empleo.mas), `empleo resumido: ${JSON.stringify(o.empleo).slice(0, 300)}`);
+    assert.ok(o.alquiler_en_contratos?.mediana && !o.alquiler_en_contratos.distritos && /Fotocasa/.test(o.alquiler_en_contratos.que_es) && /seccion: "vivienda"/.test(o.alquiler_en_contratos.mas), 'alquiler de los contratos resumido, con la referencia de Fotocasa');
+    assert.ok(o.renta_por_barrios?.secciones_censales > 100 && !o.renta_por_barrios.distritos && o.contratos_del_ayuntamiento?.adjudicaciones > 0 && !o.contratos_del_ayuntamiento.empresas_que_mas_se_adjudican, 'renta por barrios y contratos del ayuntamiento resumidos');
+    assert.ok(o.alquiler_anunciado?.segun_fotocasa && o.zona_tensionada, 'la referencia del alquiler y la zona tensionada van siempre');
+  });
+  await caso('consultar_territorio', { lugar: 'Zaragoza', tipo: 'municipio', seccion: 'empleo' }, 'ok', (o) => {
+    assert.ok(o.datos.length >= 2 && o.datos.every((d) => ['paro-registrado', 'tasa-paro-municipios', 'afiliados-ss-ultimo-dia'].includes(d.indicador) && d.codigo_serie), `datos de empleo de Zaragoza: ${o.datos.map((d) => d.indicador)}`);
+    assert.ok(o.empleo?.paro_registrado?.por_sexo?.length === 2 && !o.alquiler_en_contratos && !o.renta_por_barrios && !o.contratos_del_ayuntamiento && !o.alquiler_anunciado && !o.zona_tensionada, 'con `seccion: "empleo"`, el desglose del paro y nada de otras secciones');
+  });
+  await caso('consultar_territorio', { lugar: 'Zaragoza', tipo: 'municipio', seccion: 'vivienda' }, 'ok', (o) => assert.ok(o.datos.some((d) => d.indicador === 'alquiler-medio') && !o.datos.some((d) => d.indicador === 'poblacion') && o.alquiler_en_contratos?.distritos?.length > 1 && o.alquiler_anunciado && !o.empleo, 'con `seccion: "vivienda"`, el alquiler por distritos y sin el empleo'));
+  await caso('consultar_territorio', { lugar: 'Getafe', seccion: 'precios' }, 'ok', (o) => assert.ok(o.datos.length === 0 && /No hay datos de «Precios» en Getafe/.test(o.sin_datos), `sección sin datos: ${JSON.stringify(o).slice(0, 200)}`), true);
+  // La ficha entera de las comunidades más grandes cabe en una respuesta (si no cupiera, se aligera sola antes de fallar).
+  for (const lugar of ['Cataluña', 'Comunidad de Madrid', 'Comunitat Valenciana']) await caso('consultar_territorio', { lugar, tipo: 'comunidad', detalle: 'todo' }, 'ok', (o) => assert.ok(o.datos.length > 200));
+}
 await caso('consultar_territorio', { lugar: 'Narnia' }, 'aviso');
 await caso('consultar_territorio', { lugar: 'Santa María' }, 'aviso');
 for (const nivel of ['comunidades', 'provincias', 'paises_ue']) await caso('comparar_territorios', { indicador: 'tasa de paro', nivel });
@@ -1085,7 +1132,7 @@ await caso('sobre_los_datos', {}, 'ok', (o) => assert.ok(o.contacto?.correo === 
 // OCU: fichas útiles aunque la reproducción de resultados siga pendiente.
 await caso('estudios_consumo', { fuente: 'ocu' }, 'ok', (o, r) => {
   assert.equal(o.oficial, false); assert.equal(o.fuente.oficial, false);
-  assert.ok(o.estudios.length > 0); assert.deepEqual(r.estructurado, o);
+  assert.ok(o.estudios.length > 0); assert.equal(r.estructurado, undefined, 'estudios_consumo manda la respuesta dos veces');
   assert.notEqual(o.licencia, 'CC BY 4.0');
 });
 for (const args of [{ fuente: 'no-existe' }, { estudio: 'no-existe' }, { edicion: 'no-existe' }, { desde: '2026', hasta: '2025' }]) await caso('estudios_consumo', args, 'aviso');

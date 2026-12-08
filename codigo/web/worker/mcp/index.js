@@ -77,7 +77,10 @@ async function imagenDe(ruta) {
   }
 }
 
-async function resultado(obj, conEsquema) {
+// La respuesta va una sola vez, como texto. La copia estructurada (`structuredContent`) repetía cada respuesta entera y, en
+// los programas que pasan las dos al modelo, ocupaba el doble. El contrato (`salida`) se sigue comprobando en cada llamada,
+// pero solo se anuncia y se copia en las herramientas con `copia` (search y fetch: OpenAI pide las dos formas).
+async function resultado(obj, conCopia) {
   const texto = JSON.stringify(obj);
   if (texto.length > MAX_TEXTO) throw new Aviso('La respuesta es demasiado extensa. Acota la consulta con fechas, sección o un límite menor.');
   const content = [{ type: 'text', text: texto }];
@@ -85,7 +88,7 @@ async function resultado(obj, conEsquema) {
     const data = await imagenDe(obj[IMAGEN]);
     if (data) content.push({ type: 'image', data, mimeType: 'image/png' });
   }
-  const r = { content, ...(conEsquema ? { structuredContent: JSON.parse(texto) } : {}), ...(obj?.[GRAFICA] ? { _meta: { 'comovaespana/grafica': obj[GRAFICA] } } : {}) };
+  const r = { content, ...(conCopia ? { structuredContent: JSON.parse(texto) } : {}), ...(obj?.[GRAFICA] ? { _meta: { 'comovaespana/grafica': obj[GRAFICA] } } : {}) };
   if (new TextEncoder().encode(JSON.stringify(r)).byteLength > MAX_RESPUESTA) throw new Aviso('La respuesta completa supera el presupuesto de tamaño. Reduce max_puntos o desactiva imagen.');
   return r;
 }
@@ -98,7 +101,7 @@ async function ejecutar(h, args, pet) {
   const ctx = { env: entorno, origen: SITE, ahora: Date.now() };
   apuntar(pet, h.nombre);
   try {
-    const obj = await h.hacer(ctx, args ?? {});
+    const obj = await h.hacer(ctx, h.publico ? { ...h.publico, ...args } : args ?? {});
     if (ctx.presupuesto) obj.consulta_externa = {
       solicitada_el: new Date(ctx.ahora).toISOString(), subconsultas: ctx.presupuesto.n, bytes_leidos: ctx.presupuesto.bytes,
       cache_max_segundos: ctx.presupuesto.ttl,
@@ -107,7 +110,7 @@ async function ejecutar(h, args, pet) {
         : 'La fuente puede responder desde caché. Se desconoce la edad de la copia. El periodo de cada cifra indica cuándo se midió.',
     };
     if (h.salida) h.salida.parse(obj);
-    return await resultado(obj, !!h.salida);
+    return await resultado(obj, !!(h.salida && h.copia));
   } catch (e) {
     if (e instanceof Aviso) return fallo({ error: e.message, ...e.extra });
     if (e instanceof CuerpoGrande) return fallo({ error: 'Los datos solicitados superan el límite de lectura. Acota la consulta con filtros o fechas.' });
@@ -185,7 +188,7 @@ function servidor(c) {
   );
   for (const h of HERRAMIENTAS) {
     const ui = CON_GRAFICA.has(h.nombre) ? { _meta: { ui: { resourceUri: APP }, 'ui/resourceUri': APP } } : {};
-    s.registerTool(h.nombre, { title: h.titulo, description: h.descripcion, inputSchema: sinCabecera(h.entrada), ...(h.salida ? { outputSchema: sinCabecera(h.salida) } : {}), annotations: { title: h.titulo, ...(h.abierta ? ABIERTA : LECTURA) }, ...ui }, (args) => ejecutar(h, args, pet));
+    s.registerTool(h.nombre, { title: h.titulo, description: h.descripcion, inputSchema: sinCabecera(h.entrada), ...(h.salida && h.copia ? { outputSchema: sinCabecera(h.salida) } : {}), annotations: { title: h.titulo, ...(h.abierta ? ABIERTA : LECTURA) }, ...ui }, (args) => ejecutar(h, args, pet));
   }
   for (const g of GUIONES) {
     if (g.entrada) s.registerPrompt(g.nombre, { title: g.titulo, description: g.descripcion, argsSchema: g.entrada }, (args) => g.hacer(args ?? {}));
