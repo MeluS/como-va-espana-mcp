@@ -190,6 +190,22 @@ try {
     assert.equal((await llamar({ cifras: [{ cita: 'El paro está en el 55 %', dato: 'paro', valor: 55, unidad: '%' }] })).cifras[0].veredicto, 'no_coincide');
     assert.equal((await llamar({ cifras: [{ cita: 'La inflación subyacente fue del 19 %', dato: 'inflación', valor: 19, unidad: '%' }] })).cifras[0].veredicto, 'no_comparable');
     assert.equal((await una({ dato: 'tasa-paro', valor: 2.4, unidad: 'millones de personas' })).veredicto, 'no_comparable');
+    // Una variación anual que sale cada mes o cada trimestre (el PIB, la inflación): si la frase da el cambio sobre el
+    // periodo anterior, o habla de un cambio sin decir que es en un año, no hay «no coincide».
+    const plazo = async (cita, mas) => (await llamar({ cifras: [{ cita, valor: 19.9, unidad: '%', ...mas }] })).cifras[0];
+    const trimestral = await plazo('El PIB creció un 19,9 % en el tercer trimestre', { dato: 'PIB', tipo: 'variacion', sentido: 'sube', desde: 'trimestre anterior' });
+    assert.equal(trimestral.veredicto, 'no_comparable');
+    assert.match(trimestral.explicacion, /trimestre anterior/);
+    assert.equal((await plazo('El PIB creció un 19,9 % en el tercer trimestre', { dato: 'crecimiento del PIB' })).veredicto, 'no_comparable');
+    assert.equal((await plazo('Los precios subieron un 19,9 % en noviembre', { dato: 'IPC', tipo: 'variacion', sentido: 'sube' })).veredicto, 'no_comparable');
+    assert.equal((await plazo('La inflación mensual fue del 19,9 %', { dato: 'inflación' })).veredicto, 'no_comparable');
+    // Con «interanual», con la tasa dicha como nivel o con «sube al», sí es la misma medida.
+    assert.equal((await plazo('El PIB creció un 19,9 % interanual', { dato: 'PIB', tipo: 'variacion', sentido: 'sube' })).veredicto, 'no_coincide');
+    assert.equal((await plazo('La inflación está en el 19,9 %', { dato: 'inflación' })).veredicto, 'no_coincide');
+    assert.equal((await plazo('La inflación subió al 19,9 % en noviembre', { dato: 'inflación' })).veredicto, 'no_coincide');
+    assert.equal((await plazo('La inflación subyacente fue del 19,9 %', { dato: 'inflación subyacente' })).veredicto, 'no_coincide');
+    // Una serie de niveles (el paro registrado) sí da el cambio sobre el mes anterior.
+    assert.equal((await plazo('El paro bajó un 19,9 % en un mes', { dato: 'paro registrado', tipo: 'variacion', sentido: 'baja', desde: 'mes anterior' })).veredicto, 'no_coincide');
     const epa = await una({ dato: 'parados', valor: 3, unidad: 'millones', fuente_citada: 'EPA' });
     assert.equal(epa.veredicto, 'no_comparable');
     // Una cifra a años luz de la serie mide otra cosa.

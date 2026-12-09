@@ -316,6 +316,32 @@ function quizas(x, c) {
   return COINCIDE.has(r.veredicto);
 }
 
+// Una serie que ya es una variación anual y sale cada mes o cada trimestre (la inflación, el crecimiento del PIB): los textos
+// dan también el cambio sobre el mes o el trimestre anterior («el PIB creció un 0,6 %»), que aquí no se publica. Si la frase
+// habla de un cambio y no dice que sea en un año, no es seguro que se pueda comparar con la serie.
+const PLAZO_CORTO = /intermensual|intertrimestral|\bmensual|\btrimestral|(mes|trimestre) (anterior|pasado|previo)|en un (mes|trimestre)\b/;
+const PLAZO_ANUAL = /interanual|\banual|en un ano|ultimo ano|hace un ano|ano anterior|12 meses|doce meses|mismo (mes|trimestre|periodo)/;
+const VERBO_DE_CAMBIO = /\b(crec(e|en|io|ieron|ia|imiento)|sub(e|en|io|ieron|ia|ida|ir|iendo)|baj(a|an|o|aron|aba|ada|ar|ando)|aument(a|an|o|aron|aba|ar|ando)|cay(o|eron)|caen?|caida|descen(dio|dieron|so|der)|descien(de|den)|repunt(a|an|o|aron|e)|avan(za|zan|zo|zaron|ce)|retroced(e|en|io|ieron)|increment(a|an|o|aron)|alza|encarec[a-z]+|abarat[a-z]+)\b/;
+function plazoTexto(x, c, r, plazo) {
+  const u = x.f === 'mensual' ? 'mes' : 'trimestre';
+  const L = r.ultimo ?? r.punto;
+  const dato = L ? ` El último dato publicado es ${conPeriodo(x, L)}.` : '';
+  const suyo = cifraDe({ ...c, valor: Math.abs(c.valor) });
+  return plazo === 'corto'
+    ? `«${x.n}» mide el cambio sobre el mismo ${u} de un año antes, y el texto da el cambio sobre el ${u} anterior (${suyo}), que aquí no se publica: no se pueden comparar.${dato}`
+    : `«${x.n}» mide el cambio sobre el mismo ${u} de un año antes.${dato} El texto dice ${suyo} y no dice respecto a cuándo: si habla del cambio sobre el ${u} anterior, no se puede comparar con este dato. Si el texto dice «interanual» o «en un año», pásalo en \`desde\`.`;
+}
+/** `corto`: la frase da el cambio sobre el periodo anterior. `sin_decir`: habla de un cambio y no dice respecto a cuándo. */
+function plazoDudoso(x, c) {
+  if (x.k !== 'v' || (x.f !== 'mensual' && x.f !== 'trimestral')) return null;
+  const frase = norm(`${c.cita ?? ''} ${c.dato ?? ''}`);
+  if (c.respecto === 'periodo_anterior' || PLAZO_CORTO.test(frase)) return 'corto';
+  if (c.respecto === 'un_anio' || PLAZO_ANUAL.test(frase)) return null;
+  // «Sube al 3 %» o «baja hasta el 3 %» dicen dónde queda la tasa, no cuánto cambia.
+  if (/\b(al|hasta el|hasta un|a un)\s+-?\d/.test(frase)) return null;
+  return c.tipo === 'variacion' || c.sentido || VERBO_DE_CAMBIO.test(norm(c.cita ?? '')) ? 'sin_decir' : null;
+}
+
 /** Coteja la cifra con una serie en una lectura de lugar. Devuelve null si la serie no tiene datos ahí. */
 async function cotejar(ctx, x, c, donde, historia) {
   const serie = await serieDe(ctx, x, donde, c.dia, historia);
@@ -476,6 +502,7 @@ async function comprobarUna(ctx, ix, c, n) {
   let veredicto = r.veredicto;
   const otras = [];
   const matiz = s.hermanas?.length ? matizDeOtra(c, x, s.hermanas) : null;
+  const plazo = plazoDudoso(x, c);
 
   // 4. Si no coincide, puede que el texto hable de otra serie con un nombre parecido. Un «no coincide» exige que no.
   const flojo = veredicto === 'no_coincide' || veredicto === 'coincide_otro_periodo' || (veredicto === 'coincide_dato_superado' && r.vigente_entonces === false)
@@ -509,6 +536,9 @@ async function comprobarUna(ctx, ix, c, n) {
     if (otras.length) {
       veredicto = 'no_comparable';
       explicacion = `${explicacion} Pero la cifra del texto sí es la de ${otras.map((o) => `«${o.nombre}»${o.lugar ? ` en ${o.lugar}` : ''}: ${o.dato}`).join('; y la de ')}. Si el texto habla de ese dato, vuelve a llamar con su identificador en \`dato\`.`;
+    } else if (eraNoCoincide && plazo) {
+      veredicto = 'no_comparable';
+      explicacion = plazoTexto(x, c, r, plazo);
     } else if (eraNoCoincide && matiz) {
       veredicto = 'no_comparable';
       explicacion = `${explicacion} No es seguro que el texto hable de esta serie: la frase dice «${matiz.palabra}», que es propio de «${matiz.serie.n}». Si habla de ese dato, pasa su identificador («${matiz.serie.id}») en \`dato\`.`;
@@ -531,6 +561,11 @@ async function comprobarUna(ctx, ix, c, n) {
     otras.length = 0;
     otras.push(...iguales);
     if (otras.length) avisos.push(`La cifra también es la de ${otras.map((o) => `«${o.nombre}»: ${o.dato}`).join('; ')}.`);
+  }
+  if (plazo === 'corto' && veredicto !== 'no_comparable' && veredicto !== 'sin_dato') {
+    veredicto = 'no_comparable';
+    explicacion = plazoTexto(x, c, r, plazo);
+    otras.length = 0;
   }
   for (const o of otras) delete o.alias;
   if (COINCIDE.has(veredicto) && !lugarCierto && lugares.lista.length > 1) avisos.push(`«${c.lugar}» se ha entendido como ${d.nivel === 'muni' ? lugarTexto(d) : `${d.nombre} (${tipoDe(d)})`}.`);
