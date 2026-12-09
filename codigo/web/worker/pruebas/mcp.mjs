@@ -836,6 +836,31 @@ await caso('ultimos_datos', { territorio: 'Villainventada de Arriba' }, 'aviso')
   assert.deepEqual(UNIPROVINCIALES, unas, 'UNIPROVINCIALES de mcp/herramientas.js no coincide con CCAA_PROV');
 }
 
+// ---------- Comprobar las cifras de un texto ----------
+// El detalle (cada indicador con su dato y las frases reales) está en cotejo.mjs; aquí, que la herramienta responde por el protocolo.
+{
+  const paro = (await llamar('consultar_indicador', { indicador: 'tasa-paro' })).o.ultimo_dato;
+  await caso('comprobar_cifras', { cifras: [
+    { cita: `El paro está en el ${paro.valor} %`, dato: 'tasa de paro', valor: String(paro.valor), unidad: '%' },
+    { cita: `El paro fue del ${paro.valor + 5} %`, dato: 'tasa-paro', valor: Number((paro.valor + 5).toFixed(2)), unidad: '%', periodo: paro.periodo },
+    { cita: 'El paro baja gracias a la reforma laboral', dato: 'paro', tipo: 'otra' },
+    { cita: 'Este año se han visto 300 ovnis', dato: 'avistamientos de ovnis', valor: 300, unidad: 'avistamientos' },
+    { cita: 'El paro de Getafe es del 30 %', dato: 'tasa-paro', valor: 30, unidad: '%', lugar: 'Getafe' },
+  ] }, 'ok', (o) => {
+    assert.deepEqual(o.cifras.map((c) => c.veredicto), ['coincide', 'no_coincide', 'no_comprobable', 'sin_dato', 'sin_dato'], JSON.stringify(o.cifras.map((c) => [c.veredicto, c.explicacion])).slice(0, 600));
+    assert.deepEqual(o.recuento, { coincide: 1, no_coincide: 1, sin_dato: 2, no_comprobable: 1 });
+    const [bien, mal] = o.cifras;
+    assert.ok(bien.nuestro_dato.periodo === paro.periodo && bien.explicacion.includes(bien.nuestro_dato.periodo_texto) && bien.fuente?.nombre && bien.como_citar && bien.enlace.endsWith('/indicador/tasa-paro/'), `la que coincide: ${JSON.stringify(bien).slice(0, 400)}`);
+    assert.ok(mal.dato.que_mide && mal.avisos?.some((a) => a.includes('que_mide')), `la que no coincide: ${JSON.stringify(mal).slice(0, 400)}`);
+    assert.ok(o.cifras.every((c) => !/verdader|fals|mentira|bulo/i.test(`${c.veredicto} ${c.veredicto_texto} ${c.explicacion}`)), 'el veredicto es sobre la cifra: ni «verdadero» ni «falso»');
+    assert.ok(o.como_presentarlo && o.datos_actualizados, 'sin cómo presentarlo o sin la fecha de los datos');
+  });
+  await caso('comprobar_cifras', { cifras: [{ cita: 'El paro es del 10 %', dato: 'paro', valor: 10, unidad: '%' }], fecha_del_texto: '2031-01-01' }, 'aviso');
+  const t = lista.find((x) => x.name === 'comprobar_cifras');
+  assert.ok(t?.inputSchema.properties.cifras.items.properties.valor && !t.outputSchema, 'comprobar_cifras: esquema de entrada sin las cifras, o anuncia salida');
+  assert.ok((await rpc('prompts/list')).result.prompts.some((g) => g.name === 'comprobar_un_texto'), 'falta el guion comprobar_un_texto');
+}
+
 // ---------- Política ----------
 await caso('gobierno', { ver: 'actual' }, 'ok', (o) => {
   const miembros = [o.presidente, ...o.vicepresidentes_y_ministros];

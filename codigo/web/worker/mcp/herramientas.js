@@ -259,11 +259,14 @@ function buscar(ix, consulta) {
   const lista = [];
   const add = (x) => { if (x && !vistos.has(x.id)) { vistos.add(x.id); lista.push(x); } };
   for (const id of p.ids) add(ix.porId.get(id));
+  const alias = lista.length;
   porNombre.forEach(add);
+  // Hasta aquí, los que la frase nombra (por alias o por su nombre); los demás solo la traen en su descripción.
+  const claros = lista.length;
   porTexto.forEach(add);
   // Si ninguna ficha tiene todas las palabras, las que tienen más.
   if (!lista.length) parcial.sort((a, b) => b[0] - a[0]).forEach(([, x]) => add(x));
-  return { lista, paginas: p.links.map((l) => ({ titulo: l.t, enlace: abs(l.u) })), exacto: p.ids.length > 0 || porNombre.length > 0 };
+  return { lista, paginas: p.links.map((l) => ({ titulo: l.t, enlace: abs(l.u) })), exacto: p.ids.length > 0 || porNombre.length > 0, alias, claros, nombrados: new Set(porNombre) };
 }
 
 /** Un indicador en una línea: su último dato y el cambio en un año. */
@@ -1652,4 +1655,4 @@ export const INDICADORES = [
   },
 ];
 
-export { buscar, indicadorDe, enCorto, datoCorto, lugaresDe, tipoDe, cabeceraLugar, otrosLugares, consultarIndicador, consultarTerritorio, compararPresidentes, balancePresidente };
+export { buscar, indicadorDe, enCorto, datoCorto, lugaresDe, tipoDe, cabeceraLugar, otrosLugares, consultarIndicador, consultarTerritorio, compararPresidentes, balancePresidente, dato, periodo, variacionAnual, fuenteDe, fuenteCita, nivelesDe };

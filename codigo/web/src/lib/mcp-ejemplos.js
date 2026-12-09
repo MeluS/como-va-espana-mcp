@@ -6,6 +6,7 @@ export const EJEMPLOS = {
   consultar_indicador: {"indicador": "tasa-paro"},
   consultar_territorio: {"lugar": "Sevilla"},
   comparar_territorios: {"indicador": "tasa-paro", "nivel": "provincias"},
+  comprobar_cifras: {"cifras": [{"cita": "El paro ha bajado hasta el 10,2 %", "dato": "tasa de paro", "valor": 10.2, "unidad": "%"}, {"cita": "En Andalucía ronda el 15 %", "dato": "tasa de paro", "valor": 15, "unidad": "%", "lugar": "Andalucía", "matiz": "aproximada"}], "fecha_del_texto": "2026-12-01"},
   comparar_presidentes: {"indicador": "deuda-pib"},
   balance_presidente: {"presidente": "sanchez"},
   proximas_publicaciones: {"dias": 7},

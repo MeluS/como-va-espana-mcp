@@ -14,6 +14,9 @@ export function gruposMcp(indicadores: number): [string, [string, string][]][] {
     ['ultimos_datos', 'Lo que se ha publicado en los últimos días, con el dato nuevo. Con `territorio`, los datos nuevos de un municipio, provincia o comunidad, como el botón «Avísame de este lugar» de su ficha.'],
     ['informes_de_organismos', 'Cuándo publican sus informes el Banco de España, el BCE, la OCDE, el FMI o la Comisión, los últimos que han salido y el artículo que explica cada uno, con su PDF original y los datos oficiales al lado. El del último día sale también en `resumen_de_espana`, como en la portada.'],
   ]],
+  ['Comprobar un texto', [
+    ['comprobar_cifras', 'Coteja las cifras de un artículo, un discurso o un informe con las series oficiales. El asistente lee el texto y saca las cifras, una por afirmación y con su cita literal; el servidor las compara sin IA y da un veredicto por cifra, siempre con el periodo y la fuente del dato: coincide, coincide con un dato ya superado, coincide con otro periodo, coincide con una cifra que la fuente revisó después, no coincide, no comparable, sin dato o no comprobable. El veredicto es sobre la cifra, no sobre quien la dice: no hay «verdadero» ni «falso», ni nota global.'],
+  ]],
   ['Presidentes del Gobierno', [
     ['comparar_presidentes', 'Cómo se movió un indicador con cada presidente, con las mismas reglas para todos.'],
     ['balance_presidente', 'El balance de un mandato: cómo estaba cada indicador al empezar y al acabar.'],

@@ -1,0 +1,222 @@
+// Batería de `comprobar_cifras` (worker/mcp/cotejo.js): el Worker en memoria contra web/dist, sin red.
+//
+//   node web/worker/pruebas/cotejo.mjs            (necesita web/dist compilada)
+//   node web/worker/pruebas/cotejo.mjs --ver      enseña el veredicto de cada frase
+//
+// Qué vigila (regla del proyecto: «no coincide» exige certeza):
+//  1. Cada indicador, cotejado con su propio último dato, coincide: tal cual, redondeado y por su nombre.
+//  2. Ninguna de las frases reales de cotejo-frases.mjs, que eran ciertas, sale como «no coincide».
+//  3. Con la cifra cambiada y la serie bien nombrada, sí lo dice: la herramienta no se calla por sistema.
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import os from 'node:os';
+import { pathToFileURL } from 'node:url';
+import { build } from 'esbuild';
+import { FRASES, CAMBIADAS } from './cotejo-frases.mjs';
+
+const raiz = new URL('../../../', import.meta.url).pathname;
+const ver = process.argv.includes('--ver');
+const temporal = await fs.mkdtemp(path.join(os.tmpdir(), 'cotejo-'));
+const salida = path.join(temporal, 'cotejo.mjs');
+await build({ entryPoints: [path.join(raiz, 'web/worker/mcp/cotejo.js')], bundle: true, format: 'esm', platform: 'neutral', conditions: ['workerd', 'import', 'default'], outfile: salida, logLevel: 'silent' });
+const { COTEJO, MAX_CIFRAS } = await import(pathToFileURL(salida));
+const dist = path.join(raiz, 'web/dist');
+const ASSETS = { async fetch(r) {
+  const ruta = decodeURIComponent(new URL(r.url).pathname);
+  try { return new Response(await fs.readFile(path.join(dist, ruta)), { headers: { 'content-type': ruta.endsWith('.json') ? 'application/json' : 'text/plain' } }); }
+  catch { return new Response('', { status: 404 }); }
+} };
+const herramienta = COTEJO[0];
+const AHORA = Date.now();
+/** Una llamada, como la haría un asistente: el esquema valida los argumentos y la respuesta tiene que ser JSON limpio. */
+async function llamar(args) {
+  const ctx = { env: { ASSETS }, origen: 'https://comovaespana.es', ahora: AHORA };
+  const r = await herramienta.hacer(ctx, herramienta.entrada.parse(args));
+  const texto = JSON.stringify(r);
+  assert.ok(!/undefined|\[object Object\]|NaN/.test(texto), `texto roto: ${texto.match(/.{0,80}(undefined|\[object Object\]|NaN).{0,40}/)?.[0]}`);
+  return r;
+}
+const una = async (cifra, fecha) => (await llamar({ cifras: [{ cita: 'prueba', ...cifra }], ...(fecha ? { fecha_del_texto: fecha } : {}) })).cifras[0];
+
+const fallos = [];
+let hechas = 0;
+const anota = (nombre, mensaje) => fallos.push(`${nombre}: ${mensaje}`);
+const BIEN = new Set(['coincide', 'coincide_dato_superado', 'coincide_cifra_revisada']);
+
+try {
+  // ---------- 1. Cada indicador, con su propio dato ----------
+  const indice = JSON.parse(await fs.readFile(path.join(dist, 'mcp-datos/indice.json'), 'utf8'));
+  const redondo = (v, d) => Number(v.toFixed(Math.max(0, d)));
+  let propios = 0;
+  let firmes = 0;
+  let cambiadas = 0;
+  for (const x of indice.ind) {
+    const [t, v] = x.last;
+    const d = x.d ?? 1;
+    // Tal cual se publica, nombrado por su identificador y sin decir el periodo.
+    const exacto = await una({ dato: x.id, valor: redondo(v, d), unidad: x.u });
+    hechas++;
+    if (exacto.veredicto !== 'coincide') anota(x.id, `su último dato (${redondo(v, d)} ${x.u}) sale «${exacto.veredicto}»: ${exacto.explicacion}`);
+    else propios++;
+    if (exacto.veredicto === 'coincide') {
+      assert.equal(exacto.nuestro_dato.periodo, t, `${x.id}: periodo`);
+      assert.ok(exacto.explicacion.includes(exacto.nuestro_dato.periodo_texto), `${x.id}: la explicación no lleva el periodo`);
+      assert.ok(exacto.fuente?.nombre && exacto.enlace?.startsWith('https://comovaespana.es/') && exacto.como_citar, `${x.id}: sin fuente, enlace o cita`);
+    }
+    // Con el periodo dicho y un decimal menos, como lo daría un texto.
+    if (d >= 1) {
+      const r = await una({ dato: x.id, valor: redondo(v, d - 1), unidad: x.u, periodo: t });
+      hechas++;
+      if (r.veredicto !== 'coincide') anota(x.id, `redondeado a ${d - 1} decimales (${redondo(v, d - 1)}) sale «${r.veredicto}»: ${r.explicacion}`);
+    }
+    // Por su nombre: puede no ser seguro que sea esta serie, pero nunca «no coincide» ni «sin dato».
+    const nombre = await una({ dato: x.n, valor: redondo(v, d), unidad: x.u });
+    hechas++;
+    if (!BIEN.has(nombre.veredicto) && nombre.veredicto !== 'no_comparable') anota(x.id, `por su nombre («${x.n}») sale «${nombre.veredicto}»: ${nombre.explicacion}`);
+    // El de un año antes, sin periodo: es un dato que ya fue.
+    if (x.prev && x.prev[1] !== v) {
+      const r = await una({ dato: x.id, valor: redondo(x.prev[1], d), unidad: x.u });
+      hechas++;
+      if (r.veredicto === 'no_coincide' || r.veredicto === 'sin_dato') anota(x.id, `el dato de un año antes (${x.prev[0]}) sale «${r.veredicto}»: ${r.explicacion}`);
+    }
+    // Una cifra claramente distinta, con el periodo dicho: tiene que decir que no coincide (o que mide otra cosa).
+    if (Math.abs(v) > 0) {
+      // Alejándose del cero, y sin que el número pierda los decimales al escribirse (1,00 sería «1», un redondeo amplio).
+      let otra = redondo(v * 1.37 + Math.sign(v) * 10 ** -d, d);
+      if (d > 0 && Number.isInteger(otra)) otra = redondo(otra + Math.sign(v) * 10 ** -d, d);
+      const r = await una({ dato: x.id, valor: otra, unidad: x.u, periodo: t });
+      hechas++;
+      cambiadas++;
+      if (r.veredicto === 'no_coincide') firmes++;
+      else if (BIEN.has(r.veredicto)) anota(x.id, `una cifra un 37 % distinta (${otra}) sale «${r.veredicto}»: ${r.explicacion}`);
+    }
+  }
+  if (firmes < cambiadas * 0.9) anota('cifras cambiadas', `solo ${firmes} de ${cambiadas} salen como «no coincide»`);
+
+  // ---------- 2. El mismo dato en un lugar ----------
+  let lugares = 0;
+  for (const x of indice.ind.filter((i) => i.lv & 1)) {
+    const d = JSON.parse(await fs.readFile(path.join(dist, `datos/${x.id}.ccaa.json`), 'utf8'));
+    for (const codigo of ['01', '16']) {
+      const reg = d.regions.find((g) => g.code === codigo);
+      const p = reg?.points?.at(-1);
+      if (!p) continue;
+      const r = await una({ dato: x.id, valor: redondo(p.v, x.d ?? 1), unidad: x.u, lugar: reg.name, tipo_lugar: 'comunidad' });
+      hechas++;
+      lugares++;
+      if (r.veredicto !== 'coincide') anota(x.id, `el dato de ${reg.name} sale «${r.veredicto}»: ${r.explicacion}`);
+      else assert.ok(r.enlace.includes('/territorio/') || r.enlace.includes('comovaespana.es/'), `${x.id}: enlace del lugar`);
+    }
+  }
+
+  // ---------- 3. Frases reales ----------
+  const cuenta = {};
+  let falsos = 0;
+  for (const [fecha, cita, cifra, espera] of FRASES) {
+    const r = (await llamar({ cifras: [{ cita, ...cifra }], fecha_del_texto: fecha })).cifras[0];
+    hechas++;
+    cuenta[r.veredicto] = (cuenta[r.veredicto] ?? 0) + 1;
+    if (ver) console.log(`[${r.veredicto}] ${cita}\n    ${r.explicacion}${r.avisos ? `\n    avisos: ${r.avisos.join(' | ')}` : ''}`);
+    assert.equal(r.cita, cita);
+    if (r.veredicto === 'no_coincide') { falsos++; anota('FALSO «no coincide»', `${cita}\n    ${r.explicacion}`); continue; }
+    const admitidos = espera === 'cierta' ? [...BIEN] : espera;
+    if (!admitidos.includes(r.veredicto)) anota('frase', `${cita}\n    se esperaba ${admitidos.join(' o ')} y sale «${r.veredicto}»: ${r.explicacion}`);
+  }
+  assert.ok(FRASES.length >= 100, `solo hay ${FRASES.length} frases reales`);
+
+  // ---------- 4. Con la cifra cambiada ----------
+  for (const [fecha, cita, cifra] of CAMBIADAS) {
+    const r = (await llamar({ cifras: [{ cita, ...cifra }], fecha_del_texto: fecha })).cifras[0];
+    hechas++;
+    if (ver) console.log(`[${r.veredicto}] (cambiada) ${cita}\n    ${r.explicacion}`);
+    if (r.veredicto !== 'no_coincide') anota('cifra cambiada', `${cita}\n    sale «${r.veredicto}»: ${r.explicacion}`);
+    else {
+      assert.ok(r.dato.que_mide?.length > 20, 'un «no coincide» dice qué mide la serie');
+      assert.ok(r.avisos?.some((a) => a.includes('que_mide')), 'un «no coincide» pide comprobar que el texto habla de lo mismo');
+    }
+  }
+
+  // ---------- 5. La respuesta entera ----------
+  const caso = async (nombre, fn) => { try { await fn(); hechas++; } catch (e) { anota(nombre, e.message.split('\n')[0]); } };
+  await caso('forma de la respuesta', async () => {
+    const r = await llamar({ fecha_del_texto: '2026-12-07', cifras: [
+      { cita: 'El paro está en el 10,2 %', dato: 'paro', valor: 10.2, unidad: '%' },
+      { cita: 'El paro baja por la reforma laboral', dato: 'paro', tipo: 'otra' },
+      { cita: 'Hay 300 librerías independientes', dato: 'librerías independientes', valor: 300 },
+    ] });
+    assert.deepEqual(r.cifras.map((f) => f.veredicto), ['coincide', 'no_comprobable', 'sin_dato']);
+    assert.deepEqual(r.cifras.map((f) => f.n), [1, 2, 3]);
+    assert.deepEqual(r.recuento, { coincide: 1, sin_dato: 1, no_comprobable: 1 });
+    assert.equal(r.fecha_del_texto, '2026-12-07');
+    assert.ok(r.cifras[0].en_un_anio, 'un «coincide» lleva el cambio en un año');
+    assert.ok(r.cifras[0].fuente.codigo_serie?.length, 'lleva el código de la serie de origen');
+    assert.ok(r.cifras[1].dato_relacionado?.ultimo_dato.includes('('), 'el dato relacionado lleva su periodo');
+    // Ni nota global, ni «verdadero» o «falso», ni nada sobre quien lo dice.
+    const texto = JSON.stringify(r);
+    assert.ok(!/"(nota|puntuacion|calificacion|autor|partido|medio)"/.test(texto));
+    assert.ok(!/"veredicto(_texto)?":"(verdadero|falso)/i.test(texto));
+    assert.ok(r.como_presentarlo.includes('verdadero'));
+  });
+  await caso('la fecha del texto', async () => {
+    // En marzo de 2026 el último dato era el del cuarto trimestre de 2025.
+    const r = await una({ dato: 'tasa-paro', valor: 9.93, unidad: '%' }, '2026-03-15');
+    assert.equal(r.veredicto, 'coincide_dato_superado');
+    assert.equal(r.nuestro_dato.periodo, '2025-Q4');
+    assert.ok(r.ultimo_dato.periodo > '2025-Q4', 'da también el último');
+    await assert.rejects(() => llamar({ cifras: [{ cita: 'x', dato: 'paro', valor: 1 }], fecha_del_texto: '2031-01-01' }), /futura/);
+    await assert.rejects(() => llamar({ cifras: [{ cita: 'x', dato: 'paro', valor: 1 }], fecha_del_texto: 'ayer' }), /AAAA-MM-DD/);
+  });
+  await caso('lugares', async () => {
+    // Un nombre que vale para varios lugares no da «no coincide» sin decir cuál.
+    const dudoso = await una({ dato: 'tasa-paro', valor: 30, unidad: '%', lugar: 'Valencia' });
+    assert.equal(dudoso.veredicto, 'no_comparable');
+    assert.match(dudoso.explicacion, /tipo_lugar/);
+    assert.equal((await una({ dato: 'tasa-paro', valor: 30, unidad: '%', lugar: 'Valencia', tipo_lugar: 'provincia' })).veredicto, 'no_coincide');
+    // No se da el dato de la provincia por el del municipio.
+    const muni = await una({ dato: 'tasa-paro', valor: 30, unidad: '%', lugar: 'Getafe' });
+    assert.equal(muni.veredicto, 'sin_dato');
+    assert.match(muni.explicacion, /No se sustituye/);
+    assert.equal((await una({ dato: 'paro', valor: 7, unidad: '%', lugar: 'Francia' })).veredicto, 'sin_dato');
+  });
+  await caso('otra serie, otra unidad, otra fuente', async () => {
+    const juvenil = await una({ dato: 'paro', valor: 23.33, unidad: '%' });
+    assert.equal(juvenil.veredicto, 'no_comparable');
+    assert.equal(juvenil.otras_series[0].id, 'tasa-paro-juvenil');
+    assert.equal((await una({ dato: 'tasa-paro', valor: 2.4, unidad: 'millones de personas' })).veredicto, 'no_comparable');
+    const epa = await una({ dato: 'parados', valor: 3, unidad: 'millones', fuente_citada: 'EPA' });
+    assert.equal(epa.veredicto, 'no_comparable');
+    // Una cifra a años luz de la serie mide otra cosa.
+    assert.equal((await una({ dato: 'turistas-internacionales', valor: 97, unidad: 'millones' })).veredicto, 'no_comparable');
+    // Un año frente a una serie mensual: puede ser el total.
+    assert.equal((await una({ dato: 'turistas-internacionales', valor: 13, unidad: 'millones', periodo: '2025' })).veredicto, 'no_comparable');
+  });
+  await caso('el déficit en positivo', async () => {
+    const d = indice.ind.find((x) => x.id === 'deficit-pib');
+    const r = await una({ dato: 'déficit público', valor: Math.abs(d.last[1]), unidad: '% del PIB', periodo: d.last[0] });
+    assert.equal(r.veredicto, 'coincide');
+    assert.ok(r.avisos.some((a) => a.includes('saldo')));
+  });
+  await caso('periodos escritos a mano', async () => {
+    for (const p of ['2026-T3', '2026-Q3', 'tercer trimestre de 2026', '3T 2026', 'T3 2026']) assert.equal((await una({ dato: 'tasa-paro', valor: 10.18, unidad: '%', periodo: p })).nuestro_dato.periodo, '2026-Q3', p);
+    const raro = await una({ dato: 'tasa-paro', valor: 10.18, unidad: '%', periodo: 'el otoño pasado' });
+    assert.equal(raro.veredicto, 'no_comparable');
+    assert.match(raro.explicacion, /periodo/);
+  });
+  await caso('veinte cifras caben en una respuesta', async () => {
+    const muchas = indice.ind.filter((x) => x.lv & 1).slice(0, MAX_CIFRAS).map((x) => ({ cita: `«${x.n}» en Andalucía es de ${x.last[1]} ${x.u}, según el texto que se comprueba, con una frase larga para medir el tamaño`, dato: x.id, valor: 1, unidad: x.u, lugar: 'Andalucía' }));
+    const r = await llamar({ cifras: muchas, fecha_del_texto: '2026-12-01' });
+    assert.equal(r.cifras.length + (r.sin_comprobar?.cifras.length ?? 0), MAX_CIFRAS);
+    assert.ok(JSON.stringify(r).length < 60_000, `la respuesta pesa ${JSON.stringify(r).length}`);
+    assert.throws(() => herramienta.entrada.parse({ cifras: [...muchas, muchas[0]] }), 'más de veinte se rechazan');
+  });
+
+  console.log(`comprobar_cifras: ${hechas} cotejos. Indicadores con su propio dato: ${propios} de ${indice.ind.length}; en dos comunidades: ${lugares}; cifras cambiadas que salen «no coincide»: ${firmes} de ${cambiadas}.`);
+  console.log(`Frases reales: ${FRASES.length} (${Object.entries(cuenta).map(([v, n]) => `${v} ${n}`).join(', ')}). Falsos «no coincide»: ${falsos}.`);
+} finally {
+  await fs.rm(temporal, { recursive: true, force: true });
+}
+if (fallos.length) {
+  console.error(`\n${fallos.length} fallos:\n- ${fallos.slice(0, 60).join('\n- ')}${fallos.length > 60 ? `\n… y ${fallos.length - 60} más` : ''}`);
+  process.exit(1);
+}
