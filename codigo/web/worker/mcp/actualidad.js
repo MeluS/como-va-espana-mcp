@@ -18,6 +18,7 @@ import { Aviso, VIA, n, pct, eur, fechaLarga, fechaHora, slug, sinVacios, termin
 import { datoCorto, buscar } from './herramientas.js';
 import { SALIDA_RESUMEN } from './contratos.js';
 import { aportacionesDelMes } from '../apoyo.js';
+import { estadoStripe } from '../apoyo-stripe.js';
 import { sueldoNeto, puestoSalario, frasePuesto, COTIZACION } from '../../src/lib/nomina.ts';
 import { portadaVigente } from './titulares-portada.js';
 
@@ -1315,6 +1316,8 @@ async function sobre(ctx, args) {
       aportado_este_mes: await aportadoEsteMes(ctx),
       excedente: EXCEDENTE,
       aportar: SUPPORT_URL,
+      // Con Stripe encendido de verdad (no en pruebas), /apoya/ cobra con tarjeta cada mes o una vez.
+      aportar_con_tarjeta: estadoStripe(ctx.env ?? {}) === 'real' ? { donde: `${SITE}/apoya/#apoyar`, como: 'Cada mes o una sola vez, desde 3 €, con tarjeta en Stripe. Las cuotas se cancelan cuando se quiera.' } : null,
       enlace: `${SITE}/apoya/`,
     }),
     contacto: {
