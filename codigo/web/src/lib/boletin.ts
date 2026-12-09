@@ -12,7 +12,7 @@ import { datoPublicado, loadCalendario, loadRecogidas } from './calendario';
 import { loadHistorial } from './historial';
 import { TEMPLATES, headlineParts, type PortadaHeadline } from './titular';
 // Las piezas del correo las comparten el boletín, los avisos y las confirmaciones.
-import { MAIL, F, SERIF, chip, recordTag, tone as tonePiece, kicker, h2Fila, cifraGrande, boton, esqueleto } from '../../worker/plantilla-correo.js';
+import { MAIL, F, SERIF, chip, recordTag, tone as tonePiece, kicker, h2Fila, cifraGrande, boton, esqueleto, reenvio, reenvioTexto } from '../../worker/plantilla-correo.js';
 
 export const SITE = 'https://comovaespana.es';
 const MAX_DATOS = 10;
@@ -424,7 +424,8 @@ ${kicker('Calendario')}
   const filas = `${TUYO}
 ${lead ? '' : `<tr><td class="d-ink" style="${SERIF};font-size:28px;line-height:1.2;font-weight:600;color:${MAIL.ink};padding-top:24px">Datos oficiales, con su fuente y periodo</td></tr>`}
 ${parts.join('\n')}
-<tr><td style="padding:28px 0 0">${boton(`${SITE}/`, 'Ver todos los datos en la web')}</td></tr>`;
+<tr><td style="padding:28px 0 0">${boton(`${SITE}/`, 'Ver todos los datos en la web')}</td></tr>
+<tr><td>${reenvio(SITE, 'boletin')}</td></tr>`;
   return esqueleto({
     asunto: issueSubject(n), vista: n.preheader, titulo: 'La semana en datos', linea: n.range, filas,
     pie: `${PIE_BOLETIN}<br><br>${pie('{{BAJA}}', 'Darme de baja', true)} · ${pie(abs('/avisos/'), 'Avisos de datos')} · ${pie(abs('/boletin/correo.html'), 'Verlo en la web')} · ${pie(abs('/boletin/numeros/'), 'Números anteriores')} · ${pie(abs('/metodologia/'), 'Cómo se hace')} · ${pie(abs('/erratas/'), 'Fe de erratas')} · ${pie(abs('/privacidad/#boletin'), 'Privacidad')} · ${pie(abs('/apoya/'), 'Apoyar la web')}`,
@@ -456,6 +457,7 @@ export function issueText(n: Issue): string {
     for (const a of n.agenda) out.push(`- ${a.day}, ${a.time} · ${a.name} (${a.sub})`);
     out.push('', `Calendario completo: ${abs('/calendario/')}`, `Avisos en cuanto salgan: ${abs('/avisos/')}`, '');
   }
+  out.push(reenvioTexto(SITE, 'boletin'), '');
   out.push('--', '¿Ves un error o echas algo en falta? Responde a este correo: lo lee una persona.', 'Recibes «La semana en datos» porque te apuntaste en comovaespana.es y confirmaste la dirección. Sale los lunes y no lleva publicidad. El servicio de envío registra si lo abres y qué enlaces pulsas; la web no usa esos datos.', 'Darte de baja: {{BAJA}}');
   return out.join('\n');
 }

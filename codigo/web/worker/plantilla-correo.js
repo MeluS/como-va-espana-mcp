@@ -124,3 +124,17 @@ ${pieCorreo(pie, responder)}
 export function marco({ asunto, vista = '', titulo, linea = '', cuerpo, pie, responder = true }) {
   return esqueleto({ asunto, vista, titulo, linea, pie, responder, filas: `<tr><td style="padding:24px 0 0">${cuerpo}</td></tr>` });
 }
+
+/**
+ * «¿Le sirve a alguien más?» (plan para crecer, P4, 9-12-2026): un recuadro antes del pie del boletín y de los avisos
+ * para que se reenvíe, con el enlace de alta para quien lo recibe reenviado. `medio` va en utm_medium para contar en
+ * el panel cuántas altas llegan así. Los correos de confirmación no lo llevan.
+ */
+export function reenvio(sitio, medio) {
+  const url = `${sitio}/boletin/?utm_source=correo&utm_medium=${encodeURIComponent(medio)}&utm_campaign=reenvio`;
+  return `<table class="d-bar" role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid ${MAIL.ink};margin-top:24px"><tr><td style="padding:16px 18px">
+<div class="d-ink" style="${SERIF};font-size:19px;line-height:1.3;font-weight:600;color:${MAIL.ink}">¿Le sirve a alguien más?</div>
+<p class="d-ink" style="margin:6px 0 0;${F};font-size:14px;line-height:1.55;color:${MAIL.ink}">Reenvíale este correo. Si te lo han reenviado a ti, <a class="d-ink" href="${esc(url)}" style="color:${MAIL.ink};font-weight:bold">apúntate aquí</a> y te llegará cada lunes, gratis.</p>
+</td></tr></table>`;
+}
+export const reenvioTexto = (sitio, medio) => `¿Le sirve a alguien más? Reenvíale este correo. Si te lo han reenviado, apúntate gratis en ${sitio}/boletin/?utm_source=correo&utm_medium=${encodeURIComponent(medio)}&utm_campaign=reenvio`;

@@ -5,7 +5,8 @@ import { z } from 'zod';
 import { norm, placeKey } from '../../src/lib/preguntas.ts';
 import { periodOf, periodLabel, datoAntiguo } from '../../src/lib/format.ts';
 import { GRUPOS_PARAMETROS, slugGrupo, valorParametro, vigenciaParametro, textoParametro } from '../../src/lib/parametros.ts';
-import { GASTOS as GASTOS_WEB, TOTAL_MES, REVISADO, SUPPORT_URL, EXCEDENTE } from '../../src/lib/apoyo.ts';
+import { GASTOS as GASTOS_WEB, TOTAL_MES, REVISADO, SUPPORT_URL, EXCEDENTE, REGLAS_DINERO_TEXTO } from '../../src/lib/apoyo.ts';
+import { cuentas as leerCuentas } from '../cuentas.js';
 import { CONTACTO, MOTIVOS as MOTIVOS_CONTACTO, BUSCAMOS, CONDICION, RESPUESTA } from '../../src/lib/contacto.ts';
 import { SITE, SITE_NAME, LICENSE, indicatorUrl } from '../../src/lib/reuse.ts';
 import { cargar, cargarLineas, cargarIndice } from './datos.js';
@@ -1270,6 +1271,14 @@ async function aportadoEsteMes(ctx) {
   } catch { return null; }
 }
 
+/** Las cuentas de cada mes, como /cuentas/: lo que entra, lo que cuesta y la diferencia. Nada si D1 falla. */
+async function cuentasPorMes(ctx) {
+  try {
+    const c = await leerCuentas(ctx.env ?? {});
+    return { meses: c.meses.map((m) => ({ mes: m.mes, en_curso: m.en_curso || null, entra_euros: m.entra.total, apoyos_euros: m.entra.apoyos, aportaciones: m.entra.aportaciones, pro_del_chat_euros: m.entra.pro_del_chat, cuesta_euros: m.cuesta.total, ia_del_chat_euros: m.cuesta.ia_del_chat, diferencia_euros: m.diferencia })), notas: c.notas, como_se_cuenta_la_ia: c.ia_del_chat.como, enlace: c.enlace };
+  } catch { return null; }
+}
+
 async function sobre(ctx, args) {
   const ix = await cargarIndice(ctx);
   const ver = args.ver ?? 'general';
@@ -1348,16 +1357,20 @@ async function sobre(ctx, args) {
     },
     licencia: { nombre: LICENSE.name, texto: LICENSE.long, url: LICENSE.url, condiciones: `La licencia general se aplica a la elaboración propia de ${SITE_NAME}; cada fuente conserva sus condiciones. Los estudios de OCU tienen derechos por edición y canal y no heredan esta licencia. Las encuestas y los resultados históricos recopilados en Wikipedia llevan CC BY-SA 4.0. Dos fuentes oficiales piden más que citar: los datos de la CNMC (telecomunicaciones) son CC BY-SA 4.0, así que lo derivado se comparte con la misma licencia, y los de Red Eléctrica (generación, demanda y PVPC) solo admiten uso informativo y no comercial; cada indicador lo dice en su campo «licencia».` },
     financiacion: sinVacios({
-      como_se_paga: 'La paga quien la hace, con la ayuda de aportaciones voluntarias de los lectores en Buy Me a Coffee. No recibe dinero de partidos, gobiernos ni empresas, ni lleva publicidad. No hace falta pagar para usar la web, los datos ni este servidor.',
+      como_se_paga: 'La paga quien la hace, con la ayuda de aportaciones voluntarias de los lectores (con tarjeta en Stripe o en Buy Me a Coffee). No recibe dinero de partidos, gobiernos ni empresas, ni lleva publicidad. No hace falta pagar para usar la web, los datos ni este servidor.',
+      reglas_del_dinero: REGLAS_DINERO_TEXTO,
       gastos_al_mes: GASTOS_WEB.map((g) => sinVacios({ que: g.que, para: g.para, euros: Math.round(g.euros_mes * 100) / 100, estimado: g.estimado || null, nota: g.nota })),
       total_al_mes_euros: Math.round(TOTAL_MES),
       cifras_de: REVISADO,
       aportado_este_mes: await aportadoEsteMes(ctx),
+      // Las cuentas de /cuentas/ (worker/cuentas.js): lo que entra y lo que cuesta cada mes, con la IA del chat gastada de verdad.
+      cuentas_por_mes: await cuentasPorMes(ctx),
       excedente: EXCEDENTE,
       aportar: SUPPORT_URL,
       // Con Stripe encendido de verdad (no en pruebas), /apoya/ cobra con tarjeta cada mes o una vez.
       aportar_con_tarjeta: estadoStripe(ctx.env ?? {}) === 'real' ? { donde: `${SITE}/apoya/#apoyar`, como: 'Cada mes o una sola vez, desde 3 €, con tarjeta en Stripe. Las cuotas se cancelan cuando se quiera.' } : null,
       enlace: `${SITE}/apoya/`,
+      cuentas: `${SITE}/cuentas/`,
     }),
     contacto: {
       correo: CONTACTO,
@@ -1692,7 +1705,7 @@ export const ACTUALIDAD = [
   {
     nombre: 'sobre_los_datos',
     titulo: 'Sobre los datos: método, licencia y erratas',
-    descripcion: 'De dónde salen los datos de ¿Cómo va España? y cómo usarlos: las reglas de la web, la licencia (CC BY 4.0), cómo citar, los organismos de origen, la fe de erratas, las revisiones que hacen las fuentes oficiales de datos ya publicados y cuándo terminó la última descarga completa de los datos (`control_de_calidad.recogida`). Úsalo cuando haga falta explicar la fiabilidad, el origen o la licencia de un dato, si los datos están al día, cuánto cuesta la web y cómo se paga, o cómo escribir a la web (correo de contacto para prensa, propuestas y colaboradores, y qué perfiles se buscan). Trae también el material para docentes (`material_docente`: tres actividades de clase con datos) y la versión en inglés de la web (`en_ingles`).',
+    descripcion: 'De dónde salen los datos de ¿Cómo va España? y cómo usarlos: las reglas de la web, la licencia (CC BY 4.0), cómo citar, los organismos de origen, la fe de erratas, las revisiones que hacen las fuentes oficiales de datos ya publicados y cuándo terminó la última descarga completa de los datos (`control_de_calidad.recogida`). Úsalo cuando haga falta explicar la fiabilidad, el origen o la licencia de un dato, si los datos están al día, cuánto cuesta la web, cómo se paga y sus cuentas de cada mes (lo que entra y lo que cuesta, `financiacion.cuentas_por_mes`), o cómo escribir a la web (correo de contacto para prensa, propuestas y colaboradores, y qué perfiles se buscan). Trae también el material para docentes (`material_docente`: tres actividades de clase con datos) y la versión en inglés de la web (`en_ingles`).',
     entrada: z.object({
       ver: z.enum(['general', 'fuentes', 'erratas', 'revisiones']).optional().describe('`general` (por defecto), `fuentes` (organismos), `erratas` (correcciones de la web) o `revisiones` (cambios de las fuentes).'),
       limite: limite(50, 20),

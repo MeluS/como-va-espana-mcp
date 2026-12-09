@@ -23,3 +23,18 @@ export const EXCEDENTE = 'Si un mes se recoge más de lo que cuesta la web, lo q
 
 export const TOTAL_MES = GASTOS.reduce((s, g) => s + g.euros_mes, 0);
 export const eurosTexto = (v: number) => `${v.toLocaleString('es-ES', { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 })} €`;
+
+// La IA del chat se cuenta en dólares (BUSCADOR_IA_PRESUPUESTO_MES_USD): este cambio pasa lo gastado a euros en
+// /cuentas/. Es el mismo que da los 86 € de la línea «IA del chat» (100 $). Revisado el 9-12-2026.
+export const EUR_POR_USD = 0.86;
+export const GASTO_IA_CHAT = 'IA del chat';
+
+// De quién se acepta dinero (P6 del plan para crecer, 9-12-2026). Lo enseñan /cuentas/ y el MCP
+// (`sobre_los_datos.financiacion.reglas_del_dinero`). Decidido el 9-12-2026 («Mantener la regla tal cual»):
+// ni partidos, ni gobiernos, ni empresas, ni publicidad (la misma que «Sin dueño político» de /apoya/).
+export const REGLAS_DINERO: [string, string][] = [
+  ['Sí', 'aportaciones voluntarias de los lectores y la cuota de quien paga el Pro del chat, al mismo precio para todos.'],
+  ['Nunca', 'dinero de partidos, gobiernos ni empresas, ni publicidad.'],
+  ['Pague quien pague', 'no decide qué datos salen ni cómo se cuentan, y no sabe nada de los lectores.'],
+];
+export const REGLAS_DINERO_TEXTO = REGLAS_DINERO.map(([a, b]) => `${a}: ${b}`);
