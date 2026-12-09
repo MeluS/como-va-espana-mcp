@@ -206,6 +206,7 @@ const PAGINAS = {
   'apoya': ['sobre_los_datos', {}, 'financiacion'],
   'contacto': ['sobre_los_datos', {}, 'contacto'],
   'privacidad': { fuera: 'política de privacidad' },
+  'condiciones': { fuera: 'condiciones de uso de la web y del MCP, sin datos' },
   'accesibilidad': { fuera: 'declaración de accesibilidad de la propia web, sin datos' },
   'sin-conexion': { fuera: 'aviso de la app cuando no hay conexión' },
   'app': { fuera: 'pasos para instalar la web como app en el móvil; no es un dato' },
