@@ -34,6 +34,9 @@ export type LineOpts = {
   /** Ficha del indicador (gráfica A del lienzo, elegida el 4-12-2026): área amarilla bajo España,
    * máximo y mínimo del periodo señalados y la última cifra en un recuadro. */
   realce?: boolean;
+  /** Portada (versión C del lienzo, 9-12-2026): sombrea la distancia entre España y la UE en los periodos que
+   * tienen las dos y pone una raya en el último periodo común si España ya tiene uno más reciente. */
+  comun?: boolean;
 };
 /** Una etapa de gobierno: apellido del presidente, siglas de su partido, años de inicio y fin (con decimales) y el color del partido, si se conoce. */
 export type Gov = { n: string; p: string; a: number; b: number | null; c?: string };
@@ -302,6 +305,20 @@ export function renderLine(data: LineData, opts: LineOpts, width = 720): { svg: 
     // El área llega hasta el cero si está dentro de la escala; si no, hasta el suelo de la gráfica.
     const base = Y(lo < 0 && hi > 0 ? 0 : lo).toFixed(1);
     s += `<path class="area-es" d="${path(es)}L${X(tNum(last.t)).toFixed(1)} ${base}L${X(tNum(es[0].t)).toFixed(1)} ${base}Z"/>`;
+  }
+  if (opts.comun && eu.length > 1) {
+    const esPorT = new Map(es.map((p) => [p.t, p.v]));
+    const comunes = eu.filter((p) => esPorT.has(p.t));
+    if (comunes.length > 1) {
+      const arriba = comunes.map((p, i) => `${i ? 'L' : 'M'}${X(tNum(p.t)).toFixed(1)} ${Y(esPorT.get(p.t)!).toFixed(1)}`).join('');
+      const abajo = comunes.slice().reverse().map((p) => `L${X(tNum(p.t)).toFixed(1)} ${Y(p.v).toFixed(1)}`).join('');
+      s += `<path class="gap-esue" d="${arriba}${abajo}Z"/>`;
+      const ultimo = comunes[comunes.length - 1];
+      if (ultimo.t !== last.t) {
+        const x = X(tNum(ultimo.t)).toFixed(1);
+        s += `<line class="comun-line" x1="${x}" x2="${x}" y1="${top}" y2="${bottom}"/>`;
+      }
+    }
   }
   if (eu.length > 1) s += `<path class="line-eu" stroke-dasharray="6 4" d="${path(eu)}"/>`;
   s += `<path class="line-es" d="${path(es)}"/>`;
