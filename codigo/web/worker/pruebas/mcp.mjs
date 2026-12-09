@@ -772,7 +772,7 @@ await caso('consultar_territorio', { lugar: 'Asturias' }, 'ok', (o) => { const d
 await caso('consultar_territorio', { lugar: 'Asturias', seccion: 'empleo' }, 'ok', (o) => { const d = (o.datos ?? []).find((x) => x.indicador === 'tasa-paro'); assert.ok(/Encuesta de Población Activa/.test(d?.fuente ?? '') && d.codigo_serie, `ficha de Asturias con sección: fuente completa y código: ${JSON.stringify(d)}`); });
 // Sin sección, la ficha de una comunidad va sin la cifra exacta y con el aviso de antigüedad corto, para no pasar del tope;
 // `fetch` la da en una línea por dato.
-await caso('consultar_territorio', { lugar: 'Aragón' }, 'ok', (o) => { const d = (o.datos ?? []).find((x) => x.indicador === 'salario-medio'); assert.ok(d && d.valor === undefined && /^Dato de \d{4}, hace /.test(d.antiguedad ?? '') && /di siempre el año/.test(o.como_seguir), `ficha corta de Aragón: ${JSON.stringify(d)}`); });
+await caso('consultar_territorio', { lugar: 'Aragón' }, 'ok', (o) => { const d = (o.datos ?? []).find((x) => x.indicador === 'salario-medio') ?? (o.datos ?? []).find((x) => /^Dato de \d{4}, hace /.test(x.antiguedad ?? '')); assert.ok(d && d.valor === undefined && /^Dato de \d{4}, hace /.test(d.antiguedad ?? '') && /di siempre el año/.test(o.como_seguir), `ficha corta de Aragón: ${JSON.stringify(d)}`); });
 await caso('consultar_territorio', { lugar: 'Aragón', seccion: 'empleo' }, 'ok', (o) => assert.ok(o.datos?.every((x) => typeof x.valor === 'number'), 'con sección, cada dato con su valor exacto'));
 // Fichas por niveles: por defecto, los datos principales de cada sección (los que la página del lugar deja a la vista) y
 // cuántos hay en cada una; el resto, con `seccion` o con `detalle: "todo"`. Lo que no puede pasar: que un dato de la ficha

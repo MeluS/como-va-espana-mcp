@@ -99,7 +99,7 @@ const TOPICS: Topic[] = [
   { k: ['coste laboral', 'coste salarial', 'salario trimestral', 'sueldo trimestral'], ids: ['coste-salarial-trabajador'] },
   { k: ['discapacidad', 'discapacitados', 'personas con discapacidad', 'paro discapacidad', 'empleo discapacidad', 'trabajo discapacidad', 'minusvalia', 'diversidad funcional'], ids: ['discapacidad-tasa-paro', 'discapacidad-tasa-empleo', 'discapacidad-tasa-actividad', 'sin-discapacidad-tasa-paro'] },
   { k: ['salario discapacidad', 'sueldo discapacidad', 'brecha salarial discapacidad', 'cobran personas con discapacidad'], ids: ['discapacidad-salario-medio', 'discapacidad-salario-ratio'] },
-  { k: ['salario epa', 'salario mensual', 'sueldo mensual', 'sueldo al mes', 'salario al mes'], ids: ['salario-medio-epa'] },
+  { k: ['salario epa', 'salario mensual', 'sueldo mensual', 'sueldo al mes', 'salario al mes', 'cobra al mes', 'se cobra al mes', 'gana al mes', 'se gana al mes', 'cobran al mes', 'ganan al mes', 'al mes de media', 'cada mes de media'], ids: ['salario-medio-epa'] },
   { k: ['salario minimo', 'sueldo minimo', 'smi'], ids: ['salario-minimo'] },
   { k: ['renta', 'renta media', 'ingreso', 'renta persona', 'renta habitante', 'rico', 'riqueza'], ids: ['renta-media', 'renta-hogar'] },
   { k: ['renta hogar', 'ingreso hogar', 'renta familia'], ids: ['renta-hogar', 'renta-media'] },
