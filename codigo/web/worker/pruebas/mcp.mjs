@@ -429,6 +429,20 @@ await caso('comparar_territorios', { indicador: 'ive-tasa', nivel: 'comunidades'
 await caso('buscar_indicadores', { consulta: 'aborto' }, 'ok', (o) => assert.ok(o.indicadores.slice(0, 2).some((x) => x.id === 'ive-tasa'), `el buscador no encuentra el aborto: ${JSON.stringify(o.indicadores.slice(0, 3))}`));
 // Precio de la luz regulada (PVPC) de cada día (Red Eléctrica)
 await caso('consultar_indicador', { indicador: 'precio-luz-pvpc' }, 'ok', (o) => assert.ok(/^\d{4}-\d{2}-\d{2}$/.test(o.ultimo_dato?.periodo ?? '') && o.ultimo_dato?.valor > 0 && o.serie?.total_puntos > 1500, `PVPC: ${JSON.stringify(o).slice(0, 300)}`));
+await caso('consultar_indicador', { indicador: 'precio-luz-pvpc' }, 'ok', (o) => {
+  const m = o.media_del_mes, ult = o.ultimo_dato.periodo, mes = ult.slice(0, 7);
+  const delMes = o.serie.puntos.filter(([t]) => t.startsWith(mes)).map(([, v]) => v);
+  assert.ok(m?.mes_en_curso?.dias_con_dato === delMes.length && Math.abs(m.mes_en_curso.media - delMes.reduce((a, b) => a + b, 0) / delMes.length) < 1e-3, `media del mes del PVPC: ${JSON.stringify(m)}`);
+  assert.ok(m.mes_anterior?.dias_con_dato >= 28 && /^(Sube|Baja|Igual)/.test(m.frente_al_mes_anterior ?? '') && m.aviso, `mes anterior del PVPC: ${JSON.stringify(m)}`);
+});
+await caso('comparar_territorios', { indicador: 'poblacion', nivel: 'municipios', dentro_de: 'Teruel', orden: 'menor_a_mayor', limite: 5 }, 'ok', (o) => {
+  assert.ok(o.dentro_de?.nombre === 'Teruel' && o.territorios_con_dato > 200 && o.clasificacion.length === 5, `pueblos de Teruel: ${JSON.stringify(o).slice(0, 300)}`);
+  assert.ok(o.clasificacion.every((f, i, a) => !i || a[i - 1].valor <= f.valor) && o.clasificacion[0].valor < 50 && o.el_ultimo?.nombre === 'Teruel', `orden de los pueblos de Teruel: ${JSON.stringify(o.clasificacion)}`);
+});
+await caso('comparar_territorios', { indicador: 'renta media', nivel: 'municipios', dentro_de: 'Galicia', limite: 3 }, 'ok', (o) => assert.ok(o.indicador.id === 'renta-media' && o.territorios_con_dato > 250 && o.clasificacion.every((f) => ['A Coruña', 'Lugo', 'Ourense', 'Pontevedra'].includes(f.provincia)), `municipios de Galicia: ${JSON.stringify(o).slice(0, 300)}`));
+await caso('comparar_territorios', { indicador: 'paro', nivel: 'municipios', dentro_de: 'Madrid', limite: 3 }, 'ok', (o) => assert.ok(o.territorios_con_dato > 150 && /por cada 100 habitantes/.test(o.clasificacion[0].texto), `paro en los municipios de Madrid: ${JSON.stringify(o).slice(0, 300)}`));
+await caso('comparar_territorios', { indicador: 'paro', nivel: 'provincias', dentro_de: 'Aragón' }, 'aviso');
+await caso('consultar_indicador', { indicador: 'paro-registrado' }, 'ok', (o) => assert.ok(!o.media_del_mes, 'media del mes en una serie que no es diaria'));
 await caso('buscar_indicadores', { consulta: 'pvpc' }, 'ok', (o) => assert.ok(o.indicadores[0]?.id === 'precio-luz-pvpc', `el buscador no encuentra el PVPC: ${JSON.stringify(o.indicadores.slice(0, 3))}`));
 await caso('buscar_indicadores', { consulta: 'precio de la luz regulada' }, 'ok', (o) => assert.ok(o.indicadores.slice(0, 3).some((x) => x.id === 'precio-luz-pvpc'), `el buscador no encuentra la luz regulada: ${JSON.stringify(o.indicadores.slice(0, 3))}`));
 
@@ -831,10 +845,10 @@ await caso('ultimos_datos', { territorio: 'Madrid', tipo: 'comunidad', dias: '45
 await caso('ultimos_datos', { territorio: '34120' }, 'ok', (o) => assert.equal(o.lugar.codigo_ine, '34120'));
 await caso('ultimos_datos', { territorio: 'Villainventada de Arriba' }, 'aviso');
 {
-  // Las comunidades de una sola provincia del MCP son las de src/lib/territories.ts.
+  // Las comunidades de una sola provincia del MCP son las de src/lib/ccaa-prov.ts.
   const h = fs.readFileSync(new URL('../mcp/herramientas.js', import.meta.url), 'utf8').match(/UNIPROVINCIALES = (\{[^}]+\})/)[1];
   const UNIPROVINCIALES = JSON.parse(h.replace(/'/g, '"'));
-  const t = fs.readFileSync(new URL('../../src/lib/territories.ts', import.meta.url), 'utf8').match(/CCAA_PROV[^{]*\{([^}]+)\}/)[1];
+  const t = fs.readFileSync(new URL('../../src/lib/ccaa-prov.ts', import.meta.url), 'utf8').match(/CCAA_PROV[^{]*\{([^}]+)\}/)[1];
   const unas = Object.fromEntries([...t.matchAll(/'(\d{2})': \[([^\]]+)\]/g)].map((m) => [m[1], m[2].match(/\d{2}/g)]).filter(([, ps]) => ps.length === 1).map(([c, ps]) => [c, ps[0]]));
   assert.deepEqual(UNIPROVINCIALES, unas, 'UNIPROVINCIALES de mcp/herramientas.js no coincide con CCAA_PROV');
 }
