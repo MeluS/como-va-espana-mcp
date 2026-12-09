@@ -50,6 +50,7 @@ El servidor MCP da todo eso a tu asistente. En lugar de contestar de memoria, co
 - **Las cifras como las da la fuente.** Con sus mismos decimales y, cuando la fuente pide más que la cita (CNMC, Red Eléctrica), sus condiciones en `licencia_fuente`.
 - **Revisado cada noche.** Antes de publicar, cada serie se compara con la ya publicada y las cifras clave con las de un segundo organismo oficial ([estado de los datos](https://comovaespana.es/estado/)).
 - **Historial de revisiones.** Con `publicado_el`, la serie tal como estaba publicada un día concreto.
+- **Comprueba las cifras de un texto.** Dale a tu asistente un artículo, un informe o un discurso y `comprobar_cifras` coteja cada cifra con las series publicadas, sin IA: dice si coincide, si es un dato ya superado, de otro periodo o revisado después, o si no se puede comparar, siempre con el periodo y la fuente. El veredicto es sobre la cifra, no sobre quien la dice, y el servidor no recibe el documento.
 - **Con gráfica.** En los programas que admiten MCP Apps la serie se dibuja dentro del chat; en los demás llega la dirección de la imagen PNG (y la imagen misma con `imagen: true`).
 - **Sin opinión.** Las mismas reglas para todos los gobiernos. Los titulares de prensa van en herramientas aparte y nunca se mezclan con los datos.
 - **Solo lectura y privado.** No pide cuenta, no guarda tu dirección IP, ni tus preguntas ni las respuestas, y no puede cambiar nada. Su código es abierto, con licencia MIT, en [`codigo/`](codigo/LEEME.md), y se copia solo desde la web en cada cambio.

@@ -20,6 +20,7 @@ https://comovaespana.es/mcp
 |---|---|
 | [Herramientas](Herramientas.md) | Todas las herramientas, explicadas en pocas palabras y con su descripción completa y sus parámetros. Siempre al día con el servidor. |
 | [Campos de las respuestas](Campos-de-las-respuestas.md) | Qué significa cada campo (`texto`, `fuente`, `como_citar`, `estado`, `codigo_serie`...) y cómo citarlo bien. |
+| [Recetas](Recetas.md#comprobar-las-cifras-de-un-texto) | Qué herramienta encaja con cada pregunta, y cómo comprobar las cifras de un artículo o un discurso con `comprobar_cifras`. |
 | [Preguntas frecuentes](Preguntas-frecuentes.md) | Coste, límites, privacidad, idioma y qué hacer si un dato no cuadra. |
 
 ## Por qué fiarse

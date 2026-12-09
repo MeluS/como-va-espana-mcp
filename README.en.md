@@ -52,6 +52,7 @@ The MCP server gives all of that to your assistant. Instead of answering from me
 - **Figures as the source gives them.** With the same decimals and, when the source asks for more than attribution (CNMC, Red Eléctrica), its terms in `licencia_fuente`.
 - **Checked every night.** Before publishing, each series is compared with the one already published, and key figures with those of a second official body ([data status](https://comovaespana.es/estado/)).
 - **Revision history.** With `publicado_el`, the series as it was published on a given day.
+- **Checks the figures in a text.** Give your assistant an article, a report or a speech and `comprobar_cifras` checks each figure against the published series, with no AI on the server: it says whether it matches, is a superseded figure, belongs to another period or was later revised, or cannot be compared, always with the period and the source. The verdict is about the figure, not about who said it, and the server never receives the document.
 - **With charts.** In clients that support MCP Apps the series is drawn inside the chat; elsewhere you get the PNG image's address (and the image itself with `imagen: true`).
 - **No opinion.** The same rules for every government. Press headlines live in separate tools and are never mixed with the data.
 - **Read-only and private.** No account needed, it does not store your IP address, your questions or the answers, and it cannot change anything. Its code is open, under the MIT licence, in [`codigo/`](codigo/LEEME.md), copied automatically from the website on every change.
