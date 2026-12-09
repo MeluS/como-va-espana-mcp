@@ -139,6 +139,8 @@ export interface IndicatorDef {
   delta?: "pp" | "pct";
   fetch: Fetch;
   eu?: Fetch;
+  /** Los países de la UE de un conjunto de Eurostat que no publica la media de la UE (médicos, enfermeras). */
+  paises?: { dataset: string; filters: Record<string, string> };
   ccaa?: RegionFetch;
   prov?: RegionFetch;
   muni?: RegionFetch;
