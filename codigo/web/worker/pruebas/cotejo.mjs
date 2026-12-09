@@ -209,6 +209,44 @@ try {
       assert.equal(resultado.nuestro_dato.valor, 2512.68);
     }
   });
+  await caso('estado del IPC en la edición de la cifra, incluso sin revisión numérica', async () => {
+    // INE, indicador adelantado del 27-11-2026: https://www.ine.es/dyngs/Prensa/es/adIPC1126.htm
+    // El estado final del día 15 es SINTÉTICO: mismo valor para aislar el cambio de marca.
+    const punto = { t: '2026-11', v: 4.1 };
+    const historia = { since: '2026-11-30', events: [], status_editions: [
+      { fecha: '2026-12-09', marcas: { '2026-11': 'avance' } },
+      { fecha: '2026-12-15', marcas: { '2026-11': 'definitivo' } },
+    ] };
+    async function comprobar(fecha, cita, estado_citado) {
+      const leidos = new Map([
+        ['/datos/ipc-general.json', { points: [punto], status: { '2026-11': 'definitivo' } }],
+        ['/datos/historial/ipc-general.json', historia],
+      ]);
+      const ctx = { leidos, env: { ASSETS }, origen: 'https://comovaespana.es', ahora: Date.parse('2026-12-16T12:00Z') };
+      const a = { cita, dato: 'ipc-general', periodo: '2026-11', unidad: '%', valor: 4.1, estado_citado };
+      return (await herramienta.hacer(ctx, herramienta.entrada.parse({ fecha_del_texto: fecha, cifras: [a] }))).cifras[0];
+    }
+    const final = 'El dato definitivo del IPC de noviembre fue del 4,1 %.';
+    for (const [fecha, cita, peticion, veredicto, marca] of [
+      ['2026-12-09', final, undefined, 'no_coincide', 'avance'],
+      ['2026-12-09', 'El avance de la inflación fue del 4,1 %.', undefined, 'coincide', 'avance'],
+      ['2026-12-09', 'El IPC fue del 4,1 %.', undefined, 'coincide', 'avance'],
+      ['2026-12-09', final, 'avance', 'no_comprobable', 'avance'],
+      ['2026-12-15', final, 'definitivo', 'coincide', 'definitivo'],
+      ['2026-12-16', final, undefined, 'coincide', 'definitivo'],
+      ['2026-12-08', final, undefined, 'no_comprobable', undefined],
+    ]) {
+      const r = await comprobar(fecha, cita, peticion);
+      assert.equal(r.veredicto, veredicto);
+      assert.equal(r.nuestro_dato.valor, 4.1);
+      assert.equal(r.nuestro_dato.estado, marca);
+      if (marca) for (const k of ['explicacion', 'como_citar']) assert.ok(r[k].includes(marca), r[k]);
+      else assert.doesNotMatch(r.como_citar, /definitivo/);
+    }
+    const sinArchivo = await comprobar('2026-11-29', final);
+    assert.equal(sinArchivo.motivo, 'sin_edicion');
+    assert.equal(sinArchivo.veredicto, 'no_comprobable');
+  });
   await caso('ICLA y ETCL son operaciones diferentes aunque ambas sean del INE', async () => {
     for (const [dato, fuente_citada, cita, valor, unidad] of [
       ['coste laboral armonizado', 'INE', 'Coste laboral armonizado', 2512.68, 'euros al mes'],

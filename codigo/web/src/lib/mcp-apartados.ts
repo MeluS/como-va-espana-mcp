@@ -588,9 +588,9 @@ function legislatura() {
   const S = seguimiento();
   if (!S) return null;
   const d = (x: Dato) => ({
-    id: x.id, nombre: x.nombre, texto: `${x.valor} (${periodLabel(x.ultimo.t)})`, valor: x.ultimo.v, unidad: x.unidad, periodo: x.ultimo.t,
+    id: x.id, nombre: x.nombre, texto: `${x.valor} (${periodLabel(x.ultimo.t)}${x.estado ? ', ' + x.estado : ''})`, ...(x.estado ? { estado: x.estado } : {}), valor: x.ultimo.v, unidad: x.unidad, periodo: x.ultimo.t,
     ...(datoAntiguo(x.ultimo.t) ? { antiguedad: `Dato de ${periodLabel(x.ultimo.t)}: es el último que ha publicado la fuente, ${haceCuanto(x.ultimo.t)}.` } : {}),
-    punto_de_partida: S.inicio ? { texto: `${x.valor_partida} (${periodLabel(x.partida.t)})`, valor: x.partida.v, periodo: x.partida.t } : null,
+    punto_de_partida: S.inicio ? { texto: `${x.valor_partida} (${periodLabel(x.partida.t)}${x.estado_partida ? ', ' + x.estado_partida : ''})`, ...(x.estado_partida ? { estado: x.estado_partida } : {}), valor: x.partida.v, periodo: x.partida.t } : null,
     cambio_desde_la_toma_de_posesion: x.cambio?.texto ?? null,
     fuente: x.fuente, fuente_url: x.fuente_url ?? null, enlace: x.enlace,
     ...(x.fotocasa ? { como_decirlo: 'Según el Índice Inmobiliario Fotocasa: precio de los anuncios, no dato oficial.' } : {}),

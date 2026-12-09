@@ -61,6 +61,7 @@ export type Leg = {
 };
 export type Dato = {
   id: string; nombre: string; unidad: string; decimales: number; fuente: string; fuente_url?: string; enlace: string;
+  estado?: string; estado_partida?: string;
   partida: Point; ultimo: Point; valor: string; valor_partida: string;
   /** Cambio desde el punto de partida, solo si hay un dato posterior a la toma de posesión. */
   cambio: { v: number; texto: string } | null;
@@ -125,13 +126,15 @@ export function dato(id: string, inicio: string | null): Dato | null {
   }
   const i = catalogo().get(id);
   if (!i) return null;
-  const pts = loadSeries(id).points;
+  const serie = loadSeries(id);
+  const pts = serie.points;
   const last = pts[pts.length - 1];
   if (!last) return null;
   const p0 = antesDe(pts, inicio) ?? last;
   const dec = i.decimals ?? 1;
   return {
     id, nombre: i.name, unidad: i.unit, decimales: dec, fuente: i.source, fuente_url: i.source_url, enlace: `/indicador/${id}/`,
+    estado: serie.estado?.[last.t] ?? last.s, estado_partida: serie.estado?.[p0.t] ?? p0.s,
     partida: p0, ultimo: last, valor: shortValue(last.v, i.unit, dec), valor_partida: shortValue(p0.v, i.unit, dec),
     cambio: inicio && last.t !== p0.t ? cambioDe(p0, last, i.unit, dec) : null,
   };

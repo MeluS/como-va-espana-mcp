@@ -2,7 +2,7 @@
 import type { Point } from './format';
 
 export type Evento = { fecha: string; origen?: 'fuente' | 'web'; motivo?: string; nuevos?: [string, number][]; revisados?: [string, number, number][]; quitados?: [string, number][] };
-export type Historial = { id?: string; desde: string; eventos: Evento[] };
+export type Historial = { id?: string; desde: string; ediciones_estado?: { fecha: string; marcas: Record<string, string> }[]; eventos: Evento[] };
 
 /**
  * La serie tal como estaba al acabar el día `fecha` (AAAA-MM-DD): se deshacen, del más reciente al más antiguo,

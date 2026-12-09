@@ -135,11 +135,16 @@ function unidadSerie(x) {
  */
 async function serieDe(ctx, x, donde, dia, historia) {
   let puntos = null;
-  let estado = null;
+  let estados = {};
   if (donde.nivel === 'es' || donde.nivel === 'ue') {
     const d = await leer(ctx, `/datos/${x.id}.json`);
     puntos = donde.nivel === 'ue' ? d?.eu : d?.points;
-    if (donde.nivel === 'es') estado = d?.last_status ?? null;
+    if (donde.nivel === 'es') {
+      estados = d?.status ?? {};
+      if (puntos?.length && d.last_status && d.last_status !== 'definitivo') {
+        estados = { [puntos.at(-1).t]: d.last_status, ...estados };
+      }
+    }
   } else if (donde.nivel === 'muni') {
     const f = await leer(ctx, `/preguntas/${x.id}/${donde.codigo.slice(0, 2)}.json`);
     puntos = f?.municipios ? puntosMunicipales(f, donde.codigo) : null;
@@ -148,13 +153,14 @@ async function serieDe(ctx, x, donde, dia, historia) {
     puntos = d?.regions?.find((g) => g.code === donde.codigo)?.points ?? null;
   }
   if (!puntos?.length) return null;
-  const serie = { puntos, unidad: unidadSerie(x), decimales: x.d ?? 1, ruptura: RUPTURAS[x.id]?.t ?? null, estado };
+  const serie = { puntos, unidad: unidadSerie(x), decimales: x.d ?? 1, ruptura: RUPTURAS[x.id]?.t ?? null, estados };
   if (historia && donde.nivel === 'es') {
     const h = await leer(ctx, `/datos/historial/${x.id}.json`);
     if (h?.events) {
       // Solo las revisiones de la fuente: los cambios de la web (una serie más larga, una corrección nuestra) no lo son.
       serie.revisiones = h.events.filter((e) => e.origen !== 'web').flatMap((e) => (e.revisados ?? []).map(([t, antes, ahora]) => ({ fecha: e.fecha.slice(0, 10), t, antes, ahora })));
       serie.inicioHistorial = h.since;
+      if (dia) serie.estadosEnFecha = h.status_editions?.filter((e) => e.fecha.slice(0, 10) <= dia).at(-1)?.marcas;
       if (dia) serie.enFecha = serieEnFecha(puntos, { desde: h.since, eventos: h.events }, dia);
     }
   }
@@ -356,7 +362,7 @@ async function cotejar(ctx, x, c, donde, historia) {
     // Las búsquedas de periodos, variaciones y revisiones deben operar sobre la misma edición.
     serie.puntos = serie.enFecha;
     serie.revisiones = [];
-    serie.estado = null;
+    serie.estados = serie.estadosEnFecha ?? {};
   }
   let valor = c.valor;
   // «Un déficit del 2,8 %» es un saldo de −2,8 %: la serie guarda el saldo con su signo.
@@ -430,6 +436,21 @@ async function lecturasDe(ctx, c) {
   }
   // Varios municipios con el mismo nombre: el más poblado va primero, pero no es seguro que sea ese.
   return { lista: propios, cierto: propios.length === 1, nota };
+}
+
+// Solo expresiones que califican el dato. «La economía avanza» no describe una edición.
+const ESTADOS_CITA = ['avance', 'provisional', 'estimado', 'previsión', 'definitivo'];
+function estadoLiteral(cita) {
+  const frase = norm(cita);
+  if (/\b(no|sin|aun|todavia|pendiente)\b/.test(frase)) return null;
+  const marcas = [
+    [/\b(?:dato|resultado|cifra|tasa|ipc|inflacion|estimacion) (?:es |fue )?definitiv[oa]\b/, 'definitivo'],
+    [/\b(?:el|un|segun el) avance (?:de|del)\b|\b(?:dato|cifra) (?:de avance|adelantad[oa])\b/, 'avance'],
+    [/\b(?:dato|resultado|cifra|tasa|ipc|inflacion) (?:es |fue )?provisional\b/, 'provisional'],
+    [/\b(?:dato|cifra|tasa) estimad[oa]\b/, 'estimado'],
+    [/\b(?:la|una) prevision (?:de|del)\b/, 'previsión'],
+  ].filter(([patron]) => patron.test(frase));
+  return marcas.length === 1 ? marcas[0][1] : null;
 }
 
 async function comprobarUna(ctx, ix, c, n) {
@@ -609,14 +630,32 @@ async function comprobarUna(ctx, ix, c, n) {
   // 5. La fila.
   const P = r.punto ?? r.ultimo;
   const L = r.ultimo;
-  const nuestro = P ? { ...dato(x, P.t, P.v), ...(P.s ? { estado: P.s } : elegida.serie.estado && L && P.t === L.t && d.nivel === 'es' && elegida.serie.estado !== 'definitivo' ? { estado: elegida.serie.estado } : {}) } : null;
+  // El estado pertenece al mismo punto, ámbito y edición que el valor.
+  const estado = P && (P.s ?? (europeo ? null : elegida.serie.estados[P.t]));
+  const nuestro = P ? { ...dato(x, P.t, P.v), ...(estado ? { estado } : {}) } : null;
+  const literal = estadoLiteral(c.cita);
+  const citado = c.estado_citado ?? literal;
+  const numerico = veredicto;
+  if (P && estado) explicacion += ` Estado de la observación: ${estado}.`;
+  if (citado && (numerico === 'coincide' || numerico === 'coincide_dato_superado')) {
+    if (literal && c.estado_citado && literal !== c.estado_citado) {
+      veredicto = 'no_comprobable';
+      explicacion += ' El estado indicado en la consulta contradice la cita literal.';
+    } else if (!estado) {
+      veredicto = 'no_comprobable';
+      explicacion += ` El valor coincide, pero en esta edición no consta el estado «${citado}» que se pide verificar.`;
+    } else if (estado !== citado) {
+      veredicto = 'no_coincide';
+      explicacion += ` La cifra coincide, pero el texto la presenta como «${citado}».`;
+    }
+  }
   const anual = veredicto === 'coincide' && !r.base && x.k !== 'v' && P && L && P.t === L.t ? variacionAnual(x, elegida.serie.puntos) : null;
   const fuente = fuenteDe(x, d.nivel === 'es' || d.nivel === 'ue' ? undefined : d.nivel);
   if (d.nivel === 'ue' || europeo) { fuente.nombre = x.se?.[0]?.org ?? 'Eurostat'; delete fuente.codigo_serie; delete fuente.url; }
   const enlace = europeo ? `${indicatorUrl(x.id)}#paises` : enlaceDe(x, d);
   if (veredicto === 'no_coincide') avisos.push('Antes de dar este veredicto, comprueba con `dato.que_mide` que el texto habla de esto mismo y no de otra estadística, otro ámbito o un total de varios periodos.');
   return {
-    ...fila, ...corte, veredicto, veredicto_texto: VEREDICTOS[veredicto], explicacion,
+    ...fila, ...corte, ...(citado ? { estado_citado: citado, veredicto_numerico: numerico } : {}), veredicto, veredicto_texto: VEREDICTOS[veredicto], explicacion,
     dato: { id: x.id, nombre: x.n, unidad: x.u, frecuencia: x.f, lugar: lugar ?? x.w ?? 'España', ...(veredicto === 'no_coincide' || veredicto === 'no_comparable' ? { que_mide: (x.desc ?? '').slice(0, 240) } : {}) },
     ...(nuestro ? { nuestro_dato: nuestro } : {}),
     ...(r.base ? { desde: dato(x, r.base.t, r.base.v), ...(r.calculado !== undefined ? { cambio_calculado: cambioTexto(x, r) } : {}) } : {}),
@@ -625,7 +664,7 @@ async function comprobarUna(ctx, ix, c, n) {
     ...(otras.length ? { otras_series: otras } : {}),
     ...(avisos.length ? { avisos } : {}),
     fuente, enlace,
-    ...(P ? { como_citar: `${x.n}${lugar ? ` en ${lugar}` : ''}: ${conPeriodo(x, P)}. Fuente: ${fuenteCita(x, fuente.nombre)}, ${VIA} (${enlace}).` } : {}),
+    ...(P ? { como_citar: `${x.n}${lugar ? ` en ${lugar}` : ''}: ${conPeriodo(x, P)}${estado ? ` (${estado})` : ''}. Fuente: ${fuenteCita(x, fuente.nombre)}, ${VIA} (${enlace}).` } : {}),
   };
 }
 
@@ -646,7 +685,7 @@ async function comprobarCifras(ctx, args) {
     const c = {
       cita: a.cita, dato: a.dato, valor: a.valor, unidad: (a.unidad ?? '').trim(), u: unidadDe(a.unidad), lugar: a.lugar, tipo_lugar: a.tipo_lugar,
       tipo: a.tipo ?? 'nivel', t: p.t, periodoIlegible: p.ilegible ?? null, desde: desde.desde ?? null, respecto: desde.respecto ?? null, desdeIlegible: desde.ilegible ?? null,
-      sentido: a.sentido ?? null, matiz: a.matiz ?? 'exacta', fuente_citada: a.fuente_citada ?? null, dia, retro: !!dia && dia < hoy,
+      estado_citado: a.estado_citado, sentido: a.sentido ?? null, matiz: a.matiz ?? 'exacta', fuente_citada: a.fuente_citada ?? null, dia, retro: !!dia && dia < hoy,
     };
     try {
       filas.push(await comprobarUna(ctx, ix, c, k + 1));
@@ -682,6 +721,7 @@ const CIFRA = z.object({
   desde: z.coerce.string().trim().max(40).optional().describe('Solo con `tipo: "variacion"`: respecto a cuándo cambia, si el texto lo dice. Un periodo («2018», «2025-T3») o «hace un año» o «periodo anterior».'),
   sentido: z.enum(['sube', 'baja']).optional().describe('Solo con `tipo: "variacion"`: si el texto dice que sube o que baja.'),
   matiz: z.enum(['exacta', 'mas_de', 'menos_de', 'aproximada']).optional().describe('Cómo da la cifra el texto: `exacta` (por defecto), `mas_de` («más de 2,4 millones»), `menos_de` o `aproximada` («unos», «casi», «cerca de»).'),
+  estado_citado: z.enum(ESTADOS_CITA).optional().describe('Estado que el texto atribuye expresamente a la observación. Si no se declara ni consta con claridad en la cita, solo se coteja la cifra. La ausencia de marca no acredita un dato definitivo.'),
   fuente_citada: z.string().trim().max(80).optional().describe('La estadística u organismo que cita el texto para esa cifra, si lo dice: «EPA», «SEPE», «Eurostat», «Fotocasa». Nunca quien pronuncia o firma el texto.'),
 });
 

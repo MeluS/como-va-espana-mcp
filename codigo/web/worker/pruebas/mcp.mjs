@@ -904,6 +904,17 @@ await caso('gobierno', { consulta: 'ministro de la magia' }, 'aviso');
   assert.ok(o.marcador.datos.some((d) => d.como_decirlo?.includes('Fotocasa')), 'legislatura: el alquiler, según Fotocasa');
   assert.ok(o.dias_hasta_tener_gobierno.antes.length > 10 && /atribuyas causas/.test(o.aviso), 'legislatura: días y aviso de neutralidad');
 }
+{
+  const { o: { marcador } } = await llamar('seguimiento_del_gobierno', { ver: 'resumen' });
+  const ipc = marcador.datos.find(d => d.id === 'ipc-general');
+  const { o: indicador } = await llamar('consultar_indicador', { indicador: 'ipc-general', max_puntos: 1 });
+  assert.equal(ipc.valor, indicador.ultimo_dato.valor);
+  const marca = indicador.ultimo_dato.estado;
+  if (['avance', 'provisional', 'estimado', 'previsión'].includes(marca)) {
+    assert.equal(ipc.estado, marca);
+    assert.ok(ipc.texto.includes(marca));
+  }
+}
 await caso('seguimiento_del_gobierno', {});
 for (const q of ['sanidad', 'vivienda', 'Robles']) await caso('seguimiento_del_gobierno', { ver: 'ministerios', consulta: q });
 await caso('seguimiento_del_gobierno', { ver: 'ministerios' });
