@@ -155,6 +155,7 @@ const DATOS = {
   'historial/*.json': ['consultar_indicador', { indicador: 'tasa-paro' }, 'revisiones_de_la_fuente'],
   'historial/territorios.json': ['ultimos_datos', { territorio: 'Palencia', tipo: 'municipio', dias: 45 }, 'lugar'],
   'x/*': { fuera: 'borradores de los posts de X, no son de la web' },
+  'videos-cortos/*': { fuera: 'registro de los vídeos subidos a YouTube (ingest/video/youtube.py); el dato y su artículo ya llegan con ultimos_datos (noticia)' },
 };
 
 const SECCION = (slug) => ['resumen_de_espana', {}, null, slug];
