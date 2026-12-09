@@ -218,6 +218,9 @@ await caso('buscar_indicadores', { seccion: 'servicios-publicos', limite: 100, s
   assert.equal(o.indicadores?.length, o.encontrados - 100, 'la segunda página no trae el resto');
 });
 await caso('buscar_indicadores', { seccion: 'empleo', limite: 10 }, 'ok', (o) => assert.ok(o.nota?.includes('saltar: 10'), 'la nota no dice cómo ver los siguientes'));
+// «por habitante» lleva también a la población: primero lo que la frase nombra (los médicos, el PIB por habitante).
+await caso('buscar_indicadores', { consulta: 'médicos por habitante' }, 'ok', (o) => assert.equal(o.indicadores[0]?.id, 'medicos'));
+await caso('buscar_indicadores', { consulta: 'PIB por habitante' }, 'ok', (o) => assert.equal(o.indicadores[0]?.id, 'pib-per-capita'));
 await caso('buscar_indicadores', { consulta: 'ocupación hotelera' }, 'ok', (o) => assert.ok(o.indicadores?.some((i) => i.id === 'ocupacion-hotelera'), 'no encuentra la ocupación de los hoteles'));
 await caso('consultar_territorio', { lugar: 'Málaga', indicador: 'precio-habitacion-hotel' }, 'ok', (o) => assert.ok(o.ultimo_dato?.periodo && o.espana?.periodo, 'sin el precio del hotel en Málaga'));
 // Migraciones, hogares y españoles en el extranjero (INE): hasta el municipio.

@@ -259,12 +259,18 @@ function buscar(ix, consulta) {
   const vistos = new Set();
   const lista = [];
   const add = (x) => { if (x && !vistos.has(x.id)) { vistos.add(x.id); lista.push(x); } };
-  for (const id of p.ids) add(ix.porId.get(id));
+  // Los que nombra la frase por alias, primero los que tienen en su nombre más palabras de la consulta: en «médicos por
+  // habitante», «habitante» también lleva a la población, pero lo que se busca son los médicos.
+  // «por habitante» o «por cada 1.000 habitantes» es la unidad, no la población: esa solo si se nombra.
+  const porHabitante = /\bpor\s+(?:cada\s+)?(?:[\d.]+\s+|mil\s+|cien\s+mil\s+)?hab(?:itantes?|\.)?\b/i.test(norm(q)) && !/\bpoblacion\b/.test(norm(q));
+  const enSuNombre = (x) => ws.filter((w) => x.pn?.some((n) => n === w || (w.length >= 4 && n.startsWith(w)))).length;
+  p.ids.filter((id) => !(porHabitante && id === 'poblacion')).map((id, i) => [ix.porId.get(id), i]).filter(([x]) => x)
+    .sort((a, b) => enSuNombre(b[0]) - enSuNombre(a[0]) || a[1] - b[1]).forEach(([x]) => add(x));
   const alias = lista.length;
   porNombre.forEach(add);
   // Hasta aquí, los que la frase nombra (por alias o por su nombre); los demás solo la traen en su descripción.
   const claros = lista.length;
-  porTexto.forEach(add);
+  porTexto.sort((a, b) => enSuNombre(b) - enSuNombre(a) || a.pn.length - b.pn.length).forEach(add);
   // Si ninguna ficha tiene todas las palabras, las que tienen más.
   if (!lista.length) parcial.sort((a, b) => b[0] - a[0]).forEach(([, x]) => add(x));
   return { lista, paginas: p.links.map((l) => ({ titulo: l.t, enlace: abs(l.u) })), exacto: p.ids.length > 0 || porNombre.length > 0, alias, claros, nombrados: new Set(porNombre) };
