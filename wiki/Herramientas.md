@@ -2,7 +2,7 @@
 
 > Esta página se rehace sola cada día preguntando al servidor (`scripts/actualizar_wiki.py`). Cada descripción es la misma que lee el asistente.
 
-El servidor tiene **46 herramientas**, todas de solo lectura: no cambian nada, no guardan nada y dan siempre lo mismo con los mismos datos. El asistente elige cuál usar; no hace falta saber sus nombres. Si quieres ver qué combinación de herramientas encaja con cada tipo de pregunta, mira [Recetas](Recetas.md).
+El servidor tiene **47 herramientas**, todas de solo lectura: no cambian nada, no guardan nada y dan siempre lo mismo con los mismos datos. El asistente elige cuál usar; no hace falta saber sus nombres. Si quieres ver qué combinación de herramientas encaja con cada tipo de pregunta, mira [Recetas](Recetas.md).
 
 ## Índice
 
@@ -15,6 +15,7 @@ El servidor tiene **46 herramientas**, todas de solo lectura: no cambian nada, n
 - **Leyes y Presupuestos:** [`buscar_leyes`](#buscar_leyes), [`consultar_ley`](#consultar_ley), [`iniciativas_legislativas`](#iniciativas_legislativas), [`presupuestos_del_estado`](#presupuestos_del_estado)
 - **Actualidad y dinero público:** [`titulares_de_prensa`](#titulares_de_prensa), [`medios_de_comunicacion`](#medios_de_comunicacion), [`contratos_y_subvenciones`](#contratos_y_subvenciones), [`datos_a_fondo`](#datos_a_fondo), [`calculadoras`](#calculadoras), [`calcular_tu_inflacion`](#calcular_tu_inflacion), [`parametros_oficiales`](#parametros_oficiales), [`historias`](#historias), [`estudios_consumo`](#estudios_consumo), [`fuentes_lgtbi`](#fuentes_lgtbi)
 - **Para entender y citar:** [`glosario`](#glosario), [`sobre_los_datos`](#sobre_los_datos), [`search`](#search), [`fetch`](#fetch)
+- **Otras:** [`previsiones_economicas`](#previsiones_economicas)
 
 ## Indicadores y territorios
 
@@ -50,7 +51,7 @@ Da un indicador para el conjunto de España: el último dato con su periodo, el 
 | Parámetro | Tipo | Obligatorio | Qué es |
 |---|---|---|---|
 | `indicador` | texto | sí | Identificador del indicador (por ejemplo «tasa-paro»), tal como lo devuelve `buscar_indicadores`. También vale su nombre. |
-| `desde` | texto | no | Primer periodo de la serie: un año (2008), un trimestre (2008-T1), un mes (2008-01) o un día (2008-01-15). |
+| `desde` | texto | no | Primer periodo de la serie: un año (2008), un trimestre (2008-T1), un mes (2008-01) o un día (2008-01-15). Con `desde`, `cambio_en_el_intervalo` dice cuánto ha cambiado desde el mismo periodo de ese año, con las dos cifras. |
 | `hasta` | texto | no | Último periodo de la serie, con el mismo formato que `desde`. Con cualquiera de los dos límites, cita dato_del_intervalo y como_citar. ultimo_dato conserva el último de toda la edición. |
 | `max_puntos` | número entero, de 1 a 500 | no | Cuántos puntos de la serie como mucho (60 por defecto). Sin fechas se dan los más recientes; con fechas, repartidos por el rango. |
 | `publicado_el` | texto | no | Un día (AAAA-MM-DD) para ver la serie tal como estaba publicada ese día, antes de las revisiones posteriores de la fuente. Reconstruye los valores españoles; omite UE, estados e imágenes no historizados y etiqueta los metadatos como actuales. Sirve para comprobar una cita antigua. |
@@ -60,7 +61,7 @@ Da un indicador para el conjunto de España: el último dato con su periodo, el 
 
 **Datos de un municipio, provincia o comunidad**
 
-Da los datos de un lugar de España: un municipio (los 8.100 que hay), una provincia o una comunidad autónoma. Sin `indicador`, devuelve su ficha con el dato de España al lado: por defecto, los datos principales de cada sección (población, paro, renta, vivienda, precios, cuentas públicas, servicios...) y, en `mas_datos`, cuántos más hay en cada una; con `seccion`, todos los de esa sección con su desglose, y con `detalle: "todo"`, la ficha entera. Van siempre el alquiler de referencia (`alquiler_anunciado`, Índice Inmobiliario Fotocasa) y, según el lugar: en los municipios, `en_espana` (su posición entre todos los municipios), el paro y los contratos del mes, la renta por barrios, `alquiler_en_contratos` (SERPAVI; por distritos, con `seccion: "vivienda"`), las cuentas y los contratos del ayuntamiento y `zona_tensionada`; en las comunidades, `europa` (su puesto entre las regiones de la UE); en comunidades y provincias, `muertes_en_carretera_este_ano` (DGT, provisional). Con `indicador`, devuelve ese dato en ese lugar con su evolución; si el lugar no lo tiene, puede ofrecer el de su provincia o comunidad con un aviso, y una serie municipal con otra definición requiere `aceptar_alternativa`. Úsalo para «¿cuánto paro hay en Málaga?», «datos de Getafe», «¿cuánto gasta el ayuntamiento de Soria por habitante?», «alquiler en Baleares desde 2015», «¿es Gijón zona tensionada?» o «¿qué puesto tiene Andalucía entre las regiones europeas?».
+Da los datos de un lugar de España: un municipio (los 8.100 que hay), una provincia o una comunidad autónoma. Sin `indicador`, devuelve su ficha con el dato de España al lado: por defecto, los datos principales de cada sección (población, paro, renta, vivienda, precios, cuentas públicas, servicios...) y, en `mas_datos`, cuántos más hay en cada una; con `seccion`, todos los de esa sección con su desglose, y con `detalle: "todo"`, la ficha entera. Van siempre el alquiler de referencia (`alquiler_anunciado`, Índice Inmobiliario Fotocasa) y, según el lugar: en los municipios, `en_espana` (su posición entre todos los municipios), el paro y los contratos del mes, la renta por barrios, `alquiler_en_contratos` (SERPAVI; por distritos, con `seccion: "vivienda"`), las cuentas y los contratos del ayuntamiento y `zona_tensionada`; en todos, `insertar_en_tu_web` (el recuadro con sus cifras para pegar en otra web); en las comunidades, `europa` (su puesto entre las regiones de la UE); en comunidades y provincias, `muertes_en_carretera_este_ano` (DGT, provisional). Con `indicador`, devuelve ese dato en ese lugar con su evolución; si el lugar no lo tiene, puede ofrecer el de su provincia o comunidad con un aviso, y una serie municipal con otra definición requiere `aceptar_alternativa`. Úsalo para «¿cuánto paro hay en Málaga?», «datos de Getafe», «¿cuánto gasta el ayuntamiento de Soria por habitante?», «alquiler en Baleares desde 2015», «¿es Gijón zona tensionada?» o «¿qué puesto tiene Andalucía entre las regiones europeas?».
 
 | Parámetro | Tipo | Obligatorio | Qué es |
 |---|---|---|---|
@@ -70,7 +71,7 @@ Da los datos de un lugar de España: un municipio (los 8.100 que hay), una provi
 | `indicador` | texto | no | Identificador del indicador (por ejemplo «tasa-paro»), tal como lo devuelve `buscar_indicadores`. También vale su nombre. Opcional: sin él se devuelve la ficha del lugar. |
 | `seccion` | texto | no | En la ficha, solo los datos de una sección (empleo, vivienda, demografia...), todos y con la cifra exacta, la fuente completa y el código de cada serie (`codigo_serie`). Las secciones de cada lugar, en `mas_datos.por_seccion`. |
 | `detalle` | uno de: `principales`, `todo` | no | En la ficha: `principales` (por defecto), los datos principales de cada sección; `todo`, la ficha entera (hasta 280 datos en una comunidad: mejor una `seccion`). |
-| `desde` | texto | no | Con `indicador`: primer periodo de la serie (2015, 2015-T1, 2015-01). |
+| `desde` | texto | no | Con `indicador`: primer periodo de la serie (2015, 2015-T1, 2015-01). `cambio_en_el_intervalo` dice cuánto ha cambiado desde el mismo periodo de ese año, con las dos cifras. |
 | `hasta` | texto | no | Con indicador: último periodo de la serie. Con un intervalo, cita dato_del_intervalo y como_citar. ultimo_dato conserva el último de toda la edición. |
 | `max_puntos` | número entero, de 1 a 500 | no | Con `indicador`: cuántos puntos de la serie como mucho (40 por defecto). |
 
@@ -78,7 +79,7 @@ Da los datos de un lugar de España: un municipio (los 8.100 que hay), una provi
 
 **Clasificación por comunidades, provincias, municipios o países de la UE**
 
-Ordena las comunidades autónomas, las provincias, los municipios o los 27 países de la UE según un indicador, con su último dato. Con comunidades o provincias, `mapa` enlaza ese mismo dato pintado en el mapa interactivo de la web, para que el usuario lo vea y se mueva por él. Con `municipios`, la lista es la de los de más de 20.000 habitantes (población, renta, paro, vivienda, criminalidad, cuentas del ayuntamiento y otras 25 cifras) y `entre_todos_los_municipios` da los primeros y los últimos de los 8.100. Úsalo para «¿qué comunidad tiene más paro?», «provincias con la vivienda más cara», «municipios más ricos» o «¿qué puesto ocupa España en la UE en deuda pública?».
+Ordena las comunidades autónomas, las provincias, los municipios o los 27 países de la UE según un indicador, con su último dato. Con comunidades o provincias, `mapa` enlaza ese mismo dato pintado en el mapa interactivo de la web, para que el usuario lo vea y se mueva por él. Con `municipios`, la lista es la de los de más de 20.000 habitantes (población, renta, paro, vivienda, criminalidad, cuentas del ayuntamiento y otras 25 cifras) y `entre_todos_los_municipios` da los primeros y los últimos de los 8.100. Con `dentro_de`, los municipios de una provincia o comunidad, también los pequeños. Úsalo para «¿qué comunidad tiene más paro?», «provincias con la vivienda más cara», «municipios más ricos», «pueblo de Teruel con menos habitantes» o «¿qué puesto ocupa España en la UE en deuda pública?».
 
 | Parámetro | Tipo | Obligatorio | Qué es |
 |---|---|---|---|
@@ -87,6 +88,7 @@ Ordena las comunidades autónomas, las provincias, los municipios o los 27 país
 | `nivel` | uno de: `comunidades`, `provincias`, `municipios`, `paises_ue` | sí | Qué se compara: comunidades autónomas, provincias, municipios (los de más de 20.000 habitantes, con el último dato) o países de la Unión Europea. |
 | `orden` | uno de: `mayor_a_menor`, `menor_a_mayor` | no | De mayor a menor por defecto. |
 | `limite` | número entero, de 1 a 60 | no | Cuántos territorios mostrar como máximo (todos por defecto; 20 en los municipios). Al poner un límite, la referencia nacional se da aparte. |
+| `dentro_de` | texto | no | Con `municipios`: solo los de esa provincia o comunidad autónoma, todos, también los pequeños. Para «¿qué pueblo de Teruel tiene menos habitantes?» o «municipio más rico de Galicia». |
 
 ### `proximas_publicaciones`
 
@@ -104,7 +106,7 @@ Qué datos oficiales se publican en los próximos días y a qué hora: paro regi
 
 **Últimos datos publicados**
 
-Qué datos oficiales se han publicado en los últimos días y cómo han quedado los indicadores afectados. Con `territorio`, los datos nuevos de ese municipio, provincia o comunidad (paro registrado, población, renta, alquiler, criminalidad...), cada uno con la cifra de ese lugar, su periodo y cuándo llegó: lo mismo que avisa el botón «Avísame de este lugar» de su ficha. Úsalo para «¿qué datos han salido esta semana?», «¿cuál es el último dato de inflación publicado?» o «¿qué datos nuevos hay de Palencia?».
+Qué datos oficiales se han publicado en los últimos días y cómo han quedado los indicadores afectados; los grandes (paro, afiliación, IPC, EPA, PIB, vivienda…) traen en `noticia` el artículo de la web de ese día, con su titular y su enlace. Con `territorio`, los datos nuevos de ese municipio, provincia o comunidad (paro registrado, población, renta, alquiler, criminalidad...), cada uno con la cifra de ese lugar, su periodo y cuándo llegó: lo mismo que avisa el botón «Avísame de este lugar» de su ficha. Úsalo para «¿qué datos han salido esta semana?», «¿cuál es el último dato de inflación publicado?» o «¿qué datos nuevos hay de Palencia?».
 
 | Parámetro | Tipo | Obligatorio | Qué es |
 |---|---|---|---|
@@ -270,11 +272,11 @@ El balance de mandato de un presidente del Gobierno (Aznar, Zapatero, Rajoy o S�
 
 **Gobierno de España y gobiernos autonómicos**
 
-Quién gobierna: el presidente, los vicepresidentes y los ministros del Gobierno de España con su cartera, su partido y desde cuándo están (según La Moncloa), si el Gobierno está en funciones, los ministerios sin titular y los cambios de Gobierno. Con `ver: "historico"`, todos los gobiernos desde 1977; con `ver: "comunidades"`, el presidente y la fórmula de gobierno de cada comunidad autónoma. Úsalo para «¿quién es el ministro de Sanidad?», «¿quién preside Aragón?» o «¿cuántos gobiernos tuvo González?».
+Quién gobierna: el presidente, los vicepresidentes y los ministros del Gobierno de España con su cartera, su partido y desde cuándo están (según La Moncloa), si el Gobierno está en funciones, los ministerios sin titular y los cambios de Gobierno. Con `ver: "historico"`, todos los gobiernos desde 1977; con `ver: "comunidades"`, el presidente y la fórmula de gobierno de cada comunidad autónoma; con `ver: "sueldos"`, lo que cobran el presidente, los ministros, los altos cargos, los diputados (Hacienda y Congreso) y los presidentes autonómicos (la norma de cada comunidad) frente al salario medio. Úsalo para «¿quién es el ministro de Sanidad?», «¿quién preside Aragón?», «¿cuántos gobiernos tuvo González?», «¿cuánto cobra el presidente del Gobierno?» o «¿qué presidente autonómico cobra más?».
 
 | Parámetro | Tipo | Obligatorio | Qué es |
 |---|---|---|---|
-| `ver` | uno de: `actual`, `historico`, `comunidades` | no | `actual` (por defecto): el Gobierno de hoy. `historico`: los gobiernos desde 1977. `comunidades`: los gobiernos autonómicos. |
+| `ver` | uno de: `actual`, `historico`, `comunidades`, `sueldos` | no | `actual` (por defecto): el Gobierno de hoy. `historico`: los gobiernos desde 1977. `comunidades`: los gobiernos autonómicos. `sueldos`: lo que cobran el presidente, los ministros, los altos cargos, los diputados, los presidentes autonómicos y los alcaldes. |
 | `consulta` | texto | no | Para filtrar: un ministerio o una persona («sanidad», «Robles») en `actual`; una comunidad, un presidente o un partido en `comunidades`. |
 
 ### `seguimiento_del_gobierno`
@@ -480,11 +482,11 @@ La lista de medios que sigue la web con la orientación ideológica que les atri
 
 **Contratos públicos y subvenciones**
 
-A quién contrata y a quién subvenciona el sector público: todo lo adjudicado en los doce últimos meses según la Plataforma de Contratación y las plataformas autonómicas (importe, contratos menores, contratos con una sola oferta, por procedimiento y tipo de órgano, las empresas que más se adjudican y los órganos que más adjudican), las licitaciones más recientes (objeto, órgano, importe y adjudicatario), las convocatorias de subvenciones por año, las mayores concesiones recientes y los mayores beneficiarios de cada año. Úsalo para «contratos de limpieza», «¿quién recibe más subvenciones?» o «últimas convocatorias de ayudas».
+A quién contrata y a quién subvenciona el sector público: todo lo adjudicado en los doce últimos meses según la Plataforma de Contratación y las plataformas autonómicas (importe, contratos menores, contratos con una sola oferta, por procedimiento y tipo de órgano, las empresas que más se adjudican y los órganos que más adjudican), los mayores contratos de España, de cada ayuntamiento y de cada órgano, las licitaciones más recientes (objeto, órgano, importe y adjudicatario), las convocatorias de subvenciones por año, las mayores concesiones recientes y los mayores beneficiarios de cada año. Úsalo para «contratos de limpieza», «¿cuáles son los contratos más grandes del Ayuntamiento de Madrid?», «¿quién recibe más subvenciones?» o «últimas convocatorias de ayudas».
 
 | Parámetro | Tipo | Obligatorio | Qué es |
 |---|---|---|---|
-| `ver` | uno de: `resumen`, `doce_meses`, `licitaciones`, `adjudicatarios`, `organos`, `convocatorias`, `concesiones`, `beneficiarios` | no | `resumen` (por defecto sin `consulta`), `doce_meses` (todo lo adjudicado en los doce últimos meses: importe, contratos menores, ofertas únicas, por procedimiento, tipo de órgano y tipo de contrato), `licitaciones` (por defecto con `consulta`), `adjudicatarios` (las empresas que más se adjudican en doce meses), `organos` (los que más adjudican), `convocatorias` de subvenciones, mayores `concesiones` recientes o mayores `beneficiarios` de un año. |
+| `ver` | uno de: `resumen`, `doce_meses`, `mayores`, `licitaciones`, `adjudicatarios`, `organos`, `convocatorias`, `concesiones`, `beneficiarios` | no | `resumen` (por defecto sin `consulta`), `doce_meses` (todo lo adjudicado en los doce últimos meses: importe, contratos menores, ofertas únicas, por procedimiento, tipo de órgano y tipo de contrato), `mayores` (los contratos de más importe de los doce últimos meses, de mayor a menor: de España, o con `consulta` de un ayuntamiento, un órgano o un asunto), `licitaciones` (las más recientes, por defecto con `consulta`), `adjudicatarios` (las empresas que más se adjudican en doce meses), `organos` (los que más adjudican), `convocatorias` de subvenciones, mayores `concesiones` recientes o mayores `beneficiarios` de un año. |
 | `consulta` | texto | no | Palabras para buscar en el objeto, el órgano o el nombre: «limpieza», «Ayuntamiento de Madrid», «hidrógeno». |
 | `adjudicadas` | sí o no (`true`/`false`) | no | En `licitaciones`: solo las ya adjudicadas. |
 | `ano` | número entero, de 2000 a 2100 | no | En `beneficiarios`: el año (por defecto, el último). |
@@ -504,13 +506,13 @@ Apartados que no son una serie simple y que la web trata a fondo; se elige con `
 
 ### `calculadoras`
 
-**Calculadoras: sueldo neto, subida de precios, hipoteca y piso**
+**Calculadoras: sueldo neto, recibo de impuestos, subida de precios, hipoteca y piso**
 
-Las cinco cuentas de la página de calculadoras de la web, con los datos oficiales de hoy: el sueldo neto de un bruto anual (cotización a la Seguridad Social y retención del IRPF con el algoritmo de la Agencia Tributaria del año, según hijos y situación familiar) y por encima de qué parte de los asalariados queda (deciles de salarios del INE), cuánto ha subido la vida desde un año (IPC), si un sueldo ha subido más o menos que los precios, la cuota de una hipoteca con el euríbor actual (o a tipo fijo) y cuántos años de sueldo cuesta un piso. Úsalo para «¿cuánto me queda limpio de 30.000 € brutos?», «¿gano más que la media?», «¿cuánto valen hoy 1.000 € de 2010?», «¿he perdido poder de compra?» o «¿cuánto pagaría de hipoteca por 200.000 € a 30 años?».
+Las cinco cuentas de la página de calculadoras de la web, con los datos oficiales de hoy: el sueldo neto de un bruto anual (cotización a la Seguridad Social y retención del IRPF con el algoritmo de la Agencia Tributaria del año, según hijos y situación familiar) y por encima de qué parte de los asalariados queda (deciles de salarios del INE), el recibo de impuestos de un sueldo (IRPF y cotización del trabajador y de la empresa, y a qué se dedica cada euro según el gasto por funciones de las administraciones de la IGAE), cuánto ha subido la vida desde un año (IPC), si un sueldo ha subido más o menos que los precios, la cuota de una hipoteca con el euríbor actual (o a tipo fijo) y cuántos años de sueldo cuesta un piso. Úsalo para «¿cuánto me queda limpio de 30.000 € brutos?», «¿gano más que la media?», «¿a dónde van mis impuestos si gano 30.000 €?», «¿cuánto valen hoy 1.000 € de 2010?», «¿he perdido poder de compra?» o «¿cuánto pagaría de hipoteca por 200.000 € a 30 años?».
 
 | Parámetro | Tipo | Obligatorio | Qué es |
 |---|---|---|---|
-| `calculo` | uno de: `sueldo_neto`, `lo_que_ha_subido_la_vida`, `sueldo_frente_a_precios`, `cuota_hipoteca`, `anos_de_sueldo_para_un_piso` | sí | Qué cuenta. |
+| `calculo` | uno de: `sueldo_neto`, `recibo_impuestos`, `lo_que_ha_subido_la_vida`, `sueldo_frente_a_precios`, `cuota_hipoteca`, `anos_de_sueldo_para_un_piso` | sí | Qué cuenta. |
 | `desde_ano` | número entero, de 1950 a 2100 | no | Subida de precios y sueldo: el año de partida (el mismo mes del último IPC). |
 | `importe` | número, de 0 a 100000000 | no | Subida de precios: la cantidad en euros (1.000 por defecto). Hipoteca: lo que se pide prestado (150.000 por defecto). |
 | `sueldo_entonces` | número, desde 0 | no | Sueldo del año de partida, en euros. |
@@ -520,7 +522,7 @@ Las cinco cuentas de la página de calculadoras de la web, con los datos oficial
 | `tipo_fijo` | número, de 0 a 20 | no | Hipoteca fija: el interés anual en %. Sin él, variable con el euríbor. |
 | `metros` | número, de 10 a 1000 | no | Piso: superficie en m² (90 por defecto). |
 | `precio_m2` | número, desde 0 | no | Piso: precio del metro cuadrado (por defecto, la media de España). |
-| `sueldo` | número, de 0 a 100000000 | no | Sueldo neto: el sueldo bruto al año, en euros (obligatorio). Piso: sueldo bruto al año (por defecto, el salario medio). |
+| `sueldo` | número, de 0 a 100000000 | no | Sueldo neto y recibo de impuestos: el sueldo bruto al año, en euros (obligatorio). Piso: sueldo bruto al año (por defecto, el salario medio). |
 | `pagas` | número entero, de 12 a 14 | no | Sueldo neto: 12 o 14 pagas (14 por defecto). |
 | `hijos` | número entero, de 0 a 16 | no | Sueldo neto: hijos menores de 25 años a cargo (0 por defecto). |
 | `hijos_menores_de_3` | número entero, de 0 a 16 | no | Sueldo neto: cuántos de esos hijos tienen menos de 3 años. |
@@ -566,13 +568,13 @@ Las cifras que fija una norma y que hacen falta para calcular cosas de la vida d
 
 **Historias con datos cruzados**
 
-Las historias con datos cruzados de la web: dos datos, uno frente al otro, en las ciudades de más de 50.000 habitantes, con lo que se ve y sin decir por qué pasa. Ahora, la renta por persona frente a la edad media. Da el titular, la correlación, las ciudades de los extremos, la fuente y el periodo de cada dato y, con `ciudad`, dónde cae una ciudad. No atribuyas causas. Úsalo para «¿las ciudades más envejecidas son más pobres?», «¿la renta tiene que ver con la edad?» o «¿dónde está Getafe en renta y edad?».
+Las historias con datos cruzados de la web: dos datos, uno frente al otro, en las ciudades de más de 50.000 habitantes, con lo que se ve y sin decir por qué pasa. Hay seis: renta y edad, paro y renta, esperanza de vida y renta, precio de la vivienda y renta, desigualdad y renta, y criminalidad y renta (sin `historia`, la lista sale en `otras_historias`). Da el titular, la correlación, las ciudades de los extremos, la fuente y el periodo de cada dato y, con `ciudad`, dónde cae una ciudad. No atribuyas causas. Úsalo para «¿las ciudades más envejecidas son más pobres?», «¿hay menos paro en las ciudades ricas?», «¿se vive más años donde hay más renta?», «¿hay más delitos en las ciudades pobres?» o «¿dónde está Getafe en renta y edad?».
 
 | Parámetro | Tipo | Obligatorio | Qué es |
 |---|---|---|---|
-| `historia` | texto | no | Qué historia: «renta-y-edad» (por defecto, la primera). |
+| `historia` | texto | no | Qué historia: «renta-y-edad» (por defecto), «paro-y-renta», «esperanza-de-vida-y-renta», «vivienda-y-renta», «desigualdad-y-renta» o «criminalidad-y-renta». |
 | `ciudad` | texto | no | Una ciudad de más de 50.000 habitantes (nombre o código INE) para ver sus dos datos y su puesto. |
-| `orden` | uno de: `y`, `x` | no | Por qué dato se ordena la lista de ciudades: `y`, el vertical (la renta; por defecto) o `x`, el horizontal (la edad media). |
+| `orden` | uno de: `y`, `x` | no | Por qué dato se ordena la lista de ciudades: `y`, el vertical (el primero del nombre de la historia; por defecto) o `x`, el horizontal. |
 | `limite` | número entero, de 1 a 160 | no | Cuántos resultados como mucho (10 por defecto). |
 
 ### `estudios_consumo`
@@ -624,7 +626,7 @@ Explica en llano los términos que aparecen en los datos: variación interanual,
 
 **Sobre los datos: método, licencia y erratas**
 
-De dónde salen los datos de ¿Cómo va España? y cómo usarlos: las reglas de la web, la licencia (CC BY 4.0), cómo citar, los organismos de origen, la fe de erratas, las revisiones que hacen las fuentes oficiales de datos ya publicados y cuándo terminó la última descarga completa de los datos (`control_de_calidad.recogida`). Úsalo cuando haga falta explicar la fiabilidad, el origen o la licencia de un dato, si los datos están al día, cuánto cuesta la web y cómo se paga, o cómo escribir a la web (correo de contacto para prensa, propuestas y colaboradores, y qué perfiles se buscan).
+De dónde salen los datos de ¿Cómo va España? y cómo usarlos: las reglas de la web, la licencia (CC BY 4.0), cómo citar, los organismos de origen, la fe de erratas, las revisiones que hacen las fuentes oficiales de datos ya publicados y cuándo terminó la última descarga completa de los datos (`control_de_calidad.recogida`). Úsalo cuando haga falta explicar la fiabilidad, el origen o la licencia de un dato, si los datos están al día, cuánto cuesta la web y cómo se paga, o cómo escribir a la web (correo de contacto para prensa, propuestas y colaboradores, y qué perfiles se buscan). Trae también el material para docentes (`material_docente`: tres actividades de clase con datos) y la versión en inglés de la web (`en_ingles`).
 
 | Parámetro | Tipo | Obligatorio | Qué es |
 |---|---|---|---|
@@ -650,6 +652,20 @@ Devuelve el documento completo de un resultado de `search`: los datos, su fuente
 | Parámetro | Tipo | Obligatorio | Qué es |
 |---|---|---|---|
 | `id` | texto | sí | El `id` de un resultado de `search`, por ejemplo «indicador:tasa-paro» o «ley:BOE-A-2023-12203». También vale la dirección de una página de la web. |
+
+## Otras
+
+### `previsiones_economicas`
+
+**Previsiones económicas de los organismos y si acertaron**
+
+Lo que prevén el FMI, la Comisión Europea, la OCDE y el Banco de España para el PIB, la inflación, el paro, el déficit y la deuda de España en este año y los dos siguientes, edición a edición, cómo han cambiado y cuánto se desviaron otros años del dato real. Son previsiones, no datos: cita siempre el organismo y la edición. Úsalo para «¿cuánto crecerá España en 2027?», «¿qué prevé el Banco de España para el paro?» o «¿acertó el FMI con el PIB de 2025?» (con `anio`).
+
+| Parámetro | Tipo | Obligatorio | Qué es |
+|---|---|---|---|
+| `variable` | uno de: `pib`, `inflacion`, `paro`, `saldo`, `deuda` | no | Solo una: `pib`, `inflacion`, `paro`, `saldo` (déficit) o `deuda`. |
+| `organismo` | uno de: `fmi`, `comision`, `ocde`, `bde` | no | Solo uno: `fmi`, `comision`, `ocde` o `bde` (Banco de España). |
+| `anio` | número entero, de 2000 a 2035 | no | Un año: lo que previó cada edición para ese año y, si ya se conoce, el dato real y la diferencia. |
 
 ## Guiones (*prompts*)
 
