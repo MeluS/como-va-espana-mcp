@@ -22,9 +22,17 @@ const json = (obj, status = 200) => new Response(JSON.stringify(obj), { status, 
 
 const clave = (env) => env.STRIPE_SECRET_KEY?.trim() ?? '';
 export const modoPruebas = (env) => /^(?:sk|rk)_test_/.test(clave(env));
+/** Qué falta para encender el pago, sin enseñar ningún valor: null si no falta nada. */
+export function faltaStripe(env) {
+  if (env.APOYO_STRIPE !== '1') return 'apagado';
+  if (!/^(?:sk|rk)_(?:test|live)_\S+$/.test(clave(env))) return clave(env) ? 'clave_con_otro_formato' : 'sin_clave';
+  const w = env.APOYO_STRIPE_WEBHOOK_SECRET?.trim() ?? '';
+  if (!/^whsec_\S+$/.test(w)) return w ? 'secreto_del_aviso_con_otro_formato' : 'sin_secreto_del_aviso';
+  return null;
+}
 /** «real», «pruebas» o false: lo lee /apoya/ para enseñar o no el pago por Stripe. */
 export function estadoStripe(env) {
-  if (env.APOYO_STRIPE !== '1' || !/^(?:sk|rk)_(?:test|live)_[A-Za-z0-9]+$/.test(clave(env)) || !/^whsec_[A-Za-z0-9]+$/.test(env.APOYO_STRIPE_WEBHOOK_SECRET?.trim() ?? '')) return false;
+  if (faltaStripe(env)) return false;
   // Con la clave real hace falta además APOYO_STRIPE_REAL = "1" (tras el visto bueno fiscal).
   if (modoPruebas(env)) return 'pruebas';
   return env.APOYO_STRIPE_REAL === '1' ? 'real' : false;

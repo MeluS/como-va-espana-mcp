@@ -6,7 +6,7 @@
 // La API de Buy Me a Coffee ya no se mantiene (2026): solo quedan los webhooks. De cada aviso se guarda el importe,
 // la moneda, el tipo de evento y la fecha. Nunca el nombre, el correo ni el mensaje de quien aporta.
 
-import { estadoStripe } from './apoyo-stripe.js';
+import { estadoStripe, faltaStripe } from './apoyo-stripe.js';
 
 const json = (obj, status = 200, cache = 'no-store') =>
   new Response(JSON.stringify(obj), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': cache } });
@@ -94,7 +94,7 @@ export async function aportacionesDelMes(env) {
   const desde = (await env.DB.prepare("SELECT recibido_el AS d FROM apoyo_bmc WHERE tipo NOT LIKE 'prueba:%' ORDER BY recibido_el LIMIT 1").first())?.d ?? null;
   const m = { euros: 0, aportaciones: 0, devueltas: 0 };
   for (const f of filas.results ?? []) acumular(m, f);
-  return { configurado: !!env.BMC_WEBHOOK_SECRET, mes, euros: redondear(m.euros), aportaciones: m.aportaciones, desde, stripe: estadoStripe(env) };
+  return { configurado: !!env.BMC_WEBHOOK_SECRET, mes, euros: redondear(m.euros), aportaciones: m.aportaciones, desde, stripe: estadoStripe(env), stripe_falta: estadoStripe(env) ? null : (faltaStripe(env) ?? 'permiso_para_la_clave_real') };
 }
 
 /** En el único día UTC que puede cruzar de mes en Madrid se conserva la hora para clasificar correctamente. */
