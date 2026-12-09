@@ -31,6 +31,7 @@ export function lastmodFor() {
     if (!parts.length) return all;
     const [a, b] = parts;
     if (a === 'indicador' && b) return fecha(b);
+    if (a === 'noticias-de-datos' && b) return read(`articulos-datos/${b}.json`)?.publicado?.slice(0, 10);
     if (a === 'municipio' || (a === 'territorios' && b === 'municipios')) return muni;
     if (a === 'clasificacion') return ranking;
     if (a === 'territorios') return territory;

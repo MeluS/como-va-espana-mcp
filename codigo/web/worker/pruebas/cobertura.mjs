@@ -47,6 +47,7 @@ const DATOS = {
   'calendario/ultimas.json': ['ultimos_datos', {}, null],
   'informes/calendario.json': ['informes_de_organismos', { dias: 400 }, 'proximos'],
   'informes/recientes.json': ['informes_de_organismos', {}], // la lista puede estar vacía si no ha salido nada
+  'articulos-datos/*.json': ['ultimos_datos', { dias: 45, limite: 40 }, null], // `noticia` en cada publicación con artículo
   'informes/articulos/*.json': ['informes_de_organismos', {}], // `articulos`, y el texto entero con `articulo`
   'ocu/catalogo.json': ['estudios_consumo', { fuente: 'ocu' }, 'estudios'],
   'ocu/ediciones/*.json': ['estudios_consumo', { fuente: 'ocu' }, 'estudios'], // cifras solo con permiso del canal y validación
@@ -194,6 +195,7 @@ const PAGINAS = {
   'calendario.ics': ['proximas_publicaciones', {}, null],
   'avisos': ['proximas_publicaciones', { dias: 30 }, 'avisos'],
   'novedades': ['ultimos_datos', {}, null],
+  'noticias-de-datos': ['ultimos_datos', { dias: 45, limite: 40 }, null], // el artículo de cada dato nuevo, en `noticia`
   'glosario': ['glosario', { termino: 'IPC' }, null],
   'metodologia': ['sobre_los_datos', {}, null],
   'estado': ['sobre_los_datos', {}, 'control_de_calidad'],

@@ -855,6 +855,10 @@ await caso('informes_de_organismos', {}, 'ok', (o) => assert.ok(Array.isArray(o.
 }
 await caso('ultimos_datos', {});
 await caso('ultimos_datos', { dias: 30, limite: 40 });
+// El artículo de /noticias-de-datos/ de un dato nuevo llega en `noticia`, con su enlace (vacío si no ha salido ninguno en 45 días).
+await caso('ultimos_datos', { dias: 45, limite: 40 }, 'ok', (o) => {
+  for (const p of o.publicaciones ?? []) if (p.noticia) { assert.match(p.noticia.enlace, /\/noticias-de-datos\/\d{4}-\d{2}-\d{2}-[a-z0-9-]+\/$/); assert.ok(p.noticia.titulo); }
+});
 // Los datos nuevos de un lugar, como el botón «Avísame de este lugar» de su ficha: cada cifra con su periodo.
 await caso('ultimos_datos', { territorio: 'Palencia', dias: 45 }, 'ok', (o) => {
   assert.equal(o.lugar.nombre, 'Palencia');
