@@ -1,4 +1,5 @@
 import { LGTBI } from './lgtbi.js';
+import { INFORMES } from './informes.js';
 // Servidor MCP de ¿Cómo va España?: deja que un asistente (Claude, ChatGPT, Cursor...) consulte los datos de la web
 // y los cite. Es público, gratuito y sin clave, y solo lee: todo sale de los ficheros estáticos ya publicados, salvo
 // las consultas directas al INE y Eurostat (directo.js), que piden a la fuente lo que la web no tiene preparado.
@@ -30,7 +31,7 @@ const ABIERTA = { ...LECTURA, openWorldHint: true };
 const HORA = 3600_000;
 
 /** Todas las herramientas, en el orden en que se presentan: primero el resumen, luego los datos y al final los conectores. */
-export const HERRAMIENTAS = [ACTUALIDAD[0], ...INDICADORES, ...COTEJO, ...POLITICA, ...ACTUALIDAD.slice(1), ...DONDE, ...CONSUMO, ...DIRECTO, ...CONECTORES, ...LGTBI];
+export const HERRAMIENTAS = [ACTUALIDAD[0], ...INDICADORES, ...INFORMES, ...COTEJO, ...POLITICA, ...ACTUALIDAD.slice(1), ...DONDE, ...CONSUMO, ...DIRECTO, ...CONECTORES, ...LGTBI];
 
 export const INSTRUCCIONES = [
   // Lo esencial cabe en el primer párrafo: algunos clientes solo leen los primeros 500 caracteres.

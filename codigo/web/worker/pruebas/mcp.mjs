@@ -415,6 +415,11 @@ await caso('consultar_indicador', { indicador: 'reciclaje-residuos-municipales' 
 // Sueldo del alcalde (ISPA): el de Zaragoza en la ficha del municipio, sin nombre de persona.
 await caso('consultar_territorio', { lugar: 'Zaragoza', indicador: 'sueldo-alcalde' }, 'ok', (o) => assert.ok(/municipio/.test(o.lugar?.tipo ?? '') && o.ultimo_dato?.valor > 30000 && o.ultimo_dato?.valor < 200000 && /^\d{4}$/.test(o.ultimo_dato?.periodo ?? ''), `sueldo del alcalde de Zaragoza: ${JSON.stringify(o).slice(0, 300)}`));
 await caso('consultar_territorio', { lugar: 'Palencia', tipo: 'municipio', indicador: 'ayto-deuda-habitante' }, 'ok', (o) => assert.ok(o.ultimo_dato?.valor > 300 && o.ultimo_dato?.valor < 5000 && /^\d{4}$/.test(o.ultimo_dato?.periodo ?? '') && o.espana, `deuda del ayuntamiento de Palencia: ${JSON.stringify(o).slice(0, 300)}`));
+// El informe «Cómo va <lugar>»: el mismo de /como-va/<lugar>/, con el periodo en cada texto.
+await caso('informe_de_lugar', { lugar: 'Palencia' }, 'ok', (o) => assert.ok(o.tipo === 'municipio' && o.enlace === 'https://comovaespana.es/como-va/palencia/' && o.cifras.length >= 10 && o.cifras.every((c) => /\(.+\)$/.test(c.texto)) && o.cuentas_del_ayuntamiento?.cifras?.length && o.otros_lugares_con_ese_nombre?.length, `informe de Palencia: ${JSON.stringify(o).slice(0, 400)}`));
+await caso('informe_de_lugar', { lugar: 'Palencia', tipo: 'provincia' }, 'ok', (o) => assert.ok(o.tipo === 'provincia' && o.enlace.endsWith('/como-va/provincia-de-palencia/') && o.notas_de_prensa?.length && !o.cuentas_del_ayuntamiento, `informe de la provincia de Palencia: ${JSON.stringify(o).slice(0, 400)}`));
+await caso('informe_de_lugar', { lugar: 'Comunidad de Madrid' }, 'ok', (o) => assert.ok(o.tipo === 'comunidad' && o.cifras.length >= 10, `informe de Madrid: ${JSON.stringify(o).slice(0, 300)}`));
+await caso('informe_de_lugar', { lugar: 'Villaninguna del Monte' }, 'aviso');
 // Asilo (Eurostat): el buscador lo encuentra y la ficha avisa del cambio de definición de julio de 2026.
 await caso('buscar_indicadores', { consulta: 'solicitudes de asilo' }, 'ok', (o) => assert.ok(o.indicadores?.slice(0, 2).some((x) => x.id === 'solicitudes-asilo'), 'el buscador no encuentra el asilo'));
 await caso('consultar_indicador', { indicador: 'asilo-reconocimiento-pct' }, 'ok', (o) => assert.ok(o.ultimo_dato?.valor > 0 && o.ultimo_dato?.valor < 100 && /^\d{4}-Q\d|trimestre/.test(JSON.stringify(o.ultimo_dato)), `asilo aceptado: ${JSON.stringify(o).slice(0, 300)}`));
@@ -1400,7 +1405,7 @@ if (hayDist) {
     // El widget de un lugar lo genera el Worker (worker/widget-lugar.js): lo prueban widget-lugar.mjs y el bloque de arriba.
     if (sinQ.startsWith('/insertar/lugar/')) continue;
     // Las fichas de los municipios de menos de 1.000 habitantes no son ficheros: las sirve el Worker (worker/municipios-pequenos.js).
-    if (sinQ.startsWith('/municipio/') && !fs.existsSync(f)) {
+    if ((sinQ.startsWith('/municipio/') || sinQ.startsWith('/como-va/')) && !fs.existsSync(f)) {
       if (!html.has(sinQ)) { const r = await fetch(new URL(sinQ, URL_MCP)); html.set(sinQ, r.ok ? await r.text() : null); }
       const pag = html.get(sinQ);
       if (pag == null) { rotos++; fallos.push(`Enlace que no existe: ${u}\n    en ${de}`); }
