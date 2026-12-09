@@ -780,7 +780,7 @@ There are more ready-to-copy configurations (Windsurf, Gemini CLI, Codex, a `cur
 ## Tools
 
 <!-- inicio:herramientas -->
-45 tools, all read-only and with a title. The assistant picks which one to use; you don't need to know their names.
+46 tools, all read-only and with a title. The assistant picks which one to use; you don't need to know their names.
 
 ### Indicators and territories
 
@@ -812,6 +812,12 @@ There are more ready-to-copy configurations (Windsurf, Gemini CLI, Codex, a `cur
 |---|---|
 | `en_directo` | Read at that moment from the official source: today's BOE, AEMET weather warnings, the latest IGN earthquakes and the wholesale electricity price. |
 | `problemas_de_suministro` | Whether a medicine has a current supply problem according to AEMPS, since when, until when and whether there are alternatives. |
+
+### Check a text
+
+| Tool | What it does |
+|---|---|
+| `comprobar_cifras` | Checks the figures in an article, a report or a speech against the published series, with no AI on the server. Your assistant extracts the figures from the text or PDF and the server returns a verdict per figure (matches, matches a figure since superseded, another period or a figure later revised, does not match, not comparable, no data or not checkable), with the period and the source. The verdict is about the figure, not about who said it. |
 
 ### Prime Ministers
 

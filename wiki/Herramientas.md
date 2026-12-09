@@ -2,13 +2,14 @@
 
 > Esta página se rehace sola cada día preguntando al servidor (`scripts/actualizar_wiki.py`). Cada descripción es la misma que lee el asistente.
 
-El servidor tiene **45 herramientas**, todas de solo lectura: no cambian nada, no guardan nada y dan siempre lo mismo con los mismos datos. El asistente elige cuál usar; no hace falta saber sus nombres. Si quieres ver qué combinación de herramientas encaja con cada tipo de pregunta, mira [Recetas](Recetas.md).
+El servidor tiene **46 herramientas**, todas de solo lectura: no cambian nada, no guardan nada y dan siempre lo mismo con los mismos datos. El asistente elige cuál usar; no hace falta saber sus nombres. Si quieres ver qué combinación de herramientas encaja con cada tipo de pregunta, mira [Recetas](Recetas.md).
 
 ## Índice
 
 - **Indicadores y territorios:** [`resumen_de_espana`](#resumen_de_espana), [`buscar_indicadores`](#buscar_indicadores), [`consultar_indicador`](#consultar_indicador), [`consultar_territorio`](#consultar_territorio), [`comparar_territorios`](#comparar_territorios), [`proximas_publicaciones`](#proximas_publicaciones), [`ultimos_datos`](#ultimos_datos), [`informes_de_organismos`](#informes_de_organismos)
 - **Todo el INE y Eurostat, en directo:** [`buscar_catalogo`](#buscar_catalogo), [`ver_dimensiones`](#ver_dimensiones), [`consultar_ine`](#consultar_ine), [`consultar_eurostat`](#consultar_eurostat), [`consultar_bde`](#consultar_bde), [`buscar_datasets`](#buscar_datasets)
 - **En directo:** [`en_directo`](#en_directo), [`problemas_de_suministro`](#problemas_de_suministro)
+- **Comprobar un texto:** [`comprobar_cifras`](#comprobar_cifras)
 - **Presidentes del Gobierno:** [`comparar_presidentes`](#comparar_presidentes), [`balance_presidente`](#balance_presidente)
 - **Gobierno, Congreso y elecciones:** [`gobierno`](#gobierno), [`seguimiento_del_gobierno`](#seguimiento_del_gobierno), [`congreso_de_los_diputados`](#congreso_de_los_diputados), [`buscar_votaciones`](#buscar_votaciones), [`resultados_elecciones`](#resultados_elecciones), [`encuestas_electorales`](#encuestas_electorales), [`barometro_cis`](#barometro_cis), [`parlamento_europeo`](#parlamento_europeo), [`simular_escanos`](#simular_escanos)
 - **Leyes y Presupuestos:** [`buscar_leyes`](#buscar_leyes), [`consultar_ley`](#consultar_ley), [`iniciativas_legislativas`](#iniciativas_legislativas), [`presupuestos_del_estado`](#presupuestos_del_estado)
@@ -223,6 +224,19 @@ Dice, en ese momento, si un medicamento tiene un problema de suministro vigente 
 | Parámetro | Tipo | Obligatorio | Qué es |
 |---|---|---|---|
 | `medicamento` | texto | no | Nombre comercial o principio activo, como aparece en el envase («amoxicilina», «Ozempic»). Vacío: el total de avisos vigentes. |
+
+## Comprobar un texto
+
+### `comprobar_cifras`
+
+**Comprobar las cifras de un texto**
+
+Coteja las cifras de un texto (un artículo, un discurso, un informe, un PDF que hayas leído) con las series oficiales publicadas en ¿Cómo va España?. Tú lees el texto y sacas sus cifras, una por afirmación y con su cita literal; el servidor las compara, sin IA, y devuelve un veredicto por cifra, siempre con el periodo y la fuente del dato: «coincide», «coincide con un dato ya superado», «coincide con otro periodo», «coincide con una cifra que la fuente revisó después», «no coincide», «no comparable», «sin dato» o «no comprobable». Hasta 20 cifras por llamada. Pasa `fecha_del_texto` siempre que la sepas: un texto de hace meses citaba el dato de entonces. El veredicto es sobre cada cifra, no sobre el texto ni sobre quien lo dice: no hay «verdadero» ni «falso», ni nota global. Para una sola cifra suelta también vale `consultar_indicador`. Úsalo para: «comprueba las cifras de este artículo», «¿son correctos los datos de este discurso?», «¿es verdad que el paro está en el 10,5 %?».
+
+| Parámetro | Tipo | Obligatorio | Qué es |
+|---|---|---|---|
+| `cifras` | lista de objeto (hasta 20) | sí | Las cifras del texto, una por afirmación. No pongas quién lo dice. |
+| `fecha_del_texto` | texto | no | Cuándo se publicó o se dijo el texto, AAAA-MM-DD. Sirve para saber qué dato era el último entonces. |
 
 ## Presidentes del Gobierno
 
@@ -648,3 +662,4 @@ Algunos programas (Claude, VS Code) los ofrecen como atajos: piden lo que falta 
 | `comparar_presidentes` | Cómo se movió un indicador con cada presidente, con las mismas reglas y el aviso de contexto. | `indicador` (opcional) |
 | `explicar_un_dato` | Un indicador explicado: qué mide, cuánto vale, cómo ha cambiado y cómo queda frente a la UE. | `indicador` |
 | `que_dice_la_prensa` | Cómo titula cada medio un asunto, con la orientación de cada uno según el CIS. | `asunto` (opcional) |
+| `comprobar_un_texto` | Coteja las cifras de un artículo, un discurso o un informe con las series oficiales, una por una y con su periodo. | `texto` (opcional), `fecha` (opcional) |

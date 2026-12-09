@@ -778,7 +778,7 @@ Hay más configuraciones listas para copiar (Windsurf, Gemini CLI, Codex, prueba
 ## Herramientas
 
 <!-- inicio:herramientas -->
-45 herramientas, todas de solo lectura y con título. El asistente elige cuál usar; no hace falta saber sus nombres.
+46 herramientas, todas de solo lectura y con título. El asistente elige cuál usar; no hace falta saber sus nombres.
 
 ### Indicadores y territorios
 
@@ -810,6 +810,12 @@ Hay más configuraciones listas para copiar (Windsurf, Gemini CLI, Codex, prueba
 |---|---|
 | `en_directo` | Leído en ese momento de la fuente oficial: el BOE de hoy, los avisos meteorológicos de AEMET, los últimos terremotos del IGN y el precio mayorista de la luz. |
 | `problemas_de_suministro` | Si un medicamento tiene un problema de suministro vigente según la AEMPS, desde cuándo, hasta cuándo y si hay alternativas. |
+
+### Comprobar un texto
+
+| Herramienta | Qué hace |
+|---|---|
+| `comprobar_cifras` | Coteja las cifras de un artículo, un informe o un discurso con las series publicadas, sin IA. Tu asistente saca las cifras del texto o del PDF y el servidor da un veredicto por cifra (coincide, coincide con un dato ya superado, con otro periodo o con una cifra revisada, no coincide, no comparable, sin dato o no comprobable), con el periodo y la fuente. El veredicto es sobre la cifra, no sobre quien la dice. |
 
 ### Presidentes del Gobierno
 
@@ -937,7 +943,7 @@ Full English version: **[README.en.md](README.en.md)**.
 - **What's inside:** <!-- inicio:n_en -->540+<!-- fin:n_en --> indicators (unemployment, GDP, inflation, housing, debt, pensions, wages, energy...) with full history, for every municipality, province and region, compared with the EU; each Prime Minister's term; Government, Congress votes, election results, polls, CIS surveys, laws (BOE), the state budget, public contracts and grants, and press headlines kept in separate tools.
 - **Sources:** INE, Eurostat, Bank of Spain, ECB, Social Security, SEPE, BOE, Congress, Ministry of the Interior, CIS, OECD, IMF and other public bodies. Updated daily.
 - **Every answer** carries `fuente` (official source), `enlace` (link to the page), `como_citar` (ready-made citation), the exact source series code and whether the figure is provisional.
-- **<!-- inicio:h_en -->45<!-- fin:h_en --> tools**, including `search` and `fetch` for ChatGPT research connectors, and charts rendered in-chat via MCP Apps.
+- **<!-- inicio:h_en -->46<!-- fin:h_en --> tools**, including `search` and `fetch` for ChatGPT research connectors, and charts rendered in-chat via MCP Apps.
 - **Source code:** the server's code is in [`codigo/`](codigo/LEEME.en.md) (MIT), mirrored automatically from the website's repository.
 - **Language:** responses are in Spanish; ask your assistant in any language and it will translate.
 
