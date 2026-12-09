@@ -159,6 +159,8 @@ const PAGINAS = {
   'index.html': ['resumen_de_espana', {}, 'cifras_principales'],
   'indicador': ['consultar_indicador', { indicador: 'ipc-general' }, 'ultimo_dato'],
   'grafica': ['consultar_indicador', { indicador: 'ipc-general' }, 'grafica'],
+  // Las gráficas insertables; el widget de un lugar (/insertar/municipio/ y /insertar/lugar/<id>/, worker/widget-lugar.js) va en
+  // `insertar_en_tu_web` de consultar_territorio, que comprueba la prueba del MCP (mcp.mjs).
   'insertar': ['consultar_indicador', { indicador: 'ipc-general' }, 'ultimo_dato'],
   'datos': ['consultar_indicador', { indicador: 'ipc-general' }, 'ultimo_dato'],
   'buscar': ['buscar_indicadores', { consulta: 'paro juvenil' }, 'indicadores'],

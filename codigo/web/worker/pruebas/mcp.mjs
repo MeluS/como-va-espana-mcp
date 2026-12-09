@@ -194,6 +194,22 @@ assert.equal(plantilla?.mimeType, 'text/html;profile=mcp-app', 'la gráfica del 
   const f = (await rpc('tools/call', { name: 'consultar_territorio', arguments: { lugar: 'Teruel' } })).result;
   assert.ok(!f._meta?.['comovaespana/grafica'], 'la ficha de un lugar no lleva gráfica');
 }
+// El widget «Tu municipio en tu web» (worker/widget-lugar.js): la ficha del MCP lo ofrece y da las mismas cifras.
+{
+  const w = (await llamar('consultar_territorio', { lugar: 'Palencia', tipo: 'municipio' })).o?.insertar_en_tu_web;
+  assert.ok(w?.vista_previa?.endsWith('/insertar/lugar/34120/') && w.generador?.includes('?lugar=34120'), `insertar_en_tu_web: ${JSON.stringify(w)}`);
+  const base = new URL(URL_MCP).origin;
+  const j = await (await fetch(`${base}/insertar/lugar/34120.json`)).json();
+  assert.equal(j.lugar, 'Palencia');
+  assert.ok(j.cifras.length === 4 && j.cifras.every((c) => c.cifra && c.periodo), `widget: ${JSON.stringify(j.cifras)}`);
+  assert.ok(j.cifras.some((c) => /Fotocasa/.test(c.detalle)), 'el alquiler del widget es el del Índice Inmobiliario Fotocasa');
+  const h = await fetch(`${base}/insertar/lugar/p44/?forma=banda&tema=oscuro`);
+  const html = await h.text();
+  assert.equal(h.status, 200);
+  assert.ok(html.includes('Teruel') && html.includes('data-tema="oscuro"') && html.includes('class="banda"'), 'widget de una provincia, en banda y oscuro');
+  assert.ok(!h.headers.get('x-frame-options'), 'el widget se deja insertar');
+  assert.equal((await fetch(`${base}/insertar/lugar/99999/`)).status, 404);
+}
 assert.ok((await rpc('tools/call', { name: 'no_existe', arguments: {} })).error || true);
 const mala = await llamar('consultar_indicador', {});
 assert.ok(mala.error, 'una llamada sin argumentos obligatorios debe avisar');
@@ -1341,6 +1357,8 @@ if (hayDist) {
     if (sinQ === '/mcp' || sinQ === '/mcp/' && !fs.existsSync(f)) continue;
     // Los vídeos están en R2 y los sirve el Worker (worker/videos.js), no la compilación: los prueba videos.mjs.
     if (sinQ.startsWith('/videos/')) continue;
+    // El widget de un lugar lo genera el Worker (worker/widget-lugar.js): lo prueban widget-lugar.mjs y el bloque de arriba.
+    if (sinQ.startsWith('/insertar/lugar/')) continue;
     // Las fichas de los municipios de menos de 1.000 habitantes no son ficheros: las sirve el Worker (worker/municipios-pequenos.js).
     if (sinQ.startsWith('/municipio/') && !fs.existsSync(f)) {
       if (!html.has(sinQ)) { const r = await fetch(new URL(sinQ, URL_MCP)); html.set(sinQ, r.ok ? await r.text() : null); }
