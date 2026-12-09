@@ -332,6 +332,27 @@ async function contratos(ctx, args) {
       fuente: fC, enlace: `${enlace}#licitaciones`, como_citar: `Licitaciones públicas. Fuente: ${C.fuente}, ${VIA} (${enlace}).`,
     };
   }
+  if (ver === 'mayores') {
+    const M = K.mayores;
+    if (!M) throw new Aviso('La lista de los mayores contratos aún no está lista. Mientras, `ver: "organos"` da lo que adjudica cada órgano y `consultar_territorio` lo de cada ayuntamiento.');
+    const L = await leerLineas(ctx, '/mcp-datos/contratos-mayores.txt', 'los mayores contratos');
+    const periodo = M.desde === M.hasta ? mesP(M.desde) : `de ${mesP(M.desde)} a ${mesP(M.hasta)}`;
+    // Un ayuntamiento por su nombre («Ayuntamiento de Madrid», «Madrid»): solo los suyos, no los de otros sitios que lo nombran.
+    const sitio = q ? q.replace(/^(?:el\s+)?(?:excmo\.?\s+)?(?:ayuntamiento|ayto\.?|concello|ajuntament|consistorio)\s+(?:de\s+|del\s+|d')?/, '').trim() : '';
+    const delSitio = sitio ? L.filter((l) => { const v = registroDe(l); return v[6] && norm(v[6]) === sitio; }) : [];
+    let lista, exacto = true, alcance;
+    if (delSitio.length) { lista = delSitio; alcance = `Los mayores contratos que adjudicó el propio Ayuntamiento de ${registroDe(delSitio[0])[6]} (sin sus organismos ni empresas municipales), como mucho cinco.`; }
+    else if (q) { ({ lineas: lista, exacto } = buscarLineas(L, { palabras: terminos(args.consulta) })); if (!exacto) lista = []; alcance = 'Los mayores contratos cuyo objeto, órgano o empresa tienen esas palabras, entre los cinco mayores de cada ayuntamiento, los cinco de cada uno de los 300 órganos que más adjudican y los 50 mayores de España.'; }
+    else { lista = L.filter((l) => l.slice(0, l.indexOf('\t')).split('|')[1] === '1'); alcance = 'Los mayores contratos adjudicados en España.'; }
+    return sinVacios({
+      periodo, que_hay: alcance,
+      contratos: lista.slice(0, args.limite ?? 10).map((l) => { const v = registroDe(l); return sinVacios({ importe: v[0], importe_texto: eur(v[0]), objeto: v[1], organo: v[2], empresas: v[3] || null, fecha_de_adjudicacion: v[4], ayuntamiento: v[6], contrato_menor: v[7] ? true : null, url: v[5] || null }); }),
+      nota: lista.length ? null : 'Ningún contrato de la lista coincide: la lista tiene los mayores de cada sitio, no todos. Para un ayuntamiento, usa su nombre («Ayuntamiento de Soria»); lo que adjudicó en total sale en `consultar_territorio`, y lo de un órgano en `ver: "organos"`.',
+      aviso_periodo: M.meses < 12 ? `La lista cubre ${M.meses === 1 ? 'un mes' : `${M.meses} meses`} (${periodo}) y se completa hacia atrás hasta los doce últimos meses.` : null,
+      aviso: 'Importes adjudicados sin IVA. En los acuerdos marco, el importe es el del lote entero. Si el adjudicatario es una persona, no se publica su nombre.',
+      fuente: fP, enlace: `${enlace}#doce-meses`, como_citar: `Mayores contratos públicos, ${periodo}. Fuente: ${P?.fuente ?? 'Plataforma de Contratación del Sector Público'}, ${VIA} (${enlace}).`,
+    });
+  }
   if (ver === 'adjudicatarios' && P) {
     const lista = P.empresas.filter((w) => contiene(w.nombre, w.nif));
     return {
@@ -1420,9 +1441,9 @@ export const ACTUALIDAD = [
   {
     nombre: 'contratos_y_subvenciones',
     titulo: 'Contratos públicos y subvenciones',
-    descripcion: 'A quién contrata y a quién subvenciona el sector público: todo lo adjudicado en los doce últimos meses según la Plataforma de Contratación y las plataformas autonómicas (importe, contratos menores, contratos con una sola oferta, por procedimiento y tipo de órgano, las empresas que más se adjudican y los órganos que más adjudican), las licitaciones más recientes (objeto, órgano, importe y adjudicatario), las convocatorias de subvenciones por año, las mayores concesiones recientes y los mayores beneficiarios de cada año. Úsalo para «contratos de limpieza», «¿quién recibe más subvenciones?» o «últimas convocatorias de ayudas».',
+    descripcion: 'A quién contrata y a quién subvenciona el sector público: todo lo adjudicado en los doce últimos meses según la Plataforma de Contratación y las plataformas autonómicas (importe, contratos menores, contratos con una sola oferta, por procedimiento y tipo de órgano, las empresas que más se adjudican y los órganos que más adjudican), los mayores contratos de España, de cada ayuntamiento y de cada órgano, las licitaciones más recientes (objeto, órgano, importe y adjudicatario), las convocatorias de subvenciones por año, las mayores concesiones recientes y los mayores beneficiarios de cada año. Úsalo para «contratos de limpieza», «¿cuáles son los contratos más grandes del Ayuntamiento de Madrid?», «¿quién recibe más subvenciones?» o «últimas convocatorias de ayudas».',
     entrada: z.object({
-      ver: z.enum(['resumen', 'doce_meses', 'licitaciones', 'adjudicatarios', 'organos', 'convocatorias', 'concesiones', 'beneficiarios']).optional().describe('`resumen` (por defecto sin `consulta`), `doce_meses` (todo lo adjudicado en los doce últimos meses: importe, contratos menores, ofertas únicas, por procedimiento, tipo de órgano y tipo de contrato), `licitaciones` (por defecto con `consulta`), `adjudicatarios` (las empresas que más se adjudican en doce meses), `organos` (los que más adjudican), `convocatorias` de subvenciones, mayores `concesiones` recientes o mayores `beneficiarios` de un año.'),
+      ver: z.enum(['resumen', 'doce_meses', 'mayores', 'licitaciones', 'adjudicatarios', 'organos', 'convocatorias', 'concesiones', 'beneficiarios']).optional().describe('`resumen` (por defecto sin `consulta`), `doce_meses` (todo lo adjudicado en los doce últimos meses: importe, contratos menores, ofertas únicas, por procedimiento, tipo de órgano y tipo de contrato), `mayores` (los contratos de más importe de los doce últimos meses, de mayor a menor: de España, o con `consulta` de un ayuntamiento, un órgano o un asunto), `licitaciones` (las más recientes, por defecto con `consulta`), `adjudicatarios` (las empresas que más se adjudican en doce meses), `organos` (los que más adjudican), `convocatorias` de subvenciones, mayores `concesiones` recientes o mayores `beneficiarios` de un año.'),
       consulta: texto().optional().describe('Palabras para buscar en el objeto, el órgano o el nombre: «limpieza», «Ayuntamiento de Madrid», «hidrógeno».'),
       adjudicadas: z.boolean().optional().describe('En `licitaciones`: solo las ya adjudicadas.'),
       ano: z.coerce.number().int().min(2000).max(2100).optional().describe('En `beneficiarios`: el año (por defecto, el último).'),

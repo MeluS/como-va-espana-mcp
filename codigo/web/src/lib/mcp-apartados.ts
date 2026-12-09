@@ -417,6 +417,8 @@ function contratos() {
   const p = readData<any>('contratos/placsp.json');
   return {
     contratacion: p ? (({ municipios, ...resto }) => resto)(p) : null,
+    // De qué meses es la lista de mayores contratos (contratos-mayores.txt): se completa mes a mes hacia atrás.
+    mayores: ((m) => (m ? { desde: m.desde, hasta: m.hasta, meses: m.meses } : null))(readData<any>('contratos/placsp-mayores.json')),
     contratos: c ? {
       updated_at: c.updated_at, fuente: c.source, fuente_url: c.source_url, licitaciones: (c.tenders ?? []).length, adjudicado: c.awarded ?? null,
       // Solo empresas y entidades: de una persona no se publica el nombre.
@@ -441,6 +443,29 @@ function licitacionesLineas() {
       reg: [t.id, t.title, t.body, t.amount ?? null, t.status_label ?? t.status, t.updated, t.url, awardText(t), t.awarded_amount ?? null, (t.awards ?? []).reduce((n: number, a: any) => Math.max(n, a.offers ?? 0), 0) || null],
     };
   }));
+}
+
+/** Los mayores contratos de los doce últimos meses (contratacion_placsp.py): una línea por contrato, de mayor a menor importe,
+ * con los de España, los de cada ayuntamiento y los de los órganos que más adjudican, sin repetir. En `meta`, el código del
+ * municipio (para filtrar por ayuntamiento) y si es de los 50 mayores de España. */
+function mayoresContratosLineas() {
+  const d = readData<any>('contratos/placsp-mayores.json');
+  if (!d) return '';
+  const vistos = new Map<string, [any, boolean]>();
+  const poner = (x: any, espana = false) => {
+    const k = `${x.organo}|${x.url || x.objeto}|${x.importe}`;
+    const ya = vistos.get(k);
+    if (ya) ya[1] ||= espana; else vistos.set(k, [x, espana]);
+  };
+  for (const x of d.espana ?? []) poner(x, true);
+  for (const l of Object.values<any[]>(d.municipios ?? {})) for (const x of l) poner(x);
+  for (const o of d.organos ?? []) for (const x of o.contratos) poner(x);
+  const filas = [...vistos.values()].sort((a, b) => b[0].importe - a[0].importe);
+  return lineas(filas.map(([x, espana]) => ({
+    meta: [x.municipio ?? '', espana ? 1 : 0],
+    busca: `${x.objeto} ${x.organo} ${x.empresas} ${x.nombre_municipio ? `ayuntamiento de ${x.nombre_municipio}` : ''}`,
+    reg: [x.importe, x.objeto, x.organo, x.empresas, x.fecha, x.url, x.nombre_municipio ?? null, x.menor ? 1 : 0],
+  })));
 }
 
 // --- Apartados con datos propios: demografía, ejecución de la inversión y alquiler ---------------------------
@@ -687,6 +712,7 @@ export function ficherosMcp(): Map<string, () => string> {
   f.set('titulares.txt', titularesLineas);
   f.set('contratos.json', () => json(contratos()));
   f.set('licitaciones.txt', licitacionesLineas);
+  f.set('contratos-mayores.txt', mayoresContratosLineas);
   f.set('temas.json', () => json(temas()));
   f.set('ia-indicadores.json', () => json(iaIndicadores()));
   f.set('calculadoras.json', () => {

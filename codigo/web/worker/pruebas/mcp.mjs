@@ -1056,6 +1056,13 @@ await caso('contratos_y_subvenciones', { ver: 'licitaciones', consulta: 'limpiez
 await caso('contratos_y_subvenciones', { ver: 'licitaciones', consulta: 'ayuntamiento de madrid', adjudicadas: true });
 await caso('contratos_y_subvenciones', { ver: 'convocatorias', ano: 2024 });
 await caso('contratos_y_subvenciones', { ver: 'licitaciones', consulta: 'zzzqqq' }, 'ok');
+// Los mayores contratos (contratos-mayores.txt): de mayor a menor, y los de un ayuntamiento son solo suyos.
+if (fs.existsSync(`${DIST}mcp-datos/contratos-mayores.txt`) && fs.statSync(`${DIST}mcp-datos/contratos-mayores.txt`).size) {
+  const orden = (o) => o.contratos.every((x, i, l) => !i || l[i - 1].importe >= x.importe);
+  await caso('contratos_y_subvenciones', { ver: 'mayores' }, 'ok', (o) => assert.ok(o.contratos.length === 10 && orden(o) && o.contratos[0].importe > 1e6 && o.periodo, `mayores de España: ${JSON.stringify(o).slice(0, 300)}`));
+  await caso('contratos_y_subvenciones', { ver: 'mayores', consulta: 'Ayuntamiento de Madrid' }, 'ok', (o) => assert.ok(o.contratos.length && orden(o) && o.contratos.every((x) => x.ayuntamiento === 'Madrid'), `mayores del Ayuntamiento de Madrid: ${JSON.stringify(o.contratos).slice(0, 400)}`));
+  await caso('contratos_y_subvenciones', { ver: 'mayores', consulta: 'zzzqqq' }, 'ok', (o) => assert.ok(!o.contratos?.length && o.nota));
+} else await caso('contratos_y_subvenciones', { ver: 'mayores' }, 'aviso');
 for (const tema of ['piramide_de_poblacion', 'nacidos_en_el_extranjero', 'ejecucion_de_la_inversion', 'propiedad_del_alquiler', 'viviendas_sin_residentes', 'inquilinos_por_nacionalidad']) await caso('datos_a_fondo', { tema });
 // España en el mundo y las previsiones del FMI.
 await caso('datos_a_fondo', { tema: 'espana_en_el_mundo' }, 'ok', (o) => assert.ok(o.indicadores.length >= 20 && o.indicadores.every((x) => x.espana && x.puesto_de_espana && x.enlace), `España en el mundo: ${JSON.stringify(o).slice(0, 300)}`));

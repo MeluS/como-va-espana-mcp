@@ -90,6 +90,7 @@ const DATOS = {
   'calidad/produccion.json': ['sobre_los_datos', {}, 'control_de_calidad'],
   'contratos/contratos.json': ['contratos_y_subvenciones', { ver: 'licitaciones', consulta: 'obras' }, null],
   'contratos/placsp.json': ['contratos_y_subvenciones', { ver: 'doce_meses' }, 'por_procedimiento'],
+  'contratos/placsp-mayores.json': ['contratos_y_subvenciones', { ver: 'mayores' }, 'contratos'],
   'contratos/placsp/*.json.gz': { fuera: 'resumen de cada mes que contratacion_placsp.py guarda para no volver a bajar los ficheros de la Plataforma de Contratación; lo que suman los doce últimos llega en contratos_y_subvenciones (doce_meses, organos, adjudicatarios) y en consultar_territorio (contratos_del_ayuntamiento)' },
   'contratos/placsp/*.claves': { fuera: 'huellas de las adjudicaciones ya contadas, que contratacion_placsp.py guarda para no contar dos veces una que se vuelve a publicar; no son datos' },
   'subvenciones/subvenciones.json': ['contratos_y_subvenciones', { ver: 'convocatorias' }, null],
