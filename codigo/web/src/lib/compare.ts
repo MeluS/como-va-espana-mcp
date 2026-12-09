@@ -120,6 +120,8 @@ export type CountryPair = {
   t: string;
   es: number;
   other: number;
+  estadoEs?: Point['s'];
+  estadoOtro?: Point['s'];
   /** Para España: mejor, peor o sin sentido claro (o empate). */
   tone: 'good' | 'bad' | 'neutral';
   flat: boolean;
@@ -147,12 +149,14 @@ export function countryPair(i: Indicator, code: string, name: string): CountryPa
   const es = regs.find((r) => r.code === 'ES');
   const ot = regs.find((r) => r.code === code);
   if (!es || !ot) return null;
-  const byT = new Map(ot.points.map((p) => [p.t, p.v]));
+  const byT = new Map(ot.points.map((p) => [p.t, p]));
   let t: string | null = null;
   for (let k = es.points.length - 1; k >= 0; k--) if (byT.has(es.points[k].t)) { t = es.points[k].t; break; }
   if (!t || tNum(es.points[es.points.length - 1].t) - tNum(t) > MAX_LAG) return null;
-  const a = es.points.find((p) => p.t === t)!.v;
-  const b = byT.get(t)!;
+  const puntoEs = es.points.find((p) => p.t === t)!;
+  const puntoOtro = byT.get(t)!;
+  const a = puntoEs.v;
+  const b = puntoOtro.v;
   const pp = (i.delta ?? (i.unit.startsWith('%') ? 'pp' : 'pct')) === 'pp' || i.unit.startsWith('%');
   const d = a - b;
   // Eurostat suele dar un decimal menos que la fuente nacional: no se pintan ceros que no están en el dato.
@@ -165,7 +169,7 @@ export function countryPair(i: Indicator, code: string, name: string): CountryPa
   const vals = regs.map((r) => r.points.find((p) => p.t === t)?.v).filter((v): v is number => v !== undefined);
   const pos = (v: number) => (!clear ? null : 1 + vals.filter((x) => (i.better === 'up' ? x > v : x < v)).length);
   return {
-    indicator: i, t, es: a, other: b, tone, flat,
+    indicator: i, t, es: a, other: b, estadoEs: puntoEs.s, estadoOtro: puntoOtro.s, tone, flat,
     dec,
     diffShort: flat ? 'Igual' : `${abs} ${d > 0 ? 'más' : 'menos'}`,
     diffText: flat ? `Igual que ${name}` : `${abs} ${d > 0 ? 'más' : 'menos'} que ${name}`,
