@@ -1,5 +1,5 @@
 // Las cuentas de las historias con datos cruzados, sin lecturas de disco, para poder probarlas solas.
-type Textos = { corto: string; mas: string; menos: string };
+type Textos = { corto: string; mas: string; menos: string; g?: 'm' };
 
 /** Coeficiente de correlación de Pearson. */
 export function correlacion(p: { x: number; y: number }[]): number {
@@ -33,8 +33,9 @@ export const tramo = (r: number): 'apenas' | 'algo' | 'bastante' => (Math.abs(r)
 
 export function titularDe(d: { x: Textos; y: Textos }, r: number): string {
   const t = tramo(r);
-  if (t === 'apenas') return `En las ciudades grandes, ${d.y.corto} y ${d.x.corto} apenas van juntas`;
-  const lado = r > 0 ? 'alta' : 'baja';
+  // «la renta y la edad apenas van juntas», «el precio y la renta apenas van juntos».
+  if (t === 'apenas') return `En las ciudades grandes, ${d.y.corto} y ${d.x.corto} apenas van ${d.x.g === 'm' || d.y.g === 'm' ? 'juntos' : 'juntas'}`;
+  const lado = (r > 0 ? 'alt' : 'baj') + (d.y.g === 'm' ? 'o' : 'a');
   return t === 'algo'
     ? `En las ciudades grandes, ${d.y.corto} tiende a ser algo más ${lado} en las ${d.x.mas}, con muchas excepciones`
     : `En las ciudades grandes, ${d.y.corto} es más ${lado} en las ${d.x.mas}`;

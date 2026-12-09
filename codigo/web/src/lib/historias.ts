@@ -9,14 +9,43 @@ import { correlacion, correlacionPuestos, tramo, titularDe, mediana } from './hi
 export { correlacion, correlacionPuestos, tramo, titularDe };
 
 export const CIUDAD_MIN = 50000;
-type Eje = { id: string; k: string; col: number; corto: string; unidad: string; dec: number; mas: string; menos: string };
+/** La correlación con dos decimales y el signo menos de imprenta, como en «de −1 a 1». */
+export const fmtCorrelacion = (v: number) => fmtNumber(v, 2).replace('-', '−');
+// Los textos de cada dato, para que el titular y las frases salgan bien escritos con cualquier pareja:
+//   corto «la renta» · g: género de `corto` (por defecto femenino) · mas/menos: cómo se llama a las ciudades de un lado y
+//   de otro («de más renta») · de: en «la mediana de …» · con: lo que sigue a la cifra («de renta por persona») ·
+//   laMas/laMenos: «La de más renta por persona es…» y «la de menos» · su: «acertar su renta» · eje: rótulo del eje ·
+//   nota: una aclaración de método, nunca una causa.
+type Eje = { id: string; k: string; col: number; corto: string; g?: 'm'; unidad: string; dec: number; mas: string; menos: string; de: string; con: string; laMas: string; laMenos: string; su: string; eje: string; nota?: string };
 type Def = { id: string; tema: string; x: Eje; y: Eje };
 
+const EDAD: Eje = { id: 'edad-media', k: 'edad', col: 12, corto: 'la edad media', unidad: 'años', dec: 1, mas: 'de más edad', menos: 'más jóvenes', de: 'edad', con: 'de edad media', laMas: 'La de más edad media', laMenos: 'la más joven', su: 'su edad media', eje: 'Edad media, en años' };
+const RENTA = { id: 'renta-media', k: 'renta', col: 6, corto: 'la renta', unidad: '€', dec: 0, de: 'renta', con: 'de renta por persona', laMas: 'La de más renta por persona', laMenos: 'la de menos', su: 'su renta', eje: 'Renta por persona, en €', nota: 'La renta es la media por persona del municipio, que no dice cómo se reparte dentro de él.' };
+// En horizontal, «en las de más renta»; en vertical, «más jóvenes con más renta».
+const RENTA_X: Eje = { ...RENTA, mas: 'de más renta', menos: 'de menos renta' };
+const RENTA_Y: Eje = { ...RENTA, mas: 'con más renta', menos: 'con menos renta' };
+
 const DEFS: Def[] = [
+  { id: 'renta-y-edad', tema: 'Renta y edad', x: EDAD, y: RENTA_Y },
   {
-    id: 'renta-y-edad', tema: 'Renta y edad',
-    x: { id: 'edad-media', k: 'edad', col: 12, corto: 'la edad media', unidad: 'años', dec: 1, mas: 'de más edad', menos: 'más jóvenes' },
-    y: { id: 'renta-media', k: 'renta', col: 6, corto: 'la renta', unidad: '€', dec: 0, mas: 'con más renta', menos: 'con menos renta' },
+    id: 'paro-y-renta', tema: 'Paro y renta', x: RENTA_X,
+    y: { id: 'tasa-paro-municipios', k: 'tparo', col: 38, corto: 'la tasa de paro', unidad: '%', dec: 1, mas: 'con más paro', menos: 'con menos paro', de: 'paro', con: 'de tasa de paro', laMas: 'La de más paro', laMenos: 'la de menos', su: 'su tasa de paro', eje: 'Tasa de paro, en %', nota: 'La tasa de paro es la estimación anual del INE para los municipios grandes (Indicadores Urbanos), no el paro registrado de cada mes.' },
+  },
+  {
+    id: 'esperanza-de-vida-y-renta', tema: 'Esperanza de vida y renta', x: RENTA_X,
+    y: { id: 'esperanza-vida', k: 'evida', col: 22, corto: 'la esperanza de vida', unidad: 'años', dec: 1, mas: 'donde se vive más años', menos: 'donde se vive menos años', de: 'esperanza de vida', con: 'de esperanza de vida', laMas: 'La de mayor esperanza de vida', laMenos: 'la de menor', su: 'su esperanza de vida', eje: 'Esperanza de vida al nacer, en años' },
+  },
+  {
+    id: 'vivienda-y-renta', tema: 'Precio de la vivienda y renta', x: RENTA_X,
+    y: { id: 'precio-vivienda-m2', k: 'vtas', col: 33, corto: 'el precio de la vivienda', g: 'm', unidad: '€/m²', dec: 0, mas: 'con la vivienda más cara', menos: 'con la vivienda más barata', de: 'precio de la vivienda', con: 'de valor tasado', laMas: 'La de vivienda más cara', laMenos: 'la de vivienda más barata', su: 'su precio de la vivienda', eje: 'Precio de la vivienda, en € por metro cuadrado', nota: 'El precio de la vivienda es el valor tasado medio de la vivienda libre por metro cuadrado, que el Ministerio de Vivienda solo da en los municipios de más de 25.000 habitantes.' },
+  },
+  {
+    id: 'desigualdad-y-renta', tema: 'Desigualdad y renta', x: RENTA_X,
+    y: { id: 'gini-renta', k: 'gini', col: 16, corto: 'la desigualdad de renta', unidad: 'sobre 100', dec: 1, mas: 'más desiguales', menos: 'menos desiguales', de: 'desigualdad', con: 'en el índice de Gini', laMas: 'La más desigual', laMenos: 'la menos desigual', su: 'su desigualdad', eje: 'Desigualdad de renta (índice de Gini, de 0 a 100)', nota: 'El índice de Gini va de 0, si todos tuvieran la misma renta, a 100, si una sola persona la tuviera toda.' },
+  },
+  {
+    id: 'criminalidad-y-renta', tema: 'Criminalidad y renta', x: RENTA_X,
+    y: { id: 'criminalidad-tasa', k: 'crim', col: 10, corto: 'la criminalidad', unidad: 'infracciones por 1.000 habitantes', dec: 1, mas: 'con más infracciones penales', menos: 'con menos infracciones penales', de: 'criminalidad', con: '', laMas: 'La de más infracciones penales por habitante', laMenos: 'la de menos', su: 'su tasa de criminalidad', eje: 'Infracciones penales por 1.000 habitantes', nota: 'Las infracciones penales son las conocidas por la policía en los últimos doce meses; se cuentan donde ocurren y se dividen entre los habitantes empadronados.' },
   },
 ];
 
@@ -43,7 +72,12 @@ function construir(d: Def) {
   };
   const por = (f: (p: PuntoHistoria) => number) => puntos.slice().sort((a, b) => f(b) - f(a));
   const ex = { maxX: por((p) => p.x)[0], minX: por((p) => -p.x)[0], maxY: por((p) => p.y)[0], minY: por((p) => -p.y)[0] };
-  const eje = (e: Eje) => ({ ...e, nombre: ind(e.id).name, fuente: ind(e.id).source, fuenteUrl: ind(e.id).source_url, t: meta.tr?.[e.k] ?? '', periodo: meta.t[e.k] ?? '', es: meta.es[e.k] ?? null });
+  // La fuente es la de la serie por municipios, que no siempre es la de la serie de España (la esperanza de vida).
+  const fuente = (id: string) => {
+    const i = ind(id) as any; const mu = i.series_regions?.muni as { org: string; code: string; url: string } | undefined;
+    return { fuente: mu && !String(i.source).startsWith(mu.org) ? `${mu.org}, ${mu.code.split(' (')[0]}` : i.source as string, fuenteUrl: (mu?.url ?? i.source_url) as string };
+  };
+  const eje = (e: Eje) => ({ ...e, nombre: ind(e.id).name, ...fuente(e.id), t: meta.tr?.[e.k] ?? '', periodo: meta.t[e.k] ?? '', es: meta.es[e.k] ?? null });
   const x = eje(d.x); const y = eje(d.y);
   const fx = (v: number) => `${fmtNumber(v, d.x.dec)} ${d.x.unidad}`; const fy = (v: number) => `${fmtNumber(v, d.y.dec)} ${d.y.unidad}`;
   const n = puntos.length;
@@ -52,11 +86,16 @@ function construir(d: Def) {
     titular: titularDe(d, r),
     entradilla: `Cada punto es una de las ${n} ciudades de más de ${fmtNumber(CIUDAD_MIN, 0)} habitantes con los dos datos. Las hay ${d.x.menos} ${d.y.mas} y ${d.x.mas} ${d.y.menos}, y al revés. Que dos datos vayan juntos, o que no vayan, no dice que uno cause el otro.`,
     hechos: [
-      `De las ${n} ciudades, ${cuadrantes.menosX_masY} están por debajo de la mediana de edad (${fx(mx)}) y por encima de la de renta (${fy(my)}); ${cuadrantes.masX_masY}, por encima de las dos; ${cuadrantes.menosX_menosY}, por debajo de las dos; y ${cuadrantes.masX_menosY}, por encima en edad y por debajo en renta.`,
-      `La de más renta por persona es ${ex.maxY.nombre} (${fy(ex.maxY.y)}, con ${fx(ex.maxY.x)} de edad media) y la de menos, ${ex.minY.nombre} (${fy(ex.minY.y)}, ${fx(ex.minY.x)}).`,
-      `La de más edad media es ${ex.maxX.nombre} (${fx(ex.maxX.x)}, ${fy(ex.maxX.y)}) y la más joven, ${ex.minX.nombre} (${fx(ex.minX.x)}, ${fy(ex.minX.y)}).`,
+      `De las ${n} ciudades, ${cuadrantes.menosX_masY} están por debajo de la mediana de ${d.x.de} (${fx(mx)}) y por encima de la de ${d.y.de} (${fy(my)}); ${cuadrantes.masX_masY}, por encima de las dos; ${cuadrantes.menosX_menosY}, por debajo de las dos; y ${cuadrantes.masX_menosY}, por encima en ${d.x.de} y por debajo en ${d.y.de}.`,
+      `${d.y.laMas} es ${ex.maxY.nombre} (${fy(ex.maxY.y)}, con ${fx(ex.maxY.x)} ${d.x.con}) y ${d.y.laMenos}, ${ex.minY.nombre} (${fy(ex.minY.y)}, ${fx(ex.minY.x)}).`,
+      `${d.x.laMas} es ${ex.maxX.nombre} (${fx(ex.maxX.x)}, ${fy(ex.maxX.y)}) y ${d.x.laMenos}, ${ex.minX.nombre} (${fx(ex.minX.x)}, ${fy(ex.minX.y)}).`,
     ],
-    medida: `Si se ordenan las ciudades por cada dato, la correlación entre los dos puestos es ${fmtNumber(r, 2)}, en una escala de −1 a 1 donde 0 es ninguna relación. Con las cifras tal cual es ${fmtNumber(lineal, 2)}: unas pocas ciudades con una renta muy alta pesan mucho en esa cuenta.`,
+    medida: `Si se ordenan las ciudades por cada dato, la correlación entre los dos puestos es ${fmtCorrelacion(r)}, en una escala de −1 a 1 donde 0 es ninguna relación. Con las cifras tal cual es ${fmtCorrelacion(lineal)}${Math.abs(lineal - r) >= 0.1 ? ': unas pocas ciudades con cifras muy alejadas del resto pesan mucho en esa cuenta' : ''}.`,
+    // Para la página: cómo de bien se acierta un dato sabiendo el otro, y las aclaraciones de método de cada dato.
+    ayuda: `Saber ${d.x.corto} de una ciudad ${tramo(r) === 'apenas' ? 'no ayuda casi nada a' : tramo(r) === 'algo' ? 'ayuda poco a' : 'ayuda a'} acertar ${d.y.su}.`,
+    notas: [...new Set([d.y.nota, d.x.nota].filter(Boolean))] as string[],
+    // «INE (2025) e INE (2024)», o una sola vez si los dos datos salen de la misma publicación y son del mismo periodo.
+    fuentes: y.fuente === x.fuente && y.periodo === x.periodo ? `${y.fuente} (${y.periodo}), los dos datos` : `${y.fuente} (${y.periodo}) ${/^h?i/i.test(x.fuente) ? 'e' : 'y'} ${x.fuente} (${x.periodo})`,
   };
 }
 

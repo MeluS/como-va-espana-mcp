@@ -967,6 +967,8 @@ async function historiasDatos(ctx, args) {
   if (!h) throw new Aviso(`No hay ninguna historia «${args.historia}».`, { historias: lista });
   const enlace = `${SITE}${h.href}`;
   const v = (e, x) => `${n(x, e.dec)} ${e.unidad}`;
+  // La cifra con lo que la acompaña en la página («15.948 € de renta por persona», «49,9 infracciones por 1.000 habitantes»).
+  const cifra = (e, x) => [v(e, x), e.con ?? `de ${e.nombre.toLowerCase()}`].filter(Boolean).join(' ');
   const fila = (p) => ({ ciudad: p[1], [h.y.id.replace(/-/g, '_')]: p[4], [h.x.id.replace(/-/g, '_')]: p[3], habitantes: p[5], ...(p[2] ? { enlace: `${SITE}${p[2]}` } : {}) });
   const puesto = (k, x) => h.puntos.filter((p) => p[k] > x).length + 1;
   let ciudad;
@@ -976,7 +978,7 @@ async function historiasDatos(ctx, args) {
     if (!p) throw new Aviso(`«${args.ciudad}» no está entre las ${h.puntos.length} ciudades de más de ${n(K.minimo_habitantes)} habitantes de esta historia. Para un municipio más pequeño, \`consultar_territorio\`.`);
     ciudad = {
       ...fila(p),
-      texto: `${p[1]}: ${v(h.y, p[4])} de ${h.y.nombre.toLowerCase()} (${h.y.periodo}), la ${puesto(4, p[4])}.ª más alta de ${h.puntos.length}, y ${v(h.x, p[3])} de ${h.x.nombre.toLowerCase()} (${h.x.periodo}), la ${puesto(3, p[3])}.ª más alta.`,
+      texto: `${p[1]}: ${cifra(h.y, p[4])} (${h.y.periodo}), la ${puesto(4, p[4])}.ª más alta de ${h.puntos.length}, y ${cifra(h.x, p[3])} (${h.x.periodo}), la ${puesto(3, p[3])}.ª más alta.`,
       frente_a_la_mediana: `${p[4] >= h.y.mediana ? 'Por encima' : 'Por debajo'} de la mediana en ${h.y.nombre.toLowerCase()} (${v(h.y, h.y.mediana)}) y ${p[3] >= h.x.mediana ? 'por encima' : 'por debajo'} en ${h.x.nombre.toLowerCase()} (${v(h.x, h.x.mediana)}).`,
     };
   }
@@ -990,8 +992,10 @@ async function historiasDatos(ctx, args) {
     texto: `${h.titular}. ${h.y.nombre} (${h.y.periodo}) frente a ${h.x.nombre.toLowerCase()} (${h.x.periodo}) en ${h.puntos.length} ciudades de más de ${n(K.minimo_habitantes)} habitantes. ${h.medida}`,
     que_es: h.entradilla,
     lo_que_se_ve: h.hechos,
+    ...(h.ayuda ? { cuanto_ayuda_un_dato_a_acertar_el_otro: h.ayuda } : {}),
+    ...(h.notas?.length ? { notas_de_metodo: h.notas } : {}),
     correlacion_entre_puestos: h.r, correlacion_lineal: h.lineal,
-    como_leer: 'La correlación mide cuánto van juntas dos cifras, de −1 a 1; no dice que una cause la otra. El titular sale de la correlación entre puestos (Spearman), que no depende de unas pocas ciudades con cifras muy altas; la lineal (Pearson) se da al lado. No atribuyas causas al contarlo. Los dos datos son el último publicado de cada serie y no son del mismo año.',
+    como_leer: 'La correlación mide cuánto van juntas dos cifras, de −1 a 1; no dice que una cause la otra. El titular sale de la correlación entre puestos (Spearman), que no depende de unas pocas ciudades con cifras muy altas; la lineal (Pearson) se da al lado. No atribuyas causas al contarlo. Los dos datos son el último publicado de cada serie y pueden no ser del mismo periodo: di el de cada uno.',
     dato_vertical: eje(h.y), dato_horizontal: eje(h.x),
     ciudad,
     ciudades: { cuantas: h.puntos.length, orden: `de más a menos ${(orden === 3 ? h.x : h.y).nombre.toLowerCase()}`, primeras: ordenadas.slice(0, tope).map(fila), ultimas: ordenadas.slice(-Math.min(tope, 5)).map(fila) },
@@ -999,7 +1003,7 @@ async function historiasDatos(ctx, args) {
     otras_historias: lista.filter((x) => x.historia !== h.id),
     como_seguir: 'Con `ciudad`, los dos datos de una ciudad y su puesto. Con `orden: "x"`, ordenadas por el dato horizontal. El resto de datos de cada municipio, con `consultar_territorio`.',
     enlace,
-    como_citar: `${h.titular}. ${h.y.fuente} (${h.y.periodo}) y ${h.x.fuente} (${h.x.periodo}), ${VIA} (${enlace}).`,
+    como_citar: `${h.titular}. ${h.fuentes ?? `${h.y.fuente} (${h.y.periodo}) y ${h.x.fuente} (${h.x.periodo})`}, ${VIA} (${enlace}).`,
   });
 }
 
@@ -1468,11 +1472,11 @@ export const ACTUALIDAD = [
   {
     nombre: 'historias',
     titulo: 'Historias con datos cruzados',
-    descripcion: 'Las historias con datos cruzados de la web: dos datos, uno frente al otro, en las ciudades de más de 50.000 habitantes, con lo que se ve y sin decir por qué pasa. Ahora, la renta por persona frente a la edad media. Da el titular, la correlación, las ciudades de los extremos, la fuente y el periodo de cada dato y, con `ciudad`, dónde cae una ciudad. No atribuyas causas. Úsalo para «¿las ciudades más envejecidas son más pobres?», «¿la renta tiene que ver con la edad?» o «¿dónde está Getafe en renta y edad?».',
+    descripcion: 'Las historias con datos cruzados de la web: dos datos, uno frente al otro, en las ciudades de más de 50.000 habitantes, con lo que se ve y sin decir por qué pasa. Hay seis: renta y edad, paro y renta, esperanza de vida y renta, precio de la vivienda y renta, desigualdad y renta, y criminalidad y renta (sin `historia`, la lista sale en `otras_historias`). Da el titular, la correlación, las ciudades de los extremos, la fuente y el periodo de cada dato y, con `ciudad`, dónde cae una ciudad. No atribuyas causas. Úsalo para «¿las ciudades más envejecidas son más pobres?», «¿hay menos paro en las ciudades ricas?», «¿se vive más años donde hay más renta?», «¿hay más delitos en las ciudades pobres?» o «¿dónde está Getafe en renta y edad?».',
     entrada: z.object({
-      historia: texto(60).optional().describe('Qué historia: «renta-y-edad» (por defecto, la primera).'),
+      historia: texto(60).optional().describe('Qué historia: «renta-y-edad» (por defecto), «paro-y-renta», «esperanza-de-vida-y-renta», «vivienda-y-renta», «desigualdad-y-renta» o «criminalidad-y-renta».'),
       ciudad: texto(80).optional().describe('Una ciudad de más de 50.000 habitantes (nombre o código INE) para ver sus dos datos y su puesto.'),
-      orden: z.enum(['y', 'x']).optional().describe('Por qué dato se ordena la lista de ciudades: `y`, el vertical (la renta; por defecto) o `x`, el horizontal (la edad media).'),
+      orden: z.enum(['y', 'x']).optional().describe('Por qué dato se ordena la lista de ciudades: `y`, el vertical (el primero del nombre de la historia; por defecto) o `x`, el horizontal.'),
       limite: limite(160, 10),
     }),
     hacer: historiasDatos,

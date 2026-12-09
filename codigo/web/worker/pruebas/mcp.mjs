@@ -1158,15 +1158,30 @@ await caso('calcular_tu_inflacion', { lugar: 'Narnia' }, 'aviso');
 await caso('calculadoras', { calculo: 'lo_que_ha_subido_la_vida', desde_ano: 2010, importe: 1000 }, 'ok', (o) => assert.ok(/1\.000 € de \w+ de 2010 equivalen a/.test(o.resultado) && o.datos_hasta, `subida: ${o.resultado}`));
 await caso('calculadoras', { calculo: 'sueldo_frente_a_precios', desde_ano: 2015, sueldo_entonces: 1500, sueldo_ahora: 1900 }, 'ok', (o) => assert.ok(o.poder_de_compra && /hacen falta/.test(o.resultado)));
 await caso('calculadoras', { calculo: 'sueldo_frente_a_precios', desde_ano: 2015 }, 'aviso');
-// Historias con datos cruzados: el mismo titular y los mismos periodos que la página, sin atribuir causas.
-await caso('historias', {}, 'ok', async (o) => {
-  const html = (await (await fetch(new URL('/historias/renta-y-edad/', URL_MCP))).text()).replace(/<[^>]+>/g, ' ').replace(/&#39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/\s+/g, ' ');
-  assert.ok(html.includes(o.titular), 'el titular de la página');
-  assert.ok(html.includes(o.dato_vertical.periodo_texto) && html.includes(o.dato_horizontal.periodo_texto), 'los periodos de la página');
+// Historias con datos cruzados: en cada una, el mismo titular y los mismos periodos que su página, sin atribuir causas.
+const limpio = async (ruta) => (await (await fetch(new URL(ruta, URL_MCP))).text()).replace(/<[^>]+>/g, ' ').replace(/&#39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/\s+/g, ' ');
+const SIN_CAUSAS = /\b(porque|debido a|a causa de|provoca|gracias a|por culpa de)\b/i;
+const historiaComoLaPagina = async (o) => {
+  const html = await limpio(new URL(o.enlace).pathname);
+  assert.ok(html.includes(o.titular), `el titular de la página de ${o.historia}`);
+  assert.ok(html.includes(o.dato_vertical.periodo_texto) && html.includes(o.dato_horizontal.periodo_texto), `los periodos de la página de ${o.historia}`);
+  assert.ok(o.dato_vertical.fuente?.nombre && o.dato_horizontal.fuente?.nombre, `las fuentes de ${o.historia}`);
   assert.ok(Math.abs(o.correlacion_entre_puestos) <= 1 && Math.abs(o.correlacion_lineal) <= 1);
-  assert.ok(o.ciudades.cuantas > 100 && o.ciudades.primeras.length === 10);
-  assert.ok(!/\b(porque|debido a|a causa de|provoca)\b/i.test(JSON.stringify([o.titular, o.lo_que_se_ve])), 'no atribuye causas');
+  assert.ok(o.ciudades.cuantas > 100 && o.ciudades.primeras.length === 10, `ciudades de ${o.historia}: ${o.ciudades.cuantas}`);
+  assert.ok(!SIN_CAUSAS.test(JSON.stringify([o.titular, o.lo_que_se_ve, o.cuanto_ayuda_un_dato_a_acertar_el_otro, o.notas_de_metodo])), `${o.historia} no atribuye causas`);
+};
+let OTRAS_HISTORIAS = [];
+await caso('historias', {}, 'ok', async (o) => {
+  assert.equal(o.historia, 'renta-y-edad');
+  await historiaComoLaPagina(o);
+  OTRAS_HISTORIAS = o.otras_historias;
+  assert.ok(OTRAS_HISTORIAS.length >= 5, `otras historias: ${OTRAS_HISTORIAS.length}`);
+  const indice = await limpio('/historias/');
+  for (const h of [o, ...OTRAS_HISTORIAS]) assert.ok(indice.includes(h.titular), `el índice trae «${h.titular}»`);
 });
+for (const h of OTRAS_HISTORIAS) await caso('historias', { historia: h.historia }, 'ok', async (o) => { assert.equal(o.titular, h.titular); await historiaComoLaPagina(o); });
+await caso('historias', { historia: 'paro-y-renta', ciudad: 'Vigo' }, 'ok', (o) => { assert.equal(o.ciudad.ciudad, 'Vigo'); assert.match(o.ciudad.texto, /% de tasa de paro \(\d{4}\)/); assert.match(o.ciudad.texto, /€ de renta por persona \(\d{4}\)/); });
+await caso('historias', { historia: 'Criminalidad y renta', ciudad: 'Getafe' }, 'ok', (o) => { assert.equal(o.historia, 'criminalidad-y-renta'); assert.match(o.ciudad.texto, /infracciones por 1\.000 habitantes \(/); });
 await caso('historias', { ciudad: 'Getafe', orden: 'x', limite: 3 }, 'ok', (o) => { assert.equal(o.ciudad.ciudad, 'Getafe'); assert.match(o.ciudad.texto, /\(\d{4}\)/); assert.equal(o.ciudades.primeras.length, 3); });
 await caso('historias', { ciudad: 'Villanueva de la Nada' }, 'aviso');
 await caso('historias', { historia: 'no-existe' }, 'aviso');
