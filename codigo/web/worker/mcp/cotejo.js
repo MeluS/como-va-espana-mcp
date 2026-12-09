@@ -195,6 +195,23 @@ function seriesDe(ix, c) {
   return { principal, cierta, otraFuente: fuente === false, hermanas: validas.filter((x) => x !== principal).slice(0, 30), alias: claras.slice(0, r.alias), parecidas: [] };
 }
 
+// Palabras que no distinguen una serie de otra.
+const VACIAS = new Set(['tasa', 'numero', 'total', 'media', 'medio', 'indice', 'porcentaje', 'precio', 'anual', 'mensual', 'espana', 'sobre', 'para', 'cada', 'segun', 'entre', 'desde', 'hasta', 'personas', 'datos', 'variacion', 'ultimos', 'meses', 'anos']);
+const raices = (t) => norm(t).split(/[^a-z0-9]+/).filter((w) => w.length >= 4 && !VACIAS.has(w)).map((w) => w.slice(0, 6));
+/**
+ * La palabra de la cita que es propia de una serie hermana y no de la principal ni de lo que dice `dato`: «el paro
+ * juvenil es del 30 %» con `dato: "paro"` habla de «Paro juvenil», no de «Tasa de paro». Con eso la serie no es segura.
+ */
+function matizDeOtra(c, principal, hermanas) {
+  const propias = new Set([...raices(principal.n), ...raices(c.dato)]);
+  const cita = new Set(raices(c.cita));
+  for (const h of hermanas) {
+    const palabra = norm(h.n).split(/[^a-z0-9]+/).find((w) => w.length >= 4 && !VACIAS.has(w) && !propias.has(w.slice(0, 6)) && cita.has(w.slice(0, 6)));
+    if (palabra) return { serie: h, palabra };
+  }
+  return null;
+}
+
 // --- Frases ---------------------------------------------------------------------------------------------------------
 
 const vt = (x, v) => valueText(x.ind, v);
@@ -458,6 +475,7 @@ async function comprobarUna(ctx, ix, c, n) {
   let explicacion = explicar(x, c, r, lugar);
   let veredicto = r.veredicto;
   const otras = [];
+  const matiz = s.hermanas?.length ? matizDeOtra(c, x, s.hermanas) : null;
 
   // 4. Si no coincide, puede que el texto hable de otra serie con un nombre parecido. Un «no coincide» exige que no.
   const flojo = veredicto === 'no_coincide' || veredicto === 'coincide_otro_periodo' || (veredicto === 'coincide_dato_superado' && r.vigente_entonces === false)
@@ -468,7 +486,8 @@ async function comprobarUna(ctx, ix, c, n) {
     // juvenil, el de las mujeres) y solo cuentan si la cifra es precisa: un «12 %» en redondo coincide con alguno por casualidad.
     const nacional = d.nivel === 'es';
     const precisa = media(c.valor) <= 0.01 * Math.abs(c.valor);
-    const candidatas = s.hermanas.filter((h) => s.alias.includes(h) || precisa);
+    const candidatas = s.hermanas.filter((h) => s.alias.includes(h) || precisa || h === matiz?.serie);
+    if (matiz) candidatas.sort((a, b) => (b === matiz.serie) - (a === matiz.serie));
     const posibles = (nacional ? candidatas.filter((h) => quizas(h, c)) : candidatas).slice(0, MAX_HERMANAS);
     for (const h of posibles) {
       for (const l of lugares.lista.filter((o) => disponible(h, o)).slice(0, 2)) {
@@ -490,6 +509,9 @@ async function comprobarUna(ctx, ix, c, n) {
     if (otras.length) {
       veredicto = 'no_comparable';
       explicacion = `${explicacion} Pero la cifra del texto sí es la de ${otras.map((o) => `«${o.nombre}»${o.lugar ? ` en ${o.lugar}` : ''}: ${o.dato}`).join('; y la de ')}. Si el texto habla de ese dato, vuelve a llamar con su identificador en \`dato\`.`;
+    } else if (eraNoCoincide && matiz) {
+      veredicto = 'no_comparable';
+      explicacion = `${explicacion} No es seguro que el texto hable de esta serie: la frase dice «${matiz.palabra}», que es propio de «${matiz.serie.n}». Si habla de ese dato, pasa su identificador («${matiz.serie.id}») en \`dato\`.`;
     } else if (eraNoCoincide && !s.cierta) {
       veredicto = 'no_comparable';
       explicacion = `${explicacion} No es seguro que el texto hable de esta serie${s.otraFuente ? `: cita otra fuente («${c.fuente_citada}») y esta es de ${x.src}` : s.hermanas.length ? `: «${c.dato}» puede ser también ${s.hermanas.map((h) => `«${h.n}»`).join(', ')}` : ''}. Para un veredicto firme, pasa en \`dato\` el identificador exacto.`;

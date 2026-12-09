@@ -183,6 +183,12 @@ try {
     const juvenil = await una({ dato: 'paro', valor: 23.33, unidad: '%' });
     assert.equal(juvenil.veredicto, 'no_comparable');
     assert.equal(juvenil.otras_series[0].id, 'tasa-paro-juvenil');
+    // La frase nombra el matiz de una serie hermana («juvenil», «subyacente») que `dato` calla: la serie ya no es segura.
+    const matiz = (await llamar({ cifras: [{ cita: 'El paro juvenil está en el 55 %', dato: 'paro', valor: 55, unidad: '%' }] })).cifras[0];
+    assert.equal(matiz.veredicto, 'no_comparable');
+    assert.match(matiz.explicacion, /juvenil/);
+    assert.equal((await llamar({ cifras: [{ cita: 'El paro está en el 55 %', dato: 'paro', valor: 55, unidad: '%' }] })).cifras[0].veredicto, 'no_coincide');
+    assert.equal((await llamar({ cifras: [{ cita: 'La inflación subyacente fue del 19 %', dato: 'inflación', valor: 19, unidad: '%' }] })).cifras[0].veredicto, 'no_comparable');
     assert.equal((await una({ dato: 'tasa-paro', valor: 2.4, unidad: 'millones de personas' })).veredicto, 'no_comparable');
     const epa = await una({ dato: 'parados', valor: 3, unidad: 'millones', fuente_citada: 'EPA' });
     assert.equal(epa.veredicto, 'no_comparable');
