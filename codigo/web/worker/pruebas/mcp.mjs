@@ -1248,6 +1248,11 @@ await caso('proximas_publicaciones', { dias: 30 }, 'ok', (o) => assert.ok(o.avis
 // «Seguir este dato»: cualquier indicador que no cambie a diario lleva el enlace para seguirlo, tenga o no fecha en el calendario.
 await caso('consultar_indicador', { indicador: 'espera-quirurgica-dias', max_puntos: 2 }, 'ok', (o) => assert.equal(o.seguir_este_dato, 'https://comovaespana.es/avisos/?dato=espera-quirurgica-dias'));
 await caso('consultar_indicador', { indicador: 'tasa-paro', max_puntos: 2 }, 'ok', (o) => assert.equal(o.seguir_este_dato, 'https://comovaespana.es/avisos/?dato=tasa-paro'));
+// Versión en inglés (/en/): los 50 indicadores traducidos dan su nombre y su página en inglés; los demás, nada.
+await caso('consultar_indicador', { indicador: 'tasa-paro', max_puntos: 2 }, 'ok', (o) => assert.deepEqual(o.en_ingles, { nombre: 'Unemployment rate', enlace: 'https://comovaespana.es/en/indicator/tasa-paro/' }));
+await caso('consultar_indicador', { indicador: 'alquiler-fotocasa', max_puntos: 2 }, 'ok', (o) => assert.match(o.en_ingles?.nombre ?? '', /Fotocasa Real Estate Index/));
+await caso('consultar_indicador', { indicador: 'huelgas-numero', max_puntos: 2 }, 'ok', (o) => assert.equal(o.en_ingles, undefined));
+await caso('sobre_los_datos', {}, 'ok', (o) => assert.ok(o.material_docente?.actividades?.length === 3 && o.material_docente.enlace.endsWith('/docentes/') && o.en_ingles?.enlace.endsWith('/en/'), `sobre_los_datos: sin el material docente o el inglés ${JSON.stringify(o.material_docente)}`));
 // Generación eléctrica por tecnología (Red Eléctrica).
 await caso('datos_a_fondo', { tema: 'generacion_electrica' }, 'ok', (o) => {
   const e = o.espana_ultimos_12_meses;

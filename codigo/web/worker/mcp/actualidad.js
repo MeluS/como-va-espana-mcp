@@ -1368,6 +1368,17 @@ async function sobre(ctx, args) {
       condicion: CONDICION,
       enlace: `${SITE}/contacto/`,
     },
+    // Paquete para docentes (/docentes/) y versión en inglés (/en/), del plan para crecer (9-12-2026).
+    material_docente: {
+      que_es: 'Tres actividades de clase para Economía de Bachillerato y FP, de unos 50 minutos, con soluciones calculadas con los últimos datos publicados y su periodo. Se imprimen con o sin soluciones.',
+      actividades: [
+        { titulo: '¿Ha subido tu dinero más que los precios?', tema: 'inflación y poder adquisitivo', indicadores: ['ipc-general', 'salario-minimo', 'pension-media'], enlace: `${SITE}/docentes/#precios` },
+        { titulo: 'El paro de tu provincia', tema: 'mercado de trabajo', indicadores: ['tasa-paro', 'tasa-paro-juvenil'], enlace: `${SITE}/docentes/#paro` },
+        { titulo: '¿Cuánto debe el Estado y de dónde saca el dinero?', tema: 'sector público', indicadores: ['deuda-pib', 'deficit-pib', 'ingresos-publicos-pib', 'gasto-publico-pib', 'presion-fiscal'], enlace: `${SITE}/docentes/#estado` },
+      ],
+      enlace: `${SITE}/docentes/`,
+    },
+    en_ingles: { que_es: 'How is Spain doing?: portada, 50 indicadores y la explicación del servidor MCP en inglés. El nombre en inglés y la página de cada indicador van en `en_ingles` de `consultar_indicador`.', enlace: `${SITE}/en/`, servidor_mcp: `${SITE}/en/mcp/` },
     como_citar: 'Cada respuesta trae un campo `como_citar` con el dato o estudio, su periodo, la fuente y la dirección de la página. Los estudios OCU se identifican como encuestas o estudios de consumo.',
     limites: ['Los datos dicen qué pasó, no por qué: no atribuyen causas.', 'Las series cambian cuando la fuente revisa sus datos: `ver: "revisiones"` las recoge.', 'Los textos marcados como generados con inteligencia artificial pueden contener errores; las cifras no pasan por ningún modelo.'],
     mas: { metodologia: `${SITE}/metodologia/`, neutralidad: `${SITE}/metodologia/#neutralidad`, fe_de_erratas: `${SITE}/erratas/`, estado_de_los_datos: `${SITE}/estado/`, datos_abiertos_y_api: `${SITE}/datos-abiertos/`, servidor_mcp: `${SITE}/mcp/`, glosario: `${SITE}/glosario/`, contacto: `${SITE}/contacto/` },
@@ -1681,7 +1692,7 @@ export const ACTUALIDAD = [
   {
     nombre: 'sobre_los_datos',
     titulo: 'Sobre los datos: método, licencia y erratas',
-    descripcion: 'De dónde salen los datos de ¿Cómo va España? y cómo usarlos: las reglas de la web, la licencia (CC BY 4.0), cómo citar, los organismos de origen, la fe de erratas, las revisiones que hacen las fuentes oficiales de datos ya publicados y cuándo terminó la última descarga completa de los datos (`control_de_calidad.recogida`). Úsalo cuando haga falta explicar la fiabilidad, el origen o la licencia de un dato, si los datos están al día, cuánto cuesta la web y cómo se paga, o cómo escribir a la web (correo de contacto para prensa, propuestas y colaboradores, y qué perfiles se buscan).',
+    descripcion: 'De dónde salen los datos de ¿Cómo va España? y cómo usarlos: las reglas de la web, la licencia (CC BY 4.0), cómo citar, los organismos de origen, la fe de erratas, las revisiones que hacen las fuentes oficiales de datos ya publicados y cuándo terminó la última descarga completa de los datos (`control_de_calidad.recogida`). Úsalo cuando haga falta explicar la fiabilidad, el origen o la licencia de un dato, si los datos están al día, cuánto cuesta la web y cómo se paga, o cómo escribir a la web (correo de contacto para prensa, propuestas y colaboradores, y qué perfiles se buscan). Trae también el material para docentes (`material_docente`: tres actividades de clase con datos) y la versión en inglés de la web (`en_ingles`).',
     entrada: z.object({
       ver: z.enum(['general', 'fuentes', 'erratas', 'revisiones']).optional().describe('`general` (por defecto), `fuentes` (organismos), `erratas` (correcciones de la web) o `revisiones` (cambios de las fuentes).'),
       limite: limite(50, 20),

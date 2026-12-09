@@ -31,6 +31,8 @@ export function lastmodFor() {
     if (!parts.length) return all;
     const [a, b] = parts;
     if (a === 'indicador' && b) return fecha(b);
+    // Versión en inglés (/en/): la portada cambia con cualquier dato y cada ficha, con el suyo.
+    if (a === 'en') return b === 'indicator' && parts[2] ? fecha(parts[2]) : b ? undefined : all;
     if (a === 'noticias-de-datos' && b) return read(`articulos-datos/${b}.json`)?.publicado?.slice(0, 10);
     if (a === 'municipio' || (a === 'territorios' && b === 'municipios')) return muni;
     if (a === 'clasificacion') return ranking;
