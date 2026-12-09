@@ -174,6 +174,9 @@ async function congreso(ctx) {
     ...(c.turnout_source_url ? { fuente_participacion: c.turnout_source_url } : {}),
     fuente: fuente(c.source, c.source_url),
   };
+  // UPN-PP es la coalición del PP en Navarra: va aparte, pero las encuestas y muchos medios la suman al PP.
+  const pp = c.seats.find((s) => s.party === 'PP'), upn = c.seats.find((s) => s.party === 'UPN-PP');
+  if (pp && upn) out.pp_con_upn = { escanos: pp.seats + upn.seats, ...(pp.pct != null && upn.pct != null ? { voto_pct: Number((pp.pct + upn.pct).toFixed(2)) } : {}), nota: `UPN-PP es la coalición del PP con UPN en Navarra y va aparte en el reparto. Sumada, el PP tiene ${pp.seats + upn.seats} escaños: es la cifra que dan las encuestas y \`encuestas_electorales\`. Al dar los escaños del PP, di si cuentas los de UPN-PP.` };
   if (c.previous) {
     const p = c.previous;
     out.legislatura_anterior = sinVacios({

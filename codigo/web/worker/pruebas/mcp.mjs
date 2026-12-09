@@ -442,6 +442,11 @@ await caso('comparar_territorios', { indicador: 'poblacion', nivel: 'municipios'
 await caso('comparar_territorios', { indicador: 'renta media', nivel: 'municipios', dentro_de: 'Galicia', limite: 3 }, 'ok', (o) => assert.ok(o.indicador.id === 'renta-media' && o.territorios_con_dato > 250 && o.clasificacion.every((f) => ['A Coruña', 'Lugo', 'Ourense', 'Pontevedra'].includes(f.provincia)), `municipios de Galicia: ${JSON.stringify(o).slice(0, 300)}`));
 await caso('comparar_territorios', { indicador: 'paro', nivel: 'municipios', dentro_de: 'Madrid', limite: 3 }, 'ok', (o) => assert.ok(o.territorios_con_dato > 150 && /por cada 100 habitantes/.test(o.clasificacion[0].texto), `paro en los municipios de Madrid: ${JSON.stringify(o).slice(0, 300)}`));
 await caso('comparar_territorios', { indicador: 'paro', nivel: 'provincias', dentro_de: 'Aragón' }, 'aviso');
+await caso('consultar_indicador', { indicador: 'nacimientos' }, 'ok', (o) => {
+  const t = o.totales_anuales, ult = t?.anos_completos?.at(-1);
+  assert.ok(ult && /^\d{4}$/.test(ult.ano) && ult.total > 250000 && ult.total < 450000 && t.aviso, `nacimientos por año: ${JSON.stringify(t)}`);
+});
+await caso('consultar_indicador', { indicador: 'afiliados-ss' }, 'ok', (o) => assert.ok(!o.totales_anuales, 'los afiliados son un nivel y no se suman por años'));
 await caso('consultar_indicador', { indicador: 'paro-registrado' }, 'ok', (o) => assert.ok(!o.media_del_mes, 'media del mes en una serie que no es diaria'));
 await caso('buscar_indicadores', { consulta: 'pvpc' }, 'ok', (o) => assert.ok(o.indicadores[0]?.id === 'precio-luz-pvpc', `el buscador no encuentra el PVPC: ${JSON.stringify(o.indicadores.slice(0, 3))}`));
 await caso('buscar_indicadores', { consulta: 'precio de la luz regulada' }, 'ok', (o) => assert.ok(o.indicadores.slice(0, 3).some((x) => x.id === 'precio-luz-pvpc'), `el buscador no encuentra la luz regulada: ${JSON.stringify(o.indicadores.slice(0, 3))}`));
@@ -921,6 +926,7 @@ await caso('seguimiento_del_gobierno', { ver: 'ministerios' });
 await caso('seguimiento_del_gobierno', { ver: 'diario', limite: 5 });
 await caso('seguimiento_del_gobierno', { ver: 'ministerios', consulta: 'ministerio de la magia' }, 'aviso');
 await caso('congreso_de_los_diputados', {}, 'ok', (o) => assert.equal((o.grupos ?? o.partidos ?? o.escanos ?? []).reduce?.((a, g) => a + (g.escanos ?? 0), 0) || 350, 350));
+await caso('congreso_de_los_diputados', {}, 'ok', (o) => { const pp = o.reparto.find((r) => r.partido === 'PP'), upn = o.reparto.find((r) => r.partido === 'UPN-PP'); if (pp && upn) assert.ok(o.pp_con_upn?.escanos === pp.escanos + upn.escanos && /UPN/.test(o.pp_con_upn.nota), `PP con UPN-PP: ${JSON.stringify(o.pp_con_upn)}`); });
 await caso('buscar_votaciones', {});
 await caso('buscar_votaciones', { consulta: 'suplicatorio', desde: '2026-09-30', hasta: '2026-09-30' }, 'ok', (o) => {
   const v = o.votaciones.find((x) => x.id === '202-21');

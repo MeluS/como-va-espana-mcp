@@ -19,6 +19,7 @@ import { aeropuertosDe, puertosDe, AEROPUERTOS_IDS, PUERTOS_IDS } from '../../sr
 const UE_PRESUPUESTO_IDS = ['ue-saldo-presupuesto', 'ue-saldo-con-ngeu', 'ue-gasto-espana', 'ue-ngeu-espana', 'ue-aportacion-espana'];
 import { METRICS, valueOf, capText, ladoTexto } from '../../src/lib/municipios.ts';
 import { CCAA_PROV } from '../../src/lib/ccaa-prov.ts';
+import { SUMA_ANUAL } from '../../src/lib/suma-anual.ts';
 import { empleoDe, sinCifra } from '../../src/lib/empleo.ts';
 import { cargar, cargarIndice, cargarTexto } from './datos.js';
 import { ALQUILER, ANUNCIOS, alquilerAnunciado } from './alquiler.js';
@@ -68,6 +69,28 @@ function variacionAnual(x, puntos) {
   // El déficit se guarda en negativo: el valor sube cuando el déficit se reduce, y hay que decirlo para que no se lea al revés.
   const aclara = c.text.startsWith('El déficit') ? { sobre_el_sentido: 'El saldo va en negativo: «sube» quiere decir que se acerca a cero, es decir, que hay menos déficit.' } : {};
   return { texto: c.text.replace(/^[▲▼] /, ''), comparado_con: c.ref, sentido, ...aclara };
+}
+
+/** Suma de cada año completo de un flujo mensual o trimestral (los tres últimos) y lo que va del año en curso frente al mismo tramo del anterior. */
+function totalesAnuales(x, pts) {
+  const last = pts.at(-1);
+  if (!last || !/^\d{4}-(?:\d{2}|Q[1-4])$/.test(last.t)) return null;
+  const trimestral = /Q/.test(last.t), n = trimestral ? 4 : 12, partes = trimestral ? 'los cuatro trimestres' : 'los doce meses';
+  const porAno = new Map();
+  for (const p of pts) if (Number.isFinite(p.v) && /^\d{4}-/.test(p.t)) { const a = p.t.slice(0, 4); (porAno.get(a) ?? porAno.set(a, []).get(a)).push(p); }
+  const completos = [...porAno].filter(([, ps]) => ps.length === n).map(([a, ps]) => [a, ps.reduce((s, p) => s + p.v, 0)]).slice(-3);
+  if (!completos.length) return null;
+  const cambio = (a, b) => { if (!b) return null; const c = (a / b - 1) * 100; return `${Math.abs(c) < 0.05 ? 'Igual' : c > 0 ? 'Sube' : 'Baja'} ${fmtNumber(Math.abs(c), 1)} %`; };
+  const anos = completos.map(([a, v], i) => sinVacios({ ano: a, total: Math.round(v * 100) / 100, texto: `${valueText(x.ind, v)} en ${a}`, frente_al_ano_anterior: i ? cambio(v, completos[i - 1][1]) : null }));
+  const actual = last.t.slice(0, 4), deEste = porAno.get(actual) ?? [];
+  let en_curso = null;
+  if (deEste.length && deEste.length < n) {
+    const hasta = deEste.at(-1).t.slice(5), suma = deEste.reduce((s, p) => s + p.v, 0);
+    const previo = (porAno.get(String(Number(actual) - 1)) ?? []).filter((p) => p.t.slice(5) <= hasta);
+    const sumaPrevia = previo.length === deEste.length ? previo.reduce((s, p) => s + p.v, 0) : null;
+    en_curso = sinVacios({ ano: actual, hasta: periodOf(x.ind, deEste.at(-1).t), periodos: deEste.length, total: Math.round(suma * 100) / 100, texto: `${valueText(x.ind, suma)} en lo que va de ${actual} (hasta ${periodOf(x.ind, deEste.at(-1).t)})`, mismo_tramo_del_ano_anterior: sumaPrevia != null ? valueText(x.ind, sumaPrevia) : null, frente_al_mismo_tramo: cambio(suma, sumaPrevia) });
+  }
+  return sinVacios({ anos_completos: anos, en_curso, aviso: `Cada año es la suma de ${partes} que publica la fuente (cálculo de ${SITE_NAME}); su cifra anual definitiva puede diferir algo.` });
 }
 
 /** Media del mes en curso (hasta el último día publicado) frente al mes anterior completo y a los mismos días de hace un año. */
@@ -614,6 +637,9 @@ async function consultarIndicador(ctx, args) {
   // Series diarias: «¿cuánto ha subido este mes?» pide la media del mes, que la serie no trae hecha.
   const mm = !avisoMetodo && x.f === 'diaria' && x.k !== 'v' && mediasDelMes(x, pts);
   if (mm) out.media_del_mes = mm;
+  // «¿Cuántos nacimientos hubo el año pasado?»: un flujo mensual o trimestral se suma por años (solo años completos).
+  const ta = !avisoMetodo && SUMA_ANUAL.has(x.id) && totalesAnuales(x, pts);
+  if (ta) out.totales_anuales = ta;
   // «Es el dato más bajo en un tercer trimestre desde 2007»: qué puesto ocupa el último dato en la serie comparable.
   const ch = contextoDe(x.ind, pts);
   if (ch) out.contexto_historico = contextoHistorico(x, ch);
