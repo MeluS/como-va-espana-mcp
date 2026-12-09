@@ -46,6 +46,9 @@ GRUPOS = [
         ("en_directo", "Leído en ese momento de la fuente oficial: el BOE de hoy, los avisos meteorológicos de AEMET, los últimos terremotos del IGN y el precio mayorista de la luz."),
         ("problemas_de_suministro", "Si un medicamento tiene un problema de suministro vigente según la AEMPS, desde cuándo, hasta cuándo y si hay alternativas."),
     ]),
+    ("Comprobar un texto", [
+        ("comprobar_cifras", "Coteja las cifras de un artículo, un informe o un discurso con las series publicadas, sin IA. Tu asistente saca las cifras del texto o del PDF y el servidor da un veredicto por cifra (coincide, coincide con un dato ya superado, con otro periodo o con una cifra revisada, no coincide, no comparable, sin dato o no comprobable), con el periodo y la fuente. El veredicto es sobre la cifra, no sobre quien la dice."),
+    ]),
     ("Presidentes del Gobierno", [
         ("comparar_presidentes", "Cómo se movió un indicador con Aznar, Zapatero, Rajoy y Sánchez, con las mismas reglas para todos y un aviso de contexto."),
         ("balance_presidente", "El balance de un mandato: cómo estaba cada indicador al empezar y al acabar, por áreas y frente a la UE."),
@@ -110,6 +113,9 @@ GRUPOS_EN = [
     ("Live", [
         ("en_directo", "Read at that moment from the official source: today's BOE, AEMET weather warnings, the latest IGN earthquakes and the wholesale electricity price."),
         ("problemas_de_suministro", "Whether a medicine has a current supply problem according to AEMPS, since when, until when and whether there are alternatives."),
+    ]),
+    ("Check a text", [
+        ("comprobar_cifras", "Checks the figures in an article, a report or a speech against the published series, with no AI on the server. Your assistant extracts the figures from the text or PDF and the server returns a verdict per figure (matches, matches a figure since superseded, another period or a figure later revised, does not match, not comparable, no data or not checkable), with the period and the source. The verdict is about the figure, not about who said it."),
     ]),
     ("Prime Ministers", [
         ("comparar_presidentes", "How an indicator moved under Aznar, Zapatero, Rajoy and Sánchez, with the same rules for all and a context note."),

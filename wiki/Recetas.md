@@ -31,6 +31,34 @@ Para un tramo concreto: `{"indicador": "tasa-paro", "desde": "2008-T1", "hasta":
 
 `comparar_territorios` con `{"indicador": "tasa-paro", "nivel": "comunidades"}`, `"provincias"` o `"paises_ue"`, y `orden` si se quiere de menor a mayor.
 
+Para los municipios, `{"indicador": "renta-media", "nivel": "municipios"}`: ordena los de más de 20.000 habitantes con el último dato, como las páginas de `/clasificacion/` de la web, y en `entre_todos_los_municipios` da los diez primeros y los diez últimos de todos. Si de ese indicador no hay clasificación de municipios, la respuesta dice de cuáles sí (`clasificaciones_de_municipios`).
+
+## Comprobar las cifras de un texto
+
+> Comprueba las cifras de este artículo. ¿Es verdad que el paro está en el 10,5 %?
+
+El asistente lee el texto (o el PDF que le hayas dado) y saca las cifras; el servidor no recibe el documento, solo la lista. `comprobar_cifras` las coteja con las series publicadas, sin IA, y devuelve un veredicto por cifra con el periodo y la fuente del dato.
+
+```json
+{
+  "fecha_del_texto": "2026-12-01",
+  "cifras": [
+    {"cita": "El paro ha bajado hasta el 10,2 %", "dato": "tasa de paro", "valor": 10.2, "unidad": "%"},
+    {"cita": "En Andalucía ronda el 15 %", "dato": "tasa de paro", "valor": 15, "unidad": "%", "lugar": "Andalucía", "matiz": "aproximada"},
+    {"cita": "Hay 30.000 parados menos que hace un año", "dato": "paro registrado", "valor": 30000, "unidad": "personas", "tipo": "variacion", "sentido": "baja", "desde": "hace un año"}
+  ]
+}
+```
+
+- Una fila por cifra, con la frase literal en `cita`. Hasta 20 por llamada.
+- `fecha_del_texto` importa: un texto de marzo citaba el dato de marzo. Sin ella se coteja como si fuera de hoy.
+- `periodo` solo si el texto lo dice («en el tercer trimestre», «en 2024»).
+- Si el texto nombra la estadística («según la EPA»), va en `fuente_citada`, y lo mejor es pasar en `dato` el identificador exacto de `buscar_indicadores`.
+- Las causas, las opiniones, las previsiones, las promesas, los récords y los puestos en una clasificación van con `tipo: "otra"` y salen como «no comprobable».
+- No hay ningún campo para quién lo dice: el veredicto es sobre la cifra.
+
+Los ocho veredictos y cómo presentarlos están en [Campos de las respuestas](Campos-de-las-respuestas.md). El guion `comprobar_un_texto` hace todo esto con una orden.
+
 ## Presidentes
 
 > ¿Cómo evolucionó la deuda con cada presidente? ¿Qué España deja Sánchez?

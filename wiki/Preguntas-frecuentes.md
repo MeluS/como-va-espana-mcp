@@ -54,6 +54,10 @@ Usa *Streamable HTTP* sin sesión. La revisión del protocolo se negocia durante
 
 Prueba `buscar_catalogo` para localizar una tabla del INE, un conjunto de Eurostat o un cuadro del Boletín Estadístico del Banco de España. `buscar_datasets` también localiza conjuntos de datos abiertos. Un resultado vacío puede deberse al texto de búsqueda o a la cobertura del catálogo. [Ejemplos de consultas](Recetas.md#un-dato-que-la-web-no-tiene-preparado). Si crees que falta un dato, [escríbenos](https://comovaespana.es/contacto/) o abre una [*issue*](https://github.com/MeluS/como-va-espana-mcp/issues).
 
+## ¿Puede comprobar las cifras de un artículo, un informe o un discurso?
+
+Sí. Dale el texto o el PDF a tu asistente y pídele que compruebe sus cifras. El asistente saca las cifras y `comprobar_cifras` las coteja, sin IA, con las series publicadas. El servidor no recibe el documento, solo la lista de cifras. Devuelve un veredicto por cifra, con el periodo y la fuente del dato: coincide, coincide con un dato ya superado, con otro periodo o con una cifra que la fuente revisó después, no coincide, no comparable, sin dato o no comprobable. El veredicto habla de la cifra, no de quien la dice, y no hay nota global. Un «no coincide» solo sale cuando es seguro de qué serie y de qué lugar habla el texto. [Cómo usarla](Recetas.md#comprobar-las-cifras-de-un-texto).
+
 ## Un dato no cuadra con su fuente, ¿qué hago?
 
 [Avísanos en la web](https://comovaespana.es/erratas/#avisar) o abre una [*issue*](https://github.com/MeluS/como-va-espana-mcp/issues) con el dato, el periodo y la fuente. Las correcciones se publican en la [fe de erratas](https://comovaespana.es/erratas/).

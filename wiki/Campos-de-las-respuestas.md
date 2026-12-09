@@ -96,6 +96,27 @@ En el detalle de `informes_de_organismos` y en `informe_de_ultima_hora`, `contex
 
 Los resúmenes propios de informes públicos de OCU siguen el flujo editorial normal y se consultan con `informes_de_organismos`. No dependen de la autorización para redistribuir tablas. En la lista y el detalle, `tipo: "articulo"` identifica el resumen y `generado_con_ia` conserva cómo se elaboró. La fuente original sigue siendo OCU, no oficial; la licencia del texto propio no se traslada al informe original ni a sus tablas.
 
+## En `comprobar_cifras`
+
+Cada fila de `cifras` lleva la `cita`, el `veredicto` (y `veredicto_texto`, para enseñarlo), una `explicacion` con el periodo de cada cifra, `nuestro_dato`, la `fuente` con el código de la serie, el `enlace` y `como_citar`. El veredicto es sobre la cifra, no sobre el texto ni sobre quien lo dice.
+
+| `veredicto` | Qué quiere decir |
+|---|---|
+| `coincide` | Es el último dato publicado, o el del periodo que cita el texto, redondeado como lo da el texto. |
+| `coincide_dato_superado` | Fue el dato en su momento (uno de los periodos inmediatamente anteriores, o el de un año antes) y ya hay otro más reciente, que va en `ultimo_dato`. |
+| `coincide_otro_periodo` | La cifra existe, pero es de un periodo vecino al que cita el texto. |
+| `coincide_cifra_revisada` | Es la cifra que la fuente publicó primero y revisó después. |
+| `no_coincide` | No es la cifra de la serie. Solo se da cuando la serie, el lugar y el periodo están claros. |
+| `no_comparable` | No se puede cotejar sin elegir por el texto: otra unidad, una media anual frente a una serie trimestral, un nombre que vale para varias series o para varios lugares, una ruptura de serie. La explicación dice qué falta. |
+| `sin_dato` | No tenemos esa serie, ese lugar o ese periodo. No dice nada de la cifra. |
+| `no_comprobable` | Una causa, una opinión, una previsión, una promesa, un récord o un puesto en una clasificación. |
+
+- `avisos` dice cómo se ha entendido lo dudoso (qué serie, qué lugar) y si el dato no es oficial (los precios de anuncios de Fotocasa e idealista).
+- `otras_series` aparece cuando la cifra sí es la de otra serie de nombre parecido («inflación» y la subyacente, el paro y el paro juvenil).
+- `en_un_anio` acompaña a un «coincide»: una cifra exacta también necesita su contexto.
+- `recuento` cuenta los veredictos; no es una nota. `sin_comprobar` lista las cifras que no han cabido en la llamada.
+- No hay «verdadero» ni «falso». Una cifra coincide si, redondeada a los decimales que usa el texto, es la de la serie.
+
 ## Errores de consulta
 
 Una herramienta puede devolver `isError: true` y explicar el problema en `error`. Si aparece `parecidos`, prueba con uno de los nombres sugeridos. Una consulta histórica anterior al primer día conservado indica desde cuándo hay historial. Una búsqueda sin coincidencias también puede devolver una lista vacía. El límite de uso se comunica mediante HTTP 429.
