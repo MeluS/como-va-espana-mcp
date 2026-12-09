@@ -116,13 +116,20 @@ export function balChange(r: Row, i: Indicator): Change {
   let flat = false;
   if (isPct(i.unit)) {
     const dd = Math.abs(d) < 1 && dec >= 2 ? 2 : 1;
-    flat = Math.abs(d) < 0.5 * 10 ** -dd;
-    main = `${sign(d, dd)}${n(Math.abs(d), dd)} ${n(Math.abs(d), dd) === '1,0' ? 'punto' : 'puntos'}`;
+    // Si las dos cifras se enseñan con los mismos decimales que el cambio, el cambio es la resta de lo que se ve:
+    // «22,7 % → 11,4 %» dice −11,3 puntos, no −11,4 (la resta sin redondear), para que nadie vea una cuenta mal hecha.
+    const visto = (v: number) => (Math.abs(v) < 10 && dec >= 2 && !i.id.startsWith('tasa-paro') ? 2 : Math.min(dec, 1));
+    const vista = (v: number) => Number(fmtNumber(v, dd).replace(/\./g, '').replace(',', '.').replace(/^[−-]/, '-'));
+    const dv = r.v0 !== undefined && r.v1 !== undefined && visto(r.v0) === dd && visto(r.v1) === dd ? Number((vista(r.v1) - vista(r.v0)).toFixed(dd)) : d;
+    flat = Math.abs(dv) < 0.5 * 10 ** -dd;
+    main = `${sign(dv, dd)}${n(Math.abs(dv), dd)} ${n(Math.abs(dv), dd) === '1,0' ? 'punto' : 'puntos'}`;
   } else if (absMode(i) || r.pct === null || r.pct === undefined) {
     const dd = i.unit === 'puntos básicos' ? 0 : Math.max(dec, 1);
-    flat = Math.abs(d) < 0.5 * 10 ** -dd;
+    // Los puntos básicos se enseñan sin decimales: el cambio es la resta de lo que se ve («104 → 48» es −56).
+    const dv = i.unit === 'puntos básicos' && r.v0 !== undefined && r.v1 !== undefined ? Math.round(r.v1) - Math.round(r.v0) : d;
+    flat = Math.abs(dv) < 0.5 * 10 ** -dd;
     const word = WORD.has(i.unit) ? i.unit : i.unit === 'puntos básicos' ? 'puntos básicos' : 'puntos';
-    main = `${sign(d, dd)}${n(Math.abs(d), dd)} ${word}`;
+    main = `${sign(dv, dd)}${n(Math.abs(dv), dd)} ${word}`;
   } else {
     flat = Math.abs(r.pct) < 0.05;
     main = `${sign(r.pct)}${n(Math.abs(r.pct), 1)} %`;
