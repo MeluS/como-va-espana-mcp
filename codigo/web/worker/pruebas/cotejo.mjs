@@ -268,6 +268,37 @@ try {
     const fuera = await una({ ...lau, lugar: 'Canarias', tipo_lugar: 'comunidad', valor: 2244 });
     assert.ok(!fuera.nota_documental && !fuera.cifra_del_documento);
   });
+  await caso('ECV distingue AROPE, umbral monetario, edad, ingresos y carencias', async () => {
+    const cotejar = (dato,cita,valor,periodo='2025') => una({dato,cita,valor,periodo,unidad:'%',lugar:'España'});
+    for (const [dato,cita,valor,tabla] of [
+      ['riesgo de pobreza monetaria','En riesgo de pobreza monetaria, sin contar exclusión social',25.7,'ilc_li02'],
+      ['riesgo-pobreza','Pobreza monetaria de toda la población',19.5,'ilc_li02'],
+      ['pobreza-infantil','Pobreza monetaria de menores de 18 años',33.8,'ilc_li02'],
+      ['pobreza-infantil','Pobreza monetaria de menores de 18 años',28.4,'ilc_li02'],
+      ['riesgo-pobreza','Ingresos inferiores al 60 % de la mediana nacional',25.7,'ilc_li02'],
+      ['pobreza-infantil','Tasa AROPE en menores de 16 años',33.8,'ilc_peps01n'],
+      ['riesgo-pobreza','Tasa AROPE de 16 a 64 años',25.7,'ilc_peps01n'],
+      ['pobreza-infantil','Tasa AROPE de adultos',33.8,'ilc_peps01n'],
+      ['comida-proteinas-no-puede','Carencia material y social severa',5.4,'ilc_mdsd11'],
+      ['carencia material y social severa','Población en carencia material y social severa',8.1,'ilc_mdsd11'],
+      ['riesgo-pobreza','Hogares con muy baja intensidad en el empleo',8.0,'ilc_lvhl11n'],
+    ]) {
+      const r=await cotejar(dato,cita,valor);
+      assert.equal(r.veredicto,'no_comparable',cita);
+      assert.ok(r.enlace.includes(tabla) && !r.nuestro_dato && !r.como_citar);
+    }
+    const otro = await cotejar('pobreza-infantil','Menores de 18 años con ingresos inferiores al 50 % de la mediana nacional',28.4);
+    assert.equal(otro.operacion.seleccion.umbral_solicitado_pct,50);
+    assert.equal(otro.operacion.seleccion.age,'Y_LT18');
+    assert.equal(otro.operacion.seleccion.rskpovth,undefined);
+    assert.equal((await cotejar('riesgo-pobreza','Riesgo de pobreza',25.7)).veredicto,'no_comparable');
+    assert.equal((await cotejar('riesgo-pobreza','La tasa AROPE en la ECV 2025, con ingresos de 2024',25.7,'2024')).veredicto,'no_comparable');
+    for (const [id,cita,v] of [
+      ['riesgo-pobreza','La tasa AROPE, que incluye la pobreza monetaria, fue del 25,7 % en la ECV 2025 con ingresos de 2024',25.7],
+      ['pobreza-infantil','El riesgo de pobreza o exclusión social en menores de 18 años fue del 33,8 %',33.8],
+      ['comida-proteinas-no-puede','No pudieron permitirse una comida de carne o pescado cada dos días',5.4],
+    ]) assert.equal((await cotejar(id,cita,v)).veredicto,'coincide',cita);
+  });
   await caso('ICLA y ETCL son operaciones diferentes aunque ambas sean del INE', async () => {
     for (const [dato, fuente_citada, cita, valor, unidad] of [
       ['coste laboral armonizado', 'INE', 'Coste laboral armonizado', 2512.68, 'euros al mes'],

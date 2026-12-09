@@ -1,3 +1,4 @@
+import { coberturaEcv, indicadorEcv } from './medidas-ecv.ts';
 import type { Point } from './format';
 
 // Entiende una pregunta escrita con palabras corrientes («¿ha subido el alquiler en Málaga?») y la convierte en
@@ -40,6 +41,7 @@ export type Parsed = {
   year: number | null;
   periodo?: { prefijo: string; desde: boolean; otro?: string };
   avisoConsulta?: string;
+  medidaEcv?: NonNullable<ReturnType<typeof coberturaEcv>>;
   /** La pregunta lleva entero el nombre de este indicador; `resto` son las demás palabras, sin las fechas. */
   nombre?: { id: string; resto: string };
   enlaceParoInsular?: boolean;
@@ -682,6 +684,20 @@ export function parse(q: string, ix: AskIndex): Parsed {
   if (serpavi) {
     out.ids = [/(?:m[²2]\b|m²|metro cuadrado)/.test(consulta) ? 'alquiler-m2' : 'alquiler-medio'];
     out.unknown = out.unknown.filter(w => !/^(?:serpavi|segun|oficial|pagado|pagada|mediana|metro|metros|cuadrado|cuadrados|m2|m)$/.test(w));
+  }
+  if (!out.avisoConsulta) {
+    const propia = indicadorEcv(q);
+    if (propia && ix.ind[propia]) {
+      out.ids = [propia];
+      if (propia === 'pobreza-infantil') out.unknown = out.unknown.filter(w => !['menores','infantil','18','edad','anos'].includes(w));
+      if (propia === 'pobreza-mayores') out.unknown = out.unknown.filter(w => !['mayores','65','anos'].includes(w));
+    }
+    const medida = coberturaEcv(q, '', out.ids[0]);
+    if (medida) {
+      out.medidaEcv = medida;
+      out.avisoConsulta = medida.nota;
+      out.ids = [];
+    }
   }
   if (!imposible && out.avisoConsulta && out.ids[0] === 'tasa-paro' && islaConParoIstac(q)) out.enlaceParoInsular = true;
   return out;

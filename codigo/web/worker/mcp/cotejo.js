@@ -7,6 +7,7 @@
 //  - Ocho veredictos y ninguno es «verdadero» o «falso». Sin nota global ni sello.
 //  - «No coincide» exige certeza: si la serie, el lugar o el periodo admiten otra lectura, es «no comparable».
 //  - Lo que no tenemos es «sin dato», no un error. Y toda cifra nuestra va con su periodo.
+import { coberturaEcv } from '../../src/lib/medidas-ecv.ts';
 import { cotejarDocumento } from './cotejo-vivienda.js';
 import { operacionExterna } from './operaciones.js';
 import { z } from 'zod';
@@ -465,6 +466,10 @@ async function comprobarUna(ctx, ix, c, n) {
     operacion, dato: { nombre: operacion.nombre }, fuente: { nombre: 'INE' }, enlace: operacion.enlace,
   });
   const s = seriesDe(ix, c);
+  const ecv = coberturaEcv(c.dato, c.cita, s.principal?.id, c.t);
+  if (ecv) return sale('no_comparable', ecv.nota, {
+    operacion:ecv, dato:{nombre:ecv.nombre}, fuente:{nombre:ecv.organismo}, enlace:ecv.enlace,
+  });
   const sinCifra = c.valor === undefined || c.valor === null || !Number.isFinite(c.valor);
   if (c.tipo === 'otra' || sinCifra) {
     const relacionado = s.principal ? { dato_relacionado: { ...enCorto(s.principal), enlace: indicatorUrl(s.principal.id) } } : {};

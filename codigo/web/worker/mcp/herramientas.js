@@ -297,6 +297,7 @@ function buscar(ix, consulta) {
   const q = traducir(original) || original;
   if (!q) return { lista: ix.lista.slice(), paginas: [] };
   const p = parse(q, ix.ask);
+  if (p.medidaEcv) return { lista:[], paginas:[], exacto:false, alias:0, claros:0, nombrados:new Set(), operacion:p.medidaEcv };
   const ws = palabras(q);
   const porNombre = [];
   const porTexto = [];
@@ -368,6 +369,8 @@ async function buscarIndicadores(ctx, args) {
   const operacion = operacionExterna(args.consulta);
   if (operacion) return { consulta: args.consulta, encontrados: 0, indicadores: [], nota: operacion.nota, operacion, como_seguir: 'Consulta las tablas del INE con buscar_catalogo.' };
   const r = buscar(ix, args.consulta);
+  const ecv = r.operacion;
+  if (ecv) return { consulta:args.consulta, encontrados:0, indicadores:[], operacion:ecv, nota:ecv.nota, como_seguir:'Consulta la tabla de Eurostat y selecciona la población, el territorio y el periodo.' };
   const todos = seccion ? r.lista.filter((x) => x.s === seccion) : r.lista;
   const limite = args.limite ?? (args.consulta ? 10 : 60);
   const saltar = args.saltar ?? 0;
@@ -392,6 +395,7 @@ async function indicadorDe(ctx, texto) {
   const directo = ix.porId.get(id) ?? ix.porId.get(slug);
   if (directo) return { ix, x: directo };
   const r = buscar(ix, raw);
+  if (r.operacion) throw new Aviso(r.operacion.nota, { operacion:r.operacion, enlace:r.operacion.enlace });
   if (!r.lista.length || !r.exacto) {
     throw new Aviso(`No hay ningún indicador «${raw}».`, { parecidos: r.lista.slice(0, 6).map((x) => ({ id: x.id, nombre: x.n })), como_seguir: 'Usa `buscar_indicadores` para encontrar el identificador.' });
   }
