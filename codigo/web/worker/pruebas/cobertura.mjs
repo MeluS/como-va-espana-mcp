@@ -65,6 +65,7 @@ const DATOS = {
   'catalogo-fuentes/catalogo.json': ['buscar_catalogo', { consulta: 'defunciones causa' }, 'tablas'],
   'catalogo-fuentes/estado.json': { fuera: 'fecha de la última comprobación del índice del INE y Eurostat; la da buscar_catalogo en sus resultados y la vigila frescura.py' },
   'agua/sequia.json': ['consultar_indicador', { indicador: 'agua-embalsada' }, 'sequia_y_escasez'],
+  'medio-ambiente/clima-normales.json': ['donde_vivir', { sol: 3, invierno: 2 }, 'primeros.0.por_que.0.texto'],
   'medio-ambiente/incendios-effis/mayores.json': ['consultar_indicador', { indicador: 'superficie-quemada' }, 'mayores_incendios'],
   'medio-ambiente/incendios-effis/*.json': { fuera: 'incendios de cada año sin la geometría, que incendios_effis.py guarda para sumar; lo que suman llega en consultar_indicador y consultar_territorio (superficie-quemada)' },
   'europa/presupuesto-ue.json': ['consultar_indicador', { indicador: 'ue-saldo-presupuesto' }, 'presupuesto_ue'],
@@ -176,6 +177,7 @@ const PAGINAS = {
   'mapas': ['comparar_territorios', { indicador: 'tasa-paro', nivel: 'provincias' }, null],
   'mapa': ['comparar_territorios', { indicador: 'tasa-paro', nivel: 'provincias' }, 'mapa'],
   'clasificacion': ['comparar_territorios', { indicador: 'renta-media', nivel: 'municipios' }, 'entre_todos_los_municipios'],
+  'donde-vivir': ['donde_vivir', { alquiler: 4, paro: 3, sol: 1 }, 'primeros'],
   'comparar': ['comparar_territorios', { indicador: 'renta-media', nivel: 'comunidades' }, null],
   'europa': ['comparar_territorios', { indicador: 'tasa-paro', nivel: 'paises_ue' }, null],
   'mundo': ['datos_a_fondo', { tema: 'espana_en_el_mundo' }, null],
@@ -520,6 +522,18 @@ async function apartados() {
     const cvw = inf.slice(inf.indexOf('id="coste-vida"')).match(PTAG);
     comparar('Coste de vida real (quien busca alquiler)', cvw && periodoDe(desescapar(cvw[1])), cv?.periodo?.quien_busca_alquiler);
   } else falla('Mapa de la inflación: no se ha podido leer la página o el MCP.');
+  // «¿Dónde se vive mejor para ti?»: el periodo de cada cosa, en provincias y en municipios, el mismo en la página y en el MCP.
+  const dv = await pagina('/donde-vivir/');
+  if (dv) {
+    for (const nivel of ['provincias', 'municipios']) {
+      const cosas = (await llamar('donde_vivir', { nivel })).o?.cosas_que_se_pueden_pesar ?? [];
+      if (!cosas.length) falla(`donde_vivir (${nivel}): no da la lista de cosas.`);
+      for (const c of cosas) {
+        const w = dv.match(new RegExp(`data-dv-periodo="${nivel === 'provincias' ? 'prov' : 'muni'}-${c.cosa}"[^>]*title="([^"]*)"`));
+        comparar(`¿Dónde se vive mejor? ${c.nombre} (${nivel})`, w && periodoDe(desescapar(w[1])), c.periodo);
+      }
+    }
+  } else falla('¿Dónde se vive mejor para ti?: no se ha podido leer la página.');
   const viv = await pagina('/vivienda/');
   const alq = (await llamar('consultar_indicador', { indicador: 'alquiler-medio', max_puntos: 1 })).o?.alquiler_anunciado;
   if (viv && alq) {

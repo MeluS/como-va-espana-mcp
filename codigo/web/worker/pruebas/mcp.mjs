@@ -1173,6 +1173,27 @@ await caso('datos_a_fondo', { tema: 'coste_de_vida' }, 'ok', (o) => {
 });
 await caso('datos_a_fondo', { tema: 'coste_de_vida', consulta: 'Madrid' }, 'ok', (o) => assert.equal(o.provincia, 'Madrid'));
 await caso('datos_a_fondo', { tema: 'coste_de_vida', consulta: 'unicornios' }, 'aviso');
+// «¿Dónde se vive mejor para ti?»: sin pesos no hay clasificación; con pesos, cada lugar con su porqué, el periodo y la fuente.
+await caso('donde_vivir', {}, 'ok', (o) => assert.ok(o.sin_pesos && o.cosas_que_se_pueden_pesar.length === 12 && !o.primeros, `sin pesos: ${JSON.stringify(o).slice(0, 300)}`));
+await caso('donde_vivir', { alquiler: '4', paro: 3, sol: 1 }, 'ok', (o) => {
+  assert.equal(o.primeros.length, 10);
+  assert.ok(o.primeros[0].encaje >= o.primeros[9].encaje && o.primeros[0].encaje <= 100);
+  const alq = o.primeros[0].por_que.find((x) => x.cosa === 'Alquiler más barato');
+  assert.ok(/según el Índice Inmobiliario Fotocasa \(.+\)$/.test(alq.texto), `alquiler: ${alq.texto}`);
+  assert.ok(o.primeros.every((l) => l.por_que.every((x) => x.sin_dato || (/\(.+\)$/.test(x.texto) && /\d+ de \d+/.test(x.puesto)))));
+  assert.ok(o.cosas_pesadas.length === 3 && o.cosas_pesadas.every((c) => c.periodo && c.fuente));
+  assert.ok(/no una clasificación de la web/.test(o.resumen) && /\?alquiler=4&paro=3&sol=1$/.test(o.enlace), `enlace: ${o.enlace}`);
+  assert.ok(!/\b(porque|debido a|a causa de)\b/i.test(o.resumen), 'no atribuye causas');
+});
+await caso('donde_vivir', { nivel: 'municipios', renta: 4, comunidad: 'Madrid', lugar: 'Getafe', limite: 3 }, 'ok', (o) => {
+  assert.equal(o.lugar_buscado.lugar, 'Getafe');
+  assert.equal(o.primeros.length, 3);
+  assert.ok(o.primeros.every((l) => l.comunidad === 'Madrid'));
+  assert.ok(/\(2024\)$/.test(o.lugar_buscado.por_que[0].texto) && o.lugar_buscado.por_que[0].antiguedad, 'la renta lleva su año y avisa de que es antigua');
+});
+await caso('donde_vivir', { renta: 2, lugar: 'Getafe' }, 'aviso');
+await caso('donde_vivir', { renta: 2, comunidad: 'Narnia' }, 'aviso');
+await caso('donde_vivir', { alquiler: 4, comprar: 4, paro: 4, renta: 4, sueldo: 4, seguridad: 4, sanidad: 4, internet: 4, aire: 4, sol: 4, invierno: 4, verano: 4, nivel: 'municipios', limite: 30 }, 'ok', (o) => assert.equal(o.primeros.length, 30));
 await caso('calcular_tu_inflacion', {}, 'ok', (o) => assert.ok(o.tu_inflacion?.texto && o.ipc_oficial && o.por_grupos.length >= 10 && /no es una estadística oficial/i.test(o.como_leer), `tu inflación: ${JSON.stringify(o).slice(0, 300)}`));
 await caso('calcular_tu_inflacion', { lugar: 'Soria', alimentos: 400, transporte: 200, vivienda_y_luz: 150 }, 'ok', (o) => {
   assert.equal(o.lugar, 'Soria');

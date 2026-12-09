@@ -77,6 +77,7 @@ export const SUBAPARTADOS: Record<string, { href: string; name: string }[]> = {
 export const HERRAMIENTAS = [
   { href: '/buscar/', name: 'Preguntar por un dato', lead: 'Escribe la pregunta («paro en Sevilla», «¿ha subido el alquiler en Málaga?») y sale la cifra con su fuente.' },
   { href: '/mapa/', name: 'Mapa de España', lead: 'Cualquier dato por comunidad, provincia o municipio, en un mapa de calles que se mueve, se acerca y recorre los años.' },
+  { href: '/donde-vivir/', name: '¿Dónde se vive mejor para ti?', lead: 'Di cuánto te importan el alquiler, el paro, la renta, la sanidad o el clima, y se ordenan provincias y municipios.' },
   { href: '/comparar/', name: 'Comparar comunidades y provincias', lead: 'Cualquier indicador, territorio frente a territorio.' },
   { href: '/grafica-a-medida/', name: 'Gráfica a medida', lead: 'Elige el dato, los lugares y los años, y descarga la imagen, el CSV o el código para insertarla.' },
   { href: '/inflacion/', name: 'El mapa de la inflación', lead: 'La subida de precios en cada provincia, la tuya y la de cada tipo de hogar.' },

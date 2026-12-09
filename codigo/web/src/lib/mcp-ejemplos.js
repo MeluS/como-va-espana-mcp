@@ -31,6 +31,7 @@ export const EJEMPLOS = {
   previsiones_economicas: {"variable": "paro"},
   historias: {"ciudad": "Vigo"},
   calculadoras: {"calculo": "sueldo_neto", "sueldo": 30000},
+  donde_vivir: {"alquiler": 4, "paro": 3, "sol": 1},
   calcular_tu_inflacion: {"lugar": "Madrid"},
   datos_a_fondo: {"tema": "piramide_de_poblacion"},
   glosario: {"termino": "IPC"},
