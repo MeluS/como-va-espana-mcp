@@ -95,7 +95,7 @@ export const SECTION_PAGES: Record<string, SectionPage> = {
     headline: (c) => [`En ${c.period} se crearon `, n(c.v, 0), ` empresas${pct(c)}`],
     charts: [{ a: 'turistas-internacionales' }, { a: 'ahorro-hogares' }],
     groups: [
-      { title: 'Empresas', ids: ['empresas-activas', 'sociedades-creadas', 'sociedades-disueltas', 'autonomos', 'margen-empresas', 'inversion-empresas'] },
+      { title: 'Empresas', ids: ['empresas-activas', 'sociedades-creadas', 'sociedades-disueltas', 'autonomos', 'rendimiento-medio-autonomos', 'margen-empresas', 'inversion-empresas'] },
       { title: 'Confianza', ids: ['confianza-consumidor', 'sentimiento-economico'] },
       { title: 'Quiebras y deudas sin pagar', ids: ['quiebras-empresas', 'concursos-acreedores', 'concursos-empresas', 'concursos-personas', 'monitorios'] },
       { title: 'Hogares y consumo', ids: ['ahorro-hogares', 'deuda-hogares', 'comercio-minorista', 'cifra-negocios-servicios'] },
@@ -144,7 +144,7 @@ export const SECTION_PAGES: Record<string, SectionPage> = {
       { title: 'Cuentas de los ayuntamientos', ids: ['sueldo-alcalde', 'ayto-gasto-habitante', 'ayto-ingresos-habitante', 'ayto-saldo-habitante', 'ayto-impuestos-habitante', 'ayto-personal-habitante', 'ayto-inversion-habitante', 'ayto-gasto-social-habitante'] },
       { title: 'Contratos públicos', ids: ['contratos-adjudicados-importe', 'contratos-menores-importe', 'contratos-una-oferta-pct', 'contratos-sin-publicidad-pct'] },
       { title: 'Impuestos de los ayuntamientos', ids: ['ibi-tipo-urbana', 'ivtm-turismo', 'icio-tipo'] },
-      { title: 'Pensiones', ids: ['pensiones-numero', 'pensiones-jubilacion', 'pension-media', 'pension-media-jubilacion', 'pensiones-no-contributivas', 'pension-no-contributiva-media'] },
+      { title: 'Pensiones', ids: ['pensiones-numero', 'pensiones-jubilacion', 'pension-media', 'pension-media-jubilacion', 'pension-media-mujeres', 'pension-media-hombres', 'pension-media-jubilacion-mujeres', 'pension-media-jubilacion-hombres', 'pensiones-no-contributivas', 'pension-no-contributiva-media'] },
     ],
     bars: [
       {
@@ -190,6 +190,7 @@ export const SECTION_PAGES: Record<string, SectionPage> = {
     groups: [
       { title: 'Cuántos somos', ids: ['poblacion', 'poblacion-nacida-extranjero', 'poblacion-extranjera-pct', 'nacidos-extranjero'] },
       { title: 'Quién llega y quién se va', ids: ['saldo-migratorio', 'migracion-exterior', 'espanoles-extranjero'] },
+      { title: 'Llegadas irregulares', ids: ['llegadas-irregulares', 'llegadas-irregulares-canarias'] },
       { title: 'Asilo', ids: ['solicitudes-asilo', 'solicitudes-asilo-100mil', 'asilo-reconocimiento-pct'] },
       { title: 'Hogares', ids: ['hogares', 'tamano-hogar', 'hogares-unipersonales-pct'] },
       { title: 'Nacer y morir', ids: ['nacimientos', 'defunciones', 'natalidad', 'fecundidad', 'edad-media-maternidad', 'ive-tasa', 'esperanza-vida'] },

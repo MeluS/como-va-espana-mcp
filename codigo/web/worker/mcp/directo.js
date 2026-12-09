@@ -56,7 +56,14 @@ async function pedir(ctx, url, { ttl = 3600, max = MAX_BYTES, quien = 'La fuente
   } catch (e) {
     throw new Aviso(`${quien} no ha respondido a tiempo. Inténtalo dentro de un momento o acota más la consulta.`, { ...MODO, url });
   }
-  const bytes = await leerAcotado(r, max, (n) => consumir(ctx, n));
+  let bytes;
+  try {
+    bytes = await leerAcotado(r, max, (n) => consumir(ctx, n));
+  } catch (e) {
+    // Si la conexión se corta a mitad de la respuesta, es la fuente la que no ha respondido.
+    if (e instanceof Aviso || e instanceof CuerpoGrande) throw e;
+    throw new Aviso(`${quien} no ha respondido a tiempo. Inténtalo dentro de un momento o acota más la consulta.`, { ...MODO, url });
+  }
   return { estado: r.status, texto: new TextDecoder().decode(bytes), cabeceras: r.headers };
 }
 
@@ -239,6 +246,7 @@ async function ine(ruta, ctx, ttl) {
   try {
     const { estado, texto } = await pedir(ctx, `${TEMPUS}/${ruta}`, { ttl, quien: 'El INE' });
     const j = comoJson(texto);
+    if (estado >= 500) throw new Aviso('El INE no ha respondido a tiempo (su servicio de datos da error ahora mismo). Inténtalo dentro de un momento.', { ...MODO, estado });
     if (estado !== 200 || j === null) throw new Aviso(`El INE no ha dado datos para esa consulta${texto && texto.length < 200 ? ` («${texto.trim()}»)` : ''}. Comprueba el código con \`buscar_catalogo\`.`, { ...MODO });
     if (j && !Array.isArray(j) && j.status) throw new Aviso(`El INE responde: «${j.status}». Comprueba el código y los filtros con \`ver_dimensiones\`.`, { ...MODO });
     return j;

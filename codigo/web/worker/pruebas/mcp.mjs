@@ -210,6 +210,17 @@ await caso('resumen_de_espana', { seccion: 'no-existe' }, 'aviso');
 for (const q of ['paro', 'precio de la vivienda', 'inflación', 'deuda pública', 'salario mínimo', 'listas de espera', 'luz', 'pib', 'alquiler', 'natalidad', 'embalses', 'criminalidad', 'pensiones', 'gasolina', 'euríbor', 'epa', 'unemployment rate', 'house prices', 'gdp', 'desempleo', 'okupación']) {
   await caso('buscar_indicadores', { consulta: q }, 'ok', (o) => assert.ok(o.indicadores?.length > 0, 'sin resultados'));
 }
+// Pensión media de hombres y de mujeres (Seguridad Social, pensiones_sexo.py): la búsqueda la encuentra y la serie llega.
+await caso('buscar_indicadores', { consulta: 'pensión media de las mujeres' }, 'ok', (o) => assert.ok(o.indicadores?.some((i) => i.id === 'pension-media-mujeres'), `sin pension-media-mujeres: ${JSON.stringify(o).slice(0, 300)}`));
+for (const id of ['pension-media-hombres', 'pension-media-mujeres', 'pension-media-jubilacion-hombres', 'pension-media-jubilacion-mujeres']) {
+  await caso('consultar_indicador', { indicador: id }, 'ok', (o) => assert.ok(o.ultimo_dato?.valor > 300 && /Seguridad Social/.test(JSON.stringify(o)), `${id}: ${JSON.stringify(o).slice(0, 300)}`));
+}
+// Llegadas irregulares (Interior vía ACNUR, llegadas_irregulares.py): búsqueda, serie y suma del año (flujo mensual).
+await caso('buscar_indicadores', { consulta: 'llegadas en patera' }, 'ok', (o) => assert.ok(o.indicadores?.some((i) => i.id === 'llegadas-irregulares'), `sin llegadas-irregulares: ${JSON.stringify(o).slice(0, 300)}`));
+await caso('consultar_indicador', { indicador: 'llegadas-irregulares-canarias' }, 'ok', (o) => assert.ok(o.ultimo_dato?.valor >= 0 && o.totales_anuales?.anos_completos?.length, `llegadas a Canarias: ${JSON.stringify(o).slice(0, 400)}`));
+// Ingresos de los autónomos (Agencia Tributaria, autonomos_irpf.py): la búsqueda lo encuentra y trae comunidades.
+await caso('buscar_indicadores', { consulta: 'cuánto ganan los autónomos' }, 'ok', (o) => assert.ok(o.indicadores?.some((i) => i.id === 'rendimiento-medio-autonomos'), `sin rendimiento-medio-autonomos: ${JSON.stringify(o).slice(0, 300)}`));
+await caso('consultar_territorio', { lugar: 'Madrid', tipo: 'comunidad', indicador: 'rendimiento-medio-autonomos' }, 'ok', (o) => assert.ok(/Agencia Tributaria/.test(JSON.stringify(o)) && /\d{4}/.test(JSON.stringify(o)), `autónomos en Madrid: ${JSON.stringify(o).slice(0, 300)}`));
 // Hoteles (Coyuntura Turística Hotelera del INE): el indicador y su provincia.
 // Una sección con más indicadores de los que caben en una página se recorre entera con `saltar`.
 await caso('buscar_indicadores', { seccion: 'servicios-publicos', limite: 100, saltar: 100 }, 'ok', (o) => {
