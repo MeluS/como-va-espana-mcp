@@ -2,6 +2,7 @@ import { operacionExterna } from './operaciones.js';
 import { citaBalance } from '../../src/lib/balance-interior.ts';
 import { clasificarPaises } from '../../src/lib/ranking-paises.ts';
 import { csvFila } from './directo.js';
+import { notasVivienda } from '../../src/lib/documentos-vivienda.ts';
 import { avisoEurostat } from '../../src/lib/metodologia-eurostat.ts';
 // Las herramientas del servidor MCP: qué puede preguntar un asistente y qué recibe.
 // Cada respuesta lleva la fuente oficial del dato, el enlace a su página en la web y una frase lista para citar.
@@ -687,7 +688,11 @@ async function consultarIndicador(ctx, args) {
   out[GRAFICA] = graficaDe(x, quien, null, pts, ue ? { etiqueta: 'UE', puntos: ue } : null, { puntos: out.serie.puntos, pedido: conFechas(args) }, out.enlace);
   // La imagen en PNG pesa unos 30 KB en la respuesta: solo va dentro de la respuesta si se pide con `imagen`.
   if (args.imagen && imagen) out[IMAGEN] = imagen;
-  return citarIntervalo(out, x, d.status, d.status_from);
+  const resultado = citarIntervalo(out, x, d.status, d.status_from);
+  const periodoCitado = conFechas(args) ? resultado.dato_del_intervalo?.periodo : last.t;
+  const nota = notasVivienda(x.id).find(n => n.periodo === periodoCitado);
+  if (nota) resultado.nota_documental = nota;
+  return resultado;
 }
 
 // --- Lugares ----------------------------------------------------------------------------------------------

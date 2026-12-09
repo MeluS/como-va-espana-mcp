@@ -247,6 +247,27 @@ try {
     assert.equal(sinArchivo.motivo, 'sin_edicion');
     assert.equal(sinArchivo.veredicto, 'no_comprobable');
   });
+  await caso('vivienda: la nota, la serie y el resumen judicial identifican su propia medida', async () => {
+    const eh = { dato: 'ejecuciones-hipotecarias', periodo: '2026-T3', unidad: '%', tipo: 'variacion', desde: 'hace un año', sentido: 'sube' };
+    const lau = { dato: 'desahucios-alquiler', periodo: '2026-T2', unidad: 'lanzamientos' };
+    for (const [dato, fuente, valor, esperado] of [
+      [eh, 'INE', 15.8, 'no_comparable'], [eh, 'INE, nota de prensa EH3T26', 15.8, 'coincide'],
+      [eh, 'INE, serie EH1296', 15.5, 'coincide'], [eh, 'INE, serie EH1296', 15.8, 'no_coincide'],
+      [eh, 'INE, nota de prensa EH3T26', 15.5, 'no_coincide'], [lau, 'CGPJ', 2244, 'no_comparable'],
+      [lau, 'CGPJ, hoja Resumen', 2244, 'coincide'], [lau, 'CGPJ, serie por TSJ', 2774, 'coincide'],
+      [lau, 'CGPJ, serie por TSJ', 2244, 'no_coincide'],
+      [{ ...lau, tipo: 'variacion', desde: 'hace un año', sentido: 'baja', unidad: '%' }, 'CGPJ, hoja Resumen', 57.7, 'coincide'],
+    ]) {
+      const r = await una({ ...dato, fuente_citada: fuente, valor }, '2026-12-09');
+      assert.equal(r.veredicto, esperado, fuente + ' ' + valor + ': ' + r.explicacion);
+      assert.equal(r.nota_documental.ambito, 'España');
+      assert.match(r.como_citar, /EH1296|530 lanzamientos/);
+    }
+    const otro = await una({ ...eh, desde: 'trimestre anterior', fuente_citada: 'INE, nota de prensa', valor: 15.8 });
+    assert.ok(!otro.cifra_del_documento && otro.veredicto !== 'coincide');
+    const fuera = await una({ ...lau, lugar: 'Canarias', tipo_lugar: 'comunidad', valor: 2244 });
+    assert.ok(!fuera.nota_documental && !fuera.cifra_del_documento);
+  });
   await caso('ICLA y ETCL son operaciones diferentes aunque ambas sean del INE', async () => {
     for (const [dato, fuente_citada, cita, valor, unidad] of [
       ['coste laboral armonizado', 'INE', 'Coste laboral armonizado', 2512.68, 'euros al mes'],

@@ -7,6 +7,7 @@
 //  - Ocho veredictos y ninguno es «verdadero» o «falso». Sin nota global ni sello.
 //  - «No coincide» exige certeza: si la serie, el lugar o el periodo admiten otra lectura, es «no comparable».
 //  - Lo que no tenemos es «sin dato», no un error. Y toda cifra nuestra va con su periodo.
+import { cotejarDocumento } from './cotejo-vivienda.js';
 import { operacionExterna } from './operaciones.js';
 import { z } from 'zod';
 import { cargar, cargarIndice } from './datos.js';
@@ -654,7 +655,7 @@ async function comprobarUna(ctx, ix, c, n) {
   if (d.nivel === 'ue' || europeo) { fuente.nombre = x.se?.[0]?.org ?? 'Eurostat'; delete fuente.codigo_serie; delete fuente.url; }
   const enlace = europeo ? `${indicatorUrl(x.id)}#paises` : enlaceDe(x, d);
   if (veredicto === 'no_coincide') avisos.push('Antes de dar este veredicto, comprueba con `dato.que_mide` que el texto habla de esto mismo y no de otra estadística, otro ámbito o un total de varios periodos.');
-  return {
+  return cotejarDocumento({
     ...fila, ...corte, ...(citado ? { estado_citado: citado, veredicto_numerico: numerico } : {}), veredicto, veredicto_texto: VEREDICTOS[veredicto], explicacion,
     dato: { id: x.id, nombre: x.n, unidad: x.u, frecuencia: x.f, lugar: lugar ?? x.w ?? 'España', ...(veredicto === 'no_coincide' || veredicto === 'no_comparable' ? { que_mide: (x.desc ?? '').slice(0, 240) } : {}) },
     ...(nuestro ? { nuestro_dato: nuestro } : {}),
@@ -665,7 +666,7 @@ async function comprobarUna(ctx, ix, c, n) {
     ...(avisos.length ? { avisos } : {}),
     fuente, enlace,
     ...(P ? { como_citar: `${x.n}${lugar ? ` en ${lugar}` : ''}: ${conPeriodo(x, P)}${estado ? ` (${estado})` : ''}. Fuente: ${fuenteCita(x, fuente.nombre)}, ${VIA} (${enlace}).` } : {}),
-  };
+  }, c, r, d.nivel === 'es');
 }
 
 // --- La herramienta ----------------------------------------------------------------------------------------------------

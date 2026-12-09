@@ -1,3 +1,4 @@
+import { notasVivienda } from './documentos-vivienda.ts';
 import { fechasParaCita } from './procedencia.ts';
 import type { OrigenObservacion } from '../../../ingest/src/types';
 // Citar, enlazar e insertar un dato. Funciones puras: las usan las páginas (build) y el navegador.
@@ -50,7 +51,8 @@ export function shareText(i: Citable, last: Last): string {
 }
 
 export function citeText(i: Citable, last: Last): string {
-  return `${shareText(i, last)}, vía ${SITE_NAME} (${indicatorUrl(i.id)}).` + (last.edicionHistorica ? '' : fechasParaCita(last.origen));
+  const nota = !last.edicionHistorica && notasVivienda(i.id).find(n => n.periodo === last.t);
+  return `${shareText(i, last)}, vía ${SITE_NAME} (${indicatorUrl(i.id)}).` + (last.edicionHistorica ? '' : fechasParaCita(last.origen)) + (nota ? ' ' + nota.texto : '');
 }
 
 /** Cita en formato APA (7.ª edición) de un conjunto de datos que cambia con el tiempo. */

@@ -24,6 +24,10 @@ function textoCalculado(i: Indicator, serie: ReturnType<typeof loadSeries>, avis
       (ue ? ` En el agregado de la UE fue del ${valueText(i, ue.v)}${ue.s ? ` (dato ${ue.s})` : ''}.` : '');
   }
   const anterior = yearAgo(serie.points, i.id);
+  if (i.id === 'desahucios-alquiler') {
+    return `En ${periodOf(i, ultimo.t)} se practicaron ${valueText(i, ultimo.v)} derivados de la LAU según el detalle del CGPJ.` +
+      (anterior ? ` En el mismo trimestre de un año antes fueron ${valueText(i, anterior.v)}.` : '');
+  }
   const hoy = `${i.name} registró ${valueText(i, ultimo.v)} (${periodOf(i, ultimo.t)}${estado ? `, ${estado}` : ''}).`;
   if (i.id.startsWith('fondos-cohesion-pagado')) {
     const recogida = serie.updated_at?.slice(0, 16).replace('T', ' ');
@@ -50,7 +54,7 @@ export function resumenDeSerie(i: Indicator): string {
 /** Web y MCP seleccionan el mismo texto incluso si queda prosa antigua en la caché editorial. */
 export function resumenDeFicha(i: Indicator, serie = loadSeries(i.id), ue = loadEu(i.id)) {
   const aviso = rupturaITF(i.id)?.nota ?? avisoEurostat(serie.points, ue);
-  const ia = !i.id.startsWith('fondos-cohesion-pagado') && !i.id.startsWith('viviendas-turisticas') && i.id !== 'precio-luz-pvpc' && i.id !== 'autonomos' && i.id !== 'ipc-general' && i.id !== 'gasto-pensiones-pib' && !aviso && !esEstimacionAlquiler(i.id) && loadIaIndicadores()[i.id];
+  const ia = !i.id.startsWith('fondos-cohesion-pagado') && !i.id.startsWith('viviendas-turisticas') && i.id !== 'precio-luz-pvpc' && i.id !== 'autonomos' && i.id !== 'ipc-general' && i.id !== 'gasto-pensiones-pib' && i.id !== 'desahucios-alquiler' && !aviso && !esEstimacionAlquiler(i.id) && loadIaIndicadores()[i.id];
   if (ia) return { texto: ia.text, generado: ia.generated_at, automatico: false, aviso };
   return { texto: textoCalculado(i, serie, aviso), automatico: true, aviso };
 }
