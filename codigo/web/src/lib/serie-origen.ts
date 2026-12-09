@@ -1,5 +1,6 @@
 // Código de cada serie en su fuente oficial y estado del dato (provisional, avance, definitivo...) tal como lo marca la fuente.
 // Lo escribe ingest/ en el catálogo (`series`, `series_regions`, `status_from`) y en cada serie (`estado`).
+import { limiteBde } from '../../../ingest/src/sources/balanza-edicion.ts';
 import type { Indicator, Series } from './data';
 
 import { esEstimacionAlquiler } from './format.ts';
@@ -13,9 +14,10 @@ export function fuentesCalendarioCensal(id: string) {
 }
 
 export type SeriesRef = { org: string; code: string; role?: string; latest_scope?: string; url?: string };
-export type TipoDato = 'provisional' | 'avance' | 'estimado' | 'previsión' | 'definitivo';
+export type TipoDato = 'provisional' | 'avance' | 'estimado' | 'previsión' | 'definitivo' | 'sin marca de provisional';
 
 export const TIPO_ROTULO: Record<TipoDato, string> = {
+  'sin marca de provisional': 'Sin marca de provisional',
   provisional: 'Provisional', avance: 'Avance', estimado: 'Estimado', 'previsión': 'Previsión', definitivo: 'Definitivo',
 };
 
@@ -33,6 +35,7 @@ export function fuenteDelLugar(i: Indicator, level: 'ccaa' | 'prov' | 'muni'): s
 
 /** Qué quiere decir cada estado, para quien lee la ficha o pregunta a un asistente. */
 export const TIPO_EXPLICA: Record<TipoDato, string> = {
+  'sin marca de provisional': 'Eurostat no asigna la marca de provisional a esta observación',
   provisional: 'la fuente lo publica como provisional: puede cambiar cuando lo revise',
   avance: 'es un avance que la fuente adelanta antes del dato completo: puede cambiar',
   estimado: 'la fuente lo da como estimación',
@@ -47,6 +50,7 @@ export const TIPO_EXPLICA: Record<TipoDato, string> = {
 export function tipoDato(i: Indicator, s: Pick<Series, 'estado'>, t: string, organismo?: string): TipoDato | null {
   const e = s.estado?.[t];
   if (e) return e;
+  if (i.id === 'saldo-exterior' && i.status_from === 'Eurostat' && (!organismo || organismo === 'Eurostat')) return 'sin marca de provisional';
   return i.status_from && (!organismo || organismo === i.status_from) ? 'definitivo' : null;
 }
 
@@ -62,13 +66,15 @@ const DE: Record<string, string> = { INE: 'el INE', Eurostat: 'Eurostat', BCE: '
 export function tipoFrase(i: Indicator, tipo: TipoDato | null, organismo?: string): string {
   // Las series que escribe un script propio (`static`) no tienen `status_from`, pero pueden marcar sus periodos
   // provisionales o de avance cuando la fuente lo dice (convenios colectivos): entonces se cuenta.
+  if (i.id === 'balanza-cuenta-corriente' && !tipo) return limiteBde;
+  if (tipo === 'sin marca de provisional') return 'Eurostat no marca esta observación como provisional.';
   if (!tipo || (!organismo && !i.status_from && tipo === 'definitivo')) return 'La fuente no indica si es provisional o definitivo.';
   const org = organismo ?? i.status_from;
   const quien = org ? (DE[org] ?? org) : 'la fuente';
   if (tipo === 'definitivo') return org === 'INE' ? 'Definitivo, según el INE.' : `Sin marca de provisional en ${quien}.`;
   const CORTO: Record<TipoDato, string> = {
     provisional: 'puede cambiar cuando lo revise', avance: 'se adelanta antes del dato completo y puede cambiar', estimado: 'es una estimación',
-    'previsión': 'no es un dato observado', definitivo: '',
+    'previsión': 'no es un dato observado', definitivo: '', 'sin marca de provisional': '',
   };
   return `${TIPO_ROTULO[tipo]} según ${quien}: ${CORTO[tipo]}.`;
 }
@@ -88,7 +94,7 @@ export function refsDe(i: Indicator, level?: 'ccaa' | 'prov' | 'muni', short = f
 export function marcaUltimo(i: Indicator, s: Pick<Series, 'estado' | 'points'>): Exclude<TipoDato, 'definitivo'> | null {
   const last = s.points[s.points.length - 1];
   const t = last ? tipoDato(i, s, last.t, last.origen?.organismo) : null;
-  return t && t !== 'definitivo' ? t : null;
+  return t && t !== 'definitivo' && t !== 'sin marca de provisional' ? t : null;
 }
 
 /** Cómo está medida la serie, según su nombre en la fuente y los filtros de su código. Solo lo que se puede afirmar. */
@@ -100,10 +106,15 @@ export function medidaDe(i: Indicator, s: Pick<Series, 'source_name'>): Medida {
   const out: Medida = {};
   if (nombre) out.nombre_en_la_fuente = nombre;
   // Ajuste estacional: el código de Eurostat (s_adj) o lo que dice el nombre del INE, el BdE o el BCE.
-  if (/s_adj=SCA\b|seasonally and calendar adjusted|corregid[oa]s? de efectos estacionales y (de )?calendario|\bCVEC\b|ajustad[oa]s? de estacionalidad y calendario/i.test(txt)) out.ajuste_estacional = 'Corregida de efectos estacionales y de calendario';
-  else if (/s_adj=SA\b|seasonally adjusted|desestacionalizad|corregid[oa]s? de efectos estacionales/i.test(txt)) out.ajuste_estacional = 'Desestacionalizada';
-  else if (/s_adj=CA\b|calendar adjusted|corregid[oa]s? de (efectos de )?calendario/i.test(txt)) out.ajuste_estacional = 'Corregida de calendario';
-  else if (/s_adj=NSA\b|unadjusted|not seasonally|datos? brutos?|\bdato base\b|\boriginal(es)?\b/i.test(txt)) out.ajuste_estacional = 'Sin desestacionalizar (datos brutos)';
+  const codigos = (i.series ?? []).flatMap(r => Array.from(r.code.matchAll(/\bs_adj=(\w+)/gi), m => m[1].toUpperCase()));
+  const ajustes: Record<string,string> = { NSA: 'Sin desestacionalizar (datos brutos)', SA: 'Desestacionalizada', CA: 'Corregida de calendario', SCA: 'Corregida de efectos estacionales y de calendario' };
+  if (codigos.length) {
+    if (new Set(codigos).size === 1 && ajustes[codigos[0]]) out.ajuste_estacional = ajustes[codigos[0]];
+  } else if (/unadjusted|neither seasonally|not seasonally adjusted|sin (?:ajuste estacional|desestacionalizar)|no (?:desestacionalizad|ajustad[oa]s? (?:estacionalmente|de estacionalidad))|no corregid[oa]s? de efectos estacionales/i.test(txt)) out.ajuste_estacional = ajustes.NSA;
+  else if (/seasonally and calendar adjusted|corregid[oa]s? de efectos estacionales y (de )?calendario|\bCVEC\b|ajustad[oa]s? de estacionalidad y calendario/i.test(txt)) out.ajuste_estacional = ajustes.SCA;
+  else if (/seasonally adjusted|desestacionalizad|corregid[oa]s? de efectos estacionales/i.test(txt)) out.ajuste_estacional = ajustes.SA;
+  else if (/calendar adjusted|corregid[oa]s? de (efectos de )?calendario/i.test(txt)) out.ajuste_estacional = ajustes.CA;
+  else if (/datos? brutos?|\bdato base\b|\boriginal(es)?\b/i.test(txt)) out.ajuste_estacional = ajustes.NSA;
   // Precios: volumen encadenado o precios constantes (descuenta la inflación) frente a precios corrientes.
   if (/unit=CLV|chain linked volume|vol[uú]men(es)? encadenad|precios constantes/i.test(txt)) out.precios = 'Volumen encadenado: descuenta la subida de los precios';
   else if (/unit=CP_|current prices|precios corrientes/i.test(txt)) out.precios = 'Precios corrientes: no descuenta la subida de los precios';

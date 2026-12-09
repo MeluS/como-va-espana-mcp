@@ -2,6 +2,7 @@ import { operacionExterna } from './operaciones.js';
 import { citaBalance } from '../../src/lib/balance-interior.ts';
 import { clasificarPaises } from '../../src/lib/ranking-paises.ts';
 import { csvFila } from './directo.js';
+import { componentesBde, cuadroBde } from '../../../ingest/src/sources/balanza-edicion.ts';
 import { notasVivienda } from '../../src/lib/documentos-vivienda.ts';
 import { avisoEurostat } from '../../src/lib/metodologia-eurostat.ts';
 // Las herramientas del servidor MCP: qué puede preguntar un asistente y qué recibe.
@@ -190,6 +191,7 @@ function graficaDe(x, quien, lugar, puntos, otra, serie, enlace, fuente = x.src)
 
 /** La serie dentro del rango pedido. Sin rango, los puntos más recientes; con rango, repartidos si no caben. */
 function metodologia(p) {
+  if (p?.edicion_bde) return { edicion_bde: p.edicion_bde, componentes_bde: componentesBde(p.t ?? p.periodo, p.edicion_bde) };
   if (p?.obs_status_ocde === 'B') return { obs_status_ocde: 'B', nota_metodologica: 'La OCDE señala una ruptura de serie en esta observación.' };
   return p?.marca_eurostat ? { marca_eurostat:p.marca_eurostat, nota_metodologica:notaEurostat(p.marca_eurostat) } : {};
 }
@@ -446,9 +448,9 @@ function citarIntervalo(out, x, estados, organismo, corte) {
     out.como_citar = `Sin observaciones de «${x.n}» en el intervalo solicitado.`;
     return out;
   }
-  const estado = tipoDato({ status_from: organismo }, { estado: estados }, p.periodo, p.origen?.organismo) ?? 'sin indicar';
+  const estado = tipoDato({ id: x.id, status_from: organismo }, { estado: estados }, p.periodo, p.origen?.organismo) ?? 'sin indicar';
   out.dato_del_intervalo = { ...dato(x, p.periodo, p.valor), ...(p.comparacion_interior ? {comparacion_interior:p.comparacion_interior} : {}), ...(p.calculo ? {calculo: p.calculo} : {}), ...metodologia(p), unidad: x.u, fuente: p.origen ?? out.fuente, ...(corte ? {} : { estado }) };
-  out.como_citar = citeText(x.ind, { t: p.periodo, v: p.valor, origen:p.origen, marca_eurostat:p.marca_eurostat, edicionHistorica: !!corte });
+  out.como_citar = citeText(x.ind, { t: p.periodo, v: p.valor, edicion_bde:p.edicion_bde, origen:p.origen, marca_eurostat:p.marca_eurostat, edicionHistorica: !!corte });
   if (!corte && p.comparacion_interior) out.como_citar += ' ' + citaBalance(p.comparacion_interior);
   if (p.obs_status_ocde === 'B') out.como_citar += ' La OCDE marca una ruptura de serie en esta observación.';
   if (corte) out.como_citar += ` Valores reconstruidos al cierre de ${corte}; unidad y fuente de la edición actual.`;
@@ -504,7 +506,7 @@ async function consultarIndicador(ctx, args) {
     indicador: fichaDe(x, ix),
     ...(entendido ? { aviso: entendido } : {}),
     // Provisional, avance, estimado o definitivo, según lo marque la fuente; «sin indicar» si la fuente no lo dice.
-    ultimo_dato: { ...ultimo(x, last.t, last.v), ...(last.comparacion_interior ? {comparacion_interior:last.comparacion_interior} : {}), ...(last.calculo ? {calculo: last.calculo} : {}), ...metodologia(last), ...(last.origen ? { fuente: last.origen } : {}), estado: d.last_status ?? 'sin indicar', sobre_el_estado: tipoFrase({ status_from: d.status_from ?? null }, d.last_status ?? null, last.origen?.organismo) },
+    ultimo_dato: { ...ultimo(x, last.t, last.v), ...(last.comparacion_interior ? {comparacion_interior:last.comparacion_interior} : {}), ...(last.calculo ? {calculo: last.calculo} : {}), ...metodologia(last), ...(last.origen ? { fuente: last.origen } : {}), estado: d.last_status ?? 'sin indicar', sobre_el_estado: tipoFrase({ id: x.id, status_from: d.status_from ?? null }, d.last_status ?? null, last.origen?.organismo) },
     ...ayudaDe(x),
     // Solo aparece cuando el dato no está al día: retenido por el control de calidad, pendiente de recoger o antiguo.
     ...(x.e ? { estado_del_dato: { estado: x.e[0], aviso: x.e[1], mas: `${SITE}/estado/` } } : {}),
@@ -675,9 +677,10 @@ async function consultarIndicador(ctx, args) {
   const otros = nivelesDe(x).filter((n) => n !== 'media_ue');
   if (otros.length) out.tambien_por = otros;
   out.fuente = fuenteDe(x);
+  if (x.id === 'balanza-cuenta-corriente') out.fuente.cuadro_mensual = cuadroBde;
   out.enlace = indicatorUrl(x.id);
   out.descargas = { csv: `${SITE}/datos/${x.id}.csv`, json: `${SITE}/datos/${x.id}.json` };
-  out.como_citar = citeText(x.ind, { ...last, status: d.status?.[last.t] });
+  out.como_citar = citeText(x.ind, { ...last, status: x.id === 'saldo-exterior' ? d.last_status : d.status?.[last.t] });
   if (last.comparacion_interior) out.como_citar += ' ' + citaBalance(last.comparacion_interior);
   out.licencia = licenciaDato(x);
   // La imagen de la gráfica (toda la serie) y los datos de la gráfica que se puede mover dentro del chat.

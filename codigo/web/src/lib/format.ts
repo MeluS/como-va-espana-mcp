@@ -1,6 +1,6 @@
 // Funciones puras, compartidas por el servidor (build) y el navegador.
 import type { ComparacionInterior } from './balance-interior';
-export type Point = { comparacion_interior?: ComparacionInterior; t: string; v: number; calculo?: { numerador: number; denominador: number; escala: number; periodo_denominador?: string }; origen?: import('../../../ingest/src/types').OrigenObservacion; obs_status_ocde?: 'B'; marca_eurostat?: string; s?: 'provisional' | 'avance' | 'estimado' | 'previsión' };
+export type Point = { edicion_bde?: string; comparacion_interior?: ComparacionInterior; t: string; v: number; calculo?: { numerador: number; denominador: number; escala: number; periodo_denominador?: string }; origen?: import('../../../ingest/src/types').OrigenObservacion; obs_status_ocde?: 'B'; marca_eurostat?: string; s?: 'provisional' | 'avance' | 'estimado' | 'previsión' };
 
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 const TRIM = ['primer', 'segundo', 'tercer', 'cuarto'];

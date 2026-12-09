@@ -42,6 +42,7 @@ export interface OrigenObservacion {
 
 /** t = "YYYY" | "YYYY-Qn" | "YYYY-MM" | "YYYY-MM-DD" */
 export interface Point {
+  edicion_bde?: string;
   t: string;
   v: number;
   calculo?: { numerador: number; denominador: number; escala: number; periodo_denominador?: string };

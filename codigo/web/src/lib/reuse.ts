@@ -1,3 +1,4 @@
+import { componentesBde } from '../../../ingest/src/sources/balanza-edicion.ts';
 import { notasVivienda } from './documentos-vivienda.ts';
 import { fechasParaCita } from './procedencia.ts';
 import type { OrigenObservacion } from '../../../ingest/src/types';
@@ -24,7 +25,7 @@ export function notaEurostat(marca?: string): string {
   return [marca?.includes('b') && 'ruptura de serie', marca?.includes('d') && 'definición distinta']
     .filter(Boolean).join(' y ');
 }
-export type Last = { origen?: Pick<OrigenObservacion,"nombre"> & Partial<OrigenObservacion>; edicionHistorica?: boolean; marca_eurostat?: string; t: string; v: number; status?: string | null };
+export type Last = { edicion_bde?: string; origen?: Pick<OrigenObservacion,"nombre"> & Partial<OrigenObservacion>; edicionHistorica?: boolean; marca_eurostat?: string; t: string; v: number; status?: string | null };
 
 export const indicatorUrl = (id: string) => `${SITE}/indicador/${id}/`;
 export const embedUrl = (id: string) => `${SITE}/insertar/${id}/`;
@@ -52,7 +53,7 @@ export function shareText(i: Citable, last: Last): string {
 
 export function citeText(i: Citable, last: Last): string {
   const nota = !last.edicionHistorica && notasVivienda(i.id).find(n => n.periodo === last.t);
-  return `${shareText(i, last)}, vía ${SITE_NAME} (${indicatorUrl(i.id)}).` + (last.edicionHistorica ? '' : fechasParaCita(last.origen)) + (nota ? ' ' + nota.texto : '');
+  return `${shareText(i, last)}, vía ${SITE_NAME} (${indicatorUrl(i.id)}).` + (last.edicionHistorica ? '' : fechasParaCita(last.origen)) + (nota ? ' ' + nota.texto : '') + (!last.edicionHistorica && last.edicion_bde ? ' ' + (componentesBde(last.t,last.edicion_bde)?.texto ?? '') : '');
 }
 
 /** Cita en formato APA (7.ª edición) de un conjunto de datos que cambia con el tiempo. */
