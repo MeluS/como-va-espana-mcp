@@ -25,7 +25,9 @@ export const modoPruebas = (env) => /^(?:sk|rk)_test_/.test(clave(env));
 /** «real», «pruebas» o false: lo lee /apoya/ para enseñar o no el pago por Stripe. */
 export function estadoStripe(env) {
   if (env.APOYO_STRIPE !== '1' || !/^(?:sk|rk)_(?:test|live)_[A-Za-z0-9]+$/.test(clave(env)) || !/^whsec_[A-Za-z0-9]+$/.test(env.APOYO_STRIPE_WEBHOOK_SECRET?.trim() ?? '')) return false;
-  return modoPruebas(env) ? 'pruebas' : 'real';
+  // Con la clave real hace falta además APOYO_STRIPE_REAL = "1" (tras el visto bueno fiscal).
+  if (modoPruebas(env)) return 'pruebas';
+  return env.APOYO_STRIPE_REAL === '1' ? 'real' : false;
 }
 
 /** Importe en euros enteros entre 1 y IMPORTE_MAX; null si no vale. */
