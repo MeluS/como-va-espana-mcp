@@ -68,9 +68,14 @@ export function capText(meta: Pick<MuniMeta, 'caps'>, id: string, v: number | nu
 }
 
 export const slugOf = (x: string) => x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-/** Tienen ficha propia los municipios desde este número de habitantes (el 97 % de la población). El resto se consulta en el buscador: cada página de más alarga la publicación de toda la web. */
+/** Los municipios desde este número de habitantes (el 97 % de la población) tienen ficha compilada, con su evolución.
+ *  Los más pequeños (unos 5.000) también tienen ficha en /municipio/<nombre>/, pero la sirve el Worker a partir de
+ *  /municipio/pequenos/ (9-12-2026): así no suman ficheros ni minutos a cada publicación. */
 export const MUNI_PAGE_MIN = 1000;
-export const hasPage = (r: MuniRow) => (r[2] ?? 0) >= MUNI_PAGE_MIN;
+/** Ficha compilada por Astro (src/pages/municipio/[slug]/). */
+export const fichaEstatica = (r: MuniRow) => (r[2] ?? 0) >= MUNI_PAGE_MIN;
+/** Todos los municipios tienen ficha: compilada (fichaEstatica) o servida por el Worker (worker/municipios-pequenos.js). */
+export const hasPage = (r: MuniRow) => !!r[1];
 /** Dirección de la ficha de un municipio: /municipio/getafe/, o /municipio/mieres-asturias/ si el nombre se repite. */
 export function muniHref(r: MuniRow, meta: Pick<MuniMeta, 'prov' | 'dup'>): string {
   const base = slugOf(r[1]);

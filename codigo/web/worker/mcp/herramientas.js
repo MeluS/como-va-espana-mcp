@@ -838,6 +838,9 @@ function aLaVista(ix, l, datos, conEsenciales) {
 async function fichaMunicipio(ctx, ix, l, seccion, detalle) {
   const f = await cargar(ctx, `/mcp-datos/municipios/${l.codigo.slice(0, 2)}.json`);
   const r = f?.rows.find((x) => x[0] === l.codigo);
+  // Los municipios de menos de 1.000 habitantes tienen una ficha corta (worker/municipios-pequenos.js) sin los apartados
+  // de barrios, contratos ni empleo: sus enlaces van a la ficha, sin ancla.
+  const fichaCompleta = l.href.includes('/municipio/') && (r?.[2] ?? 0) >= 1000;
   if (!r) throw new Aviso(`No hay datos del municipio ${l.nombre}.`);
   const datos = [];
   const sin = [];
@@ -893,7 +896,7 @@ async function fichaMunicipio(ctx, ix, l, seccion, detalle) {
       ...(b[4].length ? { distritos: [...b[4]].sort((x, y) => y[1] - x[1]).map((z) => ({ distrito: z[0], renta_por_persona: eur(z[1], 'renta-media'), renta_por_hogar: eur(z[2], 'renta-hogar'), ...(z[3] != null ? { gini: `${n(z[3], 1)}${capText(f, 'gini-renta', z[3])}` } : {}) })) } : {}),
       fuente: 'INE, Atlas de Distribución de Renta de los Hogares',
       descarga_csv: `${SITE}/datos/renta-barrios.csv`,
-      ...(l.href.includes('/municipio/') ? { enlace: `${abs(l.href)}#renta-por-barrios` } : {}),
+      ...(fichaCompleta ? { enlace: `${abs(l.href)}#renta-por-barrios` } : {}),
     };
   }
   // Lo que se pagó de alquiler en los contratos (SERPAVI): reparto, distritos y secciones de los extremos.
@@ -913,7 +916,7 @@ async function fichaMunicipio(ctx, ix, l, seccion, detalle) {
       secciones_con_el_alquiler_mas_alto: caras.length ? caras.map(zona) : null,
       secciones_con_el_alquiler_mas_bajo: baratas.length ? baratas.map(zona) : null,
       fuente: 'Ministerio de Vivienda y Agenda Urbana, Sistema Estatal de Índices de Alquiler de Vivienda (SERPAVI)',
-      ...(l.href.includes('/municipio/') ? { enlace: `${abs(l.href)}#alquiler-por-barrios` } : {}),
+      ...(fichaCompleta ? { enlace: `${abs(l.href)}#alquiler-por-barrios` } : {}),
     });
   }
   // Lo que adjudica el ayuntamiento en doce meses (Plataforma de Contratación).
@@ -932,7 +935,7 @@ async function fichaMunicipio(ctx, ix, l, seccion, detalle) {
       empresas_que_mas_se_adjudican: ct.empresas.map((w) => ({ empresa: w.nombre, adjudicaciones: w.adjudicaciones, importe: w.importe })),
       que_es: 'Lo que adjudica el propio ayuntamiento (sin sus organismos autónomos ni empresas municipales) en la Plataforma de Contratación del Sector Público o en la plataforma autonómica que se agrega a ella, contando cada adjudicación una vez. Importes sin IVA. Solo se nombra a empresas y entidades.',
       fuente: 'Ministerio de Hacienda, Plataforma de Contratación del Sector Público (datos abiertos)',
-      ...(l.href.includes('/municipio/') ? { enlace: `${abs(l.href)}#contratos-ayuntamiento` } : {}),
+      ...(fichaCompleta ? { enlace: `${abs(l.href)}#contratos-ayuntamiento` } : {}),
     });
   }
   // Paro por sexo, edad y sector, y contratos del mes (SEPE).
@@ -957,7 +960,7 @@ async function fichaMunicipio(ctx, ix, l, seccion, detalle) {
       nota: 'El sector del paro es el del último trabajo. Los contratos indefinidos incluyen los temporales convertidos en indefinidos. El SEPE no publica las cifras de menos de 5 personas o contratos; si eso oculta una parte de un grupo (un tramo de edad de las mujeres, por ejemplo), el total del grupo tampoco se puede dar y se dice «no se publica». El porcentaje de España es el del mismo mes.',
       fuente: 'SEPE, paro registrado y contratos por municipios',
       descarga_csv: `${SITE}/datos/empleo-municipios.csv`,
-      ...(l.href.includes('/municipio/') ? { enlace: `${abs(l.href)}#empleo` } : {}),
+      ...(fichaCompleta ? { enlace: `${abs(l.href)}#empleo` } : {}),
     };
   }
   if (corta) {

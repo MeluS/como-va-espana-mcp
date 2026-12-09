@@ -258,7 +258,9 @@ const vacio = (v) => v === undefined || v === null || v === '' || (Array.isArray
 async function pagina(ruta) {
   if (LOCAL) {
     const f = path.join(DIST, ruta.replace(/^\//, ''), ruta.endsWith('/') ? 'index.html' : '');
-    return fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : null;
+    if (fs.existsSync(f)) return fs.readFileSync(f, 'utf8');
+    // Las fichas de los municipios pequeños no están en dist: las escribe el Worker (worker/municipios-pequenos.js).
+    if (!ruta.startsWith('/municipio/')) return null;
   }
   if (PAUSA) await espera(100);
   const r = await fetch(`${WEB}${ruta}`, { headers: { 'user-agent': 'comovaespana-pruebas' } });

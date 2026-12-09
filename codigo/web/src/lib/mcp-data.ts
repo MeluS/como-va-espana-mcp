@@ -132,7 +132,7 @@ export function mcpMunicipios(pv: string) {
   // Por encima o por debajo de qué parte de los municipios de España queda cada dato (positivo, por encima; negativo, por debajo), y con cuántos se compara.
   const pe = mine.map((r) => METRICS.map((m) => { const v = valueOf(r, m); return v == null ? null : ladoEnEspana(rows, m, v).p; }));
   const pn = METRICS.map((m) => rows.filter((r) => valueOf(r, m) != null).length);
-  return { pe, pn, prov: PROVINCIAS[pv] ?? '', t: meta.t, tr: meta.tr, st: meta.st ?? {}, es: meta.es, caps: meta.caps ?? {}, bt: loadBarrios()?.periodo ?? '', b, svt: loadSerpaviDetalle()?.periodo ?? '', sv, ctp: pl ? [pl.desde, pl.hasta] : null, ct, em: empleoMeta(), e, rows: mine, href: mine.map((r) => (r[2] != null && r[2] >= 1000 ? muniHref(r, meta) : `/territorios/municipios/?m=${r[0]}`)) };
+  return { pe, pn, prov: PROVINCIAS[pv] ?? '', t: meta.t, tr: meta.tr, st: meta.st ?? {}, es: meta.es, caps: meta.caps ?? {}, bt: loadBarrios()?.periodo ?? '', b, svt: loadSerpaviDetalle()?.periodo ?? '', sv, ctp: pl ? [pl.desde, pl.hasta] : null, ct, em: empleoMeta(), e, rows: mine, href: mine.map((r) => muniHref(r, meta)) };
 }
 
 /** La ficha en corto de cada comunidad o provincia: por indicador, [periodo, valor, periodo de un año antes, valor, España en ese periodo]. */

@@ -1317,6 +1317,14 @@ if (hayDist) {
     if (sinQ === '/mcp' || sinQ === '/mcp/' && !fs.existsSync(f)) continue;
     // Los vídeos están en R2 y los sirve el Worker (worker/videos.js), no la compilación: los prueba videos.mjs.
     if (sinQ.startsWith('/videos/')) continue;
+    // Las fichas de los municipios de menos de 1.000 habitantes no son ficheros: las sirve el Worker (worker/municipios-pequenos.js).
+    if (sinQ.startsWith('/municipio/') && !fs.existsSync(f)) {
+      if (!html.has(sinQ)) { const r = await fetch(new URL(sinQ, URL_MCP)); html.set(sinQ, r.ok ? await r.text() : null); }
+      const pag = html.get(sinQ);
+      if (pag == null) { rotos++; fallos.push(`Enlace que no existe: ${u}\n    en ${de}`); }
+      else if (ancla && !pag.includes(`id="${ancla}"`)) { rotos++; fallos.push(`Ancla que no existe: ${u}\n    en ${de}`); }
+      continue;
+    }
     if (!fs.existsSync(f) || fs.statSync(f).isDirectory()) { rotos++; fallos.push(`Enlace que no existe: ${u}\n    en ${de}`); continue; }
     if (ancla && f.endsWith('.html')) {
       if (!html.has(f)) html.set(f, fs.readFileSync(f, 'utf8'));

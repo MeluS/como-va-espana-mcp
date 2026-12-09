@@ -10,7 +10,7 @@ import { loadCatalog, loadRegions, loadSeries, readData } from './data';
 import { contextoDe } from './contexto-historico';
 import { territories, CCAA_PROV, territoryHref } from './territories';
 import { loadMunicipios } from './municipios-data';
-import { muniHref, hasPage } from './municipios';
+import { muniHref, fichaEstatica } from './municipios';
 import { fmtValue, computeDelta, periodOf } from './format';
 import { SECTIONS } from './sections';
 import { loadCalendario, loadRecogidas, datoPublicado, type Publicacion } from './calendario';
@@ -191,7 +191,7 @@ export function loadLugares(): Lugar[] {
     out.push({ clave: claveLugar(t.level, t.code), nivel: t.level, code: t.code, nombre: t.name, tipo: t.kind, enlace: territoryHref(t.level, t.code) ?? '/territorios/', ...(uni ? { tambien: claveLugar('prov', CCAA_PROV[t.code][0]) } : {}) });
   }
   const { rows, meta } = loadMunicipios();
-  for (const r of rows.filter(hasPage)) out.push({ clave: claveLugar('muni', r[0]), nivel: 'muni', code: r[0], nombre: r[1], tipo: `Municipio${meta.prov[r[0].slice(0, 2)] ? ` (${meta.prov[r[0].slice(0, 2)][0]})` : ''}`, enlace: muniHref(r, meta) });
+  for (const r of rows.filter(fichaEstatica)) out.push({ clave: claveLugar('muni', r[0]), nivel: 'muni', code: r[0], nombre: r[1], tipo: `Municipio${meta.prov[r[0].slice(0, 2)] ? ` (${meta.prov[r[0].slice(0, 2)][0]})` : ''}`, enlace: muniHref(r, meta) });
   return out;
 }
 
