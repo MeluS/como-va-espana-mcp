@@ -876,11 +876,28 @@ async function precioPvpc(ctx, args, dia) {
   if (!vs && !args.fecha && fecha !== dia) { fecha = dia; vs = await pedirDia(fecha); }
   if (!vs) throw new Aviso(`Red Eléctrica no tiene todavía el PVPC del ${fecha} (el del día siguiente sale hacia las 20:30) o no ha respondido.`, { ...MODO });
   const horas = vs.map((v) => ({ hora: v.datetime.slice(11, 16), inicio_utc: new Date(v.datetime).toISOString(), euros_mwh: Math.round(v.value * 100) / 100, centimos_kwh: Math.round(v.value * 10) / 100 }));
-  const media = Math.round((vs.reduce((a, v) => a + v.value, 0) / vs.length) * 100) / 100;
+  // REData publica precios horarios decimales. Sumar en unidades enteras de la
+  // precisión recibida evita acumular error binario antes de dividir por las horas reales.
+  const precios = vs.map(v => v.value);
+  const decimales = precios.map(v => {
+    const [mantisa, exponente] = String(v).toLowerCase().split('e');
+    return Math.max(0, (mantisa.split('.')[1]?.length ?? 0) - Number(exponente ?? 0));
+  });
+  const escala = 10 ** Math.max(...decimales);
+  const enteros = precios.map(v => Math.round(v * escala));
+  const enterosSeguros = enteros.every(Number.isSafeInteger) && Number.isSafeInteger(escala * precios.length)
+    && Number.isSafeInteger(enteros.reduce((a, v) => a + Math.abs(v), 0));
+  const unidades = enteros.reduce((a, v) => a + v, 0);
+  const suma = enterosSeguros ? unidades / escala : precios.reduce((a, v) => a + v, 0);
+  const cociente = enterosSeguros ? unidades / (escala * precios.length) : suma / precios.length;
+  // Campos de presentación del contrato original.
+  const media = Math.round(precios.reduce((a, v) => a + v, 0) / precios.length * 100) / 100;
   const max = horas.reduce((a, x) => (x.euros_mwh > a.euros_mwh ? x : a));
   const min = horas.reduce((a, x) => (x.euros_mwh < a.euros_mwh ? x : a));
   return sinVacios({
-    ...MODO, tipo: 'precio_luz_pvpc', fecha, zona_horaria: 'Europe/Madrid', media_euros_mwh: media, media_centimos_kwh: Math.round(media * 10) / 100,
+    ...MODO, tipo: 'precio_luz_pvpc', fecha, zona_horaria: 'Europe/Madrid',
+    media_euros_mwh_sin_redondear: cociente, calculo: { numerador: suma, denominador: precios.length, escala: 1 },
+    media_euros_mwh: media, media_centimos_kwh: Math.round(media * 10) / 100,
     texto: `${String(Math.round(media * 10) / 100).replace('.', ',')} céntimos por kWh de media en la tarifa regulada peninsular, PVPC (${fecha})`,
     hora_mas_cara: max, hora_mas_barata: min, por_horas: horas,
     nota: 'Término de energía del precio voluntario para el pequeño consumidor (PVPC, tarifa 2.0TD peninsular), hora a hora, con los peajes y cargos que lleva dentro y sin impuestos ni término de potencia. Pueden acogerse las personas físicas y las microempresas con suministro a tensión de hasta 1 kV y potencia contratada de hasta 10 kW en cada periodo horario. Un contrato de 10 kW en todos los periodos cumple el límite de potencia. Superarlo en uno solo lo deja fuera. La media de cada día desde 2021 está en `consultar_indicador` con «precio-luz-pvpc»; el precio mayorista, con `tipo` «precio_luz_mayorista».',
