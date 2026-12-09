@@ -78,6 +78,8 @@ export function loadMunicipios(): { rows: MuniRow[]; meta: MuniMeta } {
   put('ayto-impuestos-habitante', 'ayImp', 28);
   put('ayto-saldo-habitante', 'aySal', 29);
   put('ayto-gasto-social-habitante', 'aySoc', 30);
+  // Deuda viva a 31 de diciembre (Hacienda), por habitante.
+  put('ayto-deuda-habitante', 'ayDeu', 39);
   // Tipos de los impuestos municipales (Hacienda).
   put('ibi-tipo-urbana', 'ibi', 31);
   put('ivtm-turismo', 'ivtm', 32);

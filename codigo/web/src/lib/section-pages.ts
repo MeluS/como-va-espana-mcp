@@ -141,7 +141,7 @@ export const SECTION_PAGES: Record<string, SectionPage> = {
       { title: 'Gasto', ids: ['gasto-publico-pib', 'gasto-pensiones-proteccion-pib', 'gasto-pensiones-pib', 'gasto-defensa-pib'] },
       { title: 'España y el presupuesto de la UE', ids: ['ue-saldo-presupuesto', 'ue-saldo-con-ngeu', 'ue-gasto-espana', 'ue-ngeu-espana', 'ue-aportacion-espana'] },
       { title: 'Fondos de cohesión 2021-2027', ids: ['fondos-cohesion-pagado-pct', 'fondos-cohesion-pagado'] },
-      { title: 'Cuentas de los ayuntamientos', ids: ['sueldo-alcalde', 'ayto-gasto-habitante', 'ayto-ingresos-habitante', 'ayto-saldo-habitante', 'ayto-impuestos-habitante', 'ayto-personal-habitante', 'ayto-inversion-habitante', 'ayto-gasto-social-habitante'] },
+      { title: 'Cuentas de los ayuntamientos', ids: ['sueldo-alcalde', 'ayto-gasto-habitante', 'ayto-ingresos-habitante', 'ayto-saldo-habitante', 'ayto-impuestos-habitante', 'ayto-personal-habitante', 'ayto-inversion-habitante', 'ayto-gasto-social-habitante', 'ayto-deuda-habitante'] },
       { title: 'Contratos públicos', ids: ['contratos-adjudicados-importe', 'contratos-menores-importe', 'contratos-una-oferta-pct', 'contratos-sin-publicidad-pct'] },
       { title: 'Impuestos de los ayuntamientos', ids: ['ibi-tipo-urbana', 'ivtm-turismo', 'icio-tipo'] },
       { title: 'Pensiones', ids: ['pensiones-numero', 'pensiones-jubilacion', 'pension-media', 'pension-media-jubilacion', 'pension-media-mujeres', 'pension-media-hombres', 'pension-media-jubilacion-mujeres', 'pension-media-jubilacion-hombres', 'pensiones-no-contributivas', 'pension-no-contributiva-media'] },

@@ -2,10 +2,10 @@
 
 import { signOf } from './format';
 
-/** Un municipio en corto: [código INE, nombre, población, población diez años antes, paro, paro un año antes, renta por persona, renta por hogar, alquiler al mes, alquiler por m², criminalidad, viviendas turísticas, edad media, % de 65 años o más, % de menores de 16, % de nacidos en el extranjero, índice de Gini, relación P80/P20, saldo con el extranjero por 1.000 habitantes, el mismo saldo en personas, españoles en el extranjero inscritos aquí por 1.000 habitantes, los mismos en personas, esperanza de vida al nacer, % de viviendas vacías, % de viviendas que no son residencia habitual, afiliados a la Seguridad Social por cada 100 habitantes, los mismos afiliados, y de las cuentas del ayuntamiento por habitante: gasto, impuestos y tasas, superávit o déficit y gasto social, tipo del IBI urbano y cuota del impuesto de circulación de un turismo de 12 a 16 CV, valor tasado por m², compraventas por 1.000 habitantes y en viviendas, precio medio de compraventa de una vivienda escriturado ante notario y lo que cobró el alcalde en el año]. */
+/** Un municipio en corto: [código INE, nombre, población, población diez años antes, paro, paro un año antes, renta por persona, renta por hogar, alquiler al mes, alquiler por m², criminalidad, viviendas turísticas, edad media, % de 65 años o más, % de menores de 16, % de nacidos en el extranjero, índice de Gini, relación P80/P20, saldo con el extranjero por 1.000 habitantes, el mismo saldo en personas, españoles en el extranjero inscritos aquí por 1.000 habitantes, los mismos en personas, esperanza de vida al nacer, % de viviendas vacías, % de viviendas que no son residencia habitual, afiliados a la Seguridad Social por cada 100 habitantes, los mismos afiliados, y de las cuentas del ayuntamiento por habitante: gasto, impuestos y tasas, superávit o déficit y gasto social, tipo del IBI urbano y cuota del impuesto de circulación de un turismo de 12 a 16 CV, valor tasado por m², compraventas por 1.000 habitantes y en viviendas, precio medio de compraventa de una vivienda escriturado ante notario y lo que cobró el alcalde en el año, la tasa de paro del INE y la deuda del ayuntamiento por habitante a 31 de diciembre]. */
 export type MuniRow = [string, string, ...(number | null)[]];
 /** Número de columnas de una fila. */
-export const MUNI_COLS = 39;
+export const MUNI_COLS = 40;
 
 export type MuniMeta = {
   /** Periodo de cada dato, ya escrito: «octubre de 2026». */
@@ -53,6 +53,7 @@ export const METRICS: Metric[] = [
   { k: 'ayImp', col: 28, name: 'Impuestos y tasas del ayuntamiento', suffix: ' € por habitante', u: ' €', dec: 0, id: 'ayto-impuestos-habitante', none: 'Sin dato: el ayuntamiento no ha mandado a Hacienda las cuentas del último año.' },
   { k: 'aySal', col: 29, name: 'Superávit o déficit del ayuntamiento', suffix: ' € por habitante', u: ' €', dec: 0, id: 'ayto-saldo-habitante', none: 'Sin dato: el ayuntamiento no ha mandado a Hacienda las cuentas del último año.' },
   { k: 'aySoc', col: 30, name: 'Gasto social del ayuntamiento', suffix: ' € por habitante', u: ' €', dec: 0, id: 'ayto-gasto-social-habitante', none: 'Sin dato: el ayuntamiento no ha mandado a Hacienda las cuentas del último año.' },
+  { k: 'ayDeu', col: 39, name: 'Deuda del ayuntamiento', suffix: ' € por habitante', u: ' €', dec: 0, id: 'ayto-deuda-habitante', none: 'Sin dato de deuda: Hacienda no da la del ayuntamiento en su último informe.' },
   { k: 'alc', col: 37, name: 'Sueldo del alcalde', suffix: ' € al año', u: ' €', dec: 0, id: 'sueldo-alcalde', none: 'Sin dato: el ayuntamiento no ha mandado sus datos a Función Pública.' },
   { k: 'ibi', col: 31, name: 'Tipo del IBI urbano', suffix: ' %', u: ' %', dec: 3, id: 'ibi-tipo-urbana', none: 'Sin dato: Hacienda no lo recoge en el País Vasco ni en Navarra, que tienen sus propios impuestos.' },
   { k: 'ivtm', col: 32, name: 'Impuesto de circulación (coche de 12 a 16 CV)', suffix: ' € al año', u: ' €', dec: 2, id: 'ivtm-turismo', none: 'Sin dato: Hacienda no lo recoge en el País Vasco ni en Navarra, que tienen sus propios impuestos.' },
