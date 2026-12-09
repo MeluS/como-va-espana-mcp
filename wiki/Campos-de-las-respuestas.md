@@ -107,7 +107,7 @@ Cada fila de `cifras` lleva la `cita`, el `veredicto` (y `veredicto_texto`, para
 | `coincide_otro_periodo` | La cifra existe, pero es de un periodo vecino al que cita el texto. |
 | `coincide_cifra_revisada` | Es la cifra que la fuente publicó primero y revisó después. |
 | `no_coincide` | No es la cifra de la serie. Solo se da cuando la serie, el lugar y el periodo están claros. |
-| `no_comparable` | No se puede cotejar sin elegir por el texto: otra unidad, una media anual frente a una serie trimestral, un nombre que vale para varias series o para varios lugares, una ruptura de serie. La explicación dice qué falta. |
+| `no_comparable` | No se puede cotejar sin elegir por el texto: otra unidad, una media anual frente a una serie trimestral, un nombre que vale para varias series o para varios lugares, una ruptura de serie, o el cambio sobre el mes o el trimestre anterior («el PIB creció un 0,6 %») frente a una serie que mide la variación en un año. La explicación dice qué falta. |
 | `sin_dato` | No tenemos esa serie, ese lugar o ese periodo. No dice nada de la cifra. |
 | `no_comprobable` | Una causa, una opinión, una previsión, una promesa, un récord o un puesto en una clasificación. |
 
