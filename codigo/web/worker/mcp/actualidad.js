@@ -1267,8 +1267,17 @@ async function aportadoEsteMes(ctx) {
   try {
     const m = await aportacionesDelMes(ctx.env);
     if (!m.configurado) return null;
-    return sinVacios({ mes: m.mes, euros: m.euros, aportaciones: m.aportaciones, de_unos_euros: Math.round(TOTAL_MES), contado_desde: m.desde?.slice(0, 10) });
+    return sinVacios({ mes: m.mes, euros: m.euros, aportaciones: m.aportaciones, de_unos_euros: Math.round(m.cuesta?.total ?? TOTAL_MES), contado_desde: m.desde?.slice(0, 10) });
   } catch { return null; }
+}
+
+/** Lo que cuesta este mes de verdad, como la franja, /apoya/ y /cuentas/; el estimado si D1 falla. */
+async function costeEsteMes(ctx) {
+  try {
+    const m = (await leerCuentas(ctx.env ?? {})).meses[0];
+    if (m) return { total_al_mes_euros: Math.round(m.cuesta.total), total_al_mes_de: m.mes, ia_del_chat_este_mes_euros: m.cuesta.ia_del_chat, como_se_cuenta: 'Gastos fijos del mes más lo gastado de verdad en la IA del chat hasta hoy (no su tope).' };
+  } catch { /* sin D1 */ }
+  return { total_al_mes_euros: Math.round(TOTAL_MES) };
 }
 
 /** Las cuentas de cada mes, como /cuentas/: lo que entra, lo que cuesta y la diferencia. Nada si D1 falla. */
@@ -1360,7 +1369,10 @@ async function sobre(ctx, args) {
       como_se_paga: 'La paga quien la hace, con la ayuda de aportaciones voluntarias de los lectores (con tarjeta en Stripe o en Buy Me a Coffee). No recibe dinero de partidos, gobiernos ni empresas, ni lleva publicidad. No hace falta pagar para usar la web, los datos ni este servidor.',
       reglas_del_dinero: REGLAS_DINERO_TEXTO,
       gastos_al_mes: GASTOS_WEB.map((g) => sinVacios({ que: g.que, para: g.para, euros: Math.round(g.euros_mes * 100) / 100, estimado: g.estimado || null, nota: g.nota })),
-      total_al_mes_euros: Math.round(TOTAL_MES),
+      // Lo mismo que la web (decisión del 9-12-2026): lo que cuesta este mes de verdad, con la IA del chat gastada en
+      // lugar de su tope; `total_estimado_al_mes_euros` es la suma de `gastos_al_mes`, con el tope.
+      ...(await costeEsteMes(ctx)),
+      total_estimado_al_mes_euros: Math.round(TOTAL_MES),
       cifras_de: REVISADO,
       aportado_este_mes: await aportadoEsteMes(ctx),
       // Las cuentas de /cuentas/ (worker/cuentas.js): lo que entra y lo que cuesta cada mes, con la IA del chat gastada de verdad.
