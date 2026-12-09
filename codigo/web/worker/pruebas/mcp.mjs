@@ -187,6 +187,10 @@ assert.equal(plantilla?.mimeType, 'text/html;profile=mcp-app', 'la gráfica del 
   const gt = t._meta?.['comovaespana/grafica'];
   assert.ok(gt?.lugar === 'Andalucía' && gt.otra?.etiqueta === 'España' && gt.desde === 2010 && gt.hasta === null, `consultar_territorio: datos de la gráfica ${JSON.stringify(gt).slice(0, 160)}`);
   assert.ok(!t.content.some((x) => x.type === 'image'), 'consultar_territorio no lleva imagen');
+  // Con `desde`, cuánto ha cambiado desde el mismo periodo de ese año, con las dos cifras.
+  const tc = t.structuredContent?.cambio_en_el_intervalo ?? JSON.parse(t.content[0].text).cambio_en_el_intervalo;
+  assert.ok(tc?.desde?.periodo?.startsWith('2010-') && tc.desde.periodo.slice(4) === tc.hasta.periodo.slice(4) && /^(?:Sube|Baja|Sin cambios)\b.* del .* al /.test(tc.texto), `consultar_territorio: cambio_en_el_intervalo ${JSON.stringify(tc)}`);
+  assert.equal(tc.diferencia, Math.round((Math.round(tc.hasta.valor * 100) - Math.round(tc.desde.valor * 100))) / 100);
   const f = (await rpc('tools/call', { name: 'consultar_territorio', arguments: { lugar: 'Teruel' } })).result;
   assert.ok(!f._meta?.['comovaespana/grafica'], 'la ficha de un lugar no lleva gráfica');
 }

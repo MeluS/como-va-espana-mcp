@@ -196,6 +196,31 @@ function metodologia(p) {
   return p?.marca_eurostat ? { marca_eurostat:p.marca_eurostat, nota_metodologica:notaEurostat(p.marca_eurostat) } : {};
 }
 
+/** Con `desde`: cuánto ha cambiado el dato desde el mismo periodo del primer año pedido (el mismo trimestre o mes
+ * que el último) hasta el último del tramo, con las dos cifras. Así se dice «baja 6,92 puntos desde 2019» sin restar. */
+function cambioEnIntervalo(x, puntos, args) {
+  if (args?.desde == null || x.k === 'v') return null;
+  const r = rango(args);
+  const dentro = puntos.filter((p) => { const t = tNum(p.t); return t >= r.a && t <= r.b && Number.isFinite(p.v); });
+  if (dentro.length < 2) return null;
+  const fin = dentro.at(-1), suf = fin.t.slice(4);
+  const ini = dentro.find((p) => p.t.slice(4) === suf && p.t < fin.t) ?? dentro[0];
+  if (ini === fin) return null;
+  const dec = x.ind.decimals ?? 1, pp = (x.ind.delta ?? (x.ind.unit === '%' ? 'pp' : 'pct')) === 'pp';
+  const k = 10 ** Math.min(dec, 2);
+  const dif = pp ? (Math.round(fin.v * k) - Math.round(ini.v * k)) / k : fin.v - ini.v;
+  const pc = !pp && ini.v ? ((fin.v - ini.v) / Math.abs(ini.v)) * 100 : null;
+  const verbo = dif > 0 ? 'Sube' : dif < 0 ? 'Baja' : 'Sin cambios';
+  // «Del tercer trimestre de 2019 al…», «del 1 de enero de 2019 al…»; «de noviembre de 2019 a…», «de 2019 a…».
+  const a = periodOf(x.ind, ini.t), conArticulo = /^(?:\d+ de |primer|segundo|tercer|cuarto)/.test(a);
+  const cuanto = pp ? `${fmtNumber(Math.abs(dif), Math.min(dec, 2))} ${Math.abs(dif) === 1 ? 'punto' : 'puntos'}` : `${valueText(x.ind, Math.abs(dif))}${pc !== null ? ` (${fmtNumber(Math.abs(pc), 1)} %)` : ''}`;
+  return {
+    desde: dato(x, ini.t, ini.v), hasta: dato(x, fin.t, fin.v),
+    diferencia: Math.round(dif * 100) / 100, ...(pc !== null ? { diferencia_pct: Math.round(pc * 10) / 10 } : {}),
+    texto: `${verbo}${dif ? ` ${cuanto}` : ''} ${conArticulo ? 'del' : 'de'} ${a} (${valueText(x.ind, ini.v)}) ${conArticulo ? 'al' : 'a'} ${periodOf(x.ind, fin.t)} (${valueText(x.ind, fin.v)})`,
+  };
+}
+
 function serieDe(puntos, args, max, extra) {
   const r = rango(args);
   const dentro = puntos.filter((p) => { const x = tNum(p.t); return x >= r.a && x <= r.b; });
@@ -668,6 +693,8 @@ async function consultarIndicador(ctx, args) {
     out.media_ue = { ...dato(x, u.t, u.v), ...metodologia(u), ...(u.s ? {estado: u.s} : {}), ...(x.id === 'gasto-pensiones-pib' ? {ambito:'UE27', medida:'Gasto conjunto en pensiones ESSPROS sobre PIB conjunto'} : {}), fuente: 'Eurostat', ...(x.id === 'ipc-general' ? {medida:'IPCA, variación interanual', ambito:'UE27'} : {}), ...(x.se?.length ? { codigo_serie: x.se.map(serieOrigen) } : {}) };
   }
   out.serie = serieDe(pts, args, max, ue ? { nombre: 'media_ue', mapa: new Map(ue.map((p) => [p.t, p.v])) } : null);
+  const cambio = cambioEnIntervalo(x, pts, args);
+  if (cambio) out.cambio_en_el_intervalo = cambio;
   if (ue) {
     const visibles = new Set(out.serie.puntos.map(([t]) => t));
     const marcas = ue.filter(p => p.marca_eurostat && visibles.has(p.t));
@@ -1179,6 +1206,8 @@ async function consultarTerritorio(ctx, args) {
     Object.assign(out, extremos(x, pts));
     out.serie = serieDe(pts, args, args.max_puntos ?? 40, es?.size ? { nombre: 'espana', mapa: es } : null);
     out.serie.total_puntos = pts.length;
+    const cambio = cambioEnIntervalo(x, pts, args);
+    if (cambio) out.cambio_en_el_intervalo = cambio;
     const periodos = new Set(out.serie.puntos.map(([t]) => t));
     const marcas = pts.filter(p => p.s && periodos.has(p.t));
     if (marcas.length) out.serie.estado_por_periodo = Object.fromEntries(marcas.map(p => [p.t, p.s]));
@@ -1693,7 +1722,7 @@ export const INDICADORES = [
     guia: 'Da un indicador para el conjunto de España: su último dato, cuánto ha cambiado en un año, si es un récord (`contexto_historico`: «el más bajo en un tercer trimestre desde 2007», «máximo de toda la serie», solo con datos comparables y sin causas), el máximo y el mínimo de la serie, la serie histórica (con la media de la UE al lado cuando existe), la fuente oficial con el código exacto de la serie de origen (serie del INE, conjunto y filtros de Eurostat, serie del Banco de España o del BCE) para comprobarlo, si el dato es provisional, avance o definitivo cuando la fuente lo marca, cómo está medida la serie (ajuste estacional, precios, base), si la parte un cambio de definición, las cifras ya publicadas que la fuente ha revisado, el enlace a su página y una frase lista para citar. Si la fuente sale con mucho retraso y el organismo ya da cifras más recientes en otra estadística, `datos_mas_recientes` las trae con su periodo (el salario medio anual de 2024 remite al salario de la EPA de 2025 y al coste salarial del último trimestre). En `muertes-trafico` (la cifra oficial a 30 días, que tarda año y medio), `en_lo_que_va_de_ano` da los fallecidos de este año hasta ayer, a 24 horas, frente al mismo periodo del anterior y por comunidad (DGT, provisional); en los `accidentes-trabajo-*`, los accidentes y muertos en el trabajo de este año hasta el último mes publicado, frente al mismo periodo del anterior (avance del Ministerio de Trabajo, provisional). En `victimas-mortales-violencia-genero` y `huerfanos-violencia-genero` la serie trae los años cerrados y `fecha_de_corte`, lo que va del año en curso y por comunidad, con la fecha de la última actualización de la Delegación del Gobierno contra la Violencia de Género. En `agua-embalsada`, `sequia_y_escasez` da la parte del territorio con escasez de agua en emergencia y en alerta y los párrafos del informe mensual de sequía del ministerio. En `poblacion`, `mayores-65-pct` y `edad-media`, `proyeccion_ine` da la proyección del INE (cuántos habitantes habría, qué parte con 65 años o más y su edad media, en España hasta dentro de 50 años y en cada comunidad a 15): es una proyección, no un dato, y así hay que decirlo; con `consultar_territorio` sale la de una comunidad o provincia. En `personal-administraciones` y `personal-administraciones-por-mil` (Registro Central de Personal, a 1 de enero y a 1 de julio), `por_administracion` da cuántos trabajan para el Estado, las comunidades autónomas y la administración local, en España (con su serie) y en cada comunidad y provincia. En `fondos-cohesion-pagado` y `fondos-cohesion-pagado-pct`, `por_programa` da lo asignado y lo pagado de cada fondo europeo 2021-2027 (FEDER, FSE+, FEADER…) y de cada programa, regional o nacional. En `superficie-quemada` (hectáreas quemadas al año por satélite, el año en curso como avance), `mayores_incendios` da los mayores incendios del año y del anterior con su municipio, fecha y hectáreas. En `importaciones-crudo`, `importaciones-gas` y `consumo-gas-natural`, `origen_por_pais` dice de qué países vienen el petróleo y el gas, el último mes y en los últimos doce. En los indicadores del presupuesto de la UE (`ue-saldo-presupuesto`, `ue-gasto-espana`…), `presupuesto_ue` da en qué gasta la UE en España por rúbrica (política agraria, cohesión…) y el saldo de los 27 países el último año. En `pasajeros-aeropuertos`, `por_aeropuerto` da los pasajeros del último mes en cada uno de los aeropuertos de AENA, de mayor a menor y con su variación en un año; en `mercancias-puertos`, `pasajeros-puertos` y `cruceristas`, `por_autoridad_portuaria` da lo mismo para cada autoridad portuaria (Puertos del Estado). Si la serie tiene al menos dos observaciones, la dirección de la imagen va en `grafica.imagen`; la imagen en sí (un PNG de unos 30 KB) solo se adjunta con `imagen: true`. En los programas que admiten MCP Apps la gráfica se dibuja igualmente dentro del chat. Si el dato trae `ayuda` (como el suicidio, con el teléfono 024), dila siempre junto a la cifra. Úsalo para «¿cuál es la tasa de paro?», «¿cómo ha evolucionado la deuda desde 2008?» o «¿cuánto ha subido el alquiler?», «¿cuál es el salario medio?» o «¿cuántos pasajeros tiene el aeropuerto de Barajas?» o «¿cuántos funcionarios hay en Extremadura?» o «¿cuántas hectáreas se han quemado este año?» o «¿es España contribuyente neto a la UE?». Trae también `seguir_este_dato`: el enlace de la web para recibir aviso (por correo o en el navegador) cuando salga un periodo nuevo; lo tienen todos los indicadores menos los diarios y semanales.',
     entrada: z.object({
       indicador: texto().describe(INDICADOR),
-      desde: fecha.describe('Primer periodo de la serie: un año (2008), un trimestre (2008-T1), un mes (2008-01) o un día (2008-01-15).'),
+      desde: fecha.describe('Primer periodo de la serie: un año (2008), un trimestre (2008-T1), un mes (2008-01) o un día (2008-01-15). Con `desde`, `cambio_en_el_intervalo` dice cuánto ha cambiado desde el mismo periodo de ese año, con las dos cifras.'),
       hasta: fecha.describe('Último periodo de la serie, con el mismo formato que `desde`. Con cualquiera de los dos límites, cita dato_del_intervalo y como_citar. ultimo_dato conserva el último de toda la edición.'),
       max_puntos: z.coerce.number().int().min(1).max(500).optional().describe('Cuántos puntos de la serie como mucho (60 por defecto). Sin fechas se dan los más recientes; con fechas, repartidos por el rango.'),
       publicado_el: texto(10).optional().describe('Un día (AAAA-MM-DD) para ver la serie tal como estaba publicada ese día, antes de las revisiones posteriores de la fuente. Reconstruye los valores españoles; omite UE, estados e imágenes no historizados y etiqueta los metadatos como actuales. Sirve para comprobar una cita antigua.'),
@@ -1716,7 +1745,7 @@ export const INDICADORES = [
       indicador: texto().optional().describe(`${INDICADOR} Opcional: sin él se devuelve la ficha del lugar.`),
       seccion: texto(60).optional().describe('En la ficha, solo los datos de una sección (empleo, vivienda, demografia...), todos y con la cifra exacta, la fuente completa y el código de cada serie (`codigo_serie`). Las secciones de cada lugar, en `mas_datos.por_seccion`.'),
       detalle: z.enum(['principales', 'todo']).optional().describe('En la ficha: `principales` (por defecto), los datos principales de cada sección; `todo`, la ficha entera (hasta 280 datos en una comunidad: mejor una `seccion`).'),
-      desde: fecha.describe('Con `indicador`: primer periodo de la serie (2015, 2015-T1, 2015-01).'),
+      desde: fecha.describe('Con `indicador`: primer periodo de la serie (2015, 2015-T1, 2015-01). `cambio_en_el_intervalo` dice cuánto ha cambiado desde el mismo periodo de ese año, con las dos cifras.'),
       hasta: fecha.describe('Con indicador: último periodo de la serie. Con un intervalo, cita dato_del_intervalo y como_citar. ultimo_dato conserva el último de toda la edición.'),
       max_puntos: z.coerce.number().int().min(1).max(500).optional().describe('Con `indicador`: cuántos puntos de la serie como mucho (40 por defecto).'),
     }),
