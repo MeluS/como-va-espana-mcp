@@ -1,3 +1,4 @@
+import { operacionExterna } from './operaciones.js';
 import { citaBalance } from '../../src/lib/balance-interior.ts';
 import { clasificarPaises } from '../../src/lib/ranking-paises.ts';
 import { csvFila } from './directo.js';
@@ -303,6 +304,8 @@ async function buscarIndicadores(ctx, args) {
       datos_actualizados: ix.actualizado, enlace: `${SITE}/datos-abiertos/`,
     };
   }
+  const operacion = operacionExterna(args.consulta);
+  if (operacion) return { consulta: args.consulta, encontrados: 0, indicadores: [], nota: operacion.nota, operacion, como_seguir: 'Consulta las tablas del INE con buscar_catalogo.' };
   const r = buscar(ix, args.consulta);
   const todos = seccion ? r.lista.filter((x) => x.s === seccion) : r.lista;
   const limite = args.limite ?? (args.consulta ? 10 : 60);

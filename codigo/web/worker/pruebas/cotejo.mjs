@@ -44,6 +44,22 @@ let hechas = 0;
 const anota = (nombre, mensaje) => fallos.push(`${nombre}: ${mensaje}`);
 const BIEN = new Set(['coincide', 'coincide_dato_superado', 'coincide_cifra_revisada']);
 
+// Estas citas territoriales no tienen archivo de ediciones. Las tres noticias nacionales
+// citaban datos el día anterior al inicio del archivo. Contrastamos además el número
+// en la edición actual, manteniendo las expectativas numéricas originales.
+const sinArchivo = (c, fecha) => !!c.lugar || (fecha === '2026-12-04' &&
+  /accidentes de trabajo|empresas activas/.test(c.dato));
+
+async function comprobarEdiciones(fecha, cita, cifra) {
+  const fila = await una({ cita, ...cifra }, fecha);
+  if (cifra.tipo === 'otra' || !sinArchivo(cifra, fecha) || fila.veredicto === 'sin_dato') return fila;
+  assert.equal(fila.veredicto, 'no_comprobable', cita);
+  assert.equal(fila.motivo, 'sin_edicion', cita);
+  assert.equal(fila.fecha_de_corte, fecha);
+  assert.ok(fila.dato_actual && !fila.nuestro_dato, cita);
+  return una({ cita, ...cifra });
+}
+
 try {
   // ---------- 1. Cada indicador, con su propio dato ----------
   const indice = JSON.parse(await fs.readFile(path.join(dist, 'mcp-datos/indice.json'), 'utf8'));
@@ -114,7 +130,7 @@ try {
   const cuenta = {};
   let falsos = 0;
   for (const [fecha, cita, cifra, espera] of FRASES) {
-    const r = (await llamar({ cifras: [{ cita, ...cifra }], fecha_del_texto: fecha })).cifras[0];
+    const r = await comprobarEdiciones(fecha, cita, cifra);
     hechas++;
     cuenta[r.veredicto] = (cuenta[r.veredicto] ?? 0) + 1;
     if (ver) console.log(`[${r.veredicto}] ${cita}\n    ${r.explicacion}${r.avisos ? `\n    avisos: ${r.avisos.join(' | ')}` : ''}`);
@@ -127,7 +143,7 @@ try {
 
   // ---------- 4. Con la cifra cambiada ----------
   for (const [fecha, cita, cifra] of CAMBIADAS) {
-    const r = (await llamar({ cifras: [{ cita, ...cifra }], fecha_del_texto: fecha })).cifras[0];
+    const r = await comprobarEdiciones(fecha, cita, cifra);
     hechas++;
     if (ver) console.log(`[${r.veredicto}] (cambiada) ${cita}\n    ${r.explicacion}`);
     if (r.veredicto !== 'no_coincide') anota('cifra cambiada', `${cita}\n    sale «${r.veredicto}»: ${r.explicacion}`);
@@ -159,13 +175,52 @@ try {
     assert.ok(r.como_presentarlo.includes('verdadero'));
   });
   await caso('la fecha del texto', async () => {
-    // En marzo de 2026 el último dato era el del cuarto trimestre de 2025.
     const r = await una({ dato: 'tasa-paro', valor: 9.93, unidad: '%' }, '2026-03-15');
-    assert.equal(r.veredicto, 'coincide_dato_superado');
-    assert.equal(r.nuestro_dato.periodo, '2025-Q4');
-    assert.ok(r.ultimo_dato.periodo > '2025-Q4', 'da también el último');
+    assert.equal(r.veredicto, 'no_comprobable');
+    assert.ok(r.historial_desde > '2026-03-15' && r.dato_actual && !r.nuestro_dato);
     await assert.rejects(() => llamar({ cifras: [{ cita: 'x', dato: 'paro', valor: 1 }], fecha_del_texto: '2031-01-01' }), /futura/);
     await assert.rejects(() => llamar({ cifras: [{ cita: 'x', dato: 'paro', valor: 1 }], fecha_del_texto: 'ayer' }), /AAAA-MM-DD/);
+  });
+  await caso('IPV antes y después de su publicación por el INE el 4 de diciembre', async () => {
+    const cifra = { dato: 'precio-vivienda', valor: 11.9, unidad: '%' };
+    for (const periodo of [undefined, '2026-T3']) {
+      const antes = await una({ ...cifra, periodo }, '2026-12-03');
+      assert.ok(!BIEN.has(antes.veredicto));
+      assert.ok(antes.dato_actual.periodo >= '2026-Q3');
+      assert.equal(antes.nuestro_dato.periodo, '2026-Q2');
+      const despues = await una({ ...cifra, periodo }, '2026-12-04');
+      assert.equal(despues.veredicto, 'coincide');
+      assert.equal(despues.nuestro_dato.valor, 11.9);
+    }
+    const anterior = await una({ ...cifra, valor: 12.2 }, '2026-12-03');
+    assert.equal(anterior.veredicto, 'coincide');
+    assert.equal(anterior.nuestro_dato.periodo, '2026-Q2');
+  });
+  await caso('ETCL sin edición y coste salarial contemporáneo exacto o redondeado', async () => {
+    const cifra = { dato: 'coste-salarial-trabajador', valor: 2512.68, unidad: 'euros al mes', fuente_citada: 'INE, ETCL' };
+    for (const periodo of [undefined, '2026-T2']) {
+      const antes = await una({ ...cifra, periodo }, '2026-09-16');
+      assert.equal(antes.veredicto, 'no_comprobable');
+      assert.ok(!antes.nuestro_dato && antes.dato_actual);
+    }
+    for (const valor of [2512.68, 2513]) {
+      const resultado = await una({ ...cifra, valor, periodo: '2026-T2' }, '2026-12-09');
+      assert.equal(resultado.veredicto, 'coincide');
+      assert.equal(resultado.nuestro_dato.valor, 2512.68);
+    }
+  });
+  await caso('ICLA y ETCL son operaciones diferentes aunque ambas sean del INE', async () => {
+    for (const [dato, fuente_citada, cita, valor, unidad] of [
+      ['coste laboral armonizado', 'INE', 'Coste laboral armonizado', 2512.68, 'euros al mes'],
+      ['coste-salarial-trabajador', 'INE, Índice de Coste Laboral Armonizado', 'Coste laboral', 2512.68, 'euros al mes'],
+      ['coste laboral', 'INE', 'ICLA corregido', 3.5, '%'],
+      ['ICLA sin ajustar', 'INE', 'Serie original', 2.8, '%'],
+    ]) {
+      const f = await una({ dato, cita, fuente_citada, valor, unidad, periodo: '2026-T3' }, '2026-12-09');
+      assert.equal(f.veredicto, 'no_comparable');
+      assert.equal(f.operacion.catalogo.herramienta, 'buscar_catalogo');
+      assert.ok(!f.nuestro_dato && !f.como_citar);
+    }
   });
   await caso('lugares', async () => {
     // Un nombre que vale para varios lugares no da «no coincide» sin decir cuál.

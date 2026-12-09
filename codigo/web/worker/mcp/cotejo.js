@@ -7,6 +7,7 @@
 //  - Ocho veredictos y ninguno es «verdadero» o «falso». Sin nota global ni sello.
 //  - «No coincide» exige certeza: si la serie, el lugar o el periodo admiten otra lectura, es «no comparable».
 //  - Lo que no tenemos es «sin dato», no un error. Y toda cifra nuestra va con su periodo.
+import { operacionExterna } from './operaciones.js';
 import { z } from 'zod';
 import { cargar, cargarIndice } from './datos.js';
 import { Aviso, texto, abs, VIA, fechaLarga } from './comun.js';
@@ -153,6 +154,7 @@ async function serieDe(ctx, x, donde, dia, historia) {
     if (h?.events) {
       // Solo las revisiones de la fuente: los cambios de la web (una serie más larga, una corrección nuestra) no lo son.
       serie.revisiones = h.events.filter((e) => e.origen !== 'web').flatMap((e) => (e.revisados ?? []).map(([t, antes, ahora]) => ({ fecha: e.fecha.slice(0, 10), t, antes, ahora })));
+      serie.inicioHistorial = h.since;
       if (dia) serie.enFecha = serieEnFecha(puntos, { desde: h.since, eventos: h.events }, dia);
     }
   }
@@ -344,8 +346,18 @@ function plazoDudoso(x, c) {
 
 /** Coteja la cifra con una serie en una lectura de lugar. Devuelve null si la serie no tiene datos ahí. */
 async function cotejar(ctx, x, c, donde, historia) {
-  const serie = await serieDe(ctx, x, donde, c.dia, historia);
+  const serie = await serieDe(ctx, x, donde, c.dia, historia || c.retro);
   if (!serie) return null;
+  if (c.retro) {
+    serie.actual = serie.puntos.at(-1);
+    if (!serie.enFecha?.length) {
+      return { x, donde, serie, r: { veredicto: 'no_comprobable', motivo: 'sin_edicion' } };
+    }
+    // Las búsquedas de periodos, variaciones y revisiones deben operar sobre la misma edición.
+    serie.puntos = serie.enFecha;
+    serie.revisiones = [];
+    serie.estado = null;
+  }
   let valor = c.valor;
   // «Un déficit del 2,8 %» es un saldo de −2,8 %: la serie guarda el saldo con su signo.
   const deficit = /deficit/.test(norm(c.dato)) && valor > 0 && serie.puntos[serie.puntos.length - 1].v < 0;
@@ -381,6 +393,7 @@ async function enEuropa(ctx, x, c) {
 
 /** Con historial: se pide solo si puede cambiar el veredicto (una cifra revisada, o saber qué había publicado ese día). */
 async function cotejarConHistoria(ctx, x, c, donde) {
+  if (c.retro) return cotejar(ctx, x, c, donde, true);
   let k = await cotejar(ctx, x, c, donde, false);
   if (!k || donde.nivel !== 'es') return k;
   const dudoso = k.r.veredicto === 'no_coincide' || k.r.veredicto === 'coincide_dato_superado' || k.r.veredicto === 'coincide_otro_periodo';
@@ -425,6 +438,10 @@ async function comprobarUna(ctx, ix, c, n) {
   const avisos = [];
 
   // 1. Qué serie.
+  const operacion = operacionExterna(c.dato, c.fuente_citada, c.cita);
+  if (operacion) return sale('no_comparable', operacion.nota, {
+    operacion, dato: { nombre: operacion.nombre }, fuente: { nombre: 'INE' }, enlace: operacion.enlace,
+  });
   const s = seriesDe(ix, c);
   const sinCifra = c.valor === undefined || c.valor === null || !Number.isFinite(c.valor);
   if (c.tipo === 'otra' || sinCifra) {
@@ -498,6 +515,15 @@ async function comprobarUna(ctx, ix, c, n) {
   const d = elegida.donde;
   const lugar = lugarTexto(d);
   const lugarCierto = lugares.cierto || !!c.tipo_lugar;
+  const actual = elegida.serie.actual;
+  const corte = actual ? { fecha_de_corte: c.dia, dato_actual: dato(x, actual.t, actual.v) } : {};
+  if (r.motivo === 'sin_edicion') {
+    const inicio = elegida.serie.inicioHistorial;
+    return sale('no_comprobable', `No hay una edición archivada de esta serie y ámbito para el ${fechaLarga(c.dia)}.${inicio ? ` El historial empieza el ${fechaLarga(inicio)}.` : ''} El dato actual se ofrece por separado.`, {
+      ...corte, motivo: r.motivo, ...(inicio ? { historial_desde: inicio } : {}),
+      dato: { id: x.id, nombre: x.n, lugar: lugar ?? x.w ?? 'España' }, enlace: enlaceDe(x, d),
+    });
+  }
   let explicacion = explicar(x, c, r, lugar);
   let veredicto = r.veredicto;
   const otras = [];
@@ -525,7 +551,7 @@ async function comprobarUna(ctx, ix, c, n) {
   }
   // La cifra de España que da Eurostat en la comparación europea: es un dato publicado de este mismo indicador.
   let europeo = null;
-  if (flojo && d.nivel === 'es' && !otras.length && (europeo = await enEuropa(ctx, x, c))) {
+  if (flojo && !c.retro && d.nivel === 'es' && !otras.length && (europeo = await enEuropa(ctx, x, c))) {
     veredicto = 'coincide';
     r = { ...r, veredicto, punto: europeo, motivo: 'eurostat' };
     const nacional = elegida.serie.puntos.find((p) => p.t === europeo.t);
@@ -575,6 +601,11 @@ async function comprobarUna(ctx, ix, c, n) {
   if (!c.t && !c.dia && veredicto !== 'coincide') avisos.push('Sin `fecha_del_texto` se ha cotejado como si el texto fuera de hoy. Si es anterior, pásala: citaría el dato de entonces.');
   if (s.hermanas.length && veredicto === 'coincide' && !s.cierta) avisos.push(`«${c.dato}» se ha entendido como «${x.n}».`);
 
+  if (c.retro) {
+    explicacion = r.motivo === 'periodo_no_publicado'
+      ? `En la serie no consta un dato para ${elP(c.t)} en la edición del ${fechaLarga(c.dia)}. El último dato de esa edición es ${conPeriodo(x, r.ultimo)}.`
+      : `Edición archivada al ${fechaLarga(c.dia)}. ${explicacion}`;
+  }
   // 5. La fila.
   const P = r.punto ?? r.ultimo;
   const L = r.ultimo;
@@ -585,7 +616,7 @@ async function comprobarUna(ctx, ix, c, n) {
   const enlace = europeo ? `${indicatorUrl(x.id)}#paises` : enlaceDe(x, d);
   if (veredicto === 'no_coincide') avisos.push('Antes de dar este veredicto, comprueba con `dato.que_mide` que el texto habla de esto mismo y no de otra estadística, otro ámbito o un total de varios periodos.');
   return {
-    ...fila, veredicto, veredicto_texto: VEREDICTOS[veredicto], explicacion,
+    ...fila, ...corte, veredicto, veredicto_texto: VEREDICTOS[veredicto], explicacion,
     dato: { id: x.id, nombre: x.n, unidad: x.u, frecuencia: x.f, lugar: lugar ?? x.w ?? 'España', ...(veredicto === 'no_coincide' || veredicto === 'no_comparable' ? { que_mide: (x.desc ?? '').slice(0, 240) } : {}) },
     ...(nuestro ? { nuestro_dato: nuestro } : {}),
     ...(r.base ? { desde: dato(x, r.base.t, r.base.v), ...(r.calculado !== undefined ? { cambio_calculado: cambioTexto(x, r) } : {}) } : {}),
@@ -615,7 +646,7 @@ async function comprobarCifras(ctx, args) {
     const c = {
       cita: a.cita, dato: a.dato, valor: a.valor, unidad: (a.unidad ?? '').trim(), u: unidadDe(a.unidad), lugar: a.lugar, tipo_lugar: a.tipo_lugar,
       tipo: a.tipo ?? 'nivel', t: p.t, periodoIlegible: p.ilegible ?? null, desde: desde.desde ?? null, respecto: desde.respecto ?? null, desdeIlegible: desde.ilegible ?? null,
-      sentido: a.sentido ?? null, matiz: a.matiz ?? 'exacta', fuente_citada: a.fuente_citada ?? null, dia,
+      sentido: a.sentido ?? null, matiz: a.matiz ?? 'exacta', fuente_citada: a.fuente_citada ?? null, dia, retro: !!dia && dia < hoy,
     };
     try {
       filas.push(await comprobarUna(ctx, ix, c, k + 1));
