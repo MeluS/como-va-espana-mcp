@@ -28,6 +28,7 @@ export const EJEMPLOS = {
   medios_de_comunicacion: {},
   contratos_y_subvenciones: {},
   informes_de_organismos: {},
+  previsiones_economicas: {"variable": "paro"},
   historias: {"ciudad": "Vigo"},
   calculadoras: {"calculo": "sueldo_neto", "sueldo": 30000},
   calcular_tu_inflacion: {"lugar": "Madrid"},

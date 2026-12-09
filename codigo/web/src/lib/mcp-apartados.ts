@@ -732,6 +732,7 @@ export function ficherosMcp(): Map<string, () => string> {
   f.set('panorama.json', () => json(panorama()));
   f.set('glosario.json', () => json(glosario()));
   f.set('parametros.json', () => json(parametros()));
+  f.set('previsiones.json', () => json(readData('previsiones/previsiones.json')));
   f.set('trafico-24h.json', () => json(readData('trafico/fallecidos-24h.json')));
   f.set('accidentes-avance.json', () => json(readData('trabajo/accidentes-avance.json')));
   f.set('precios-origen.json', () => json(readData('alimentos/precios-origen.json')));

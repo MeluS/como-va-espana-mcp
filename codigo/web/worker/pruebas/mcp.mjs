@@ -1153,6 +1153,13 @@ await caso('datos_a_fondo', { tema: 'previsiones_del_fmi' }, 'ok', (o) => {
   assert.ok(pib && Object.keys(pib.por_ano).length >= 7 && pib.es_prevision_desde >= 2026, `previsión del PIB: ${JSON.stringify(pib)}`);
   assert.ok(o.otras_economias.some((e) => e.economia === 'Zona euro'), 'falta la zona euro');
 });
+// Previsiones de los organismos y si acertaron (/previsiones/).
+await caso('previsiones_economicas', {}, 'ok', (o) => {
+  assert.ok(/previsiones, no datos/i.test(o.aviso) && o.por_variable?.length === 5, `previsiones: ${JSON.stringify(o).slice(0, 300)}`);
+  const paro = o.por_variable.find((v) => v.variable === 'Tasa de paro');
+  assert.ok(paro?.lo_ultimo_que_preven?.length >= 2 && paro.lo_ultimo_que_preven.every((x) => /\(/.test(x.texto)), `paro: ${JSON.stringify(paro).slice(0, 300)}`);
+});
+await caso('previsiones_economicas', { variable: 'paro', organismo: 'bde', anio: 2024 }, 'ok', (o) => assert.ok(o.por_variable?.[0]?.previsiones?.[0]?.ediciones?.length >= 2 && o.por_variable[0].dato_real?.valor > 0, `paro de 2024 según el Banco de España: ${JSON.stringify(o).slice(0, 300)}`));
 // Mapa de la inflación, «Tu inflación», las calculadoras y lo que se lleva el alquiler (PR del 3-12-2026).
 await caso('datos_a_fondo', { tema: 'mapa_de_la_inflacion' }, 'ok', (o) => {
   assert.ok(o.provincias.length >= 50 && o.comunidades.length >= 17 && o.espana?.texto && /de 20\d\d/.test(o.periodo), `mapa: ${JSON.stringify(o).slice(0, 300)}`);

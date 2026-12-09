@@ -61,6 +61,7 @@ export const SPECIAL = new Set(['noticias', 'gobierno', 'balance', 'leyes', 'enc
 
 /** Los apartados más buscados de cada sección, como enlaces directos bajo su nombre en el menú. Solo destinos estables (ids fijos o páginas). */
 export const SUBAPARTADOS: Record<string, { href: string; name: string }[]> = {
+  economia: [{ href: '/previsiones/', name: 'Previsiones y si acertaron' }],
   empleo: [{ href: '/indicador/tasa-paro/', name: 'Paro' }, { href: '/indicador/afiliados-ss/', name: 'Afiliados' }, { href: '/indicador/salario-medio/', name: 'Salarios' }],
   precios: [{ href: '/inflacion/#mapa', name: 'El mapa de la inflación' }, { href: '/inflacion/#tu-inflacion', name: 'Tu inflación' }, { href: '/indicador/gasolina-95-estaciones/', name: 'Gasolina' }, { href: '/precios/supermercados/', name: 'Supermercados · OCU' }, { href: '/precios/navidad/', name: 'Alimentos de Navidad' }],
   'empresas-hogares': [{ href: '/empresas-hogares/solvencia/', name: 'Solvencia familiar · OCU' }],
@@ -77,6 +78,7 @@ export const HERRAMIENTAS = [
   { href: '/buscar/', name: 'Preguntar por un dato', lead: 'Escribe la pregunta («paro en Sevilla», «¿ha subido el alquiler en Málaga?») y sale la cifra con su fuente.' },
   { href: '/mapa/', name: 'Mapa de España', lead: 'Cualquier dato por comunidad, provincia o municipio, en un mapa de calles que se mueve, se acerca y recorre los años.' },
   { href: '/comparar/', name: 'Comparar comunidades y provincias', lead: 'Cualquier indicador, territorio frente a territorio.' },
+  { href: '/grafica-a-medida/', name: 'Gráfica a medida', lead: 'Elige el dato, los lugares y los años, y descarga la imagen, el CSV o el código para insertarla.' },
   { href: '/inflacion/', name: 'El mapa de la inflación', lead: 'La subida de precios en cada provincia, la tuya y la de cada tipo de hogar.' },
   { href: '/calculadoras/', name: 'Calculadoras', lead: 'Cuánto ha subido la vida desde un año, la cuota de la hipoteca y los años de sueldo de un piso.' },
   { href: '/parametros/', name: 'Parámetros oficiales', lead: 'IPREM, salario mínimo, IRAV, IRPH, interés legal, pensiones y butano, con su norma.' },

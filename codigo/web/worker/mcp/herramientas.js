@@ -717,7 +717,7 @@ async function consultarIndicador(ctx, args) {
   // La imagen de la gráfica (toda la serie) y los datos de la gráfica que se puede mover dentro del chat.
   // La web genera el PNG solo si hay al menos dos observaciones en la serie completa.
   const imagen = pts.length > 1 ? `/grafica/${x.id}.png` : null;
-  out.grafica = { ...(imagen ? { imagen: SITE + imagen } : {}), insertable: `${SITE}/insertar/${x.id}/` };
+  out.grafica = { ...(imagen ? { imagen: SITE + imagen } : {}), insertable: `${SITE}/insertar/${x.id}/`, ...(imagen ? { a_medida: `${SITE}/grafica-a-medida/?dato=${x.id}&lugares=es` } : {}) };
   const quien = x.w ?? 'España';
   out[GRAFICA] = graficaDe(x, quien, null, pts, ue ? { etiqueta: 'UE', puntos: ue } : null, { puntos: out.serie.puntos, pedido: conFechas(args) }, out.enlace);
   // La imagen en PNG pesa unos 30 KB en la respuesta: solo va dentro de la respuesta si se pide con `imagen`.

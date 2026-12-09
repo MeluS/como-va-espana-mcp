@@ -808,7 +808,7 @@ async function aFondo(ctx, args) {
       espana: P.variables.map((v) => sinVacios({ variable: v.name, unidad: v.unit, por_ano: de(v, 'ESP'), es_prevision_desde: v.previsiones_desde, indicador_de_la_web: v.indicador ?? null })),
       otras_economias: Object.entries(P.zonas).filter(([z]) => z !== 'ESP').map(([z, nombre]) => ({ economia: nombre, ...Object.fromEntries(P.variables.map((v) => [v.name, sinVacios({ [E]: v.series[z]?.find((p) => p[0] === E)?.[1] ?? null, [E + 1]: v.series[z]?.find((p) => p[0] === E + 1)?.[1] ?? null })])) })),
       como_leer: 'El PIB y la inflación, en variación anual en %; el paro, en % de la población activa; la deuda y los saldos, en % del PIB (un saldo público negativo es déficit). Los dos años anteriores a la previsión son las cifras que maneja el FMI, que pueden no coincidir al decimal con las del INE o Eurostat.',
-      como_seguir: '`consultar_indicador` con el `indicador_de_la_web` da el dato real más reciente. `tema: "espana_en_el_mundo"` compara a España con otros países.',
+      como_seguir: '`consultar_indicador` con el `indicador_de_la_web` da el dato real más reciente. `tema: "espana_en_el_mundo"` compara a España con otros países. `previsiones_economicas` reúne también las de la Comisión Europea, la OCDE y el Banco de España, y si acertaron otros años.',
       fuente: fuente(P.fuente, P.fuente_url), enlace, como_citar: `Previsiones del FMI para España. Fuente: ${P.fuente}, ${VIA} (${enlace}).`,
     };
   }
@@ -1416,6 +1416,91 @@ async function informesDeOrganismos(ctx, args) {
 
 // --- La lista -----------------------------------------------------------------------------------------------------
 
+// --- Previsiones de los organismos y si acertaron ------------------------------------------------------------------
+
+const MESES_PV = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+const mesPv = (p) => `${MESES_PV[Number(p.slice(5, 7)) - 1]} de ${p.slice(0, 4)}`;
+const VARS_PV = ['pib', 'inflacion', 'paro', 'saldo', 'deuda'];
+const ORGS_PV = ['fmi', 'comision', 'ocde', 'bde'];
+
+async function previsionesEconomicas(ctx, args) {
+  const P = await leer(ctx, '/mcp-datos/previsiones.json', 'las previsiones de los organismos');
+  const enlace = `${SITE}/previsiones/`;
+  const ultimoReal = Math.max(...Object.values(P.real).flatMap((r) => Object.keys(r.valores).map(Number)));
+  const anioCurso = ultimoReal + 1;
+  const vars = P.variables.filter((v) => !args.variable || v.k === args.variable);
+  const orgs = P.organismos.filter((o) => !args.organismo || o.clave === args.organismo);
+  const num = (v, d) => n(v, d);
+  const cifra = (v, x) => `${num(x, v.decimales)} ${v.unidad === '%' ? '%' : v.unidad === '% del PIB' ? '% del PIB' : '%'}`;
+  const de = (e) => e.nombre.replace(/^.*, /, '').replace(/^(Proyecciones|Previsiones) de /, '');
+  const fuenteDe = (o, e) => `${o.nombre_largo}, ${o.informe} (${de(e)})`;
+  const base = {
+    aviso: 'Son previsiones, no datos: cada organismo las rehace en cada edición. Se dan tal como salieron, con la edición y el mes de cada una; cuando ya se conoce el dato real, va al lado la diferencia en puntos, sin valorar por qué se desvió.',
+    organismos: orgs.map((o) => sinVacios({ clave: o.clave, nombre: o.nombre_largo, informe: o.informe, cuando_publica: o.frecuencia, ultima_edicion: o.ediciones.at(-1).nombre, ediciones_guardadas: o.ediciones.length, desde: mesPv(o.ediciones[0].publicado), nota: o.nota, web: o.web })),
+  };
+  const pie = {
+    como_leer: 'El PIB y la inflación, en variación anual en %; el paro, en % de la población activa; el saldo y la deuda, en % del PIB (un saldo negativo es déficit). `desvio` es previsión menos dato real, en puntos. El dato real es el que publica hoy la fuente original (INE, Eurostat, IGAE o Banco de España) y puede estar revisado desde la primera vez que salió; los organismos usan sus propias definiciones y pueden no coincidir al decimal.',
+    fuente: 'FMI (Perspectivas de la economía mundial), Comisión Europea (AMECO), OCDE (Economic Outlook) y Banco de España (proyecciones de junio y diciembre para el Eurosistema, base MPD del BCE)',
+    enlace, como_citar: `Previsiones de los organismos para España, reunidas por ${SITE_NAME} (${enlace}); cada cifra, con su organismo y su edición.`,
+  };
+  if (args.anio) {
+    const anio = String(args.anio);
+    return {
+      ...base,
+      anio: args.anio,
+      por_variable: vars.map((v) => {
+        const real = P.real[v.k]?.valores[anio];
+        const trayectos = orgs.map((o) => ({
+          organismo: o.nombre,
+          ediciones: o.ediciones.filter((e) => e.valores[v.k]?.[anio] !== undefined).map((e) => {
+            const x = e.valores[v.k][anio];
+            return sinVacios({ edicion: e.nombre, publicada: mesPv(e.publicado), prevision: x, desvio: real === undefined ? null : Math.round((x - real) * 100) / 100,
+              texto: `${o.nombre}: ${cifra(v, x)} (${de(e)})` });
+          }),
+        })).filter((t) => t.ediciones.length);
+        return sinVacios({
+          variable: v.nombre, unidad: v.unidad, que_se_compara: v.compara,
+          dato_real: real === undefined ? null : { valor: real, texto: `${v.nombre} en ${anio}: ${cifra(v, real)} (dato de ${anio}, ${P.real[v.k].fuente})`, fuente: P.real[v.k].fuente, url: P.real[v.k].fuente_url },
+          aun_sin_dato_real: real === undefined ? `El dato de ${anio} aún no se conoce: todas las cifras son previsiones.` : null,
+          previsiones: trayectos,
+        });
+      }).filter((v) => v.previsiones?.length),
+      como_seguir: 'Sin `anio`, lo último que prevé cada organismo y su desvío medio de otros años.',
+      ...pie,
+    };
+  }
+  const anios = [anioCurso, anioCurso + 1, anioCurso + 2].map(String);
+  return {
+    ...base,
+    anio_en_curso: anioCurso,
+    por_variable: vars.map((v) => {
+      const R = P.resumen[v.k] ?? {};
+      return sinVacios({
+        variable: v.nombre, unidad: v.unidad, que_se_compara: v.compara, indicador_de_la_web: v.indicador,
+        lo_ultimo_que_preven: orgs.map((o) => {
+          const e = o.ediciones.at(-1);
+          const vals = Object.fromEntries(anios.filter((a) => e.valores[v.k]?.[a] !== undefined).map((a) => [a, e.valores[v.k][a]]));
+          if (!Object.keys(vals).length) return null;
+          const ant = o.ediciones.slice(0, -1).reverse().find((x) => x.valores[v.k]?.[anios[0]] !== undefined);
+          const cambio = ant && vals[anios[0]] !== undefined ? Math.round((vals[anios[0]] - ant.valores[v.k][anios[0]]) * 100) / 100 : null;
+          return sinVacios({
+            organismo: o.nombre, edicion: e.nombre, publicada: mesPv(e.publicado), por_ano: vals,
+            cambio_desde_la_anterior: cambio === null ? null : { anio: Number(anios[0]), puntos: cambio, edicion_anterior: ant.nombre },
+            texto: `${o.nombre} prevé ${v.nombre.toLowerCase()}: ${Object.entries(vals).map(([a, x]) => `${cifra(v, x)} en ${a}`).join(', ')} (${fuenteDe(o, e)})`,
+          });
+        }).filter(Boolean),
+        acierto_otros_anos: ['1', '0'].some((h) => R[h] && Object.keys(R[h]).length) ? {
+          que_es: 'Desvío medio, en valor absoluto y en puntos, frente al dato real. `a_un_ano_vista`: la última previsión publicada el año anterior; `en_el_mismo_ano`: la primera publicada ese año. `comunes`: solo los años que tienen todos, para comparar entre organismos.',
+          a_un_ano_vista: Object.fromEntries(orgs.filter((o) => R['1']?.[o.clave]).map((o) => [o.nombre, R['1'][o.clave]])),
+          en_el_mismo_ano: Object.fromEntries(orgs.filter((o) => R['0']?.[o.clave]).map((o) => [o.nombre, R['0'][o.clave]])),
+        } : null,
+      });
+    }),
+    como_seguir: 'Con `anio` («2025»), lo que previó cada edición para ese año y la diferencia con el dato real. `variable` y `organismo` acotan. `consultar_indicador` con `indicador_de_la_web` da el último dato real.',
+    ...pie,
+  };
+}
+
 export const ACTUALIDAD = [
   {
     nombre: 'resumen_de_espana',
@@ -1529,6 +1614,17 @@ export const ACTUALIDAD = [
       limite: limite(60, 12).describe('Cuántas filas como mucho en los apartados con lista (años o provincias).'),
     }),
     hacer: aFondo,
+  },
+  {
+    nombre: 'previsiones_economicas',
+    titulo: 'Previsiones económicas de los organismos y si acertaron',
+    descripcion: 'Lo que prevén el FMI, la Comisión Europea, la OCDE y el Banco de España para el PIB, la inflación, el paro, el déficit y la deuda de España en este año y los dos siguientes, edición a edición, cómo han cambiado y cuánto se desviaron otros años del dato real. Son previsiones, no datos: cita siempre el organismo y la edición. Úsalo para «¿cuánto crecerá España en 2027?», «¿qué prevé el Banco de España para el paro?» o «¿acertó el FMI con el PIB de 2025?» (con `anio`).',
+    entrada: z.object({
+      variable: z.enum(VARS_PV).optional().describe('Solo una: `pib`, `inflacion`, `paro`, `saldo` (déficit) o `deuda`.'),
+      organismo: z.enum(ORGS_PV).optional().describe('Solo uno: `fmi`, `comision`, `ocde` o `bde` (Banco de España).'),
+      anio: z.coerce.number().int().min(2000).max(2035).optional().describe('Un año: lo que previó cada edición para ese año y, si ya se conoce, el dato real y la diferencia.'),
+    }),
+    hacer: previsionesEconomicas,
   },
   {
     nombre: 'glosario',
