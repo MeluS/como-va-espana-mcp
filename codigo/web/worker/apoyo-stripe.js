@@ -58,6 +58,9 @@ export function camposCheckout(importe, cada) {
     'line_items[0][price_data][unit_amount]': String(importe * 100),
     'line_items[0][price_data][product_data][name]': nombre,
     'metadata[origen]': 'apoyo',
+    // La cuenta tiene «Managed Payments» (Stripe como vendedor, con impuestos) por defecto. Una aportación sin nada a
+    // cambio no es una venta: se apaga en cada sesión (si no, Stripe da 400 por falta de tax_code del producto).
+    'managed_payments[enabled]': 'false',
   };
   if (mes) {
     f['line_items[0][price_data][recurring][interval]'] = 'month';
