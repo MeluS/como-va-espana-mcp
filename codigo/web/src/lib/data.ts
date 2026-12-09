@@ -188,6 +188,10 @@ export const loadVotaciones = () => (votacionesCache ??= readJson<any>('gobierno
 let parlamentoEuropeoCache: any;
 /** Eurodiputados españoles y votaciones finales del Pleno del Parlamento Europeo (ingest/scripts/parlamento_europeo.py). */
 export const loadParlamentoEuropeo = () => (parlamentoEuropeoCache ??= readJson<any>('europa/parlamento-europeo.json'));
+/** Reparto del gasto público del último año por funciones (IGAE), para «Tu recibo de impuestos» (cofog_igae.py). */
+export const loadGastoFunciones = () => readJson<any>('impuestos/gasto-funciones.json');
+/** Sueldos de los cargos públicos del Estado y de las Cortes (sueldos_cargos.py). */
+export const loadSueldosCargos = () => readJson<any>('gobierno/sueldos-cargos.json');
 export const loadGobiernosCcaa = () => readJson<any>('gobierno/ccaa.json');
 let tramitacionCache: any;
 export const loadTramitacion = () => (tramitacionCache ??= readJson<any>('leyes/tramitacion.json'));

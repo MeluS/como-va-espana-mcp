@@ -58,6 +58,7 @@ async function gobierno(ctx, args) {
       como_citar: `Gobiernos de las comunidades autónomas (comprobado el ${fechaLarga(c.checked)}). ${c.source}, ${VIA} (${SITE}/gobierno/comunidades/).`,
     };
   }
+  if (ver === 'sueldos') return sueldosCargos(G.sueldos);
   const g = G.gobierno;
   if (!g) throw new Aviso('No se ha podido leer la composición del Gobierno.');
   const fila = (m) => sinVacios({
@@ -86,6 +87,37 @@ async function gobierno(ctx, args) {
     enlace: `${SITE}/gobierno/`,
     como_citar: `Composición del Gobierno de España. Fuente: ${g.fuente}, ${VIA} (${SITE}/gobierno/).`,
   };
+}
+
+/** Lo que cobran los cargos públicos (/gobierno/sueldos/): Hacienda para el Gobierno y los altos cargos, el Congreso para los diputados. */
+function sueldosCargos(S) {
+  if (!S) throw new Aviso('No se han podido leer los sueldos de los cargos públicos.');
+  const enlace = `${SITE}/gobierno/sueldos/`;
+  const sal = S.salario_medio;
+  const veces = (v) => (sal ? `${n(v / sal.euros, 1)} veces el salario medio` : null);
+  const C = S.congreso;
+  const E = S.estado;
+  const cargos = [
+    ...E.cargos.map((c) => sinVacios({ cargo: c.cargo, texto: `${c.cargo}: ${n(c.anual)} € brutos al año (${E.periodo})`, euros_al_ano: c.anual, pagas: c.pagas, periodo: E.periodo, frente_al_salario_medio: veces(c.anual), desglose: c.desglose, fuente: fuente('Ministerio de Hacienda, cuantías retributivas', E.source_url) })),
+    sinVacios({ cargo: 'Diputado o diputada', texto: `Diputado: ${n(C.diputado_anual)} € brutos al año de asignación constitucional (${C.periodo}), más la indemnización por gastos`, euros_al_ano: C.diputado_anual, pagas: C.pagas, periodo: C.periodo, frente_al_salario_medio: veces(C.diputado_anual),
+      al_mes: `${n(C.asignacion_mes, 2)} €`, indemnizacion_por_gastos_al_mes: { elegidos_fuera_de_madrid: `${n(C.indemnizacion_mes.resto, 2)} €`, elegidos_por_madrid: `${n(C.indemnizacion_mes.madrid, 2)} €`, nota: 'No tributa en el IRPF.' },
+      complementos_por_cargo_al_mes: C.complementos_mes, confirmado_el: C.confirmado, fuente: fuente(C.fuente, C.source_url) }),
+    S.alcalde_media ? { cargo: 'Alcalde con dedicación exclusiva (media de España)', texto: `Alcalde con dedicación exclusiva, media de España: ${n(S.alcalde_media.euros)} € al año (${S.alcalde_media.periodo})`, euros_al_ano: S.alcalde_media.euros, periodo: S.alcalde_media.periodo, frente_al_salario_medio: veces(S.alcalde_media.euros), fuente: fuente('Función Pública, Información Salarial de Puestos de la Administración (ISPA)', `${SITE}/indicador/sueldo-alcalde/`) } : null,
+  ].filter(Boolean).sort((a, b) => b.euros_al_ano - a.euros_al_ano);
+  const A = S.autonomias;
+  const presidentes_autonomicos = A ? A.presidentes.map((a) => sinVacios(a.anual == null
+    ? { comunidad: a.comunidad, texto: `${a.comunidad}: sin cifra oficial publicada (no es cero)`, euros_al_ano: null, sin_dato: a.norma, donde_mirar: a.source_url }
+    : { comunidad: a.comunidad, texto: `Presidente de ${a.comunidad}: ${n(a.anual)} € brutos al año (${a.periodo})`, euros_al_ano: a.anual, periodo: a.periodo, frente_al_salario_medio: veces(a.anual), nota: a.nota, fuente: fuente(a.norma, a.source_url) })) : null;
+  return sinVacios({
+    sueldos: cargos,
+    presidentes_autonomicos,
+    nota_autonomias: A ? `${A.nota} Revisado el ${A.confirmado}.` : null,
+    salario_medio: sal ? { euros_al_ano: sal.euros, periodo: sal.periodo, fuente: 'INE, salario medio bruto anual' } : null,
+    nota: `${E.nota} ${C.nota}`,
+    como_seguir: 'Lo que cobró el alcalde de un municipio: `consultar_territorio` con el municipio (dato `sueldo-alcalde`); la clasificación, `comparar_territorios` con `indicador: "sueldo-alcalde"`.',
+    enlace,
+    como_citar: `Sueldos de los cargos públicos (${E.periodo}). Ministerio de Hacienda, Congreso de los Diputados y cada comunidad autónoma, ${VIA} (${enlace}).`,
+  });
 }
 
 // --- Nueva legislatura y seguimiento del Gobierno ---------------------------------------------------------------
@@ -1176,9 +1208,9 @@ export const POLITICA = [
   {
     nombre: 'gobierno',
     titulo: 'Gobierno de España y gobiernos autonómicos',
-    descripcion: 'Quién gobierna: el presidente, los vicepresidentes y los ministros del Gobierno de España con su cartera, su partido y desde cuándo están (según La Moncloa), si el Gobierno está en funciones, los ministerios sin titular y los cambios de Gobierno. Con `ver: "historico"`, todos los gobiernos desde 1977; con `ver: "comunidades"`, el presidente y la fórmula de gobierno de cada comunidad autónoma. Úsalo para «¿quién es el ministro de Sanidad?», «¿quién preside Aragón?» o «¿cuántos gobiernos tuvo González?».',
+    descripcion: 'Quién gobierna: el presidente, los vicepresidentes y los ministros del Gobierno de España con su cartera, su partido y desde cuándo están (según La Moncloa), si el Gobierno está en funciones, los ministerios sin titular y los cambios de Gobierno. Con `ver: "historico"`, todos los gobiernos desde 1977; con `ver: "comunidades"`, el presidente y la fórmula de gobierno de cada comunidad autónoma; con `ver: "sueldos"`, lo que cobran el presidente, los ministros, los altos cargos, los diputados (Hacienda y Congreso) y los presidentes autonómicos (la norma de cada comunidad) frente al salario medio. Úsalo para «¿quién es el ministro de Sanidad?», «¿quién preside Aragón?», «¿cuántos gobiernos tuvo González?», «¿cuánto cobra el presidente del Gobierno?» o «¿qué presidente autonómico cobra más?».',
     entrada: z.object({
-      ver: z.enum(['actual', 'historico', 'comunidades']).optional().describe('`actual` (por defecto): el Gobierno de hoy. `historico`: los gobiernos desde 1977. `comunidades`: los gobiernos autonómicos.'),
+      ver: z.enum(['actual', 'historico', 'comunidades', 'sueldos']).optional().describe('`actual` (por defecto): el Gobierno de hoy. `historico`: los gobiernos desde 1977. `comunidades`: los gobiernos autonómicos. `sueldos`: lo que cobran el presidente, los ministros, los altos cargos, los diputados, los presidentes autonómicos y los alcaldes.'),
       consulta: texto(80).optional().describe('Para filtrar: un ministerio o una persona («sanidad», «Robles») en `actual`; una comunidad, un presidente o un partido en `comunidades`.'),
     }),
     hacer: gobierno,

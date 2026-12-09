@@ -9,7 +9,7 @@ import { eleccionesO, puestos, totalPuestos, type TipoO } from './elecciones-otr
 import {
   loadCatalog, loadGobierno, loadHistorico, loadCongreso, loadVotaciones, loadGobiernosCcaa, loadTramitacion, loadLeyes, loadNormas,
   loadPresupuestosIndex, loadPresupuesto, loadMedios, loadHistorias, storiesOnPage, loadTitulares, loadSubvenciones, loadContratos, loadInfraEjecucion,
-  loadIaLeyes, loadIaSecciones, loadIaSemana, loadSeries, readData, PROVINCIAS, HIDDEN,
+  loadIaLeyes, loadIaSecciones, loadIaSemana, loadSeries, readData, loadSueldosCargos, PROVINCIAS, HIDDEN,
 } from './data';
 import { newsContext } from './news-context';
 import { norm } from './preguntas';
@@ -61,6 +61,14 @@ function gobierno() {
     historico: { fuente: loadHistorico()?.source ?? null, fuente_url: loadHistorico()?.source_url ?? null, gobiernos: loadHistorico()?.governments ?? [] },
     ccaa: loadGobiernosCcaa() ?? null,
     congreso: loadCongreso() ?? null,
+    // /gobierno/sueldos/: los mismos cargos, el salario medio y la media de los alcaldes que enseña la página.
+    sueldos: (() => {
+      const S = loadSueldosCargos();
+      if (!S) return null;
+      const sal = loadSeries('salario-medio').points.at(-1);
+      const alc = loadSeries('sueldo-alcalde').points.at(-1);
+      return { ...S, salario_medio: sal ? { periodo: sal.t, euros: sal.v } : null, alcalde_media: alc ? { periodo: alc.t, euros: alc.v } : null };
+    })(),
   };
 }
 
@@ -717,7 +725,7 @@ export function ficherosMcp(): Map<string, () => string> {
   f.set('ia-indicadores.json', () => json(iaIndicadores()));
   f.set('calculadoras.json', () => {
     const d = datosCalculadoras();
-    return json({ ...d.cfg, t: { ipc: d.ipcLast?.t ?? null, euribor: d.eurLast?.t ?? null, m2: d.m2Last?.t ?? null, salario: d.salLast?.t ?? null, euribor_hace_un_ano: d.eurPrev?.t ?? null, euribor_max: d.eurMax?.t ?? null, euribor_min: d.eurMin?.t ?? null }, superficie: d.SURFACE, por_defecto: d.defYear, piso_en_anos: d.ratio.map((p) => [p.t, p.v]) });
+    return json({ ...d.cfg, t: { ipc: d.ipcLast?.t ?? null, euribor: d.eurLast?.t ?? null, m2: d.m2Last?.t ?? null, salario: d.salLast?.t ?? null, euribor_hace_un_ano: d.eurPrev?.t ?? null, euribor_max: d.eurMax?.t ?? null, euribor_min: d.eurMin?.t ?? null }, superficie: d.SURFACE, por_defecto: d.defYear, piso_en_anos: d.ratio.map((p) => [p.t, p.v]), recibo: readData('impuestos/gasto-funciones.json') });
   });
   // Historias con datos cruzados (/historias/…): lo mismo que enseña la página, con los puntos como [código, nombre, enlace, x, y, habitantes].
   f.set('historias.json', () => json({

@@ -1220,6 +1220,13 @@ await caso('calculadoras', { calculo: 'lo_que_ha_subido_la_vida', desde_ano: 195
 await caso('calculadoras', { calculo: 'sueldo_neto', sueldo: 30000 }, 'ok', (o) => assert.ok(o.neto_al_ano === '23.124 €' && o.retencion_irpf?.tipo === '16,42 %' && o.reglas_de >= 2026 && /^Gana (más|menos) que el \d+ % de los asalariados \(\d{4}\)$/.test(o.entre_los_asalariados?.texto ?? '') && o.entre_los_asalariados.limites_de_los_deciles.length === 9, `sueldo neto: ${JSON.stringify(o).slice(0, 500)}`));
 await caso('calculadoras', { calculo: 'sueldo_neto', sueldo: '15000', pagas: '12', contrato: 'temporal' }, 'ok', (o) => assert.ok(o.retencion_irpf?.tipo === '2,00 %' && /doce pagas/.test(o.neto_al_mes), `sueldo neto temporal: ${JSON.stringify(o).slice(0, 300)}`));
 await caso('calculadoras', { calculo: 'sueldo_neto' }, 'aviso');
+// Recibo de impuestos: 30.000 € → 4.926 de IRPF, 1.950 del trabajador y 9.645 de la empresa (32,15 %); las funciones suman el total.
+await caso('calculadoras', { calculo: 'recibo_impuestos', sueldo: 30000 }, 'ok', (o) => assert.ok(o.total_pagado_al_ano === '16.521 €' && /^9\.645 €/.test(o.pagado?.seguridad_social_empresa ?? '') && o.a_que_se_dedica?.length === 16 && o.a_que_se_dedica.reduce((t, f) => t + Number(f.euros.replace(/\D/g, '')), 0) === 16521 && /^\d{4}/.test(o.periodo_del_reparto) && o.enlace.endsWith('/calculadoras/recibo-de-impuestos/'), `recibo: ${JSON.stringify(o).slice(0, 500)}`));
+await caso('calculadoras', { calculo: 'recibo_impuestos' }, 'aviso');
+// Sueldos de los cargos: el presidente, los ministros y los diputados con su periodo, frente al salario medio.
+await caso('gobierno', { ver: 'sueldos' }, 'ok', (o) => assert.ok(o.sueldos?.some((c) => c.cargo === 'Presidente del Gobierno' && c.euros_al_ano > 90000 && /^\d{4}$/.test(c.periodo) && /\(\d{4}\)/.test(c.texto)) && o.sueldos.some((c) => /Diputado/.test(c.cargo)) && o.salario_medio?.periodo && o.enlace.endsWith('/gobierno/sueldos/')
+  && o.presidentes_autonomicos?.length === 17 && o.presidentes_autonomicos.some((a) => a.comunidad === 'Cataluña' && a.euros_al_ano > 100000 && /\(\d{4}\)/.test(a.texto) && a.fuente)
+  && o.presidentes_autonomicos.every((a) => a.euros_al_ano !== 0), `sueldos: ${JSON.stringify(o).slice(0, 400)}`));
 await caso('calculadoras', { calculo: 'sueldo_neto', sueldo: 30000, situacion_familiar: 'monoparental' }, 'aviso');
 await caso('datos_a_fondo', { tema: 'lo_que_se_lleva_el_alquiler' }, 'ok', (o) => {
   assert.ok(o.espana.parte_de_la_renta_que_se_va_en_el_alquiler?.pct > 10 && o.esfuerzo_por_renta.length === 5 && o.esfuerzo_por_comunidad.length >= 5, `ECV: ${JSON.stringify(o).slice(0, 300)}`);

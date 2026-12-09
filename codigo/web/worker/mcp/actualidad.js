@@ -19,7 +19,8 @@ import { datoCorto, buscar } from './herramientas.js';
 import { SALIDA_RESUMEN } from './contratos.js';
 import { aportacionesDelMes } from '../apoyo.js';
 import { estadoStripe } from '../apoyo-stripe.js';
-import { sueldoNeto, puestoSalario, frasePuesto, COTIZACION } from '../../src/lib/nomina.ts';
+import { sueldoNeto, puestoSalario, frasePuesto, COTIZACION, COTIZACION_EMPRESA } from '../../src/lib/nomina.ts';
+import { reciboImpuestos } from '../../src/lib/recibo.ts';
 import { portadaVigente } from './titulares-portada.js';
 
 const leer = async (ctx, ruta, que) => {
@@ -1089,6 +1090,40 @@ async function calculadoras(ctx, args) {
       enlace: `${enlace}#neto`, como_citar: cita(`Sueldo neto con las reglas de ${N.ejercicio}`),
     });
   }
+  if (c === 'recibo_impuestos') {
+    if (!args.sueldo) throw new Aviso('Hace falta `sueldo`: el sueldo bruto al año, en euros.');
+    const R = K.recibo;
+    if (!R) throw new Aviso('No se ha podido leer el reparto del gasto por funciones de la IGAE.');
+    const sit = args.situacion_familiar ?? 'general';
+    if (sit === 'monoparental' && !args.hijos) throw new Aviso('La situación `monoparental` es la de quien vive solo con sus hijos: hace falta `hijos` (1 o más).');
+    const r = reciboImpuestos({ bruto: args.sueldo, situacion: sit, hijos: args.hijos ?? 0, menores3: args.hijos_menores_de_3 ?? 0, temporal: args.contrato === 'temporal' }, R);
+    const E = COTIZACION_EMPRESA;
+    const prov = R.estado === 'provisional' ? ', provisional' : '';
+    const enlaceR = `${SITE}/calculadoras/recibo-de-impuestos/`;
+    return sinVacios({
+      calculo: 'Tu recibo de impuestos', reglas_de: K.nomina.ejercicio, reparto_del_gasto_de: R.periodo,
+      sueldo_bruto_al_ano: `${n(r.bruto)} €`,
+      total_pagado_al_ano: `${n(r.total)} €`,
+      resultado: `Por un sueldo de ${n(r.bruto)} € brutos al año se pagan ${n(r.total)} € (reglas de ${K.nomina.ejercicio}): ${n(r.irpf.importe)} € de retención del IRPF, ${n(r.cotizacion.trabajador)} € de cotización del trabajador y ${n(r.cotizacion.empresa)} € de la empresa. Es el ${n(r.pctCoste, 1)} % de lo que cuesta el puesto (${n(r.coste)} €).`,
+      pagado: {
+        retencion_irpf: `${n(r.irpf.importe)} € (${n(r.irpf.tipo, 2)} %)`,
+        seguridad_social_trabajador: `${n(r.cotizacion.trabajador)} € (${n(r.cotizacion.tipoTrabajador, 2)} % de la base)`,
+        seguridad_social_empresa: `${n(r.cotizacion.empresa)} € (${n(r.cotizacion.tipoEmpresa, 2)} % de la base)`,
+        en_la_nomina: `${n(r.enNomina)} €`, coste_del_puesto: `${n(r.coste)} €`,
+      },
+      a_que_se_dedica: r.funciones.map((f) => ({ funcion: f.nombre, euros: `${n(f.euros)} €`, del_gasto_publico: `${n(f.pct, 1)} %` })),
+      periodo_del_reparto: `${R.periodo}${prov}`,
+      avisos: [
+        `Reparto ilustrativo: lo pagado se divide como el gasto de todas las administraciones públicas de ${R.periodo}${prov} (${n(R.total_millones)} millones de euros). Los impuestos no van a una función concreta, y el gasto es mayor que los ingresos (la diferencia es el déficit).`,
+        'No incluye el IVA ni los impuestos especiales, que dependen de lo que se gasta.',
+        'El IRPF es la retención de la nómina, no el impuesto final: la declaración puede salir a pagar o a devolver. No sirve para el País Vasco y Navarra.',
+        `La cotización de la empresa incluye un ${n(E.accidentes, 2)} % de accidentes de trabajo, el de oficinas: cambia según la actividad.`,
+      ],
+      fuente: { nombre: `${R.fuente} (${R.periodo}${prov}); Agencia Tributaria, algoritmo de retenciones de ${K.nomina.ejercicio}; Seguridad Social, bases y tipos de cotización de ${K.nomina.ejercicio}`, url: R.source_url },
+      como_se_calcula: `IRPF y cotización del trabajador, como en sueldo_neto. Empresa: ${n(E.comunes, 2)} % de contingencias comunes, ${n(E.desempleo.indefinido, 2)} % de desempleo (${n(E.desempleo.temporal, 2)} % si es temporal), ${n(E.fogasa, 2)} % de Fogasa, ${n(E.formacion, 2)} % de formación, ${n(E.mei, 2)} % de equidad intergeneracional y ${n(E.accidentes, 2)} % de accidentes, sobre la misma base, más la cuota de solidaridad. El total se reparte en proporción a 16 funciones que suman grupos COFOG del gasto de las administraciones (IGAE).`,
+      enlace: enlaceR, como_citar: `Tu recibo de impuestos (reglas de ${K.nomina.ejercicio}, gasto de ${R.periodo}${prov}), ${VIA} (${enlaceR}).`,
+    });
+  }
   // Años de sueldo para pagar un piso.
   const m2 = args.precio_m2 ?? K.m2; const sup = args.metros ?? K.superficie; const sal = args.sueldo ?? K.salary;
   const precio = m2 * sup; const y = precio / sal;
@@ -1568,10 +1603,10 @@ export const ACTUALIDAD = [
   },
   {
     nombre: 'calculadoras',
-    titulo: 'Calculadoras: sueldo neto, subida de precios, hipoteca y piso',
-    descripcion: 'Las cinco cuentas de la página de calculadoras de la web, con los datos oficiales de hoy: el sueldo neto de un bruto anual (cotización a la Seguridad Social y retención del IRPF con el algoritmo de la Agencia Tributaria del año, según hijos y situación familiar) y por encima de qué parte de los asalariados queda (deciles de salarios del INE), cuánto ha subido la vida desde un año (IPC), si un sueldo ha subido más o menos que los precios, la cuota de una hipoteca con el euríbor actual (o a tipo fijo) y cuántos años de sueldo cuesta un piso. Úsalo para «¿cuánto me queda limpio de 30.000 € brutos?», «¿gano más que la media?», «¿cuánto valen hoy 1.000 € de 2010?», «¿he perdido poder de compra?» o «¿cuánto pagaría de hipoteca por 200.000 € a 30 años?».',
+    titulo: 'Calculadoras: sueldo neto, recibo de impuestos, subida de precios, hipoteca y piso',
+    descripcion: 'Las cinco cuentas de la página de calculadoras de la web, con los datos oficiales de hoy: el sueldo neto de un bruto anual (cotización a la Seguridad Social y retención del IRPF con el algoritmo de la Agencia Tributaria del año, según hijos y situación familiar) y por encima de qué parte de los asalariados queda (deciles de salarios del INE), el recibo de impuestos de un sueldo (IRPF y cotización del trabajador y de la empresa, y a qué se dedica cada euro según el gasto por funciones de las administraciones de la IGAE), cuánto ha subido la vida desde un año (IPC), si un sueldo ha subido más o menos que los precios, la cuota de una hipoteca con el euríbor actual (o a tipo fijo) y cuántos años de sueldo cuesta un piso. Úsalo para «¿cuánto me queda limpio de 30.000 € brutos?», «¿gano más que la media?», «¿a dónde van mis impuestos si gano 30.000 €?», «¿cuánto valen hoy 1.000 € de 2010?», «¿he perdido poder de compra?» o «¿cuánto pagaría de hipoteca por 200.000 € a 30 años?».',
     entrada: z.object({
-      calculo: z.enum(['sueldo_neto', 'lo_que_ha_subido_la_vida', 'sueldo_frente_a_precios', 'cuota_hipoteca', 'anos_de_sueldo_para_un_piso']).describe('Qué cuenta.'),
+      calculo: z.enum(['sueldo_neto', 'recibo_impuestos', 'lo_que_ha_subido_la_vida', 'sueldo_frente_a_precios', 'cuota_hipoteca', 'anos_de_sueldo_para_un_piso']).describe('Qué cuenta.'),
       desde_ano: z.coerce.number().int().min(1950).max(2100).optional().describe('Subida de precios y sueldo: el año de partida (el mismo mes del último IPC).'),
       importe: z.coerce.number().min(0).max(100000000).optional().describe('Subida de precios: la cantidad en euros (1.000 por defecto). Hipoteca: lo que se pide prestado (150.000 por defecto).'),
       sueldo_entonces: z.coerce.number().min(0).optional().describe('Sueldo del año de partida, en euros.'),
@@ -1581,7 +1616,7 @@ export const ACTUALIDAD = [
       tipo_fijo: z.coerce.number().min(0).max(20).optional().describe('Hipoteca fija: el interés anual en %. Sin él, variable con el euríbor.'),
       metros: z.coerce.number().min(10).max(1000).optional().describe('Piso: superficie en m² (90 por defecto).'),
       precio_m2: z.coerce.number().min(0).optional().describe('Piso: precio del metro cuadrado (por defecto, la media de España).'),
-      sueldo: z.coerce.number().min(0).max(100000000).optional().describe('Sueldo neto: el sueldo bruto al año, en euros (obligatorio). Piso: sueldo bruto al año (por defecto, el salario medio).'),
+      sueldo: z.coerce.number().min(0).max(100000000).optional().describe('Sueldo neto y recibo de impuestos: el sueldo bruto al año, en euros (obligatorio). Piso: sueldo bruto al año (por defecto, el salario medio).'),
       pagas: z.coerce.number().int().min(12).max(14).optional().describe('Sueldo neto: 12 o 14 pagas (14 por defecto).'),
       hijos: z.coerce.number().int().min(0).max(16).optional().describe('Sueldo neto: hijos menores de 25 años a cargo (0 por defecto).'),
       hijos_menores_de_3: z.coerce.number().int().min(0).max(16).optional().describe('Sueldo neto: cuántos de esos hijos tienen menos de 3 años.'),

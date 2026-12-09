@@ -24,6 +24,21 @@ export const COTIZACION = {
   solidaridad: [[1.1, 0.19], [1.5, 0.21], [Infinity, 0.24]] as [number, number][],
 };
 
+/** Cotización a cargo de la empresa en el Régimen General, en % de la misma base (Orden PJC/297/2026). La usa «Tu recibo de impuestos». */
+export const COTIZACION_EMPRESA = {
+  comunes: 23.6,
+  desempleo: { indefinido: 5.5, temporal: 6.7 },
+  fogasa: 0.2,
+  formacion: 0.6,
+  /** Mecanismo de equidad intergeneracional: 0,75 % en 2026 (de un total de 0,90). */
+  mei: 0.75,
+  /** Accidentes de trabajo y enfermedades profesionales: depende de la actividad (tarifa de primas de la disposición adicional 4.ª
+   *  de la Ley 42/2006). Se toma la de oficinas y despachos (código «a»: 0,80 de incapacidad temporal y 0,70 de muerte e incapacidad). */
+  accidentes: 1.5,
+  /** Cuota de solidaridad de la empresa sobre lo que pasa de la base máxima: [hasta qué múltiplo, %]. */
+  solidaridad: [[1.1, 0.96], [1.5, 1.04], [Infinity, 1.22]] as [number, number][],
+};
+
 /** Escala de retención (tabla 2 del algoritmo): [base hasta, cuota acumulada, tipo del tramo en %]. */
 const ESCALA: [number, number, number][] = [
   [0, 0, 19], [12450, 2365.5, 24], [20200, 4225.5, 30], [35200, 8725.5, 37], [60000, 17901.5, 45], [300000, 125901.5, 47],
@@ -94,6 +109,22 @@ export function retencion(e: EntradaNomina, cotizaciones: number) {
   const minimoTemporal = !!e.temporal && tipo < 2;
   if (minimoTemporal) tipo = 2;
   return { tipo, importe: r2((retrib * tipo) / 100), exento: exento && !minimoTemporal, minimoTemporal, base: r2(base), minimo: r2(minimo), reduccion: red20, limite };
+}
+
+/** Lo que paga la empresa a la Seguridad Social por el sueldo: la misma base que la del trabajador, con sus tipos. */
+export function cotizacionEmpresa(bruto: number, temporal = false, baseMaxima = COTIZACION.baseMaxima) {
+  const E = COTIZACION_EMPRESA;
+  const alMes = bruto / 12;
+  const base = Math.min(alMes, baseMaxima);
+  const tipo = E.comunes + (temporal ? E.desempleo.temporal : E.desempleo.indefinido) + E.fogasa + E.formacion + E.mei + E.accidentes;
+  let solidaridad = 0; let desde = baseMaxima;
+  for (const [hasta, pct] of E.solidaridad) {
+    const tope = baseMaxima * hasta;
+    if (alMes > desde) solidaridad += (Math.min(alMes, tope) - desde) * (pct / 100);
+    desde = tope;
+  }
+  const ordinaria = r2(base * 12 * (tipo / 100)); const extra = r2(solidaridad * 12);
+  return { tipo: r2(tipo), base: r2(base), ordinaria, solidaridad: extra, total: r2(ordinaria + extra) };
 }
 
 /** La nómina del año: cotización, retención y lo que queda. */
