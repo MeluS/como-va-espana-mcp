@@ -1290,6 +1290,9 @@ const NIVEL_CLAS = { comunidades: 'ccaa', provincias: 'prov', paises_ue: 'paises
 /** Todos los municipios de una provincia o comunidad, también los pequeños, ordenados por un dato de su ficha. */
 async function municipiosDentroDe(ctx, args) {
   let { ix, x, entendido } = await indicadorDe(ctx, args.indicador);
+  // El alquiler de referencia es el de los portales (decisión): dentro de un territorio se ordenan los
+  // municipios que publica Fotocasa, no se cambia en silencio al dato oficial de los contratos.
+  if (PORTAL_MUNI.has(x.id)) return portalDentroDe(ctx, args, x);
   let m = METRICS.find((o) => o.id === x.id);
   if (!m) {
     const otra = buscar(ix, args.indicador).lista.slice(0, 8).find((o) => METRICS.some((mm) => mm.id === o.id));
@@ -1333,8 +1336,47 @@ async function municipiosDentroDe(ctx, args) {
   };
 }
 
+const PORTAL_MUNI = new Set(['alquiler-fotocasa', 'alquiler-piso-fotocasa']);
+/** Los municipios de una provincia o comunidad que publica el Índice Inmobiliario Fotocasa (capitales y algunos más). */
+async function portalDentroDe(ctx, args, x) {
+  const l = args.dentro_de ? await (async () => { const { lista } = await lugaresDe(ctx, args.dentro_de, null); return lista.find((o) => o.nivel === 'prov') ?? lista.find((o) => o.nivel === 'ccaa'); })() : { nivel: 'es', nombre: 'España' };
+  if (!l) throw new Aviso(`«${args.dentro_de}» no es una provincia ni una comunidad autónoma.`, { como_seguir: 'Pasa en `dentro_de` el nombre de una provincia («Teruel») o de una comunidad («Aragón»).' });
+  const provincias = new Set(l.nivel === 'es' ? Object.values(CCAA_PROV).flat() : l.nivel === 'prov' ? [l.codigo] : CCAA_PROV[l.codigo] ?? []);
+  const csv = await cargarTexto(ctx, `/datos/${x.id}.muni.csv`, 'text/csv');
+  if (!csv) throw new Aviso(`No se han podido leer los municipios de «${x.n}».`);
+  const ultimo = new Map();
+  for (const linea of csv.split('\n')) {
+    const c = linea.trim().match(/^(\d{5}),("(?:[^"]|"")*"|[^,]*),([^,]+),([-\d.]+)$/);
+    if (!c || !provincias.has(c[1].slice(0, 2))) continue;
+    const previo = ultimo.get(c[1]);
+    if (!previo || c[3] > previo.t) ultimo.set(c[1], { codigo: c[1], nombre: c[2].replace(/^"|"$/g, '').replace(/""/g, '"'), t: c[3], v: Number(c[4]) });
+  }
+  const todos = [...ultimo.values()];
+  if (!todos.length) throw new Aviso(`El Índice Inmobiliario Fotocasa no publica municipios de ${l.nombre}.`, { como_seguir: 'El dato de la provincia o la comunidad sale en `consultar_territorio`; el oficial de los contratos de todos los municipios, en `comparar_territorios` con «alquiler-medio».' });
+  const t = todos.map((o) => o.t).sort().at(-1);
+  const asc = args.orden === 'menor_a_mayor';
+  const conT = todos.filter((o) => o.t === t).sort((a, b) => (asc ? a.v - b.v : b.v - a.v) || a.nombre.localeCompare(b.nombre, 'es'));
+  const antes = todos.filter((o) => o.t !== t);
+  const clasificacion = conT.slice(0, args.limite ?? 20).map((o, i) => ({ puesto: i + 1, nombre: o.nombre, codigo_ine: o.codigo, valor: o.v, texto: valueText(x.ind, o.v) }));
+  const fuente = fuenteDe(x, 'muni');
+  const enlace = indicatorUrl(x.id);
+  return {
+    indicador: { id: x.id, nombre: x.n, unidad: x.u },
+    nivel: 'municipios', ...(l.nivel === 'es' ? {} : { dentro_de: { nombre: l.nombre, tipo: tipoDe(l) } }),
+    ambito: `Los municipios de ${l.nombre} que publica el Índice Inmobiliario Fotocasa (las capitales y algunos más), no todos`,
+    periodo: t, periodo_texto: periodOf(x.ind, t), orden: asc ? 'de menor a mayor' : 'de mayor a menor',
+    territorios_con_dato: conT.length, clasificacion,
+    ...(antes.length ? { con_un_dato_anterior: antes.map((o) => ({ nombre: o.nombre, texto: `${valueText(x.ind, o.v)} (${periodOf(x.ind, o.t)})` })) } : {}),
+    aviso: 'Es lo que piden los anuncios, según el Índice Inmobiliario Fotocasa: no es un dato oficial ni lo que se firma en los contratos. Fotocasa no publica todos los municipios.',
+    oficial_en_contratos: 'El dato oficial de los contratos (SERPAVI), con todos los municipios pero con unos dos años de retraso: `comparar_territorios` con «alquiler-medio». Solo se menciona; la referencia es Fotocasa.',
+    fuente, enlace,
+    como_citar: `${x.n}, municipios de ${l.nombre} (${periodOf(x.ind, t)}), según el Índice Inmobiliario Fotocasa, ${VIA} (${enlace}).`, licencia: licenciaDato(x),
+  };
+}
+
 async function compararMunicipios(ctx, args) {
   if (args.dentro_de) return municipiosDentroDe(ctx, args);
+  if (PORTAL_MUNI.has(String(args.indicador).trim().toLowerCase())) return portalDentroDe(ctx, args, (await indicadorDe(ctx, args.indicador)).x);
   const I = await cargar(ctx, '/mcp-datos/clasificacion-municipios/indice.json');
   if (!I?.ids) throw new Aviso('No se han podido leer las clasificaciones de municipios.');
   let { ix, x, entendido } = await indicadorDe(ctx, args.indicador);
