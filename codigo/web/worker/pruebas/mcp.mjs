@@ -253,7 +253,8 @@ await caso('buscar_indicadores', { seccion: 'servicios-publicos', limite: 100, s
 });
 await caso('buscar_indicadores', { seccion: 'empleo', limite: 10 }, 'ok', (o) => assert.ok(o.nota?.includes('saltar: 10'), 'la nota no dice cómo ver los siguientes'));
 // «por habitante» lleva también a la población: primero lo que la frase nombra (los médicos, el PIB por habitante).
-await caso('buscar_indicadores', { consulta: 'médicos por habitante' }, 'ok', (o) => assert.equal(o.indicadores[0]?.id, 'medicos'));
+// Los en ejercicio (Eurostat, España) y los colegiados del INE (por comunidad): los dos, arriba.
+await caso('buscar_indicadores', { consulta: 'médicos por habitante' }, 'ok', (o) => { const ids = o.indicadores.slice(0, 3).map((x) => x.id); assert.ok(ids.includes('medicos') && ids.includes('medicos-colegiados-100mil'), ids.join(' ')); });
 await caso('buscar_indicadores', { consulta: 'PIB por habitante' }, 'ok', (o) => assert.equal(o.indicadores[0]?.id, 'pib-per-capita'));
 await caso('buscar_indicadores', { consulta: 'ocupación hotelera' }, 'ok', (o) => assert.ok(o.indicadores?.some((i) => i.id === 'ocupacion-hotelera'), 'no encuentra la ocupación de los hoteles'));
 await caso('consultar_territorio', { lugar: 'Málaga', indicador: 'precio-habitacion-hotel' }, 'ok', (o) => assert.ok(o.ultimo_dato?.periodo && o.espana?.periodo, 'sin el precio del hotel en Málaga'));
@@ -282,6 +283,11 @@ await caso('consultar_territorio', { lugar: 'Teruel', tipo: 'provincia' }, 'ok',
 await caso('consultar_territorio', { lugar: 'Región de Murcia', indicador: 'dependencia-dias-espera' }, 'ok', (o) => assert.ok(o.ultimo_dato?.valor > 50 && /^\d{4}-\d{2}$/.test(o.ultimo_dato?.periodo ?? '') && /IMSERSO/.test(JSON.stringify(o)), `días de espera de la dependencia en Murcia: ${JSON.stringify(o).slice(0, 300)}`));
 // Mapa interactivo (/mapa/): la clasificación de una tasa por provincias enlaza el mismo dato pintado en el mapa; un total (habitantes) no se pinta.
 await caso('comparar_territorios', { indicador: 'tasa-paro', nivel: 'provincias' }, 'ok', (o) => assert.ok(o.mapa?.startsWith('https://comovaespana.es/mapa/?d=tasa-paro&n=prov&t=') && o.mapa.endsWith(encodeURIComponent(o.periodo)), `enlace al mapa: ${o.mapa}`));
+// Médicos colegiados del INE: por comunidad (tasa) y por provincia (número), con las 52 provincias.
+await caso('comparar_territorios', { indicador: 'medicos-colegiados-100mil', nivel: 'comunidades' }, 'ok', (o) => assert.ok(o.clasificacion.length >= 17 && /^\d{4}$/.test(o.periodo) && /100\.000/.test(o.indicador.unidad), JSON.stringify(o).slice(0, 300)));
+await caso('comparar_territorios', { indicador: 'medicos-colegiados', nivel: 'provincias', limite: 60 }, 'ok', (o) => assert.ok(o.clasificacion.length === 52 && o.clasificacion[0].nombre === 'Madrid', JSON.stringify(o).slice(0, 300)));
+// Plazas MIR del BOE por comunidad: las 17 comunidades (las de la AGE solo suman en España).
+await caso('comparar_territorios', { indicador: 'plazas-mir', nivel: 'comunidades' }, 'ok', (o) => { const c = o.clasificacion.filter((x) => !x.referencia); assert.ok(c.length === 17 && o.territorios_con_dato === 17 && /^\d{4}$/.test(o.periodo) && /Madrid|Andaluc/.test(c[0].nombre), JSON.stringify(o).slice(0, 300)); });
 // En el resumen de vivienda, el alquiler de referencia (anuncios, Índice Inmobiliario Fotocasa) va delante del oficial.
 await caso('resumen_de_espana', { seccion: 'vivienda' }, 'ok', (o) => {
   const ids = o.datos_principales.map((x) => x.id), f = ids.indexOf('alquiler-fotocasa'), of = ids.indexOf('precio-alquiler');

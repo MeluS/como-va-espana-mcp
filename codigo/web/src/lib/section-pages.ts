@@ -222,7 +222,7 @@ export const SECTION_PAGES: Record<string, SectionPage> = {
     headline: (c) => ['Para operarse en la sanidad pública se esperan ', `${n(c.v, 0)} días`, ' de media'],
     charts: [{ a: 'abandono-escolar' }, { a: 'justicia-asuntos-pendientes' }, { a: 'criminalidad-tasa' }, { a: 'muertes-trafico' }],
     groups: [
-      { title: 'Sanidad', ids: ['gasto-sanidad-pib', 'espera-quirurgica-dias', 'espera-quirurgica-pacientes', 'espera-consultas-dias', 'espera-consultas-tasa', 'necesidades-medicas-no-atendidas', 'necesidades-medicas-lista-espera', 'medicos', 'enfermeras', 'camas-hospital', 'salud-percibida-buena'] },
+      { title: 'Sanidad', ids: ['gasto-sanidad-pib', 'espera-quirurgica-dias', 'espera-quirurgica-pacientes', 'espera-consultas-dias', 'espera-consultas-tasa', 'necesidades-medicas-no-atendidas', 'necesidades-medicas-lista-espera', 'medicos', 'medicos-colegiados-100mil', 'medicos-colegiados', 'enfermeras', 'enfermeras-colegiadas-100mil', 'enfermeras-colegiadas', 'plazas-mir', 'plazas-eir', 'camas-hospital', 'salud-percibida-buena'] },
       { title: 'Salud y hábitos', ids: ['obesidad-adultos', 'fumadores-diarios', 'sedentarismo-ocio', 'depresion'] },
       { title: 'Alcohol, tabaco y drogas', ids: ['estudiantes-alcohol', 'estudiantes-borracheras', 'estudiantes-tabaco', 'estudiantes-cannabis', 'cannabis-adultos', 'cocaina-adultos', 'hipnosedantes-adultos'] },
       { title: 'Gripe, COVID-19 y virus respiratorios, cada semana', ids: ['ira-atencion-primaria', 'gripe-atencion-primaria', 'covid-atencion-primaria', 'irag-hospital'] },
