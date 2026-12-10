@@ -1360,6 +1360,16 @@ for (const a of ACTIVIDADES_CLASE) await caso('actividades_de_clase', { activida
   assert.ok(pagina.includes(o.titulo) && pagina.includes(o.preguntas[0].respuesta_modelo.slice(0, 60)), `la página de ${a.actividad} no dice lo mismo`);
   assert.ok(!POLITICA.test(JSON.stringify([o.titulo, o.objetivo, o.pasos, o.preguntas, o.solucion_con_los_datos_de_hoy])), `${a.actividad}: nombres de partidos o presidentes`);
 });
+// Guías «Cómo leer…»: la lista sin filtros, cada guía con su ejemplo de hoy y su página.
+let GUIAS_CLASE = [];
+await caso('actividades_de_clase', {}, 'ok', (o) => { GUIAS_CLASE = o.guias ?? []; assert.ok(GUIAS_CLASE.length === 8 && GUIAS_CLASE.every((g) => g.guia && g.titulo && g.enlace.endsWith(`/docentes/guias/${g.guia}/`)), `guías: ${JSON.stringify(o.guias)}`); });
+await caso('actividades_de_clase', { guia: 'no-existe-esta' }, 'aviso');
+for (const g of GUIAS_CLASE) await caso('actividades_de_clase', { guia: g.guia }, 'ok', async (o) => {
+  assert.ok(o.como_se_lee?.length >= 3 && o.errores_habituales?.length && o.ejemplo_con_los_datos_de_hoy?.length && o.actividades_para_practicar?.length, `guía ${g.guia}: ${JSON.stringify(o).slice(0, 300)}`);
+  assert.ok(o.ejemplo_con_los_datos_de_hoy.some((l) => /\((enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre|primer|segundo|tercer|cuarto|\d{4})/.test(l)), `guía ${g.guia}: el ejemplo no lleva periodo`);
+  const pagina = await limpio(new URL(o.enlace).pathname);
+  assert.ok(pagina.includes(o.titulo) && pagina.includes(o.idea.slice(0, 60)) && PAGINA_DOCENTES.includes(o.titulo), `la página de la guía ${g.guia} no dice lo mismo`);
+});
 // Generación eléctrica por tecnología (Red Eléctrica).
 await caso('datos_a_fondo', { tema: 'generacion_electrica' }, 'ok', (o) => {
   const e = o.espana_ultimos_12_meses;

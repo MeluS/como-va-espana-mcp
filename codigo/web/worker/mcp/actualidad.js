@@ -1053,6 +1053,19 @@ async function actividadesDeClase(ctx, args) {
   const D = await leer(ctx, '/mcp-datos/docentes.json', 'las actividades de clase');
   const enlace = (a) => `${SITE}/docentes/${a.id}/`;
   const ficha = (a) => ({ actividad: a.id, numero: a.num, titulo: a.titulo, curso: a.nivel, materia: a.materia, tema: a.tema, minutos: a.minutos, enlace: enlace(a) });
+  const guias = D.guias ?? [];
+  const enlaceGuia = (g) => `${SITE}/docentes/guias/${g.id}/`;
+  const fichaGuia = (g) => ({ guia: g.id, titulo: g.titulo, idea: g.idea, enlace: enlaceGuia(g) });
+  if (args.guia) {
+    const q = norm(args.guia);
+    const g = guias.find((x) => x.id === slug(args.guia) || norm(x.titulo) === q) ?? guias.find((x) => norm(x.titulo).includes(q) || x.id.includes(slug(args.guia)));
+    if (!g) throw new Aviso(`No hay ninguna guía «${args.guia}».`, { guias: guias.map(fichaGuia) });
+    return sinVacios({
+      ...fichaGuia(g), como_se_lee: g.como_se_lee, errores_habituales: g.errores_habituales, ejemplo_con_los_datos_de_hoy: g.ejemplo_con_los_datos_de_hoy,
+      actividades_para_practicar: g.actividades.flatMap((id) => { const a = D.actividades.find((x) => x.id === id); return a ? [ficha(a)] : []; }),
+      como_citar: `${g.titulo}, guía de ${SITE_NAME} (${enlaceGuia(g)}), licencia ${LICENSE.name}.`,
+    });
+  }
   if (args.actividad) {
     const q = norm(args.actividad);
     const a = D.actividades.find((x) => x.id === slug(args.actividad) || String(x.num) === args.actividad.trim() || norm(x.titulo) === q) ?? D.actividades.find((x) => norm(x.titulo).includes(q));
@@ -1074,9 +1087,10 @@ async function actividadesDeClase(ctx, args) {
   return {
     total: lista.length,
     actividades: lista.map(ficha),
+    guias: args.curso || args.materia || t.length ? undefined : guias.map(fichaGuia),
     cursos: NIVELES_DOCENTES,
     como_citar: `Actividades de clase de ${SITE_NAME} con datos oficiales, licencia ${LICENSE.name}.`,
-    como_seguir: 'Con `actividad` (su identificador, su número o su título) da el saber del currículo, los pasos con su tiempo, las preguntas con respuesta modelo y la solución con las cifras de hoy.',
+    como_seguir: 'Con `actividad` (su identificador, su número o su título) da el saber del currículo, los pasos con su tiempo, las preguntas con respuesta modelo y la solución con las cifras de hoy. Con `guia`, una guía «Cómo leer…» (una gráfica, un mapa, un porcentaje, un índice…) con un ejemplo de hoy.',
     enlace: `${SITE}/docentes/`,
   };
 }
@@ -1758,9 +1772,10 @@ export const ACTUALIDAD = [
   {
     nombre: 'actividades_de_clase',
     titulo: 'Actividades de clase con datos reales (para docentes)',
-    descripcion: 'Las actividades de clase de la página para docentes, para ESO, Bachillerato y FP (Matemáticas, Geografía e Historia, Economía, Economía y Emprendimiento, Educación en Valores Cívicos y Éticos): cada una con el saber básico del currículo (LOMLOE, con su real decreto en el BOE), el objetivo, los pasos con sus minutos, las preguntas con una respuesta modelo, la solución con las cifras oficiales de hoy y su periodo, los errores habituales, una variante más fácil y otra más difícil y la rúbrica. Sin `actividad` da la lista, que se filtra por `curso`, `materia` o palabras. Úsalo para «una actividad de estadística para 2.º de ESO», «¿cómo explico la inflación en Bachillerato con datos?», «una práctica de correlación con datos reales» o «material para Geografía sobre despoblación».',
+    descripcion: 'Las actividades de clase de la página para docentes, para ESO, Bachillerato y FP (Matemáticas, Geografía e Historia, Economía, Economía y Emprendimiento, Educación en Valores Cívicos y Éticos, Digitalización, Ciencias Aplicadas e Itinerario personal para la empleabilidad): cada una con el saber básico del currículo (LOMLOE, con su real decreto en el BOE), el objetivo, los pasos con sus minutos, las preguntas con una respuesta modelo, la solución con las cifras oficiales de hoy y su periodo, los errores habituales, una variante más fácil y otra más difícil y la rúbrica. Sin `actividad` da la lista, que se filtra por `curso`, `materia` o palabras. Úsalo para «una actividad de estadística para 2.º de ESO», «¿cómo explico la inflación en Bachillerato con datos?», «una práctica de correlación con datos reales», «leer una nómina en FP» o «material para Geografía sobre despoblación». Con `guia`, las guías «Cómo leer…» (una gráfica de líneas, un mapa de colores, un porcentaje y un punto porcentual, una tasa interanual, un dato en % del PIB, una encuesta y su margen de error, un índice base 100 y por qué el periodo va junto a la cifra), para «¿cómo explico la diferencia entre punto y porcentaje?».',
     entrada: z.object({
       actividad: texto(80).optional().describe('Una actividad: su identificador (campo `actividad` de la lista), su número o su título.'),
+      guia: texto(80).optional().describe('Una guía «Cómo leer…»: su identificador (campo `guia` de la lista, por ejemplo «porcentaje-y-punto» o «indice-base-100») o su título.'),
       curso: z.enum(['eso12', 'eso34', 'bach', 'fp']).optional().describe('Solo las de un curso: `eso12` (1.º y 2.º de ESO), `eso34` (3.º y 4.º de ESO), `bach` (Bachillerato) o `fp`.'),
       materia: texto(60).optional().describe('Solo las de una materia, por ejemplo «Matemáticas», «Geografía» o «Economía».'),
       buscar: texto(80).optional().describe('Palabras del tema, por ejemplo «media», «paro» o «despoblación».'),
