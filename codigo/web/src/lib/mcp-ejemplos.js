@@ -31,6 +31,7 @@ export const EJEMPLOS = {
   informes_de_organismos: {},
   previsiones_economicas: {"variable": "paro"},
   historias: {"ciudad": "Vigo"},
+  actividades_de_clase: {"curso": "eso12", "materia": "Matemáticas"},
   calculadoras: {"calculo": "sueldo_neto", "sueldo": 30000},
   donde_vivir: {"alquiler": 4, "paro": 3, "sol": 1},
   calcular_tu_inflacion: {"lugar": "Madrid"},

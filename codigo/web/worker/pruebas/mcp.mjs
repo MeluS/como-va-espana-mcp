@@ -1333,7 +1333,26 @@ await caso('consultar_indicador', { indicador: 'tasa-paro', max_puntos: 2 }, 'ok
 await caso('consultar_indicador', { indicador: 'tasa-paro', max_puntos: 2 }, 'ok', (o) => assert.deepEqual(o.en_ingles, { nombre: 'Unemployment rate', enlace: 'https://comovaespana.es/en/indicator/tasa-paro/' }));
 await caso('consultar_indicador', { indicador: 'alquiler-fotocasa', max_puntos: 2 }, 'ok', (o) => assert.match(o.en_ingles?.nombre ?? '', /Fotocasa Real Estate Index/));
 await caso('consultar_indicador', { indicador: 'huelgas-numero', max_puntos: 2 }, 'ok', (o) => assert.equal(o.en_ingles, undefined));
-await caso('sobre_los_datos', {}, 'ok', (o) => assert.ok(o.material_docente?.actividades?.length === 3 && o.material_docente.actividades.every((a) => a.curriculo?.saber_basico && a.pasos.length && a.preguntas.length && a.preguntas.every((q) => q.respuesta_modelo)) && o.material_docente.enlace.endsWith('/docentes/') && o.en_ingles?.enlace.endsWith('/en/'), `sobre_los_datos: sin el material docente o el inglés ${JSON.stringify(o.material_docente)}`));
+await caso('sobre_los_datos', {}, 'ok', (o) => assert.ok(o.material_docente?.actividades?.length >= 12 && o.material_docente.actividades.every((a) => a.actividad && a.titulo && /\/docentes\/[a-z0-9-]+\/$/.test(a.enlace)) && o.material_docente.enlace.endsWith('/docentes/') && o.en_ingles?.enlace.endsWith('/en/'), `sobre_los_datos: sin el material docente o el inglés ${JSON.stringify(o.material_docente)}`));
+// Actividades de clase: la lista, los filtros y cada actividad con su currículo, respuestas y la solución de la página.
+let ACTIVIDADES_CLASE = [];
+await caso('actividades_de_clase', {}, 'ok', (o) => { ACTIVIDADES_CLASE = o.actividades; assert.ok(o.total >= 12 && o.total === o.actividades.length, `actividades: ${o.total}`); });
+await caso('actividades_de_clase', { curso: 'eso12' }, 'ok', (o) => assert.ok(o.total >= 3 && o.actividades.every((a) => /1\.º y 2\.º de ESO|ESO/.test(a.curso)), `eso12: ${JSON.stringify(o.actividades)}`));
+await caso('actividades_de_clase', { buscar: 'correlación' }, 'ok', (o) => assert.ok(o.actividades.some((a) => a.actividad === 'regresion-renta-paro'), `buscar correlación: ${JSON.stringify(o.actividades)}`));
+await caso('actividades_de_clase', { actividad: 'no-existe-esta' }, 'aviso');
+const PAGINA_DOCENTES = await limpio('/docentes/');
+// Ni partidos ni presidentes en las actividades: material de clase neutral.
+const POLITICA = /\b(PSOE|PP|Vox|Sumar|Podemos|S[aá]nchez|Feij[oó]o|Rajoy|Zapatero|Aznar|Gonz[aá]lez)\b/;
+for (const a of ACTIVIDADES_CLASE) await caso('actividades_de_clase', { actividad: a.actividad }, 'ok', async (o) => {
+  assert.ok(o.curriculo?.saber_basico && o.curriculo.enlace.startsWith('https://www.boe.es/'), `currículo de ${a.actividad}`);
+  assert.ok(o.pasos.length && o.preguntas.length && o.preguntas.every((q) => q.respuesta_modelo), `preguntas de ${a.actividad}`);
+  assert.ok(o.solucion_con_los_datos_de_hoy?.length >= 2, `solución de ${a.actividad}`);
+  assert.ok(o.errores_habituales?.length && o.variante_mas_facil && o.rubrica?.length === 4, `errores, variantes y rúbrica de ${a.actividad}`);
+  assert.ok(PAGINA_DOCENTES.includes(o.titulo), `la portada de /docentes/ no tiene ${o.titulo}`);
+  const pagina = await limpio(new URL(o.enlace).pathname);
+  assert.ok(pagina.includes(o.titulo) && pagina.includes(o.preguntas[0].respuesta_modelo.slice(0, 60)), `la página de ${a.actividad} no dice lo mismo`);
+  assert.ok(!POLITICA.test(JSON.stringify([o.titulo, o.objetivo, o.pasos, o.preguntas, o.solucion_con_los_datos_de_hoy])), `${a.actividad}: nombres de partidos o presidentes`);
+});
 // Generación eléctrica por tecnología (Red Eléctrica).
 await caso('datos_a_fondo', { tema: 'generacion_electrica' }, 'ok', (o) => {
   const e = o.espana_ultimos_12_meses;

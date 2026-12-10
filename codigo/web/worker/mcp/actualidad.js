@@ -1045,6 +1045,42 @@ async function tuInflacion(ctx, args) {
   });
 }
 
+// --- Actividades de clase (/docentes/) -------------------------------------------------------------------------------
+
+const NIVELES_DOCENTES = { eso12: '1.º y 2.º de ESO', eso34: '3.º y 4.º de ESO', bach: 'Bachillerato', fp: 'FP', todos: 'Cualquier curso' };
+
+async function actividadesDeClase(ctx, args) {
+  const D = await leer(ctx, '/mcp-datos/docentes.json', 'las actividades de clase');
+  const enlace = (a) => `${SITE}/docentes/${a.id}/`;
+  const ficha = (a) => ({ actividad: a.id, numero: a.num, titulo: a.titulo, curso: a.nivel, materia: a.materia, tema: a.tema, minutos: a.minutos, enlace: enlace(a) });
+  if (args.actividad) {
+    const q = norm(args.actividad);
+    const a = D.actividades.find((x) => x.id === slug(args.actividad) || String(x.num) === args.actividad.trim() || norm(x.titulo) === q) ?? D.actividades.find((x) => norm(x.titulo).includes(q));
+    if (!a) throw new Aviso(`No hay ninguna actividad «${args.actividad}».`, { actividades: D.actividades.map(ficha) });
+    return sinVacios({
+      ...ficha(a), objetivo: a.objetivo, curriculo: a.curriculo, pasos: a.pasos, preguntas: a.preguntas,
+      solucion_con_los_datos_de_hoy: a.solucion, antiguedad: a.antiguedad,
+      errores_habituales: a.errores_habituales, variante_mas_facil: a.variante_mas_facil, variante_mas_dificil: a.variante_mas_dificil, rubrica: a.rubrica,
+      indicadores: a.indicadores,
+      como_citar: `${a.titulo}, actividad de clase de ${SITE_NAME} con datos oficiales (${enlace(a)}), licencia ${LICENSE.name}.`,
+      nota: 'Cada cifra de la solución lleva su periodo: son las últimas que ha publicado la fuente. Las cifras de detalle se piden con `consultar_indicador` y los indicadores de `indicadores`.',
+    });
+  }
+  const t = args.buscar ? terminos(args.buscar) : [];
+  const lista = D.actividades.filter((a) =>
+    (!args.curso || a.grupo === args.curso || a.grupo === 'todos' || (args.curso === 'fp' && /\bFP\b/.test(a.nivel))) &&
+    (!args.materia || norm(a.materia).includes(norm(args.materia))) &&
+    t.every((w) => norm(`${a.titulo} ${a.tema} ${a.materia} ${a.objetivo} ${a.curriculo.saber_basico}`).includes(w)));
+  return {
+    total: lista.length,
+    actividades: lista.map(ficha),
+    cursos: NIVELES_DOCENTES,
+    como_citar: `Actividades de clase de ${SITE_NAME} con datos oficiales, licencia ${LICENSE.name}.`,
+    como_seguir: 'Con `actividad` (su identificador, su número o su título) da el saber del currículo, los pasos con su tiempo, las preguntas con respuesta modelo y la solución con las cifras de hoy.',
+    enlace: `${SITE}/docentes/`,
+  };
+}
+
 // --- Historias con datos cruzados (/historias/…) ------------------------------------------------------------------
 
 async function historiasDatos(ctx, args) {
@@ -1480,15 +1516,8 @@ async function sobre(ctx, args) {
     },
     // Paquete para docentes (/docentes/) y versión en inglés (/en/), del plan para crecer (9-12-2026).
     material_docente: {
-      que_es: 'Actividades de clase para Economía de Bachillerato y FP, de unos 50 minutos, con el saber del currículo (BOE), los pasos con su tiempo, las preguntas y una respuesta modelo para cada una. En la web, las soluciones llevan además las cifras de hoy con su periodo; aquí, las cifras se piden con `consultar_indicador` (cada actividad trae sus `indicadores`). Se imprimen con o sin soluciones.',
-      actividades: ACTIVIDADES_DOCENTES.map((a) => ({
-        titulo: a.titulo, tema: a.tema, nivel: a.nivel, materia: a.materia, minutos: a.minutos, objetivo: a.objetivo,
-        curriculo: { saber_basico: a.saber.texto, norma: a.saber.norma, enlace: a.saber.url },
-        pasos: a.pasos.map((p) => `${p.texto} (${p.minutos} min)`),
-        preguntas: a.preguntas.map((q) => ({ pregunta: q.pregunta, respuesta_modelo: q.respuesta })),
-        indicadores: a.indicadores,
-        enlace: `${SITE}/docentes/#${a.id}`,
-      })),
+      que_es: `${ACTIVIDADES_DOCENTES.length} actividades de clase para ESO, Bachillerato y FP con el saber del currículo, pasos, preguntas con respuesta modelo y la solución con las cifras de hoy. El detalle de cada una, con \`actividades_de_clase\`.`,
+      actividades: ACTIVIDADES_DOCENTES.map((a) => ({ actividad: a.id, titulo: a.titulo, curso: a.nivel, materia: a.materia, minutos: a.minutos, enlace: `${SITE}/docentes/${a.id}/` })),
       enlace: `${SITE}/docentes/`,
     },
     en_ingles: { que_es: 'How is Spain doing?: portada, 50 indicadores y la explicación del servidor MCP en inglés. El nombre en inglés y la página de cada indicador van en `en_ingles` de `consultar_indicador`.', enlace: `${SITE}/en/`, servidor_mcp: `${SITE}/en/mcp/` },
@@ -1715,6 +1744,18 @@ export const ACTUALIDAD = [
     hacer: informesDeOrganismos,
   },
   {
+    nombre: 'actividades_de_clase',
+    titulo: 'Actividades de clase con datos reales (para docentes)',
+    descripcion: 'Las actividades de clase de la página para docentes, para ESO, Bachillerato y FP (Matemáticas, Geografía e Historia, Economía, Economía y Emprendimiento, Educación en Valores Cívicos y Éticos): cada una con el saber básico del currículo (LOMLOE, con su real decreto en el BOE), el objetivo, los pasos con sus minutos, las preguntas con una respuesta modelo, la solución con las cifras oficiales de hoy y su periodo, los errores habituales, una variante más fácil y otra más difícil y la rúbrica. Sin `actividad` da la lista, que se filtra por `curso`, `materia` o palabras. Úsalo para «una actividad de estadística para 2.º de ESO», «¿cómo explico la inflación en Bachillerato con datos?», «una práctica de correlación con datos reales» o «material para Geografía sobre despoblación».',
+    entrada: z.object({
+      actividad: texto(80).optional().describe('Una actividad: su identificador (campo `actividad` de la lista), su número o su título.'),
+      curso: z.enum(['eso12', 'eso34', 'bach', 'fp']).optional().describe('Solo las de un curso: `eso12` (1.º y 2.º de ESO), `eso34` (3.º y 4.º de ESO), `bach` (Bachillerato) o `fp`.'),
+      materia: texto(60).optional().describe('Solo las de una materia, por ejemplo «Matemáticas», «Geografía» o «Economía».'),
+      buscar: texto(80).optional().describe('Palabras del tema, por ejemplo «media», «paro» o «despoblación».'),
+    }),
+    hacer: actividadesDeClase,
+  },
+  {
     nombre: 'historias',
     titulo: 'Historias con datos cruzados',
     descripcion: 'Las historias con datos cruzados de la web: dos datos, uno frente al otro, en las ciudades de más de 50.000 habitantes, con lo que se ve y sin decir por qué pasa. Hay seis: renta y edad, paro y renta, esperanza de vida y renta, precio de la vivienda y renta, desigualdad y renta, y criminalidad y renta (sin `historia`, la lista sale en `otras_historias`). Da el titular, la correlación, las ciudades de los extremos, la fuente y el periodo de cada dato y, con `ciudad`, dónde cae una ciudad. No atribuyas causas. Úsalo para «¿las ciudades más envejecidas son más pobres?», «¿hay menos paro en las ciudades ricas?», «¿se vive más años donde hay más renta?», «¿hay más delitos en las ciudades pobres?» o «¿dónde está Getafe en renta y edad?».',
@@ -1806,7 +1847,7 @@ export const ACTUALIDAD = [
   {
     nombre: 'sobre_los_datos',
     titulo: 'Sobre los datos: método, licencia y erratas',
-    descripcion: 'De dónde salen los datos de ¿Cómo va España? y cómo usarlos: las reglas de la web, la licencia (CC BY 4.0), cómo citar, los organismos de origen, la fe de erratas, las revisiones que hacen las fuentes oficiales de datos ya publicados y cuándo terminó la última descarga completa de los datos (`control_de_calidad.recogida`). Úsalo cuando haga falta explicar la fiabilidad, el origen o la licencia de un dato, si los datos están al día, cuánto cuesta la web, cómo se paga y sus cuentas de cada mes (lo que entra y lo que cuesta, `financiacion.cuentas_por_mes`), o cómo escribir a la web (correo de contacto para prensa, propuestas y colaboradores, y qué perfiles se buscan). Trae también el material para docentes (`material_docente`: tres actividades de clase con el saber del currículo, pasos, preguntas y respuesta modelo) y la versión en inglés de la web (`en_ingles`).',
+    descripcion: 'De dónde salen los datos de ¿Cómo va España? y cómo usarlos: las reglas de la web, la licencia (CC BY 4.0), cómo citar, los organismos de origen, la fe de erratas, las revisiones que hacen las fuentes oficiales de datos ya publicados y cuándo terminó la última descarga completa de los datos (`control_de_calidad.recogida`). Úsalo cuando haga falta explicar la fiabilidad, el origen o la licencia de un dato, si los datos están al día, cuánto cuesta la web, cómo se paga y sus cuentas de cada mes (lo que entra y lo que cuesta, `financiacion.cuentas_por_mes`), o cómo escribir a la web (correo de contacto para prensa, propuestas y colaboradores, y qué perfiles se buscan). Trae también la lista de actividades para docentes (`material_docente`; el detalle, con `actividades_de_clase`) y la versión en inglés de la web (`en_ingles`).',
     entrada: z.object({
       ver: z.enum(['general', 'fuentes', 'erratas', 'revisiones']).optional().describe('`general` (por defecto), `fuentes` (organismos), `erratas` (correcciones de la web) o `revisiones` (cambios de las fuentes).'),
       limite: limite(50, 20),
