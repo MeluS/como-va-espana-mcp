@@ -383,7 +383,7 @@ async function indicadores() {
     const p = r.o?.ultimo_dato?.periodo_texto;
     if (!p) { falla(`Indicador ${ind.id}: el MCP no da el periodo del último dato.`); continue; }
     const u = r.o.ultimo_dato;
-    if (u.periodo !== ind.last.t || u.valor !== ind.last.v) falla(`Indicador ${ind.id}: valor o periodo distinto de la descarga pública.`);
+    if (u.periodo !== ind.last.t || u.valor !== ind.last.v) falla(`Indicador ${ind.id}: valor o periodo distinto de la descarga pública (MCP ${u.periodo} = ${u.valor}; descarga ${ind.last.t} = ${ind.last.v}).`);
     if (r.o.indicador?.unidad !== ind.unit || r.o.fuente?.nombre !== ind.source || r.o.fuente?.url !== ind.source_url) falla(`Indicador ${ind.id}: unidad o procedencia distinta de la descarga pública.`);
     if (u.estado !== (ind.last.status ?? 'sin indicar')) falla(`Indicador ${ind.id}: estado distinto de la descarga pública.`);
     if (ind.last.origen && (u.fuente?.organismo !== ind.last.origen.organismo || u.fuente?.url !== ind.last.origen.url)) falla(`Indicador ${ind.id}: la procedencia del periodo difiere de la descarga.`);
