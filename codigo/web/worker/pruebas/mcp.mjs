@@ -226,6 +226,9 @@ await caso('resumen_de_espana', { seccion: 'no-existe' }, 'aviso');
   // El informe de última hora del carrusel de la portada también sale en el resumen, durante un día.
   const a = (await llamar('informes_de_organismos', {})).o?.articulos?.[0];
   if (a && Date.now() - Date.parse(a.publicado) < 86_400_000) await caso('resumen_de_espana', {}, 'ok', (o) => assert.ok(o.informe_de_ultima_hora?.enlace === a.enlace, 'el resumen no trae el informe de última hora'));
+  // Y delante en `ultimos_datos`, como en la banda «Nuevo hoy» y la franja «Última hora» de la web.
+  if (a && Date.now() - Date.parse(a.publicado) < 86_400_000) await caso('ultimos_datos', {}, 'ok', (o) => assert.ok(o.informe_de_ultima_hora?.enlace === a.enlace, 'ultimos_datos no trae el informe de última hora'));
+  else await caso('ultimos_datos', {}, 'ok', (o) => assert.equal(o.informe_de_ultima_hora, undefined, 'ultimos_datos trae un informe de hace más de un día'));
 }
 for (const q of ['paro', 'precio de la vivienda', 'inflación', 'deuda pública', 'salario mínimo', 'listas de espera', 'luz', 'pib', 'alquiler', 'natalidad', 'embalses', 'criminalidad', 'pensiones', 'gasolina', 'euríbor', 'epa', 'unemployment rate', 'house prices', 'gdp', 'desempleo', 'okupación']) {
   await caso('buscar_indicadores', { consulta: q }, 'ok', (o) => assert.ok(o.indicadores?.length > 0, 'sin resultados'));

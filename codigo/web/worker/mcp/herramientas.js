@@ -1711,8 +1711,18 @@ async function ultimosDatos(ctx, args) {
     const a = (K.articulos ?? []).find((x) => p.ids.includes(x.indicador) && x.periodo === p.periodo);
     return a ? { noticia: { titulo: a.titulo, enlace: `${SITE}/noticias-de-datos/${a.slug}/`, publicada: a.publicado } } : {};
   };
+  // Como la banda «Nuevo hoy» y la franja «Última hora» de la web: un informe de un organismo de las últimas 24 horas va delante.
+  const I = await cargar(ctx, ctx.canalConsumo === 'web' ? '/mcp-datos/informes-web.json' : '/mcp-datos/informes.json').catch(() => null);
+  const art = I?.articulos?.find((a) => a.tipo !== 'ficha_estudio' && Date.parse(a.publicado) <= ahora);
+  const informe = art && ahora - Date.parse(art.publicado) < DIA ? {
+    titulo: art.titulo, organismo: art.organismo_nombre, publicado: art.publicado, entradilla: art.entradilla,
+    enlace: `${SITE}/informes/${art.slug}/`,
+    como_seguir: `\`informes_de_organismos\` con \`articulo: "${art.slug}"\` da el texto entero, sus gráficas y las series oficiales de contexto.`,
+    nota: 'Resumen propio del informe de su organismo; sus conclusiones no son estadísticas oficiales de la web.',
+  } : null;
   return {
     ultimos_dias: dias,
+    ...(informe ? { informe_de_ultima_hora: informe } : {}),
     publicaciones: pasadas.slice(0, limite).map((p) => ({
       fecha: p.fecha, hora: p.hora, que_se_publico: p.nombre, ...(p.periodo ? { periodo: p.periodo } : {}), organismo: p.fuente,
       indicadores: (p.top?.length ? p.top : p.ids).slice(0, 4).map(datoDe).filter(Boolean),
@@ -1836,7 +1846,7 @@ export const INDICADORES = [
   {
     nombre: 'ultimos_datos',
     titulo: 'Últimos datos publicados',
-    descripcion: 'Qué datos oficiales se han publicado en los últimos días y cómo han quedado los indicadores afectados; los grandes (paro, afiliación, IPC, EPA, PIB, vivienda…) traen en `noticia` el artículo de la web de ese día, con su titular y su enlace. Con `territorio`, los datos nuevos de ese municipio, provincia o comunidad (paro registrado, población, renta, alquiler, criminalidad...), cada uno con la cifra de ese lugar, su periodo y cuándo llegó: lo mismo que avisa el botón «Avísame de este lugar» de su ficha. Úsalo para «¿qué datos han salido esta semana?», «¿cuál es el último dato de inflación publicado?» o «¿qué datos nuevos hay de Palencia?».',
+    descripcion: 'Qué datos oficiales se han publicado en los últimos días y cómo han quedado los indicadores afectados (si en las últimas 24 horas ha salido un informe de un organismo, como la OCDE o el Banco de España, va delante en `informe_de_ultima_hora`, como en la franja «Última hora» de la web); los grandes (paro, afiliación, IPC, EPA, PIB, vivienda…) traen en `noticia` el artículo de la web de ese día, con su titular y su enlace. Con `territorio`, los datos nuevos de ese municipio, provincia o comunidad (paro registrado, población, renta, alquiler, criminalidad...), cada uno con la cifra de ese lugar, su periodo y cuándo llegó: lo mismo que avisa el botón «Avísame de este lugar» de su ficha. Úsalo para «¿qué datos han salido esta semana?», «¿cuál es el último dato de inflación publicado?» o «¿qué datos nuevos hay de Palencia?».',
     entrada: z.object({
       dias: z.coerce.number().int().min(1).max(45).optional().describe('Cuántos días hacia atrás (7 por defecto).'),
       limite: z.coerce.number().int().min(1).max(40).optional().describe('Cuántas publicaciones (o datos del lugar) como mucho (15 por defecto).'),
