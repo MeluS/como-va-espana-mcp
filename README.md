@@ -39,7 +39,7 @@ Está publicado en el [registro oficial de MCP](https://registry.modelcontextpro
 
 ## Qué es
 
-[¿Cómo va España?](https://comovaespana.es) reúne en una sola web los datos oficiales del país, sin opinión: <!-- inicio:n_es -->más de 550<!-- fin:n_es --> indicadores con su serie histórica, el dato de cada municipio, provincia y comunidad, la comparación con la Unión Europea, el balance de cada presidente, el Gobierno, el Congreso, las elecciones, las encuestas, el CIS, las leyes del BOE y los Presupuestos.
+[¿Cómo va España?](https://comovaespana.es) reúne en una sola web los datos oficiales del país, sin opinión: <!-- inicio:n_es -->más de 560<!-- fin:n_es --> indicadores con su serie histórica, el dato de cada municipio, provincia y comunidad, la comparación con la Unión Europea, el balance de cada presidente, el Gobierno, el Congreso, las elecciones, las encuestas, el CIS, las leyes del BOE y los Presupuestos.
 
 El servidor MCP da todo eso a tu asistente. En lugar de contestar de memoria, consulta el dato de hoy y te dice de dónde sale.
 
@@ -65,7 +65,7 @@ El servidor MCP da todo eso a tu asistente. En lugar de contestar de memoria, co
 La lista se rehace sola cada día a partir del propio servidor, así que siempre coincide con lo que da.
 
 <!-- inicio:datos -->
-**551 indicadores** en 14 secciones. Pulsa en una sección para ver sus indicadores, su fuente oficial, cada cuánto se publican, desde cuándo hay serie y a qué niveles se dan. Cada nombre enlaza a su ficha en la web, con el último dato y su periodo.
+**565 indicadores** en 14 secciones. Pulsa en una sección para ver sus indicadores, su fuente oficial, cada cuánto se publican, desde cuándo hay serie y a qué niveles se dan. Cada nombre enlaza a su ficha en la web, con el último dato y su periodo.
 
 <details><summary><b>Empleo</b> (57)</summary>
 
@@ -309,7 +309,7 @@ La lista se rehace sola cada día a partir del propio servidor, así que siempre
 
 </details>
 
-<details><summary><b>Cuentas públicas</b> (63)</summary>
+<details><summary><b>Cuentas públicas</b> (70)</summary>
 
 | Indicador | Fuente | Frecuencia | Desde | También por |
 |---|---|---|---|---|
@@ -331,6 +331,13 @@ La lista se rehace sola cada día a partir del propio servidor, así que siempre
 | [Contratos públicos adjudicados con una sola oferta](https://comovaespana.es/indicador/contratos-una-oferta-pct/) | Ministerio de Hacienda, Plataforma de Contratación del Sector Público (datos abiertos) | mensual | 2025-11 | España |
 | [Importe adjudicado por negociado sin publicidad](https://comovaespana.es/indicador/contratos-sin-publicidad-pct/) | Ministerio de Hacienda, Plataforma de Contratación del Sector Público (datos abiertos) | mensual | 2025-11 | España |
 | [Presión fiscal](https://comovaespana.es/indicador/presion-fiscal/) | Eurostat | anual | 1995 | media UE, países UE |
+| [Cotizaciones sociales](https://comovaespana.es/indicador/presion-fiscal-cotizaciones/) | Eurostat | anual | 1995 | media UE, países UE |
+| [Cotizaciones sociales de las empresas](https://comovaespana.es/indicador/cotizaciones-empresas-pib/) | Eurostat | anual | 1995 | media UE, países UE |
+| [Cotizaciones sociales de los trabajadores](https://comovaespana.es/indicador/cotizaciones-trabajadores-pib/) | Eurostat | anual | 1995 | media UE, países UE |
+| [Impuestos sobre la renta de las personas](https://comovaespana.es/indicador/impuestos-renta-personas-pib/) | Eurostat | anual | 1995 | media UE, países UE |
+| [Impuesto sobre los beneficios de las empresas](https://comovaespana.es/indicador/impuesto-sociedades-pib/) | Eurostat | anual | 1995 | media UE, países UE |
+| [IVA sobre el PIB](https://comovaespana.es/indicador/iva-pib/) | Eurostat | anual | 1995 | media UE, países UE |
+| [Esfuerzo fiscal (cálculo propio)](https://comovaespana.es/indicador/esfuerzo-fiscal/) | Cálculo propio con datos de Eurostat (presión fiscal y PIB por habitante en paridad de poder de compra) | anual | 2014 | países UE |
 | [Pensiones contributivas](https://comovaespana.es/indicador/pensiones-numero/) | Seguridad Social (la serie nacional, vía Banco de España, Boletín Estadístico 24.20; el último mes y los territorios, de su estadística mensual) | mensual | 1981-01 | comunidad, provincia |
 | [Pensiones de jubilación](https://comovaespana.es/indicador/pensiones-jubilacion/) | Seguridad Social (la serie nacional, vía Banco de España, Boletín Estadístico 24.20; el último mes y los territorios, de su estadística mensual) | mensual | 1981-01 | comunidad, provincia |
 | [Pensión media](https://comovaespana.es/indicador/pension-media/) | Seguridad Social (la serie nacional, vía Banco de España, Boletín Estadístico 24.21; el último mes y los territorios, de su estadística mensual) | mensual | 1981-01 | comunidad, provincia |
@@ -449,7 +456,7 @@ La lista se rehace sola cada día a partir del propio servidor, así que siempre
 
 </details>
 
-<details><summary><b>Demografía</b> (35)</summary>
+<details><summary><b>Demografía</b> (36)</summary>
 
 | Indicador | Fuente | Frecuencia | Desde | También por |
 |---|---|---|---|---|
@@ -486,6 +493,7 @@ La lista se rehace sola cada día a partir del propio servidor, así que siempre
 | [Muertes atribuibles al frío](https://comovaespana.es/indicador/muertes-frio/) | Instituto de Salud Carlos III, sistema MoMo de vigilancia de la mortalidad diaria | anual | 2015 | comunidad, provincia |
 | [Nacimientos](https://comovaespana.es/indicador/nacimientos/) | INE, Estimación mensual de nacimientos | mensual | 2013-01 | comunidad, provincia |
 | [Edad media de la población](https://comovaespana.es/indicador/edad-media/) | INE, Indicadores Demográficos Básicos y Censo de Población anual | anual | 1975 | comunidad, provincia, municipio |
+| [Índice de envejecimiento](https://comovaespana.es/indicador/indice-envejecimiento/) | INE, Indicadores Demográficos Básicos | anual | 1975 | comunidad, provincia |
 | [Población de 65 años o más](https://comovaespana.es/indicador/mayores-65-pct/) | INE, Indicadores Demográficos Básicos y Censo de Población anual | anual | 1975 | comunidad, provincia, municipio |
 | [Población menor de 16 años](https://comovaespana.es/indicador/menores-16-pct/) | INE, Censo de Población anual | anual | 2021 | provincia, municipio |
 
@@ -516,7 +524,7 @@ La lista se rehace sola cada día a partir del propio servidor, así que siempre
 
 </details>
 
-<details><summary><b>Servicios públicos</b> (116)</summary>
+<details><summary><b>Servicios públicos</b> (122)</summary>
 
 | Indicador | Fuente | Frecuencia | Desde | También por |
 |---|---|---|---|---|
@@ -541,6 +549,12 @@ La lista se rehace sola cada día a partir del propio servidor, así que siempre
 | [Homicidios](https://comovaespana.es/indicador/homicidios/) | Eurostat | anual | 2008 | España |
 | [Muertes en carretera](https://comovaespana.es/indicador/muertes-trafico/) | Eurostat; el último año, DGT (fallecidos a 30 días) y población del INE | anual | 2000 | media UE, países UE |
 | [Espera para operarse](https://comovaespana.es/indicador/espera-quirurgica-dias/) | Ministerio de Sanidad, Sistema de Información sobre Listas de Espera del SNS | semestral | 2022-12 | comunidad |
+| [Médicos colegiados](https://comovaespana.es/indicador/medicos-colegiados/) | INE, Estadística de Profesionales Sanitarios Colegiados | anual | 2019 | comunidad, provincia |
+| [Médicos colegiados por cada 100.000 habitantes](https://comovaespana.es/indicador/medicos-colegiados-100mil/) | INE, Estadística de Profesionales Sanitarios Colegiados | anual | 2019 | comunidad |
+| [Enfermeras colegiadas](https://comovaespana.es/indicador/enfermeras-colegiadas/) | INE, Estadística de Profesionales Sanitarios Colegiados | anual | 2019 | comunidad, provincia |
+| [Enfermeras colegiadas por cada 100.000 habitantes](https://comovaespana.es/indicador/enfermeras-colegiadas-100mil/) | INE, Estadística de Profesionales Sanitarios Colegiados | anual | 2019 | comunidad |
+| [Plazas MIR ofertadas](https://comovaespana.es/indicador/plazas-mir/) | Ministerio de Sanidad, oferta de plazas de formación sanitaria especializada (BOE) | anual | 2022 | comunidad |
+| [Plazas EIR (enfermería especialista) ofertadas](https://comovaespana.es/indicador/plazas-eir/) | Ministerio de Sanidad, oferta de plazas de formación sanitaria especializada (BOE) | anual | 2022 | comunidad |
 | [Pacientes en lista de espera quirúrgica](https://comovaespana.es/indicador/espera-quirurgica-pacientes/) | Ministerio de Sanidad, Sistema de Información sobre Listas de Espera del SNS | semestral | 2022-12 | comunidad |
 | [Espera para el especialista](https://comovaespana.es/indicador/espera-consultas-dias/) | Ministerio de Sanidad, Sistema de Información sobre Listas de Espera del SNS | semestral | 2022-12 | comunidad |
 | [Pacientes esperando al especialista](https://comovaespana.es/indicador/espera-consultas-tasa/) | Ministerio de Sanidad, Sistema de Información sobre Listas de Espera del SNS | semestral | 2022-12 | comunidad |
@@ -786,7 +800,7 @@ Hay más configuraciones listas para copiar (Windsurf, Gemini CLI, Codex, prueba
 ## Herramientas
 
 <!-- inicio:herramientas -->
-47 herramientas, todas de solo lectura y con título. El asistente elige cuál usar; no hace falta saber sus nombres.
+50 herramientas, todas de solo lectura y con título. El asistente elige cuál usar; no hace falta saber sus nombres.
 
 ### Indicadores y territorios
 
@@ -862,7 +876,7 @@ Hay más configuraciones listas para copiar (Windsurf, Gemini CLI, Codex, prueba
 | `titulares_de_prensa` | Cómo titulan los medios la misma noticia, con la orientación de cada medio según el CIS. Solo titulares y enlaces. |
 | `medios_de_comunicacion` | Los medios y la orientación que les atribuye el público según el estudio 3511 del CIS (de 1 a 10). |
 | `contratos_y_subvenciones` | Licitaciones, adjudicatarios, convocatorias de ayudas y mayores beneficiarios. |
-| `datos_a_fondo` | Los apartados propios de la web: piramide de poblacion, nacidos en el extranjero, ejecucion de la inversion, propiedad del alquiler, viviendas sin residentes, inquilinos por nacionalidad, espana en el mundo, previsiones del fmi, generacion electrica, inflacion por hogar, mapa de la inflacion, lo que se lleva el alquiler, coste de vida, embalses, precios de los alimentos, consumo de alimentos, zonas tensionadas, comercio exterior, telecomunicaciones. |
+| `datos_a_fondo` | Los apartados propios de la web: piramide de poblacion, nacidos en el extranjero, ejecucion de la inversion, propiedad del alquiler, viviendas sin residentes, inquilinos por nacionalidad, espana en el mundo, previsiones del fmi, generacion electrica, inflacion por hogar, mapa de la inflacion, lo que se lleva el alquiler, coste de vida, embalses, precios de los alimentos, consumo de alimentos, zonas tensionadas, comercio exterior, telecomunicaciones, presion y esfuerzo fiscal, clima. |
 | `calculadoras` | El sueldo neto de un bruto anual (IRPF y cotización de 2026), cuánto ha subido la vida, sueldo frente a precios, cuota de la hipoteca y años de sueldo para un piso. |
 | `calcular_tu_inflacion` | La inflación de un hogar con su propia cesta, por provincia o comunidad. |
 | `parametros_oficiales` | Salario mínimo, IPREM, IRAV, IRPH, interés legal, pensiones, IVA, butano y gas, con la norma y el enlace al BOE. |
@@ -883,7 +897,10 @@ Hay más configuraciones listas para copiar (Windsurf, Gemini CLI, Codex, prueba
 
 | Herramienta | Qué hace |
 |---|---|
+| `informe_de_lugar` | Informe de un municipio, provincia o comunidad |
+| `actividades_de_clase` | Actividades de clase con datos reales (para docentes) |
 | `previsiones_economicas` | Previsiones económicas de los organismos y si acertaron |
+| `donde_vivir` | ¿Dónde vivirías mejor? Ordenar lugares con tus prioridades |
 <!-- fin:herramientas -->
 
 Además trae cinco guiones (*prompts*): `como_va_espana`, `radiografia_de_un_lugar`, `comparar_presidentes`, `explicar_un_dato` y `que_dice_la_prensa`.
@@ -954,10 +971,10 @@ Full English version: **[README.en.md](README.en.md)**.
 **¿Cómo va España?** ("How is Spain doing?") is a free, remote, read-only MCP server with Spain's official statistics, always with their source and period.
 
 - **URL:** `https://comovaespana.es/mcp` (Streamable HTTP, no authentication, no API key)
-- **What's inside:** <!-- inicio:n_en -->550+<!-- fin:n_en --> indicators (unemployment, GDP, inflation, housing, debt, pensions, wages, energy...) with full history, for every municipality, province and region, compared with the EU; each Prime Minister's term; Government, Congress votes, election results, polls, CIS surveys, laws (BOE), the state budget, public contracts and grants, and press headlines kept in separate tools.
+- **What's inside:** <!-- inicio:n_en -->560+<!-- fin:n_en --> indicators (unemployment, GDP, inflation, housing, debt, pensions, wages, energy...) with full history, for every municipality, province and region, compared with the EU; each Prime Minister's term; Government, Congress votes, election results, polls, CIS surveys, laws (BOE), the state budget, public contracts and grants, and press headlines kept in separate tools.
 - **Sources:** INE, Eurostat, Bank of Spain, ECB, Social Security, SEPE, BOE, Congress, Ministry of the Interior, CIS, OECD, IMF and other public bodies. Updated daily.
 - **Every answer** carries `fuente` (official source), `enlace` (link to the page), `como_citar` (ready-made citation), the exact source series code and whether the figure is provisional.
-- **<!-- inicio:h_en -->47<!-- fin:h_en --> tools**, including `search` and `fetch` for ChatGPT research connectors, and charts rendered in-chat via MCP Apps.
+- **<!-- inicio:h_en -->50<!-- fin:h_en --> tools**, including `search` and `fetch` for ChatGPT research connectors, and charts rendered in-chat via MCP Apps.
 - **Source code:** the server's code is in [`codigo/`](codigo/LEEME.en.md) (MIT), mirrored automatically from the website's repository.
 - **Language:** responses are in Spanish; ask your assistant in any language and it will translate.
 

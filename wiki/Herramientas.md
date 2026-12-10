@@ -2,7 +2,7 @@
 
 > Esta página se rehace sola cada día preguntando al servidor (`scripts/actualizar_wiki.py`). Cada descripción es la misma que lee el asistente.
 
-El servidor tiene **47 herramientas**, todas de solo lectura: no cambian nada, no guardan nada y dan siempre lo mismo con los mismos datos. El asistente elige cuál usar; no hace falta saber sus nombres. Si quieres ver qué combinación de herramientas encaja con cada tipo de pregunta, mira [Recetas](Recetas.md).
+El servidor tiene **50 herramientas**, todas de solo lectura: no cambian nada, no guardan nada y dan siempre lo mismo con los mismos datos. El asistente elige cuál usar; no hace falta saber sus nombres. Si quieres ver qué combinación de herramientas encaja con cada tipo de pregunta, mira [Recetas](Recetas.md).
 
 ## Índice
 
@@ -15,7 +15,7 @@ El servidor tiene **47 herramientas**, todas de solo lectura: no cambian nada, n
 - **Leyes y Presupuestos:** [`buscar_leyes`](#buscar_leyes), [`consultar_ley`](#consultar_ley), [`iniciativas_legislativas`](#iniciativas_legislativas), [`presupuestos_del_estado`](#presupuestos_del_estado)
 - **Actualidad y dinero público:** [`titulares_de_prensa`](#titulares_de_prensa), [`medios_de_comunicacion`](#medios_de_comunicacion), [`contratos_y_subvenciones`](#contratos_y_subvenciones), [`datos_a_fondo`](#datos_a_fondo), [`calculadoras`](#calculadoras), [`calcular_tu_inflacion`](#calcular_tu_inflacion), [`parametros_oficiales`](#parametros_oficiales), [`historias`](#historias), [`estudios_consumo`](#estudios_consumo), [`fuentes_lgtbi`](#fuentes_lgtbi)
 - **Para entender y citar:** [`glosario`](#glosario), [`sobre_los_datos`](#sobre_los_datos), [`search`](#search), [`fetch`](#fetch)
-- **Otras:** [`previsiones_economicas`](#previsiones_economicas)
+- **Otras:** [`informe_de_lugar`](#informe_de_lugar), [`actividades_de_clase`](#actividades_de_clase), [`previsiones_economicas`](#previsiones_economicas), [`donde_vivir`](#donde_vivir)
 
 ## Indicadores y territorios
 
@@ -88,7 +88,7 @@ Ordena las comunidades autónomas, las provincias, los municipios o los 27 país
 | `nivel` | uno de: `comunidades`, `provincias`, `municipios`, `paises_ue` | sí | Qué se compara: comunidades autónomas, provincias, municipios (los de más de 20.000 habitantes, con el último dato) o países de la Unión Europea. |
 | `orden` | uno de: `mayor_a_menor`, `menor_a_mayor` | no | De mayor a menor por defecto. |
 | `limite` | número entero, de 1 a 60 | no | Cuántos territorios mostrar como máximo (todos por defecto; 20 en los municipios). Al poner un límite, la referencia nacional se da aparte. |
-| `dentro_de` | texto | no | Con `municipios`: solo los de esa provincia o comunidad autónoma, todos, también los pequeños. Para «¿qué pueblo de Teruel tiene menos habitantes?» o «municipio más rico de Galicia». |
+| `dentro_de` | texto | no | Con `municipios`: solo los de esa provincia o comunidad autónoma, todos, también los pequeños. Para «¿qué pueblo de Teruel tiene menos habitantes?» o «municipio más rico de Galicia». Con `provincias`: solo las de esa comunidad, para «¿qué provincia andaluza tiene más paro?». |
 
 ### `proximas_publicaciones`
 
@@ -106,7 +106,7 @@ Qué datos oficiales se publican en los próximos días y a qué hora: paro regi
 
 **Últimos datos publicados**
 
-Qué datos oficiales se han publicado en los últimos días y cómo han quedado los indicadores afectados; los grandes (paro, afiliación, IPC, EPA, PIB, vivienda…) traen en `noticia` el artículo de la web de ese día, con su titular y su enlace. Con `territorio`, los datos nuevos de ese municipio, provincia o comunidad (paro registrado, población, renta, alquiler, criminalidad...), cada uno con la cifra de ese lugar, su periodo y cuándo llegó: lo mismo que avisa el botón «Avísame de este lugar» de su ficha. Úsalo para «¿qué datos han salido esta semana?», «¿cuál es el último dato de inflación publicado?» o «¿qué datos nuevos hay de Palencia?».
+Qué datos oficiales se han publicado en los últimos días y cómo han quedado los indicadores afectados (si en las últimas 24 horas ha salido un informe de un organismo, como la OCDE o el Banco de España, va delante en `informe_de_ultima_hora`, como en la franja «Última hora» de la web); los grandes (paro, afiliación, IPC, EPA, PIB, vivienda…) traen en `noticia` el artículo de la web de ese día, con su titular y su enlace. Con `territorio`, los datos nuevos de ese municipio, provincia o comunidad (paro registrado, población, renta, alquiler, criminalidad...), cada uno con la cifra de ese lugar, su periodo y cuándo llegó: lo mismo que avisa el botón «Avísame de este lugar» de su ficha. Úsalo para «¿qué datos han salido esta semana?», «¿cuál es el último dato de inflación publicado?» o «¿qué datos nuevos hay de Palencia?».
 
 | Parámetro | Tipo | Obligatorio | Qué es |
 |---|---|---|---|
@@ -458,7 +458,7 @@ Los Presupuestos Generales del Estado partida a partida: el total, si están apr
 
 **Titulares: la misma noticia en cada medio**
 
-Herramienta aparte, solo de prensa: los datos oficiales nunca llevan titulares mezclados. Los titulares de las últimas horas de 49 medios españoles, agrupados por noticia: cómo titula cada medio el mismo asunto, con el enlace a cada uno y la orientación del medio según el CIS (de 1, izquierda, a 10, derecha). Solo titulares y enlaces, sin resúmenes. Cuando hay una relación concreta añade contexto_estadistico con fuente, periodo y enlace al indicador nacional; no verifica los titulares. Sin argumentos, las noticias que cuentan más medios a la vez. Úsalo para «¿de qué habla hoy la prensa?», «¿cómo titulan los medios lo de X?» o «titulares de El País».
+Herramienta aparte, solo de prensa: los datos oficiales nunca llevan titulares mezclados. Los titulares de las últimas horas de 49 medios españoles, agrupados por noticia: cómo titula cada medio el mismo asunto, con el enlace a cada uno y la orientación del medio según el CIS (de 1, izquierda, a 10, derecha). Solo titulares y enlaces, sin resúmenes. Cuando hay una relación concreta añade contexto_estadistico con fuente, periodo y enlace al indicador nacional; no verifica los titulares. Cada noticia lleva `por_lados`: cuántos de sus medios están a la izquierda (menos de 4,6), en el centro y a la derecha (más de 6,4). Sin argumentos, las noticias que cuentan más medios a la vez y los `puntos_ciegos`: noticias que no cuenta ningún medio de un lado. Úsalo para «¿de qué habla hoy la prensa?», «¿cómo titulan los medios lo de X?», «titulares de El País» o «¿qué noticias no cuenta la izquierda?».
 
 | Parámetro | Tipo | Obligatorio | Qué es |
 |---|---|---|---|
@@ -467,6 +467,7 @@ Herramienta aparte, solo de prensa: los datos oficiales nunca llevan titulares m
 | `medio` | texto | no | Los últimos titulares de un medio: «El País», «ABC», «elDiario.es», «RTVE»... |
 | `limite` | número entero, de 1 a 25 | no | Cuántos resultados como mucho (6 por defecto). |
 | `titulares_por_noticia` | número entero, de 1 a 30 | no | Cuántos titulares de cada noticia como mucho, repartidos por orientación (8 por defecto). |
+| `lados` | uno de: `dos_lados`, `un_lado` | no | `dos_lados`: solo las noticias que cuentan medios de la izquierda y de la derecha; `un_lado`: las que, con tres medios con nota o más, no cuenta ningún medio de uno de los dos. |
 
 ### `medios_de_comunicacion`
 
@@ -494,13 +495,13 @@ A quién contrata y a quién subvenciona el sector público: todo lo adjudicado 
 
 ### `datos_a_fondo`
 
-**Apartados a fondo: población, inversión, alquiler, zonas tensionadas, electricidad, inflación, coste de vida real, embalses, precios y consumo de los alimentos, comercio exterior, compañías de teléfono e internet, España en el mundo y previsiones**
+**Apartados a fondo: población, inversión, alquiler, zonas tensionadas, electricidad, inflación, coste de vida real, embalses, precios y consumo de los alimentos, comercio exterior, compañías de teléfono e internet, presión y esfuerzo fiscal, clima, España en el mundo y previsiones**
 
-Apartados que no son una serie simple y que la web trata a fondo; se elige con `tema`: `piramide_de_poblacion` (por edad y sexo), `nacidos_en_el_extranjero` (por país de nacimiento), `ejecucion_de_la_inversion` (cuánto de lo que presupuesta el Estado se llega a ejecutar), `propiedad_del_alquiler` (de quién son las viviendas alquiladas: particulares, empresas y fondos, según las estimaciones públicas), `viviendas_sin_residentes` (y vacías, por provincia; Censo 2021), `inquilinos_por_nacionalidad`, `espana_en_el_mundo` (España entre 46 países de la OCDE y el G20), `previsiones_del_fmi` (a cinco años: son previsiones, no datos), `generacion_electrica` (por tecnología, en España y en cada comunidad; Red Eléctrica), `inflacion_por_hogar` (según renta, edad, composición y vivienda; cálculo propio), `mapa_de_la_inflacion` (el IPC de cada provincia y comunidad), `lo_que_se_lleva_el_alquiler` (qué parte de la renta se va en pagarlo; cálculo propio), `coste_de_vida` (según se alquile, se pague hipoteca o se tenga la casa pagada, por provincia; cálculo propio), `embalses` (los 375, uno a uno, por provincia y cuenca), `precios_de_los_alimentos` (lo que cobra quien produce y el precio mayorista), `consumo_de_alimentos` (lo que compran los hogares, por producto y comunidad), `zonas_tensionadas` (qué municipios o barrios lo son, Ley de Vivienda), `comercio_exterior` (a qué países y qué productos vende y compra España, cada comunidad y cada provincia; Agencia Tributaria) y `telecomunicaciones` (cuota de cada compañía y portabilidad; CNMC, licencia CC BY-SA 4.0). Úsalo para «¿cómo está el embalse de Almendra?», «¿a qué países exporta Huelva?», «¿cuánto cobra el agricultor por la naranja?», «¿cuánto aceite de oliva se compra por persona?» o «¿qué compañía tiene más clientes de móvil?».
+Apartados que no son una serie simple y que la web trata a fondo; se elige con `tema`: `piramide_de_poblacion` (por edad y sexo), `nacidos_en_el_extranjero` (por país de nacimiento), `ejecucion_de_la_inversion` (cuánto de lo que presupuesta el Estado se llega a ejecutar), `propiedad_del_alquiler` (de quién son las viviendas alquiladas: particulares, empresas y fondos, según las estimaciones públicas), `viviendas_sin_residentes` (y vacías, por provincia; Censo 2021), `inquilinos_por_nacionalidad`, `espana_en_el_mundo` (España entre 46 países de la OCDE y el G20), `previsiones_del_fmi` (a cinco años: son previsiones, no datos), `generacion_electrica` (por tecnología, en España y en cada comunidad; Red Eléctrica), `inflacion_por_hogar` (según renta, edad, composición y vivienda; cálculo propio), `mapa_de_la_inflacion` (el IPC de cada provincia y comunidad), `lo_que_se_lleva_el_alquiler` (qué parte de la renta se va en pagarlo; cálculo propio), `coste_de_vida` (según se alquile, se pague hipoteca o se tenga la casa pagada, por provincia; cálculo propio), `embalses` (los 375, uno a uno, por provincia y cuenca), `precios_de_los_alimentos` (lo que cobra quien produce y el precio mayorista), `consumo_de_alimentos` (lo que compran los hogares, por producto y comunidad), `zonas_tensionadas` (qué municipios o barrios lo son, Ley de Vivienda), `comercio_exterior` (a qué países y qué productos vende y compra España, cada comunidad y cada provincia; Agencia Tributaria) `telecomunicaciones` (cuota de cada compañía y portabilidad; CNMC, licencia CC BY-SA 4.0) y `presion_y_esfuerzo_fiscal` (impuestos frente a la UE y la OCDE, de qué impuestos salen y el esfuerzo fiscal, cálculo propio). También `clima` (horas de sol, lluvia y temperaturas normales de cada provincia; AEMET). Úsalo para «¿cómo está el embalse de Almendra?», «¿a qué países exporta Huelva?», «¿cuánto cobra el agricultor por la naranja?», «¿cuánto aceite de oliva se compra por persona?» o «¿qué compañía tiene más clientes de móvil?» «¿se pagan muchos impuestos en España?», «¿cuántas horas de sol tiene Almería?» o «¿dónde llueve más?».
 
 | Parámetro | Tipo | Obligatorio | Qué es |
 |---|---|---|---|
-| `tema` | uno de: `piramide_de_poblacion`, `nacidos_en_el_extranjero`, `ejecucion_de_la_inversion`, `propiedad_del_alquiler`, `viviendas_sin_residentes`, `inquilinos_por_nacionalidad`, `espana_en_el_mundo`, `previsiones_del_fmi`, `generacion_electrica`, `inflacion_por_hogar`, `mapa_de_la_inflacion`, `lo_que_se_lleva_el_alquiler`, `coste_de_vida`, `embalses`, `precios_de_los_alimentos`, `consumo_de_alimentos`, `zonas_tensionadas`, `comercio_exterior`, `telecomunicaciones` | sí | Qué apartado. |
+| `tema` | uno de: `piramide_de_poblacion`, `nacidos_en_el_extranjero`, `ejecucion_de_la_inversion`, `propiedad_del_alquiler`, `viviendas_sin_residentes`, `inquilinos_por_nacionalidad`, `espana_en_el_mundo`, `previsiones_del_fmi`, `generacion_electrica`, `inflacion_por_hogar`, `mapa_de_la_inflacion`, `lo_que_se_lleva_el_alquiler`, `coste_de_vida`, `embalses`, `precios_de_los_alimentos`, `consumo_de_alimentos`, `zonas_tensionadas`, `comercio_exterior`, `telecomunicaciones`, `presion_y_esfuerzo_fiscal`, `clima` | sí | Qué apartado. |
 | `consulta` | texto | no | Acota dentro del apartado, según el tema: un lugar (comunidad, provincia o municipio: «Aragón», «Huelva», «Gijón»), un producto («aceite de oliva»), un embalse o una cuenca («Almendra»), un indicador («salario medio»), un grupo del IPC («alimentos») o un tipo de hogar («alquiler»). Sin ella, el resumen del apartado, que dice en `como_seguir` qué admite. |
 | `limite` | número entero, de 1 a 60 | no | Cuántas filas como mucho en los apartados con lista (años o provincias). |
 
@@ -626,11 +627,11 @@ Explica en llano los términos que aparecen en los datos: variación interanual,
 
 **Sobre los datos: método, licencia y erratas**
 
-De dónde salen los datos de ¿Cómo va España? y cómo usarlos: las reglas de la web, la licencia (CC BY 4.0), cómo citar, los organismos de origen, la fe de erratas, las revisiones que hacen las fuentes oficiales de datos ya publicados y cuándo terminó la última descarga completa de los datos (`control_de_calidad.recogida`). Úsalo cuando haga falta explicar la fiabilidad, el origen o la licencia de un dato, si los datos están al día, cuánto cuesta la web y cómo se paga, o cómo escribir a la web (correo de contacto para prensa, propuestas y colaboradores, y qué perfiles se buscan). Trae también el material para docentes (`material_docente`: tres actividades de clase con datos) y la versión en inglés de la web (`en_ingles`).
+De dónde salen los datos de ¿Cómo va España? y cómo usarlos: las reglas de la web, la licencia (CC BY 4.0), cómo citar, los organismos de origen, la fe de erratas, el registro de cambios de la web (`ver: "cambios"`: qué se ha añadido y cuándo), las revisiones que hacen las fuentes oficiales de datos ya publicados y cuándo terminó la última descarga completa de los datos (`control_de_calidad.recogida`). Úsalo cuando haga falta explicar la fiabilidad, el origen o la licencia de un dato, si los datos están al día, cuánto cuesta la web, cómo se paga y sus cuentas de cada mes (lo que entra y lo que cuesta, `financiacion.cuentas_por_mes`), o cómo escribir a la web (correo de contacto para prensa, propuestas y colaboradores, y qué perfiles se buscan). Trae también la lista de actividades para docentes (`material_docente`; el detalle, con `actividades_de_clase`) y la versión en inglés de la web (`en_ingles`).
 
 | Parámetro | Tipo | Obligatorio | Qué es |
 |---|---|---|---|
-| `ver` | uno de: `general`, `fuentes`, `erratas`, `revisiones` | no | `general` (por defecto), `fuentes` (organismos), `erratas` (correcciones de la web) o `revisiones` (cambios de las fuentes). |
+| `ver` | uno de: `general`, `fuentes`, `erratas`, `revisiones`, `cambios` | no | `general` (por defecto), `fuentes` (organismos), `erratas` (correcciones de la web), `revisiones` (cambios de las fuentes) o `cambios` (lo que se ha ido añadiendo a la web, con su fecha). |
 | `limite` | número entero, de 1 a 50 | no | Cuántos resultados como mucho (20 por defecto). |
 
 ### `search`
@@ -655,6 +656,31 @@ Devuelve el documento completo de un resultado de `search`: los datos, su fuente
 
 ## Otras
 
+### `informe_de_lugar`
+
+**Informe de un municipio, provincia o comunidad**
+
+El informe «Cómo va <lugar> en <año>»: doce cifras clave de un municipio, provincia o comunidad (población, paro, afiliados, renta, alquiler según el Índice Inmobiliario Fotocasa, vivienda, criminalidad, edad, cuentas del ayuntamiento…), cada una con su periodo, su cambio en un año y el dato de España; en los municipios, las cuentas del ayuntamiento frente a la mediana de los de su tamaño; en provincias y comunidades, notas listas para la prensa local. Para un dato suelto o la serie, `consultar_territorio`.
+
+| Parámetro | Tipo | Obligatorio | Qué es |
+|---|---|---|---|
+| `lugar` | texto | sí | Nombre del lugar: «Palencia», «provincia de Palencia», «Castilla y León». Si hay varios municipios con el mismo nombre, añade la provincia: «Villanueva, Córdoba». |
+| `tipo` | uno de: `municipio`, `provincia`, `comunidad` | no | Si el nombre es a la vez municipio y provincia (Palencia, Soria…), cuál quieres. Sin él, el municipio. |
+
+### `actividades_de_clase`
+
+**Actividades de clase con datos reales (para docentes)**
+
+Las actividades de clase de la página para docentes, para ESO, Bachillerato y FP (Matemáticas, Geografía e Historia, Economía, Economía y Emprendimiento, Educación en Valores Cívicos y Éticos, Digitalización, Ciencias Aplicadas e Itinerario personal para la empleabilidad): cada una con el saber básico del currículo (LOMLOE, con su real decreto en el BOE), el objetivo, los pasos con sus minutos, las preguntas con una respuesta modelo, la solución con las cifras oficiales de hoy y su periodo, los errores habituales, una variante más fácil y otra más difícil y la rúbrica. Sin `actividad` da la lista, que se filtra por `curso`, `materia` o palabras. Úsalo para «una actividad de estadística para 2.º de ESO», «¿cómo explico la inflación en Bachillerato con datos?», «una práctica de correlación con datos reales», «leer una nómina en FP» o «material para Geografía sobre despoblación». Con `guia`, las guías «Cómo leer…» (una gráfica de líneas, un mapa de colores, un porcentaje y un punto porcentual, una tasa interanual, un dato en % del PIB, una encuesta y su margen de error, un índice base 100 y por qué el periodo va junto a la cifra), para «¿cómo explico la diferencia entre punto y porcentaje?».
+
+| Parámetro | Tipo | Obligatorio | Qué es |
+|---|---|---|---|
+| `actividad` | texto | no | Una actividad: su identificador (campo `actividad` de la lista), su número o su título. |
+| `guia` | texto | no | Una guía «Cómo leer…»: su identificador (campo `guia` de la lista, por ejemplo «porcentaje-y-punto» o «indice-base-100») o su título. |
+| `curso` | uno de: `eso12`, `eso34`, `bach`, `fp` | no | Solo las de un curso: `eso12` (1.º y 2.º de ESO), `eso34` (3.º y 4.º de ESO), `bach` (Bachillerato) o `fp`. |
+| `materia` | texto | no | Solo las de una materia, por ejemplo «Matemáticas», «Geografía» o «Economía». |
+| `buscar` | texto | no | Palabras del tema, por ejemplo «media», «paro» o «despoblación». |
+
 ### `previsiones_economicas`
 
 **Previsiones económicas de los organismos y si acertaron**
@@ -666,6 +692,31 @@ Lo que prevén el FMI, la Comisión Europea, la OCDE y el Banco de España para 
 | `variable` | uno de: `pib`, `inflacion`, `paro`, `saldo`, `deuda` | no | Solo una: `pib`, `inflacion`, `paro`, `saldo` (déficit) o `deuda`. |
 | `organismo` | uno de: `fmi`, `comision`, `ocde`, `bde` | no | Solo uno: `fmi`, `comision`, `ocde` o `bde` (Banco de España). |
 | `anio` | número entero, de 2000 a 2035 | no | Un año: lo que previó cada edición para ese año y, si ya se conoce, el dato real y la diferencia. |
+
+### `donde_vivir`
+
+**¿Dónde vivirías mejor? Ordenar lugares con tus prioridades**
+
+Lo mismo que la herramienta «¿Dónde vivirías mejor?» de la web: ordena las 52 provincias o los municipios de 20.000 habitantes o más con los pesos que se le dan (0 a 4) a alquiler (según el Índice Inmobiliario Fotocasa), precio de compra, paro, renta, sueldo, delitos, espera para operarse, fibra, aire, horas de sol, inviernos suaves y veranos frescos. Solo entran en el orden los lugares con dato de todo lo pesado (los demás se dicen aparte; un municipio no toma el dato de su provincia, así que sueldo y espera solo valen entre provincias). Cada lugar trae su encaje (0 a 100) y el porqué: el valor, el periodo, la fuente y el puesto en cada cosa. Sin pesos no hay clasificación (la web no la hace por su cuenta): da la lista de cosas. Úsalo para «¿dónde me conviene vivir si quiero alquiler barato y sol?» o «¿qué tal queda Valladolid si me importa la sanidad?». Presenta el resultado como el orden según lo pedido, nunca como «el mejor sitio para vivir».
+
+| Parámetro | Tipo | Obligatorio | Qué es |
+|---|---|---|---|
+| `nivel` | uno de: `provincias`, `municipios` | no | `provincias` (por defecto) o `municipios` (los de 20.000 habitantes o más). |
+| `alquiler` | número entero, de 0 a 4 | no | Peso de «alquiler más barato (anunciado, según el Índice Inmobiliario Fotocasa)», de 0 (nada) a 4 (lo que más). |
+| `comprar` | número entero, de 0 a 4 | no | Peso de «vivienda más barata para comprar (valor tasado)», de 0 (nada) a 4 (lo que más). |
+| `paro` | número entero, de 0 a 4 | no | Peso de «menos paro», de 0 (nada) a 4 (lo que más). |
+| `renta` | número entero, de 0 a 4 | no | Peso de «más renta por persona», de 0 (nada) a 4 (lo que más). |
+| `sueldo` | número entero, de 0 a 4 | no | Peso de «sueldos más altos (de la comunidad; solo entre provincias)», de 0 (nada) a 4 (lo que más). |
+| `seguridad` | número entero, de 0 a 4 | no | Peso de «menos delitos», de 0 (nada) a 4 (lo que más). |
+| `sanidad` | número entero, de 0 a 4 | no | Peso de «menos espera para operarse (de la comunidad; solo entre provincias)», de 0 (nada) a 4 (lo que más). |
+| `internet` | número entero, de 0 a 4 | no | Peso de «más fibra de 1 Gbps», de 0 (nada) a 4 (lo que más). |
+| `aire` | número entero, de 0 a 4 | no | Peso de «aire más limpio (PM2,5)», de 0 (nada) a 4 (lo que más). |
+| `sol` | número entero, de 0 a 4 | no | Peso de «más horas de sol», de 0 (nada) a 4 (lo que más). |
+| `invierno` | número entero, de 0 a 4 | no | Peso de «inviernos más suaves», de 0 (nada) a 4 (lo que más). |
+| `verano` | número entero, de 0 a 4 | no | Peso de «veranos más frescos», de 0 (nada) a 4 (lo que más). |
+| `comunidad` | texto | no | Solo los lugares de una comunidad autónoma («Andalucía», «Galicia»). |
+| `lugar` | texto | no | Un lugar del que se quiere el puesto y el porqué con esos pesos («Valladolid», «Getafe»). |
+| `limite` | número entero, de 1 a 30 | no | Cuántos lugares como mucho en `primeros` (10 por defecto). |
 
 ## Guiones (*prompts*)
 
