@@ -1113,6 +1113,13 @@ await caso('presupuestos_del_estado', { ano: 2023, partida: 'unicornios' }, 'avi
 await caso('titulares_de_prensa', {});
 await caso('titulares_de_prensa', {consulta:'inflación'}, 'ok', o => {for(const n of o.noticias??[])for(const d of n.contexto_estadistico??[]){assert.ok(d.fuente&&d.periodo&&d.enlace.startsWith('https://comovaespana.es/indicador/'));assert.ok(Number.isFinite(d.valor));}});
 await caso('titulares_de_prensa', { limite: 3, titulares_por_noticia: 20 });
+await caso('titulares_de_prensa', {}, 'ok', (o) => {
+  assert.ok(o.puntos_ciegos && Array.isArray(o.puntos_ciegos.sin_medios_de_la_izquierda) && o.puntos_ciegos.que_son, 'puntos_ciegos');
+  assert.ok(/Izquierda: menos de 4,6/.test(o.lados_de_la_escala));
+  for (const n of o.noticias) assert.ok(n.por_lados && Number.isInteger(n.por_lados.izquierda), 'por_lados');
+});
+await caso('titulares_de_prensa', { lados: 'dos_lados', limite: 10 }, 'ok', (o) => { for (const n of o.noticias) assert.ok(n.por_lados.izquierda > 0 && n.por_lados.derecha > 0); });
+await caso('titulares_de_prensa', { lados: 'un_lado', limite: 10 }, 'ok', (o) => { for (const n of o.noticias) assert.ok(n.por_lados.izquierda === 0 || n.por_lados.derecha === 0); });
 for (const q of ['gobierno', 'vivienda', 'elecciones', 'Sánchez', 'huelga']) await caso('titulares_de_prensa', { consulta: q });
 await caso('titulares_de_prensa', { medio: 'El País', limite: 5 });
 await caso('titulares_de_prensa', { medio: 'ABC', consulta: 'gobierno' });

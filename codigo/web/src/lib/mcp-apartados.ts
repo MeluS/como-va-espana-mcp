@@ -19,6 +19,7 @@ import { loadMapa, loadCestas, gastoPorGrupo } from './inflacion';
 import { loadCalendario } from './calendario';
 import { datosCalculadoras } from './calculadoras';
 import { historias, CIUDAD_MIN } from './historias';
+import { CORTE_IZQUIERDA, CORTE_DERECHA, mediosPorLado, ladosDeHistoria, cobertura, puntosCiegos, PUNTOS_CIEGOS } from './news-lados';
 import { awardText, isEntity } from './contratos';
 import { topicList } from './leyes';
 import { authorShort } from './tramitacion';
@@ -392,16 +393,24 @@ function noticias() {
       orientacion_poblacion: typeof o.population_score === 'number' ? o.population_score : null, fuente: o.leaning_source ?? null,
     })),
     historias: stories.map((s) => [s.id, s.title, s.topic, s.outlets, s.first_seen, s.last_seen, [...new Set<number>(s.items.map((it: any) => ids.indexOf(it.outlet)))].filter((k) => k >= 0)]),
+    // Lo mismo que el lateral «Puntos ciegos» de /noticias/ (src/lib/news-lados.ts).
+    lados: { cortes: [CORTE_IZQUIERDA, CORTE_DERECHA], medios_por_lado: mediosPorLado(m.outlets ?? []) },
+    puntos_ciegos: (() => {
+      const pc = puntosCiegos(h?.stories ?? [], loadTitulares()?.items ?? [], m.outlets ?? []);
+      const fila = (p: any) => ({ id: p.id, noticia: p.title, tema: p.topic, ultima_vez: p.last_seen, medios: p.medios, por_lados: p.lados });
+      return { explicacion: PUNTOS_CIEGOS.explicacion, sin_medios_de_la_izquierda: pc.izquierda.slice(0, 10).map(fila), sin_medios_de_la_derecha: pc.derecha.slice(0, 10).map(fila) };
+    })(),
   };
 }
 
 function historiasLineas() {
   const ids: string[] = (loadMedios()?.outlets ?? []).map((o: any) => o.id);
   const enPagina = new Set(storiesOnPage().map((s: any) => s.id));
+  const byId = new Map<string, any>((loadMedios()?.outlets ?? []).map((o: any) => [o.id, o]));
   return lineas((loadHistorias()?.stories ?? []).map((s: any) => ({
-    meta: [s.id, s.topic, s.outlets],
+    meta: [s.id, s.topic, s.outlets, cobertura(ladosDeHistoria(s, byId))],
     busca: `${s.title} ${s.items.map((it: any) => it.title).join(' ')}`,
-    reg: [s.id, s.title, s.topic, s.first_seen, s.last_seen, s.items.map((it: any) => [ids.indexOf(it.outlet), it.title, it.url, it.published_at, (it.also_in ?? []).map((o: string) => ids.indexOf(o)).filter((k: number) => k >= 0)]), enPagina.has(s.id) ? 1 : 0, newsContext(s.items.map((it:any)=>it.title))],
+    reg: [s.id, s.title, s.topic, s.first_seen, s.last_seen, s.items.map((it: any) => [ids.indexOf(it.outlet), it.title, it.url, it.published_at, (it.also_in ?? []).map((o: string) => ids.indexOf(o)).filter((k: number) => k >= 0)]), enPagina.has(s.id) ? 1 : 0, newsContext(s.items.map((it:any)=>it.title)), ladosDeHistoria(s, byId)],
   })));
 }
 

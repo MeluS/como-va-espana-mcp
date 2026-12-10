@@ -167,10 +167,12 @@ async function titulares(ctx, args) {
 
   const H = await leerLineas(ctx, '/mcp-datos/historias.txt', 'las noticias');
   const tema = args.tema ?? null;
+  const lado = { dos_lados: 'dos', un_lado: 'uno' }[args.lados] ?? null;
+  const metaDe = (l) => l.slice(0, l.indexOf('\t')).split('|');
   let lineas;
   let exacto = true;
   if (args.consulta) {
-    const r = buscarLineas(H, { palabras: terminos(args.consulta), filtro: (meta) => !tema || meta[1] === tema });
+    const r = buscarLineas(H, { palabras: terminos(args.consulta), filtro: (meta) => (!tema || meta[1] === tema) && (!lado || meta[3] === lado) });
     // Primero las noticias que llevan las palabras en su titular; dentro de cada grupo, las que cuentan más medios.
     const ws = terminos(args.consulta);
     const medios = (l) => Number(l.slice(0, l.indexOf('\t')).split('|')[2]);
@@ -180,7 +182,7 @@ async function titulares(ctx, args) {
     exacto = r.exacto;
   } else {
     H.porId ??= new Map(H.map((l) => [l.slice(0, l.indexOf('|')), l]));
-    lineas = N.historias.filter((h) => !tema || h[2] === tema).map((h) => H.porId.get(h[0])).filter(Boolean);
+    lineas = N.historias.filter((h) => !tema || h[2] === tema).map((h) => H.porId.get(h[0])).filter((l) => l && (!lado || metaDe(l)[3] === lado));
   }
   const historia = (l) => {
     const v = registroDe(l);
@@ -190,6 +192,7 @@ async function titulares(ctx, args) {
     const medios = new Set(v[5].flatMap((it) => [it[0], ...(it[4] ?? [])])).size;
     return sinVacios({
       noticia: v[1], tema: TEMAS[v[2]] ?? v[2], medios_que_la_cuentan: medios, titulares_distintos: v[5].length, primera_vez: fechaHora(v[3]),
+      por_lados: v[8] ? { izquierda: v[8].izquierda, centro: v[8].centro, derecha: v[8].derecha, sin_nota_del_cis: v[8].sin_dato } : null,
       titulares: elegidos.map((it) => sinVacios({ medio: N.medios[it[0]]?.nombre ?? '', orientacion: nota(it[0]), titular: it[1], url: it[2], hora: fechaHora(it[3]), mismo_titular_en: (it[4] ?? []).map((k) => N.medios[k]?.nombre).filter(Boolean) })),
       contexto_estadistico: v[7]?.map(d => ({...d, enlace: `${SITE}${d.enlace}`})),
       mas_titulares: v[5].length > elegidos.length ? v[5].length - elegidos.length : null,
@@ -199,6 +202,7 @@ async function titulares(ctx, args) {
   const out = {
     ...(args.consulta ? { consulta: args.consulta } : { se_muestran: 'Noticias ordenadas por número de titulares distintos, de mayor a menor.' }),
     ...(tema ? { tema: TEMAS[tema] } : {}),
+    ...(args.lados ? { lados: args.lados === 'dos_lados' ? 'Solo las que cuentan medios de la izquierda y de la derecha.' : 'Solo las que no cuenta ningún medio de la izquierda o de la derecha.' } : {}),
     noticias_encontradas: lineas.length,
     criterio_de_agrupacion: 'Los grupos y su tema se estiman automáticamente a partir de los titulares. El recuento incluye los medios agrupados y las cabeceras que reproducen el mismo titular.',
     noticias: lineas.slice(0, max).map(historia),
@@ -216,8 +220,14 @@ async function titulares(ctx, args) {
     if (!lineas.length && !lista.length) out.nota = 'Ningún titular de las últimas horas coincide. Los titulares cubren poco más de un día: prueba con otras palabras.';
     else if (!exacto) out.nota = 'Ninguna noticia tiene todas las palabras de la consulta: estas son las más parecidas.';
   }
+  if (!args.consulta && N.puntos_ciegos) {
+    const pc = N.puntos_ciegos;
+    const fila = (p) => sinVacios({ noticia: p.noticia, tema: TEMAS[p.tema] ?? p.tema, medios: p.medios, por_lados: p.por_lados && { izquierda: p.por_lados.izquierda, centro: p.por_lados.centro, derecha: p.por_lados.derecha } , enlace: `${enlace}#n-${p.id}` });
+    out.puntos_ciegos = { que_son: pc.explicacion, sin_medios_de_la_izquierda: pc.sin_medios_de_la_izquierda.slice(0, 5).map(fila), sin_medios_de_la_derecha: pc.sin_medios_de_la_derecha.slice(0, 5).map(fila) };
+  }
+  if (N.lados) out.lados_de_la_escala = `Izquierda: menos de ${String(N.lados.cortes[0]).replace('.', ',')}; centro: de ${String(N.lados.cortes[0]).replace('.', ',')} a ${String(N.lados.cortes[1]).replace('.', ',')}; derecha: más de ${String(N.lados.cortes[1]).replace('.', ',')}. La web sigue ${N.lados.medios_por_lado.izquierda} medios a la izquierda, ${N.lados.medios_por_lado.centro} en el centro y ${N.lados.medios_por_lado.derecha} a la derecha (${N.lados.medios_por_lado.sin_dato} sin nota del CIS).`;
   if (lineas.length > max) out.nota_limite = `Hay ${lineas.length} noticias: se muestran ${max}. Sube \`limite\` para ver más.`;
-  out.como_seguir = 'Pasa `consulta` para buscar un asunto, `tema` para una sección o `medio` para los titulares de un medio. `medios_de_comunicacion` lista los medios con su orientación.';
+  out.como_seguir = 'Pasa `consulta` para buscar un asunto, `tema` para una sección, `lados` para las que cuentan los dos lados o solo uno, o `medio` para los titulares de un medio. `medios_de_comunicacion` lista los medios con su orientación.';
   return { ...out, ...pie };
 }
 
@@ -1584,13 +1594,14 @@ export const ACTUALIDAD = [
   {
     nombre: 'titulares_de_prensa',
     titulo: 'Titulares: la misma noticia en cada medio',
-    descripcion: 'Herramienta aparte, solo de prensa: los datos oficiales nunca llevan titulares mezclados. Los titulares de las últimas horas de 49 medios españoles, agrupados por noticia: cómo titula cada medio el mismo asunto, con el enlace a cada uno y la orientación del medio según el CIS (de 1, izquierda, a 10, derecha). Solo titulares y enlaces, sin resúmenes. Cuando hay una relación concreta añade contexto_estadistico con fuente, periodo y enlace al indicador nacional; no verifica los titulares. Sin argumentos, las noticias que cuentan más medios a la vez. Úsalo para «¿de qué habla hoy la prensa?», «¿cómo titulan los medios lo de X?» o «titulares de El País».',
+    descripcion: 'Herramienta aparte, solo de prensa: los datos oficiales nunca llevan titulares mezclados. Los titulares de las últimas horas de 49 medios españoles, agrupados por noticia: cómo titula cada medio el mismo asunto, con el enlace a cada uno y la orientación del medio según el CIS (de 1, izquierda, a 10, derecha). Solo titulares y enlaces, sin resúmenes. Cuando hay una relación concreta añade contexto_estadistico con fuente, periodo y enlace al indicador nacional; no verifica los titulares. Cada noticia lleva `por_lados`: cuántos de sus medios están a la izquierda (menos de 4,6), en el centro y a la derecha (más de 6,4). Sin argumentos, las noticias que cuentan más medios a la vez y los `puntos_ciegos`: noticias que no cuenta ningún medio de un lado. Úsalo para «¿de qué habla hoy la prensa?», «¿cómo titulan los medios lo de X?», «titulares de El País» o «¿qué noticias no cuenta la izquierda?».',
     entrada: z.object({
       consulta: texto().optional().describe('Un asunto para buscar en los titulares: «vivienda», «presupuestos», un nombre propio.'),
       tema: z.enum(['actualidad', 'politica', 'economia', 'internacional', 'sociedad', 'justicia']).optional().describe('Solo las noticias de un tema.'),
       medio: texto(60).optional().describe('Los últimos titulares de un medio: «El País», «ABC», «elDiario.es», «RTVE»...'),
       limite: limite(25, 6),
       titulares_por_noticia: z.coerce.number().int().min(1).max(30).optional().describe('Cuántos titulares de cada noticia como mucho, repartidos por orientación (8 por defecto).'),
+      lados: z.enum(['dos_lados', 'un_lado']).optional().describe('`dos_lados`: solo las noticias que cuentan medios de la izquierda y de la derecha; `un_lado`: las que, con tres medios con nota o más, no cuenta ningún medio de uno de los dos.'),
     }),
     hacer: titulares,
   },
