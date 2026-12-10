@@ -1413,6 +1413,17 @@ async function cuentasPorMes(ctx) {
 async function sobre(ctx, args) {
   const ix = await cargarIndice(ctx);
   const ver = args.ver ?? 'general';
+  if (ver === 'cambios') {
+    const C = await leer(ctx, '/mcp-datos/cambios-web.json', 'el registro de cambios');
+    const enlace = `${SITE}/cambios/`;
+    const lista = C.cambios.slice(0, args.limite ?? 20);
+    return {
+      que_es: 'Lo que se ha ido añadiendo a la web (secciones, datos nuevos, herramientas, el MCP y el chat), del más reciente al más antiguo, con el día en que se publicó. Las correcciones van en `ver: "erratas"`.',
+      total: C.cambios.length, desde: C.cambios.at(-1)?.fecha ?? null,
+      cambios: lista.map((c) => sinVacios({ fecha: c.fecha, tipo: c.tipo_texto, titulo: c.titulo, texto: c.texto, enlace: c.enlace ? (c.enlace.startsWith('/') ? `${SITE}${c.enlace}` : c.enlace) : null })),
+      rss: `${enlace}rss.xml`, enlace, como_citar: `Registro de cambios de ${SITE_NAME} (${enlace}).`,
+    };
+  }
   if (ver === 'erratas' || ver === 'revisiones') {
     const E = await leer(ctx, '/mcp-datos/erratas.json', 'la fe de erratas');
     const enlace = `${SITE}/erratas/`;
@@ -1848,9 +1859,9 @@ export const ACTUALIDAD = [
   {
     nombre: 'sobre_los_datos',
     titulo: 'Sobre los datos: método, licencia y erratas',
-    descripcion: 'De dónde salen los datos de ¿Cómo va España? y cómo usarlos: las reglas de la web, la licencia (CC BY 4.0), cómo citar, los organismos de origen, la fe de erratas, las revisiones que hacen las fuentes oficiales de datos ya publicados y cuándo terminó la última descarga completa de los datos (`control_de_calidad.recogida`). Úsalo cuando haga falta explicar la fiabilidad, el origen o la licencia de un dato, si los datos están al día, cuánto cuesta la web, cómo se paga y sus cuentas de cada mes (lo que entra y lo que cuesta, `financiacion.cuentas_por_mes`), o cómo escribir a la web (correo de contacto para prensa, propuestas y colaboradores, y qué perfiles se buscan). Trae también la lista de actividades para docentes (`material_docente`; el detalle, con `actividades_de_clase`) y la versión en inglés de la web (`en_ingles`).',
+    descripcion: 'De dónde salen los datos de ¿Cómo va España? y cómo usarlos: las reglas de la web, la licencia (CC BY 4.0), cómo citar, los organismos de origen, la fe de erratas, el registro de cambios de la web (`ver: "cambios"`: qué se ha añadido y cuándo), las revisiones que hacen las fuentes oficiales de datos ya publicados y cuándo terminó la última descarga completa de los datos (`control_de_calidad.recogida`). Úsalo cuando haga falta explicar la fiabilidad, el origen o la licencia de un dato, si los datos están al día, cuánto cuesta la web, cómo se paga y sus cuentas de cada mes (lo que entra y lo que cuesta, `financiacion.cuentas_por_mes`), o cómo escribir a la web (correo de contacto para prensa, propuestas y colaboradores, y qué perfiles se buscan). Trae también la lista de actividades para docentes (`material_docente`; el detalle, con `actividades_de_clase`) y la versión en inglés de la web (`en_ingles`).',
     entrada: z.object({
-      ver: z.enum(['general', 'fuentes', 'erratas', 'revisiones']).optional().describe('`general` (por defecto), `fuentes` (organismos), `erratas` (correcciones de la web) o `revisiones` (cambios de las fuentes).'),
+      ver: z.enum(['general', 'fuentes', 'erratas', 'revisiones', 'cambios']).optional().describe('`general` (por defecto), `fuentes` (organismos), `erratas` (correcciones de la web), `revisiones` (cambios de las fuentes) o `cambios` (lo que se ha ido añadiendo a la web, con su fecha).'),
       limite: limite(50, 20),
     }),
     hacer: sobre,

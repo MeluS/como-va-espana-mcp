@@ -1396,7 +1396,8 @@ await caso('parametros_oficiales', { parametro: 'unicornios' }, 'aviso');
 await caso('glosario', {});
 for (const t of ['IPC', 'EPA', 'déficit', 'prima de riesgo', 'euríbor', 'PIB per cápita', 'tasa de paro', 'AROPE']) await caso('glosario', { termino: t });
 await caso('glosario', { termino: 'zzzqqq' }, 'aviso');
-for (const ver of ['general', 'fuentes', 'erratas', 'revisiones']) await caso('sobre_los_datos', { ver });
+for (const ver of ['general', 'fuentes', 'erratas', 'revisiones', 'cambios']) await caso('sobre_los_datos', { ver });
+await caso('sobre_los_datos', { ver: 'cambios', limite: 5 }, 'ok', (o) => assert.ok(o.cambios?.length === 5 && o.total >= 150 && o.cambios.every((c) => /^\d{4}-\d{2}-\d{2}$/.test(c.fecha) && c.titulo && c.tipo) && o.cambios[0].fecha >= o.cambios[4].fecha && o.enlace.endsWith('/cambios/'), `sobre_los_datos: sin el registro de cambios ${JSON.stringify(o).slice(0, 300)}`));
 // Lo que cuesta la web y cómo se paga, como en /apoya/.
 await caso('sobre_los_datos', {}, 'ok', (o) => assert.ok(o.control_de_calidad?.que_se_hace?.some((t) => /revisor/.test(t)), `sobre_los_datos: sin el revisor de datos ${JSON.stringify(o.control_de_calidad)}`));
 await caso('sobre_los_datos', {}, 'ok', (o) => assert.ok(o.control_de_calidad?.que_se_hace?.some((t) => /plazo/.test(t)), `sobre_los_datos: sin el plazo de los demás datos ${JSON.stringify(o.control_de_calidad)}`));

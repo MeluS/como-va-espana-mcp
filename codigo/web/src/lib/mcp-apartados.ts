@@ -5,6 +5,7 @@
 // Las listas largas (votaciones, leyes, encuestas, titulares) van en texto, un registro por línea:
 //   filtros separados por «|»  <tab>  texto para buscar, sin acentos  <tab>  el registro en JSON
 // Así el Worker busca con operaciones de texto y solo interpreta los pocos registros que devuelve.
+import { loadCambios, TIPOS } from './registro-cambios';
 import { eleccionesO, puestos, totalPuestos, type TipoO } from './elecciones-otras';
 import {
   loadCatalog, loadGobierno, loadHistorico, loadCongreso, loadVotaciones, loadGobiernosCcaa, loadTramitacion, loadLeyes, loadNormas,
@@ -787,5 +788,6 @@ export function ficherosMcp(): Map<string, () => string> {
   f.set('parlamento-europeo.json', () => json(readData('europa/parlamento-europeo.json')));
   f.set('regiones-ue.json', () => json(readData('europa/regiones-ue.json') ?? { nuts_ccaa: {}, indicadores: [] }));
   f.set('erratas.json', () => json(erratas()));
+  f.set('cambios-web.json', () => json({ cambios: loadCambios().map((c) => ({ ...c, tipo_texto: TIPOS[c.tipo].nombre })) }));
   return f;
 }
