@@ -1263,6 +1263,17 @@ async function consultarTerritorio(ctx, args) {
     }
   }
   Object.assign(out, ayudaDe(x));
+  // Como en consultar_indicador: la fuente sale con mucho retraso y el organismo da cifras más recientes en otra
+  // estadística (el salario de 2024 frente al de la EPA de 2025). Se dan las del mismo lugar, sin sustituir la serie.
+  const mr = nivel !== 'muni' ? MAS_RECIENTE[x.id] : null;
+  if (mr) {
+    const recientes = (await Promise.all(mr.ids.map(async ({ id, que_es }) => {
+      const y = ix.porId.get(id);
+      const p = y ? (await cargar(ctx, `/datos/${id}.${nivel}.json`))?.regions?.find((g) => g.code === codigo)?.points?.at(-1) : null;
+      return p ? { id, nombre: y.n, ultimo_dato: dato(y, p.t, p.v).texto, que_es } : null;
+    }))).filter(Boolean);
+    if (recientes.length) out.datos_mas_recientes = { nota: mr.nota, indicadores: recientes };
+  }
   if (corte && (!conFechas(args) || out.dato_del_intervalo?.periodo === last.t))
     out.como_citar += ` ${corte}.`;
   return out;

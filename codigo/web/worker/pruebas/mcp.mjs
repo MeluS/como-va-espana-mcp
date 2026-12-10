@@ -489,6 +489,8 @@ await caso('consultar_indicador', { indicador: 'nacimientos' }, 'ok', (o) => {
   const t = o.totales_anuales, ult = t?.anos_completos?.at(-1);
   assert.ok(ult && /^\d{4}$/.test(ult.ano) && ult.total > 250000 && ult.total < 450000 && t.aviso, `nacimientos por año: ${JSON.stringify(t)}`);
 });
+// Los desahucios salen por trimestres: el año es la suma de los cuatro («¿cuántos desahucios hubo el año pasado?»).
+await caso('consultar_indicador', { indicador: 'desahucios' }, 'ok', (o) => assert.ok(o.totales_anuales?.anos_completos?.at(-1)?.total > 10000, `desahucios por años: ${JSON.stringify(o.totales_anuales).slice(0, 300)}`));
 await caso('consultar_indicador', { indicador: 'afiliados-ss' }, 'ok', (o) => assert.ok(!o.totales_anuales, 'los afiliados son un nivel y no se suman por años'));
 await caso('consultar_indicador', { indicador: 'paro-registrado' }, 'ok', (o) => assert.ok(!o.media_del_mes, 'media del mes en una serie que no es diaria'));
 await caso('buscar_indicadores', { consulta: 'pvpc' }, 'ok', (o) => assert.ok(o.indicadores[0]?.id === 'precio-luz-pvpc', `el buscador no encuentra el PVPC: ${JSON.stringify(o.indicadores.slice(0, 3))}`));
@@ -558,6 +560,12 @@ await caso('buscar_indicadores', { consulta: 'déficit comercial' }, 'ok', (o) =
 await caso('consultar_indicador', { indicador: 'exportaciones-bienes' }, 'ok', (o) => assert.ok(/^\d{4}-\d{2}$/.test(o.ultimo_dato?.periodo ?? '') && o.ultimo_dato?.valor > 10000 && o.ultimo_dato?.valor < 80000 && /Agencia Tributaria/.test(JSON.stringify(o.fuente)) && o.serie?.total_puntos > 150, `exportaciones de bienes: ${JSON.stringify(o).slice(0, 300)}`));
 await caso('consultar_territorio', { lugar: 'Huelva', indicador: 'exportaciones-bienes' }, 'ok', (o) => assert.ok(/^\d{4}-\d{2}$/.test(o.ultimo_dato?.periodo ?? '') && o.ultimo_dato?.valor > 50 && /Agencia Tributaria/.test(JSON.stringify(o)), `exportaciones de Huelva: ${JSON.stringify(o).slice(0, 300)}`));
 await caso('datos_a_fondo', { tema: 'comercio_exterior', consulta: 'Huelva' }, 'ok', (o) => assert.ok(o.territorios?.[0]?.territorio === 'Huelva' && o.territorios[0].exportaciones?.paises?.length === 10 && o.territorios[0].importaciones?.productos?.length > 0 && /^de \S+ de \d{4} a \S+ de \d{4}$/.test(o.periodo ?? ''), `con quién comercia Huelva: ${JSON.stringify(o).slice(0, 300)}`));
+// Clima de cada provincia (AEMET, valores normales): «¿cuántas horas de sol tiene Almería?», «¿dónde llueve más?».
+await caso('datos_a_fondo', { tema: 'clima', consulta: 'Almería' }, 'ok', (o) => {
+  const p = o.provincias?.[0];
+  assert.ok(o.provincias?.length === 1 && p.provincia === 'Almería' && p.horas_sol?.valor > 2500 && p.precipitacion_mm?.valor > 50 && p.horas_sol.estacion && /AEMET/.test(o.como_citar ?? ''), `clima de Almería: ${JSON.stringify(o).slice(0, 300)}`);
+});
+await caso('datos_a_fondo', { tema: 'clima' }, 'ok', (o) => assert.ok(o.mas_lluvia?.length === 5 && o.mas_horas_de_sol?.length === 5 && o.provincias?.length >= 50, `clima de España: ${JSON.stringify(o).slice(0, 300)}`));
 await caso('datos_a_fondo', { tema: 'telecomunicaciones' }, 'ok', (o) => assert.ok(o.movil?.length >= 4 && o.internet_fijo?.[0]?.porcentaje > 10 && o.portabilidades?.companias?.length >= 4 && /CC BY-SA/.test(o.como_citar ?? '') && /^\S+ de \d{4}$/.test(o.periodo ?? ''), `compañías de teléfono: ${JSON.stringify(o).slice(0, 300)}`));
 await caso('buscar_indicadores', { consulta: '¿cuánta gente se cambia de compañía de móvil?' }, 'ok', (o) => assert.ok(o.indicadores?.slice(0, 3).some((x) => x.id === 'portabilidades-movil'), `portabilidad: ${JSON.stringify(o.indicadores?.map((x) => x.id))}`));
 await caso('consultar_territorio', { lugar: 'Soria', indicador: 'fibra-lineas-pct' }, 'ok', (o) => assert.ok(/^\d{4}$/.test(o.ultimo_dato?.periodo ?? '') && o.ultimo_dato?.valor > 50 && /CNMC/.test(JSON.stringify(o)), `fibra contratada en Soria: ${JSON.stringify(o).slice(0, 300)}`));
@@ -686,6 +694,11 @@ await caso('consultar_indicador', { indicador: 'salario-medio' }, 'ok', (o) => {
   const r = o.datos_mas_recientes?.indicadores ?? [];
   assert.deepEqual(r.map((x) => x.id), ['salario-medio-epa', 'coste-salarial-trabajador'], `datos_mas_recientes: ${JSON.stringify(o.datos_mas_recientes).slice(0, 200)}`);
   assert.ok(r.every((x) => /\(.*\d{4}.*\)/.test(x.ultimo_dato) && x.que_es && x.enlace), `datos_mas_recientes sin periodo o enlace: ${JSON.stringify(r).slice(0, 200)}`);
+});
+// En un lugar, las mismas cifras más recientes, las de ese lugar (el salario de la EPA de Galicia, no el de España).
+await caso('consultar_territorio', { lugar: 'Galicia', indicador: 'salario-medio' }, 'ok', (o) => {
+  const r = o.datos_mas_recientes?.indicadores ?? [];
+  assert.ok(r.some((x) => x.id === 'salario-medio-epa' && /€\/mes \(\d{4}\)/.test(x.ultimo_dato) && x.que_es), `datos_mas_recientes en Galicia: ${JSON.stringify(o.datos_mas_recientes).slice(0, 300)}`);
 });
 await caso('consultar_indicador', { indicador: 'coste-salarial-trabajador' }, 'ok', (o) => assert.ok(!o.datos_mas_recientes && /trimestre/.test(o.ultimo_dato?.texto ?? JSON.stringify(o.ultimo_dato)), `coste salarial: ${JSON.stringify(o.ultimo_dato).slice(0, 160)}`));
 await caso('consultar_indicador', { indicador: 'tasa-paro', desde: '2030' }, 'ok');
@@ -1067,6 +1080,11 @@ for (const ver of ['ultimas', 'media', 'empresas', 'lideres']) await caso('encue
 await caso('encuestas_electorales', { ver: 'acierto', ciclo: '2023' }, 'ok', (o) => assert.ok(o.ciclo === '2023' && o.empresas.length > 0));
 await caso('encuestas_electorales', { ver: 'acierto' }, 'aviso');
 await caso('encuestas_electorales', { empresa: 'CIS', limite: 5 });
+// Una encuesta hecha después de las últimas elecciones lo dice (el chat la presentaba como anterior a ellas).
+await caso('encuestas_electorales', { limite: 40 }, 'ok', (o) => {
+  const v = o.ultimas_elecciones?.fecha;
+  for (const e of o.encuestas ?? []) assert.equal(Boolean(e.despues_de_las_elecciones), Boolean(v && e.trabajo_de_campo.slice(0, 10) > v), `${e.empresa} ${e.trabajo_de_campo}`);
+});
 await caso('encuestas_electorales', { empresa: 'GAD3' });
 await caso('encuestas_electorales', { empresa: 'NC Report', ciclo: '2026', desde: '2026-11-29', hasta: '2026-11-29', limite: 1 }, 'ok', (o) => {
   const estimaciones = o.encuestas[0].estimacion;

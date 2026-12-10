@@ -35,6 +35,7 @@ import { seguimiento, EXPLICA, REGLA_DOS_MESES, type Dato } from './legislatura'
 import { periodLabel, datoAntiguo, haceCuanto } from './format';
 import type { Parametros } from './parametros';
 import { ocuPublicData } from './ocu';
+import { climaProvincias } from './donde-vivir';
 
 type Linea = { meta: (string | number | null)[]; busca: string; reg: unknown };
 const limpio = (s: string) => norm(s).replace(/[^a-z0-9ñ/.-]+/g, ' ').trim();
@@ -758,6 +759,7 @@ export function ficherosMcp(): Map<string, () => string> {
   f.set('precios-origen.json', () => json(readData('alimentos/precios-origen.json')));
   f.set('origen-mercas.json', () => json(readData('alimentos/origen-mercas.json')));
   f.set('consumo-hogares.json', () => json(readData('alimentos/consumo-hogares.json')));
+  f.set('clima-provincias.json', () => json(climaProvincias()));
   f.set('catalogo.txt', catalogoLineas);
   f.set('ocu.json', () => json(ocuPublicData('mcp')));
   f.set('ocu-web.json', () => json(ocuPublicData('web')));

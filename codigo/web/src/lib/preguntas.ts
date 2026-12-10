@@ -500,7 +500,7 @@ export function namesOf(ix: AskIndex): Names {
   }
   const provCcaa = new Map(ix.prov.map((p) => [p[0], p[3]]));
   const slug = (x: string) => norm(x).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-  const MUNI_EXTRA: Record<string, string[]> = { '15030': ['La Coruña'], '17079': ['Gerona'], '25120': ['Lérida'], '32054': ['Orense'], '20069': ['San Sebastián', 'Donostia'], '01059': ['Vitoria', 'Gasteiz'], '31201': ['Pamplona', 'Iruña'], '07040': ['Palma de Mallorca'], '35016': ['Las Palmas'], '12040': ['Castellón'], '03065': ['Elche'], '08101': ['Hospitalet'], '38023': ['La Laguna'], '38038': ['Santa Cruz'], '11020': ['Jerez'] };
+  const MUNI_EXTRA: Record<string, string[]> = { '15030': ['La Coruña'], '17079': ['Gerona'], '25120': ['Lérida'], '32054': ['Orense'], '20069': ['San Sebastián', 'Donostia'], '01059': ['Vitoria', 'Gasteiz'], '31201': ['Pamplona', 'Iruña'], '07040': ['Palma de Mallorca'], '35016': ['Las Palmas'], '12040': ['Castellón'], '03065': ['Elche'], '08101': ['Hospitalet'], '38023': ['La Laguna'], '38038': ['Santa Cruz'], '11020': ['Jerez'], '07026': ['Ibiza'], '07032': ['Mahón'], '07015': ['Ciudadela'], '07046': ['San Antonio Abad'] };
   let rank = 0;
   for (const [code, name, flag] of ix.muni) {
     const pv = code.slice(0, 2);

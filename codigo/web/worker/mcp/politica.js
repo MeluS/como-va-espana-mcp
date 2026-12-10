@@ -652,9 +652,12 @@ async function encuestas(ctx, args) {
   if (consultaEmpresa && !empresaExacta) lineas = lineas.filter((l) => { const p = registroDe(l); return coincideEmpresa(p[2], [p[3]]); });
   if (args.empresa && !lineas.length) throw new Aviso(`Ninguna empresa de encuestas coincide con «${args.empresa}».`, { como_seguir: '`ver: "empresas"` da la lista.' });
   const max = args.limite ?? 8;
+  const votacion = D.ultimas_elecciones?.date ?? null;
   const encuestas = lineas.slice(0, max).map(registroDe).map((p) => sinVacios({
     empresa: p[2], medio: p[3], trabajo_de_campo: [p[4], p[5]].filter(Boolean).join(' a '), publicada: p[6], muestra: p[7], tipo: TIPO_ENCUESTA[p[8]] ?? p[8],
     tras_la_veda: p[9] ? true : null, hipotesis: p[10] && p[10] !== 1 ? p[10] : null, participacion_estimada_pct: p[12],
+    // Hecha después de las últimas elecciones: ya no es un sondeo previo a ellas (pedido al ver que el chat lo decía).
+    despues_de_las_elecciones: votacion && p[4] && p[4] > votacion ? true : null,
     estimacion: p[13].map((x) => sinVacios({ partido: nombre.get(x[0]) ?? x[0], estimacion_conjunta_con: x[4], voto_pct: x[1], escanos: escanos(x[2], x[3]) })), url: p[11],
   }));
   const ultima = ciclo.media[ciclo.media.length - 1];
@@ -668,7 +671,7 @@ async function encuestas(ctx, args) {
     encuestas,
     ...(lineas.length > max ? { nota: `Hay ${lineas.length}: se muestran ${max}, de la más reciente a la más antigua. Sube \`limite\` o acota con \`empresa\`, \`desde\` y \`hasta\`.` } : {}),
     ...sinVacios({ siglas: siglas([...encuestas.flatMap((p) => (p.estimacion ?? []).map((e) => e.partido)), ...(sinFiltro ? D.ultimas_elecciones?.results.slice(0, 10).map((x) => nombre.get(x.party) ?? x.party) ?? [] : [])]) }),
-    como_leer: 'El voto es la estimación sobre voto válido que publica cada empresa. Los escaños van como horquilla cuando la empresa la da. Si aparece `estimacion_conjunta_con`, los votos y escaños de esa fila corresponden al conjunto de candidaturas indicadas. Las encuestas hechas en los cinco días anteriores a la votación, cuando la ley prohíbe publicarlas en España, van marcadas con `tras_la_veda`.',
+    como_leer: 'El voto es la estimación sobre voto válido que publica cada empresa. Los escaños van como horquilla cuando la empresa la da. Si aparece `estimacion_conjunta_con`, los votos y escaños de esa fila corresponden al conjunto de candidaturas indicadas. Las encuestas hechas en los cinco días anteriores a la votación, cuando la ley prohíbe publicarlas en España, van marcadas con `tras_la_veda`; las hechas después de las últimas elecciones, con `despues_de_las_elecciones` (no son sondeos previos a esa votación).',
     como_seguir: '`ver: "media"` da la media de encuestas en el tiempo; `ver: "acierto"`, qué empresa se acercó más al resultado; `ver: "lideres"`, la valoración de líderes; `barometro_cis`, el CIS.',
     ...pie,
   };
