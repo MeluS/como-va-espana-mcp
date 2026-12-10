@@ -733,7 +733,7 @@ export function parse(q: string, ix: AskIndex): Parsed {
  *  `parse` entiende, que comparten el chat y el MCP. */
 const PAGINAS_WEB: { k: string[]; t: string; u: string }[] = [
   { k: ['acertaron las previsiones', 'aciertos de las previsiones', 'fallaron las previsiones', 'errores de las previsiones'], t: '¿Acertaron las previsiones?', u: '/previsiones/aciertos/' },
-  { k: ['donde vivir', 'donde se vive mejor', 'mejor sitio para vivir', 'mejor lugar para vivir', 'mejor ciudad para vivir', 'donde mudarme', 'a donde mudarme', 'calidad de vida'], t: '¿Dónde se vive mejor para ti?', u: '/donde-vivir/' },
+  { k: ['donde vivir', 'donde se vive mejor', 'donde vivirias mejor', 'donde viviria mejor', 'mejor sitio para vivir', 'mejor lugar para vivir', 'mejor ciudad para vivir', 'donde mudarme', 'a donde mudarme', 'calidad de vida'], t: '¿Dónde vivirías mejor?', u: '/donde-vivir/' },
   { k: ['mapa interactivo', 'mapa de espana', 'en el mapa', 'mapa'], t: 'Mapa de España con datos oficiales', u: '/mapa/' },
   { k: ['sueldo del alcalde', 'cuanto cobra el alcalde', 'sueldo de los alcaldes', 'cuanto cobran los alcaldes', 'sueldo alcalde'], t: 'Sueldo del alcalde de cada municipio', u: '/gobierno/sueldos/#alcalde' },
   { k: ['grafica a medida', 'hacer una grafica', 'crear una grafica', 'mi propia grafica', 'hacer un grafico', 'crear un grafico'], t: 'Gráfica a medida: elige el dato, los lugares y los años', u: '/grafica-a-medida/' },

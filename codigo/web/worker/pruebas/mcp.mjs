@@ -1197,7 +1197,7 @@ await caso('datos_a_fondo', { tema: 'coste_de_vida' }, 'ok', (o) => {
 });
 await caso('datos_a_fondo', { tema: 'coste_de_vida', consulta: 'Madrid' }, 'ok', (o) => assert.equal(o.provincia, 'Madrid'));
 await caso('datos_a_fondo', { tema: 'coste_de_vida', consulta: 'unicornios' }, 'aviso');
-// «¿Dónde se vive mejor para ti?»: sin pesos no hay clasificación; con pesos, cada lugar con su porqué, el periodo y la fuente.
+// «¿Dónde vivirías mejor?»: sin pesos no hay clasificación; con pesos, cada lugar con su porqué, el periodo y la fuente.
 await caso('donde_vivir', {}, 'ok', (o) => assert.ok(o.sin_pesos && o.cosas_que_se_pueden_pesar.length === 12 && !o.primeros, `sin pesos: ${JSON.stringify(o).slice(0, 300)}`));
 await caso('donde_vivir', { alquiler: '4', paro: 3, sol: 1 }, 'ok', (o) => {
   assert.equal(o.primeros.length, 10);

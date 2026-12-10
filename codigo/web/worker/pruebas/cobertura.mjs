@@ -532,7 +532,7 @@ async function apartados() {
     const cvw = inf.slice(inf.indexOf('id="coste-vida"')).match(PTAG);
     comparar('Coste de vida real (quien busca alquiler)', cvw && periodoDe(desescapar(cvw[1])), cv?.periodo?.quien_busca_alquiler);
   } else falla('Mapa de la inflación: no se ha podido leer la página o el MCP.');
-  // «¿Dónde se vive mejor para ti?»: el periodo de cada cosa, en provincias y en municipios, el mismo en la página y en el MCP.
+  // «¿Dónde vivirías mejor?»: el periodo de cada cosa, en provincias y en municipios, el mismo en la página y en el MCP.
   const dv = await pagina('/donde-vivir/');
   if (dv) {
     for (const nivel of ['provincias', 'municipios']) {
@@ -540,10 +540,10 @@ async function apartados() {
       if (!cosas.length) falla(`donde_vivir (${nivel}): no da la lista de cosas.`);
       for (const c of cosas) {
         const w = dv.match(new RegExp(`data-dv-periodo="${nivel === 'provincias' ? 'prov' : 'muni'}-${c.cosa}"[^>]*title="([^"]*)"`));
-        comparar(`¿Dónde se vive mejor? ${c.nombre} (${nivel})`, w && periodoDe(desescapar(w[1])), c.periodo);
+        comparar(`¿Dónde vivirías mejor? ${c.nombre} (${nivel})`, w && periodoDe(desescapar(w[1])), c.periodo);
       }
     }
-  } else falla('¿Dónde se vive mejor para ti?: no se ha podido leer la página.');
+  } else falla('¿Dónde vivirías mejor?: no se ha podido leer la página.');
   const viv = await pagina('/vivienda/');
   const alq = (await llamar('consultar_indicador', { indicador: 'alquiler-medio', max_puntos: 1 })).o?.alquiler_anunciado;
   if (viv && alq) {

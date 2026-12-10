@@ -1,4 +1,4 @@
-// «¿Dónde se vive mejor para ti?» en el servidor MCP: lo mismo que la página /donde-vivir/, con los mismos datos
+// «¿Dónde vivirías mejor?» en el servidor MCP: lo mismo que la página /donde-vivir/, con los mismos datos
 // (/donde-vivir/datos.json) y la misma cuenta. La web no dice dónde se vive mejor: sin pesos no hay clasificación, solo
 // la lista de cosas que se pueden pesar, y cada lugar dice por qué sale donde sale. Sin causas.
 import { z } from 'zod';
@@ -41,7 +41,7 @@ function enlaceCon(nivel, comunidad, pesos) {
 
 async function dondeVivir(ctx, args) {
   const D = await cargar(ctx, '/donde-vivir/datos.json');
-  if (!D?.criterios?.length) throw new Aviso('Los datos de «¿Dónde se vive mejor para ti?» no están disponibles ahora mismo.');
+  if (!D?.criterios?.length) throw new Aviso('Los datos de «¿Dónde vivirías mejor?» no están disponibles ahora mismo.');
   const nivel = args.nivel === 'municipios' ? 'muni' : 'prov';
   const pesos = Object.fromEntries(CLAVES.map((k) => [k, Math.max(0, Math.min(4, Math.round(Number(args[k] ?? 0)) || 0))]));
   const validas = D.criterios.filter((c) => (c.niveles ?? ['prov', 'muni']).includes(nivel));
@@ -53,7 +53,7 @@ async function dondeVivir(ctx, args) {
   }));
   const pie = {
     metodo: D.metodo, neutralidad: NEUTRAL,
-    como_citar: `«¿Dónde se vive mejor para ti?», ${VIA} (${SITE}/donde-vivir/), con los datos de cada organismo y su periodo. El alquiler, según el Índice Inmobiliario Fotocasa.`,
+    como_citar: `«¿Dónde vivirías mejor?», ${VIA} (${SITE}/donde-vivir/), con los datos de cada organismo y su periodo. El alquiler, según el Índice Inmobiliario Fotocasa.`,
   };
   let comunidad = '';
   if (args.comunidad) {
@@ -138,8 +138,8 @@ const peso = (k) => z.coerce.number().int().min(0).max(4).optional().describe(`P
 
 export const DONDE = [{
   nombre: 'donde_vivir',
-  titulo: '¿Dónde se vive mejor para ti? Ordenar lugares con tus prioridades',
-  descripcion: 'Lo mismo que la herramienta «¿Dónde se vive mejor para ti?» de la web: ordena las 52 provincias o los municipios de 20.000 habitantes o más con los pesos que se le dan (0 a 4) a alquiler (según el Índice Inmobiliario Fotocasa), precio de compra, paro, renta, sueldo, delitos, espera para operarse, fibra, aire, horas de sol, inviernos suaves y veranos frescos. Solo entran en el orden los lugares con dato de todo lo pesado (los demás se dicen aparte; un municipio no toma el dato de su provincia, así que sueldo y espera solo valen entre provincias). Cada lugar trae su encaje (0 a 100) y el porqué: el valor, el periodo, la fuente y el puesto en cada cosa. Sin pesos no hay clasificación (la web no la hace por su cuenta): da la lista de cosas. Úsalo para «¿dónde me conviene vivir si quiero alquiler barato y sol?» o «¿qué tal queda Valladolid si me importa la sanidad?». Presenta el resultado como el orden según lo pedido, nunca como «el mejor sitio para vivir».',
+  titulo: '¿Dónde vivirías mejor? Ordenar lugares con tus prioridades',
+  descripcion: 'Lo mismo que la herramienta «¿Dónde vivirías mejor?» de la web: ordena las 52 provincias o los municipios de 20.000 habitantes o más con los pesos que se le dan (0 a 4) a alquiler (según el Índice Inmobiliario Fotocasa), precio de compra, paro, renta, sueldo, delitos, espera para operarse, fibra, aire, horas de sol, inviernos suaves y veranos frescos. Solo entran en el orden los lugares con dato de todo lo pesado (los demás se dicen aparte; un municipio no toma el dato de su provincia, así que sueldo y espera solo valen entre provincias). Cada lugar trae su encaje (0 a 100) y el porqué: el valor, el periodo, la fuente y el puesto en cada cosa. Sin pesos no hay clasificación (la web no la hace por su cuenta): da la lista de cosas. Úsalo para «¿dónde me conviene vivir si quiero alquiler barato y sol?» o «¿qué tal queda Valladolid si me importa la sanidad?». Presenta el resultado como el orden según lo pedido, nunca como «el mejor sitio para vivir».',
   entrada: z.object({
     nivel: z.enum(['provincias', 'municipios']).optional().describe('`provincias` (por defecto) o `municipios` (los de 20.000 habitantes o más).'),
     ...Object.fromEntries(CLAVES.map((k) => [k, peso(k)])),
