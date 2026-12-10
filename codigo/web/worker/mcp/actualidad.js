@@ -7,6 +7,7 @@ import { periodOf, periodLabel, datoAntiguo } from '../../src/lib/format.ts';
 import { GRUPOS_PARAMETROS, slugGrupo, valorParametro, vigenciaParametro, textoParametro } from '../../src/lib/parametros.ts';
 import { GASTOS as GASTOS_WEB, TOTAL_MES, REVISADO, SUPPORT_URL, EXCEDENTE, REGLAS_DINERO_TEXTO } from '../../src/lib/apoyo.ts';
 import { cuentas as leerCuentas } from '../cuentas.js';
+import { ACTIVIDADES as ACTIVIDADES_DOCENTES } from '../../src/lib/docentes.ts';
 import { CONTACTO, MOTIVOS as MOTIVOS_CONTACTO, BUSCAMOS, CONDICION, RESPUESTA } from '../../src/lib/contacto.ts';
 import { SITE, SITE_NAME, LICENSE, indicatorUrl } from '../../src/lib/reuse.ts';
 import { cargar, cargarLineas, cargarIndice } from './datos.js';
@@ -1449,12 +1450,15 @@ async function sobre(ctx, args) {
     },
     // Paquete para docentes (/docentes/) y versión en inglés (/en/), del plan para crecer (9-12-2026).
     material_docente: {
-      que_es: 'Tres actividades de clase para Economía de Bachillerato y FP, de unos 50 minutos, con soluciones calculadas con los últimos datos publicados y su periodo. Se imprimen con o sin soluciones.',
-      actividades: [
-        { titulo: '¿Ha subido tu dinero más que los precios?', tema: 'inflación y poder adquisitivo', indicadores: ['ipc-general', 'salario-minimo', 'pension-media'], enlace: `${SITE}/docentes/#precios` },
-        { titulo: 'El paro de tu provincia', tema: 'mercado de trabajo', indicadores: ['tasa-paro', 'tasa-paro-juvenil'], enlace: `${SITE}/docentes/#paro` },
-        { titulo: '¿Cuánto debe el Estado y de dónde saca el dinero?', tema: 'sector público', indicadores: ['deuda-pib', 'deficit-pib', 'ingresos-publicos-pib', 'gasto-publico-pib', 'presion-fiscal'], enlace: `${SITE}/docentes/#estado` },
-      ],
+      que_es: 'Actividades de clase para Economía de Bachillerato y FP, de unos 50 minutos, con el saber del currículo (BOE), los pasos con su tiempo, las preguntas y una respuesta modelo para cada una. En la web, las soluciones llevan además las cifras de hoy con su periodo; aquí, las cifras se piden con `consultar_indicador` (cada actividad trae sus `indicadores`). Se imprimen con o sin soluciones.',
+      actividades: ACTIVIDADES_DOCENTES.map((a) => ({
+        titulo: a.titulo, tema: a.tema, nivel: a.nivel, materia: a.materia, minutos: a.minutos, objetivo: a.objetivo,
+        curriculo: { saber_basico: a.saber.texto, norma: a.saber.norma, enlace: a.saber.url },
+        pasos: a.pasos.map((p) => `${p.texto} (${p.minutos} min)`),
+        preguntas: a.preguntas.map((q) => ({ pregunta: q.pregunta, respuesta_modelo: q.respuesta })),
+        indicadores: a.indicadores,
+        enlace: `${SITE}/docentes/#${a.id}`,
+      })),
       enlace: `${SITE}/docentes/`,
     },
     en_ingles: { que_es: 'How is Spain doing?: portada, 50 indicadores y la explicación del servidor MCP en inglés. El nombre en inglés y la página de cada indicador van en `en_ingles` de `consultar_indicador`.', enlace: `${SITE}/en/`, servidor_mcp: `${SITE}/en/mcp/` },
@@ -1772,7 +1776,7 @@ export const ACTUALIDAD = [
   {
     nombre: 'sobre_los_datos',
     titulo: 'Sobre los datos: método, licencia y erratas',
-    descripcion: 'De dónde salen los datos de ¿Cómo va España? y cómo usarlos: las reglas de la web, la licencia (CC BY 4.0), cómo citar, los organismos de origen, la fe de erratas, las revisiones que hacen las fuentes oficiales de datos ya publicados y cuándo terminó la última descarga completa de los datos (`control_de_calidad.recogida`). Úsalo cuando haga falta explicar la fiabilidad, el origen o la licencia de un dato, si los datos están al día, cuánto cuesta la web, cómo se paga y sus cuentas de cada mes (lo que entra y lo que cuesta, `financiacion.cuentas_por_mes`), o cómo escribir a la web (correo de contacto para prensa, propuestas y colaboradores, y qué perfiles se buscan). Trae también el material para docentes (`material_docente`: tres actividades de clase con datos) y la versión en inglés de la web (`en_ingles`).',
+    descripcion: 'De dónde salen los datos de ¿Cómo va España? y cómo usarlos: las reglas de la web, la licencia (CC BY 4.0), cómo citar, los organismos de origen, la fe de erratas, las revisiones que hacen las fuentes oficiales de datos ya publicados y cuándo terminó la última descarga completa de los datos (`control_de_calidad.recogida`). Úsalo cuando haga falta explicar la fiabilidad, el origen o la licencia de un dato, si los datos están al día, cuánto cuesta la web, cómo se paga y sus cuentas de cada mes (lo que entra y lo que cuesta, `financiacion.cuentas_por_mes`), o cómo escribir a la web (correo de contacto para prensa, propuestas y colaboradores, y qué perfiles se buscan). Trae también el material para docentes (`material_docente`: tres actividades de clase con el saber del currículo, pasos, preguntas y respuesta modelo) y la versión en inglés de la web (`en_ingles`).',
     entrada: z.object({
       ver: z.enum(['general', 'fuentes', 'erratas', 'revisiones']).optional().describe('`general` (por defecto), `fuentes` (organismos), `erratas` (correcciones de la web) o `revisiones` (cambios de las fuentes).'),
       limite: limite(50, 20),
