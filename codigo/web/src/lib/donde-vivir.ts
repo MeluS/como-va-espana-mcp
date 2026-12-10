@@ -7,7 +7,7 @@
 // falta el dato de algo que se pesa no entra en el orden (se lista aparte); en cada cosa vale el periodo que tiene la
 // mayoría y la misma medida; un municipio nunca toma el dato de su provincia o su comunidad, así que el sueldo y la
 // espera para operarse (que solo existen por comunidad) se pesan solo entre provincias. El clima es el de la estación
-// principal de AEMET más cercana (sin las de montaña), con su nombre.
+// principal de AEMET más cercana (sin las de montaña), con su nombre, si está a 60 km o menos (`CLIMA_MAX_KM`).
 //
 // Lo usan la página y el servidor MCP (herramienta `donde_vivir`), los dos desde /donde-vivir/datos.json.
 import fs from 'node:fs';
@@ -22,6 +22,9 @@ import { muniHref } from './municipios';
 export const MUNI_MIN = 20000;
 export const NIVELES = ['Nada', 'Poco', 'Algo', 'Mucho', 'Lo que más'] as const;
 const MONTANA = 1500; // metros: Navacerrada e Izaña no representan a ningún municipio grande
+// Una estación más lejos que esto no da el clima de un lugar: sin ella, el lugar no tiene ese dato (35 de las 85 estaciones
+// no miden las horas de sol, y la más cercana podía estar a 234 km, como Tortosa para Girona).
+export const CLIMA_MAX_KM = 60;
 
 export type Nivel = 'prov' | 'muni';
 type Origen = 'muni' | 'prov' | 'ccaa' | string; // string: indicativo de la estación de AEMET
@@ -138,7 +141,7 @@ export function dondeDatos(): DondeDatos {
     if (!c) return null;
     let mejor: any = null; let dist = Infinity;
     for (const s of est) { if (s[campo] == null) continue; const d = km(c, [s.lat, s.lon]); if (d < dist) { dist = d; mejor = s; } }
-    return mejor;
+    return dist <= CLIMA_MAX_KM ? mejor : null;
   };
   const lugares: Record<Nivel, Lugar[]> = {
     prov: Object.keys(PROVINCIAS).sort().map((c) => ({ c, n: placeName(PROVINCIAS[c]), ccaa: PROV_CCAA[c], href: territoryHref('prov', c) ?? null, v: [], o: [], p: [] })),
@@ -235,6 +238,7 @@ export function climaProvincias() {
     for (const campo of CAMPOS) {
       let mejor: any = null; let dist = Infinity;
       if (centro) for (const s of est) { if (s[campo] == null) continue; const d = km(centro, [s.lat, s.lon]); if (d < dist) { dist = d; mejor = s; } }
+      if (dist > CLIMA_MAX_KM) mejor = null;
       fila[campo] = mejor ? mejor[campo] : null;
       if (mejor) { usadas[campo] = { estacion: mejor.nombre, periodo: mejor.periodo, enlace: mejor.enlace }; fila[`${campo}_km`] = Math.round(dist); }
     }

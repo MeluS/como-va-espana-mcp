@@ -567,6 +567,12 @@ await caso('datos_a_fondo', { tema: 'clima', consulta: 'Almería' }, 'ok', (o) =
   const p = o.provincias?.[0];
   assert.ok(o.provincias?.length === 1 && p.provincia === 'Almería' && p.horas_sol?.valor > 2500 && p.precipitacion_mm?.valor > 50 && p.horas_sol.estacion && /AEMET/.test(o.como_citar ?? ''), `clima de Almería: ${JSON.stringify(o).slice(0, 300)}`);
 });
+// Las horas de sol salen de la suma de los doce meses cuando AEMET no da el año, y nunca de una estación a más de 60 km.
+await caso('datos_a_fondo', { tema: 'clima', consulta: 'Castilla-La Mancha' }, 'ok', (o) => {
+  const ab = o.provincias?.find((p) => p.provincia === 'Albacete');
+  assert.ok(ab?.horas_sol?.valor > 2000 && /Albacete/.test(ab.horas_sol.estacion ?? ''), `sol de Albacete con su estación: ${JSON.stringify(ab?.horas_sol)}`);
+  assert.ok(o.provincias.every((p) => p.horas_sol?.valor == null || p.horas_sol.a_km_de_la_capital <= 60), 'ninguna estación a más de 60 km');
+});
 await caso('datos_a_fondo', { tema: 'clima' }, 'ok', (o) => assert.ok(o.mas_lluvia?.length === 5 && o.mas_horas_de_sol?.length === 5 && o.provincias?.length >= 50, `clima de España: ${JSON.stringify(o).slice(0, 300)}`));
 await caso('datos_a_fondo', { tema: 'telecomunicaciones' }, 'ok', (o) => assert.ok(o.movil?.length >= 4 && o.internet_fijo?.[0]?.porcentaje > 10 && o.portabilidades?.companias?.length >= 4 && /CC BY-SA/.test(o.como_citar ?? '') && /^\S+ de \d{4}$/.test(o.periodo ?? ''), `compañías de teléfono: ${JSON.stringify(o).slice(0, 300)}`));
 await caso('buscar_indicadores', { consulta: '¿cuánta gente se cambia de compañía de móvil?' }, 'ok', (o) => assert.ok(o.indicadores?.slice(0, 3).some((x) => x.id === 'portabilidades-movil'), `portabilidad: ${JSON.stringify(o.indicadores?.map((x) => x.id))}`));

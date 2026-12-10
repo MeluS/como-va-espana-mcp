@@ -754,10 +754,10 @@ async function aFondo(ctx, args) {
     const MEDIDAS = { horas_sol: ['horas de sol al año', 'h', 0], precipitacion_mm: ['lluvia al año', 'mm (litros por m²)', 0], dias_lluvia: ['días de lluvia al año', 'días', 0], temperatura_media: ['temperatura media del año', '°C', 1], minima_enero: ['mínima media de enero', '°C', 1], maxima_julio: ['máxima media de julio', '°C', 1] };
     const fila = (p) => ({
       provincia: p.provincia, comunidad: p.comunidad,
-      ...Object.fromEntries(Object.entries(MEDIDAS).map(([k, [que, u, d]]) => [k, p[k] == null ? null : { valor: p[k], texto: `${n(p[k], d)} ${u}`, que_es: que, estacion: p.estaciones?.[k]?.estacion ?? null, a_km_de_la_capital: p[`${k}_km`] ?? null }])),
+      ...Object.fromEntries(Object.entries(MEDIDAS).map(([k, [que, u, d]]) => [k, p[k] == null ? { valor: null, texto: 'Sin dato: ninguna estación de AEMET a 60 km o menos de la capital lo mide.', que_es: que } : { valor: p[k], texto: `${n(p[k], d)} ${u}`, que_es: que, estacion: p.estaciones?.[k]?.estacion ?? null, a_km_de_la_capital: p[`${k}_km`] ?? null }])),
     });
     const pie = {
-      periodo: C.periodo, que_es: `Valores climatológicos normales (media de ${C.periodo ?? '1981-2010'}) de la estación de AEMET más cercana a la capital de cada provincia, sin las de más de 1.500 m. No es el tiempo de un año concreto: es el clima habitual. Cada dato sale de la estación más cercana que lo mide, que puede estar en otra provincia (lo dice \`a_km_de_la_capital\`).`,
+      periodo: C.periodo, que_es: `Valores climatológicos normales (media de ${C.periodo ?? '1981-2010'}) de la estación de AEMET más cercana a la capital de cada provincia, sin las de más de 1.500 m. No es el tiempo de un año concreto: es el clima habitual. Cada dato sale de la estación más cercana que lo mide (lo dice \`a_km_de_la_capital\`), solo si está a 60 km o menos: más lejos, la provincia no tiene ese dato (35 de las 85 estaciones no miden las horas de sol). No tener dato no es cero.`,
       fuente: fuente(C.fuente, C.fuente_url), enlace,
       como_citar: `Valores climatológicos normales ${C.periodo ?? ''}. Fuente: ${C.fuente}, ${VIA} (${enlace}).`,
     };
