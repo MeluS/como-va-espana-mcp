@@ -478,7 +478,10 @@ await caso('comparar_territorios', { indicador: 'poblacion', nivel: 'municipios'
 });
 await caso('comparar_territorios', { indicador: 'renta media', nivel: 'municipios', dentro_de: 'Galicia', limite: 3 }, 'ok', (o) => assert.ok(o.indicador.id === 'renta-media' && o.territorios_con_dato > 250 && o.clasificacion.every((f) => ['A Coruña', 'Lugo', 'Ourense', 'Pontevedra'].includes(f.provincia)), `municipios de Galicia: ${JSON.stringify(o).slice(0, 300)}`));
 await caso('comparar_territorios', { indicador: 'paro', nivel: 'municipios', dentro_de: 'Madrid', limite: 3 }, 'ok', (o) => assert.ok(o.territorios_con_dato > 150 && /por cada 100 habitantes/.test(o.clasificacion[0].texto), `paro en los municipios de Madrid: ${JSON.stringify(o).slice(0, 300)}`));
-await caso('comparar_territorios', { indicador: 'paro', nivel: 'provincias', dentro_de: 'Aragón' }, 'aviso');
+// Las provincias de una comunidad: solo las suyas, con España como referencia; una comunidad de una sola provincia no se ordena.
+await caso('comparar_territorios', { indicador: 'tasa-paro', nivel: 'provincias', dentro_de: 'Aragón' }, 'ok', (o) => assert.ok(o.dentro_de?.nombre === 'Aragón' && o.territorios_con_dato === 3 && o.clasificacion.filter((f) => !f.referencia).every((f) => ['Huesca', 'Teruel', 'Zaragoza'].includes(f.nombre)), `provincias de Aragón: ${JSON.stringify(o).slice(0, 300)}`));
+await caso('comparar_territorios', { indicador: 'paro', nivel: 'provincias', dentro_de: 'Madrid' }, 'aviso');
+await caso('comparar_territorios', { indicador: 'paro', nivel: 'comunidades', dentro_de: 'Aragón' }, 'aviso');
 await caso('consultar_indicador', { indicador: 'nacimientos' }, 'ok', (o) => {
   const t = o.totales_anuales, ult = t?.anos_completos?.at(-1);
   assert.ok(ult && /^\d{4}$/.test(ult.ano) && ult.total > 250000 && ult.total < 450000 && t.aviso, `nacimientos por año: ${JSON.stringify(t)}`);

@@ -1364,7 +1364,16 @@ async function compararMunicipios(ctx, args) {
 
 async function compararTerritorios(ctx, args) {
   if (args.nivel === 'municipios') return compararMunicipios(ctx, args);
-  if (args.dentro_de) throw new Aviso('`dentro_de` solo se usa con `nivel: "municipios"` (los municipios de una provincia o comunidad).');
+  // Las provincias de una comunidad: la misma clasificación de provincias, solo con las suyas.
+  let dentro = null;
+  if (args.dentro_de) {
+    if (args.nivel !== 'provincias') throw new Aviso('`dentro_de` solo se usa con `nivel: "municipios"` (los municipios de una provincia o comunidad) o con `nivel: "provincias"` (las provincias de una comunidad).');
+    const l = (await lugaresDe(ctx, args.dentro_de, 'comunidad')).lista.find((o) => o.nivel === 'ccaa');
+    if (!l) throw new Aviso(`«${args.dentro_de}» no es una comunidad autónoma.`, { como_seguir: 'Con `nivel: "provincias"`, pasa en `dentro_de` el nombre de una comunidad («Andalucía»).' });
+    const provs = CCAA_PROV[l.codigo] ?? [];
+    if (provs.length < 2) throw new Aviso(`${l.nombre} tiene una sola provincia: no hay provincias que ordenar dentro de ella.`, { como_seguir: 'Para sus municipios, usa `nivel: "municipios"` con el mismo `dentro_de`.' });
+    dentro = { l, provs: new Set(provs) };
+  }
   let { ix, x, entendido } = await indicadorDe(ctx, args.indicador);
   // «PIB por habitante» tiene una ficha frente a la UE y otra por comunidades: se elige la que tiene el nivel pedido.
   const bit = NIVELES.find(([, nombre]) => nombre === args.nivel)?.[0] ?? 0;
@@ -1406,7 +1415,7 @@ async function compararTerritorios(ctx, args) {
     if (!c) throw new Aviso(`Sin observaciones para ${args.nivel} en el periodo exacto ${args.periodo}.`);
   }
   const asc = args.orden === 'menor_a_mayor';
-  const filas = asc ? c.rows.slice().reverse() : c.rows;
+  const filas = (asc ? c.rows.slice().reverse() : c.rows).filter(([codigo]) => !dentro || codigo === 'ES' || dentro.provs.has(codigo));
   const esRef = k !== 'paises';
   let puesto = 0, contados = 0, anterior;
   const todas = filas.map(([codigo, nombre, v, estado]) => {
@@ -1424,6 +1433,7 @@ async function compararTerritorios(ctx, args) {
     indicador: { id: x.id, nombre: x.n, unidad: x.u }, ...(entendido ? { aviso: entendido } : {}),
     nivel: args.nivel, periodo: c.t, periodo_texto: periodOf(x.ind, c.t), orden: asc ? 'de menor a mayor' : 'de mayor a menor',
     territorios_con_dato: territorios.length, clasificacion,
+    ...(dentro ? { dentro_de: { nombre: dentro.l.nombre, tipo: 'comunidad autónoma' }, ambito: `Provincias de ${dentro.l.nombre}` } : {}),
   };
   if (clasificacion.length < territorios.length) out.nota = `Se muestran ${clasificacion.length} de ${territorios.length} territorios con dato.`;
   const esp = todas.find((f) => f.referencia || f.es_espana);
@@ -1787,7 +1797,7 @@ export const INDICADORES = [
       nivel: z.enum(['comunidades', 'provincias', 'municipios', 'paises_ue']).describe('Qué se compara: comunidades autónomas, provincias, municipios (los de más de 20.000 habitantes, con el último dato) o países de la Unión Europea.'),
       orden: z.enum(['mayor_a_menor', 'menor_a_mayor']).optional().describe('De mayor a menor por defecto.'),
       limite: z.coerce.number().int().min(1).max(60).optional().describe('Cuántos territorios mostrar como máximo (todos por defecto; 20 en los municipios). Al poner un límite, la referencia nacional se da aparte.'),
-      dentro_de: texto(80).optional().describe('Con `municipios`: solo los de esa provincia o comunidad autónoma, todos, también los pequeños. Para «¿qué pueblo de Teruel tiene menos habitantes?» o «municipio más rico de Galicia».'),
+      dentro_de: texto(80).optional().describe('Con `municipios`: solo los de esa provincia o comunidad autónoma, todos, también los pequeños. Para «¿qué pueblo de Teruel tiene menos habitantes?» o «municipio más rico de Galicia». Con `provincias`: solo las de esa comunidad, para «¿qué provincia andaluza tiene más paro?».'),
     }),
     salida: SALIDA_COMPARAR,
     hacer: compararTerritorios,
