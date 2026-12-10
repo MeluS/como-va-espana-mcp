@@ -157,6 +157,7 @@ const DATOS = {
   'x/*': { fuera: 'borradores de los posts de X, no son de la web' },
   'prensa/*': { fuera: 'registro interno de los correos a medios locales (enviados, rebotes, respuestas) para el panel privado; no son datos de la web' },
   'videos-cortos/*': { fuera: 'registro de los vídeos subidos a YouTube, TikTok e Instagram (ingest/video/youtube.py, tiktok.py, instagram.py); el dato y su artículo ya llegan con ultimos_datos (noticia)' },
+  'videos-especiales/*': { fuera: 'fichas de texto de los vídeos especiales para YouTube, Instagram y TikTok (ingest/video/especial.py); el informe y su artículo ya llegan con informes_de_organismos' },
 };
 
 const SECCION = (slug) => ['resumen_de_espana', {}, null, slug];
