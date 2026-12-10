@@ -76,14 +76,38 @@ async function autorizado(request) {
 // --- Estado y ficheros en R2 ----------------------------------------------------------------------------------------
 
 let estado = null; // { t, v }
+
+// Copia en la caché del centro de datos (Cache API). Sin ella (pruebas sin Cloudflare) o si falla, se va a R2.
+const CLAVE_ESTADO = 'estado.json';
+const urlCache = (clave) => `https://cache.noticias.invalid/${clave}`;
+async function deCache(clave) {
+  try {
+    if (typeof caches === 'undefined' || !caches.default) return null;
+    const r = await caches.default.match(urlCache(clave));
+    return r ? await r.text() : null;
+  } catch { return null; }
+}
+async function aCache(clave, texto, segundos) {
+  try {
+    if (typeof caches === 'undefined' || !caches.default) return;
+    await caches.default.put(urlCache(clave), new Response(texto, { headers: { 'cache-control': `public, max-age=${segundos}` } }));
+  } catch { /* sin copia: la próxima vez se lee de R2 */ }
+}
 /** La versión vigente, leída de R2 como mucho una vez por minuto en cada instancia del Worker. */
 export async function estadoNoticias(env) {
   if (!env?.VIDEOS) return null;
   if (estado && Date.now() - estado.t < 60_000) return estado.v;
   let v = null;
   try {
-    const o = await env.VIDEOS.get(`${PREFIJO}estado.json`);
-    v = o ? await o.json() : null;
+    // Primero la copia del centro de datos de Cloudflare (la comparten todas las instancias, así una instancia
+    // recién arrancada no espera a R2); si no está o tiene más de un minuto, R2.
+    const copia = await deCache(CLAVE_ESTADO);
+    if (copia) v = JSON.parse(copia);
+    else {
+      const o = await env.VIDEOS.get(`${PREFIJO}estado.json`);
+      v = o ? await o.json() : null;
+      if (v) await aCache(CLAVE_ESTADO, JSON.stringify(v), 60);
+    }
     if (v && (!VERSION.test(v.version ?? '') || typeof v.al !== 'string')) v = null;
   } catch (e) { console.error('noticias: estado', e?.message); v = estado?.v ?? null; }
   estado = { t: Date.now(), v };
@@ -94,8 +118,13 @@ const ficheros = new Map(); // `${version}/${nombre}` → texto (solo la versió
 async function fichero(env, est, nombre) {
   const clave = `${est.version}/${nombre}`;
   if (ficheros.has(clave)) return ficheros.get(clave);
-  const o = await env.VIDEOS.get(`${PREFIJO}${clave}`);
-  const t = o ? await o.text() : null;
+  // Cada versión es fija (se publica entera con otro nombre), así que su copia en caché no envejece.
+  let t = await deCache(clave);
+  if (t === null) {
+    const o = await env.VIDEOS.get(`${PREFIJO}${clave}`);
+    t = o ? await o.text() : null;
+    if (t !== null) await aCache(clave, t, 86_400);
+  }
   for (const k of ficheros.keys()) if (!k.startsWith(`${est.version}/`)) ficheros.delete(k);
   if (t !== null) ficheros.set(clave, t);
   return t;
@@ -202,6 +231,7 @@ export async function rutasNoticias(request, env, url) {
     if (actual && actual.al > nuevo.al) return json({ ok: false, error: 'Hay una versión más nueva', actual }, 409);
     await env.VIDEOS.put(`${PREFIJO}estado.json`, JSON.stringify(nuevo), { httpMetadata: { contentType: 'application/json; charset=utf-8' } });
     estado = { t: Date.now(), v: nuevo };
+    await aCache(CLAVE_ESTADO, JSON.stringify(nuevo), 60);
     // Se guardan la vigente y la anterior (por si alguien está leyendo justo al cambiar); el resto se borra.
     const listado = await env.VIDEOS.list({ prefix: PREFIJO, delimiter: '/' });
     const versiones = (listado.delimitedPrefixes ?? []).map((x) => x.slice(PREFIJO.length, -1)).filter((v) => VERSION.test(v)).sort();
