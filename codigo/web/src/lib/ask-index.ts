@@ -7,6 +7,9 @@ import { hasPage, slugOf } from './municipios';
 import { countryList } from './compare';
 import { balancePresidents, shortName } from './balance';
 import { fuenteDelLugar } from './serie-origen';
+import { slugProvincia, slugComunidad, CCAA_SIN_INFORME } from './informe-slugs';
+import { CCAA_PROV } from './territories';
+import { RANKINGS, rankingHref } from './clasificaciones';
 import type { AskIndex, AskInd } from './preguntas';
 
 // Indicadores que ya son una variación anual: su valor dice cuánto sube o baja, no hay que comparar dos fechas.
@@ -40,5 +43,12 @@ export function askIndex(): AskIndex {
     muni: mu.rows.slice().sort((a, b) => (b[2] ?? 0) - (a[2] ?? 0)).map((r) => [r[0], r[1], !hasPage(r) ? 0 : mu.meta.dup.includes(slugOf(r[1])) ? 2 : 1]),
     pais: countryList(cat).map((c) => [c.name, c.href]),
     pres: HIDDEN.has('balance') ? [] : balancePresidents().map((p) => [shortName(p.key), `/balance/${p.key}/`, `¿Qué España ${p.end ? 'dejó' : 'deja'} ${shortName(p.key)}?`]),
+    // Informe «Cómo va <lugar>» de cada comunidad y provincia (el de un municipio va en la dirección de su ficha).
+    // Las provincias que son toda su comunidad tienen el informe de la comunidad.
+    rk: Object.fromEntries(RANKINGS.map((r) => [r.m.id, [rankingHref(r), r.h1]])),
+    cv: Object.fromEntries([
+      ...Object.keys(CCAA).filter((c) => !CCAA_SIN_INFORME.has(c)).map((c) => [`c${c}`, slugComunidad(c)]),
+      ...Object.entries(CCAA_PROV).flatMap(([c, provs]) => provs.map((pv) => [`p${pv}`, provs.length > 1 ? slugProvincia(pv) : slugComunidad(c)])),
+    ]),
   });
 }

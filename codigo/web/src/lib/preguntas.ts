@@ -27,6 +27,10 @@ export type AskIndex = {
   pais: [string, string][];
   /** Presidentes con balance: [nombre corto, dirección, título]. */
   pres: [string, string, string][];
+  /** Informe «Cómo va <lugar>» de comunidades (`c<código>`) y provincias (`p<código>`): la parte final de /como-va/<…>/. */
+  cv?: Record<string, string>;
+  /** Clasificaciones de municipios por indicador: [dirección, título]. */
+  rk?: Record<string, [string, string]>;
 };
 
 export type Level = 'es' | 'ccaa' | 'prov' | 'muni';
@@ -72,6 +76,10 @@ const FILLER = new Set(('cuanto cuanta cuantos cuantas cual cuales como que dond
   + 'cuesta cuestan vale valen costar caro cara barato alto alta bajo medio media nivel total situacion verdad cierto si no ya muy tan sobre entre respecto frente contra durante antes despues '
   + 'vive viven vivir gente personas persona ciudad pueblo municipio provincia comunidad autonoma region zona pais nacional mi me nos tu').split(' '));
 const PREP = new Set(['en', 'de', 'del', 'para', 'a']);
+// Palabras que pueden ir con un nombre de lugar cuando se busca el lugar mismo, no un dato suyo.
+const SOLO_LUGAR = new Set('como va van esta que tal informe resumen ficha datos dato balance municipio pueblo ciudad provincia comunidad ayuntamiento cifras clave compara comparar vs versus frente'.split(' '));
+const INFORME = /(^| )(como va|como van|como esta|que tal|informe|resumen|balance|ficha)( |$)/;
+const SUPERLATIVO = /(^| )(mas|menos|mayor|mayores|menor|menores|peor|peores|mejor|mejores|ranking|clasificacion|top|primeros|ultimos|lista)( |$)/;
 // Palabras de medida que no cambian de qué dato se habla.
 const GENERICAS = new Set(['precio', 'precios', 'tasa', 'tasas', 'cantidad', 'porcentaje', 'indice', 'coste', 'costes', 'valor', 'importe']);
 // Municipios cuyo nombre es también una palabra corriente: solo cuentan como lugar detrás de «en» («paro en Camas»).
@@ -410,7 +418,7 @@ const PAGES: { k: string[]; t: string; u: string }[] = [
   { k: ['coste de vida', 'coste de vida real', 'inflacion real', 'ipc real', 'ipc real con vivienda', 'inflacion del alquiler', 'ipc con alquiler', 'inflacion inquilinos', 'inflacion hipoteca', 'cuota hipoteca media'], t: 'El coste de vida real según cómo pagas tu casa', u: '/inflacion/#coste-vida' },
   { k: ['iprem', 'irph', 'irav', 'interes legal', 'interes legal del dinero', 'interes de demora', 'parametros oficiales', 'pension maxima', 'pension no contributiva', 'ingreso minimo vital', 'base maxima de cotizacion', 'precio del butano', 'bombona de butano', 'tarifa de ultimo recurso', 'tur del gas', 'cuanto puede subir el alquiler', 'tope del alquiler', 'subida del alquiler este ano'], t: 'Parámetros oficiales: IPREM, IRAV, IRPH, interés legal y más', u: '/parametros/' },
   { k: ['hipoteca', 'calculadora', 'calcular'], t: 'Calculadoras: inflación, hipoteca y piso', u: '/calculadoras/' },
-  { k: ['previsiones del fmi', 'prevision del fmi', 'previsiones', 'prevision', 'pronostico', 'fondo monetario internacional', 'fmi'], t: 'Previsiones del FMI para España', u: '/mundo/#previsiones' },
+  { k: ['previsiones del fmi', 'prevision del fmi', 'previsiones', 'prevision', 'pronostico', 'fondo monetario internacional', 'fmi'], t: 'Previsiones para la economía española: FMI, Comisión, OCDE y Banco de España', u: '/previsiones/' },
   { k: ['paises de la ocde', 'la ocde', 'ocde', 'g20', 'en el mundo', 'banco mundial', 'estados unidos', 'eeuu', 'reino unido', 'japon', 'china'], t: 'España en el mundo: frente a la OCDE y el G20', u: '/mundo/' },
 ];
 
@@ -636,7 +644,9 @@ export function parse(q: string, ix: AskIndex): Parsed {
       // una palabra corriente («Camas», «Oliva»), solo detrás de «en» (o de «de» si es una ciudad grande: «población de Pinto»).
       const big = places.filter((p) => p.level !== 'muni' || (p.rank ?? 0) < 1500);
       const prep = s > 0 && PREP.has(all[s - 1]);
-      const ok = len > 1 ? places : AMBIG.has(all[s]) ? (s > 0 && all[s - 1] === 'en' ? places : places.filter((p) => p.level !== 'muni' || (prep && (p.rank ?? 999) < 300))) : prep ? places : big;
+      // La pregunta es solo el nombre («Abejar», «cómo va Abejar», «informe de Abejar»): vale cualquier pueblo, por pequeño que sea.
+      const solo = all.every((w, k) => (k >= s && k < s + len) || STOP.has(w) || SOLO_LUGAR.has(w));
+      const ok = len > 1 || solo ? places : AMBIG.has(all[s]) ? (s > 0 && all[s - 1] === 'en' ? places : places.filter((p) => p.level !== 'muni' || (prep && (p.rank ?? 999) < 300))) : prep ? places : big;
       if (!ok.length) continue;
       found = { places: ok, from: s, len };
       break;
@@ -711,6 +721,118 @@ export function parse(q: string, ix: AskIndex): Parsed {
   }
   if (!imposible && out.avisoConsulta && out.ids[0] === 'tasa-paro' && islaConParoIstac(q)) out.enlaceParoInsular = true;
   return out;
+}
+
+/** Páginas de la web que se piden con estas frases. Solo para el buscador de la web (extrasWeb): no cambian lo que
+ *  `parse` entiende, que comparten el chat y el MCP. */
+const PAGINAS_WEB: { k: string[]; t: string; u: string }[] = [
+  { k: ['acertaron las previsiones', 'aciertos de las previsiones', 'fallaron las previsiones', 'errores de las previsiones'], t: '¿Acertaron las previsiones?', u: '/previsiones/aciertos/' },
+  { k: ['donde vivir', 'donde se vive mejor', 'mejor sitio para vivir', 'mejor lugar para vivir', 'mejor ciudad para vivir', 'donde mudarme', 'a donde mudarme', 'calidad de vida'], t: '¿Dónde se vive mejor para ti?', u: '/donde-vivir/' },
+  { k: ['mapa interactivo', 'mapa de espana', 'en el mapa', 'mapa'], t: 'Mapa de España con datos oficiales', u: '/mapa/' },
+  { k: ['sueldo del alcalde', 'cuanto cobra el alcalde', 'sueldo de los alcaldes', 'cuanto cobran los alcaldes', 'sueldo alcalde'], t: 'Sueldo del alcalde de cada municipio', u: '/gobierno/sueldos/#alcalde' },
+  { k: ['grafica a medida', 'hacer una grafica', 'crear una grafica', 'mi propia grafica', 'hacer un grafico', 'crear un grafico'], t: 'Gráfica a medida: elige el dato, los lugares y los años', u: '/grafica-a-medida/' },
+  { k: ['cuentas de la web', 'quien paga la web', 'quien financia la web', 'cuanto cuesta la web', 'financiacion de la web'], t: 'Las cuentas de la web: de dónde sale cada euro', u: '/cuentas/' },
+  { k: ['prensa local', 'notas de prensa', 'periodistas locales'], t: 'Prensa local: los datos de tu provincia, el día que salen', u: '/prensa-local/' },
+  { k: ['docentes', 'profesores', 'para clase', 'actividades de clase', 'ejercicios de economia'], t: 'Para docentes: actividades de Economía con datos reales', u: '/docentes/' },
+  { k: ['insertar en mi web', 'poner en mi web', 'widget', 'incrustar'], t: 'Pon los datos de tu municipio en tu web', u: '/insertar/municipio/' },
+  { k: ['servidor mcp', 'mcp', 'chatgpt', 'claude', 'gemini', 'asistente de ia', 'inteligencia artificial'], t: 'Servidor MCP: los datos en tu asistente de IA', u: '/mcp/' },
+  { k: ['descargar datos', 'datos abiertos', 'descargar csv', 'en csv', 'api'], t: 'Datos abiertos: descarga todo en CSV y JSON', u: '/datos-abiertos/' },
+  { k: ['in english', 'english', 'en ingles'], t: 'How is Spain doing? (in English)', u: '/en/' },
+  { k: ['boletin', 'newsletter', 'suscribirme', 'suscribirse'], t: 'Boletín semanal por correo', u: '/boletin/' },
+  { k: ['avisame', 'alertas', 'avisos', 'notificaciones'], t: 'Avisos: te escribimos cuando sale un dato', u: '/avisos/' },
+  { k: ['erratas', 'fe de erratas', 'correcciones'], t: 'Fe de erratas', u: '/erratas/' },
+  { k: ['estado de los datos', 'control de calidad', 'datos atrasados'], t: 'Estado de los datos: cada dato, vigilado', u: '/estado/' },
+  { k: ['informes de organismos', 'que dice el banco de espana', 'informe del banco de espana', 'informe de la ocde', 'informe del fmi'], t: 'Informes de organismos: lo que dicen y nuestros datos', u: '/informes/' },
+  { k: ['eurodiputados', 'que votan en europa', 'parlamento europeo', 'eurocamara'], t: 'Parlamento Europeo: qué votan los partidos españoles', u: '/europa/parlamento/' },
+  { k: ['supermercado mas barato', 'supermercados', 'supermercado'], t: 'La compra en el supermercado (OCU)', u: '/precios/supermercados/' },
+  { k: ['precios de navidad', 'cesta de navidad', 'navidad'], t: 'Los precios de los alimentos de Navidad (OCU)', u: '/precios/navidad/' },
+  { k: ['llegar a fin de mes', 'solvencia de los hogares', 'solvencia'], t: 'La solvencia económica de los hogares (OCU)', u: '/empresas-hogares/solvencia/' },
+  { k: ['ranking', 'clasificacion', 'clasificaciones'], t: 'Clasificaciones de municipios: los primeros y los últimos', u: '/clasificacion/' },
+  { k: ['informe de mi municipio', 'informe de mi pueblo', 'como va mi pueblo', 'como va mi municipio', 'como va mi ciudad'], t: 'Cómo va tu municipio: el informe de cada lugar', u: '/como-va/' },
+  { k: ['apoyar la web', 'donar', 'donacion', 'apoyar'], t: 'Apoya esta web', u: '/apoya/' },
+  { k: ['instalar la app', 'app', 'aplicacion'], t: 'Instalar la web como app en el móvil', u: '/app/' },
+];
+
+/** Lo que el buscador de la web añade a lo que entiende `parse`: las páginas que la pregunta nombra, el informe
+ *  «Cómo va <lugar>» y, en «¿dónde hay más paro?», la clasificación de municipios y el mapa. `delante` va antes que los
+ *  resultados por nombre; `detras`, con las páginas de al lado. */
+export function extrasWeb(q: string, p: Parsed, ix: AskIndex): { delante: { t: string; u: string; k: string }[]; detras: { t: string; u: string; k: string }[] } {
+  const all = tokens(q);
+  const texto = ` ${all.join(' ')} `;
+  const delante: { t: string; u: string; k: string }[] = [];
+  const detras: { t: string; u: string; k: string }[] = [];
+  for (const pg of PAGINAS_WEB) if (pg.k.some((k) => texto.includes(` ${tokens(k).join(' ')} `))) delante.push({ t: pg.t, u: pg.u, k: 'Página' });
+  const inf = informeDe(p.place, ix);
+  if (inf) (INFORME.test(all.join(' ')) || !p.ids.length ? delante : detras).push(inf);
+  if (p.ids.length && SUPERLATIVO.test(all.join(' ')) && (!p.place || p.place.level === 'es')) {
+    const rk = /(^| )(provincias?|comunidad(es)?|regione?s?|paises)( |$)/.test(all.join(' ')) ? null : p.ids.map((id) => ix.rk?.[id]).find(Boolean);
+    if (rk) delante.push({ t: rk[1], u: rk[0], k: 'Clasificación' });
+    const conMapa = p.ids.find((id) => (ix.ind[id][3] & 3) !== 0);
+    if (conMapa) {
+      const t = all.join(' '), bits = ix.ind[conMapa][3];
+      const n: Level = /(^| )(comunidad|comunidades|region|regiones)( |$)/.test(t) && (bits & 1) ? 'ccaa'
+        : /(^| )(municipio|municipios|pueblo|pueblos|ciudad|ciudades)( |$)/.test(t) && (bits & 4) ? 'muni' : (bits & 2) ? 'prov' : 'ccaa';
+      delante.push({ t: `Mapa: ${ix.ind[conMapa][0]} por ${n === 'prov' ? 'provincias' : n === 'muni' ? 'municipios' : 'comunidades'}`, u: `/mapa/?${new URLSearchParams({ d: conMapa, n })}`, k: 'Mapa' });
+    }
+  }
+  return { delante, detras };
+}
+
+/** Distancia de edición con tope: ¿están a `max` letras o menos? */
+function distancia(a: string, b: string, max: number): number {
+  if (Math.abs(a.length - b.length) > max) return max + 1;
+  let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i];
+    let fila = i;
+    for (let j = 1; j <= b.length; j++) { cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); fila = Math.min(fila, cur[j]); }
+    if (fila > max) return max + 1;
+    prev = cur;
+  }
+  return prev[b.length];
+}
+const vocabCache = new WeakMap<AskIndex, Map<number, string[]>>();
+/** Las palabras que el buscador entiende (temas, páginas, indicadores y lugares), por longitud. */
+function vocabulario(ix: AskIndex): Map<number, string[]> {
+  let v = vocabCache.get(ix);
+  if (v) return v;
+  const todas = new Set<string>();
+  const meter = (frase: string) => { for (const w of tokens(frase)) if (w.length >= 4 && !STOP.has(w) && !FILLER.has(w)) todas.add(w); };
+  for (const t of TOPICS) t.k.forEach(meter);
+  for (const pg of [...PAGES, ...PAGINAS_WEB]) pg.k.forEach(meter);
+  for (const i of Object.values(ix.ind)) meter(i[0]);
+  for (const k of namesOf(ix).keys()) meter(k);
+  v = new Map();
+  for (const w of todas) { const l = v.get(w.length); if (l) l.push(w); else v.set(w.length, [w]); }
+  vocabCache.set(ix, v);
+  return v;
+}
+/** La pregunta con cada palabra desconocida de cinco letras o más cambiada por la más parecida, o null si no cambia nada. */
+export function corregir(q: string, ix: AskIndex): string | null {
+  const v = vocabulario(ix);
+  const conocida = (w: string) => v.get(w.length)?.includes(w);
+  let cambio = false;
+  const out = tokens(q).map((w) => {
+    if (w.length < 5 || /\d/.test(w) || STOP.has(w) || FILLER.has(w) || conocida(w)) return w;
+    const max = w.length >= 9 ? 2 : 1;
+    let mejor = '', d = max + 1;
+    for (let l = w.length - max; l <= w.length + max; l++) for (const c of v.get(l) ?? []) {
+      if (c[0] !== w[0]) continue;
+      const x = distancia(w, c, max);
+      if (x < d) { d = x; mejor = c; }
+    }
+    if (!mejor) return w;
+    cambio = true;
+    return mejor;
+  });
+  return cambio ? out.join(' ') : null;
+}
+
+/** El informe «Cómo va <lugar>» de un municipio, provincia o comunidad, o null si no lo tiene. */
+export function informeDe(p: Place | null, ix: AskIndex): { t: string; u: string; k: string } | null {
+  if (!p || p.level === 'es') return null;
+  const slug = p.level === 'muni' ? p.href.match(/^\/municipio\/([a-z0-9-]+)\/$/)?.[1] : ix.cv?.[`${p.level === 'ccaa' ? 'c' : 'p'}${p.code}`];
+  return slug ? { t: `Cómo va ${p.name}: el informe con sus cifras clave`, u: `/como-va/${slug}/`, k: 'Informe de lugar' } : null;
 }
 
 /** El indicador del tema que mejor responde en ese lugar, y en qué nivel hay que mirarlo. */
