@@ -155,6 +155,7 @@ const DATOS = {
   'historial/*.json': ['consultar_indicador', { indicador: 'tasa-paro' }, 'revisiones_de_la_fuente'],
   'historial/territorios.json': ['ultimos_datos', { territorio: 'Palencia', tipo: 'municipio', dias: 45 }, 'lugar'],
   'x/*': { fuera: 'borradores de los posts de X, no son de la web' },
+  'prensa/*': { fuera: 'registro interno de los correos a medios locales (enviados, rebotes, respuestas) para el panel privado; no son datos de la web' },
   'videos-cortos/*': { fuera: 'registro de los vídeos subidos a YouTube, TikTok e Instagram (ingest/video/youtube.py, tiktok.py, instagram.py); el dato y su artículo ya llegan con ultimos_datos (noticia)' },
 };
 
