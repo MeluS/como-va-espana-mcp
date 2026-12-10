@@ -303,7 +303,7 @@ async function sseAJson(r) {
   return new Response(cuerpo, { status: r.status, statusText: r.statusText, headers });
 }
 
-export const esRutaMcp = (pathname) => pathname === '/mcp' || pathname === '/mcp/';
+export { esRutaMcp } from '../rutas.js';
 
 export async function rutasMcp(request, env, ctx, url) {
   if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
