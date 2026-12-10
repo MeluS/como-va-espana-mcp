@@ -1188,7 +1188,8 @@ await caso('donde_vivir', { alquiler: '4', paro: 3, sol: 1 }, 'ok', (o) => {
   assert.ok(o.primeros[0].encaje >= o.primeros[9].encaje && o.primeros[0].encaje <= 100);
   const alq = o.primeros[0].por_que.find((x) => x.cosa === 'Alquiler más barato');
   assert.ok(/según el Índice Inmobiliario Fotocasa \(.+\)$/.test(alq.texto), `alquiler: ${alq.texto}`);
-  assert.ok(o.primeros.every((l) => l.por_que.every((x) => x.sin_dato || (/\(.+\)$/.test(x.texto) && /\d+ de \d+/.test(x.puesto)))));
+  assert.ok(o.primeros.every((l) => l.por_que.length === 3 && l.por_que.every((x) => /\(.+\)$/.test(x.texto) && /\d+ de \d+/.test(x.puesto))), 'en el orden solo lugares con dato de todo');
+  assert.ok(/Ceuta|Melilla/.test(o.fuera_del_orden ?? ''), 'los que no tienen alquiler se dicen aparte');
   assert.ok(o.cosas_pesadas.length === 3 && o.cosas_pesadas.every((c) => c.periodo && c.fuente));
   assert.ok(/no una clasificación de la web/.test(o.resumen) && /\?alquiler=4&paro=3&sol=1$/.test(o.enlace), `enlace: ${o.enlace}`);
   assert.ok(!/\b(porque|debido a|a causa de)\b/i.test(o.resumen), 'no atribuye causas');
@@ -1201,7 +1202,16 @@ await caso('donde_vivir', { nivel: 'municipios', renta: 4, comunidad: 'Madrid', 
 });
 await caso('donde_vivir', { renta: 2, lugar: 'Getafe' }, 'aviso');
 await caso('donde_vivir', { renta: 2, comunidad: 'Narnia' }, 'aviso');
-await caso('donde_vivir', { alquiler: 4, comprar: 4, paro: 4, renta: 4, sueldo: 4, seguridad: 4, sanidad: 4, internet: 4, aire: 4, sol: 4, invierno: 4, verano: 4, nivel: 'municipios', limite: 30 }, 'ok', (o) => assert.equal(o.primeros.length, 30));
+await caso('donde_vivir', { alquiler: 4, comprar: 4, paro: 4, renta: 4, sueldo: 4, seguridad: 4, sanidad: 4, internet: 4, aire: 4, sol: 4, invierno: 4, verano: 4, nivel: 'municipios', limite: 30 }, 'ok', (o) => {
+  assert.ok(o.primeros.length > 0 && o.primeros.length <= 30 && /Sueldos/.test(o.no_se_pesa) && o.cosas_pesadas.length === 10, `todo pesado: ${JSON.stringify(o).slice(0, 300)}`);
+  assert.ok(o.primeros.every((l) => l.por_que.every((x) => !/provincia|comunidad/.test(x.origen ?? ''))), 'un municipio nunca toma el dato de su provincia o su comunidad');
+});
+// Sin dato propio no se entra en el orden (9-12-2026): Barañáin no tiene paro ni alquiler de Fotocasa.
+await caso('donde_vivir', { nivel: 'municipios', alquiler: 3, paro: 4, lugar: 'Barañáin' }, 'ok', (o) => {
+  assert.ok(/No entra en el orden/.test(o.lugar_buscado.fuera_del_orden) && !o.primeros.some((l) => /Barañ/.test(l.lugar)), `Barañáin: ${JSON.stringify(o.lugar_buscado)}`);
+  assert.ok(o.primeros.length === 10 && /no entran en el orden/.test(o.fuera_del_orden));
+});
+await caso('donde_vivir', { nivel: 'municipios', sueldo: 4 }, 'ok', (o) => assert.ok(o.sin_pesos && /solo se publica por comunidad/.test(o.no_se_pesa) && o.cosas_que_se_pueden_pesar.length === 10));
 await caso('calcular_tu_inflacion', {}, 'ok', (o) => assert.ok(o.tu_inflacion?.texto && o.ipc_oficial && o.por_grupos.length >= 10 && /no es una estadística oficial/i.test(o.como_leer), `tu inflación: ${JSON.stringify(o).slice(0, 300)}`));
 await caso('calcular_tu_inflacion', { lugar: 'Soria', alimentos: 400, transporte: 200, vivienda_y_luz: 150 }, 'ok', (o) => {
   assert.equal(o.lugar, 'Soria');
