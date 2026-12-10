@@ -1041,13 +1041,19 @@ async function presupuestos(ctx, args) {
   const P = await leer(ctx, `/mcp-datos/presupuestos/${ano}.json`, `los Presupuestos de ${ano}`);
   const enlace = `${SITE}/presupuestos/${ano}/`;
   const parte = (v) => Number(((v / P.total) * 100).toFixed(2));
-  const cab = {
-    ano: P.ano, situacion: P.estado === 'prorrogado' ? `Prorrogado: sigue en vigor el de ${P.prorroga_de}.` : `Aprobado${P.ley ? ` (${P.ley})` : ''}.`,
+  // Lo comparable entre años es el total sin la Seguridad Social: las prórrogas no la publican.
+  const sinSS = (y) => y.total_without_social_security ?? (y.includes_social_security ? null : y.total);
+  const sinSSP = P.total_sin_seguridad_social ?? sinSS(I.years.find((y) => y.year === ano) ?? {});
+  const origen = P.prorroga_de ? I.years.find((y) => y.year === P.prorroga_de) : null;
+  const cab = sinVacios({
+    ano: P.ano, situacion: P.estado === 'prorrogado' ? `Prorrogado: sigue en vigor el de ${P.prorroga_de}, salvo los créditos de actuaciones que terminaban ese año.` : `Aprobado${P.ley ? ` (${P.ley})` : ''}.`,
     total: P.total, total_texto: eur(P.total), que_incluye: P.alcance, incluye_la_seguridad_social: P.incluye_seguridad_social,
-  };
+    total_sin_seguridad_social: sinSSP, total_sin_seguridad_social_texto: sinSSP == null ? null : eur(sinSSP),
+  });
   const pie = {
-    otros_anos: I.years.filter((y) => y.year !== ano).map((y) => ({ ano: y.year, situacion: y.status, total_texto: eur(y.total), incluye_la_seguridad_social: y.includes_social_security })),
-    aviso_al_comparar_anos: 'Los totales de los años aprobados incluyen la Seguridad Social y los de los prorrogados no: no se comparan sin más.',
+    otros_anos: I.years.filter((y) => y.year !== ano).map((y) => sinVacios({ ano: y.year, situacion: y.status, total_texto: eur(y.total), incluye_la_seguridad_social: y.includes_social_security, total_sin_seguridad_social_texto: sinSS(y) == null ? null : eur(sinSS(y)) })),
+    aviso_al_comparar_anos: 'Los totales de los años aprobados incluyen la Seguridad Social y los de los prorrogados no: entre unos y otros se compara `total_sin_seguridad_social`, nunca `total`.'
+      + (origen && sinSS(origen) != null ? ` El de ${ano} (${eur(P.total)}) se compara con los ${eur(sinSS(origen))} de la ley de ${origen.year} sin la Seguridad Social, no con su total de ${eur(origen.total)}. La prórroga no arrastra los créditos de actuaciones que terminaban en ${origen.year}, sobre todo de los fondos europeos de recuperación (artículo 38 de la Ley General Presupuestaria).` : ''),
     fuente: fuente(P.fuente, P.fuente_url), enlace,
     como_citar: `Presupuestos Generales del Estado de ${P.ano}. Fuente: ${P.fuente}, ${VIA} (${enlace}).`,
   };

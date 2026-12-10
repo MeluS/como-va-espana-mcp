@@ -370,6 +370,7 @@ function presupuesto(ano: string) {
   return {
     ano: p.year, estado: p.status, ley: p.law ?? y.law ?? null, prorroga_de: p.extended_from ?? null, alcance: p.scope, incluye_seguridad_social: !!p.includes_social_security,
     fuente: p.source, fuente_url: p.source_url, total: p.total,
+    total_sin_seguridad_social: p.total_without_social_security ?? y.total_without_social_security ?? (p.includes_social_security ? null : p.total),
     politicas: (p.by_policy?.children ?? []).map(nodo), ministerios: (p.by_ministry?.children ?? []).map(nodo),
   };
 }
