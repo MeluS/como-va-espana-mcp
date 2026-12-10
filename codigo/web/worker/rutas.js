@@ -4,5 +4,5 @@
 export const esRutaMcp = (pathname) => pathname === '/mcp' || pathname === '/mcp/';
 export const esRutaPanel = (p) => p === '/panel' || p === '/panel/' || p === '/panel/datos' || p === '/panel/entrar' || p === '/panel/salir';
 export const esRutaBuscador = p => p === '/api/buscador' || p.startsWith('/api/buscador/');
-export const esRutaWidget = p => /^\/insertar\/lugar\/[^/]+(\/|\.json)?$/.test(p);
+export const esRutaWidget = p => /^\/insertar\/lugar\/[^/]+(\/|\.json)?$/.test(p) || /^\/api\/docentes\/reto\/\d{5}\.json$/.test(p);
 export const RUTA_TELEGRAM = '/api/telegram/preguntas';

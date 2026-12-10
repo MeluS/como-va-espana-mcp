@@ -1370,6 +1370,16 @@ for (const g of GUIAS_CLASE) await caso('actividades_de_clase', { guia: g.guia }
   const pagina = await limpio(new URL(o.enlace).pathname);
   assert.ok(pagina.includes(o.titulo) && pagina.includes(o.idea.slice(0, 60)) && PAGINA_DOCENTES.includes(o.titulo), `la página de la guía ${g.guia} no dice lo mismo`);
 });
+// Reto con tu municipio: preguntas con las cifras del municipio, cada una con su periodo, y la misma respuesta en /api/docentes/reto/<ine>.json.
+await caso('actividades_de_clase', { municipio: 'Soria' }, 'ok', async (o) => {
+  assert.equal(o.codigo_ine, '42173');
+  assert.ok(o.retos?.length >= 4 && o.retos.every((r) => r.pregunta && r.dato && r.respuesta && /\([^()]*\d{4}\)/.test(r.dato)), `reto de Soria: ${JSON.stringify(o.retos).slice(0, 400)}`);
+  assert.ok(o.retos.some((r) => /Fotocasa/.test(r.dato)) && o.tabla?.poblacion?.periodo, `reto de Soria sin alquiler o sin tabla: ${JSON.stringify(o.tabla)}`);
+  assert.ok(!o.retos.some((r) => /\b0 (habitantes|personas)\b/.test(r.dato)), 'reto con un cero inventado');
+  const web = await (await fetch(new URL('/api/docentes/reto/42173.json', URL_MCP))).json();
+  assert.deepEqual(web.retos.map((r) => r.dato), o.retos.map((r) => r.dato), 'el reto de la web y el del MCP no dicen lo mismo');
+});
+await caso('actividades_de_clase', { municipio: 'Villanoexiste del Ejemplo' }, 'aviso');
 // Generación eléctrica por tecnología (Red Eléctrica).
 await caso('datos_a_fondo', { tema: 'generacion_electrica' }, 'ok', (o) => {
   const e = o.espana_ultimos_12_meses;

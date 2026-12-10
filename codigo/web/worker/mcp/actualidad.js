@@ -1,3 +1,4 @@
+import { retoMunicipio } from './reto-municipio.js';
 import quintilesECV from "../../../ingest/ecv-quintiles.json" with { type: "json" };
 // Herramientas de actualidad y de contexto: el resumen general, los titulares de prensa, los contratos y las
 // subvenciones, los apartados con datos propios, el glosario y la información sobre los datos.
@@ -1056,6 +1057,15 @@ async function actividadesDeClase(ctx, args) {
   const guias = D.guias ?? [];
   const enlaceGuia = (g) => `${SITE}/docentes/guias/${g.id}/`;
   const fichaGuia = (g) => ({ guia: g.id, titulo: g.titulo, idea: g.idea, enlace: enlaceGuia(g) });
+  if (args.municipio) {
+    const r = await retoMunicipio(ctx, args.municipio);
+    if (!r) throw new Aviso(`No encuentro el municipio «${args.municipio}» o no tiene datos para el reto. Prueba con su nombre exacto o su código INE de cinco cifras.`);
+    return sinVacios({
+      ...r, enlace: `${SITE}/docentes/reto/?municipio=${r.codigo_ine}`,
+      como_citar: `Reto con ${r.municipio}, actividad de clase de ${SITE_NAME} con datos oficiales (${SITE}/docentes/reto/), licencia ${LICENSE.name}.`,
+      actividades_relacionadas: D.actividades.filter((a) => ['tu-municipio', 'despoblacion', 'paro'].includes(a.id)).map(ficha),
+    });
+  }
   if (args.guia) {
     const q = norm(args.guia);
     const g = guias.find((x) => x.id === slug(args.guia) || norm(x.titulo) === q) ?? guias.find((x) => norm(x.titulo).includes(q) || x.id.includes(slug(args.guia)));
@@ -1772,9 +1782,10 @@ export const ACTUALIDAD = [
   {
     nombre: 'actividades_de_clase',
     titulo: 'Actividades de clase con datos reales (para docentes)',
-    descripcion: 'Las actividades de clase de la página para docentes, para ESO, Bachillerato y FP (Matemáticas, Geografía e Historia, Economía, Economía y Emprendimiento, Educación en Valores Cívicos y Éticos, Digitalización, Ciencias Aplicadas e Itinerario personal para la empleabilidad): cada una con el saber básico del currículo (LOMLOE, con su real decreto en el BOE), el objetivo, los pasos con sus minutos, las preguntas con una respuesta modelo, la solución con las cifras oficiales de hoy y su periodo, los errores habituales, una variante más fácil y otra más difícil y la rúbrica. Sin `actividad` da la lista, que se filtra por `curso`, `materia` o palabras. Úsalo para «una actividad de estadística para 2.º de ESO», «¿cómo explico la inflación en Bachillerato con datos?», «una práctica de correlación con datos reales», «leer una nómina en FP» o «material para Geografía sobre despoblación». Con `guia`, las guías «Cómo leer…» (una gráfica de líneas, un mapa de colores, un porcentaje y un punto porcentual, una tasa interanual, un dato en % del PIB, una encuesta y su margen de error, un índice base 100 y por qué el periodo va junto a la cifra), para «¿cómo explico la diferencia entre punto y porcentaje?».',
+    descripcion: 'Las actividades de clase de la página para docentes, para ESO, Bachillerato y FP (Matemáticas, Geografía e Historia, Economía, Economía y Emprendimiento, Educación en Valores Cívicos y Éticos, Digitalización, Ciencias Aplicadas e Itinerario personal para la empleabilidad): cada una con el saber básico del currículo (LOMLOE, con su real decreto en el BOE), el objetivo, los pasos con sus minutos, las preguntas con una respuesta modelo, la solución con las cifras oficiales de hoy y su periodo, los errores habituales, una variante más fácil y otra más difícil y la rúbrica. Sin `actividad` da la lista, que se filtra por `curso`, `materia` o palabras. Úsalo para «una actividad de estadística para 2.º de ESO», «¿cómo explico la inflación en Bachillerato con datos?», «una práctica de correlación con datos reales», «leer una nómina en FP» o «material para Geografía sobre despoblación». Con `guia`, las guías «Cómo leer…» (una gráfica de líneas, un mapa de colores, un porcentaje y un punto porcentual, una tasa interanual, un dato en % del PIB, una encuesta y su margen de error, un índice base 100 y por qué el periodo va junto a la cifra), para «¿cómo explico la diferencia entre punto y porcentaje?». Con `municipio`, el reto con las cifras de ese municipio, para «una actividad de clase con los datos de Teruel».',
     entrada: z.object({
       actividad: texto(80).optional().describe('Una actividad: su identificador (campo `actividad` de la lista), su número o su título.'),
+      municipio: texto(80).optional().describe('Un municipio (nombre o código INE de cinco cifras) para el «reto con tu municipio»: preguntas de clase con sus cifras reales, cada una con su periodo y la comparación con España (y la población con su provincia).'),
       guia: texto(80).optional().describe('Una guía «Cómo leer…»: su identificador (campo `guia` de la lista, por ejemplo «porcentaje-y-punto» o «indice-base-100») o su título.'),
       curso: z.enum(['eso12', 'eso34', 'bach', 'fp']).optional().describe('Solo las de un curso: `eso12` (1.º y 2.º de ESO), `eso34` (3.º y 4.º de ESO), `bach` (Bachillerato) o `fp`.'),
       materia: texto(60).optional().describe('Solo las de una materia, por ejemplo «Matemáticas», «Geografía» o «Economía».'),
