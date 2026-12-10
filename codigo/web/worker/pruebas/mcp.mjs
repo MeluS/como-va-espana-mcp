@@ -275,6 +275,7 @@ await caso('consultar_indicador', { indicador: 'muertes-trafico' }, 'ok', (o) =>
   const t = o.en_lo_que_va_de_ano;
   assert.ok(t && t.fallecidos > 0 && t.fallecidos_anterior > 0 && /^\d{4}-\d{2}-\d{2}$/.test(t.hasta) && /24 horas .*del 1 de enero al \d+ de \w+ de \d{4}/.test(t.texto), `muertes en carretera este año: ${JSON.stringify(t).slice(0, 300)}`);
   assert.ok(t.por_comunidad?.length === 19 && t.por_comunidad.reduce((a, x) => a + x.fallecidos, 0) === t.fallecidos && /provisional/i.test(t.aviso), 'las comunidades no suman el total de fallecidos a 24 horas');
+  assert.ok(o.fallecidos_a_30_dias?.valor > 1000 && /^\d{4}$/.test(o.fallecidos_a_30_dias.periodo) && /personas \(\d{4}\)$/.test(o.fallecidos_a_30_dias.texto), `fallecidos a 30 días: ${JSON.stringify(o.fallecidos_a_30_dias)}`);
 });
 await caso('consultar_territorio', { lugar: 'Teruel', tipo: 'provincia' }, 'ok', (o) => {
   const t = o.muertes_en_carretera_este_ano;
