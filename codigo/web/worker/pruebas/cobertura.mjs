@@ -57,6 +57,7 @@ const DATOS = {
   'europa/regiones-ue.json': ['consultar_territorio', { lugar: 'Andalucía' }, 'europa'],
   'trafico/fallecidos-24h.json': ['consultar_indicador', { indicador: 'muertes-trafico' }, 'en_lo_que_va_de_ano'],
   'trabajo/nomina.json': ['calculadoras', { calculo: 'sueldo_neto', sueldo: 30000 }, 'entre_los_asalariados'],
+  'impuestos/esfuerzo-fiscal.json': ['datos_a_fondo', { tema: 'presion_y_esfuerzo_fiscal' }, 'esfuerzo_fiscal'],
   'impuestos/gasto-funciones.json': ['calculadoras', { calculo: 'recibo_impuestos', sueldo: 30000 }, 'a_que_se_dedica'],
   'trabajo/accidentes-avance.json': ['consultar_indicador', { indicador: 'accidentes-trabajo-mortales' }, 'en_lo_que_va_de_ano'],
   'alimentos/precios-origen.json': ['datos_a_fondo', { tema: 'precios_de_los_alimentos', consulta: 'aceite' }, 'precios_en_origen'],
@@ -188,6 +189,8 @@ const PAGINAS = {
   'europa': ['comparar_territorios', { indicador: 'tasa-paro', nivel: 'paises_ue' }, null],
   'mundo': ['datos_a_fondo', { tema: 'espana_en_el_mundo' }, null],
   'inflacion': ['datos_a_fondo', { tema: 'mapa_de_la_inflacion' }, 'provincias'],
+  'impuestos': ['datos_a_fondo', { tema: 'presion_y_esfuerzo_fiscal' }, 'presion_fiscal'],
+  'media': ['datos_a_fondo', { tema: 'presion_y_esfuerzo_fiscal' }, 'video'], // vídeos pequeños de la web (public/media)
   'calculadoras': ['calculadoras', { calculo: 'cuota_hipoteca', importe: 200000, anos: 30 }, 'cuota_al_mes'],
   'historias': ['historias', {}, 'titular'],
   'previsiones': ['previsiones_economicas', {}, 'por_variable'],

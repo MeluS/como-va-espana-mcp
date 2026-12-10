@@ -28,6 +28,7 @@ import { SECTIONS, PORTADA, SPECIAL } from './sections';
 import { SECTION_PAGES } from './section-pages';
 import { loadMundo, loadPrevisiones, rankingsMundo } from './mundo-data';
 import { EN_LA_WEB, valorM, puestoTexto } from './mundo';
+import { datosImpuestos } from './impuestos';
 import { CCAA } from './territories';
 import { elections as eleccionesGen, comparableOf, type Result as ResultadoGen } from './elecciones';
 import { seguimiento, EXPLICA, REGLA_DOS_MESES, type Dato } from './legislatura';
@@ -514,6 +515,7 @@ function temas() {
     demografia: readData<any>('demografia/demografia.json') ?? null,
     ejecucion: loadInfraEjecucion() ?? null,
     mundo: mundo(),
+    impuestos: datosImpuestos(),
     previsiones: loadPrevisiones(),
     inflacion: (() => {
       const h = readData<any>('inflacion/hogares.json');

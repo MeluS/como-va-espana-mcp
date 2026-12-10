@@ -1162,6 +1162,12 @@ await caso('datos_a_fondo', { tema: 'espana_en_el_mundo', consulta: 'esperanza d
 });
 // Cuña fiscal y pensión frente al último sueldo (OCDE).
 await caso('datos_a_fondo', { tema: 'espana_en_el_mundo', consulta: 'cuña fiscal' }, 'ok', (o) => assert.ok(o.id === 'cuna-fiscal' && /coste laboral/.test(o.unidad ?? '') && o.puesto_de_mayor_a_menor, `cuña fiscal: ${JSON.stringify(o).slice(0, 300)}`));
+await caso('datos_a_fondo', { tema: 'presion_y_esfuerzo_fiscal' }, 'ok', (o) => {
+  assert.ok(o.presion_fiscal?.periodo && o.presion_fiscal.espana > 20 && o.presion_fiscal.union_europea > 20 && /Eurostat/.test(o.presion_fiscal.texto), `presión fiscal: ${JSON.stringify(o.presion_fiscal).slice(0, 300)}`);
+  assert.ok(o.esfuerzo_fiscal?.periodo && /Cálculo propio/.test(o.esfuerzo_fiscal.aviso) && o.esfuerzo_fiscal.critica && o.esfuerzo_fiscal.paises.length >= 25, `esfuerzo fiscal: ${JSON.stringify(o.esfuerzo_fiscal).slice(0, 300)}`);
+  assert.ok(o.de_donde_sale?.partidas?.length >= 6 && o.de_donde_sale.partidas.every((p) => p.espana !== undefined), `partidas: ${JSON.stringify(o.de_donde_sale).slice(0, 300)}`);
+  assert.ok(o.presion_fiscal_paises_ue.some((p) => p.pais === 'España') && o.enlace.endsWith('/impuestos/'), 'clasificación y enlace');
+});
 await caso('datos_a_fondo', { tema: 'espana_en_el_mundo', consulta: 'pensión frente al último sueldo' }, 'ok', (o) => assert.ok(o.id === 'pension-sobre-sueldo', `pensión sobre el sueldo: ${JSON.stringify(o).slice(0, 300)}`));
 await caso('datos_a_fondo', { tema: 'espana_en_el_mundo', consulta: 'deuda pública', limite: 5 }, 'ok', (o) => assert.ok(o.paises.length <= 6 && o.paises.some((p) => p.pais === 'España'), 'con límite deben salir los primeros y España'));
 await caso('datos_a_fondo', { tema: 'espana_en_el_mundo', consulta: 'unicornios' }, 'aviso');

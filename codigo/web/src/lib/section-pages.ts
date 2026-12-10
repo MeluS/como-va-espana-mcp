@@ -128,6 +128,7 @@ export const SECTION_PAGES: Record<string, SectionPage> = {
     ],
   },
   'cuentas-publicas': {
+    tool: { href: '/impuestos/', label: 'Impuestos: presión fiscal y esfuerzo fiscal, frente a la UE y la OCDE' },
     main: 'deuda-pib',
     headline: (c) => ['La deuda pública equivale al ', `${n(c.v, 1)} %`, ` del PIB${points(c, 1)}`],
     charts: [
@@ -137,7 +138,8 @@ export const SECTION_PAGES: Record<string, SectionPage> = {
     groups: [
       { title: 'Deuda y déficit', ids: ['deuda-pib', 'deuda-publica-euros', 'deuda-publica-por-habitante', 'deficit-pib', 'deficit-comunidades-pib', 'deuda-publica-exterior'] },
       { title: 'Lo que cuesta la deuda del Estado y quién la tiene', ids: ['deuda-estado-tipo-medio', 'deuda-estado-coste-emisiones', 'deuda-estado-vida-media', 'deuda-estado-no-residentes', 'deuda-estado-banco-espana'] },
-      { title: 'Ingresos', ids: ['ingresos-publicos-pib', 'presion-fiscal', 'recaudacion-total'] },
+      { title: 'Ingresos', ids: ['ingresos-publicos-pib', 'presion-fiscal', 'esfuerzo-fiscal', 'recaudacion-total'] },
+      { title: 'De dónde sale la presión fiscal', ids: ['presion-fiscal-cotizaciones', 'cotizaciones-empresas-pib', 'cotizaciones-trabajadores-pib', 'impuestos-renta-personas-pib', 'iva-pib', 'impuesto-sociedades-pib'] },
       { title: 'Gasto', ids: ['gasto-publico-pib', 'gasto-pensiones-proteccion-pib', 'gasto-pensiones-pib', 'gasto-defensa-pib'] },
       { title: 'España y el presupuesto de la UE', ids: ['ue-saldo-presupuesto', 'ue-saldo-con-ngeu', 'ue-gasto-espana', 'ue-ngeu-espana', 'ue-aportacion-espana'] },
       { title: 'Fondos de cohesión 2021-2027', ids: ['fondos-cohesion-pagado-pct', 'fondos-cohesion-pagado'] },
