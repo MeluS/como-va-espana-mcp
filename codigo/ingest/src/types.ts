@@ -74,6 +74,8 @@ export type Fetch =
   | { kind: "diff"; a: Fetch; b: Fetch; scale?: number }
   /** Suma de varias series, en los periodos que tienen todas (p. ej. salud «muy buena» + «buena»). */
   | { kind: "suma"; of: Fetch[] }
+  /** a × b · scale, en los periodos que tienen los dos (la nómina de pensiones: número × pensión media). */
+  | { kind: "producto"; a: Fetch; b: Fetch; scale?: number }
   /** a / b · scale, en los periodos que tienen los dos. */
   | { kind: "ratio"; a: Fetch; b: Fetch; scale?: number }
   /** Suma de los últimos `n` periodos (12 meses, 4 trimestres), para series con mucha estacionalidad. */

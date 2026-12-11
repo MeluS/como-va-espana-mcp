@@ -308,6 +308,22 @@ await caso('consultar_indicador', { indicador: 'vacunacion-sarampion-1' }, 'ok',
 await caso('consultar_territorio', { lugar: 'Aragón', indicador: 'vacunacion-dtp3' }, 'ok', (o) => assert.ok(Number(o.ultimo_dato?.periodo) >= 2025 && o.ultimo_dato.valor > 50 && o.ultimo_dato.valor <= 100, JSON.stringify(o).slice(0, 300)));
 await caso('comparar_territorios', { indicador: 'vacunacion-vph-13-chicas', nivel: 'comunidades' }, 'ok', (o) => assert.ok(o.clasificacion?.length >= 17 && /^\d{4}$/.test(o.periodo), JSON.stringify(o).slice(0, 300)));
 // Importe medio de las hipotecas sobre viviendas (INE): importe entre número, en euros.
+await caso('buscar_indicadores', { consulta: 'presos' }, 'ok', (o) => assert.match(o.indicadores[0].id, /^presos/, JSON.stringify(o).slice(0, 300)));
+await caso('buscar_indicadores', { consulta: 'turismo rural' }, 'ok', (o) => assert.equal(o.indicadores[0].id, 'pernoctaciones-turismo-rural', JSON.stringify(o).slice(0, 300)));
+await caso('buscar_indicadores', { consulta: 'jóvenes que viven con sus padres' }, 'ok', (o) => assert.equal(o.indicadores[0].id, 'jovenes-con-sus-padres', JSON.stringify(o).slice(0, 300)));
+await caso('buscar_indicadores', { consulta: 'cuánta gente está en la cárcel' }, 'ok', (o) => assert.match(o.indicadores[0].id, /^presos/, JSON.stringify(o).slice(0, 300)));
+await caso('buscar_indicadores', { consulta: 'vacantes' }, 'ok', (o) => assert.equal(o.indicadores[0].id, 'vacantes', JSON.stringify(o).slice(0, 300)));
+await caso('buscar_indicadores', { consulta: 'cuánta gente usa internet' }, 'ok', (o) => assert.ok(o.indicadores.some((i) => i.id === 'usuarios-internet'), JSON.stringify(o).slice(0, 300)));
+await caso('buscar_indicadores', { consulta: 'satisfacción con la vida' }, 'ok', (o) => assert.equal(o.indicadores[0].id, 'satisfaccion-vida', JSON.stringify(o).slice(0, 300)));
+await caso('consultar_territorio', { lugar: 'Navarra', tipo: 'comunidad', indicador: 'satisfaccion-vida' }, 'ok', (o) => assert.ok(o.ultimo_dato?.periodo, 'sin la satisfacción con la vida en Navarra'));
+await caso('buscar_indicadores', { consulta: 'teletrabajo' }, 'ok', (o) => assert.match(o.indicadores[0].id, /^teletrabajo/, JSON.stringify(o).slice(0, 300)));
+await caso('consultar_indicador', { indicador: 'centros-educativos', max_puntos: 3 }, 'ok', (o) => assert.ok(o.ultimo_dato.valor > 20000, JSON.stringify(o.ultimo_dato)));
+await caso('consultar_indicador', { indicador: 'alumnos-fp', max_puntos: 3 }, 'ok', (o) => assert.ok(o.ultimo_dato.valor > 600000, JSON.stringify(o.ultimo_dato)));
+await caso('buscar_indicadores', { consulta: 'colegios públicos' }, 'ok', (o) => assert.ok(JSON.stringify(o).includes('alumnos-centros-publicos-pct'), JSON.stringify(o).slice(0, 300)));
+await caso('consultar_indicador', { indicador: 'poblacion-estudios-superiores', max_puntos: 3 }, 'ok', (o) => assert.ok(o.ultimo_dato.valor > 10000, JSON.stringify(o.ultimo_dato)));
+await caso('consultar_indicador', { indicador: 'nomina-pensiones', max_puntos: 3 }, 'ok', (o) => assert.ok(o.ultimo_dato.valor > 10000, JSON.stringify(o.ultimo_dato)));
+await caso('buscar_indicadores', { consulta: 'gasto en pensiones' }, 'ok', (o) => assert.ok(JSON.stringify(o).includes('nomina-pensiones'), JSON.stringify(o).slice(0, 300)));
+await caso('buscar_indicadores', { consulta: 'turismos matriculados' }, 'ok', (o) => assert.match(o.indicadores[0].id, /^(?:matriculaciones-turismos|turismos-matriculados-mes)$/, JSON.stringify(o).slice(0, 300)));
 await caso('buscar_indicadores', { consulta: 'importe medio de las hipotecas' }, 'ok', (o) => assert.ok(JSON.stringify(o).includes('importe-medio-hipoteca'), JSON.stringify(o).slice(0, 300)));
 // Plazas MIR del BOE por comunidad: las 17 comunidades (las de la AGE solo suman en España).
 await caso('comparar_territorios', { indicador: 'plazas-mir', nivel: 'comunidades' }, 'ok', (o) => { const c = o.clasificacion.filter((x) => !x.referencia); assert.ok(c.length === 17 && o.territorios_con_dato === 17 && /^\d{4}$/.test(o.periodo) && /Madrid|Andaluc/.test(c[0].nombre), JSON.stringify(o).slice(0, 300)); });

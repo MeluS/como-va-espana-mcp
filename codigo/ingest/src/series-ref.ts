@@ -167,6 +167,8 @@ function refs(f: Fetch, def: IndicatorDef, role?: string): SeriesRef[] {
       return [...refs(f.a, def, "numerador"), ...refs(f.b, def, "denominador")];
     case "diff":
       return [...refs(f.a, def, "A, en A − B"), ...refs(f.b, def, "B, en A − B")];
+    case "producto":
+      return [...refs(f.a, def, "primer factor"), ...refs(f.b, def, "segundo factor")];
     case "suma":
       return f.of.flatMap((x, k) => refs(x, def, `sumando ${k + 1} de ${f.of.length}`));
     case "rolling":
@@ -267,6 +269,7 @@ export function statusFrom(f: Fetch): StatusFrom {
       return a && a === b ? a : null;
     }
     case "ratio":
+    case "producto":
     case "diff": {
       const [a, b] = [statusFrom(f.a), statusFrom(f.b)];
       return a && a === b ? a : null;
