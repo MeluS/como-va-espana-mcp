@@ -1,6 +1,6 @@
 // Socios con cuota fija, solo personas (E2; página propia /socios/, opción A del lienzo, elegida el 11-12-2026).
 //
-//   GET  /api/socios        cuántos socios hay, la meta (los que pagan lo que cuesta la web este mes) y los nombres que
+//   GET  /api/socios        cuántos socios hay, la meta (los socios que llegan a los 150 € al mes) y los nombres que
 //                           han querido salir: {"socios":7,"meta":48,"cuota":{"mes":3,"ano":30},"nombres":["Laura G."],…}
 //   POST /api/socios/alta   cuerpo {"plan":"mes"|"ano","persona":true}: crea la sesión de Stripe Checkout y da {"url"}
 //
@@ -15,9 +15,9 @@
 // Un socio cuenta mientras su último pago cubra hoy (35 días la cuota mensual, 370 la anual): no hace falta escuchar las
 // bajas, porque una baja deja de pagar.
 import { estadoStripe, modoPruebas, stripeCheckout } from './apoyo-stripe.js';
-import { TOTAL_MES } from '../src/lib/apoyo.ts';
+import { CUOTA_SOCIO, META_MES, sociosParaPagar } from '../src/lib/apoyo.ts';
 
-export const CUOTAS = { mes: 3, ano: 30 };
+export const CUOTAS = CUOTA_SOCIO;
 const DIAS = { mes: 35, ano: 370 };
 const SITIO = 'https://comovaespana.es';
 const json = (obj, status = 200, cache = 'no-store') =>
@@ -111,13 +111,10 @@ export async function sociosActivos(env, ahora = Date.now()) {
   return { socios: filas.length, nombres: filas.filter((f) => f.nombre && !f.oculto).map((f) => f.nombre) };
 }
 
-/** Cuántos socios pagan lo que cuesta la web este mes (lo mismo que /cuentas/), contando la cuota mensual. */
+/** Cuántos socios hay y cuántos hacen falta para la meta de cada mes (META_MES, 150 €) con la cuota mensual. */
 export async function resumenSocios(env) {
   const { socios, nombres } = await sociosActivos(env).catch(() => ({ socios: 0, nombres: [] }));
-  let cuesta = null;
-  try { const { aportacionesDelMes } = await import('./apoyo.js'); cuesta = (await aportacionesDelMes(env)).cuesta?.total ?? null; } catch { /* sin D1 */ }
-  if (!(cuesta > 0)) cuesta = TOTAL_MES;
-  return { socios, meta: cuesta > 0 ? Math.ceil(cuesta / CUOTAS.mes) : null, cuesta: cuesta > 0 ? Math.round(cuesta) : null, cuota: CUOTAS, nombres, stripe: estadoStripe(env) };
+  return { socios, meta: sociosParaPagar(META_MES), meta_euros: META_MES, cuota: CUOTAS, nombres, stripe: estadoStripe(env) };
 }
 
 async function alta(request, env) {

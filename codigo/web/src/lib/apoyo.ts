@@ -1,6 +1,7 @@
 // Lo que cuesta mantener la web cada mes y cómo se paga: la página /apoya/ y `sobre_los_datos` del MCP.
 // Cifras dadas el 4-12-2026. Al cambiar un gasto, cambiar también `REVISADO`.
-export const SUPPORT_URL = 'https://buymeacoffee.com/comovaespana';
+// Dónde se apoya la web (Stripe, en /apoya/ y /socios/). Buy Me a Coffee se quitó el 11-12-2026.
+export const SUPPORT_URL = 'https://comovaespana.es/apoya/';
 export const REVISADO = '2026-12-09';
 
 export type Gasto = { que: string; para: string; euros_mes: number; estimado?: boolean; nota?: string };
@@ -18,9 +19,7 @@ export const GASTOS: Gasto[] = [
   { que: 'Personal', para: 'Parte del trabajo de quien hace la web', euros_mes: 20 },
 ];
 
-// Pedido el 4-12-2026: lo que sobre de un mes se dedica a mejorar la web.
-export const EXCEDENTE = 'Si un mes se recoge más de lo que cuesta la web, lo que sobre se dedicará a mejorarla y a mejorar el servicio.';
-
+// Suma con el tope de la IA del chat: lo más que puede costar un mes. Solo para «total_estimado» del MCP y el panel.
 export const TOTAL_MES = GASTOS.reduce((s, g) => s + g.euros_mes, 0);
 export const eurosTexto = (v: number) => `${v.toLocaleString('es-ES', { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 })} €`;
 
@@ -28,6 +27,18 @@ export const eurosTexto = (v: number) => `${v.toLocaleString('es-ES', { minimumF
 // /cuentas/. Es el mismo que da los 86 € de la línea «IA del chat» (100 $). Revisado el 9-12-2026.
 export const EUR_POR_USD = 0.86;
 export const GASTO_IA_CHAT = 'IA del chat';
+
+// Lo que cuesta la web antes de saber lo gastado en la IA del chat (las tablas de /apoya/ y /cuentas/ lo cambian por lo
+// real al cargar): nunca se enseña el tope.
+export const COSTE_SIN_IA_CHAT = GASTOS.filter((g) => g.que !== GASTO_IA_CHAT).reduce((s, g) => s + g.euros_mes, 0);
+// La única cuota fija es la de socio (/socios/, worker/socios.js); en /apoya/ queda la aportación de una vez.
+export const CUOTA_SOCIO = { mes: 3, ano: 30 };
+// La meta de cada mes (decidida el 11-12-2026): una cifra redonda, algo por encima de lo que
+// cuesta la web con el tope de la IA del chat. Es la que enseñan la franja, /apoya/, /socios/, el aviso y el MCP.
+export const META_MES = 150;
+export const EXCEDENTE = `La meta es de ${META_MES} € al mes, algo más de lo que cuesta la web. Lo que sobre un mes se guarda para los meses en que no se llegue.`;
+/** Cuántos socios a 3 € al mes llegan a `euros` (por defecto, la meta): 50 en la franja, /apoya/, /socios/ y el MCP. */
+export const sociosParaPagar = (euros: number = META_MES) => Math.max(1, Math.ceil(euros / CUOTA_SOCIO.mes));
 
 // De quién se acepta dinero (P6 del plan para crecer, 9-12-2026). Lo enseñan /cuentas/ y el MCP
 // (`sobre_los_datos.financiacion.reglas_del_dinero`). Decidido el 9-12-2026 («Mantener la regla tal cual»):

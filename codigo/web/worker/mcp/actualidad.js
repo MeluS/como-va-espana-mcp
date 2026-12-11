@@ -6,7 +6,7 @@ import { z } from 'zod';
 import { norm, placeKey } from '../../src/lib/preguntas.ts';
 import { periodOf, periodLabel, datoAntiguo } from '../../src/lib/format.ts';
 import { GRUPOS_PARAMETROS, slugGrupo, valorParametro, vigenciaParametro, textoParametro } from '../../src/lib/parametros.ts';
-import { GASTOS as GASTOS_WEB, TOTAL_MES, REVISADO, SUPPORT_URL, EXCEDENTE, REGLAS_DINERO_TEXTO } from '../../src/lib/apoyo.ts';
+import { GASTOS as GASTOS_WEB, TOTAL_MES, COSTE_SIN_IA_CHAT, META_MES, REVISADO, SUPPORT_URL, EXCEDENTE, REGLAS_DINERO_TEXTO } from '../../src/lib/apoyo.ts';
 import { cuentas as leerCuentas } from '../cuentas.js';
 import { ACTIVIDADES as ACTIVIDADES_DOCENTES } from '../../src/lib/docentes.ts';
 import { CONTACTO, MOTIVOS as MOTIVOS_CONTACTO, BUSCAMOS, CONDICION, RESPUESTA } from '../../src/lib/contacto.ts';
@@ -1409,19 +1409,19 @@ async function parametrosOficiales(ctx, args) {
 // --- Sobre los datos ----------------------------------------------------------------------------------------------
 
 
-/** Lo que ha llegado este mes por Buy Me a Coffee, como la barra «Este mes» de /apoya/. Nada si aún no hay avisos. */
+/** Lo que ha llegado este mes (socios y aportaciones), como la barra «Este mes» de /apoya/. Nada si aún no hay avisos. */
 async function aportadoEsteMes(ctx) {
   try {
     const m = await aportacionesDelMes(ctx.env);
     if (!m.configurado) return null;
-    return sinVacios({ mes: m.mes, euros: m.euros, aportaciones: m.aportaciones, de_unos_euros: Math.round(m.cuesta?.total ?? TOTAL_MES), contado_desde: m.desde?.slice(0, 10) });
+    return sinVacios({ mes: m.mes, euros: m.euros, aportaciones: m.aportaciones, de_unos_euros: META_MES, meta_al_mes_euros: META_MES, contado_desde: m.desde?.slice(0, 10) });
   } catch { return null; }
 }
 
 async function sociosHoy(ctx) {
   try {
     const s = await resumenSocios(ctx.env ?? {});
-    return sinVacios({ socios_hoy: s.socios, con_cuantos_se_paga_la_web: s.meta, cuota: 'La misma para todos: 3 € al mes o 30 € al año. Solo personas, nunca empresas, partidos ni organizaciones. No cierra ningún dato ni decide qué se publica.', hazte_socio: `${SITE}/socios/` });
+    return sinVacios({ socios_hoy: s.socios, con_cuantos_se_llega_a_la_meta: s.meta, meta_al_mes_euros: s.meta_euros, cuota: 'La misma para todos: 3 € al mes o 30 € al año. Solo personas, nunca empresas, partidos ni organizaciones. No cierra ningún dato ni decide qué se publica.', hazte_socio: `${SITE}/socios/` });
   } catch { return null; }
 }
 
@@ -1431,7 +1431,7 @@ async function costeEsteMes(ctx) {
     const m = (await leerCuentas(ctx.env ?? {})).meses[0];
     if (m) return { total_al_mes_euros: Math.round(m.cuesta.total), total_al_mes_de: m.mes, ia_del_chat_este_mes_euros: m.cuesta.ia_del_chat, como_se_cuenta: 'Gastos fijos del mes más lo gastado de verdad en la IA del chat hasta hoy (no su tope).' };
   } catch { /* sin D1 */ }
-  return { total_al_mes_euros: Math.round(TOTAL_MES) };
+  return { total_al_mes_euros: Math.round(COSTE_SIN_IA_CHAT), como_se_cuenta: 'Gastos fijos del mes, sin la IA del chat (no se ha podido leer lo gastado).' };
 }
 
 /** Las cuentas de cada mes, como /cuentas/: lo que entra, lo que cuesta y la diferencia. Nada si D1 falla. */
@@ -1535,7 +1535,7 @@ async function sobre(ctx, args) {
     },
     licencia: { nombre: LICENSE.name, texto: LICENSE.long, url: LICENSE.url, condiciones: `La licencia general se aplica a la elaboración propia de ${SITE_NAME}; cada fuente conserva sus condiciones. Los estudios de OCU tienen derechos por edición y canal y no heredan esta licencia. Las encuestas y los resultados históricos recopilados en Wikipedia llevan CC BY-SA 4.0. Dos fuentes oficiales piden más que citar: los datos de la CNMC (telecomunicaciones) son CC BY-SA 4.0, así que lo derivado se comparte con la misma licencia, y los de Red Eléctrica (generación, demanda y PVPC) solo admiten uso informativo y no comercial; cada indicador lo dice en su campo «licencia».` },
     financiacion: sinVacios({
-      como_se_paga: 'La paga quien la hace, con la ayuda de los socios (una cuota fija de 3 € al mes o 30 € al año, solo personas) y de aportaciones voluntarias de los lectores (con tarjeta en Stripe o en Buy Me a Coffee). No recibe dinero de partidos, gobiernos ni empresas, ni lleva publicidad. No hace falta pagar para usar la web, los datos ni este servidor.',
+      como_se_paga: 'La paga quien la hace, con la ayuda de los socios (una cuota fija de 3 € al mes o 30 € al año, solo personas) y de aportaciones voluntarias de los lectores (una vez, con tarjeta en Stripe). No recibe dinero de partidos, gobiernos ni empresas, ni lleva publicidad. No hace falta pagar para usar la web, los datos ni este servidor.',
       reglas_del_dinero: REGLAS_DINERO_TEXTO,
       gastos_al_mes: GASTOS_WEB.map((g) => sinVacios({ que: g.que, para: g.para, euros: Math.round(g.euros_mes * 100) / 100, estimado: g.estimado || null, nota: g.nota })),
       // Lo mismo que la web (decisión del 9-12-2026): lo que cuesta este mes de verdad, con la IA del chat gastada en
@@ -1548,10 +1548,11 @@ async function sobre(ctx, args) {
       socios: await sociosHoy(ctx),
       // Las cuentas de /cuentas/ (worker/cuentas.js): lo que entra y lo que cuesta cada mes, con la IA del chat gastada de verdad.
       cuentas_por_mes: await cuentasPorMes(ctx),
+      meta_al_mes_euros: META_MES,
       excedente: EXCEDENTE,
       aportar: SUPPORT_URL,
-      // Con Stripe encendido de verdad (no en pruebas), /apoya/ cobra con tarjeta cada mes o una vez.
-      aportar_con_tarjeta: estadoStripe(ctx.env ?? {}) === 'real' ? { donde: `${SITE}/apoya/#apoyar`, como: 'Cada mes o una sola vez, desde 3 €, con tarjeta en Stripe. Las cuotas se cancelan cuando se quiera.' } : null,
+      // Con Stripe encendido de verdad (no en pruebas), /apoya/ cobra con tarjeta una vez; cada mes, la cuota de socio.
+      aportar_con_tarjeta: estadoStripe(ctx.env ?? {}) === 'real' ? { donde: `${SITE}/apoya/#apoyar`, como: 'Una sola vez, desde 3 €, con tarjeta en Stripe. Para pagar cada mes, la cuota de socio (3 € al mes o 30 € al año) en /socios/, que se cancela cuando se quiera.' } : null,
       enlace: `${SITE}/apoya/`,
       cuentas: `${SITE}/cuentas/`,
     }),
