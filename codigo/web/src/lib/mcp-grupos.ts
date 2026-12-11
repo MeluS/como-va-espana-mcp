@@ -50,6 +50,8 @@ export function gruposMcp(indicadores: number): [string, [string, string][]][] {
     ['historias', 'Historias con datos cruzados: dos datos, uno frente al otro, en las ciudades grandes (renta, edad, paro, esperanza de vida, vivienda, desigualdad y criminalidad), sin atribuir causas.'],
     ['calculadoras', 'Las cinco cuentas de la web: el sueldo neto de un bruto anual y su puesto entre los asalariados, lo que ha subido la vida, el sueldo frente a los precios, la cuota de una hipoteca y los años de sueldo para un piso.'],
     ['donde_vivir', '«¿Dónde vivirías mejor?»: ordena las provincias o los municipios de 20.000 habitantes o más con los pesos que se den (alquiler según el Índice Inmobiliario Fotocasa, paro, renta, clima…). Sin pesos no ordena nada.'],
+    ['desde_que_naciste', '«España desde que naciste»: cómo era España en un año (el de nacimiento, por ejemplo) frente al último dato, en 27 datos, con sus periodos, el cambio, una frase para leer y los euros de entonces en euros de hoy.'],
+    ['juego_mas_o_menos', '«¿Más o menos?», el juego diario: cinco preguntas con el último dato publicado, las mismas para todos, con su solución, periodo y fuente.'],
     ['calcular_tu_inflacion', 'La cuenta de «Tu inflación»: cuánto ha subido lo que gasta un hogar con la subida oficial de cada grupo del IPC en su provincia.'],
     ['parametros_oficiales', 'Las cifras que fija una norma, con su norma y su enlace al BOE: salario mínimo (con el del año que viene y el puesto en la UE), IPREM, IRAV, IRPH, euríbor oficial y demás tipos de las hipotecas, interés legal y de demora, ingreso mínimo vital, pensiones, base máxima de cotización, IVA, butano y gas. Las automáticas se leen cada noche; las demás se vigilan en el BOE.'],
   ]],

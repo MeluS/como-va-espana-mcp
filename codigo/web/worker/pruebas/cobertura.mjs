@@ -190,6 +190,8 @@ const PAGINAS = {
   'mapa': ['comparar_territorios', { indicador: 'tasa-paro', nivel: 'provincias' }, 'mapa'],
   'clasificacion': ['comparar_territorios', { indicador: 'renta-media', nivel: 'municipios' }, 'entre_todos_los_municipios'],
   'donde-vivir': ['donde_vivir', { alquiler: 4, paro: 3, sol: 1 }, 'primeros'],
+  'desde-que-naciste': ['desde_que_naciste', { ano: 1990 }, 'datos'],
+  'juego': ['juego_mas_o_menos', {}, 'preguntas'],
   'comparar': ['comparar_territorios', { indicador: 'renta-media', nivel: 'comunidades' }, null],
   'europa': ['comparar_territorios', { indicador: 'tasa-paro', nivel: 'paises_ue' }, null],
   'mundo': ['datos_a_fondo', { tema: 'espana_en_el_mundo' }, null],

@@ -1264,6 +1264,28 @@ await caso('datos_a_fondo', { tema: 'coste_de_vida' }, 'ok', (o) => {
 });
 await caso('datos_a_fondo', { tema: 'coste_de_vida', consulta: 'Madrid' }, 'ok', (o) => assert.equal(o.provincia, 'Madrid'));
 await caso('datos_a_fondo', { tema: 'coste_de_vida', consulta: 'unicornios' }, 'aviso');
+// «España desde que naciste»: cada dato con la cifra de entonces y la de ahora, con sus periodos; euros de hoy y pesetas.
+await caso('desde_que_naciste', { ano: '1990' }, 'ok', (o) => {
+  assert.ok(o.datos.length >= 20 && /multiplicado por/.test(o.precios), `naciste: ${JSON.stringify(o).slice(0, 300)}`);
+  for (const d of o.datos) assert.ok(/\(.+\)$/.test(d.entonces) && /\(.+\)$/.test(d.ahora) && d.frase && d.enlace, `sin periodo: ${JSON.stringify(d)}`);
+  const smi = o.datos.find((d) => /salario mínimo/i.test(d.dato));
+  assert.ok(smi?.en_pesetas && smi.entonces_en_euros_de_hoy, `SMI sin pesetas ni euros de hoy: ${JSON.stringify(smi)}`);
+  assert.ok(o.datos.some((d) => d.primer_dato), 'avisa de las series que empiezan más tarde');
+  assert.ok(o.datos.find((d) => d.dato === 'Tasa de paro')?.ruptura_de_serie, 'la ruptura del paro en 2001');
+});
+await caso('desde_que_naciste', { ano: 2010, tema: 'vivienda' }, 'ok', (o) => assert.ok(o.datos.length >= 2 && o.datos.every((d) => d.tema === 'Vivienda'), JSON.stringify(o).slice(0, 300)));
+await caso('desde_que_naciste', { ano: 1920 }, 'aviso');
+await caso('desde_que_naciste', { ano: 1990, tema: 'unicornios' }, 'aviso');
+// «¿Más o menos?»: cinco preguntas de temas distintos, cada una con respuesta, periodo y fuente; lo mismo el mismo día.
+await caso('juego_mas_o_menos', {}, 'ok', (o) => {
+  assert.ok(o.preguntas.length === 5 && new Set(o.preguntas.map((p) => p.tema)).size === 5, `juego: ${JSON.stringify(o).slice(0, 300)}`);
+  for (const p of o.preguntas) assert.ok(p.opciones.includes(p.respuesta) && p.periodo && p.fuente && p.solucion.includes(p.periodo), `pregunta: ${JSON.stringify(p)}`);
+  assert.ok(o.preguntas.some((p) => ['Más', 'Menos', 'Ha subido', 'Ha bajado'].some((x) => p.respuesta.startsWith(x))), 'respuestas raras');
+  for (const p of o.preguntas.filter((x) => /alquiler anunciado/i.test(x.tema))) assert.ok(/Fotocasa/.test(p.contexto + p.solucion), 'alquiler sin Fotocasa');
+});
+await caso('juego_mas_o_menos', { fecha: '2026-12-11' }, 'ok', (o) => assert.ok(o.juego.endsWith('n.º 1'), o.juego));
+await caso('juego_mas_o_menos', { fecha: '2999-01-01' }, 'aviso');
+await caso('juego_mas_o_menos', { fecha: 'mañana' }, 'aviso');
 // «¿Dónde vivirías mejor?»: sin pesos no hay clasificación; con pesos, cada lugar con su porqué, el periodo y la fuente.
 await caso('donde_vivir', {}, 'ok', (o) => assert.ok(o.sin_pesos && o.cosas_que_se_pueden_pesar.length === 12 && !o.primeros, `sin pesos: ${JSON.stringify(o).slice(0, 300)}`));
 await caso('donde_vivir', { alquiler: '4', paro: 3, sol: 1 }, 'ok', (o) => {

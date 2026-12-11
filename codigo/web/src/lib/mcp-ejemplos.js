@@ -34,6 +34,8 @@ export const EJEMPLOS = {
   actividades_de_clase: {"curso": "eso12", "materia": "Matemáticas"},
   calculadoras: {"calculo": "sueldo_neto", "sueldo": 30000},
   donde_vivir: {"alquiler": 4, "paro": 3, "sol": 1},
+  desde_que_naciste: {"ano": 1990},
+  juego_mas_o_menos: {},
   calcular_tu_inflacion: {"lugar": "Madrid"},
   datos_a_fondo: {"tema": "piramide_de_poblacion"},
   glosario: {"termino": "IPC"},
