@@ -107,6 +107,7 @@ export function periodTagEn(t: string, moment?: string): { text: string; old: bo
   return { text: old ? `Data for ${periodEn(t, moment)}` : periodEn(t, moment), old };
 }
 
+const numEnGb = (v: number, dec = 1) => numEn(v, dec);
 export function numEn(v: number, dec = 1): string {
   return new Intl.NumberFormat('en-GB', { minimumFractionDigits: dec, maximumFractionDigits: dec }).format(v);
 }
@@ -136,9 +137,13 @@ export function deltaEn(points: Point[], i: { id: string; unit: string; decimals
   return { text: `${d.dir === 'up' ? '▲ Up' : '▼ Down'} ${amount} in a year`, dir: d.dir, tone: d.tone, ref };
 }
 
-/** Gráfica de líneas sencilla y en inglés (sin la franja de gobiernos ni el cursor de la ficha en español). */
-export function lineSvgEn(es: Point[], eu: Point[], opts: { unit: string; dec: number; aria: string; width?: number; height?: number; from?: string }): string {
-  const W = opts.width ?? 720, H = opts.height ?? 300, L = 52, R = 92, T = 16, B = 30;
+/** Gráfica de líneas sencilla y en inglés (sin la franja de gobiernos ni el cursor de la ficha en español). La usan
+ * también /ca/, /gl/ y /eu/ con sus rótulos (`es`, `ue`), su formato de número (`fmt`) y el signo del tanto por ciento
+ * delante en euskera (`pctDelante`). */
+export function lineSvgEn(es: Point[], eu: Point[], opts: { unit: string; dec: number; aria: string; width?: number; height?: number; from?: string; fmt?: (v: number, dec: number) => string; es?: string; ue?: string; pctDelante?: boolean }): string {
+  const numEn = opts.fmt ?? numEnGb;
+  // Con rótulos de otra lengua («Espainia % 10,18»), el margen derecho crece para que quepan.
+  const W = opts.width ?? 720, H = opts.height ?? 300, L = 52, R = opts.es ? Math.max(92, Math.round(20 + 7.6 * (opts.es.length + 8))) : 92, T = 16, B = 30;
   const tn = (t: string) => { const y = Number(t.slice(0, 4)); if (t.length === 4) return y + 0.5; if (t[5] === 'Q') return y + (Number(t[6]) - 0.5) / 4; if (t[5] === 'S') return y + (Number(t[6]) - 0.5) / 2; const m = Number(t.slice(5, 7)); if (t.length === 7) return y + (m - 0.5) / 12; return y + (m - 1) / 12 + Number(t.slice(8, 10)) / 365; };
   const a = es.filter((p) => !opts.from || p.t >= opts.from), b = eu.filter((p) => !opts.from || p.t >= opts.from);
   if (a.length < 2) return '';
@@ -166,12 +171,13 @@ export function lineSvgEn(es: Point[], eu: Point[], opts: { unit: string; dec: n
   }
   const path = (pts: Point[]) => pts.map((p, k) => `${k ? 'L' : 'M'}${X(p.t).toFixed(1)} ${Y(p.v).toFixed(1)}`).join('');
   const u = opts.unit === '%' ? '%' : '';
+  const conPct = (n: string) => (u && opts.pctDelante ? `% ${n}` : `${n}${u}`);
   if (b.length > 1) {
     const e = b[b.length - 1];
-    s += `<path class="line-eu" stroke-dasharray="6 4" d="${path(b)}"/><text class="end-eu" x="${(X(e.t) + 8).toFixed(1)}" y="${(Y(e.v) + 4).toFixed(1)}">EU ${numEn(e.v, opts.dec)}${u}</text>`;
+    s += `<path class="line-eu" stroke-dasharray="6 4" d="${path(b)}"/><text class="end-eu" x="${(X(e.t) + 8).toFixed(1)}" y="${(Y(e.v) + 4).toFixed(1)}">${opts.ue ?? 'EU'} ${conPct(numEn(e.v, opts.dec))}</text>`;
   }
   const z = a[a.length - 1];
   s += `<path class="line-es" d="${path(a)}"/><circle class="dot-es" cx="${X(z.t).toFixed(1)}" cy="${Y(z.v).toFixed(1)}" r="4.5"/>`;
-  s += `<text class="end-es" x="${(X(z.t) + 8).toFixed(1)}" y="${(Y(z.v) - 6).toFixed(1)}">Spain ${tick(z.v) === numEn(z.v, opts.dec) || big < 1e4 ? `${numEn(z.v, opts.dec)}${u}` : tick(z.v)}</text>`;
+  s += `<text class="end-es" x="${(X(z.t) + 8).toFixed(1)}" y="${(Y(z.v) - 6).toFixed(1)}">${opts.es ?? 'Spain'} ${tick(z.v) === numEn(z.v, opts.dec) || big < 1e4 ? conPct(numEn(z.v, opts.dec)) : tick(z.v)}</text>`;
   return `${s}</svg>`;
 }

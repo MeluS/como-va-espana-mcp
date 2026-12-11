@@ -1376,6 +1376,11 @@ await caso('consultar_indicador', { indicador: 'tasa-paro', max_puntos: 2 }, 'ok
 await caso('consultar_indicador', { indicador: 'tasa-paro', max_puntos: 2 }, 'ok', (o) => assert.deepEqual(o.en_ingles, { nombre: 'Unemployment rate', enlace: 'https://comovaespana.es/en/indicator/tasa-paro/' }));
 await caso('consultar_indicador', { indicador: 'alquiler-fotocasa', max_puntos: 2 }, 'ok', (o) => assert.match(o.en_ingles?.nombre ?? '', /Fotocasa Real Estate Index/));
 await caso('consultar_indicador', { indicador: 'huelgas-numero', max_puntos: 2 }, 'ok', (o) => assert.equal(o.en_ingles, undefined));
+// Catalán, gallego y euskera (/ca/, /gl/, /eu/): los mismos 50, con su nombre y su página en cada lengua; los demás, nada.
+await caso('consultar_indicador', { indicador: 'tasa-paro', max_puntos: 2 }, 'ok', (o) => assert.deepEqual(o.otras_lenguas, { ca: { nombre: "Taxa d'atur", enlace: 'https://comovaespana.es/ca/indicador/tasa-paro/' }, gl: { nombre: 'Taxa de paro', enlace: 'https://comovaespana.es/gl/indicador/tasa-paro/' }, eu: { nombre: 'Langabezia-tasa', enlace: 'https://comovaespana.es/eu/adierazlea/tasa-paro/' } }));
+await caso('consultar_indicador', { indicador: 'alquiler-fotocasa', max_puntos: 2 }, 'ok', (o) => assert.ok(/Fotocasa/.test(o.otras_lenguas?.ca?.nombre) && /Fotocasa/.test(o.otras_lenguas?.gl?.nombre) && /Fotocasa/.test(o.otras_lenguas?.eu?.nombre)));
+await caso('consultar_indicador', { indicador: 'huelgas-numero', max_puntos: 2 }, 'ok', (o) => assert.equal(o.otras_lenguas, undefined));
+await caso('sobre_los_datos', {}, 'ok', (o) => assert.ok(o.otras_lenguas?.ca?.endsWith('/ca/') && o.otras_lenguas.gl.endsWith('/gl/') && o.otras_lenguas.eu.endsWith('/eu/'), `sobre_los_datos: sin otras_lenguas ${JSON.stringify(o.otras_lenguas)}`));
 await caso('sobre_los_datos', {}, 'ok', (o) => assert.ok(o.material_docente?.actividades?.length >= 12 && o.material_docente.actividades.every((a) => a.actividad && a.titulo && /\/docentes\/[a-z0-9-]+\/$/.test(a.enlace)) && o.material_docente.enlace.endsWith('/docentes/') && o.en_ingles?.enlace.endsWith('/en/'), `sobre_los_datos: sin el material docente o el inglés ${JSON.stringify(o.material_docente)}`));
 // Actividades de clase: la lista, los filtros y cada actividad con su currículo, respuestas y la solución de la página.
 let ACTIVIDADES_CLASE = [];

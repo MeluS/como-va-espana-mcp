@@ -33,6 +33,8 @@ export function lastmodFor() {
     if (a === 'indicador' && b) return fecha(b);
     // Versión en inglés (/en/): la portada cambia con cualquier dato y cada ficha, con el suyo.
     if (a === 'en') return b === 'indicator' && parts[2] ? fecha(parts[2]) : b ? undefined : all;
+    // Catalán, gallego y euskera (/ca/, /gl/, /eu/), igual: /ca/indicador/<id>/, /eu/adierazlea/<id>/.
+    if (a === 'ca' || a === 'gl' || a === 'eu') return parts[2] ? fecha(parts[2]) : b ? undefined : all;
     if (a === 'noticias-de-datos' && b) return read(`articulos-datos/${b}.json`)?.publicado?.slice(0, 10);
     if (a === 'municipio' || (a === 'territorios' && b === 'municipios')) return muni;
     if (a === 'clasificacion') return ranking;

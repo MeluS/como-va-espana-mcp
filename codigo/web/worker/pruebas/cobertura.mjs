@@ -229,6 +229,10 @@ const PAGINAS = {
   'prensa': ['ultimos_datos', {}, 'publicaciones'], // /prensa/errores/ y /prensa/kit/: sobre_los_datos con ver: "prensa"
   'docentes': ['actividades_de_clase', {}, 'actividades'],
   'en': ['consultar_indicador', { indicador: 'tasa-paro' }, 'en_ingles.enlace'],
+  // Catalán, gallego y euskera (idea A4): los mismos 50 indicadores, con su página en cada lengua.
+  'ca': ['consultar_indicador', { indicador: 'tasa-paro' }, 'otras_lenguas.ca.enlace'],
+  'gl': ['consultar_indicador', { indicador: 'tasa-paro' }, 'otras_lenguas.gl.enlace'],
+  'eu': ['consultar_indicador', { indicador: 'tasa-paro' }, 'otras_lenguas.eu.enlace'],
   'boletin': { fuera: 'alta en el boletín por correo: lo que cuenta son los mismos datos' },
   'mcp': { fuera: 'el propio servidor MCP y su página' },
   'mcp-datos': { fuera: 'los ficheros que lee el servidor MCP' },
