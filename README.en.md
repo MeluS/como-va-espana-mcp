@@ -769,11 +769,13 @@ Claude's free plan allows one custom connector. On team plans, the organisation'
 
 ### ChatGPT
 
-1. In ChatGPT on the web, open the plugins page and click **+**. Choose *Add custom MCP server*. If your account shows the older interface, look for **Create** in the **Apps** section of the settings. [Open ChatGPT plugins](https://chatgpt.com/plugins)
-2. Enter the name **Cómo va España** and the address `https://comovaespana.es/mcp`. For authentication, choose *No authentication*.
-3. Review the connection notice, create the plugin and install it. In the older interface, click **Scan tools** and then **Create**. Open a new conversation, type `@` and select **Cómo va España**.
+¿Cómo va España? has been in ChatGPT's official plugin directory since 11 December 2026.
 
-OpenAI documents read permissions for Pro and full MCP support for Business, Enterprise and Edu. All of Cómo va España's tools are read-only. If the option to add the server is missing, check your account's permissions or ask your workspace admin. [OpenAI's official permissions and steps](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt)
+1. Open [¿Cómo va España? in ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6b1acd0a3a888191ba2ee658f53356ae), or search for "Cómo va España" in [Plugins](https://chatgpt.com/plugins).
+2. Click **+** (or **Add**) and accept the connection. No account or password needed.
+3. In a new chat, type `@` and pick **¿Cómo va España?**, or just ask about a Spanish figure.
+
+If your account cannot find it in the directory, add it by hand: in Plugins, click **Add**, choose *Add custom MCP server*, paste `https://comovaespana.es/mcp` and choose **No authentication**. In business or education accounts, the workspace admin decides which plugins can be used. [OpenAI's official help](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt)
 
 ### Gemini
 
