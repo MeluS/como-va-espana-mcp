@@ -2,20 +2,19 @@
 
 > Esta página se rehace sola cada día preguntando al servidor (`scripts/actualizar_wiki.py`). Cada descripción es la misma que lee el asistente.
 
-El servidor tiene **50 herramientas**, todas de solo lectura: no cambian nada, no guardan nada y dan siempre lo mismo con los mismos datos. El asistente elige cuál usar; no hace falta saber sus nombres. Si quieres ver qué combinación de herramientas encaja con cada tipo de pregunta, mira [Recetas](Recetas.md).
+El servidor tiene **52 herramientas**, todas de solo lectura: no cambian nada, no guardan nada y dan siempre lo mismo con los mismos datos. El asistente elige cuál usar; no hace falta saber sus nombres. Si quieres ver qué combinación de herramientas encaja con cada tipo de pregunta, mira [Recetas](Recetas.md).
 
 ## Índice
 
-- **Indicadores y territorios:** [`resumen_de_espana`](#resumen_de_espana), [`buscar_indicadores`](#buscar_indicadores), [`consultar_indicador`](#consultar_indicador), [`consultar_territorio`](#consultar_territorio), [`comparar_territorios`](#comparar_territorios), [`proximas_publicaciones`](#proximas_publicaciones), [`ultimos_datos`](#ultimos_datos), [`informes_de_organismos`](#informes_de_organismos)
+- **Indicadores y territorios:** [`resumen_de_espana`](#resumen_de_espana), [`buscar_indicadores`](#buscar_indicadores), [`consultar_indicador`](#consultar_indicador), [`consultar_territorio`](#consultar_territorio), [`comparar_territorios`](#comparar_territorios), [`proximas_publicaciones`](#proximas_publicaciones), [`ultimos_datos`](#ultimos_datos), [`informes_de_organismos`](#informes_de_organismos), [`informe_de_lugar`](#informe_de_lugar), [`previsiones_economicas`](#previsiones_economicas)
 - **Todo el INE y Eurostat, en directo:** [`buscar_catalogo`](#buscar_catalogo), [`ver_dimensiones`](#ver_dimensiones), [`consultar_ine`](#consultar_ine), [`consultar_eurostat`](#consultar_eurostat), [`consultar_bde`](#consultar_bde), [`buscar_datasets`](#buscar_datasets)
 - **En directo:** [`en_directo`](#en_directo), [`problemas_de_suministro`](#problemas_de_suministro)
 - **Comprobar un texto:** [`comprobar_cifras`](#comprobar_cifras)
 - **Presidentes del Gobierno:** [`comparar_presidentes`](#comparar_presidentes), [`balance_presidente`](#balance_presidente)
 - **Gobierno, Congreso y elecciones:** [`gobierno`](#gobierno), [`seguimiento_del_gobierno`](#seguimiento_del_gobierno), [`congreso_de_los_diputados`](#congreso_de_los_diputados), [`buscar_votaciones`](#buscar_votaciones), [`resultados_elecciones`](#resultados_elecciones), [`encuestas_electorales`](#encuestas_electorales), [`barometro_cis`](#barometro_cis), [`parlamento_europeo`](#parlamento_europeo), [`simular_escanos`](#simular_escanos)
 - **Leyes y Presupuestos:** [`buscar_leyes`](#buscar_leyes), [`consultar_ley`](#consultar_ley), [`iniciativas_legislativas`](#iniciativas_legislativas), [`presupuestos_del_estado`](#presupuestos_del_estado)
-- **Actualidad y dinero público:** [`titulares_de_prensa`](#titulares_de_prensa), [`medios_de_comunicacion`](#medios_de_comunicacion), [`contratos_y_subvenciones`](#contratos_y_subvenciones), [`datos_a_fondo`](#datos_a_fondo), [`calculadoras`](#calculadoras), [`calcular_tu_inflacion`](#calcular_tu_inflacion), [`parametros_oficiales`](#parametros_oficiales), [`historias`](#historias), [`estudios_consumo`](#estudios_consumo), [`fuentes_lgtbi`](#fuentes_lgtbi)
+- **Actualidad y dinero público:** [`titulares_de_prensa`](#titulares_de_prensa), [`medios_de_comunicacion`](#medios_de_comunicacion), [`contratos_y_subvenciones`](#contratos_y_subvenciones), [`datos_a_fondo`](#datos_a_fondo), [`calculadoras`](#calculadoras), [`calcular_tu_inflacion`](#calcular_tu_inflacion), [`parametros_oficiales`](#parametros_oficiales), [`historias`](#historias), [`estudios_consumo`](#estudios_consumo), [`fuentes_lgtbi`](#fuentes_lgtbi), [`donde_vivir`](#donde_vivir), [`desde_que_naciste`](#desde_que_naciste), [`juego_mas_o_menos`](#juego_mas_o_menos), [`actividades_de_clase`](#actividades_de_clase)
 - **Para entender y citar:** [`glosario`](#glosario), [`sobre_los_datos`](#sobre_los_datos), [`search`](#search), [`fetch`](#fetch)
-- **Otras:** [`informe_de_lugar`](#informe_de_lugar), [`actividades_de_clase`](#actividades_de_clase), [`previsiones_economicas`](#previsiones_economicas), [`donde_vivir`](#donde_vivir)
 
 ## Indicadores y territorios
 
@@ -106,7 +105,7 @@ Qué datos oficiales se publican en los próximos días y a qué hora: paro regi
 
 **Últimos datos publicados**
 
-Qué datos oficiales se han publicado en los últimos días y cómo han quedado los indicadores afectados (si en las últimas 24 horas ha salido un informe de un organismo, como la OCDE o el Banco de España, va delante en `informe_de_ultima_hora`, como en la franja «Última hora» de la web); los grandes (paro, afiliación, IPC, EPA, PIB, vivienda…) traen en `noticia` el artículo de la web de ese día, con su titular y su enlace. Con `territorio`, los datos nuevos de ese municipio, provincia o comunidad (paro registrado, población, renta, alquiler, criminalidad...), cada uno con la cifra de ese lugar, su periodo y cuándo llegó: lo mismo que avisa el botón «Avísame de este lugar» de su ficha. Úsalo para «¿qué datos han salido esta semana?», «¿cuál es el último dato de inflación publicado?» o «¿qué datos nuevos hay de Palencia?».
+Qué datos oficiales se han publicado en los últimos días y cómo han quedado los indicadores afectados (si en las últimas 24 horas ha salido un informe de un organismo, como la OCDE o el Banco de España, va delante en `informe_de_ultima_hora`, como en la franja «Última hora» de la web); en `lo_nuevo_en_la_web`, lo que la web marca como nuevo (lo llegado en las últimas 24 horas, también con la descarga de la noche, con su hora de llegada); los grandes (paro, afiliación, IPC, EPA, PIB, vivienda…) traen en `noticia` el artículo de la web de ese día, con su titular y su enlace, y en `para_tu_pieza` el kit para la prensa: la cifra con su periodo, los cambios, las comunidades más alta y más baja, la cita lista, el código para insertar la gráfica, la imagen y el CSV (lo mismo que /prensa/). Con `territorio`, los datos nuevos de ese municipio, provincia o comunidad (paro registrado, población, renta, alquiler, criminalidad...), cada uno con la cifra de ese lugar, su periodo y cuándo llegó: lo mismo que avisa el botón «Avísame de este lugar» de su ficha. Úsalo para «¿qué datos han salido esta semana?», «¿cuál es el último dato de inflación publicado?» o «¿qué datos nuevos hay de Palencia?».
 
 | Parámetro | Tipo | Obligatorio | Qué es |
 |---|---|---|---|
@@ -126,6 +125,29 @@ Cuándo publican sus informes el Banco de España (estabilidad financiera, proye
 | `organismo` | texto | no | Solo una fuente: Banco de España, BCE, OCDE, FMI, Comisión Europea, Funcas, AIReF, CNMC u OCU (estudios de consumo, fuente no oficial). |
 | `dias` | número entero, de 1 a 400 | no | Cuántos días hacia delante (90 por defecto). |
 | `articulo` | texto | no | El artículo de un informe: su identificador (campo `articulo` de la lista `articulos`), su dirección en la web o unas palabras de su título. |
+
+### `informe_de_lugar`
+
+**Informe de un municipio, provincia o comunidad**
+
+El informe «Cómo va <lugar> en <año>»: doce cifras clave de un municipio, provincia o comunidad (población, paro, afiliados, renta, alquiler según el Índice Inmobiliario Fotocasa, vivienda, criminalidad, edad, cuentas del ayuntamiento…), cada una con su periodo, su cambio en un año y el dato de España; en los municipios, las cuentas del ayuntamiento frente a la mediana de los de su tamaño; en provincias y comunidades, notas listas para la prensa local. Para un dato suelto o la serie, `consultar_territorio`.
+
+| Parámetro | Tipo | Obligatorio | Qué es |
+|---|---|---|---|
+| `lugar` | texto | sí | Nombre del lugar: «Palencia», «provincia de Palencia», «Castilla y León». Si hay varios municipios con el mismo nombre, añade la provincia: «Villanueva, Córdoba». |
+| `tipo` | uno de: `municipio`, `provincia`, `comunidad` | no | Si el nombre es a la vez municipio y provincia (Palencia, Soria…), cuál quieres. Sin él, el municipio. |
+
+### `previsiones_economicas`
+
+**Previsiones económicas de los organismos y si acertaron**
+
+Lo que prevén el FMI, la Comisión Europea, la OCDE y el Banco de España para el PIB, la inflación, el paro, el déficit y la deuda de España en este año y los dos siguientes, edición a edición, cómo han cambiado y cuánto se desviaron otros años del dato real. Son previsiones, no datos: cita siempre el organismo y la edición. Úsalo para «¿cuánto crecerá España en 2027?», «¿qué prevé el Banco de España para el paro?» o «¿acertó el FMI con el PIB de 2025?» (con `anio`).
+
+| Parámetro | Tipo | Obligatorio | Qué es |
+|---|---|---|---|
+| `variable` | uno de: `pib`, `inflacion`, `paro`, `saldo`, `deuda` | no | Solo una: `pib`, `inflacion`, `paro`, `saldo` (déficit) o `deuda`. |
+| `organismo` | uno de: `fmi`, `comision`, `ocde`, `bde` | no | Solo uno: `fmi`, `comision`, `ocde` o `bde` (Banco de España). |
+| `anio` | número entero, de 2000 a 2035 | no | Un año: lo que previó cada edición para ese año y, si ya se conoce, el dato real y la diferencia. |
 
 ## Todo el INE y Eurostat, en directo
 
@@ -569,11 +591,11 @@ Las cifras que fija una norma y que hacen falta para calcular cosas de la vida d
 
 **Historias con datos cruzados**
 
-Las historias con datos cruzados de la web: dos datos, uno frente al otro, en las ciudades de más de 50.000 habitantes, con lo que se ve y sin decir por qué pasa. Hay seis: renta y edad, paro y renta, esperanza de vida y renta, precio de la vivienda y renta, desigualdad y renta, y criminalidad y renta (sin `historia`, la lista sale en `otras_historias`). Da el titular, la correlación, las ciudades de los extremos, la fuente y el periodo de cada dato y, con `ciudad`, dónde cae una ciudad. No atribuyas causas. Úsalo para «¿las ciudades más envejecidas son más pobres?», «¿hay menos paro en las ciudades ricas?», «¿se vive más años donde hay más renta?», «¿hay más delitos en las ciudades pobres?» o «¿dónde está Getafe en renta y edad?».
+Las historias con datos cruzados de la web: dos datos, uno frente al otro, en las ciudades de más de 50.000 habitantes, con lo que se ve y sin decir por qué pasa. Sale una nueva cada lunes: sin `historia` da la más reciente y la lista de las demás en `otras_historias` (renta y edad, paro y renta, vivienda y renta, criminalidad y renta…), cada una con su fecha en `publicada`. Da el titular, la correlación, las ciudades de los extremos, la fuente y el periodo de cada dato y, con `ciudad`, dónde cae una ciudad. No atribuyas causas. Úsalo para «¿las ciudades más envejecidas son más pobres?», «¿hay menos paro en las ciudades ricas?», «¿se vive más años donde hay más renta?», «¿hay más delitos en las ciudades pobres?» o «¿dónde está Getafe en renta y edad?».
 
 | Parámetro | Tipo | Obligatorio | Qué es |
 |---|---|---|---|
-| `historia` | texto | no | Qué historia: «renta-y-edad» (por defecto), «paro-y-renta», «esperanza-de-vida-y-renta», «vivienda-y-renta», «desigualdad-y-renta» o «criminalidad-y-renta». |
+| `historia` | texto | no | Qué historia, por su identificador o su tema, por ejemplo «renta-y-edad», «paro-y-renta» o «criminalidad-y-renta». Sin ella, la más reciente (la de esta semana). |
 | `ciudad` | texto | no | Una ciudad de más de 50.000 habitantes (nombre o código INE) para ver sus dos datos y su puesto. |
 | `orden` | uno de: `y`, `x` | no | Por qué dato se ordena la lista de ciudades: `y`, el vertical (el primero del nombre de la historia; por defecto) o `x`, el horizontal. |
 | `limite` | número entero, de 1 a 160 | no | Cuántos resultados como mucho (10 por defecto). |
@@ -611,88 +633,6 @@ Busca registros oficiales, encuestas, estudios, índices y directorios LGTBI+. S
 | `pregunta` | texto | no | Código del bloque de encuesta, por ejemplo P9 del CIS 3568. Conserva su base y todas las categorías. |
 | `periodo` | texto | no |  |
 
-## Para entender y citar
-
-### `glosario`
-
-**Glosario: qué significa cada término**
-
-Explica en llano los términos que aparecen en los datos: variación interanual, punto porcentual, mediana, PIB, EPA, paro registrado frente a paro de la EPA, IPC, déficit y deuda, euríbor, prima de riesgo, AROPE, real decreto-ley, presupuestos prorrogados... Sin argumentos, lista los términos.
-
-| Parámetro | Tipo | Obligatorio | Qué es |
-|---|---|---|---|
-| `termino` | texto | no | El término: «prima de riesgo», «EPA», «punto porcentual». |
-
-### `sobre_los_datos`
-
-**Sobre los datos: método, licencia y erratas**
-
-De dónde salen los datos de ¿Cómo va España? y cómo usarlos: las reglas de la web, la licencia (CC BY 4.0), cómo citar, los organismos de origen, la fe de erratas, el registro de cambios de la web (`ver: "cambios"`: qué se ha añadido y cuándo), las revisiones que hacen las fuentes oficiales de datos ya publicados y cuándo terminó la última descarga completa de los datos (`control_de_calidad.recogida`). Úsalo cuando haga falta explicar la fiabilidad, el origen o la licencia de un dato, si los datos están al día, cuánto cuesta la web, cómo se paga y sus cuentas de cada mes (lo que entra y lo que cuesta, `financiacion.cuentas_por_mes`), o cómo escribir a la web (correo de contacto para prensa, propuestas y colaboradores, y qué perfiles se buscan). Trae también la lista de actividades para docentes (`material_docente`; el detalle, con `actividades_de_clase`) y la versión en inglés de la web (`en_ingles`).
-
-| Parámetro | Tipo | Obligatorio | Qué es |
-|---|---|---|---|
-| `ver` | uno de: `general`, `fuentes`, `erratas`, `revisiones`, `cambios` | no | `general` (por defecto), `fuentes` (organismos), `erratas` (correcciones de la web), `revisiones` (cambios de las fuentes) o `cambios` (lo que se ha ido añadiendo a la web, con su fecha). |
-| `limite` | número entero, de 1 a 50 | no | Cuántos resultados como mucho (20 por defecto). |
-
-### `search`
-
-**Search Spain data (¿Cómo va España?)**
-
-Busca en todo lo que ofrece ¿Cómo va España? y devuelve una lista de documentos con su título y su dirección: indicadores, municipios, provincias y comunidades, balances de mandato, leyes, Gobierno, elecciones, encuestas, CIS, Presupuestos, noticias y glosario. Es la herramienta genérica para conectores de investigación; después se lee cada documento con `fetch`. La consulta va en español. / Generic search over Spain's official statistics, laws, government, elections and polls (query in Spanish); read each result with `fetch`.
-
-| Parámetro | Tipo | Obligatorio | Qué es |
-|---|---|---|---|
-| `query` | texto | sí | Qué se busca, en español: «paro», «alquiler en Málaga», «balance de Rajoy», «ley de vivienda», «encuestas». |
-
-### `fetch`
-
-**Fetch a document (¿Cómo va España?)**
-
-Devuelve el documento completo de un resultado de `search`: los datos, su fuente y la dirección de su página para citarla. Los estudios de OCU se identifican como no oficiales y conservan sus condiciones de uso. / Returns the full document for a `search` result id.
-
-| Parámetro | Tipo | Obligatorio | Qué es |
-|---|---|---|---|
-| `id` | texto | sí | El `id` de un resultado de `search`, por ejemplo «indicador:tasa-paro» o «ley:BOE-A-2023-12203». También vale la dirección de una página de la web. |
-
-## Otras
-
-### `informe_de_lugar`
-
-**Informe de un municipio, provincia o comunidad**
-
-El informe «Cómo va <lugar> en <año>»: doce cifras clave de un municipio, provincia o comunidad (población, paro, afiliados, renta, alquiler según el Índice Inmobiliario Fotocasa, vivienda, criminalidad, edad, cuentas del ayuntamiento…), cada una con su periodo, su cambio en un año y el dato de España; en los municipios, las cuentas del ayuntamiento frente a la mediana de los de su tamaño; en provincias y comunidades, notas listas para la prensa local. Para un dato suelto o la serie, `consultar_territorio`.
-
-| Parámetro | Tipo | Obligatorio | Qué es |
-|---|---|---|---|
-| `lugar` | texto | sí | Nombre del lugar: «Palencia», «provincia de Palencia», «Castilla y León». Si hay varios municipios con el mismo nombre, añade la provincia: «Villanueva, Córdoba». |
-| `tipo` | uno de: `municipio`, `provincia`, `comunidad` | no | Si el nombre es a la vez municipio y provincia (Palencia, Soria…), cuál quieres. Sin él, el municipio. |
-
-### `actividades_de_clase`
-
-**Actividades de clase con datos reales (para docentes)**
-
-Las actividades de clase de la página para docentes, para ESO, Bachillerato y FP (Matemáticas, Geografía e Historia, Economía, Economía y Emprendimiento, Educación en Valores Cívicos y Éticos, Digitalización, Ciencias Aplicadas e Itinerario personal para la empleabilidad): cada una con el saber básico del currículo (LOMLOE, con su real decreto en el BOE), el objetivo, los pasos con sus minutos, las preguntas con una respuesta modelo, la solución con las cifras oficiales de hoy y su periodo, los errores habituales, una variante más fácil y otra más difícil y la rúbrica. Sin `actividad` da la lista, que se filtra por `curso`, `materia` o palabras. Úsalo para «una actividad de estadística para 2.º de ESO», «¿cómo explico la inflación en Bachillerato con datos?», «una práctica de correlación con datos reales», «leer una nómina en FP» o «material para Geografía sobre despoblación». Con `guia`, las guías «Cómo leer…» (una gráfica de líneas, un mapa de colores, un porcentaje y un punto porcentual, una tasa interanual, un dato en % del PIB, una encuesta y su margen de error, un índice base 100 y por qué el periodo va junto a la cifra), para «¿cómo explico la diferencia entre punto y porcentaje?».
-
-| Parámetro | Tipo | Obligatorio | Qué es |
-|---|---|---|---|
-| `actividad` | texto | no | Una actividad: su identificador (campo `actividad` de la lista), su número o su título. |
-| `guia` | texto | no | Una guía «Cómo leer…»: su identificador (campo `guia` de la lista, por ejemplo «porcentaje-y-punto» o «indice-base-100») o su título. |
-| `curso` | uno de: `eso12`, `eso34`, `bach`, `fp` | no | Solo las de un curso: `eso12` (1.º y 2.º de ESO), `eso34` (3.º y 4.º de ESO), `bach` (Bachillerato) o `fp`. |
-| `materia` | texto | no | Solo las de una materia, por ejemplo «Matemáticas», «Geografía» o «Economía». |
-| `buscar` | texto | no | Palabras del tema, por ejemplo «media», «paro» o «despoblación». |
-
-### `previsiones_economicas`
-
-**Previsiones económicas de los organismos y si acertaron**
-
-Lo que prevén el FMI, la Comisión Europea, la OCDE y el Banco de España para el PIB, la inflación, el paro, el déficit y la deuda de España en este año y los dos siguientes, edición a edición, cómo han cambiado y cuánto se desviaron otros años del dato real. Son previsiones, no datos: cita siempre el organismo y la edición. Úsalo para «¿cuánto crecerá España en 2027?», «¿qué prevé el Banco de España para el paro?» o «¿acertó el FMI con el PIB de 2025?» (con `anio`).
-
-| Parámetro | Tipo | Obligatorio | Qué es |
-|---|---|---|---|
-| `variable` | uno de: `pib`, `inflacion`, `paro`, `saldo`, `deuda` | no | Solo una: `pib`, `inflacion`, `paro`, `saldo` (déficit) o `deuda`. |
-| `organismo` | uno de: `fmi`, `comision`, `ocde`, `bde` | no | Solo uno: `fmi`, `comision`, `ocde` o `bde` (Banco de España). |
-| `anio` | número entero, de 2000 a 2035 | no | Un año: lo que previó cada edición para ese año y, si ya se conoce, el dato real y la diferencia. |
-
 ### `donde_vivir`
 
 **¿Dónde vivirías mejor? Ordenar lugares con tus prioridades**
@@ -717,6 +657,85 @@ Lo mismo que la herramienta «¿Dónde vivirías mejor?» de la web: ordena las 
 | `comunidad` | texto | no | Solo los lugares de una comunidad autónoma («Andalucía», «Galicia»). |
 | `lugar` | texto | no | Un lugar del que se quiere el puesto y el porqué con esos pesos («Valladolid», «Getafe»). |
 | `limite` | número entero, de 1 a 30 | no | Cuántos lugares como mucho en `primeros` (10 por defecto). |
+
+### `desde_que_naciste`
+
+**España desde que naciste: cuánto ha cambiado todo desde un año**
+
+Lo mismo que «España desde que naciste» de la web: cómo era España en un año (el de nacimiento de la persona, por ejemplo) frente al último dato publicado, en 27 datos de población, trabajo y dinero, vivienda, educación y salud y el país (habitantes, esperanza de vida, edad al casarse, paro, afiliados, salario mínimo, pensión media, precio de la vivienda, años de renta para comprar una casa, euríbor, abandono escolar, médicos, autovías, oficinas bancarias...). Cada dato trae la cifra de entonces y la de ahora con sus periodos, el cambio, una frase lista para leer, los euros de entonces en euros de hoy (IPC) y en pesetas si son de antes de 2002, y avisa si la serie empieza más tarde o cambió de definición. Úsalo para «nací en 1985, ¿cómo ha cambiado España?» o «¿cuánto valía el salario mínimo cuando nací en 1990?».
+
+| Parámetro | Tipo | Obligatorio | Qué es |
+|---|---|---|---|
+| `ano` | número entero, de 1900 a 2100 | sí | El año de partida («1990»). |
+| `tema` | texto | no | Solo un tema: «Población», «Trabajo y dinero», «Vivienda», «Educación y salud» o «El país» (o una palabra del dato, como «paro»). |
+
+### `juego_mas_o_menos`
+
+**¿Más o menos? El juego diario con datos reales**
+
+El juego diario de la web: cinco preguntas al día, las mismas para todos, con el último dato publicado de cada tema. Unas comparan dos provincias («¿tiene Huelva más o menos paro que A Coruña?»), otras una cifra de España con una redonda («¿más o menos de 1.400 € de salario mínimo?») y otras si un dato ha subido o bajado en un año (más de cien temas). Trae la pregunta, la respuesta, la solución con su periodo y la fuente. Úsalo cuando la persona quiera jugar o un reto con datos: pregunta de una en una y no enseñes la respuesta antes de que conteste.
+
+| Parámetro | Tipo | Obligatorio | Qué es |
+|---|---|---|---|
+| `fecha` | texto | no | El día del juego, AAAA-MM-DD (por defecto, hoy en España). No vale un día futuro. |
+
+### `actividades_de_clase`
+
+**Actividades de clase con datos reales (para docentes)**
+
+Las actividades de clase de la página para docentes, para ESO, Bachillerato y FP (Matemáticas, Geografía e Historia, Economía, Economía y Emprendimiento, Educación en Valores Cívicos y Éticos, Digitalización, Ciencias Aplicadas e Itinerario personal para la empleabilidad): cada una con el saber básico del currículo (LOMLOE, con su real decreto en el BOE), el objetivo, los pasos con sus minutos, las preguntas con una respuesta modelo, la solución con las cifras oficiales de hoy y su periodo, los errores habituales, una variante más fácil y otra más difícil y la rúbrica. Sin `actividad` da la lista, que se filtra por `curso`, `materia` o palabras. Úsalo para «una actividad de estadística para 2.º de ESO», «¿cómo explico la inflación en Bachillerato con datos?», «una práctica de correlación con datos reales», «leer una nómina en FP» o «material para Geografía sobre despoblación». Con `guia`, las guías «Cómo leer…» (una gráfica de líneas, un mapa de colores, un porcentaje y un punto porcentual, una tasa interanual, un dato en % del PIB, una encuesta y su margen de error, un índice base 100 y por qué el periodo va junto a la cifra), para «¿cómo explico la diferencia entre punto y porcentaje?»; con `guia: "ia en clase"`, cómo usar un asistente de IA en el aula comprobando cada cifra. Con `municipio`, el reto con las cifras de ese municipio, para «una actividad de clase con los datos de Teruel».
+
+| Parámetro | Tipo | Obligatorio | Qué es |
+|---|---|---|---|
+| `actividad` | texto | no | Una actividad: su identificador (campo `actividad` de la lista), su número o su título. |
+| `municipio` | texto | no | Un municipio (nombre o código INE de cinco cifras) para el «reto con tu municipio»: preguntas de clase con sus cifras reales, cada una con su periodo y la comparación con España (y la población con su provincia). |
+| `guia` | texto | no | Una guía «Cómo leer…»: su identificador (campo `guia` de la lista, por ejemplo «porcentaje-y-punto» o «indice-base-100») o su título. «ia en clase» da la guía para usar un asistente de IA en el aula. |
+| `curso` | uno de: `eso12`, `eso34`, `bach`, `fp` | no | Solo las de un curso: `eso12` (1.º y 2.º de ESO), `eso34` (3.º y 4.º de ESO), `bach` (Bachillerato) o `fp`. |
+| `materia` | texto | no | Solo las de una materia, por ejemplo «Matemáticas», «Geografía» o «Economía». |
+| `buscar` | texto | no | Palabras del tema, por ejemplo «media», «paro» o «despoblación». |
+
+## Para entender y citar
+
+### `glosario`
+
+**Glosario: qué significa cada término**
+
+Explica en llano los términos que aparecen en los datos: variación interanual, punto porcentual, mediana, PIB, EPA, paro registrado frente a paro de la EPA, IPC, déficit y deuda, euríbor, prima de riesgo, AROPE, real decreto-ley, presupuestos prorrogados... Sin argumentos, lista los términos.
+
+| Parámetro | Tipo | Obligatorio | Qué es |
+|---|---|---|---|
+| `termino` | texto | no | El término: «prima de riesgo», «EPA», «punto porcentual». |
+
+### `sobre_los_datos`
+
+**Sobre los datos: método, licencia y erratas**
+
+De dónde salen los datos de ¿Cómo va España? y cómo usarlos: las reglas de la web, la licencia (CC BY 4.0), cómo citar, los organismos de origen, la fe de erratas, el registro de cambios de la web (`ver: "cambios"`: qué se ha añadido y cuándo), las revisiones que hacen las fuentes oficiales de datos ya publicados y cuándo terminó la última descarga completa de los datos (`control_de_calidad.recogida`). Úsalo cuando haga falta explicar la fiabilidad, el origen o la licencia de un dato, si los datos están al día, cuánto cuesta la web, cómo se paga y sus cuentas de cada mes (lo que entra y lo que cuesta, `financiacion.cuentas_por_mes`), o cómo escribir a la web (correo de contacto para prensa, propuestas y colaboradores, y qué perfiles se buscan). Para periodistas y verificadores, `ver: "prensa"`: los diez errores frecuentes al contar un dato y el kit de prensa (logos, cómo presentar la web). Trae también la lista de actividades para docentes (`material_docente`; el detalle, con `actividades_de_clase`) la versión en inglés de la web (`en_ingles`) y la de catalán, gallego y euskera (`otras_lenguas`).
+
+| Parámetro | Tipo | Obligatorio | Qué es |
+|---|---|---|---|
+| `ver` | uno de: `general`, `fuentes`, `erratas`, `revisiones`, `cambios`, `prensa` | no | `general` (por defecto), `fuentes` (organismos), `erratas` (correcciones de la web), `revisiones` (cambios de las fuentes), `cambios` (lo que se ha ido añadiendo a la web, con su fecha) o `prensa` (para periodistas: los diez errores frecuentes al contar un dato, con un ejemplo con el último dato, logos, textos para presentar la web y cómo se financia). |
+| `limite` | número entero, de 1 a 50 | no | Cuántos resultados como mucho (20 por defecto). |
+
+### `search`
+
+**Search Spain data (¿Cómo va España?)**
+
+Busca en todo lo que ofrece ¿Cómo va España? y devuelve una lista de documentos con su título y su dirección: indicadores, municipios, provincias y comunidades, balances de mandato, leyes, Gobierno, elecciones, encuestas, CIS, Presupuestos, noticias y glosario. Es la herramienta genérica para conectores de investigación; después se lee cada documento con `fetch`. La consulta va en español. / Generic search over Spain's official statistics, laws, government, elections and polls (query in Spanish); read each result with `fetch`.
+
+| Parámetro | Tipo | Obligatorio | Qué es |
+|---|---|---|---|
+| `query` | texto | sí | Qué se busca, en español: «paro», «alquiler en Málaga», «balance de Rajoy», «ley de vivienda», «encuestas». |
+
+### `fetch`
+
+**Fetch a document (¿Cómo va España?)**
+
+Devuelve el documento completo de un resultado de `search`: los datos, su fuente y la dirección de su página para citarla. Los estudios de OCU se identifican como no oficiales y conservan sus condiciones de uso. / Returns the full document for a `search` result id.
+
+| Parámetro | Tipo | Obligatorio | Qué es |
+|---|---|---|---|
+| `id` | texto | sí | El `id` de un resultado de `search`, por ejemplo «indicador:tasa-paro» o «ley:BOE-A-2023-12203». También vale la dirección de una página de la web. |
 
 ## Guiones (*prompts*)
 
