@@ -1067,6 +1067,21 @@ async function actividadesDeClase(ctx, args) {
       actividades_relacionadas: D.actividades.filter((a) => ['tu-municipio', 'despoblacion', 'paro'].includes(a.id)).map(ficha),
     });
   }
+  const ia = D.ia_en_clase;
+  const enlaceIa = `${SITE}/docentes/ia-en-clase/`;
+  if (args.guia && ia && /^(la )?ia( en (clase|el aula))?$|inteligencia artificial|^ia-en-clase$/.test(norm(args.guia))) {
+    return sinVacios({
+      guia: 'ia-en-clase', titulo: ia.titulo, regla_de_oro: ia.regla,
+      con_que: { chat_de_la_web: 'https://chat.comovaespana.es/ (sin instalar nada ni abrir cuenta, con un número limitado de preguntas al día)', servidor_mcp: `${SITE}/mcp/guia/conectar/` },
+      en_el_aula: ia.en_el_aula.map(([b, t]) => `${b} ${t}`),
+      preguntas_que_funcionan: ia.preguntas.map(([pregunta, por_que]) => ({ pregunta, por_que })),
+      funcionan_peor: ia.funcionan_peor,
+      actividades_para_trabajarlo: ia.actividades.flatMap((id) => { const a = D.actividades.find((x) => x.id === id); return a ? [ficha(a)] : []; }),
+      para_saber_mas: ia.intef,
+      enlace: enlaceIa,
+      como_citar: `${ia.titulo}, guía para docentes de ${SITE_NAME} (${enlaceIa}), licencia ${LICENSE.name}.`,
+    });
+  }
   if (args.guia) {
     const q = norm(args.guia);
     const g = guias.find((x) => x.id === slug(args.guia) || norm(x.titulo) === q) ?? guias.find((x) => norm(x.titulo).includes(q) || x.id.includes(slug(args.guia)));
@@ -1099,9 +1114,11 @@ async function actividadesDeClase(ctx, args) {
     total: lista.length,
     actividades: lista.map(ficha),
     guias: args.curso || args.materia || t.length ? undefined : guias.map(fichaGuia),
+    ia_en_clase: args.curso || args.materia || t.length || !ia ? undefined : { titulo: ia.titulo, regla_de_oro: ia.regla, enlace: enlaceIa, como_seguir: 'Con `guia: "ia en clase"`, la guía entera: cómo usar un asistente en el aula, preguntas que funcionan y actividades para trabajarlo.' },
+    reto_con_tu_municipio: args.curso || args.materia || t.length ? undefined : { enlace: `${SITE}/docentes/reto/`, como_seguir: 'Con `municipio`, las preguntas del reto con las cifras de ese municipio.' },
     cursos: NIVELES_DOCENTES,
     como_citar: `Actividades de clase de ${SITE_NAME} con datos oficiales, licencia ${LICENSE.name}.`,
-    como_seguir: 'Con `actividad` (su identificador, su número o su título) da el saber del currículo, los pasos con su tiempo, las preguntas con respuesta modelo y la solución con las cifras de hoy. Con `guia`, una guía «Cómo leer…» (una gráfica, un mapa, un porcentaje, un índice…) con un ejemplo de hoy.',
+    como_seguir: 'Con `actividad` (su identificador, su número o su título) da el saber del currículo, los pasos con su tiempo, las preguntas con respuesta modelo y la solución con las cifras de hoy. Con `guia`, una guía «Cómo leer…» (una gráfica, un mapa, un porcentaje, un índice…) con un ejemplo de hoy, o la de la IA en clase (`guia: "ia en clase"`).',
     enlace: `${SITE}/docentes/`,
   };
 }
@@ -1811,11 +1828,11 @@ export const ACTUALIDAD = [
   {
     nombre: 'actividades_de_clase',
     titulo: 'Actividades de clase con datos reales (para docentes)',
-    descripcion: 'Las actividades de clase de la página para docentes, para ESO, Bachillerato y FP (Matemáticas, Geografía e Historia, Economía, Economía y Emprendimiento, Educación en Valores Cívicos y Éticos, Digitalización, Ciencias Aplicadas e Itinerario personal para la empleabilidad): cada una con el saber básico del currículo (LOMLOE, con su real decreto en el BOE), el objetivo, los pasos con sus minutos, las preguntas con una respuesta modelo, la solución con las cifras oficiales de hoy y su periodo, los errores habituales, una variante más fácil y otra más difícil y la rúbrica. Sin `actividad` da la lista, que se filtra por `curso`, `materia` o palabras. Úsalo para «una actividad de estadística para 2.º de ESO», «¿cómo explico la inflación en Bachillerato con datos?», «una práctica de correlación con datos reales», «leer una nómina en FP» o «material para Geografía sobre despoblación». Con `guia`, las guías «Cómo leer…» (una gráfica de líneas, un mapa de colores, un porcentaje y un punto porcentual, una tasa interanual, un dato en % del PIB, una encuesta y su margen de error, un índice base 100 y por qué el periodo va junto a la cifra), para «¿cómo explico la diferencia entre punto y porcentaje?». Con `municipio`, el reto con las cifras de ese municipio, para «una actividad de clase con los datos de Teruel».',
+    descripcion: 'Las actividades de clase de la página para docentes, para ESO, Bachillerato y FP (Matemáticas, Geografía e Historia, Economía, Economía y Emprendimiento, Educación en Valores Cívicos y Éticos, Digitalización, Ciencias Aplicadas e Itinerario personal para la empleabilidad): cada una con el saber básico del currículo (LOMLOE, con su real decreto en el BOE), el objetivo, los pasos con sus minutos, las preguntas con una respuesta modelo, la solución con las cifras oficiales de hoy y su periodo, los errores habituales, una variante más fácil y otra más difícil y la rúbrica. Sin `actividad` da la lista, que se filtra por `curso`, `materia` o palabras. Úsalo para «una actividad de estadística para 2.º de ESO», «¿cómo explico la inflación en Bachillerato con datos?», «una práctica de correlación con datos reales», «leer una nómina en FP» o «material para Geografía sobre despoblación». Con `guia`, las guías «Cómo leer…» (una gráfica de líneas, un mapa de colores, un porcentaje y un punto porcentual, una tasa interanual, un dato en % del PIB, una encuesta y su margen de error, un índice base 100 y por qué el periodo va junto a la cifra), para «¿cómo explico la diferencia entre punto y porcentaje?»; con `guia: "ia en clase"`, cómo usar un asistente de IA en el aula comprobando cada cifra. Con `municipio`, el reto con las cifras de ese municipio, para «una actividad de clase con los datos de Teruel».',
     entrada: z.object({
       actividad: texto(80).optional().describe('Una actividad: su identificador (campo `actividad` de la lista), su número o su título.'),
       municipio: texto(80).optional().describe('Un municipio (nombre o código INE de cinco cifras) para el «reto con tu municipio»: preguntas de clase con sus cifras reales, cada una con su periodo y la comparación con España (y la población con su provincia).'),
-      guia: texto(80).optional().describe('Una guía «Cómo leer…»: su identificador (campo `guia` de la lista, por ejemplo «porcentaje-y-punto» o «indice-base-100») o su título.'),
+      guia: texto(80).optional().describe('Una guía «Cómo leer…»: su identificador (campo `guia` de la lista, por ejemplo «porcentaje-y-punto» o «indice-base-100») o su título. «ia en clase» da la guía para usar un asistente de IA en el aula.'),
       curso: z.enum(['eso12', 'eso34', 'bach', 'fp']).optional().describe('Solo las de un curso: `eso12` (1.º y 2.º de ESO), `eso34` (3.º y 4.º de ESO), `bach` (Bachillerato) o `fp`.'),
       materia: texto(60).optional().describe('Solo las de una materia, por ejemplo «Matemáticas», «Geografía» o «Economía».'),
       buscar: texto(80).optional().describe('Palabras del tema, por ejemplo «media», «paro» o «despoblación».'),

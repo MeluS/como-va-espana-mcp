@@ -21,6 +21,7 @@ import { loadCalendario } from './calendario';
 import { datosCalculadoras } from './calculadoras';
 import { historias, CIUDAD_MIN } from './historias';
 import { docentesMcp, guiasMcp } from './docentes-datos';
+import { IA_EN_CLASE } from './docentes-ia';
 import { prensaMcp } from './prensa-kit';
 import { CORTE_IZQUIERDA, CORTE_DERECHA, mediosPorLado, ladosDeHistoria, cobertura, puntosCiegos, PUNTOS_CIEGOS } from './news-lados';
 import { awardText, isEntity } from './contratos';
@@ -744,7 +745,7 @@ export function ficherosMcp(): Map<string, () => string> {
     return json({ ...d.cfg, t: { ipc: d.ipcLast?.t ?? null, euribor: d.eurLast?.t ?? null, m2: d.m2Last?.t ?? null, salario: d.salLast?.t ?? null, euribor_hace_un_ano: d.eurPrev?.t ?? null, euribor_max: d.eurMax?.t ?? null, euribor_min: d.eurMin?.t ?? null }, superficie: d.SURFACE, por_defecto: d.defYear, piso_en_anos: d.ratio.map((p) => [p.t, p.v]), recibo: readData('impuestos/gasto-funciones.json') });
   });
   // Actividades de clase de /docentes/: el texto y la solución con las cifras de hoy, las mismas que la página.
-  f.set('docentes.json', () => json({ actividades: docentesMcp(), guias: guiasMcp() }));
+  f.set('docentes.json', () => json({ actividades: docentesMcp(), guias: guiasMcp(), ia_en_clase: IA_EN_CLASE }));
   // Sala de prensa: la guía de los diez errores (con el último dato) y el kit sobre la web, los mismos que /prensa/errores/ y /prensa/kit/.
   f.set('prensa.json', () => json(prensaMcp()));
   // Historias con datos cruzados (/historias/…): lo mismo que enseña la página, con los puntos como [código, nombre, enlace, x, y, habitantes].

@@ -1433,6 +1433,14 @@ for (const g of GUIAS_CLASE) await caso('actividades_de_clase', { guia: g.guia }
   const pagina = await limpio(new URL(o.enlace).pathname);
   assert.ok(pagina.includes(o.titulo) && pagina.includes(o.idea.slice(0, 60)) && PAGINA_DOCENTES.includes(o.titulo), `la página de la guía ${g.guia} no dice lo mismo`);
 });
+// La IA en clase: la misma guía que /docentes/ia-en-clase/, también con «inteligencia artificial».
+for (const guia of ['ia en clase', 'IA', 'inteligencia artificial en el aula']) await caso('actividades_de_clase', { guia }, 'ok', async (o) => {
+  assert.equal(o.guia, 'ia-en-clase');
+  assert.ok(o.regla_de_oro && o.preguntas_que_funcionan?.length >= 4 && o.actividades_para_trabajarlo?.length >= 3 && o.en_el_aula?.length >= 3, `IA en clase: ${JSON.stringify(o).slice(0, 300)}`);
+  const pagina = await limpio(new URL(o.enlace).pathname);
+  assert.ok(pagina.includes(o.regla_de_oro) && o.preguntas_que_funcionan.every((p) => pagina.includes(p.pregunta)), 'la página de la IA en clase no dice lo mismo que el MCP');
+});
+await caso('actividades_de_clase', {}, 'ok', (o) => assert.ok(o.ia_en_clase?.enlace?.endsWith('/docentes/ia-en-clase/') && o.reto_con_tu_municipio?.enlace, `lista sin la IA en clase o el reto: ${JSON.stringify(o.ia_en_clase)}`));
 // Reto con tu municipio: preguntas con las cifras del municipio, cada una con su periodo, y la misma respuesta en /api/docentes/reto/<ine>.json.
 await caso('actividades_de_clase', { municipio: 'Soria' }, 'ok', async (o) => {
   assert.equal(o.codigo_ine, '42173');

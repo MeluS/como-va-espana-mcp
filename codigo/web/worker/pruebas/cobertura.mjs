@@ -6,7 +6,8 @@
 //   WEB_URL=https://comovaespana.es node web/worker/pruebas/cobertura.mjs     contra producción (lo lanza produccion.py --mcp)
 //
 // Falla si:
-//  1. Hay un fichero de data/ o un apartado de la web (una carpeta de primer nivel de dist/) que no está en COBERTURA,
+//  1. Hay un fichero de data/, un apartado de la web (una carpeta de primer nivel de dist/) o una página fija dentro de un
+//     apartado (src/pages/<apartado>/<página>, SUBPAGINAS) que no está en COBERTURA,
 //     con la herramienta del MCP que lo da o con el motivo por el que no hace falta. Un fichero o una página nuevos
 //     obligan a decidir aquí cómo llegan al MCP. Solo en local, porque mira el repositorio.
 //  2. La herramienta que se declara para cada uno da error o no trae el campo que se pide.
@@ -255,6 +256,36 @@ const PAGINAS = {
   'fuentes': ['estudios_consumo', { fuente: 'ocu' }, 'estudios'], // /fuentes/ocu; los woff2 no son contenido
   '.well-known': { fuera: 'ficheros técnicos para navegadores y buscadores' },
 };
+// Las páginas fijas de segundo nivel (src/pages/<apartado>/<página>.astro o <página>/index.astro): una página nueva dentro
+// de un apartado también obliga a decidir cómo llega al MCP. Las de un apartado que está `fuera` no hace falta declararlas.
+// Las de rutas con parámetros ([id], [slug]...) las cubren las herramientas de su apartado.
+const SUBPAGINAS = {
+  'avisos/baja': { fuera: 'baja de los avisos por correo' },
+  'balance/comparar': ['comparar_presidentes', {}, 'presidentes'],
+  'calculadoras/recibo-de-impuestos': ['calculadoras', { calculo: 'recibo_impuestos', sueldo: 30000 }, 'a_que_se_dedica'],
+  'como-va/plantilla': { fuera: 'plantilla que el Worker rellena con el informe de cada lugar (informe_de_lugar)' },
+  'docentes/ia-en-clase': ['actividades_de_clase', { guia: 'ia en clase' }, 'preguntas_que_funcionan'],
+  'docentes/reto': ['actividades_de_clase', { municipio: 'Teruel' }, 'retos'],
+  'empresas-hogares/solvencia': ['estudios_consumo', { fuente: 'ocu', consulta: 'solvencia' }, 'estudios'],
+  'en/mcp': { fuera: 'la explicación del propio servidor MCP, en inglés' },
+  'encuestas/cis': ['barometro_cis', {}, null],
+  'europa/parlamento': ['parlamento_europeo', {}, null],
+  'fuentes/ocu': ['estudios_consumo', { fuente: 'ocu' }, 'estudios'],
+  'gobierno/comunidades': ['gobierno', { ver: 'comunidades' }, 'gobiernos_autonomicos'],
+  'gobierno/elecciones': ['resultados_elecciones', {}, null],
+  'gobierno/sueldos': ['gobierno', { ver: 'sueldos' }, null],
+  'gobierno/votaciones': ['buscar_votaciones', {}, null],
+  'grafica-a-medida/insertar': ['consultar_indicador', { indicador: 'ipc-general' }, 'grafica.a_medida'],
+  'insertar/municipio': ['consultar_territorio', { lugar: 'Getafe' }, 'insertar_en_tu_web'],
+  'leyes/tramitacion': ['iniciativas_legislativas', {}, null],
+  'municipio/plantilla': { fuera: 'plantilla que el Worker rellena con la ficha de los municipios pequeños (consultar_territorio)' },
+  'precios/navidad': ['estudios_consumo', { fuente: 'ocu', consulta: 'navidad' }, 'estudios'],
+  'precios/supermercados': ['estudios_consumo', { fuente: 'ocu', consulta: 'supermercados' }, 'estudios'],
+  'prensa/errores': ['sobre_los_datos', { ver: 'prensa' }, 'errores_frecuentes.errores'],
+  'prensa/kit': ['sobre_los_datos', { ver: 'prensa' }, 'kit.logos'],
+  'previsiones/aciertos': ['previsiones_economicas', { anio: 2024 }, null],
+  'territorios/municipios': ['comparar_territorios', { indicador: 'renta-media', nivel: 'municipios' }, null],
+};
 // Ficheros de la web que no son contenido: estilos, iconos, el manifiesto, el sitemap...
 const ACTIVO = /^(_astro|recursos|_headers|_redirects|.*\.(png|svg|ico|txt|xml|webmanifest|js|woff2))$/;
 
@@ -386,7 +417,23 @@ async function cobertura() {
     const d = PAGINAS[e] ?? (secciones.has(e) ? SECCION(e) : null);
     await comprobarDeclarada(`web/${e}`, d);
   }
-  console.log(`Cobertura: ${datos.length} ficheros de datos y ${fs.readdirSync(DIST).filter((e) => !ACTIVO.test(e)).length} apartados de la web declarados.`);
+  // Las páginas fijas dentro de cada apartado.
+  const PAGES = path.join(RAIZ, 'web/src/pages');
+  let subpaginas = 0;
+  for (const e of fs.readdirSync(PAGES, { withFileTypes: true })) {
+    if (!e.isDirectory() || e.name.startsWith('[')) continue;
+    const padre = PAGINAS[e.name] ?? (secciones.has(e.name) ? SECCION(e.name) : null);
+    if (padre?.fuera) continue;
+    for (const f of fs.readdirSync(path.join(PAGES, e.name), { withFileTypes: true })) {
+      const n = f.isDirectory() ? f.name : f.name.replace(/\.(astro|mdx?)$/, '');
+      if (n === f.name && !f.isDirectory()) continue; // un .ts (CSV, JSON...) no es una página
+      if (n.startsWith('[') || n === 'index') continue;
+      if (f.isDirectory() && !['index.astro', 'index.md', 'index.mdx'].some((x) => fs.existsSync(path.join(PAGES, e.name, n, x)))) continue;
+      subpaginas++;
+      await comprobarDeclarada(`web/${e.name}/${n}/`, SUBPAGINAS[`${e.name}/${n}`]);
+    }
+  }
+  console.log(`Cobertura: ${datos.length} ficheros de datos, ${fs.readdirSync(DIST).filter((e) => !ACTIVO.test(e)).length} apartados y ${subpaginas} páginas dentro de ellos declarados.`);
 }
 
 // --- 3 y 4. Indicadores y periodos -------------------------------------------------------------------------------
