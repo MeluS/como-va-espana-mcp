@@ -104,6 +104,13 @@ export function paraHablar(s: string): string {
     if (fem) w = w.replace(/veintiún$/, 'veintiuna').replace(/(^| )un$/, '$1una').replace(/ientos\b/g, 'ientas');
     return w + (esp ?? '');
   });
+  // «(avance)» y «(provisional)» se dicen como frase propia, no entre comas.
+  t = t.replace(/\s*\(avance\)\s*([.,;:]?)/g, '. Es un avance, un dato adelantado$1 ').replace(/\s*\(provisional\)\s*([.,;:]?)/g, '. Es un dato provisional$1 ');
+  t = t.replace(/\.\s*([.,;:])/g, '.');
+  for (const f of ['. Es un avance, un dato adelantado.', '. Es un dato provisional.']) {
+    const i = t.indexOf(f);
+    if (i >= 0) t = t.slice(0, i + f.length) + t.slice(i + f.length).split(f).join('.');
+  }
   t = t.replace(/\(([^)]*)\)/g, ', $1,').replace(/\s+,/g, ',').replace(/,\s*([.,])/g, '$1').replace(/\s{2,}/g, ' ');
   return t.trim();
 }
@@ -113,6 +120,30 @@ const DIAS: Record<string, string> = { Lun: 'el lunes', Mar: 'el martes', 'Mié'
 const frasesDe = (s: string) => s.split(/(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚ¿«])/).map((x) => x.trim()).filter(Boolean);
 // Solo baja la inicial si la segunda letra es minúscula: «IPC» y «PIB» se quedan como están.
 const minus = (s: string) => (s && !/^.[A-ZÁÉÍÓÚ]/.test(s) ? s[0].toLowerCase() + s.slice(1) : s);
+const numEs = (x: string) => Number(x.replace(/\./g, '').replace(',', '.'));
+const decimales = (x: string) => (x.split(',')[1] ?? '').length;
+/** «El 1 de octubre de 2025, el dato era de 19.709.515 hogares.» detrás del dato de ahora → se dice la diferencia:
+ *  «Son 244.014 hogares más que el 1 de octubre de 2025, cuando el dato era de 19.709.515 hogares.»
+ *  Así nadie tiene que restar dos cifras gigantes de oído. Si no casan las unidades, se deja la frase como estaba. */
+export function conDiferencia(ahora: string, antes: string): string {
+  const m = /^(.*?), el dato era de ([\d.,]+)\s*(.*?)(\s*\((?:provisional|avance)\))?\.$/.exec(antes);
+  if (!m) return antes;
+  const [, cuando, previo, unidad] = m;
+  const esc = unidad.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&');
+  const a = new RegExp(`([\\d.,]*\\d)\\s*${esc}(?=[\\s.,(]|$)`).exec(ahora);
+  if (!a) return antes;
+  const dec = Math.max(decimales(a[1]), decimales(previo));
+  const dif = Math.round((numEs(a[1]) - numEs(previo)) * 10 ** dec) / 10 ** dec;
+  const porc = /^(%|por ciento)$/.test(unidad);
+  const u = porc ? (Math.abs(dif) === 1 ? 'punto' : 'puntos') : unidad;
+  const cifra = Math.abs(dif).toLocaleString('es-ES', { minimumFractionDigits: dec, maximumFractionDigits: dec, useGrouping: true });
+  const fecha = minus(cuando);
+  const era = unidad ? `${previo} ${unidad}` : previo;
+  if (!dif) return `Igual que ${fecha}.`;
+  return `${dif === 1 || dif === -1 ? 'Es' : 'Son'} ${cifra}${u ? ` ${u}` : ''} ${dif > 0 ? 'más' : 'menos'} que ${fecha}, cuando el dato era de ${era}.`;
+}
+/** Frases de un dato con la del año anterior convertida en diferencia. */
+const frasesHabladas = (s: string) => { const fr = frasesDe(s); return fr.map((f, i) => (i && /, el dato era de /.test(f) ? conDiferencia(fr[0], f) : f)); };
 const trimestre = (p: string) => /^(primer|segundo|tercer|cuarto) trimestre|^(primer|segundo) semestre/.test(p);
 /** «Tercer trimestre de 2026» → «en el tercer trimestre de 2026»; «Octubre de 2026» → «en octubre de 2026». */
 const enPeriodo = (p: string) => { const q = minus(p); return trimestre(q) ? `en el ${q}` : `en ${q}`; };
@@ -148,29 +179,32 @@ export function guionDe(n: Issue, asunto = n.subject): Guion {
   const bloques: Bloque[] = [];
   const datos: DatoEpisodio[] = [];
   const titulo = `La semana en datos. ${n.range}`;
+  // Cada voz lleva un bloque entero (todos sus datos) y la otra el siguiente: nunca se completan la una a la otra.
+  let v: Voz = 'b';
+  const turno = (): Voz => { const x = v; v = otra(v); return x; };
   bloques.push(bloque('apertura', 'Apertura', [
-    ['a', `Esto es «La semana en datos», de ¿Cómo va España?. ${n.range}.`, 'warmly'],
-    ['b', 'Las cifras oficiales de la semana, cada una con su fecha y su fuente, y sin opinión. Nuestras voces están generadas con inteligencia artificial; los datos, no.', 'warmly'],
+    ['a', `Esto es «La semana en datos», de ¿Cómo va España?. ${n.range}. Las cifras oficiales de la semana, cada una con su fecha y su fuente, y sin opinión. Nuestras voces están generadas con inteligencia artificial; los datos, no.`, 'warmly'],
   ]));
 
   const [lead, ...otros] = n.points;
   if (lead) {
-    const fr = frasesDe(lead.text);
+    const fr = frasesHabladas(lead.text);
     const partes = [fr[0], ...fr.slice(1, 3)];
     if (lead.record) partes.push(`Es el ${minus(sinPunto(lead.record))}.`);
     partes.push(`Lo publica ${conArticulo(fuenteCorta(lead.source.name))}.`);
     datos.push({ bloque: 'cifra', nombre: cap1(lead.what), cifra: lead.num, periodo: lead.period, href: lead.href });
-    bloques.push(bloque('cifra', 'La cifra de la semana', [['a', 'Empezamos con la cifra de la semana.', 'upbeat'], ['b', partes.join(' '), 'serious']]));
+    bloques.push(bloque('cifra', 'La cifra de la semana', [[turno(), `Empezamos con la cifra de la semana. ${partes.join(' ')}`, 'serious']]));
   }
   if (otros.length) {
-    let v: Voz = 'a';
-    const turnos: T[] = [['a', 'También esta semana.', 'curious']];
+    const voz = turno();
+    const turnos: T[] = [];
     otros.slice(0, MAX_TAMBIEN).forEach((p, i) => {
       datos.push({ bloque: 'tambien', nombre: cap1(p.what), cifra: p.num, periodo: p.period, href: p.href });
-      const fr = frasesDe(p.text);
-      const extra = p.change && !/dato era/.test(fr.slice(1, 2).join(' ')) ? ` ${cap1(cambioHablado(p.change))}.` : '';
-      turnos.push([v, `${fr[0]}${fr[1] && /dato era|antes/.test(fr[1]) ? ` ${fr[1]}` : ''}${extra} Según ${conArticulo(fuenteCorta(p.source.name))}.`]);
-      v = otra(v);
+      const fr = frasesHabladas(p.text);
+      const extra = p.change && !/dato era|más que|menos que|Igual que/.test(fr.slice(1, 2).join(' ')) ? ` ${cap1(cambioHablado(p.change))}.` : '';
+      const cuerpo = `${fr[0]}${fr[1] && /dato era|antes|^Igual que/.test(fr[1]) ? ` ${fr[1]}` : ''}${extra}`;
+      // La fuente cierra la misma frase del dato («…, según el INE.»), no queda suelta.
+      turnos.push([voz, `${i === 0 ? 'También esta semana. ' : ''}${sinPunto(cuerpo)}, según ${conArticulo(fuenteCorta(p.source.name))}.`, i === 0 ? 'curious' : undefined]);
     });
     bloques.push(bloque('tambien', 'También esta semana', turnos));
   }
@@ -179,27 +213,25 @@ export function guionDe(n: Issue, asunto = n.subject): Guion {
     const media = minus(l.period).replace(/^media /, '');
     datos.push({ bloque: 'luz', nombre: l.what, cifra: l.value, periodo: l.period, href: l.href });
     bloques.push(bloque('luz', 'La luz', [
-      ['b', 'Y la luz.', 'curious'],
-      ['a', `La tarifa regulada, el PVPC, costó de media ${l.value} en su término de energía, ${media}.${l.change ? ` ${cap1(cambioHablado(l.change).replace(/ en un año$/, ''))}.` : ''} Sin impuestos, y la factura depende también de la potencia y de a qué horas se consume.`],
+      [turno(), `Y la luz. La tarifa regulada, el PVPC, costó de media ${l.value} en su término de energía, ${media}.${l.change ? ` ${cap1(cambioHablado(l.change).replace(/ en un año$/, ''))}.` : ''} Sin impuestos, y la factura depende también de la potencia y de a qué horas se consume.`, 'curious'],
     ]));
   }
   if (n.rows.length) {
-    let v: Voz = 'b';
-    const turnos: T[] = [['b', 'Más datos publicados esta semana.']];
-    for (const r of n.rows.slice(0, MAX_FILAS)) {
+    const voz = turno();
+    const turnos: T[] = [];
+    n.rows.slice(0, MAX_FILAS).forEach((r, i) => {
       datos.push({ bloque: 'publicado', nombre: r.name, cifra: r.value, periodo: r.period, href: r.href });
       const c = r.delta ? `, y ${cambioHablado(r.delta)}` : '';
       const rec = r.record ? `. ${sinPunto(r.record)}` : '';
-      turnos.push([v, `${r.name}: ${r.value} ${enPeriodo(r.period)}${c}${rec}.`]);
-      v = otra(v);
-    }
+      turnos.push([voz, `${i === 0 ? 'Más datos publicados esta semana. ' : ''}${r.name}: ${r.value} ${enPeriodo(r.period)}${c}${rec}.`]);
+    });
     const mas = n.rows.length + n.more - Math.min(n.rows.length, MAX_FILAS);
-    if (mas > 0) turnos.push([v, `Y ${mas} más en la web, en novedades.`]);
+    if (mas > 0) turnos[turnos.length - 1][1] += ` Y ${mas} más en la web, en novedades.`;
     bloques.push(bloque('publicado', 'Publicado esta semana', turnos));
   }
   if (n.laws.length) {
     const leyes = n.laws.slice(0, MAX_LEYES).map((l) => `${sinPunto(cortaLey(l.title))}, del ${l.date}.`);
-    bloques.push(bloque('leyes', 'Leyes nuevas', [['a', `En el Boletín Oficial del Estado. ${leyes.join(' ')}`]]));
+    bloques.push(bloque('leyes', 'Leyes nuevas', [[turno(), `En el Boletín Oficial del Estado. ${leyes.join(' ')}`]]));
   }
   if (n.agenda.length) {
     const ag = n.agenda.slice(0, MAX_AGENDA).map((a) => {
@@ -208,11 +240,10 @@ export function guionDe(n: Issue, asunto = n.subject): Guion {
       const de = a.sub.split(' · ')[1];
       return `${cap1(DIAS[d] ?? d)} ${num}, a las ${a.time}, ${quien ? conArticulo(quien) : 'se'} publica ${minus(a.name)}${de ? ` ${dePeriodo(de)}` : ''}.`;
     });
-    bloques.push(bloque('agenda', 'Próximos días', [['a', 'Lo que llega en los próximos días, en hora peninsular.', 'curious'], ['b', ag.join(' ')]]));
+    bloques.push(bloque('agenda', 'Próximos días', [[turno(), `Lo que llega en los próximos días, en hora peninsular. ${ag.join(' ')}`, 'curious']]));
   }
   bloques.push(bloque('cierre', 'Cierre', [
-    ['a', 'Cada cifra, con su gráfica y su fuente, está en comovaespana.es.', 'warmly'],
-    ['b', 'Y si lo prefieres por escrito, el boletín llega cada lunes al correo. Hasta la semana que viene.', 'warmly'],
+    [turno(), 'Cada cifra, con su gráfica y su fuente, está en comovaespana.es. Y si lo prefieres por escrito, el boletín llega cada lunes al correo. Hasta la semana que viene.', 'warmly'],
   ]));
 
   // Si pasa del tope, se quitan filas del final de «Publicado» y después la agenda.
