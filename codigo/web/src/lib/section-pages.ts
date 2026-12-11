@@ -240,6 +240,7 @@ export const SECTION_PAGES: Record<string, SectionPage> = {
       { title: 'Dependencia', ids: ['dependencia-lista-espera', 'dependencia-lista-espera-pct', 'dependencia-dias-espera', 'dependencia-con-derecho', 'dependencia-con-prestacion', 'dependencia-teleasistencia', 'dependencia-ayuda-domicilio', 'dependencia-residencial', 'dependencia-cuidados-familiares'] },
       { title: 'Residencias', ids: ['residencias-mayores-pct', 'residencias-plazas', 'residencias-centros', 'residencias-ocupacion', 'residencias-publicas-pct'] },
       { title: 'Educación', ids: ['gasto-educacion-pib', 'gasto-educacion-habitante', 'becas-gasto', 'alumnos-no-universitarios', 'alumnos-centros-publicos-pct', 'alumnos-fp', 'centros-educativos', 'centros-educativos-publicos', 'escolarizacion-0-2', 'idoneidad-15', 'graduacion-eso', 'graduacion-bachillerato', 'graduacion-fp-medio', 'graduacion-fp-superior', 'universitarios-matriculados', 'universidad-precio-credito', 'egresados-afiliados', 'abandono-escolar', 'estudios-superiores-25-34', 'poblacion-estudios-superiores', 'pisa-matematicas', 'pisa-lectura', 'pisa-ciencias'] },
+      { title: 'Gasto por alumno', ids: ['gasto-por-alumno', 'gasto-por-universitario'] },
       { title: 'Alumnos por profesor', ids: ['alumnos-por-profesor', 'alumnos-por-profesor-publica', 'alumnos-por-profesor-privada', 'alumnos-por-profesor-primaria', 'alumnos-por-profesor-eso'] },
       { title: 'Justicia', ids: ['justicia-asuntos-pendientes', 'justicia-asuntos-ingresados', 'justicia-asuntos-resueltos', 'justicia-pendencia', 'justicia-congestion', 'justicia-resolucion', 'justicia-litigiosidad', 'condenados-tasa', 'presos', 'presos-100mil'] },
       { title: 'Corrupción en los tribunales', ids: ['corrupcion-acusados', 'corrupcion-sentencias', 'corrupcion-condenas-pct'] },
@@ -291,7 +292,7 @@ export const SECTION_PAGES: Record<string, SectionPage> = {
     headline: (c) => ['El ', `${n(c.v, 1)} %`, ' de la energía que se consume es renovable'],
     charts: [{ a: 'electricidad-renovables', title: 'Electricidad renovable: España frente a la UE' }, { a: 'precio-electricidad', title: 'Precio de la electricidad · ' + ambitoIndicador('precio-electricidad'), aLabel: ambitoIndicador('precio-electricidad') }, { a: 'agua-embalsada' }, { a: 'emisiones-gei' }],
     groups: [
-      { title: 'Energía y clima', ids: ['renovables', 'dependencia-energetica', 'emisiones-gei', 'emisiones-gei-trimestre'] },
+      { title: 'Energía y clima', ids: ['renovables', 'dependencia-energetica', 'consumo-energia-final-hab', 'emisiones-gei', 'emisiones-gei-trimestre', 'superficie-ecologica-pct', 'espacios-protegidos-pct'] },
       { title: 'Calidad del aire', ids: ['particulas-pm25', 'particulas-pm10'] },
       { title: 'Electricidad', ids: ['demanda-electrica', 'demanda-electrica-hab', 'generacion-electrica-ree', 'generacion-renovable-ree', 'precio-electricidad', 'precio-luz-pvpc', 'electricidad-fosiles', 'emisiones-co2-electricidad', 'factor-emision-electricidad'] },
       { title: 'Lo que pagan los hogares por la energía', ids: ['precio-luz-hogares', 'precio-gas-hogares'] },
