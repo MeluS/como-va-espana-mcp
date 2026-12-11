@@ -624,7 +624,7 @@ async function consultarIndicador(ctx, args) {
           url_fuente: f.comunidades.url },
         ...(f.ejecucion ? { obligaciones_reconocidas: { periodo_texto: mes(f.ejecucion.fecha), credito_millones: f.ejecucion.credito, obligaciones_millones: f.ejecucion.obligaciones, url_fuente: f.ejecucion.url } } : {}),
         ...(f.perceptores ? { mayores_perceptores: { fecha: f.perceptores.fecha, que_es: 'Los 100 mayores perceptores finales de fondos del Mecanismo de Recuperación (artículo 25 bis de su Reglamento): administraciones y empresas, sin IVA.', total_millones: Math.round(f.perceptores.lista.reduce((s, p) => s + p.importe, 0)), primeros: f.perceptores.lista.slice(0, 25).map((p) => ({ nombre: p.nombre, nif: p.nif, millones: p.importe, componente_principal: p.componentes?.[0]?.nombre ?? null })), lista_completa: 'Los 25 primeros; los 100, en el Excel de url_fuente', url_fuente: f.perceptores.url } } : {}),
-        fuente: f.fuente, enlace: `${SITE}/indicador/${x.id}/`,
+        fuente: f.fuente, enlace: `${SITE}/indicador/${x.id}/#plan-de-recuperacion`,
       };
     }
   }
