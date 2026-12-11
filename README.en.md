@@ -42,7 +42,7 @@ It is in [ChatGPT's official plugin directory](https://chatgpt.com/plugins/plugi
 
 ## What it is
 
-[¿Cómo va España?](https://comovaespana.es) ("How is Spain doing?") brings together the country's official data on a single website, without opinion: <!-- inicio:n_en -->580+<!-- fin:n_en --> indicators with their full history, the figure for every municipality, province and region, the comparison with the European Union, each Prime Minister's record, the Government, Congress, elections, polls, the CIS, the laws in the BOE and the state budget.
+[¿Cómo va España?](https://comovaespana.es) ("How is Spain doing?") brings together the country's official data on a single website, without opinion: <!-- inicio:n_en -->670+<!-- fin:n_en --> indicators with their full history, the figure for every municipality, province and region, the comparison with the European Union, each Prime Minister's record, the Government, Congress, elections, polls, the CIS, the laws in the BOE and the state budget.
 
 The MCP server gives all of that to your assistant. Instead of answering from memory, it looks up today's figure and tells you where it comes from.
 
@@ -68,9 +68,9 @@ The MCP server gives all of that to your assistant. Instead of answering from me
 The list is rebuilt every day from the server itself, so it always matches what it gives.
 
 <!-- inicio:datos -->
-**582 indicators** in 14 sections. Click a section to see its indicators, their official source, how often they are published, since when there is a series and at which levels they are given. Each name links to its page on the website, with the latest value and its period. Indicator and source names are in Spanish, as the server gives them.
+**674 indicators** in 14 sections. Click a section to see its indicators, their official source, how often they are published, since when there is a series and at which levels they are given. Each name links to its page on the website, with the latest value and its period. Indicator and source names are in Spanish, as the server gives them.
 
-<details><summary><b>Employment</b> (57)</summary>
+<details><summary><b>Employment</b> (71)</summary>
 
 | Indicator | Source | Frequency | Since | Also by |
 |---|---|---|---|---|
@@ -115,10 +115,24 @@ The list is rebuilt every day from the server itself, so it always matches what 
 | [Tasa de paro de 25 a 54 años](https://comovaespana.es/indicador/tasa-paro-25-54/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | region |
 | [Tasa de paro de los mayores de 55](https://comovaespana.es/indicador/tasa-paro-mayores-55/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | region |
 | [Ocupados que querrían trabajar más horas](https://comovaespana.es/indicador/subempleo/) | INE, Encuesta de Población Activa | quarterly | 2005-Q1 | Spain |
+| [Tasa de actividad](https://comovaespana.es/indicador/tasa-actividad/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | region, province |
+| [Población activa](https://comovaespana.es/indicador/activos/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | region, province |
+| [Parados (EPA)](https://comovaespana.es/indicador/parados-epa/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | region, province |
+| [Población inactiva](https://comovaespana.es/indicador/inactivos/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | region, province |
+| [Ocupados a tiempo parcial](https://comovaespana.es/indicador/tiempo-parcial-pct/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | region |
+| [Trabajan a tiempo parcial porque no encuentran jornada completa](https://comovaespana.es/indicador/parcial-involuntario-pct/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | Spain |
+| [Tasa de paro de los extranjeros](https://comovaespana.es/indicador/tasa-paro-extranjeros/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | region |
+| [Tasa de paro de los españoles](https://comovaespana.es/indicador/tasa-paro-espanoles/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | region |
+| [Coste laboral por trabajador al mes](https://comovaespana.es/indicador/coste-laboral-trabajador/) | INE, Encuesta Trimestral de Coste Laboral | quarterly | 2000-Q1 | region |
+| [Horas trabajadas al mes por trabajador](https://comovaespana.es/indicador/horas-efectivas-mes/) | INE, Encuesta Trimestral de Coste Laboral | quarterly | 2008-Q1 | region |
+| [Puestos de trabajo vacantes](https://comovaespana.es/indicador/vacantes/) | INE, Encuesta Trimestral de Coste Laboral | quarterly | 2013-Q3 | region |
+| [Ocupados que teletrabajan la mayoría de los días](https://comovaespana.es/indicador/teletrabajo-habitual-pct/) | INE, Encuesta de Población Activa (media anual) | annual | 2006 | region |
+| [Ocupados que teletrabajan alguna vez](https://comovaespana.es/indicador/teletrabajo-pct/) | INE, Encuesta de Población Activa (media anual) | annual | 2006 | region |
 | [Hogares con todos sus activos en paro](https://comovaespana.es/indicador/hogares-todos-parados/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | region |
 | [Tasa de paro con estudios superiores](https://comovaespana.es/indicador/paro-estudios-superiores/) | INE, Encuesta de Población Activa | quarterly | 2021-Q1 | Spain |
 | [Tasa de paro con estudios hasta la ESO](https://comovaespana.es/indicador/paro-estudios-basicos/) | INE, Encuesta de Población Activa | quarterly | 2021-Q1 | Spain |
-| [Personas con empleo](https://comovaespana.es/indicador/ocupados/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | province |
+| [Personas con empleo](https://comovaespana.es/indicador/ocupados/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | region, province |
+| [Parados de larga duración](https://comovaespana.es/indicador/parados-larga-duracion/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | region |
 | [Ocupados en la agricultura](https://comovaespana.es/indicador/ocupados-agricultura/) | INE, Encuesta de Población Activa | quarterly | 2008-Q1 | province |
 | [Ocupados en la industria](https://comovaespana.es/indicador/ocupados-industria/) | INE, Encuesta de Población Activa | quarterly | 2008-Q1 | province |
 | [Ocupados en la construcción](https://comovaespana.es/indicador/ocupados-construccion/) | INE, Encuesta de Población Activa | quarterly | 2008-Q1 | province |
@@ -134,7 +148,7 @@ The list is rebuilt every day from the server itself, so it always matches what 
 
 </details>
 
-<details><summary><b>Economy</b> (23)</summary>
+<details><summary><b>Economy</b> (32)</summary>
 
 | Indicator | Source | Frequency | Since | Also by |
 |---|---|---|---|---|
@@ -147,6 +161,15 @@ The list is rebuilt every day from the server itself, so it always matches what 
 | [Saldo comercial de bienes](https://comovaespana.es/indicador/saldo-comercial-bienes/) | Agencia Tributaria (Departamento de Aduanas), estadísticas de comercio exterior | monthly | 2011-01 | region, province |
 | [Tasa de cobertura del comercio exterior](https://comovaespana.es/indicador/cobertura-comercial/) | Agencia Tributaria (Departamento de Aduanas), estadísticas de comercio exterior | monthly | 2011-01 | region, province |
 | [Saldo con el exterior (cuenta corriente)](https://comovaespana.es/indicador/saldo-exterior/) | Eurostat; el último año, Banco de España (balanza de pagos) y PIB del INE | annual | 1995 | Spain |
+| [Posición de inversión internacional neta](https://comovaespana.es/indicador/posicion-inversion-internacional-pib/) | Banco de España, posición de inversión internacional (Boletín Estadístico, cuadro 17.30) | quarterly | 1995-Q4 | Spain |
+| [Deuda externa bruta](https://comovaespana.es/indicador/deuda-externa-pib/) | Banco de España, deuda externa (Boletín Estadístico, cuadro 17.30) | quarterly | 1995-Q4 | Spain |
+| [Inversión extranjera directa en España (últimos 12 meses)](https://comovaespana.es/indicador/inversion-extranjera-directa/) | Banco de España, balanza de pagos (Boletín Estadístico, cuadro 17.12) | monthly | 1993-12 | Spain |
+| [Investigadores](https://comovaespana.es/indicador/investigadores/) | Eurostat | annual | 1981 | EU average, EU countries |
+| [Patentes pedidas a la Oficina Europea](https://comovaespana.es/indicador/patentes-europeas/) | Eurostat | annual | 2004 | EU average, EU countries |
+| [Ventas de la industria, variación anual](https://comovaespana.es/indicador/cifra-negocios-industria/) | INE, Índices de Cifras de Negocios en la Industria | monthly | 2003-01 | region |
+| [Consumo de cemento](https://comovaespana.es/indicador/consumo-cemento/) | Banco de España, Boletín Estadístico (cuadro 23.11), con la Estadística del Cemento del Ministerio de Industria y Oficemen | monthly | 1970-01 | Spain |
+| [Producción de la construcción, variación anual](https://comovaespana.es/indicador/produccion-construccion/) | INE, Índice de Producción de la Construcción | monthly | 2025-01 | Spain |
+| [Confianza de los empresarios](https://comovaespana.es/indicador/confianza-empresarial/) | INE, Indicadores de Confianza Empresarial | quarterly | 2012-Q1 | region |
 | [PIB en euros (últimos cuatro trimestres)](https://comovaespana.es/indicador/pib-euros/) | INE, Contabilidad Nacional Trimestral | quarterly | 1995-Q4 | Spain |
 | [Consumo de los hogares, variación anual](https://comovaespana.es/indicador/pib-consumo-hogares/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | EU average, EU countries |
 | [Consumo público, variación anual](https://comovaespana.es/indicador/pib-consumo-publico/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | EU average, EU countries |
@@ -164,11 +187,12 @@ The list is rebuilt every day from the server itself, so it always matches what 
 
 </details>
 
-<details><summary><b>Businesses and households</b> (48)</summary>
+<details><summary><b>Businesses and households</b> (53)</summary>
 
 | Indicator | Source | Frequency | Since | Also by |
 |---|---|---|---|---|
 | [Empresas creadas](https://comovaespana.es/indicador/sociedades-creadas/) | INE, Estadística de Sociedades Mercantiles | monthly | 1995-01 | region |
+| [Turistas internacionales](https://comovaespana.es/indicador/turistas-extranjeros/) | INE, Movimientos Turísticos en Fronteras (FRONTUR) | monthly | 2015-10 | Spain |
 | [Visitantes internacionales](https://comovaespana.es/indicador/turistas-internacionales/) | INE, Movimientos Turísticos en Fronteras (FRONTUR) | monthly | 2015-10 | Spain |
 | [Renta agraria](https://comovaespana.es/indicador/renta-agraria/) | Ministerio de Agricultura, Pesca y Alimentación, Cuentas Económicas de la Agricultura | annual | 1990 | region |
 | [Precio de la tierra agraria](https://comovaespana.es/indicador/precio-tierra/) | Ministerio de Agricultura, Pesca y Alimentación, Encuesta de Precios de la Tierra | annual | 2020 | region |
@@ -179,7 +203,8 @@ The list is rebuilt every day from the server itself, so it always matches what 
 | [Afiliación de autónomos al RETA el último día del mes](https://comovaespana.es/indicador/autonomos/) | Seguridad Social (el último mes, de su banco de datos; la serie larga, vía Banco de España) | monthly | 1982-01 | Spain |
 | [Rendimiento medio de los autónomos en el IRPF](https://comovaespana.es/indicador/rendimiento-medio-autonomos/) | Agencia Tributaria, Estadística de los rendimientos de actividades económicas en el IRPF (tributación de la actividad por modalidad de determinación del rendimiento y comunidad autónoma) | annual | 2007 | region |
 | [Coches matriculados (últimos 12 meses)](https://comovaespana.es/indicador/matriculaciones-turismos/) | Dirección General de Tráfico (vía Banco de España) | monthly | 1960-12 | Spain |
-| [Vehículos eléctricos e híbridos matriculados](https://comovaespana.es/indicador/matriculaciones-electrificados/) | Dirección General de Tráfico (vía Banco de España) | monthly | 2021-12 | Spain |
+| [Vehículos eléctricos e híbridos matriculados (últimos 12 meses)](https://comovaespana.es/indicador/matriculaciones-electrificados/) | Dirección General de Tráfico (vía Banco de España) | monthly | 2021-12 | Spain |
+| [Coches matriculados cada mes](https://comovaespana.es/indicador/turismos-matriculados-mes/) | Dirección General de Tráfico, microdatos de matriculaciones de vehículos | monthly | 2020-01 | region, province |
 | [Coches enchufables entre los matriculados](https://comovaespana.es/indicador/turismos-enchufables-pct/) | Dirección General de Tráfico, microdatos de matriculaciones de vehículos (cálculo propio) | monthly | 2020-12 | region, province |
 | [Coches eléctricos entre los matriculados](https://comovaespana.es/indicador/turismos-electricos-pct/) | Dirección General de Tráfico, microdatos de matriculaciones de vehículos (cálculo propio) | monthly | 2020-12 | region, province |
 | [Coches enchufables matriculados](https://comovaespana.es/indicador/turismos-enchufables-matriculados/) | Dirección General de Tráfico, microdatos de matriculaciones de vehículos (cálculo propio) | monthly | 2020-12 | region, province |
@@ -191,6 +216,9 @@ The list is rebuilt every day from the server itself, so it always matches what 
 | [Gasto de los turistas extranjeros](https://comovaespana.es/indicador/gasto-turistico/) | INE, Encuesta de Gasto Turístico (EGATUR) | monthly | 2015-10 | Spain |
 | [Gasto medio por turista](https://comovaespana.es/indicador/gasto-turista-medio/) | INE, Encuesta de Gasto Turístico (EGATUR) | monthly | 2015-10 | Spain |
 | [Noches en hoteles](https://comovaespana.es/indicador/pernoctaciones-hoteleras/) | INE, Coyuntura Turística Hotelera (EOH) | monthly | 1999-01 | region, province |
+| [Noches en apartamentos turísticos](https://comovaespana.es/indicador/pernoctaciones-apartamentos/) | INE, Coyuntura Turística en Apartamentos Turísticos (EOAP) | monthly | 2000-01 | region |
+| [Noches en campings](https://comovaespana.es/indicador/pernoctaciones-campings/) | INE, Coyuntura Turística en Campings (EOAC) | monthly | 1999-01 | region |
+| [Noches en casas rurales](https://comovaespana.es/indicador/pernoctaciones-turismo-rural/) | INE, Coyuntura Turística en Alojamientos de Turismo Rural (EOTR) | monthly | 2001-01 | region |
 | [Viajeros en hoteles](https://comovaespana.es/indicador/viajeros-hoteles/) | INE, Coyuntura Turística Hotelera (EOH) | monthly | 1999-01 | region, province |
 | [Viajes de los residentes](https://comovaespana.es/indicador/viajes-residentes/) | INE, Encuesta de Turismo de Residentes (ETR) | quarterly | 2015-Q1 | region |
 | [Personas que viajan por ocio](https://comovaespana.es/indicador/personas-viajeras/) | INE, Encuesta de Turismo de Residentes (ETR) | annual | 2015 | region |
@@ -219,7 +247,7 @@ The list is rebuilt every day from the server itself, so it always matches what 
 
 </details>
 
-<details><summary><b>Prices</b> (38)</summary>
+<details><summary><b>Prices</b> (41)</summary>
 
 | Indicator | Source | Frequency | Since | Also by |
 |---|---|---|---|---|
@@ -260,11 +288,14 @@ The list is rebuilt every day from the server itself, so it always matches what 
 | [Cesta básica: Gasolina](https://comovaespana.es/indicador/cesta-gasolina/) | INE, Índice de Precios de Consumo | monthly | 2018-01 | Spain |
 | [Cesta básica: Alquiler](https://comovaespana.es/indicador/cesta-alquiler/) | INE, Índice de Precios de Consumo | monthly | 2002-01 | Spain |
 | [Cesta básica: Bares y restaurantes](https://comovaespana.es/indicador/cesta-restaurantes/) | INE, Índice de Precios de Consumo | monthly | 2018-01 | Spain |
+| [Inflación armonizada (IPCA)](https://comovaespana.es/indicador/ipca-general/) | INE, Índice de Precios de Consumo Armonizado | monthly | 1997-01 | EU average, EU countries |
+| [Precios de exportación, variación anual](https://comovaespana.es/indicador/precios-exportacion/) | INE, Índices de Precios de Exportación y de Importación de Productos Industriales | monthly | 2006-01 | Spain |
+| [Precios de importación, variación anual](https://comovaespana.es/indicador/precios-importacion/) | INE, Índices de Precios de Exportación y de Importación de Productos Industriales | monthly | 2006-01 | Spain |
 | [Precios industriales, variación anual](https://comovaespana.es/indicador/precios-industriales/) | INE, Índices de Precios Industriales | monthly | 1976-01 | region, EU average, EU countries |
 
 </details>
 
-<details><summary><b>Housing</b> (46)</summary>
+<details><summary><b>Housing</b> (47)</summary>
 
 | Indicator | Source | Frequency | Since | Also by |
 |---|---|---|---|---|
@@ -293,6 +324,7 @@ The list is rebuilt every day from the server itself, so it always matches what 
 | [Viviendas nuevas visadas](https://comovaespana.es/indicador/visados-obra-nueva/) | Ministerio de Transportes, visados de dirección de obra (los últimos meses, de su Boletín Estadístico; la serie larga, vía Banco de España) | monthly | 1991-11 | region, province |
 | [Viviendas terminadas](https://comovaespana.es/indicador/viviendas-terminadas/) | Ministerio de Transportes, certificados de fin de obra de los Colegios de Arquitectos Técnicos (Boletín Estadístico) | monthly | 1991-11 | Spain |
 | [Edad de emancipación](https://comovaespana.es/indicador/edad-emancipacion/) | Eurostat | annual | 2000 | EU average, EU countries |
+| [Jóvenes que viven con sus padres](https://comovaespana.es/indicador/jovenes-con-sus-padres/) | Eurostat | annual | 2004 | EU average, EU countries |
 | [Personas que viven en hogares con sobrecarga de gastos de vivienda](https://comovaespana.es/indicador/sobrecarga-vivienda/) | Eurostat | annual | 2004 | EU average, EU countries |
 | [Parte de la renta que se va en el alquiler](https://comovaespana.es/indicador/alquiler-esfuerzo/) | INE, Encuesta de Condiciones de Vida (microdatos), cálculo propio | annual | 2013 | region |
 | [Personas en alquiler de mercado cuyo hogar destina más del 40 % de su renta disponible a la vivienda](https://comovaespana.es/indicador/alquiler-sobrecarga/) | INE, Encuesta de Condiciones de Vida (microdatos), cálculo propio | annual | 2013 | region |
@@ -317,7 +349,7 @@ The list is rebuilt every day from the server itself, so it always matches what 
 
 </details>
 
-<details><summary><b>Public finances</b> (74)</summary>
+<details><summary><b>Public finances</b> (79)</summary>
 
 | Indicator | Source | Frequency | Since | Also by |
 |---|---|---|---|---|
@@ -353,6 +385,7 @@ The list is rebuilt every day from the server itself, so it always matches what 
 | [Pensiones contributivas](https://comovaespana.es/indicador/pensiones-numero/) | Seguridad Social (la serie nacional, vía Banco de España, Boletín Estadístico 24.20; el último mes y los territorios, de su estadística mensual) | monthly | 1981-01 | region, province |
 | [Pensiones de jubilación](https://comovaespana.es/indicador/pensiones-jubilacion/) | Seguridad Social (la serie nacional, vía Banco de España, Boletín Estadístico 24.20; el último mes y los territorios, de su estadística mensual) | monthly | 1981-01 | region, province |
 | [Pensión media](https://comovaespana.es/indicador/pension-media/) | Seguridad Social (la serie nacional, vía Banco de España, Boletín Estadístico 24.21; el último mes y los territorios, de su estadística mensual) | monthly | 1981-01 | region, province |
+| [Nómina mensual de pensiones contributivas](https://comovaespana.es/indicador/nomina-pensiones/) | Seguridad Social (número de pensiones por pensión media; la serie nacional, vía Banco de España, Boletín Estadístico 24.20 y 24.21; el último mes y los territorios, de su estadística mensual) | monthly | 1981-01 | region, province |
 | [Pensiones no contributivas](https://comovaespana.es/indicador/pensiones-no-contributivas/) | IMSERSO, pensiones no contributivas de la Seguridad Social (informe mensual) | monthly | 2026-01 | region, province |
 | [Pensión no contributiva media](https://comovaespana.es/indicador/pension-no-contributiva-media/) | IMSERSO, pensiones no contributivas de la Seguridad Social (informe mensual) | monthly | 2026-01 | region, province |
 | [Pensión media de jubilación](https://comovaespana.es/indicador/pension-media-jubilacion/) | Seguridad Social (la serie nacional, vía Banco de España, Boletín Estadístico 24.21; el último mes y los territorios, de su estadística mensual) | monthly | 1981-01 | region, province |
@@ -371,6 +404,8 @@ The list is rebuilt every day from the server itself, so it always matches what 
 | [Deuda del Estado en manos del Banco de España](https://comovaespana.es/indicador/deuda-estado-banco-espana/) | Tesoro Público, estadísticas mensuales de la deuda del Estado | monthly | 2016-01 | Spain |
 | [Deuda de las comunidades autónomas](https://comovaespana.es/indicador/deuda-comunidades-euros/) | Banco de España, deuda según el Protocolo de Déficit Excesivo | quarterly | 1994-Q4 | region |
 | [Deuda de las comunidades autónomas (% del PIB)](https://comovaespana.es/indicador/deuda-comunidades-pib/) | Banco de España, deuda según el Protocolo de Déficit Excesivo | quarterly | 1995-Q1 | region |
+| [Déficit del Estado en lo que va de año](https://comovaespana.es/indicador/deficit-estado-mes/) | IGAE, Estado: operaciones no financieras en contabilidad nacional (SEC 2010), datos mensuales acumulados (fila B.9) | monthly | 2004-01 | Spain |
+| [Déficit del Estado en lo que va de año (% del PIB)](https://comovaespana.es/indicador/deficit-estado-mes-pib/) | IGAE, Estado: operaciones no financieras en contabilidad nacional (SEC 2010), datos mensuales acumulados (fila B.9) | monthly | 2004-01 | Spain |
 | [Déficit de las comunidades autónomas (% del PIB)](https://comovaespana.es/indicador/deficit-comunidades-pib/) | IGAE, contabilidad nacional de la administración regional (operaciones no financieras, trimestral por comunidad) | annual | 2004 | region |
 | [Deuda de ayuntamientos y diputaciones](https://comovaespana.es/indicador/deuda-ayuntamientos-euros/) | Banco de España, deuda según el Protocolo de Déficit Excesivo | quarterly | 1994-Q4 | Spain |
 | [Deuda de ayuntamientos y diputaciones (% del PIB)](https://comovaespana.es/indicador/deuda-ayuntamientos-pib/) | Banco de España, deuda según el Protocolo de Déficit Excesivo | quarterly | 1995-Q1 | Spain |
@@ -382,6 +417,8 @@ The list is rebuilt every day from the server itself, so it always matches what 
 | [Recaudación por IVA](https://comovaespana.es/indicador/recaudacion-iva/) | Agencia Tributaria, Informe mensual de recaudación tributaria | monthly | 1995-12 | Spain |
 | [Recaudación por el impuesto de sociedades](https://comovaespana.es/indicador/recaudacion-sociedades/) | Agencia Tributaria, Informe mensual de recaudación tributaria | monthly | 1995-12 | Spain |
 | [Recaudación por impuestos especiales](https://comovaespana.es/indicador/recaudacion-especiales/) | Agencia Tributaria, Informe mensual de recaudación tributaria | monthly | 1995-12 | Spain |
+| [Intereses de la deuda pública](https://comovaespana.es/indicador/intereses-deuda-pib/) | Eurostat (cuentas de las administraciones públicas); el último año, IGAE (contabilidad nacional trimestral de las administraciones públicas) | annual | 1995 | EU average, EU countries |
+| [IRPF medio por declaración de la renta](https://comovaespana.es/indicador/irpf-medio-declarante/) | Agencia Tributaria, Estadística de los declarantes del IRPF (resumen del impuesto y distribución por comunidades autónomas) | annual | 2017 | Spain |
 | [Sueldo del alcalde](https://comovaespana.es/indicador/sueldo-alcalde/) | Ministerio para la Transformación Digital y de la Función Pública, ISPA (retribuciones de los cargos electos de las entidades locales) | annual | 2024 | region, province, municipality |
 | [Gasto del ayuntamiento por habitante](https://comovaespana.es/indicador/ayto-gasto-habitante/) | Ministerio de Hacienda, liquidaciones de los presupuestos de las entidades locales (CONPREL) | annual | 2015 | region, province, municipality |
 | [Ingresos del ayuntamiento por habitante](https://comovaespana.es/indicador/ayto-ingresos-habitante/) | Ministerio de Hacienda, liquidaciones de los presupuestos de las entidades locales (CONPREL) | annual | 2015 | region, province, municipality |
@@ -398,7 +435,7 @@ The list is rebuilt every day from the server itself, so it always matches what 
 
 </details>
 
-<details><summary><b>Infrastructure</b> (40)</summary>
+<details><summary><b>Infrastructure</b> (46)</summary>
 
 | Indicator | Source | Frequency | Since | Also by |
 |---|---|---|---|---|
@@ -412,9 +449,13 @@ The list is rebuilt every day from the server itself, so it always matches what 
 | [Viajeros de Cercanías](https://comovaespana.es/indicador/viajeros-cercanias/) | Instituto Nacional de Estadística, Estadística de Transporte de Viajeros | monthly | 2000-01 | Spain |
 | [Viajeros de alta velocidad](https://comovaespana.es/indicador/viajeros-alta-velocidad/) | Instituto Nacional de Estadística, Estadística de Transporte de Viajeros | monthly | 2015-01 | Spain |
 | [Pasajeros de los aeropuertos](https://comovaespana.es/indicador/pasajeros-aeropuertos/) | AENA, informes mensuales de tráfico | monthly | 2013-01 | region, province |
+| [Vuelos en los aeropuertos](https://comovaespana.es/indicador/operaciones-aeropuertos/) | AENA, informes mensuales de tráfico | monthly | 2013-01 | region, province |
+| [Mercancías de los aeropuertos](https://comovaespana.es/indicador/mercancias-aeropuertos/) | AENA, informes mensuales de tráfico | monthly | 2013-01 | region, province |
+| [Mercancías transportadas por carretera](https://comovaespana.es/indicador/mercancias-carretera/) | Ministerio de Transportes y Movilidad Sostenible, Encuesta Permanente de Transporte de Mercancías por Carretera | quarterly | 2002-Q1 | Spain |
 | [Pasajeros de los puertos](https://comovaespana.es/indicador/pasajeros-puertos/) | Puertos del Estado, cuadros resumen mensuales | monthly | 2013-01 | region, province |
 | [Cruceristas](https://comovaespana.es/indicador/cruceristas/) | Puertos del Estado, cuadros resumen mensuales | monthly | 2013-01 | region, province |
 | [Mercancías de los puertos](https://comovaespana.es/indicador/mercancias-puertos/) | Puertos del Estado, cuadros resumen mensuales | monthly | 2013-01 | region, province |
+| [Licitación de obra pública](https://comovaespana.es/indicador/licitacion-publica/) | Ministerio de Transportes y Movilidad Sostenible, Licitación oficial en construcción | monthly | 2008-01 | Spain |
 | [Inversión pública en transporte](https://comovaespana.es/indicador/inversion-transporte-pib/) | Eurostat; para los años que adelanta la IGAE, gasto por funciones de la IGAE y PIB del INE | annual | 1995 | EU average, EU countries |
 | [Gasto público en transporte](https://comovaespana.es/indicador/gasto-transporte-pib/) | Eurostat; para los años que adelanta la IGAE, gasto por funciones de la IGAE y PIB del INE | annual | 1995 | EU average, EU countries |
 | [Inversión en ferrocarril](https://comovaespana.es/indicador/inversion-ferrocarril/) | OCDE, Foro Internacional del Transporte (datos comunicados por España) | annual | 1995 | Spain |
@@ -437,15 +478,17 @@ The list is rebuilt every day from the server itself, so it always matches what 
 | [Hogares con fibra óptica disponible](https://comovaespana.es/indicador/cobertura-fibra/) | Ministerio para la Transformación Digital y de la Función Pública, informe de cobertura de banda ancha (situación a 30 de junio) | annual | 2023 | region, province, municipality |
 | [Hogares con internet de 1 Gbps disponible](https://comovaespana.es/indicador/cobertura-1gbps/) | Ministerio para la Transformación Digital y de la Función Pública, informe de cobertura de banda ancha (situación a 30 de junio) | annual | 2023 | region, province, municipality |
 | [Hogares con cobertura 5G](https://comovaespana.es/indicador/cobertura-5g/) | Ministerio para la Transformación Digital y de la Función Pública, informe de cobertura de banda ancha (situación a 30 de junio) | annual | 2023 | region, province, municipality |
+| [Personas que usan internet](https://comovaespana.es/indicador/usuarios-internet/) | INE, Encuesta sobre Equipamiento y Uso de Tecnologías de Información y Comunicación en los Hogares | annual | 2015 | region |
 | [Líneas de internet fijo por cada 100 habitantes](https://comovaespana.es/indicador/internet-fijo-100hab/) | Comisión Nacional de los Mercados y la Competencia (CNMC), estadísticas de telecomunicaciones (CNMCData, licencia CC BY-SA 4.0) | monthly | 2008-01 | region, province |
 | [Líneas de internet fijo que son de fibra](https://comovaespana.es/indicador/fibra-lineas-pct/) | Comisión Nacional de los Mercados y la Competencia (CNMC), estadísticas de telecomunicaciones (CNMCData, licencia CC BY-SA 4.0) | monthly | 2008-01 | region, province |
 | [Líneas de móvil por cada 100 habitantes](https://comovaespana.es/indicador/moviles-100hab/) | Comisión Nacional de los Mercados y la Competencia (CNMC), estadísticas de telecomunicaciones (CNMCData, licencia CC BY-SA 4.0) | monthly | 2008-01 | Spain |
 | [Números de móvil que se cambian de compañía](https://comovaespana.es/indicador/portabilidades-movil/) | Comisión Nacional de los Mercados y la Competencia (CNMC), estadísticas de telecomunicaciones (CNMCData, licencia CC BY-SA 4.0) | monthly | 2008-01 | Spain |
 | [Antenas de 5G](https://comovaespana.es/indicador/antenas-5g/) | Comisión Nacional de los Mercados y la Competencia (CNMC), estadísticas de telecomunicaciones (CNMCData, licencia CC BY-SA 4.0) | annual | 2019 | region, province |
+| [Personas que compran por internet](https://comovaespana.es/indicador/compras-internet-pct/) | Eurostat (Encuesta TIC en los Hogares del INE); el último año, directo del INE | annual | 2020 | EU average, EU countries |
 
 </details>
 
-<details><summary><b>Stock market and markets</b> (19)</summary>
+<details><summary><b>Stock market and markets</b> (21)</summary>
 
 | Indicator | Source | Frequency | Since | Also by |
 |---|---|---|---|---|
@@ -467,11 +510,13 @@ The list is rebuilt every day from the server itself, so it always matches what 
 | [Cambio euro-dólar](https://comovaespana.es/indicador/euro-dolar/) | Banco Central Europeo, tipos de cambio de referencia | daily | 1999-01-04 | Spain |
 | [Bono del Estado a 10 años](https://comovaespana.es/indicador/bono-10-anos/) | Eurostat | monthly | 1980-01 | EU average, EU countries |
 | [Letras del Tesoro a 12 meses](https://comovaespana.es/indicador/letras-12-meses/) | Banco de España, Boletín Estadístico (mercado secundario de deuda) | monthly | 2019-01 | Spain |
-| [Petróleo Brent](https://comovaespana.es/indicador/brent/) | Administración de Información Energética de Estados Unidos (EIA) | monthly | 1987-05 | Spain |
+| [Petróleo Brent](https://comovaespana.es/indicador/brent/) | Administración de Información Energética de Estados Unidos (EIA) | daily | 1987-05-20 | Spain |
+| [Bono español a 10 años (diario)](https://comovaespana.es/indicador/bono-10-anos-diario/) | Banco de España, tipos de interés del mercado secundario de deuda pública (cuadro 1.3; datos de BME) | daily | 1989-07-18 | Spain |
+| [Oro](https://comovaespana.es/indicador/oro/) | Banco Mundial, precios de materias primas (Pink Sheet; precio de Londres, LBMA) | monthly | 1960-01 | Spain |
 
 </details>
 
-<details><summary><b>Demography</b> (36)</summary>
+<details><summary><b>Demography</b> (47)</summary>
 
 | Indicator | Source | Frequency | Since | Also by |
 |---|---|---|---|---|
@@ -489,11 +534,22 @@ The list is rebuilt every day from the server itself, so it always matches what 
 | [Hogares](https://comovaespana.es/indicador/hogares/) | INE, Estadística Continua de Población | quarterly | 2021-Q1 | region, province |
 | [Personas por hogar](https://comovaespana.es/indicador/tamano-hogar/) | INE, Estadística Continua de Población | quarterly | 2021-Q1 | region, province |
 | [Hogares de una sola persona](https://comovaespana.es/indicador/hogares-unipersonales-pct/) | INE, Estadística Continua de Población | quarterly | 2021-Q1 | region, province |
+| [Personas que viven solas](https://comovaespana.es/indicador/personas-viven-solas/) | INE, Estadística Continua de Población | quarterly | 2021-Q1 | region, province |
+| [Familias numerosas](https://comovaespana.es/indicador/familias-numerosas/) | Ministerio de Derechos Sociales, Consumo y Agenda 2030, Estadística de familias numerosas | annual | 2011 | region, province |
 | [Edad media de las madres al tener un hijo](https://comovaespana.es/indicador/edad-media-maternidad/) | INE, Indicadores Demográficos Básicos | annual | 1975 | region, province |
 | [Bodas por 1.000 habitantes](https://comovaespana.es/indicador/nupcialidad/) | INE, Indicadores Demográficos Básicos (Estadística de Matrimonios) | annual | 1976 | region, province |
 | [Edad media al casarse por primera vez](https://comovaespana.es/indicador/edad-primer-matrimonio/) | INE, Indicadores Demográficos Básicos (Estadística de Matrimonios) | annual | 1976 | region, province |
 | [Divorcios por 1.000 habitantes](https://comovaespana.es/indicador/divorcios-tasa/) | INE, Indicadores Demográficos Básicos (Estadística de Nulidades, Separaciones y Divorcios) | annual | 2005 | region, province |
 | [Españoles que viven en el extranjero](https://comovaespana.es/indicador/espanoles-extranjero/) | INE, Padrón de Españoles Residentes en el Extranjero | annual | 2009 | province, municipality |
+| [Esperanza de vida a los 65 años](https://comovaespana.es/indicador/esperanza-vida-65/) | INE, Indicadores Demográficos Básicos | annual | 1975 | region, province, municipality, EU average, EU countries |
+| [Mortalidad infantil](https://comovaespana.es/indicador/mortalidad-infantil/) | INE, Indicadores Demográficos Básicos | annual | 1975 | region, province, EU average, EU countries |
+| [Muertes por 1.000 habitantes](https://comovaespana.es/indicador/tasa-mortalidad/) | INE, Indicadores Demográficos Básicos | annual | 1975 | region, province, municipality, EU average, EU countries |
+| [Saldo vegetativo](https://comovaespana.es/indicador/saldo-vegetativo/) | INE, Indicadores Demográficos Básicos | annual | 1975 | region, province, municipality, EU average, EU countries |
+| [Tasa de dependencia](https://comovaespana.es/indicador/tasa-dependencia/) | INE, Indicadores Demográficos Básicos | annual | 1975 | region, province, municipality |
+| [Nacidos de madre extranjera](https://comovaespana.es/indicador/nacidos-madre-extranjera-pct/) | INE, Indicadores Demográficos Básicos | annual | 2002 | region |
+| [Personas que obtienen la nacionalidad española](https://comovaespana.es/indicador/nacionalidades-concedidas/) | INE, Estadística de Adquisiciones de Nacionalidad Española de Residentes | annual | 2013 | region |
+| [Españoles que se van a vivir al extranjero](https://comovaespana.es/indicador/emigrantes-espanoles/) | INE, Estadística de Migraciones y Cambios de Residencia | annual | 2021 | region |
+| [Llegadas a España desde el extranjero](https://comovaespana.es/indicador/inmigraciones-exterior/) | INE, Estadística de Migraciones y Cambios de Residencia | annual | 2021 | region, province |
 | [Población nacida en el extranjero](https://comovaespana.es/indicador/poblacion-nacida-extranjero/) | INE, Estadística Continua de Población | quarterly | 2002-Q1 | region, province, municipality |
 | [Personas nacidas en el extranjero](https://comovaespana.es/indicador/nacidos-extranjero/) | INE, Estadística Continua de Población | quarterly | 2002-Q1 | Spain |
 | [Defunciones](https://comovaespana.es/indicador/defunciones/) | INE, Estimación de defunciones | monthly | 2009-01 | region, province |
@@ -514,7 +570,7 @@ The list is rebuilt every day from the server itself, so it always matches what 
 
 </details>
 
-<details><summary><b>Inequality and well-being</b> (18)</summary>
+<details><summary><b>Inequality and well-being</b> (22)</summary>
 
 | Indicator | Source | Frequency | Since | Also by |
 |---|---|---|---|---|
@@ -529,6 +585,8 @@ The list is rebuilt every day from the server itself, so it always matches what 
 | [No pueden mantener la casa a una temperatura adecuada](https://comovaespana.es/indicador/temperatura-vivienda-no-puede/) | INE, Encuesta de Condiciones de Vida | annual | 2004 | region, EU average, EU countries |
 | [No pueden comer carne o pescado cada dos días](https://comovaespana.es/indicador/comida-proteinas-no-puede/) | INE, Encuesta de Condiciones de Vida | annual | 2004 | region, EU average, EU countries |
 | [Hogares con mucha dificultad para llegar a fin de mes](https://comovaespana.es/indicador/llegar-fin-de-mes/) | Eurostat; el último año, INE | annual | 2004 | EU average, EU countries |
+| [Personas satisfechas con su vida](https://comovaespana.es/indicador/satisfaccion-vida/) | INE, Indicadores de Calidad de Vida (Encuesta de Condiciones de Vida) | annual | 2013 | region |
+| [Personas que confían en los demás](https://comovaespana.es/indicador/confianza-en-los-demas/) | INE, Indicadores de Calidad de Vida (Encuesta de Condiciones de Vida) | annual | 2013 | region |
 | [Hogares con ingreso mínimo vital](https://comovaespana.es/indicador/imv-hogares/) | Seguridad Social, estadísticas del ingreso mínimo vital (dossier mensual por comunidad autónoma y provincia) | monthly | 2024-01 | region, province |
 | [Personas que viven del ingreso mínimo vital](https://comovaespana.es/indicador/imv-beneficiarios/) | Seguridad Social, estadísticas del ingreso mínimo vital (dossier mensual por comunidad autónoma y provincia) | monthly | 2024-01 | region, province |
 | [Ingreso mínimo vital medio por hogar](https://comovaespana.es/indicador/imv-cuantia-hogar/) | Seguridad Social, estadísticas del ingreso mínimo vital (dossier mensual por comunidad autónoma y provincia) | monthly | 2024-01 | region, province |
@@ -536,19 +594,29 @@ The list is rebuilt every day from the server itself, so it always matches what 
 | [Riqueza en manos de la mitad más pobre](https://comovaespana.es/indicador/riqueza-50-mas-pobre/) | Banco Central Europeo, Cuentas distributivas de la riqueza de los hogares (estadística experimental) | quarterly | 2011-Q4 | Spain |
 | [Desigualdad de la riqueza (Gini)](https://comovaespana.es/indicador/gini-riqueza/) | Banco Central Europeo, Cuentas distributivas de la riqueza de los hogares (estadística experimental) | quarterly | 2011-Q4 | Spain |
 | [Riqueza mediana por hogar](https://comovaespana.es/indicador/riqueza-mediana-hogar/) | Banco Central Europeo, Cuentas distributivas de la riqueza de los hogares (estadística experimental) | quarterly | 2011-Q4 | Spain |
+| [Ahorros e inversiones de los hogares (activos financieros)](https://comovaespana.es/indicador/riqueza-financiera-hogares/) | Banco de España, Cuentas financieras de la economía española (SEC 2010), saldos de los hogares e ISFLSH (Boletín Estadístico, cuadro 3.9) | quarterly | 1994-Q4 | Spain |
+| [Riqueza financiera neta de los hogares](https://comovaespana.es/indicador/riqueza-financiera-neta-hogares/) | Banco de España, Cuentas financieras de la economía española (SEC 2010), saldos de los hogares e ISFLSH (Boletín Estadístico, cuadro 3.9) | quarterly | 1994-Q4 | Spain |
 
 </details>
 
-<details><summary><b>Public services</b> (127)</summary>
+<details><summary><b>Public services</b> (150)</summary>
 
 | Indicator | Source | Frequency | Since | Also by |
 |---|---|---|---|---|
 | [Gasto público en sanidad](https://comovaespana.es/indicador/gasto-sanidad-pib/) | Eurostat; para los años que adelanta la IGAE, gasto por funciones de la IGAE y PIB del INE | annual | 1995 | EU average, EU countries |
 | [Gasto público en educación](https://comovaespana.es/indicador/gasto-educacion-pib/) | Eurostat; para los años que adelanta la IGAE, gasto por funciones de la IGAE y PIB del INE | annual | 1995 | EU average, EU countries |
 | [Abandono escolar temprano](https://comovaespana.es/indicador/abandono-escolar/) | Eurostat; el último año, Ministerio de Educación (EPA del INE) | annual | 1992 | region, EU average, EU countries |
+| [Personas con estudios superiores](https://comovaespana.es/indicador/poblacion-estudios-superiores/) | INE, Encuesta de Población Activa (media anual) | annual | 2014 | region |
 | [Jóvenes de 25 a 34 años con estudios superiores](https://comovaespana.es/indicador/estudios-superiores-25-34/) | Eurostat; el último año, Ministerio de Educación (EPA del INE) | annual | 1992 | region, EU average, EU countries |
 | [Gasto público en educación por habitante](https://comovaespana.es/indicador/gasto-educacion-habitante/) | Ministerio de Educación, Formación Profesional y Deportes (EDUCAbase) | annual | 2017 | region |
 | [Niños de 0 a 2 años escolarizados](https://comovaespana.es/indicador/escolarizacion-0-2/) | Ministerio de Educación, Formación Profesional y Deportes (EDUCAbase) | annual | 1991 | region |
+| [Alumnos de infantil a FP](https://comovaespana.es/indicador/alumnos-no-universitarios/) | Ministerio de Educación, Formación Profesional y Deportes (EDUCAbase) | annual | 1990 | region |
+| [Profesores de infantil a FP](https://comovaespana.es/indicador/profesores-no-universitarios/) | Ministerio de Educación, Formación Profesional y Deportes (EDUCAbase), Estadística del profesorado y otro personal | annual | 1990 | region |
+| [Profesoras (mujeres en el profesorado de infantil a FP)](https://comovaespana.es/indicador/profesoras-pct/) | Ministerio de Educación, Formación Profesional y Deportes (EDUCAbase), Estadística del profesorado y otro personal | annual | 1990 | region |
+| [Alumnos en centros públicos](https://comovaespana.es/indicador/alumnos-centros-publicos-pct/) | Ministerio de Educación, Formación Profesional y Deportes (EDUCAbase) | annual | 1990 | region |
+| [Colegios e institutos](https://comovaespana.es/indicador/centros-educativos/) | Ministerio de Educación, Formación Profesional y Deportes (EDUCAbase) | annual | 2005 | region |
+| [Colegios e institutos públicos](https://comovaespana.es/indicador/centros-educativos-publicos/) | Ministerio de Educación, Formación Profesional y Deportes (EDUCAbase) | annual | 2005 | region |
+| [Alumnos de formación profesional](https://comovaespana.es/indicador/alumnos-fp/) | Ministerio de Educación, Formación Profesional y Deportes (EDUCAbase) | annual | 2014 | region |
 | [Alumnos de 15 años en el curso que les toca](https://comovaespana.es/indicador/idoneidad-15/) | Ministerio de Educación, Formación Profesional y Deportes (EDUCAbase) | annual | 1992 | region |
 | [Jóvenes que acaban la ESO](https://comovaespana.es/indicador/graduacion-eso/) | Ministerio de Educación, Formación Profesional y Deportes (EDUCAbase), resultados académicos | annual | 2018 | region, province |
 | [Jóvenes que acaban el Bachillerato](https://comovaespana.es/indicador/graduacion-bachillerato/) | Ministerio de Educación, Formación Profesional y Deportes (EDUCAbase), resultados académicos | annual | 2018 | region, province |
@@ -563,6 +631,9 @@ The list is rebuilt every day from the server itself, so it always matches what 
 | [Alumnos por profesor en la enseñanza privada](https://comovaespana.es/indicador/alumnos-por-profesor-privada/) | Ministerio de Educación, Formación Profesional y Deportes (EDUCAbase) | annual | 1990 | region |
 | [Homicidios](https://comovaespana.es/indicador/homicidios/) | Eurostat | annual | 2008 | Spain |
 | [Muertes en carretera](https://comovaespana.es/indicador/muertes-trafico/) | Eurostat; el último año, DGT (fallecidos a 30 días) y población del INE | annual | 2000 | EU average, EU countries |
+| [Fallecidos en carretera](https://comovaespana.es/indicador/fallecidos-trafico/) | DGT, series históricas del anuario estadístico de accidentes | annual | 1993 | region, province |
+| [Siniestros de tráfico con víctimas](https://comovaespana.es/indicador/siniestros-trafico-victimas/) | DGT, series históricas del anuario estadístico de accidentes | annual | 1993 | region, province |
+| [Heridos hospitalizados en accidentes de tráfico](https://comovaespana.es/indicador/heridos-hospitalizados-trafico/) | DGT, series históricas del anuario estadístico de accidentes | annual | 1993 | region, province |
 | [Espera para operarse](https://comovaespana.es/indicador/espera-quirurgica-dias/) | Ministerio de Sanidad, Sistema de Información sobre Listas de Espera del SNS | half-yearly | 2022-12 | region |
 | [Médicos colegiados](https://comovaespana.es/indicador/medicos-colegiados/) | INE, Estadística de Profesionales Sanitarios Colegiados | annual | 2019 | region, province |
 | [Médicos colegiados por cada 100.000 habitantes](https://comovaespana.es/indicador/medicos-colegiados-100mil/) | INE, Estadística de Profesionales Sanitarios Colegiados | annual | 2019 | region |
@@ -585,6 +656,11 @@ The list is rebuilt every day from the server itself, so it always matches what 
 | [Personas de 15 a 64 años que han consumido cocaína en el último año](https://comovaespana.es/indicador/cocaina-adultos/) | Ministerio de Sanidad (Plan Nacional sobre Drogas), encuesta EDADES | annual | 2007 | Spain |
 | [Personas de 15 a 64 años que han tomado tranquilizantes o somníferos en el último año](https://comovaespana.es/indicador/hipnosedantes-adultos/) | Ministerio de Sanidad (Plan Nacional sobre Drogas), encuesta EDADES | annual | 2005 | Spain |
 | [Infecciones respiratorias en el médico de cabecera](https://comovaespana.es/indicador/ira-atencion-primaria/) | Instituto de Salud Carlos III, Sistema de Vigilancia de Infección Respiratoria Aguda (SiVIRA) | weekly | 2022-10-09 | Spain |
+| [Donantes de órganos fallecidos](https://comovaespana.es/indicador/donantes-organos/) | Organización Nacional de Trasplantes (ONT), balance anual de actividad de donación y trasplante de órganos | annual | 1989 | region |
+| [Donantes de órganos por millón de habitantes](https://comovaespana.es/indicador/donantes-organos-pmp/) | Organización Nacional de Trasplantes (ONT), balance anual de actividad de donación y trasplante de órganos | annual | 2024 | region |
+| [Trasplantes de órganos](https://comovaespana.es/indicador/trasplantes-organos/) | Organización Nacional de Trasplantes (ONT), balance anual de actividad de donación y trasplante de órganos | annual | 2024 | Spain |
+| [Eutanasias (prestaciones de ayuda para morir)](https://comovaespana.es/indicador/eutanasias/) | Ministerio de Sanidad, Informe anual de la prestación de ayuda para morir (tabla «Prestaciones por CCAA») | annual | 2022 | region |
+| [Eutanasias sobre el total de muertes](https://comovaespana.es/indicador/eutanasias-pct-defunciones/) | Ministerio de Sanidad, Informe anual de la prestación de ayuda para morir (tabla «Prestaciones por CCAA») | annual | 2022 | region |
 | [Gripe en el médico de cabecera](https://comovaespana.es/indicador/gripe-atencion-primaria/) | Instituto de Salud Carlos III, Sistema de Vigilancia de Infección Respiratoria Aguda (SiVIRA) | weekly | 2022-10-09 | Spain |
 | [COVID-19 en el médico de cabecera](https://comovaespana.es/indicador/covid-atencion-primaria/) | Instituto de Salud Carlos III, Sistema de Vigilancia de Infección Respiratoria Aguda (SiVIRA) | weekly | 2022-10-09 | Spain |
 | [Ingresos en el hospital por infección respiratoria grave](https://comovaespana.es/indicador/irag-hospital/) | Instituto de Salud Carlos III, Sistema de Vigilancia de Infección Respiratoria Aguda (SiVIRA) | weekly | 2022-10-09 | Spain |
@@ -644,6 +720,8 @@ The list is rebuilt every day from the server itself, so it always matches what 
 | [Duración de los pleitos laborales](https://comovaespana.es/indicador/justicia-duracion-social/) | Consejo General del Poder Judicial, estimación de los tiempos medios de los asuntos terminados | annual | 2002 | region |
 | [Duración de los juicios por despido](https://comovaespana.es/indicador/justicia-duracion-despidos/) | Consejo General del Poder Judicial, estimación de los tiempos medios de los asuntos terminados | annual | 2002 | region |
 | [Personas condenadas por cada 1.000 adultos](https://comovaespana.es/indicador/condenados-tasa/) | INE, Estadística de la Población Condenada Adulta | annual | 2013 | region, province |
+| [Personas en prisión](https://comovaespana.es/indicador/presos/) | Eurostat, con los datos de Instituciones Penitenciarias y de la Generalitat de Cataluña | annual | 2008 | Spain |
+| [Personas en prisión por cada 100.000 habitantes](https://comovaespana.es/indicador/presos-100mil/) | Eurostat, con los datos de Instituciones Penitenciarias y de la Generalitat de Cataluña | annual | 2008 | Spain |
 | [Acusados en procesos por corrupción](https://comovaespana.es/indicador/corrupcion-acusados/) | CGPJ, Repositorio de datos sobre procesos por corrupción | quarterly | 2016-Q4 | Spain |
 | [Sentencias en procesos por corrupción](https://comovaespana.es/indicador/corrupcion-sentencias/) | CGPJ, Repositorio de datos sobre procesos por corrupción | quarterly | 2016-Q4 | Spain |
 | [Sentencias por corrupción que condenan](https://comovaespana.es/indicador/corrupcion-condenas-pct/) | CGPJ, Repositorio de datos sobre procesos por corrupción | quarterly | 2016-Q4 | Spain |
@@ -660,6 +738,11 @@ The list is rebuilt every day from the server itself, so it always matches what 
 | [Delitos de odio por habitante](https://comovaespana.es/indicador/delitos-odio-tasa/) | Ministerio del Interior, Portal Estadístico de Criminalidad: delitos de odio; población del INE | annual | 2014 | region |
 | [Homicidios y asesinatos](https://comovaespana.es/indicador/criminalidad-homicidios/) | Ministerio del Interior, Balances trimestrales de criminalidad | quarterly | 2017-Q1 | region, province, municipality |
 | [Ciberdelincuencia](https://comovaespana.es/indicador/criminalidad-ciber/) | Ministerio del Interior, Balances trimestrales de criminalidad | quarterly | 2022-Q4 | region, province, municipality |
+| [Gasto en educación por alumno](https://comovaespana.es/indicador/gasto-por-alumno/) | Eurostat | annual | 2012 | EU average, EU countries |
+| [Gasto en la universidad por estudiante](https://comovaespana.es/indicador/gasto-por-universitario/) | Eurostat | annual | 2012 | EU average, EU countries |
+| [Años de vida con buena salud](https://comovaespana.es/indicador/anos-vida-saludable/) | Eurostat | annual | 2004 | EU average, EU countries |
+| [Muertes evitables](https://comovaespana.es/indicador/mortalidad-evitable/) | Eurostat | annual | 2011 | EU average, EU countries |
+| [Muertes que se podían haber tratado a tiempo](https://comovaespana.es/indicador/mortalidad-tratable/) | Eurostat | annual | 2011 | EU average, EU countries |
 | [Médicos en ejercicio](https://comovaespana.es/indicador/medicos/) | Eurostat | annual | 1980 | EU countries |
 | [Enfermeras en ejercicio](https://comovaespana.es/indicador/enfermeras/) | Eurostat | annual | 1980 | EU countries |
 | [Personas que no pudieron ir al médico](https://comovaespana.es/indicador/necesidades-medicas-no-atendidas/) | Eurostat | annual | 2008 | EU average, EU countries |
@@ -673,7 +756,7 @@ The list is rebuilt every day from the server itself, so it always matches what 
 
 </details>
 
-<details><summary><b>Energy and climate</b> (44)</summary>
+<details><summary><b>Energy and climate</b> (53)</summary>
 
 | Indicator | Source | Frequency | Since | Also by |
 |---|---|---|---|---|
@@ -681,6 +764,8 @@ The list is rebuilt every day from the server itself, so it always matches what 
 | [Precio de la electricidad (mercado mayorista)](https://comovaespana.es/indicador/precio-electricidad/) | OMIE, operador del mercado ibérico de electricidad | daily | 2018-01-01 | Spain |
 | [Precio de la luz regulada (PVPC)](https://comovaespana.es/indicador/precio-luz-pvpc/) | Red Eléctrica, REData: precio voluntario para el pequeño consumidor (PVPC) | daily | 2021-06-01 | Spain |
 | [Precio de la luz para los hogares](https://comovaespana.es/indicador/precio-luz-hogares/) | Eurostat | half-yearly | 2007-S2 | EU average, EU countries |
+| [Gasto medio de un hogar en electricidad](https://comovaespana.es/indicador/gasto-luz-hogar/) | INE, Encuesta de Presupuestos Familiares | annual | 2016 | region |
+| [Precio del gas en el mercado mayorista (MIBGAS)](https://comovaespana.es/indicador/precio-gas-mibgas/) | MIBGAS, mercado ibérico del gas: índice MIBGAS de España (MIBGAS_Data_<año>.xlsx, hoja de índices) | monthly | 2016-01 | Spain |
 | [Precio del gas natural para los hogares](https://comovaespana.es/indicador/precio-gas-hogares/) | Eurostat | half-yearly | 2007-S2 | EU average, EU countries |
 | [Emisiones de gases de efecto invernadero](https://comovaespana.es/indicador/emisiones-gei/) | Eurostat; el último año, avance del inventario del MITECO y población del INE | annual | 1990 | Spain |
 | [Emisiones de gases de efecto invernadero en el trimestre](https://comovaespana.es/indicador/emisiones-gei-trimestre/) | INE, Cuentas de emisiones a la atmósfera trimestrales | quarterly | 2010-Q1 | Spain |
@@ -719,8 +804,15 @@ The list is rebuilt every day from the server itself, so it always matches what 
 | [Electricidad generada](https://comovaespana.es/indicador/electricidad-generada/) | Eurostat | monthly | 2008-01 | Spain |
 | [Electricidad producida, según Red Eléctrica](https://comovaespana.es/indicador/generacion-electrica-ree/) | Red Eléctrica, REData: estructura de la generación por tecnologías | monthly | 2007-01 | region |
 | [Electricidad renovable, según Red Eléctrica](https://comovaespana.es/indicador/generacion-renovable-ree/) | Red Eléctrica, REData: estructura de la generación por tecnologías | monthly | 2007-01 | region |
+| [CO2 emitido al producir electricidad](https://comovaespana.es/indicador/emisiones-co2-electricidad/) | Red Eléctrica, REData: emisiones y factor de emisión de CO2 de la generación | monthly | 2007-01 | Spain |
+| [CO2 por kWh de electricidad producida](https://comovaespana.es/indicador/factor-emision-electricidad/) | Red Eléctrica, REData: emisiones y factor de emisión de CO2 de la generación | monthly | 2007-01 | Spain |
 | [Consumo de electricidad](https://comovaespana.es/indicador/demanda-electrica/) | Red Eléctrica, REData: evolución de la demanda eléctrica | monthly | 2013-01 | region |
 | [Consumo de electricidad por habitante](https://comovaespana.es/indicador/demanda-electrica-hab/) | Red Eléctrica, REData: evolución de la demanda eléctrica | annual | 2013 | region |
+| [Tierras de cultivo ecológico](https://comovaespana.es/indicador/superficie-ecologica-pct/) | Eurostat | annual | 2000 | EU average, EU countries |
+| [Territorio protegido](https://comovaespana.es/indicador/espacios-protegidos-pct/) | Eurostat | annual | 2011 | EU average, EU countries |
+| [Energía consumida por habitante](https://comovaespana.es/indicador/consumo-energia-final-hab/) | Eurostat | annual | 2005 | EU average, EU countries |
+| [Pesca capturada por la flota española](https://comovaespana.es/indicador/capturas-pesca/) | Eurostat | annual | 2000 | EU average, EU countries |
+| [Cosecha de cereales](https://comovaespana.es/indicador/cosecha-cereales/) | Eurostat | annual | 2000 | EU average, EU countries |
 
 </details>
 
@@ -900,7 +992,7 @@ There are more ready-to-copy configurations (Windsurf, Gemini CLI, Codex, a `cur
 | `titulares_de_prensa` | How the media headline the same story, with each outlet's orientation according to the CIS. Headlines and links only. |
 | `medios_de_comunicacion` | The media and the orientation the public attributes to them according to CIS study 3511 (from 1 to 10). |
 | `contratos_y_subvenciones` | Tenders, contractors, grant calls and largest beneficiaries. |
-| `datos_a_fondo` | The website's in-depth sections: piramide de poblacion, nacidos en el extranjero, ejecucion de la inversion, propiedad del alquiler, viviendas sin residentes, inquilinos por nacionalidad, espana en el mundo, previsiones del fmi, generacion electrica, inflacion por hogar, mapa de la inflacion, lo que se lleva el alquiler, coste de vida, embalses, precios de los alimentos, consumo de alimentos, zonas tensionadas, comercio exterior, telecomunicaciones, presion y esfuerzo fiscal, clima. |
+| `datos_a_fondo` | The website's in-depth sections: piramide de poblacion, nacidos en el extranjero, ejecucion de la inversion, propiedad del alquiler, viviendas sin residentes, inquilinos por nacionalidad, espana en el mundo, previsiones del fmi, generacion electrica, inflacion por hogar, mapa de la inflacion, lo que se lleva el alquiler, coste de vida, embalses, precios de los alimentos, consumo de alimentos, zonas tensionadas, comercio exterior, telecomunicaciones, presion y esfuerzo fiscal, precios del dia, clima. |
 | `calculadoras` | Net salary from a gross annual salary (2026 income tax and contributions), how much prices have risen, wages against prices, mortgage payment and years of salary to buy a flat. |
 | `calcular_tu_inflacion` | A household's inflation with its own basket, by province or region. |
 | `parametros_oficiales` | Minimum wage, IPREM, IRAV, IRPH, legal interest rate, pensions, VAT, butane and gas, with the regulation and the BOE link. |
