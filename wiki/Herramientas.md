@@ -2,7 +2,7 @@
 
 > Esta página se rehace sola cada día preguntando al servidor (`scripts/actualizar_wiki.py`). Cada descripción es la misma que lee el asistente.
 
-El servidor tiene **52 herramientas**, todas de solo lectura: no cambian nada, no guardan nada y dan siempre lo mismo con los mismos datos. El asistente elige cuál usar; no hace falta saber sus nombres. Si quieres ver qué combinación de herramientas encaja con cada tipo de pregunta, mira [Recetas](Recetas.md).
+El servidor tiene **53 herramientas**, todas de solo lectura: no cambian nada, no guardan nada y dan siempre lo mismo con los mismos datos. El asistente elige cuál usar; no hace falta saber sus nombres. Si quieres ver qué combinación de herramientas encaja con cada tipo de pregunta, mira [Recetas](Recetas.md).
 
 ## Índice
 
@@ -13,7 +13,7 @@ El servidor tiene **52 herramientas**, todas de solo lectura: no cambian nada, n
 - **Presidentes del Gobierno:** [`comparar_presidentes`](#comparar_presidentes), [`balance_presidente`](#balance_presidente)
 - **Gobierno, Congreso y elecciones:** [`gobierno`](#gobierno), [`seguimiento_del_gobierno`](#seguimiento_del_gobierno), [`congreso_de_los_diputados`](#congreso_de_los_diputados), [`buscar_votaciones`](#buscar_votaciones), [`resultados_elecciones`](#resultados_elecciones), [`encuestas_electorales`](#encuestas_electorales), [`barometro_cis`](#barometro_cis), [`parlamento_europeo`](#parlamento_europeo), [`simular_escanos`](#simular_escanos)
 - **Leyes y Presupuestos:** [`buscar_leyes`](#buscar_leyes), [`consultar_ley`](#consultar_ley), [`iniciativas_legislativas`](#iniciativas_legislativas), [`presupuestos_del_estado`](#presupuestos_del_estado)
-- **Actualidad y dinero público:** [`titulares_de_prensa`](#titulares_de_prensa), [`medios_de_comunicacion`](#medios_de_comunicacion), [`contratos_y_subvenciones`](#contratos_y_subvenciones), [`datos_a_fondo`](#datos_a_fondo), [`calculadoras`](#calculadoras), [`calcular_tu_inflacion`](#calcular_tu_inflacion), [`parametros_oficiales`](#parametros_oficiales), [`historias`](#historias), [`estudios_consumo`](#estudios_consumo), [`fuentes_lgtbi`](#fuentes_lgtbi), [`donde_vivir`](#donde_vivir), [`desde_que_naciste`](#desde_que_naciste), [`juego_mas_o_menos`](#juego_mas_o_menos), [`actividades_de_clase`](#actividades_de_clase)
+- **Actualidad y dinero público:** [`titulares_de_prensa`](#titulares_de_prensa), [`medios_de_comunicacion`](#medios_de_comunicacion), [`contratos_y_subvenciones`](#contratos_y_subvenciones), [`datos_a_fondo`](#datos_a_fondo), [`calculadoras`](#calculadoras), [`calcular_tu_inflacion`](#calcular_tu_inflacion), [`parametros_oficiales`](#parametros_oficiales), [`historias`](#historias), [`estudios_consumo`](#estudios_consumo), [`fuentes_lgtbi`](#fuentes_lgtbi), [`donde_vivir`](#donde_vivir), [`desde_que_naciste`](#desde_que_naciste), [`juego_mas_o_menos`](#juego_mas_o_menos), [`juegos_del_dia`](#juegos_del_dia), [`actividades_de_clase`](#actividades_de_clase)
 - **Para entender y citar:** [`glosario`](#glosario), [`sobre_los_datos`](#sobre_los_datos), [`search`](#search), [`fetch`](#fetch)
 
 ## Indicadores y territorios
@@ -679,11 +679,22 @@ El juego diario de la web: cinco preguntas al día, las mismas para todos, con e
 |---|---|---|---|
 | `fecha` | texto | no | El día del juego, AAAA-MM-DD (por defecto, hoy en España). No vale un día futuro. |
 
+### `juegos_del_dia`
+
+**Juegos de hoy: Ordena, La provincia misteriosa, La gráfica sin título, Afina y ¿En qué año?**
+
+Los juegos diarios de la web (/juegos/), los mismos para todos y con el último dato publicado: «Ordena» (cinco provincias de más a menos en un dato), «La provincia misteriosa» (adivinarla con pistas de datos, con la distancia y el rumbo de cada intento), «La gráfica sin título» (qué dato de España dibuja una serie de unos treinta años, entre cuatro), «Afina» (acertar una cifra) y «¿En qué año?» (tres datos de un mismo año). Trae cada juego con su solución, periodo y fuente. Úsalo cuando la persona quiera jugar: juega por turnos y no enseñes la solución antes de que conteste. Para las preguntas de «¿Más o menos?», `juego_mas_o_menos`.
+
+| Parámetro | Tipo | Obligatorio | Qué es |
+|---|---|---|---|
+| `juego` | uno de: `todos`, `ordena`, `provincia`, `grafica`, `afina`, `ano` | no | Un juego («ordena», «provincia», «grafica», «afina», «ano») o «todos» (por defecto). |
+| `fecha` | texto | no | El día del juego, AAAA-MM-DD (por defecto, hoy en España). No vale un día futuro. |
+
 ### `actividades_de_clase`
 
 **Actividades de clase con datos reales (para docentes)**
 
-Las actividades de clase de la página para docentes, para ESO, Bachillerato y FP (Matemáticas, Geografía e Historia, Economía, Economía y Emprendimiento, Educación en Valores Cívicos y Éticos, Digitalización, Ciencias Aplicadas e Itinerario personal para la empleabilidad): cada una con el saber básico del currículo (LOMLOE, con su real decreto en el BOE), el objetivo, los pasos con sus minutos, las preguntas con una respuesta modelo, la solución con las cifras oficiales de hoy y su periodo, los errores habituales, una variante más fácil y otra más difícil y la rúbrica. Sin `actividad` da la lista, que se filtra por `curso`, `materia` o palabras. Úsalo para «una actividad de estadística para 2.º de ESO», «¿cómo explico la inflación en Bachillerato con datos?», «una práctica de correlación con datos reales», «leer una nómina en FP» o «material para Geografía sobre despoblación». Con `guia`, las guías «Cómo leer…» (una gráfica de líneas, un mapa de colores, un porcentaje y un punto porcentual, una tasa interanual, un dato en % del PIB, una encuesta y su margen de error, un índice base 100 y por qué el periodo va junto a la cifra), para «¿cómo explico la diferencia entre punto y porcentaje?»; con `guia: "ia en clase"`, cómo usar un asistente de IA en el aula comprobando cada cifra. Con `municipio`, el reto con las cifras de ese municipio, para «una actividad de clase con los datos de Teruel».
+Las actividades de clase de la página para docentes, para ESO, Bachillerato y FP (Matemáticas, Geografía e Historia, Economía, Economía y Emprendimiento, Educación en Valores Cívicos y Éticos, Digitalización, Ciencias Aplicadas e Itinerario personal para la empleabilidad): cada una con el saber básico del currículo (LOMLOE, con su real decreto en el BOE), el objetivo, los pasos con sus minutos, las preguntas con una respuesta modelo, la solución con las cifras oficiales de hoy y su periodo, los errores habituales, una variante más fácil y otra más difícil y la rúbrica, con sus descargas (ficha en Word, datos en Excel y diapositivas de PowerPoint). Sin `actividad` da la lista, que se filtra por `curso`, `materia` o palabras. Úsalo para «una actividad de estadística para 2.º de ESO», «¿cómo explico la inflación en Bachillerato con datos?», «una práctica de correlación con datos reales», «leer una nómina en FP» o «material para Geografía sobre despoblación». Con `guia`, las guías «Cómo leer…» (una gráfica de líneas, un mapa de colores, un porcentaje y un punto porcentual, una tasa interanual, un dato en % del PIB, una encuesta y su margen de error, un índice base 100 y por qué el periodo va junto a la cifra), para «¿cómo explico la diferencia entre punto y porcentaje?»; con `guia: "ia en clase"`, cómo usar un asistente de IA en el aula comprobando cada cifra. Con `municipio`, el reto con las cifras de ese municipio, para «una actividad de clase con los datos de Teruel».
 
 | Parámetro | Tipo | Obligatorio | Qué es |
 |---|---|---|---|

@@ -86,6 +86,7 @@ GRUPOS = [
         ("donde_vivir", "Ordena provincias o municipios grandes con los pesos que da la persona (alquiler, paro, renta, clima...), con el porqué de cada uno; sin pesos no hay clasificación."),
         ("desde_que_naciste", "Cómo era España el año en que naciste frente al último dato, con los euros de entonces en euros de hoy."),
         ("juego_mas_o_menos", "El juego diario ¿Más o menos?: cinco preguntas con datos oficiales, de una en una, con la solución y su periodo."),
+        ("juegos_del_dia", "Los juegos diarios de la web: «Ordena» (cinco provincias de más a menos), «La provincia misteriosa» (adivinarla con pistas de datos), «La gráfica sin título», «Afina» (acertar una cifra) y «¿En qué año?», cada uno con su solución, periodo y fuente."),
         ("actividades_de_clase", "Actividades de clase para ESO, Bachillerato y FP con el currículo y la solución con las cifras de hoy, las guías «Cómo leer…», el reto con tu municipio y la guía de la IA en clase."),
     ]),
     ("Para entender y citar", [
@@ -160,6 +161,7 @@ GRUPOS_EN = [
         ("donde_vivir", "Ranks provinces or large municipalities by the weights the person gives (rent, unemployment, income, climate...), with the reasons for each; no weights, no ranking."),
         ("desde_que_naciste", "What Spain was like in the year you were born against the latest figure, with the euros of then in today's euros."),
         ("juego_mas_o_menos", "The daily «More or less?» game: five questions with official data, one at a time, with the answer and its period."),
+        ("juegos_del_dia", "The daily games of the website: «Sort» (five provinces from most to least), «The mystery province» (guess it from data clues), «The untitled chart», «Hone in» (guess a figure) and «In what year?», each with its answer, period and source."),
         ("actividades_de_clase", "Classroom activities for secondary school and vocational training with the curriculum and the answer using today's figures, the «How to read…» guides, the challenge with your municipality and the guide to AI in class."),
     ]),
     ("To understand and cite", [

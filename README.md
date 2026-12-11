@@ -817,7 +817,7 @@ Hay más configuraciones listas para copiar (Windsurf, Gemini CLI, Codex, prueba
 ## Herramientas
 
 <!-- inicio:herramientas -->
-52 herramientas, todas de solo lectura y con título. El asistente elige cuál usar; no hace falta saber sus nombres.
+53 herramientas, todas de solo lectura y con título. El asistente elige cuál usar; no hace falta saber sus nombres.
 
 ### Indicadores y territorios
 
@@ -905,6 +905,7 @@ Hay más configuraciones listas para copiar (Windsurf, Gemini CLI, Codex, prueba
 | `donde_vivir` | Ordena provincias o municipios grandes con los pesos que da la persona (alquiler, paro, renta, clima...), con el porqué de cada uno; sin pesos no hay clasificación. |
 | `desde_que_naciste` | Cómo era España el año en que naciste frente al último dato, con los euros de entonces en euros de hoy. |
 | `juego_mas_o_menos` | El juego diario ¿Más o menos?: cinco preguntas con datos oficiales, de una en una, con la solución y su periodo. |
+| `juegos_del_dia` | Los juegos diarios de la web: «Ordena» (cinco provincias de más a menos), «La provincia misteriosa» (adivinarla con pistas de datos), «La gráfica sin título», «Afina» (acertar una cifra) y «¿En qué año?», cada uno con su solución, periodo y fuente. |
 | `actividades_de_clase` | Actividades de clase para ESO, Bachillerato y FP con el currículo y la solución con las cifras de hoy, las guías «Cómo leer…», el reto con tu municipio y la guía de la IA en clase. |
 
 ### Para entender y citar
@@ -988,7 +989,7 @@ Full English version: **[README.en.md](README.en.md)**.
 - **What's inside:** <!-- inicio:n_en -->580+<!-- fin:n_en --> indicators (unemployment, GDP, inflation, housing, debt, pensions, wages, energy...) with full history, for every municipality, province and region, compared with the EU; each Prime Minister's term; Government, Congress votes, election results, polls, CIS surveys, laws (BOE), the state budget, public contracts and grants, and press headlines kept in separate tools.
 - **Sources:** INE, Eurostat, Bank of Spain, ECB, Social Security, SEPE, BOE, Congress, Ministry of the Interior, CIS, OECD, IMF and other public bodies. Updated daily.
 - **Every answer** carries `fuente` (official source), `enlace` (link to the page), `como_citar` (ready-made citation), the exact source series code and whether the figure is provisional.
-- **<!-- inicio:h_en -->52<!-- fin:h_en --> tools**, including `search` and `fetch` for ChatGPT research connectors, and charts rendered in-chat via MCP Apps.
+- **<!-- inicio:h_en -->53<!-- fin:h_en --> tools**, including `search` and `fetch` for ChatGPT research connectors, and charts rendered in-chat via MCP Apps.
 - **Source code:** the server's code is in [`codigo/`](codigo/LEEME.en.md) (MIT), mirrored automatically from the website's repository.
 - **Language:** responses are in Spanish; ask your assistant in any language and it will translate.
 
