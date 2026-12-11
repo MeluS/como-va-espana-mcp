@@ -299,7 +299,7 @@ export const SECTION_PAGES: Record<string, SectionPage> = {
       { title: 'Energía y clima', ids: ['renovables', 'dependencia-energetica', 'consumo-energia-final-hab', 'emisiones-gei', 'emisiones-gei-trimestre', 'superficie-ecologica-pct', 'espacios-protegidos-pct', 'cosecha-cereales', 'capturas-pesca'] },
       { title: 'Calidad del aire', ids: ['particulas-pm25', 'particulas-pm10'] },
       { title: 'Electricidad', ids: ['demanda-electrica', 'demanda-electrica-hab', 'generacion-electrica-ree', 'generacion-renovable-ree', 'precio-electricidad', 'precio-luz-pvpc', 'electricidad-fosiles', 'emisiones-co2-electricidad', 'factor-emision-electricidad'] },
-      { title: 'Lo que pagan los hogares por la energía', ids: ['precio-luz-hogares', 'precio-gas-hogares', 'precio-gas-mibgas'] },
+      { title: 'Lo que pagan los hogares por la energía', ids: ['precio-luz-hogares', 'gasto-luz-hogar', 'precio-gas-hogares', 'precio-gas-mibgas'] },
       // Eurostat llega un mes después que Red Eléctrica: sus cifras de España quedan para comparar con la UE.
       { title: 'Electricidad: para comparar con la UE', ids: ['electricidad-generada', 'electricidad-renovables'] },
       { title: 'Agua embalsada', ids: ['agua-embalsada', 'agua-embalsada-consumo', 'agua-embalsada-hidroelectrica'] },

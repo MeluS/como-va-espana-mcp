@@ -323,6 +323,7 @@ const TOPICS: Topic[] = [
   { k: ['pensiones no contributivas', 'pension no contributiva media', 'pnc'], ids: ['pensiones-no-contributivas', 'pension-no-contributiva-media'] },
   { k: ['deficit del estado', 'deficit mensual', 'deficit del estado este ano', 'deficit en lo que va de ano', 'saldo del estado', 'ejecucion presupuestaria del estado', 'deficit del estado en porcentaje del pib', 'deficit del estado sobre el pib'], ids: ['deficit-estado-mes-pib', 'deficit-estado-mes', 'deficit-pib'] },
   { k: ['mibgas', 'precio del gas mayorista', 'gas en el mercado mayorista', 'precio mayorista del gas', 'mercado del gas', 'precio del gas natural hoy'], ids: ['precio-gas-mibgas', 'precio-gas-hogares'] },
+  { k: ['cuanto paga una familia de luz', 'cuanto paga de media una familia de luz', 'gasto en luz', 'gasto en electricidad', 'cuanto gasta un hogar en luz', 'cuanto gasta una familia en luz', 'gasto hogar electricidad', 'factura media de la luz'], ids: ['gasto-luz-hogar', 'precio-luz-hogares'] },
   { k: ['precio de la luz para los hogares', 'cuanto paga un hogar por la luz', 'factura de la luz', 'luz en europa', 'kwh'], ids: ['precio-luz-hogares', 'precio-gas-hogares'] },
   { k: ['precio del gas', 'factura del gas', 'cuanto cuesta el gas'], ids: ['precio-gas-hogares', 'precio-gas-mibgas'] },
   { k: ['coches por habitante', 'cuantos coches hay', 'parque de vehiculos', 'motorizacion', 'coches viejos', 'antiguedad de los coches'], ids: ['turismos-por-mil-habitantes', 'parque-etiqueta-cero-pct', 'turismos-15-anos-pct'] },

@@ -2624,6 +2624,23 @@ export const INDICATORS: IndicatorDef[] = [
   eu2("precio-luz-hogares", "energia-clima", "Precio de la luz para los hogares", "€/kWh", 4, "semestral", "down",
     "Lo que paga de media un hogar por cada kWh de electricidad, con todos los impuestos y cargos, en el semestre, para un consumo de entre 2.500 y 5.000 kWh al año (el de un hogar medio). Junta los contratos del mercado libre y los del PVPC. A diferencia del precio mayorista de OMIE, es el de la factura.",
     "nrg_pc_204", { nrg_cons: "KWH2500-4999", tax: "I_TAX", currency: "EUR", unit: "KWH" }, "pct"),
+  // Lo que gasta de media un hogar en electricidad en todo el año: la Encuesta de Presupuestos Familiares (INE), código
+  // 04.5.1 de la COICOP 2018/EPF, a precios corrientes. Responde a «¿cuánto paga una familia de luz?».
+  {
+    id: "gasto-luz-hogar",
+    section: "energia-clima",
+    name: "Gasto medio de un hogar en electricidad",
+    unit: "€ al año",
+    decimals: 2,
+    frequency: "anual",
+    source: "INE, Encuesta de Presupuestos Familiares",
+    source_url: "https://www.ine.es/jaxiT3/Tabla.htm?t=73780",
+    better: "neutral",
+    delta: "pct",
+    description: "Lo que gasta de media un hogar en electricidad en un año, en euros de cada año, según la Encuesta de Presupuestos Familiares. Es la media de todos los hogares, con impuestos; no es el precio del kWh (ese es «Precio de la luz para los hogares»).",
+    fetch: { kind: "ine-serie", code: "EPF560889" },
+    ccaa: { kind: "ine-tabla", table: 73993, match: ["Electricidad", "Gasto medio por hogar", "Dato base"] },
+  },
   // Precio mayorista del gas: media mensual del índice diario de MIBGAS (mercado ibérico del gas).
   {
     id: "precio-gas-mibgas",
