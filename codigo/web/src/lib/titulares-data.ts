@@ -12,26 +12,42 @@ export function readEditorialJson<T>(file: string, fallback: T): T {
   }
 }
 
-export function readPortadaInputs(dataDir: string): EditorialInputs {
+const SAFE_ID = /^[a-z0-9][a-z0-9-]*$/;
+// Margen para leer las series de lo llegado hace poco: el titular del último dato solo mira 24 horas.
+const RECIENTE_MS = 48 * 3_600_000;
+
+export function readPortadaInputs(dataDir: string, now = new Date()): EditorialInputs {
   const raw = readEditorialJson<any>(join(dataDir, 'catalog.json'), []);
   const catalog = Array.isArray(raw) ? raw : raw.indicators ?? [];
   const series: EditorialInputs['series'] = {}, history: EditorialInputs['history'] = {}, advances: EditorialInputs['advances'] = {};
-  for (const id of Object.keys(TEMPLATES)) {
+  const releases = readEditorialJson<any>(join(dataDir, 'calendario', 'ultimas.json'), {}).publicaciones ?? [];
+  const ids = new Set(Object.keys(TEMPLATES));
+  for (const id of ids) history[id] = readEditorialJson(join(dataDir, 'historial', `${id}.json`), null);
+  // El último dato llegado puede ser de cualquier indicador: se mira el historial de todos y se leen las series
+  // (pesadas) solo de lo llegado en las últimas 48 horas, por el calendario o por la fuente.
+  const reciente = (iso: unknown) => typeof iso === 'string' && Math.abs(now.getTime() - Date.parse(iso)) < RECIENTE_MS;
+  for (const ind of catalog) {
+    if (!SAFE_ID.test(ind.id) || ids.has(ind.id)) continue;
+    const h = readEditorialJson<any>(join(dataDir, 'historial', `${ind.id}.json`), null);
+    if ((h?.eventos ?? []).some((e: any) => e.origen === 'fuente' && e.nuevos?.length && reciente(e.fecha))) { history[ind.id] = h; ids.add(ind.id); }
+  }
+  for (const r of releases) if (reciente(r.recogida)) for (const id of [...(r.ids ?? []), ...(r.destacados ?? [])])
+    if (SAFE_ID.test(id) && !ids.has(id)) { ids.add(id); history[id] = readEditorialJson(join(dataDir, 'historial', `${id}.json`), null); }
+  for (const id of ids) {
     series[id] = readEditorialJson(join(dataDir, 'series', `${id}.json`), null);
-    history[id] = readEditorialJson(join(dataDir, 'historial', `${id}.json`), null);
     advances[id] = readEditorialJson(join(dataDir, 'adelantos', `${id}.json`), null);
   }
   return {
     catalog, series, history, advances,
     seen: readEditorialJson<any>(join(dataDir, 'ia', 'estado.json'), {}).indicadores ?? {},
-    releases: readEditorialJson<any>(join(dataDir, 'calendario', 'ultimas.json'), {}).publicaciones ?? [],
+    releases,
     quality: Object.fromEntries(['frescura', 'calidad', 'contraste', 'produccion'].map(name =>
       [name, readEditorialJson(join(dataDir, 'calidad', `${name}.json`), null)])),
   };
 }
 
 export function loadPortada(dataDir: string, now = new Date()): PortadaSummary {
-  try { return generatePortada(readPortadaInputs(dataDir), now); }
+  try { return generatePortada(readPortadaInputs(dataDir, now), now); }
   catch { return generatePortada({ catalog: [], series: {} }, now); }
 }
 

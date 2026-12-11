@@ -4,6 +4,8 @@ import { createHash } from 'node:crypto';
 export const EDITORIAL_VERSION = 3;
 export const SAFE_HEADLINE = 'España en datos: indicadores, fuentes y fechas';
 const DAY = 86_400_000, NEWS_DAYS = 7;
+/** Lo mismo que dura «Nuevo» en la banda «Lo último publicado» y en la ficha (lib/datos-hoy.ts). */
+export const ULTIMO_DATO_MS = DAY;
 type Cadence = 'diaria' | 'semanal' | 'mensual' | 'trimestral' | 'anual';
 type Source = { name: string; url: string };
 export type EditorialPoint = { t: string; v: number; marca_eurostat?: string; status?: string; estado?: string; s?: string; published_at?: string };
@@ -34,6 +36,8 @@ export type PortadaHeadline = {
 export type PortadaSummary = {
   editorial_version: number; method: 'plantillas'; updated_at: string; since: null;
   headline: string | null; headlines: PortadaHeadline[];
+  /** El último dato llegado a la web en las últimas 24 horas, que va siempre el primero (decisión del 11-12-2026). */
+  ultimo: { id: string; llego: string } | null;
   points: { id: string; kind: 'indicador'; text: string; valid_until: string }[];
 };
 type Template = { unit: string; frequency: Cadence; priority: number; maxAge: number; decimals: number;
@@ -251,7 +255,11 @@ function candidate(input: EditorialInputs, ind: EditorialIndicator, now: Date): 
  *  Devuelve null si el texto no casa con la plantilla; quien lo pinta deja entonces el titular sin destacar. */
 export function headlineParts(id: string, title: string): [string, string, string] | null {
   const template = TEMPLATES[id];
-  if (!template) return null;
+  if (!template) {
+    // Titular neutro del último dato («Empresas creadas: 10.855 sociedades en octubre de 2026»).
+    const m = /^(.+?: )(−?\d[\d.]*(?:,\d+)?(?:\s?[%€]\S*)?)(.*)$/.exec(title);
+    return m ? [m[1], m[2], m[3]] : null;
+  }
   const [before, rest] = template.title('\u0001', '\u0002').split('\u0001');
   const after = rest?.split('\u0002')[0];
   if (!after || before.includes('\u0002') || !title.startsWith(before)) return null;
@@ -261,26 +269,116 @@ export function headlineParts(id: string, title: string): [string, string, strin
   return [title.slice(0, before.length), title.slice(before.length, cut), title.slice(cut)];
 }
 
+/** Llegadas a la web en las últimas 24 horas, la más reciente primero: las del calendario (`releases`, con sus
+ *  destacados delante) y las que trae el historial de la serie desde la fuente a cualquier hora (la noche, sueltos).
+ *  Los datos diarios y semanales cambian siempre y no cuentan como «último dato», igual que en los avisos. */
+function arrivals(input: EditorialInputs, now: number): { id: string; t: string; v?: number; at: string }[] {
+  const out: { id: string; t: string; v?: number; at: string; order: number }[] = [];
+  const fresh = (at: string | null): at is string => !!at && millis(at) <= now && now - millis(at) < ULTIMO_DATO_MS;
+  for (const r of input.releases ?? []) {
+    const at = isoDate(r.recogida);
+    if (r.sin_cambios || !r.periodo || !fresh(at)) continue;
+    const ids = [...new Set([...((r as any).destacados ?? []), ...(r.ids ?? [])])];
+    ids.forEach((id, k) => out.push({ id, t: r.periodo!, at, order: k }));
+  }
+  for (const [id, h] of Object.entries(input.history ?? {})) for (const e of h?.eventos ?? []) {
+    const at = isoDate(e.fecha);
+    if (e.origen !== 'fuente' || !fresh(at)) continue;
+    for (const [t, v] of e.nuevos ?? []) out.push({ id, t, v, at, order: 1000 });
+  }
+  return out.sort((a, b) => b.at.localeCompare(a.at) || a.order - b.order || a.id.localeCompare(b.id));
+}
+
+/** Titular neutro del último dato llegado cuando su indicador no tiene plantilla propia: nombre, cifra, unidad y periodo,
+ *  con el dato anterior y la definición del catálogo. Mismas comprobaciones de integridad que `candidate`, salvo la de
+ *  «cambia respecto al anterior»: un periodo nuevo es noticia aunque repita cifra. */
+function genericLatest(input: EditorialInputs, ind: EditorialIndicator, arrival: { t: string; v?: number; at: string }, now: Date): PortadaHeadline | null {
+  const series = input.series[ind.id], time = now.getTime();
+  if (!series || !ind.name || ind.sin_difusion || ind.forecast || series.forecast || hasQualityIssue(input, ind.id)) return null;
+  if (['diaria', 'semanal'].includes(ind.frequency) || !Array.isArray(series.points) || !series.points.length) return null;
+  const points = series.points;
+  if (points.some((p, i) => !p || typeof p.v !== 'number' || !Number.isFinite(p.v) || !periodBounds(p.t) || (i > 0 && p.t <= points[i - 1].t))) return null;
+  const current = points[points.length - 1], previous = points.length > 1 ? points[points.length - 2] : null;
+  // Solo si lo llegado es justo el último punto de la serie: nunca un dato viejo con fecha de hoy.
+  if (current.t !== arrival.t || (arrival.v !== undefined && arrival.v !== current.v)) return null;
+  const bounds = periodBounds(current.t)!;
+  if (bounds[0] > time) return null;
+  const status = statusOf(series, current);
+  if (status && !['avance', 'provisional', 'definitivo', 'estimación', 'estimado'].includes(status)) return null;
+  if (/[bd]/i.test(current.marca_eurostat ?? '')) return null;
+  const source = sourceOf(input, ind, current);
+  if (!source) return null;
+  const retrieved = isoDate(series.updated_at);
+  if (retrieved && millis(retrieved) > time) return null;
+  const decimals = Number.isInteger(ind.decimals) && ind.decimals! >= 0 && ind.decimals! <= 4 ? ind.decimals! : 1;
+  const unit = ind.unit ? ` ${ind.unit}` : '';
+  const qualifier = status && status !== 'definitivo' ? ` (${status})` : '';
+  const title = `${ind.name}: ${number(current.v, decimals)}${unit} ${when(current.t, ind.moment)}${qualifier}`;
+  const prevStatus = previous ? statusOf(series, previous) : null;
+  const context = previous && !/[bd]/i.test(previous.marca_eurostat ?? '')
+    ? `El dato anterior (${editorialPeriod(previous.t, ind.moment)}${prevStatus && prevStatus !== 'definitivo' ? `, ${prevStatus}` : ''}) era ${ind.unit?.startsWith('%') ? 'del' : 'de'} ${number(previous.v, decimals)}${unit}. ` : '';
+  const definition = (ind.description ?? '').split(/(?<=\.)\s/)[0]?.trim() ?? '';
+  const summary = (context + definition).trim();
+  const evidence = {
+    editorial_version: EDITORIAL_VERSION, template: 'ultimo-dato', section: ind.section ?? '', frequency: ind.frequency,
+    unit: ind.unit, decimals, moment: ind.moment ?? null, scope: 'España; serie nacional',
+    current: { ...current, status, source }, comparator: null,
+    previous: previous ? { ...previous, status: prevStatus } : null,
+    event: { type: 'llegada', at: arrival.at, first_observed_at: arrival.at, revision: null },
+    sources: ind.series ?? [], quality: 'sin-incidencias-explicitas',
+  };
+  const fingerprint = createHash('sha256').update(JSON.stringify(evidence)).digest('hex');
+  return {
+    id: ind.id, title, summary, period: current.t, period_label: editorialPeriod(current.t, ind.moment), source, status,
+    published_at: null, observed_at: arrival.at, retrieved_at: retrieved,
+    valid_until: new Date(millis(arrival.at) + ULTIMO_DATO_MS).toISOString(),
+    evidence: { ...evidence, fingerprint },
+    reason: 'Último dato llegado a la web en las últimas 24 horas.',
+  };
+}
+
+/** El último dato llegado (24 h) con su titular: el de su plantilla si lo tiene y vale; si no, el neutro. */
+function latestHeadline(input: EditorialInputs, unique: EditorialIndicator[], now: Date): { headline: PortadaHeadline; llego: string } | null {
+  const byId = new Map(unique.map(ind => [ind.id, ind]));
+  for (const a of arrivals(input, now.getTime())) {
+    const ind = byId.get(a.id);
+    if (!ind || ['diaria', 'semanal'].includes(ind.frequency)) continue;
+    const templated = TEMPLATES[ind.id] ? candidate(input, ind, now) : null;
+    const headline = templated && templated.period === a.t ? templated : genericLatest(input, ind, a, now);
+    if (headline) return { headline, llego: a.at };
+  }
+  return null;
+}
+
 export function generatePortada(input: EditorialInputs, now = new Date()): PortadaSummary {
   if (!Number.isFinite(now.getTime())) throw new Error('Fecha editorial inválida');
   const counts = new Map<string, number>();
   for (const ind of input.catalog) counts.set(ind.id, (counts.get(ind.id) ?? 0) + 1);
   // Un ID duplicado puede describir dos unidades/fuentes: se excluye por ambiguo.
-  const candidates = input.catalog.filter(ind => counts.get(ind.id) === 1).map(ind => candidate(input, ind, now)).filter((h): h is PortadaHeadline => h !== null);
+  const unique = input.catalog.filter(ind => counts.get(ind.id) === 1);
+  const candidates = unique.map(ind => candidate(input, ind, now)).filter((h): h is PortadaHeadline => h !== null);
   const score = (h: PortadaHeadline) => TEMPLATES[h.id].priority + (h.evidence.event.type === 'observacion' ? 0 : 20);
   candidates.sort((a, b) => score(b) - score(a) || b.evidence.event.at.localeCompare(a.evidence.event.at) || a.id.localeCompare(b.id));
   const headlines: PortadaHeadline[] = [], sections = new Map<string, number>(), families = new Set<string>();
   let daily = 0;
+  const take = (h: PortadaHeadline) => {
+    const t = TEMPLATES[h.id], section = h.evidence.section;
+    headlines.push(h); sections.set(section, (sections.get(section) ?? 0) + 1);
+    if (t?.family) families.add(t.family);
+    if (t?.frequency === 'diaria') daily++;
+  };
+  // El último dato llegado sale siempre, y el primero (decisión del 11-12-2026: «salir ahí sí o sí»).
+  const latest = latestHeadline(input, unique, now);
+  if (latest) take(latest.headline);
   for (const h of candidates) {
     const t = TEMPLATES[h.id], section = h.evidence.section;
     if (headlines.length >= 6) break;
+    if (h.id === latest?.headline.id) continue;
     if ((sections.get(section) ?? 0) >= 2 || (t.family && families.has(t.family)) || (t.frequency === 'diaria' && daily >= 3)) continue;
-    headlines.push(h); sections.set(section, (sections.get(section) ?? 0) + 1);
-    if (t.family) families.add(t.family);
-    if (t.frequency === 'diaria') daily++;
+    take(h);
   }
   return { editorial_version: EDITORIAL_VERSION, method: 'plantillas', updated_at: now.toISOString(), since: null,
-    headline: headlines[0]?.title ?? null, headlines,
+    headline: headlines[0]?.title ?? null, headlines, ultimo: latest ? { id: latest.headline.id, llego: latest.llego } : null,
     points: headlines.map(h => ({ id: h.id, kind: 'indicador', text: `${h.title}. ${h.summary}`, valid_until: h.valid_until })) };
 }
 
@@ -290,6 +388,8 @@ export function validateHeadline(headline: unknown, input: EditorialInputs, now 
   const matches = input.catalog.filter(i => i.id === (headline as PortadaHeadline).id);
   const ind = matches.length === 1 ? matches[0] : null;
   if (!ind) return false;
-  const expected = candidate(input, ind, now);
-  return !!expected && JSON.stringify(headline) === JSON.stringify(expected);
+  const same = (h: PortadaHeadline | null | undefined) => !!h && JSON.stringify(headline) === JSON.stringify(h);
+  if (same(candidate(input, ind, now))) return true;
+  const latest = latestHeadline(input, [ind], now);
+  return latest?.headline.id === ind.id && same(latest.headline);
 }
