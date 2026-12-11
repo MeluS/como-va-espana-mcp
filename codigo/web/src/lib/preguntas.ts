@@ -118,6 +118,7 @@ const TOPICS: Topic[] = [
   { k: ['compraventa', 'venta vivienda', 'venta piso', 'venta casa', 'se vende'], ids: ['compraventas-vivienda', 'transacciones-vivienda'] },
   { k: ['transaccion inmobiliaria', 'transacciones vivienda', 'notario', 'notaria', 'viviendas vendidas'], ids: ['transacciones-vivienda', 'compraventas-vivienda'] },
   { k: ['hipoteca', 'hipoteca firmada'], ids: ['hipotecas-vivienda', 'euribor-12m'] },
+  { k: ['importe medio hipoteca', 'importe hipoteca', 'cuanto se presta hipoteca', 'cuanto se pide de hipoteca', 'cuanto cuesta una hipoteca', 'hipoteca media', 'capital prestado hipoteca', 'prestamo medio vivienda'], ids: ['importe-medio-hipoteca', 'tipo-hipotecas-nuevas'] },
   { k: ['anos de sueldo', 'anos de renta', 'anos de salario', 'anos sueldo vivienda', 'anos sueldo casa', 'anos sueldo piso', 'accesibilidad vivienda', 'vivienda asequible', 'precio vivienda renta', 'precio vivienda sueldo', 'precio vivienda salario', 'poder comprar casa', 'poder comprar vivienda'], ids: ['vivienda-anos-renta', 'hipoteca-esfuerzo'] },
   { k: ['esfuerzo hipoteca', 'esfuerzo compra', 'esfuerzo comprar', 'cuota hipoteca renta', 'renta hipoteca', 'sueldo hipoteca', 'cuanto se va hipoteca', 'esfuerzo financiero'], ids: ['hipoteca-esfuerzo', 'vivienda-anos-renta'] },
   { k: ['rentabilidad del alquiler por provincia', 'rentabilidad alquiler irpf', 'viviendas alquiladas', 'pisos alquilados', 'alquiler en la renta', 'alquiler declarado', 'caseros'], ids: ['rentabilidad-alquiler-irpf', 'viviendas-alquiladas-irpf-pct', 'viviendas-alquiladas-irpf'] },
