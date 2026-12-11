@@ -220,6 +220,8 @@ assert.equal(previa.headers.get('access-control-allow-origin'), '*');
 
 // ---------- Indicadores ----------
 await caso('resumen_de_espana', {}, 'ok', (o) => assert.ok(o.secciones?.length >= 10 || o.apartados?.length >= 10 || JSON.stringify(o).length > 3000));
+// Una variación dice frente a qué: el crecimiento del PIB es frente al mismo trimestre del año anterior.
+await caso('resumen_de_espana', {}, 'ok', (o) => { const p = o.cifras_principales?.find((x) => x.id === 'pib-variacion-anual'); assert.ok(!p || /mismo trimestre del año anterior/.test(p.que_mide ?? ''), JSON.stringify(p)); });
 for (const s of ['empleo', 'vivienda', 'precios', 'economia', 'demografia', 'gobierno', 'noticias', 'encuestas', 'leyes']) await caso('resumen_de_espana', { seccion: s });
 await caso('resumen_de_espana', { seccion: 'no-existe' }, 'aviso');
 {

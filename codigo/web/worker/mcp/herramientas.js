@@ -361,7 +361,9 @@ function buscar(ix, consulta) {
 /** Un indicador en una línea: su último dato y el cambio en un año. */
 function datoCorto(x) {
   const v = variacionAnual(x, x.prev ? [{ t: x.prev[0], v: x.prev[1] }, { t: x.last[0], v: x.last[1] }] : []);
-  return { id: x.id, nombre: x.n, ultimo_dato: `${valueText(x.ind, x.last[1])} (${periodOf(x.ind, x.last[0])}${marca(x)})`, ...(x.k === 'v' ? { unidad: x.u } : v ? { en_un_anio: v.texto } : {}), ...(x.ch ? { contexto_historico: x.ch } : {}), fuente: x.src, enlace: indicatorUrl(x.id) };
+  // Una variación («2,7 %» del PIB) sin decir frente a qué se leía como «respecto al trimestre anterior»: va qué mide.
+  const queMide = x.k === 'v' && x.desc ? x.desc.split(/(?<=\.)\s/)[0] : null;
+  return { id: x.id, nombre: x.n, ultimo_dato: `${valueText(x.ind, x.last[1])} (${periodOf(x.ind, x.last[0])}${marca(x)})`, ...(x.k === 'v' ? { unidad: x.u, ...(queMide ? { que_mide: queMide } : {}) } : v ? { en_un_anio: v.texto } : {}), ...(x.ch ? { contexto_historico: x.ch } : {}), fuente: x.src, enlace: indicatorUrl(x.id) };
 }
 
 const enCorto = (x, ix) => ({

@@ -325,7 +325,7 @@ const TOPICS: Topic[] = [
   { k: ['insercion laboral', 'salidas profesionales', 'graduados con trabajo', 'egresados', 'trabajo al acabar la carrera', 'empleabilidad', 'encuentran trabajo los graduados', 'universitarios con trabajo'], ids: ['egresados-afiliados', 'estudios-superiores-25-34'] },
   { k: ['precio del credito', 'credito universitario', 'matricula universitaria', 'precio de la matricula', 'cuanto cuesta la universidad', 'precio universidad', 'tasas universitarias', 'cuanto cuesta un grado', 'precio de la carrera'], ids: ['universidad-precio-credito'] },
   { k: ['beca', 'becas', 'ayudas al estudio', 'becarios', 'gasto en becas', 'beca universitaria'], ids: ['becas-gasto'] },
-  { k: ['estudios superiores', 'titulados', 'graduados universitarios', 'educacion superior', 'jovenes con carrera'], ids: ['estudios-superiores-25-34'] },
+  { k: ['estudios superiores', 'titulados', 'graduados universitarios', 'educacion superior', 'jovenes con carrera', 'tienen carrera', 'con carrera universitaria', 'titulo universitario', 'tienen estudios universitarios', 'licenciados'], ids: ['estudios-superiores-25-34'] },
   { k: ['pisa'], ids: ['pisa-matematicas', 'pisa-lectura', 'pisa-ciencias'] },
   { k: ['juzgado', 'justicia', 'asunto pendiente', 'atasco judicial'], ids: ['justicia-asuntos-pendientes', 'justicia-congestion'] },
   { k: ['prestacion por desempleo', 'prestaciones por desempleo', 'cobran el paro', 'cuantos cobran el paro', 'cobrar el paro', 'cobra el paro', 'cuanta gente cobra el paro', 'gente que cobra el paro', 'cobrando el paro', 'subsidio de desempleo', 'tasa de cobertura', 'cobertura del paro', 'paro contributivo'], ids: ['prestaciones-desempleo', 'prestaciones-desempleo-cobertura', 'prestaciones-desempleo-contributiva'] },
