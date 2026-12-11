@@ -250,6 +250,7 @@ const PAGINAS = {
   'accesibilidad': { fuera: 'declaración de accesibilidad de la propia web, sin datos' },
   'sin-conexion': { fuera: 'aviso de la app cuando no hay conexión' },
   'app': { fuera: 'pasos para instalar la web como app en el móvil; no es un dato' },
+  'lo-tuyo': { fuera: 'tu lugar y tus datos guardados en el navegador (localStorage); enseña cifras que ya dan consultar_indicador y consultar_territorio, sin datos propios' },
   '404.html': { fuera: 'página de error' },
   'fuentes': ['estudios_consumo', { fuente: 'ocu' }, 'estudios'], // /fuentes/ocu; los woff2 no son contenido
   '.well-known': { fuera: 'ficheros técnicos para navegadores y buscadores' },
