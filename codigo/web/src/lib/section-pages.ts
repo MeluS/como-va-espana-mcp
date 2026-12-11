@@ -199,7 +199,7 @@ export const SECTION_PAGES: Record<string, SectionPage> = {
       { title: 'Quién llega y quién se va', ids: ['saldo-migratorio', 'migracion-exterior', 'espanoles-extranjero'] },
       { title: 'Llegadas irregulares', ids: ['llegadas-irregulares', 'llegadas-irregulares-canarias'] },
       { title: 'Asilo', ids: ['solicitudes-asilo', 'solicitudes-asilo-100mil', 'asilo-reconocimiento-pct'] },
-      { title: 'Hogares', ids: ['hogares', 'tamano-hogar', 'hogares-unipersonales-pct', 'familias-numerosas'] },
+      { title: 'Hogares', ids: ['hogares', 'tamano-hogar', 'hogares-unipersonales-pct', 'personas-viven-solas', 'familias-numerosas'] },
       { title: 'Nacer y morir', ids: ['nacimientos', 'defunciones', 'natalidad', 'fecundidad', 'edad-media-maternidad', 'ive-tasa', 'esperanza-vida'] },
       { title: 'Vida y muerte por habitante', ids: ['tasa-mortalidad', 'mortalidad-infantil', 'saldo-vegetativo', 'esperanza-vida-65'] },
       { title: 'Edad de la población', ids: ['tasa-dependencia', 'edad-media', 'indice-envejecimiento', 'mayores-65-pct', 'menores-16-pct'] },

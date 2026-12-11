@@ -740,6 +740,7 @@ await caso('buscar_indicadores', { consulta: 'ingreso mínimo vital' }, 'ok', (o
 await caso('consultar_territorio', { lugar: 'Teruel', tipo: 'municipio', indicador: 'viviendas-vacias-pct' }, 'ok', (o) => assert.ok(o.ultimo_dato?.periodo === '2021' && o.ultimo_dato?.antiguedad, `vacías en Teruel: ${JSON.stringify(o).slice(0, 200)}`));
 await caso('buscar_indicadores', { consulta: 'viviendas vacías' }, 'ok', (o) => assert.ok(o.indicadores.some((x) => x.id === 'viviendas-vacias-pct'), 'el buscador no encuentra las viviendas vacías'));
 await caso('datos_a_fondo', { tema: 'viviendas_sin_residentes' }, 'ok', (o) => assert.ok(o.vacias?.pct > 5 && o.vacias.por_provincias.length === 52, 'sin las vacías del INE'));
+await caso('buscar_indicadores', { consulta: 'cuánta gente vive sola' }, 'ok', (o) => assert.equal(o.indicadores[0].id, 'personas-viven-solas', JSON.stringify(o.indicadores?.slice(0, 3).map((i) => i.id))));
 await caso('buscar_indicadores', { consulta: 'hogares de una sola persona' }, 'ok', (o) => assert.ok(o.indicadores?.some((i) => i.id === 'hogares-unipersonales-pct'), 'no encuentra los hogares de una persona'));
 await caso('buscar_indicadores', { consulta: 'xyzzy qwerty' }, 'ok', null, true);
 await caso('buscar_indicadores', { seccion: 'empleo', limite: 50 });
