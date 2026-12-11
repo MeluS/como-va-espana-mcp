@@ -242,7 +242,7 @@ const PAGINAS = {
   '.well-known': { fuera: 'ficheros técnicos para navegadores y buscadores' },
 };
 // Ficheros de la web que no son contenido: estilos, iconos, el manifiesto, el sitemap...
-const ACTIVO = /^(_astro|recursos|_headers|.*\.(png|svg|ico|txt|xml|webmanifest|js|woff2))$/;
+const ACTIVO = /^(_astro|recursos|_headers|_redirects|.*\.(png|svg|ico|txt|xml|webmanifest|js|woff2))$/;
 
 // --- Llamadas -----------------------------------------------------------------------------------------------------
 
