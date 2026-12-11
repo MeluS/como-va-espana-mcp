@@ -286,6 +286,7 @@ const SUBPAGINAS = {
   'leyes/tramitacion': ['iniciativas_legislativas', {}, null],
   'municipio/plantilla': { fuera: 'plantilla que el Worker rellena con la ficha de los municipios pequeños (consultar_territorio)' },
   'precios/navidad': ['estudios_consumo', { fuente: 'ocu', consulta: 'navidad' }, 'estudios'],
+  'mercados/del-dia': ['datos_a_fondo', { tema: 'precios_del_dia' }, 'grupos.0.precios.0.texto'],
   'precios/supermercados': ['estudios_consumo', { fuente: 'ocu', consulta: 'supermercados' }, 'estudios'],
   'prensa/errores': ['sobre_los_datos', { ver: 'prensa' }, 'errores_frecuentes.errores'],
   'prensa/kit': ['sobre_los_datos', { ver: 'prensa' }, 'kit.logos'],

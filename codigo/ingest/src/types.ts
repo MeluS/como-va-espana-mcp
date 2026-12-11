@@ -87,7 +87,7 @@ export type Fetch =
   /** Tabla anual del Portal Estadístico de Criminalidad (Interior), ruta sin extensión, p. ej. «Datos11/l0/11001». */
   | { kind: "mir-anual"; path: string }
   /** Media mensual de una serie de precios de la EIA de Estados Unidos (RBRTE = Brent). */
-  | { kind: "eia"; series: string }
+  | { kind: "eia"; series: string; diaria?: boolean }
   | { kind: "omie" }
   /** Inversión en infraestructuras de un modo de transporte (RAIL, ROAD…), según el Foro Internacional del Transporte de la OCDE. */
   | { kind: "oecd-infra"; mode: "RAIL" | "ROAD" | "AIR" | "MAR"; real?: boolean }

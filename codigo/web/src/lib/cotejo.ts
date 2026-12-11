@@ -374,8 +374,12 @@ export function cotejarVariacion(af: Variacion, serie: Serie, op: Opciones & { y
   if (!elegibles.length) return { veredicto: 'sin_dato', motivo: 'antes_de_la_serie', ultimo: L };
   // Los finales posibles: el periodo citado, o el último elegible y, por si el texto es de antes, el anterior.
   let finales: Punto[];
+  // Un mes o un año frente a una serie diaria (o mensual): el cambio puede ser entre medias o totales, que no se calculan.
+  let agregado = false;
   if (af.periodo) {
-    const f = puntoDe(pts, af.periodo) ?? [...pts].reverse().find((p) => contiene(af.periodo!, p.t)) ?? null;
+    const exacto = puntoDe(pts, af.periodo);
+    const f = exacto ?? [...pts].reverse().find((p) => contiene(af.periodo!, p.t)) ?? null;
+    agregado = !exacto && !!f;
     if (!f) return { veredicto: 'sin_dato', motivo: inicio(af.periodo) >= fin(L.t) - EPS ? 'periodo_no_publicado' : 'periodo_sin_dato', ultimo: L };
     finales = [f];
   } else finales = elegibles.slice(-2).reverse();
@@ -424,6 +428,7 @@ export function cotejarVariacion(af: Variacion, serie: Serie, op: Opciones & { y
   }
   if (!primera) return { veredicto: 'sin_dato', motivo: 'base_sin_dato', ultimo: L };
   if (primera.veredicto === 'no_comparable') return primera;
+  if (agregado) return { veredicto: 'no_comparable', motivo: 'frecuencia', punto: primera.punto, ultimo: L, otras_lecturas: lecturas };
   // Sin «desde», el texto no dice respecto a cuándo: ninguna de las lecturas naturales cuadra, pero puede haber otra.
   if (!af.desde && !af.respecto) return { veredicto: 'no_comparable', motivo: 'sin_referencia', punto: primera.punto, ultimo: L, otras_lecturas: lecturas };
   return { ...primera, otras_lecturas: lecturas.slice(1) };

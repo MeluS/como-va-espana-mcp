@@ -1230,6 +1230,17 @@ await caso('datos_a_fondo', { tema: 'espana_en_el_mundo', consulta: 'esperanza d
 });
 // Cuña fiscal y pensión frente al último sueldo (OCDE).
 await caso('datos_a_fondo', { tema: 'espana_en_el_mundo', consulta: 'cuña fiscal' }, 'ok', (o) => assert.ok(o.id === 'cuna-fiscal' && /coste laboral/.test(o.unidad ?? '') && o.puesto_de_mayor_a_menor, `cuña fiscal: ${JSON.stringify(o).slice(0, 300)}`));
+// Precios y mercados del día (/mercados/del-dia/): cada precio con su fecha, su cambio y si es mejor o peor para el bolsillo.
+await caso('datos_a_fondo', { tema: 'precios_del_dia' }, 'ok', (o) => {
+  const todos = o.grupos.flatMap((g) => g.precios);
+  for (const id of ['gasolina-95-estaciones', 'gasoleo-a-estaciones', 'euribor-12m-diario', 'brent', 'oro', 'ibex-35', 'bono-10-anos-diario']) assert.ok(todos.some((p) => p.indicador === id), `falta ${id}`);
+  assert.ok(todos.every((p) => /\(.*\d{4}\)$/.test(p.texto) && p.cambios.length && p.fuente.nombre), `cada precio con su periodo entre paréntesis: ${JSON.stringify(todos[0]).slice(0, 300)}`);
+  const gasoleo = todos.find((p) => p.indicador === 'gasoleo-a-estaciones');
+  assert.ok(gasoleo.detalle?.deposito_de_50_litros?.hoy_eur > 0 && gasoleo.detalle.provincias?.mas_baratas.length === 3, `detalle del gasóleo: ${JSON.stringify(gasoleo.detalle).slice(0, 300)}`);
+  assert.ok(todos.find((p) => p.indicador === 'oro').por_que_no_es_diario && o.enlace.endsWith('/mercados/del-dia/'), 'oro sin diario y enlace');
+  assert.ok(todos.find((p) => p.indicador === 'euro-dolar').cambios.every((c) => c.para_el_bolsillo === 'ni mejor ni peor'), 'el euro-dólar es neutro');
+});
+await caso('datos_a_fondo', { tema: 'precios_del_dia', consulta: 'oro' }, 'ok', (o) => assert.ok(o.grupos.length === 1 && o.grupos[0].precios[0].indicador === 'oro', 'consulta oro'));
 await caso('datos_a_fondo', { tema: 'presion_y_esfuerzo_fiscal' }, 'ok', (o) => {
   assert.ok(o.presion_fiscal?.periodo && o.presion_fiscal.espana > 20 && o.presion_fiscal.union_europea > 20 && /Eurostat/.test(o.presion_fiscal.texto), `presión fiscal: ${JSON.stringify(o.presion_fiscal).slice(0, 300)}`);
   assert.ok(o.esfuerzo_fiscal?.periodo && /Cálculo propio/.test(o.esfuerzo_fiscal.aviso) && o.esfuerzo_fiscal.critica && o.esfuerzo_fiscal.paises.length >= 25, `esfuerzo fiscal: ${JSON.stringify(o.esfuerzo_fiscal).slice(0, 300)}`);

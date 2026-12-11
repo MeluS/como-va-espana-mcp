@@ -155,6 +155,8 @@ const TOPICS: Topic[] = [
   { k: ['gas', 'gas natural', 'calefaccion'], ids: ['cesta-gas'] },
   { k: ['restaurante', 'bar', 'comer fuera', 'hosteleria'], ids: ['cesta-restaurantes'] },
   { k: ['petroleo', 'brent', 'barril'], ids: ['brent'] },
+  { k: ['precio del oro', 'onza de oro', 'cotizacion del oro', 'cuanto vale el oro'], ids: ['oro'] },
+  { k: ['bono a 10 anos hoy', 'rentabilidad del bono hoy', 'bono diario'], ids: ['bono-10-anos-diario'] },
   { k: ['debe cada espanol', 'deuda por espanol', 'deuda por habitante', 'deuda por persona', 'tocamos de deuda'], ids: ['deuda-publica-por-habitante', 'deuda-pib'] },
   { k: ['deuda', 'deuda publica', 'debe espana', 'deuda estado'], ids: ['deuda-pib', 'deuda-publica-euros', 'deuda-comunidades-pib'] },
   { k: ['fibra', 'fibra optica', 'llega la fibra', 'banda ancha', 'cobertura de internet', 'internet en mi pueblo', 'ftth', 'internet rapido', '1 gbps', 'gigabit'], ids: ['cobertura-fibra', 'cobertura-1gbps'] },
@@ -411,6 +413,7 @@ const TOPICS: Topic[] = [
 const PAGES: { k: string[]; t: string; u: string }[] = [
   { k: ['quien gobierna', 'gobierna', 'gobierno autonomico', 'presidente autonomico', 'presidenta'], t: 'Quién gobierna en cada comunidad', u: '/gobierno/comunidades/' },
   { k: ['ministros', 'ministro', 'ministra', 'consejo de ministros', 'gobierno'], t: 'El Gobierno y sus ministros', u: '/gobierno/' },
+  { k: ['precios del dia', 'precios de hoy', 'mercados del dia', 'mercados hoy', 'cotizaciones de hoy'], t: 'Precios y mercados del día', u: '/mercados/del-dia/' },
   { k: ['renta y edad', 'ciudades mas ricas y mas jovenes', 'ciudades envejecidas y renta'], t: 'Renta y edad media en las ciudades grandes, una frente a otra', u: '/historias/renta-y-edad/' },
   { k: ['paro y renta', 'renta y paro', 'ciudades ricas y paro', 'ciudades pobres y paro'], t: 'Paro y renta en las ciudades grandes, uno frente a otra', u: '/historias/paro-y-renta/' },
   { k: ['esperanza de vida y renta', 'renta y esperanza de vida', 'ciudades ricas viven mas'], t: 'Esperanza de vida y renta en las ciudades grandes, una frente a otra', u: '/historias/esperanza-de-vida-y-renta/' },

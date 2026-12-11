@@ -176,8 +176,8 @@ export const SECTION_PAGES: Record<string, SectionPage> = {
       { title: 'Lo que cobran y pagan los bancos', ids: ['tipo-hipotecas-nuevas', 'tipo-credito-consumo', 'tipo-credito-empresas', 'tipo-depositos-plazo', 'morosidad-credito'] },
       { title: 'Los bancos en cada territorio', ids: ['credito-hogares-empresas', 'depositos-hogares-empresas', 'oficinas-bancarias'] },
       { title: 'Reclamaciones de los clientes', ids: ['reclamaciones-bancos-10mil', 'reclamaciones-bancos'] },
-      { title: 'Deuda del Estado', ids: ['prima-riesgo', 'bono-10-anos', 'letras-12-meses'] },
-      { title: 'Bolsa, divisa y petróleo', ids: ['ibex-35', 'euro-dolar', 'brent'] },
+      { title: 'Deuda del Estado', ids: ['prima-riesgo', 'bono-10-anos', 'bono-10-anos-diario', 'letras-12-meses'] },
+      { title: 'Bolsa, divisa, petróleo y oro', ids: ['ibex-35', 'euro-dolar', 'brent', 'oro'] },
     ],
   },
   demografia: {

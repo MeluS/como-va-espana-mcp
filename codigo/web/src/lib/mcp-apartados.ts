@@ -33,6 +33,7 @@ import { SECTION_PAGES } from './section-pages';
 import { loadMundo, loadPrevisiones, rankingsMundo } from './mundo-data';
 import { EN_LA_WEB, valorM, puestoTexto } from './mundo';
 import { datosImpuestos } from './impuestos';
+import { preciosDelDia, SIN_DIARIO } from './precios-del-dia';
 import { CCAA } from './territories';
 import { elections as eleccionesGen, comparableOf, type Result as ResultadoGen } from './elecciones';
 import { seguimiento, EXPLICA, REGLA_DOS_MESES, type Dato } from './legislatura';
@@ -521,6 +522,11 @@ function temas() {
     ejecucion: loadInfraEjecucion() ?? null,
     mundo: mundo(),
     impuestos: datosImpuestos(),
+    // Precios y mercados del día (/mercados/del-dia/): lo mismo que la página, sin las series (están en cada indicador).
+    precios_dia: (() => {
+      const P = preciosDelDia();
+      return { grupos: P.grupos.map((g) => ({ titulo: g.titulo, fichas: g.fichas.map(({ serie, mini, ...f }) => f) })), extras: P.extras, sin_diario: SIN_DIARIO };
+    })(),
     previsiones: loadPrevisiones(),
     inflacion: (() => {
       const h = readData<any>('inflacion/hogares.json');

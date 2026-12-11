@@ -63,10 +63,10 @@ export const SPECIAL = new Set(['noticias', 'gobierno', 'balance', 'leyes', 'enc
 /** Los apartados más buscados de cada sección, como enlaces directos bajo su nombre en el menú. Solo destinos estables (ids fijos o páginas). */
 export const SUBAPARTADOS: Record<string, { href: string; name: string }[]> = {
   economia: [{ href: '/previsiones/', name: 'Previsiones y si acertaron' }],
-  // Hueco para «Precios y mercados del día» (hilo de mercados diarios, 2026-12-11): su enlace va aquí, bajo Bolsa y mercados.
   impuestos: [{ href: '/calculadoras/recibo-de-impuestos/', name: 'Tu recibo de impuestos' }],
   empleo: [{ href: '/indicador/tasa-paro/', name: 'Paro' }, { href: '/indicador/afiliados-ss/', name: 'Afiliados' }, { href: '/indicador/salario-medio/', name: 'Salarios' }],
-  precios: [{ href: '/inflacion/#mapa', name: 'El mapa de la inflación' }, { href: '/inflacion/#tu-inflacion', name: 'Tu inflación' }, { href: '/indicador/gasolina-95-estaciones/', name: 'Gasolina' }, { href: '/precios/supermercados/', name: 'Supermercados · OCU' }, { href: '/precios/navidad/', name: 'Alimentos de Navidad' }],
+  precios: [{ href: '/inflacion/#mapa', name: 'El mapa de la inflación' }, { href: '/inflacion/#tu-inflacion', name: 'Tu inflación' }, { href: '/mercados/del-dia/', name: 'Precios del día' }, { href: '/indicador/gasolina-95-estaciones/', name: 'Gasolina' }, { href: '/precios/supermercados/', name: 'Supermercados · OCU' }, { href: '/precios/navidad/', name: 'Alimentos de Navidad' }],
+  mercados: [{ href: '/mercados/del-dia/', name: 'Precios y mercados del día' }],
   'empresas-hogares': [{ href: '/empresas-hogares/solvencia/', name: 'Solvencia familiar · OCU' }],
   desigualdad: [{ href: '/empresas-hogares/solvencia/', name: 'Solvencia familiar · OCU' }],
   vivienda: [{ href: '/vivienda/#esfuerzo', name: 'Lo que se lleva el alquiler' }, { href: '/vivienda/#anuncios', name: 'Alquiler anunciado' }, { href: '/vivienda/#compra', name: 'Comprar' }, { href: '/vivienda/#desahucios', name: 'Desahucios' }],

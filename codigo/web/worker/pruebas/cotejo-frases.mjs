@@ -84,8 +84,9 @@ export const FRASES = [
   ['2026-12-08', 'El máximo de la serie fueron 555 puntos básicos, en julio de 2012', { dato: 'prima de riesgo', valor: 555, unidad: 'puntos básicos', periodo: 'julio de 2012' }, 'cierta'],
   ['2026-12-01', 'El IBEX 35 cerró octubre de 2026 en 18.652,9 puntos', { dato: 'IBEX 35', valor: 18652.9, unidad: 'puntos', periodo: 'octubre de 2026' }, 'cierta'],
   ['2026-12-01', 'Es un 16,3 % más que en octubre de 2025', { dato: 'IBEX 35', periodo: '2026-10', ...V('sube', 16.3, '%', 'octubre de 2025') }, 'cierta'],
-  ['2026-12-03', 'El barril de Brent costó de media 95,66 $/barril en noviembre de 2026', { dato: 'Brent', valor: 95.66, unidad: 'dólares por barril', periodo: '2026-11' }, 'cierta'],
-  ['2026-12-03', 'Es un 49,9 % más que un año antes, cuando estaba en 63,80 $/barril', { dato: 'Brent', ...V('sube', 49.9, '%', 'un año antes') }, 'cierta'],
+  // El Brent pasó a serie diaria el 11-12-2026: una media mensual ya no se coteja con los precios de cada día.
+  ['2026-12-03', 'El barril de Brent costó de media 95,66 $/barril en noviembre de 2026', { dato: 'Brent', valor: 95.66, unidad: 'dólares por barril', periodo: '2026-11' }, ['no_comparable']],
+  ['2026-12-03', 'Es un 49,9 % más que un año antes, cuando estaba en 63,80 $/barril', { dato: 'Brent', periodo: '2026-11', ...V('sube', 49.9, '%', 'un año antes') }, ['no_comparable']],
   // --- Vivienda (1, 4 y 8-12-2026) ---
   ['2026-12-04', 'El metro cuadrado de vivienda libre costó de media 2.355,0 €/m² en el segundo trimestre de 2026', { dato: 'precio de la vivienda', valor: 2355, unidad: '€/m²', periodo: '2026-T2' }, 'cierta'],
   ['2026-12-04', 'Es un 12,5 % más que un año antes', { dato: 'precio de la vivienda por metro cuadrado', ...V('sube', 12.5, '%', 'un año antes') }, 'cierta'],
