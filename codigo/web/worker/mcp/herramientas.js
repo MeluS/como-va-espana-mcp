@@ -1765,7 +1765,7 @@ async function ultimosDatos(ctx, args) {
   // La noticia de la web sobre ese dato (/noticias-de-datos/), si la hay: mismo indicador y mismo periodo.
   const noticiaDe = (p) => {
     const a = (K.articulos ?? []).find((x) => p.ids.includes(x.indicador) && x.periodo === p.periodo);
-    return a ? { noticia: { titulo: a.titulo, enlace: `${SITE}/noticias-de-datos/${a.slug}/`, publicada: a.publicado } } : {};
+    return a ? { noticia: { titulo: a.titulo, enlace: `${SITE}/noticias-de-datos/${a.slug}/`, publicada: a.publicado }, ...(a.kit ? { para_tu_pieza: a.kit } : {}) } : {};
   };
   // Como la banda «Nuevo hoy» y la franja «Última hora» de la web: un informe de un organismo de las últimas 24 horas va delante.
   const I = await cargar(ctx, ctx.canalConsumo === 'web' ? '/mcp-datos/informes-web.json' : '/mcp-datos/informes.json').catch(() => null);
@@ -1902,7 +1902,7 @@ export const INDICADORES = [
   {
     nombre: 'ultimos_datos',
     titulo: 'Últimos datos publicados',
-    descripcion: 'Qué datos oficiales se han publicado en los últimos días y cómo han quedado los indicadores afectados (si en las últimas 24 horas ha salido un informe de un organismo, como la OCDE o el Banco de España, va delante en `informe_de_ultima_hora`, como en la franja «Última hora» de la web); los grandes (paro, afiliación, IPC, EPA, PIB, vivienda…) traen en `noticia` el artículo de la web de ese día, con su titular y su enlace. Con `territorio`, los datos nuevos de ese municipio, provincia o comunidad (paro registrado, población, renta, alquiler, criminalidad...), cada uno con la cifra de ese lugar, su periodo y cuándo llegó: lo mismo que avisa el botón «Avísame de este lugar» de su ficha. Úsalo para «¿qué datos han salido esta semana?», «¿cuál es el último dato de inflación publicado?» o «¿qué datos nuevos hay de Palencia?».',
+    descripcion: 'Qué datos oficiales se han publicado en los últimos días y cómo han quedado los indicadores afectados (si en las últimas 24 horas ha salido un informe de un organismo, como la OCDE o el Banco de España, va delante en `informe_de_ultima_hora`, como en la franja «Última hora» de la web); los grandes (paro, afiliación, IPC, EPA, PIB, vivienda…) traen en `noticia` el artículo de la web de ese día, con su titular y su enlace, y en `para_tu_pieza` el kit para la prensa: la cifra con su periodo, los cambios, las comunidades más alta y más baja, la cita lista, el código para insertar la gráfica, la imagen y el CSV (lo mismo que /prensa/). Con `territorio`, los datos nuevos de ese municipio, provincia o comunidad (paro registrado, población, renta, alquiler, criminalidad...), cada uno con la cifra de ese lugar, su periodo y cuándo llegó: lo mismo que avisa el botón «Avísame de este lugar» de su ficha. Úsalo para «¿qué datos han salido esta semana?», «¿cuál es el último dato de inflación publicado?» o «¿qué datos nuevos hay de Palencia?».',
     entrada: z.object({
       dias: z.coerce.number().int().min(1).max(45).optional().describe('Cuántos días hacia atrás (7 por defecto).'),
       limite: z.coerce.number().int().min(1).max(40).optional().describe('Cuántas publicaciones (o datos del lugar) como mucho (15 por defecto).'),

@@ -221,7 +221,8 @@ const PAGINAS = {
   'erratas': ['sobre_los_datos', { ver: 'erratas' }, null],
   'cambios': ['sobre_los_datos', { ver: 'cambios' }, 'cambios'],
   'datos-abiertos': ['sobre_los_datos', {}, 'licencia'],
-  'medios-y-centros': ['sobre_los_datos', {}, 'licencia'],
+  'medios-y-centros': { fuera: 'lleva a /prensa/ (se partió en Prensa y Para docentes el 2026-12-10)' },
+  'prensa': ['ultimos_datos', {}, 'publicaciones'], // /prensa/errores/ y /prensa/kit/: sobre_los_datos con ver: "prensa"
   'docentes': ['actividades_de_clase', {}, 'actividades'],
   'en': ['consultar_indicador', { indicador: 'tasa-paro' }, 'en_ingles.enlace'],
   'boletin': { fuera: 'alta en el boletín por correo: lo que cuenta son los mismos datos' },

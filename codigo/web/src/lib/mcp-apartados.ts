@@ -21,6 +21,7 @@ import { loadCalendario } from './calendario';
 import { datosCalculadoras } from './calculadoras';
 import { historias, CIUDAD_MIN } from './historias';
 import { docentesMcp, guiasMcp } from './docentes-datos';
+import { prensaMcp } from './prensa-kit';
 import { CORTE_IZQUIERDA, CORTE_DERECHA, mediosPorLado, ladosDeHistoria, cobertura, puntosCiegos, PUNTOS_CIEGOS } from './news-lados';
 import { awardText, isEntity } from './contratos';
 import { topicList } from './leyes';
@@ -744,6 +745,8 @@ export function ficherosMcp(): Map<string, () => string> {
   });
   // Actividades de clase de /docentes/: el texto y la solución con las cifras de hoy, las mismas que la página.
   f.set('docentes.json', () => json({ actividades: docentesMcp(), guias: guiasMcp() }));
+  // Sala de prensa: la guía de los diez errores (con el último dato) y el kit sobre la web, los mismos que /prensa/errores/ y /prensa/kit/.
+  f.set('prensa.json', () => json(prensaMcp()));
   // Historias con datos cruzados (/historias/…): lo mismo que enseña la página, con los puntos como [código, nombre, enlace, x, y, habitantes].
   f.set('historias.json', () => json({
     minimo_habitantes: CIUDAD_MIN,

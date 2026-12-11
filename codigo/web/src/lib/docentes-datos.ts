@@ -660,3 +660,6 @@ export function ejemploGuia(g: Guia): Linea[] {
 export function guiasMcp() {
   return GUIAS.map((g) => ({ id: g.id, titulo: g.titulo, idea: g.idea, como_se_lee: g.pasos, errores_habituales: g.errores, ejemplo_con_los_datos_de_hoy: ejemploGuia(g).map(textoLinea), actividades: g.actividades }));
 }
+
+/** Las piezas de cálculo que comparte la guía de errores de /prensa/errores/ (`prensa-errores.ts`). */
+export { serie, ultimo, n, nEu, f0, f1, unidad, linea, conUe, enT, enPeriodo, fuente };

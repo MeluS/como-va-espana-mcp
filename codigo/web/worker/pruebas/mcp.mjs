@@ -917,6 +917,8 @@ await caso('ultimos_datos', { dias: 30, limite: 40 });
 // El artículo de /noticias-de-datos/ de un dato nuevo llega en `noticia`, con su enlace (vacío si no ha salido ninguno en 45 días).
 await caso('ultimos_datos', { dias: 45, limite: 40 }, 'ok', (o) => {
   for (const p of o.publicaciones ?? []) if (p.noticia) { assert.match(p.noticia.enlace, /\/noticias-de-datos\/\d{4}-\d{2}-\d{2}-[a-z0-9-]+\/$/); assert.ok(p.noticia.titulo); }
+  // El kit para la prensa (/prensa/): la cifra, su periodo y la cita, que nombra el periodo y lleva el enlace de la ficha.
+  for (const p of o.publicaciones ?? []) if (p.para_tu_pieza) { const k = p.para_tu_pieza; assert.ok(k.cifra && k.periodo, 'para_tu_pieza sin cifra o periodo'); assert.ok(k.cita.includes(k.periodo), 'la cita no lleva el periodo'); assert.match(k.cita, /https:\/\/comovaespana\.es\/indicador\//); assert.match(k.codigo_para_insertar, /^<iframe src="https:\/\/comovaespana\.es\/insertar\//); assert.match(k.csv, /\.csv$/); }
 });
 // Los datos nuevos de un lugar, como el botón «Avísame de este lugar» de su ficha: cada cifra con su periodo.
 await caso('ultimos_datos', { territorio: 'Palencia', dias: 45 }, 'ok', (o) => {
@@ -1428,7 +1430,15 @@ await caso('parametros_oficiales', { parametro: 'unicornios' }, 'aviso');
 await caso('glosario', {});
 for (const t of ['IPC', 'EPA', 'déficit', 'prima de riesgo', 'euríbor', 'PIB per cápita', 'tasa de paro', 'AROPE']) await caso('glosario', { termino: t });
 await caso('glosario', { termino: 'zzzqqq' }, 'aviso');
-for (const ver of ['general', 'fuentes', 'erratas', 'revisiones', 'cambios']) await caso('sobre_los_datos', { ver });
+for (const ver of ['general', 'fuentes', 'erratas', 'revisiones', 'cambios', 'prensa']) await caso('sobre_los_datos', { ver });
+// Sala de prensa: los diez errores con su ejemplo (cada cifra con su periodo entre paréntesis) y el kit con los logos.
+await caso('sobre_los_datos', { ver: 'prensa' }, 'ok', (o) => {
+  const e = o.errores_frecuentes?.errores ?? [];
+  assert.ok(e.length === 10 && e.every((x) => x.error && x.como_sale_mal && x.como_contarlo_bien && x.ejemplo_con_el_ultimo_dato?.length), `sobre_los_datos prensa: faltan errores o ejemplos ${JSON.stringify(e).slice(0, 300)}`);
+  assert.ok(e.find((x) => x.id === 'puntos-y-porcentaje').ejemplo_con_el_ultimo_dato.some((t) => /\(\w.*\d{4}\)/.test(t) && /puntos/.test(t + e.find((x) => x.id === 'puntos-y-porcentaje').ejemplo_con_el_ultimo_dato.join(' '))), 'sobre_los_datos prensa: el ejemplo de puntos no lleva periodo');
+  assert.ok(o.kit?.logos?.length >= 3 && o.kit.logos.every((l) => l.url.startsWith('https://comovaespana.es/prensa/marca/')) && o.kit.presentacion?.un_parrafo && o.kit.como_se_financia?.length, `sobre_los_datos prensa: kit incompleto ${JSON.stringify(o.kit).slice(0, 300)}`);
+  assert.ok(o.enlace.endsWith('/prensa/') && o.errores_frecuentes.enlace.endsWith('/prensa/errores/'), 'sobre_los_datos prensa: enlaces');
+});
 await caso('sobre_los_datos', { ver: 'cambios', limite: 5 }, 'ok', (o) => assert.ok(o.cambios?.length === 5 && o.total >= 150 && o.cambios.every((c) => /^\d{4}-\d{2}-\d{2}$/.test(c.fecha) && c.titulo && c.tipo) && o.cambios[0].fecha >= o.cambios[4].fecha && o.enlace.endsWith('/cambios/'), `sobre_los_datos: sin el registro de cambios ${JSON.stringify(o).slice(0, 300)}`));
 // Lo que cuesta la web y cómo se paga, como en /apoya/.
 await caso('sobre_los_datos', {}, 'ok', (o) => assert.ok(o.control_de_calidad?.que_se_hace?.some((t) => /revisor/.test(t)), `sobre_los_datos: sin el revisor de datos ${JSON.stringify(o.control_de_calidad)}`));

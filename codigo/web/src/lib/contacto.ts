@@ -1,4 +1,4 @@
-// Correo de contacto y lo que se busca en colaboradores: la página /contacto/, el pie, /apoya/, /medios-y-centros/,
+// Correo de contacto y lo que se busca en colaboradores: la página /contacto/, el pie, /apoya/, /prensa/,
 // la privacidad y `sobre_los_datos` del MCP (campo `contacto`). Pedido el 4-12-2026.
 // contacto@ es un alias del usuario boletin@ de Google Workspace: lo que llega se copia al correo del responsable de la web.
 export const CONTACTO = 'contacto@comovaespana.es';
