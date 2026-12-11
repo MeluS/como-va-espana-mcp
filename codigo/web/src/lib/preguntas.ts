@@ -74,7 +74,9 @@ const FILLER = new Set(('cuanto cuanta cuantos cuantas cual cuales como que dond
   + 'subido subida sube suben subir subiendo bajado bajada baja bajan bajar bajando aumentado aumenta aumentan aumento crecido crece crecen caido cae caen reducido reduce cambiado cambia cambio '
   + 'evolucion evoluciona evolucionado dato datos cifra cifras numero mucho poco mas menos ahora hoy actual actualmente ultimo ultima ultimos ano anos mes meses desde hasta hace tiene tienen tener espanol espanola espanoles espanolas crece crecen '
   + 'cuesta cuestan vale valen costar caro cara barato alto alta bajo medio media nivel total situacion verdad cierto si no ya muy tan sobre entre respecto frente contra durante antes despues '
-  + 'vive viven vivir gente personas persona ciudad pueblo municipio provincia comunidad autonoma region zona pais nacional mi me nos tu').split(' '));
+  + 'vive viven vivir gente personas persona ciudad pueblo municipio provincia comunidad autonoma region zona pais nacional mi me nos tu '
+  + 'hacen hizo hicieron hecho hacer realiza realizan realizo realizaron realizado realizados habido tuvo tuvieron pasado pasada '
+  + 'recibe reciben vinieron vienen vino llegaron crearon crean creadas creados matricularon matriculan firmaron firman firmadas firmados').split(' '));
 const PREP = new Set(['en', 'de', 'del', 'para', 'a']);
 // Palabras que pueden ir con un nombre de lugar cuando se busca el lugar mismo, no un dato suyo.
 const SOLO_LUGAR = new Set('como va van esta que tal informe resumen ficha datos dato balance municipio pueblo ciudad provincia comunidad ayuntamiento cifras clave compara comparar vs versus frente'.split(' '));
@@ -123,7 +125,7 @@ const TOPICS: Topic[] = [
   { k: ['vivienda', 'piso', 'casa', 'precio vivienda', 'precio piso', 'precio casa', 'comprar casa', 'comprar piso', 'comprar vivienda', 'inmobiliario'], ids: ['precio-vivienda', 'precio-vivienda-m2', 'precio-compraventa-vivienda'] },
   { k: ['precio escriturado', 'precio de compraventa', 'cuanto cuesta una casa', 'cuanto cuesta un piso', 'precio notarial', 'notarios vivienda', 'escrituras vivienda'], ids: ['precio-compraventa-vivienda', 'precio-compraventa-vivienda-m2'] },
   { k: ['precio metro cuadrado', 'metro cuadrado', 'precio m2', 'vivienda metro cuadrado'], ids: ['precio-vivienda-m2', 'alquiler-fotocasa', 'alquiler-idealista'] },
-  { k: ['compraventa', 'venta vivienda', 'venta piso', 'venta casa', 'se vende'], ids: ['compraventas-vivienda', 'transacciones-vivienda'] },
+  { k: ['compraventa', 'venta vivienda', 'venta piso', 'venta casa', 'se vende', 'casas vendieron', 'vendieron casas', 'viviendas vendieron', 'vendieron viviendas', 'pisos vendieron', 'vendieron pisos', 'casas venden', 'viviendas venden', 'pisos venden'], ids: ['compraventas-vivienda', 'transacciones-vivienda'] },
   { k: ['transaccion inmobiliaria', 'transacciones vivienda', 'notario', 'notaria', 'viviendas vendidas'], ids: ['transacciones-vivienda', 'compraventas-vivienda'] },
   { k: ['hipoteca', 'hipoteca firmada'], ids: ['hipotecas-vivienda', 'euribor-12m'] },
   { k: ['importe medio hipoteca', 'importe hipoteca', 'cuanto se presta hipoteca', 'cuanto se pide de hipoteca', 'cuanto cuesta una hipoteca', 'hipoteca media', 'capital prestado hipoteca', 'prestamo medio vivienda'], ids: ['importe-medio-hipoteca', 'tipo-hipotecas-nuevas'] },
@@ -262,19 +264,20 @@ const TOPICS: Topic[] = [
   { k: ['nacionalidad extranjera', 'extranjeros', 'poblacion extranjera', 'cuantos extranjeros', 'porcentaje de extranjeros', 'extranjeros por provincia'], ids: ['poblacion-extranjera-pct', 'poblacion-nacida-extranjero'] },
   { k: ['pateras', 'patera', 'cayucos', 'cayuco', 'llegadas en patera', 'llegadas irregulares', 'inmigracion irregular', 'inmigrantes irregulares', 'migrantes llegados', 'llegada de migrantes', 'llegadas a canarias', 'ruta canaria'], ids: ['llegadas-irregulares', 'llegadas-irregulares-canarias'] },
   { k: ['asilo', 'refugiado', 'refugiados', 'proteccion internacional', 'solicitantes de asilo', 'peticiones de asilo', 'solicitudes de asilo'], ids: ['solicitudes-asilo', 'asilo-reconocimiento-pct', 'solicitudes-asilo-100mil'] },
-  { k: ['inmigrantes llegaron', 'inmigrantes llegan', 'cuantos inmigrantes llegan', 'cuantos inmigrantes vienen', 'inmigrantes vinieron', 'inmigrantes vienen', 'llegadas de inmigrantes', 'llegan a vivir a espana', 'vienen a vivir a espana', 'inmigraciones'], ids: ['inmigraciones-exterior', 'migracion-exterior', 'llegadas-irregulares'] },
+  { k: ['inmigrantes llegaron', 'inmigrantes llegan', 'cuantos inmigrantes llegan', 'cuantos inmigrantes vienen', 'inmigrantes vinieron', 'inmigrantes vienen', 'llegadas de inmigrantes', 'llegan a vivir a espana', 'vienen a vivir a espana', 'inmigraciones', 'llegadas desde el extranjero', 'llegadas del extranjero', 'llegadas extranjero', 'llegan mas inmigrantes', 'recibe mas inmigrantes', 'reciben mas inmigrantes', 'llegan del extranjero mas'], ids: ['inmigraciones-exterior', 'migracion-exterior', 'llegadas-irregulares'] },
   { k: ['llegan del extranjero', 'saldo migratorio', 'cuantos llegan', 'cuantos se van', 'emigracion', 'emigrante'], ids: ['migracion-exterior', 'saldo-migratorio', 'espanoles-extranjero'] },
   { k: ['espanol en el extranjero', 'espanoles fuera', 'espanoles extranjero', 'pere', 'espanoles residentes extranjero'], ids: ['espanoles-extranjero'] },
   { k: ['hogar', 'hogares', 'cuantos hogares', 'familia', 'personas por hogar', 'tamano hogar'], ids: ['hogares', 'tamano-hogar', 'hogares-unipersonales-pct'], weak: true },
   { k: ['vive solo', 'viven solos', 'hogar unipersonal', 'una persona hogar', 'soledad'], ids: ['hogares-unipersonales-pct'] },
-  { k: ['bodas', 'matrimonios', 'cuanta gente se casa', 'edad para casarse', 'a que edad se casan', 'divorcios', 'cuantos divorcios'], ids: ['nupcialidad', 'divorcios-tasa', 'edad-primer-matrimonio'] },
+  { k: ['bodas', 'matrimonios', 'cuanta gente se casa', 'edad para casarse', 'a que edad se casan'], ids: ['nupcialidad', 'divorcios-tasa', 'edad-primer-matrimonio'] },
+  { k: ['divorcios', 'cuantos divorcios', 'divorcio', 'se divorcian'], ids: ['divorcios-tasa', 'nupcialidad'] },
   { k: ['edad madre', 'edad maternidad', 'edad primer hijo', 'madre primeriza', 'a que edad se tienen hijos'], ids: ['edad-media-maternidad', 'fecundidad'] },
-  { k: ['nacimiento', 'nace', 'bebe', 'nino nace'], ids: ['nacimientos', 'natalidad'] },
+  { k: ['nacimiento', 'nace', 'nacen', 'nacieron', 'bebe', 'nino nace', 'ninos nacen', 'ninos nacieron', 'bebes nacieron'], ids: ['nacimientos', 'natalidad'] },
   { k: ['natalidad'], ids: ['natalidad', 'nacimientos'] },
   { k: ['aborto', 'abortos', 'interrupcion voluntaria del embarazo', 'interrupciones voluntarias del embarazo', 'interrupcion del embarazo', 'ive'], ids: ['ive-tasa'] },
   { k: ['hijo mujer', 'fecundidad', 'hijo'], ids: ['fecundidad'] },
-  { k: ['defuncion', 'muerte', 'fallecido', 'fallecimiento', 'muere', 'mortalidad'], ids: ['defunciones'] },
-  { k: ['muertes por cancer', 'mueren de cancer', 'cancer', 'tumores', 'causas de muerte', 'de que se muere'], ids: ['muertes-cancer', 'muertes-circulatorio', 'muertes-respiratorio'] },
+  { k: ['defuncion', 'muerte', 'fallecido', 'fallecimiento', 'muere', 'mueren', 'murieron', 'murio', 'fallecieron', 'mortalidad'], ids: ['defunciones'] },
+  { k: ['muertes por cancer', 'mueren de cancer', 'murieron de cancer', 'murieron por cancer', 'cancer', 'tumores', 'causas de muerte', 'de que se muere'], ids: ['muertes-cancer', 'muertes-circulatorio', 'muertes-respiratorio'] },
   { k: ['suicidio', 'suicidios', 'suicidas', 'muertes por suicidio', 'tasa de suicidio', 'se suicidan', 'conducta suicida'], ids: ['muertes-suicidio'] },
   { k: ['infarto', 'ictus', 'enfermedades del corazon', 'enfermedades cardiovasculares', 'muertes por el corazon'], ids: ['muertes-circulatorio'] },
   { k: ['neumonia', 'epoc', 'enfermedades respiratorias'], ids: ['muertes-respiratorio'] },
@@ -462,7 +465,8 @@ const TOPICS: Topic[] = [
   { k: ['turismos matriculados', 'matriculaciones de turismos', 'turismos vendidos', 'venta de turismos', 'turismos nuevos', 'matriculacion de turismos'], ids: ['matriculaciones-turismos', 'turismos-matriculados-mes'] },
   { k: ['coches electricos', 'cuantos coches electricos hay', 'etiqueta cero'], ids: ['parque-etiqueta-cero-pct', 'turismos-enchufables-pct', 'matriculaciones-electrificados', 'turismos-electricos-pct'] },
   { k: ['coche electrico', 'electrico', 'hibrido'], ids: ['turismos-enchufables-pct', 'matriculaciones-electrificados'] },
-  { k: ['accidente trafico', 'muerte carretera', 'muerto carretera', 'accidente'], ids: ['muertes-trafico'] },
+  { k: ['accidente trafico', 'muerte carretera', 'muerto carretera', 'murieron carretera', 'mueren carretera', 'murieron trafico', 'mueren trafico', 'accidente'], ids: ['muertes-trafico', 'fallecidos-trafico'] },
+  { k: ['cuantos muertos carretera', 'cuantos murieron carretera', 'cuantas personas murieron carretera', 'cuantos fallecidos trafico', 'fallecidos carretera', 'fallecidos trafico', 'numero de muertos carretera', 'muertos en carretera', 'muertos trafico', 'carretera', 'carreteras'], ids: ['fallecidos-trafico', 'muertes-trafico'] },
   { k: ['ave', 'alta velocidad'], ids: ['red-alta-velocidad'] },
   { k: ['autovia', 'autopista'], ids: ['red-autovias'] },
   { k: ['ahorro'], ids: ['ahorro-hogares'] },
@@ -637,7 +641,11 @@ export function parse(q: string, ix: AskIndex): Parsed {
   const mesAnio = new RegExp('\\b(' + nombreMes + ')[.\\s-]+(?:de\\s+)?([12]\\d{3})\\b', 'g');
   const diaMesAnio = new RegExp('\\b(\\d{1,2})\\s+de\\s+(' + nombreMes + ')\\s+de\\s+([12]\\d{3})\\b', 'g');
   const ordinales = ['primer','segundo','tercer','cuarto'];
+  // «El año pasado» es el último año entero; «que / con el año pasado» compara y se deja.
   const normalizada = consulta
+    .replace(/(?<!\b(?:que|con) )\b(?:el|del) ano pasado\b/g, ' ' + (new Date().getFullYear() - 1) + ' ')
+    // «¿Cuántos muertos hubo en las carreteras?»: el verbo en medio separa las dos palabras del tema.
+    .replace(/\b(muertos|fallecidos|heridos)\s+(?:hubo|hay|ha habido|han habido)\s+(?=(?:en\s+)?(?:las?\s+|el\s+)?(?:carreteras?|trafico)\b)/g, '$1 ')
     .replace(diaMesAnio, (_, d, m, y) => y + '-' + String(meses.findIndex(mes => mes.startsWith(m)) + 1).padStart(2, '0') + '-' + d.padStart(2, '0'))
     .replace(/\b([12]\d{3})-(\d{1,2})-(\d{1,2})\b/g, (_, y, m, d) => y + '-' + m.padStart(2,'0') + '-' + d.padStart(2,'0'))
     .replace(/\b(primer|segundo|tercer|cuarto) trimestre\s+(?:de\s+)?([12]\d{3})\b/g,

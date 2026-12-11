@@ -249,7 +249,7 @@ export const SECTION_PAGES: Record<string, SectionPage> = {
       { title: 'Justicia', ids: ['justicia-asuntos-pendientes', 'justicia-asuntos-ingresados', 'justicia-asuntos-resueltos', 'justicia-pendencia', 'justicia-congestion', 'justicia-resolucion', 'justicia-litigiosidad', 'condenados-tasa', 'presos', 'presos-100mil'] },
       { title: 'Corrupción en los tribunales', ids: ['corrupcion-acusados', 'corrupcion-sentencias', 'corrupcion-condenas-pct'] },
       { title: 'Cuánto tarda la justicia', ids: ['justicia-duracion-civil', 'justicia-duracion-instruccion', 'justicia-duracion-penal', 'justicia-duracion-contencioso', 'justicia-duracion-social', 'justicia-duracion-despidos'] },
-      { title: 'Seguridad', ids: ['criminalidad-tasa', 'criminalidad-infracciones', 'criminalidad-homicidios', 'delitos-odio', 'delitos-odio-tasa', 'muertes-trafico'] },
+      { title: 'Seguridad', ids: ['criminalidad-tasa', 'criminalidad-infracciones', 'criminalidad-homicidios', 'delitos-odio', 'delitos-odio-tasa', 'muertes-trafico', 'fallecidos-trafico'] },
       // Eurostat va años por detrás de Interior: solo para comparar con la UE.
       { title: 'Seguridad: para comparar con la UE', ids: ['homicidios'] },
       { title: 'Violencia contra las mujeres', ids: ['victimas-mortales-violencia-genero', 'huerfanos-violencia-genero', 'violencia-genero-denuncias', 'violencia-genero-victimas', 'violencia-genero-ordenes-proteccion', 'llamadas-016', 'atenpro-usuarias', 'dispositivos-alejamiento', 'viogen-casos-activos'] },
