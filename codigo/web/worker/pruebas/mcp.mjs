@@ -1181,8 +1181,9 @@ await caso('contratos_y_subvenciones', { ver: 'licitaciones', consulta: 'limpiez
 await caso('contratos_y_subvenciones', { ver: 'licitaciones', consulta: 'ayuntamiento de madrid', adjudicadas: true });
 await caso('contratos_y_subvenciones', { ver: 'convocatorias', ano: 2024 });
 await caso('contratos_y_subvenciones', { ver: 'licitaciones', consulta: 'zzzqqq' }, 'ok');
-// Los mayores contratos (contratos-mayores.txt): de mayor a menor, y los de un ayuntamiento son solo suyos.
-if (fs.existsSync(`${DIST}mcp-datos/contratos-mayores.txt`) && fs.statSync(`${DIST}mcp-datos/contratos-mayores.txt`).size) {
+// Los mayores contratos (contratos-mayores.txt): de mayor a menor, y los de un ayuntamiento son solo suyos. Contra la web
+// publicada (sin web/dist, la comprobación de cada noche) se prueba entera: antes esperaba un aviso y fallaba cada día.
+if (!fs.existsSync(`${DIST}index.html`) || (fs.existsSync(`${DIST}mcp-datos/contratos-mayores.txt`) && fs.statSync(`${DIST}mcp-datos/contratos-mayores.txt`).size)) {
   const orden = (o) => o.contratos.every((x, i, l) => !i || l[i - 1].importe >= x.importe);
   await caso('contratos_y_subvenciones', { ver: 'mayores' }, 'ok', (o) => assert.ok(o.contratos.length === 10 && orden(o) && o.contratos[0].importe > 1e6 && o.periodo, `mayores de España: ${JSON.stringify(o).slice(0, 300)}`));
   await caso('contratos_y_subvenciones', { ver: 'mayores', consulta: 'Ayuntamiento de Madrid' }, 'ok', (o) => assert.ok(o.contratos.length && orden(o) && o.contratos.every((x) => x.ayuntamiento === 'Madrid'), `mayores del Ayuntamiento de Madrid: ${JSON.stringify(o.contratos).slice(0, 400)}`));
