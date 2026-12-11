@@ -179,6 +179,15 @@ export type GraficaJuego = {
   pistas: string[]; solucion: string; ultimo: { t: string; v: number; texto: string; periodo: string };
 };
 
+const VACIAS = new Set(['para', 'desde', 'sobre', 'entre', 'total', 'media', 'medio', 'anual', 'espana', 'hogares', 'personas']);
+/** Dos nombres de dato se parecen si comparten una palabra con significado (por su raíz de cinco letras). */
+export function parecidos(a: string, b: string): boolean {
+  const raices = (t: string) => new Set(t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().split(/[^a-zñ0-9]+/)
+    .filter((w) => w.length >= 4 && !VACIAS.has(w)).map((w) => w.slice(0, 5)));
+  const A = raices(a);
+  return [...raices(b)].some((w) => A.has(w));
+}
+
 export function graficaDelDia(X: JuegosDatos, fecha: string): GraficaJuego | null {
   const numero = numeroDe(X, fecha);
   const r = azar(`grafica:${fecha}`);
@@ -187,7 +196,10 @@ export function graficaDelDia(X: JuegosDatos, fecha: string): GraficaJuego | nul
   // Tres más de otros temas, para que no se pueda acertar solo por el grupo.
   const otras = baraja(X.graficas.filter((g) => g.id !== s.id), r);
   const elegidas: GraficaSerie[] = [];
-  for (const g of otras) { if (elegidas.length === 3) break; if (g.grupo !== s.grupo && !elegidas.some((e) => e.grupo === g.grupo)) elegidas.push(g); }
+  // Y que no se parezcan en el nombre a la buena ni entre sí («Precio del gas» frente a «Precios de la energía»).
+  const libre = (g: GraficaSerie) => !parecidos(g.nombre, s.nombre) && !elegidas.some((e) => parecidos(g.nombre, e.nombre));
+  for (const g of otras) { if (elegidas.length === 3) break; if (g.grupo !== s.grupo && !elegidas.some((e) => e.grupo === g.grupo) && libre(g)) elegidas.push(g); }
+  for (const g of otras) { if (elegidas.length === 3) break; if (!elegidas.includes(g) && libre(g)) elegidas.push(g); }
   for (const g of otras) { if (elegidas.length === 3) break; if (!elegidas.includes(g)) elegidas.push(g); }
   const max = s.puntos.reduce((a, b) => (b.v > a.v ? b : a));
   const u = s.puntos.at(-1)!;
