@@ -221,6 +221,9 @@ async function idDeDireccion(ctx, raw) {
   return fijo ?? `seccion:${a}`;
 }
 
+// Lo que cabe del texto de un lugar en fetch, con margen frente a MAX_TEXTO (limites.js) para el resto del documento.
+const FETCH_LUGAR_MAX = 55_000;
+
 async function fetchDoc(ctx, args) {
   const dado = String(args.id ?? '').trim();
   const id = (/^https?:\/\//.test(dado) ? await idDeDireccion(ctx, dado) : null) ?? dado;
@@ -260,11 +263,19 @@ async function fetchDoc(ctx, args) {
     }
     title = `${datos.lugar.nombre} (${datos.lugar.tipo}): sus datos`;
     // Una comunidad o una provincia tienen más de 200 datos: una línea por dato, para que el texto no se haga largo.
+    // Si aun así no cabe (más de 300 datos en una comunidad), se quita por orden el dato de hace un año, el nombre largo de
+    // la fuente (queda el organismo), la cifra de España y la fuente; todo sigue completo en consultar_territorio con `seccion`.
     if (datos.datos?.length > 40) {
-      datos = { ...datos, datos: datos.datos.map((d) => [
+      const filas = datos.datos;
+      const QUITA = ['el dato de hace un año', 'el nombre completo de la fuente (queda el organismo)', 'la cifra de España', 'la fuente'];
+      const linea = (d, n) => [
         `${d.nombre} (${d.indicador}): ${d.texto}`,
-        d.antiguedad, d.hace_un_anio ? `hace un año, ${d.hace_un_anio}` : null, d.espana ? `España, ${d.espana}` : null, d.fuente ? `fuente: ${d.fuente}` : null,
-      ].filter(Boolean).join('; ')) };
+        d.antiguedad, n < 1 && d.hace_un_anio ? `hace un año, ${d.hace_un_anio}` : null, n < 3 && d.espana ? `España, ${d.espana}` : null,
+        n < 4 && d.fuente ? `fuente: ${n < 2 ? d.fuente : String(d.fuente).split(/[,(]/)[0].trim()}` : null,
+      ].filter(Boolean).join('; ');
+      let n = 0;
+      while (n < QUITA.length && filas.reduce((t, d) => t + linea(d, n).length + 6, 0) > FETCH_LUGAR_MAX) n++;
+      datos = { ...datos, datos: filas.map((d) => linea(d, n)), ...(n ? { aviso_de_tamano: `Para que quepa en una respuesta, las filas van sin ${QUITA.slice(0, n).join(', ni ')}. consultar_territorio con \`seccion\` lo da todo.` } : {}) };
     }
   } else if (tipo === 'ley') {
     datos = await herramienta('consultar_ley')(ctx, { ley: cola });
