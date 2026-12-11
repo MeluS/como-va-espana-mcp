@@ -38,9 +38,12 @@ export const SECTION_PAGES: Record<string, SectionPage> = {
     groups: [
       { title: 'Paro', ids: ['tasa-paro', 'tasa-paro-juvenil', 'paro-registrado', 'paro-larga-duracion', 'hogares-todos-parados', 'tasa-paro-municipios'] },
       { title: 'El paro según los estudios', ids: ['paro-estudios-basicos', 'paro-estudios-superiores'] },
+      { title: 'El paro según la nacionalidad', ids: ['tasa-paro-espanoles', 'tasa-paro-extranjeros'] },
+      { title: 'Activos, parados e inactivos', ids: ['tasa-actividad', 'activos', 'parados-epa', 'inactivos'] },
+      { title: 'Jornada', ids: ['tiempo-parcial-pct', 'parcial-involuntario-pct', 'horas-efectivas-mes'] },
       { title: 'Trabajo', ids: ['ocupados', 'afiliados-ss', 'afiliados-ss-ultimo-dia', 'tasa-empleo', 'empleados-publicos', 'personal-administraciones', 'personal-administraciones-por-mil', 'temporalidad', 'subempleo', 'teletrabajo-pct', 'teletrabajo-habitual-pct', 'ninis', 'vacantes'] },
       { title: 'Contratos y despidos', ids: ['contratos-firmados', 'contratos-indefinidos', 'contratos-temporales', 'contratos-indefinidos-pct', 'demandas-despido', 'despidos-colectivos', 'erte-trabajadores'] },
-      { title: 'Salarios', ids: ['salario-medio', 'salario-medio-epa', 'coste-salarial-trabajador', 'salario-minimo', 'convenios-subida-salarial', 'convenios-jornada'] },
+      { title: 'Salarios', ids: ['salario-medio', 'salario-medio-epa', 'coste-salarial-trabajador', 'coste-laboral-trabajador', 'salario-minimo', 'convenios-subida-salarial', 'convenios-jornada'] },
       { title: 'Personas con discapacidad', ids: ['discapacidad-tasa-actividad', 'discapacidad-tasa-empleo', 'discapacidad-tasa-paro', 'sin-discapacidad-tasa-paro', 'discapacidad-salario-medio', 'discapacidad-salario-ratio'] },
       { title: 'Huelgas', ids: ['huelgas-jornadas', 'huelgas-participantes', 'huelgas-numero'] },
       { title: 'Bajas por enfermedad o accidente', ids: ['bajas-incidencia', 'bajas-prevalencia', 'bajas-duracion'] },
@@ -70,8 +73,9 @@ export const SECTION_PAGES: Record<string, SectionPage> = {
     charts: [{ a: 'pib-per-capita' }, { a: 'produccion-industrial' }, { a: 'productividad-hora' }, { a: 'saldo-exterior' }],
     groups: [
       { title: 'Crecimiento', ids: ['pib-variacion-anual', 'pib-euros', 'pib-per-capita', 'produccion-industrial'] },
-      { title: 'Productividad e innovación', ids: ['productividad-hora', 'productividad-hora-variacion', 'gasto-id-pib'] },
-      { title: 'Con el exterior', ids: ['balanza-cuenta-corriente', 'saldo-exterior'] },
+      { title: 'Industria y construcción, mes a mes', ids: ['cifra-negocios-industria', 'produccion-construccion', 'confianza-empresarial'] },
+      { title: 'Productividad e innovación', ids: ['productividad-hora', 'productividad-hora-variacion', 'gasto-id-pib', 'investigadores', 'patentes-europeas'] },
+      { title: 'Con el exterior', ids: ['balanza-cuenta-corriente', 'saldo-exterior', 'inversion-extranjera-directa', 'posicion-inversion-internacional-pib', 'deuda-externa-pib'] },
       { title: 'Lo que se vende y se compra fuera', ids: ['exportaciones-bienes', 'importaciones-bienes', 'saldo-comercial-bienes', 'cobertura-comercial'] },
     ],
     bars: [
@@ -100,7 +104,7 @@ export const SECTION_PAGES: Record<string, SectionPage> = {
       { title: 'Quiebras y deudas sin pagar', ids: ['quiebras-empresas', 'concursos-acreedores', 'concursos-empresas', 'concursos-personas', 'monitorios'] },
       { title: 'Hogares y consumo', ids: ['ahorro-hogares', 'deuda-hogares', 'comercio-minorista', 'cifra-negocios-servicios'] },
       { title: 'Coches y vehículos', ids: ['matriculaciones-turismos', 'turismos-matriculados-mes', 'matriculaciones-electrificados', 'turismos-por-mil-habitantes', 'parque-etiqueta-cero-pct', 'turismos-15-anos-pct'] },
-      { title: 'Turismo', ids: ['turistas-extranjeros', 'turistas-internacionales', 'gasto-turistico', 'gasto-turista-medio', 'pernoctaciones-turismo-rural'] },
+      { title: 'Turismo', ids: ['turistas-extranjeros', 'turistas-internacionales', 'gasto-turistico', 'gasto-turista-medio', 'pernoctaciones-turismo-rural', 'pernoctaciones-apartamentos', 'pernoctaciones-campings'] },
       { title: 'Hoteles', ids: ['pernoctaciones-hoteleras', 'viajeros-hoteles', 'ocupacion-hotelera', 'precio-habitacion-hotel'] },
       { title: 'Los viajes de los que viven en España', ids: ['viajes-residentes', 'personas-viajeras'] },
       { title: 'El campo: agricultura y ganadería', ids: ['renta-agraria', 'precio-tierra', 'cabezas-porcino', 'cabezas-bovino', 'cabezas-ovino', 'cabezas-caprino'] },
@@ -117,6 +121,7 @@ export const SECTION_PAGES: Record<string, SectionPage> = {
     ],
     groups: [
       { title: 'La inflación', ids: ['ipc-general', 'ipc-subyacente', 'ipc-energia', 'ipc-servicios', 'precios-industriales'] },
+      { title: 'Inflación armonizada y precios del comercio exterior', ids: ['ipca-general', 'precios-exportacion', 'precios-importacion'] },
       { title: 'Del campo a la mesa', ids: ['aceite-oliva-origen'] },
       { title: 'Carburantes', ids: ['gasolina-95-estaciones', 'gasoleo-a-estaciones'] },
       // El Boletín petrolero de la UE va por detrás de las gasolineras (Ministerio): solo para comparar con Europa.
@@ -136,7 +141,7 @@ export const SECTION_PAGES: Record<string, SectionPage> = {
       { a: 'deficit-pib' },
     ],
     groups: [
-      { title: 'Deuda y déficit', ids: ['deuda-pib', 'deuda-publica-euros', 'deuda-publica-por-habitante', 'deficit-pib', 'deficit-comunidades-pib', 'deuda-publica-exterior'] },
+      { title: 'Deuda y déficit', ids: ['deuda-pib', 'deuda-publica-euros', 'deuda-publica-por-habitante', 'deficit-pib', 'deficit-comunidades-pib', 'deuda-publica-exterior', 'intereses-deuda-pib'] },
       { title: 'Lo que cuesta la deuda del Estado y quién la tiene', ids: ['deuda-estado-tipo-medio', 'deuda-estado-coste-emisiones', 'deuda-estado-vida-media', 'deuda-estado-no-residentes', 'deuda-estado-banco-espana'] },
       { title: 'Ingresos', ids: ['ingresos-publicos-pib', 'presion-fiscal', 'esfuerzo-fiscal', 'recaudacion-total'] },
       { title: 'De dónde sale la presión fiscal', ids: ['presion-fiscal-cotizaciones', 'cotizaciones-empresas-pib', 'cotizaciones-trabajadores-pib', 'impuestos-renta-personas-pib', 'iva-pib', 'impuesto-sociedades-pib'] },
@@ -196,6 +201,9 @@ export const SECTION_PAGES: Record<string, SectionPage> = {
       { title: 'Asilo', ids: ['solicitudes-asilo', 'solicitudes-asilo-100mil', 'asilo-reconocimiento-pct'] },
       { title: 'Hogares', ids: ['hogares', 'tamano-hogar', 'hogares-unipersonales-pct'] },
       { title: 'Nacer y morir', ids: ['nacimientos', 'defunciones', 'natalidad', 'fecundidad', 'edad-media-maternidad', 'ive-tasa', 'esperanza-vida'] },
+      { title: 'Vida y muerte por habitante', ids: ['tasa-mortalidad', 'mortalidad-infantil', 'saldo-vegetativo', 'esperanza-vida-65'] },
+      { title: 'Edad de la población', ids: ['tasa-dependencia', 'edad-media', 'indice-envejecimiento', 'mayores-65-pct', 'menores-16-pct'] },
+      { title: 'Nacionalidad', ids: ['nacidos-madre-extranjera-pct', 'nacionalidades-concedidas', 'emigrantes-espanoles'] },
       { title: 'De qué se muere', ids: ['muertes-cancer', 'muertes-circulatorio', 'muertes-respiratorio', 'muertes-suicidio'] },
       { title: 'Exceso de mortalidad, calor y frío', ids: ['exceso-mortalidad', 'muertes-calor', 'muertes-frio'] },
       { title: 'Bodas y divorcios', ids: ['nupcialidad', 'edad-primer-matrimonio', 'divorcios-tasa'] },
@@ -223,7 +231,7 @@ export const SECTION_PAGES: Record<string, SectionPage> = {
     headline: (c) => ['Para operarse en la sanidad pública se esperan ', `${n(c.v, 0)} días`, ' de media'],
     charts: [{ a: 'abandono-escolar' }, { a: 'justicia-asuntos-pendientes' }, { a: 'criminalidad-tasa' }, { a: 'muertes-trafico' }],
     groups: [
-      { title: 'Sanidad', ids: ['gasto-sanidad-pib', 'espera-quirurgica-dias', 'espera-quirurgica-pacientes', 'espera-consultas-dias', 'espera-consultas-tasa', 'necesidades-medicas-no-atendidas', 'necesidades-medicas-lista-espera', 'medicos', 'medicos-colegiados-100mil', 'medicos-colegiados', 'enfermeras', 'enfermeras-colegiadas-100mil', 'enfermeras-colegiadas', 'plazas-mir', 'plazas-eir', 'camas-hospital', 'salud-percibida-buena'] },
+      { title: 'Sanidad', ids: ['gasto-sanidad-pib', 'espera-quirurgica-dias', 'espera-quirurgica-pacientes', 'espera-consultas-dias', 'espera-consultas-tasa', 'necesidades-medicas-no-atendidas', 'necesidades-medicas-lista-espera', 'medicos', 'medicos-colegiados-100mil', 'medicos-colegiados', 'enfermeras', 'enfermeras-colegiadas-100mil', 'enfermeras-colegiadas', 'plazas-mir', 'plazas-eir', 'camas-hospital', 'salud-percibida-buena', 'anos-vida-saludable', 'mortalidad-evitable', 'mortalidad-tratable'] },
       { title: 'Salud y hábitos', ids: ['obesidad-adultos', 'fumadores-diarios', 'sedentarismo-ocio', 'depresion'] },
       { title: 'Alcohol, tabaco y drogas', ids: ['estudiantes-alcohol', 'estudiantes-borracheras', 'estudiantes-tabaco', 'estudiantes-cannabis', 'cannabis-adultos', 'cocaina-adultos', 'hipnosedantes-adultos'] },
       { title: 'Gripe, COVID-19 y virus respiratorios, cada semana', ids: ['ira-atencion-primaria', 'gripe-atencion-primaria', 'covid-atencion-primaria', 'irag-hospital'] },
@@ -273,7 +281,7 @@ export const SECTION_PAGES: Record<string, SectionPage> = {
       { title: 'Viajeros del transporte público', ids: ['viajeros-transporte-urbano', 'viajeros-metro', 'viajeros-autobus-urbano', 'viajeros-cercanias', 'viajeros-alta-velocidad'] },
       { title: 'Aeropuertos y puertos', ids: ['pasajeros-aeropuertos', 'pasajeros-puertos', 'cruceristas', 'mercancias-puertos'] },
       { title: 'Internet: fibra, 1 Gbps y 5G', ids: ['cobertura-fibra', 'cobertura-1gbps', 'cobertura-5g'] },
-      { title: 'Internet y móvil contratados', ids: ['usuarios-internet', 'internet-fijo-100hab', 'fibra-lineas-pct', 'moviles-100hab', 'portabilidades-movil', 'antenas-5g'] },
+      { title: 'Internet y móvil contratados', ids: ['usuarios-internet', 'compras-internet-pct', 'internet-fijo-100hab', 'fibra-lineas-pct', 'moviles-100hab', 'portabilidades-movil', 'antenas-5g'] },
       { title: 'Presupuesto y ejecución', ids: ['inversion-transportes-presupuesto', 'inversion-transportes-ejecutada', 'inversion-transportes-ejecutada-real', 'inversion-transportes-ejecucion', 'inversion-estado-ejecucion'] },
     ],
     tool: { href: '#ejecucion', label: 'Ver lo presupuestado y lo ejecutado, año a año' },
@@ -285,7 +293,7 @@ export const SECTION_PAGES: Record<string, SectionPage> = {
     groups: [
       { title: 'Energía y clima', ids: ['renovables', 'dependencia-energetica', 'emisiones-gei', 'emisiones-gei-trimestre'] },
       { title: 'Calidad del aire', ids: ['particulas-pm25', 'particulas-pm10'] },
-      { title: 'Electricidad', ids: ['demanda-electrica', 'demanda-electrica-hab', 'generacion-electrica-ree', 'generacion-renovable-ree', 'precio-electricidad', 'precio-luz-pvpc', 'electricidad-fosiles'] },
+      { title: 'Electricidad', ids: ['demanda-electrica', 'demanda-electrica-hab', 'generacion-electrica-ree', 'generacion-renovable-ree', 'precio-electricidad', 'precio-luz-pvpc', 'electricidad-fosiles', 'emisiones-co2-electricidad', 'factor-emision-electricidad'] },
       { title: 'Lo que pagan los hogares por la energía', ids: ['precio-luz-hogares', 'precio-gas-hogares'] },
       // Eurostat llega un mes después que Red Eléctrica: sus cifras de España quedan para comparar con la UE.
       { title: 'Electricidad: para comparar con la UE', ids: ['electricidad-generada', 'electricidad-renovables'] },

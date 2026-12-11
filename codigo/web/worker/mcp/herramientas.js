@@ -1141,10 +1141,24 @@ async function consultarTerritorio(ctx, args) {
     const ficha = l.nivel === 'muni' ? await fichaMunicipio(ctx, ix, l, seccion, args.detalle) : await fichaTerritorio(ctx, ix, l, seccion, args.detalle);
     // La ficha entera de una comunidad roza lo que cabe en una respuesta (MAX_TEXTO). Antes de que un indicador más la haga
     // fallar, se queda sin el dato de hace un año de cada fila, que sigue saliendo con `seccion` o con `indicador`.
+    // Si aun así no cabe (más de 300 datos en una comunidad), se quita lo que se repite en `texto` (unidad y periodo), el
+    // código de la serie, el nombre largo de la fuente (queda el organismo) y, en último caso, la cifra sin redondear; todo
+    // sigue saliendo completo con `seccion` o con `indicador`.
     let recortada = null;
     if (args.detalle === 'todo' && !seccion && JSON.stringify(ficha.datos).length > FICHA_ENTERA_MAX) {
-      ficha.datos = ficha.datos.map(({ hace_un_anio: _h, ...fila }) => fila);
-      recortada = 'Para que la ficha entera quepa en una respuesta, las filas van sin `hace_un_anio`. Pide una `seccion` para verlo.';
+      const pasos = [
+        ['`hace_un_anio`', ({ hace_un_anio: _h, ...f }) => f],
+        ['el código de la serie y la unidad y el periodo sueltos (siguen en `texto`)', ({ codigo_serie: _c, periodo_codigo: _p, periodo: _q, unidad: _u, ...f }) => f],
+        ['el nombre completo de la fuente (queda el organismo)', (f) => (f.fuente ? { ...f, fuente: String(f.fuente).split(/[,(]/)[0].trim() } : f)],
+        ['la cifra sin redondear (`valor`)', ({ valor: _v, ...f }) => f],
+      ];
+      const quitados = [];
+      for (const [que, quitar] of pasos) {
+        if (JSON.stringify(ficha.datos).length <= FICHA_ENTERA_MAX) break;
+        ficha.datos = ficha.datos.map(quitar);
+        quitados.push(que);
+      }
+      recortada = `Para que la ficha entera quepa en una respuesta, las filas van sin ${quitados.join('; ')}. Pide una \`seccion\` para verlo todo.`;
     }
     const anunciado = !seccion || seccion === 'vivienda' ? await alquilerAnunciado(ctx, l.nivel, l.codigo, l.nombre, l.href) : null;
     // Una comunidad, frente a las regiones de la UE (Eurostat, NUTS 2).
@@ -1925,7 +1939,7 @@ export const INDICADORES = [
       tipo: z.enum(['municipio', 'provincia', 'comunidad', 'isla']).optional().describe('Para elegir cuando el nombre vale para varios (Málaga es municipio y provincia; Madrid, municipio y comunidad). Sin él se elige el más pequeño que tenga el dato.'),
       indicador: texto().optional().describe(`${INDICADOR} Opcional: sin él se devuelve la ficha del lugar.`),
       seccion: texto(60).optional().describe('En la ficha, solo los datos de una sección (empleo, vivienda, demografia...), todos y con la cifra exacta, la fuente completa y el código de cada serie (`codigo_serie`). Las secciones de cada lugar, en `mas_datos.por_seccion`.'),
-      detalle: z.enum(['principales', 'todo']).optional().describe('En la ficha: `principales` (por defecto), los datos principales de cada sección; `todo`, la ficha entera (hasta 280 datos en una comunidad: mejor una `seccion`).'),
+      detalle: z.enum(['principales', 'todo']).optional().describe('En la ficha: `principales` (por defecto), los datos principales de cada sección; `todo`, la ficha entera (más de 300 datos en una comunidad, con las filas abreviadas: mejor una `seccion`).'),
       desde: fecha.describe('Con `indicador`: primer periodo de la serie (2015, 2015-T1, 2015-01). `cambio_en_el_intervalo` dice cuánto ha cambiado desde el mismo periodo de ese año, con las dos cifras.'),
       hasta: fecha.describe('Con indicador: último periodo de la serie. Con un intervalo, cita dato_del_intervalo y como_citar. ultimo_dato conserva el último de toda la edición.'),
       max_puntos: z.coerce.number().int().min(1).max(500).optional().describe('Con `indicador`: cuántos puntos de la serie como mucho (40 por defecto).'),

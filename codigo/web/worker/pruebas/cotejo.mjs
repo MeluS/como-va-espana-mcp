@@ -351,8 +351,13 @@ try {
     assert.equal((await plazo('La inflación subyacente fue del 19,9 %', { dato: 'inflación subyacente' })).veredicto, 'no_coincide');
     // Una serie de niveles (el paro registrado) sí da el cambio sobre el mes anterior.
     assert.equal((await plazo('El paro bajó un 19,9 % en un mes', { dato: 'paro registrado', tipo: 'variacion', sentido: 'baja', desde: 'mes anterior' })).veredicto, 'no_coincide');
+    // Los parados «según la EPA» van con la serie de la EPA (parados-epa, en miles), no con el paro registrado; una cifra
+    // redondeada a millones coincide, pero con el aviso de que el redondeo es grueso.
     const epa = await una({ dato: 'parados', valor: 3, unidad: 'millones', fuente_citada: 'EPA' });
-    assert.equal(epa.veredicto, 'no_comparable');
+    assert.equal(epa.dato.id, 'parados-epa');
+    assert.equal(epa.veredicto, 'coincide');
+    assert.match(epa.explicacion, /redondea mucho/);
+    assert.equal((await una({ dato: 'parados', valor: 4, unidad: 'millones', fuente_citada: 'EPA' })).veredicto, 'no_coincide');
     // Una cifra a años luz de la serie mide otra cosa.
     assert.equal((await una({ dato: 'turistas-internacionales', valor: 97, unidad: 'millones' })).veredicto, 'no_comparable');
     // Un año frente a una serie mensual: puede ser el total.
