@@ -201,7 +201,10 @@ function seriesDe(ix, c) {
   const fuente = c.fuente_citada ? mismaFuente(principal, c.fuente_citada) : null;
   // Es seguro que es esa: la nombran por su nombre; o es la primera que la web entiende por esa frase y la frase es parte de su
   // nombre («paro» y «Tasa de paro», pero no «turistas» y «Visitantes internacionales»); o es la única de la fuente que cita.
-  const cierta = fuente !== false && validas.length > 0 && (principal === exacta || (r.alias > 0 && principal === claras[0] && r.nombrados.has(principal)) || (fuente === true && conFuente.filter((x) => casa(c, x)).length === 1));
+  // De la misma fuente no cuentan las series con un apellido que el texto no dice («Parados de larga duración» frente a «parados»).
+  const dichas = new Set([...raices(c.dato), ...raices(c.cita ?? '')]);
+  const deLaFuente = conFuente.filter((x) => casa(c, x) && (x === principal || raices(x.n).every((w) => dichas.has(w))));
+  const cierta = fuente !== false && validas.length > 0 && (principal === exacta || (r.alias > 0 && principal === claras[0] && r.nombrados.has(principal)) || (fuente === true && deLaFuente.length === 1));
   return { principal, cierta, otraFuente: fuente === false, hermanas: validas.filter((x) => x !== principal).slice(0, 30), alias: claras.slice(0, r.alias), parecidas: [] };
 }
 

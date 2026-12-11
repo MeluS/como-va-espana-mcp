@@ -293,6 +293,7 @@ await caso('comparar_territorios', { indicador: 'medicos-colegiados', nivel: 'pr
 await caso('consultar_indicador', { indicador: 'viviendas-terminadas' }, 'ok', (o) => assert.ok(o.totales_anuales?.anos_completos?.some((a) => a.ano === '2025' && a.total === 88254) && /^\d{4}-\d{2}$/.test(o.ultimo_dato?.periodo), JSON.stringify(o.totales_anuales ?? o).slice(0, 300)));
 // Coches enchufables de la DGT (microdatos): las 52 provincias, con Madrid entre ellas, y España en % de los turismos.
 await caso('comparar_territorios', { indicador: 'turismos-enchufables-pct', nivel: 'provincias', limite: 60 }, 'ok', (o) => assert.ok(o.clasificacion.length === 52 && /^\d{4}-\d{2}$/.test(o.periodo) && o.clasificacion.some((c) => /Madrid/.test(c.nombre)), JSON.stringify(o).slice(0, 300)));
+await caso('comparar_territorios', { indicador: 'fallecidos-trafico', nivel: 'provincias', limite: 60 }, 'ok', (o) => assert.ok(o.clasificacion.length === 52 && /^\d{4}$/.test(o.periodo), JSON.stringify(o).slice(0, 300)));
 // Coches matriculados cada mes (DGT), con el total de cada año.
 await caso('consultar_indicador', { indicador: 'turismos-matriculados-mes' }, 'ok', (o) => assert.ok(o.ultimo_dato?.valor > 30000 && /^\d{4}-\d{2}$/.test(o.ultimo_dato.periodo) && o.totales_anuales?.anos_completos?.some((a) => a.ano === '2025' && a.total > 900000), JSON.stringify(o.ultimo_dato ?? o).slice(0, 300)));
 await caso('consultar_indicador', { indicador: 'turismos-electricos-pct' }, 'ok', (o) => assert.ok(o.ultimo_dato?.valor > 0 && o.ultimo_dato.valor < 100 && /^\d{4}-\d{2}$/.test(o.ultimo_dato.periodo), JSON.stringify(o.ultimo_dato)));
@@ -316,6 +317,7 @@ await caso('buscar_indicadores', { consulta: 'turismo rural' }, 'ok', (o) => ass
 await caso('buscar_indicadores', { consulta: 'jóvenes que viven con sus padres' }, 'ok', (o) => assert.equal(o.indicadores[0].id, 'jovenes-con-sus-padres', JSON.stringify(o).slice(0, 300)));
 await caso('buscar_indicadores', { consulta: 'cuánta gente está en la cárcel' }, 'ok', (o) => assert.match(o.indicadores[0].id, /^presos/, JSON.stringify(o).slice(0, 300)));
 await caso('buscar_indicadores', { consulta: 'cuántos inmigrantes llegaron el año pasado' }, 'ok', (o) => assert.equal(o.indicadores[0].id, 'inmigraciones-exterior', JSON.stringify(o).slice(0, 300)));
+await caso('buscar_indicadores', { consulta: 'cuántos parados de larga duración hay' }, 'ok', (o) => assert.equal(o.indicadores[0].id, 'parados-larga-duracion', JSON.stringify(o).slice(0, 300)));
 await caso('buscar_indicadores', { consulta: 'cuántos muertos hubo en las carreteras' }, 'ok', (o) => assert.equal(o.indicadores[0].id, 'fallecidos-trafico', JSON.stringify(o).slice(0, 300)));
 await caso('buscar_indicadores', { consulta: 'turistas' }, 'ok', (o) => assert.equal(o.indicadores[0].id, 'turistas-extranjeros', JSON.stringify(o).slice(0, 300)));
 await caso('buscar_indicadores', { consulta: 'vacantes' }, 'ok', (o) => assert.equal(o.indicadores[0].id, 'vacantes', JSON.stringify(o).slice(0, 300)));

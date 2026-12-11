@@ -36,7 +36,7 @@ export const SECTION_PAGES: Record<string, SectionPage> = {
     headline: (c) => ['El paro está en el ', `${n(c.v, 2)} %`, points(c, 2)],
     charts: [{ a: 'afiliados-ss' }, { a: 'contratos-indefinidos-pct' }, { a: 'salario-medio' }],
     groups: [
-      { title: 'Paro', ids: ['tasa-paro', 'tasa-paro-juvenil', 'paro-registrado', 'paro-larga-duracion', 'hogares-todos-parados', 'tasa-paro-municipios'] },
+      { title: 'Paro', ids: ['tasa-paro', 'tasa-paro-juvenil', 'paro-registrado', 'paro-larga-duracion', 'parados-larga-duracion', 'hogares-todos-parados', 'tasa-paro-municipios'] },
       { title: 'El paro según los estudios', ids: ['paro-estudios-basicos', 'paro-estudios-superiores'] },
       { title: 'El paro según la nacionalidad', ids: ['tasa-paro-espanoles', 'tasa-paro-extranjeros'] },
       { title: 'Activos, parados e inactivos', ids: ['tasa-actividad', 'activos', 'parados-epa', 'inactivos'] },
