@@ -34,6 +34,7 @@ const DATOS = {
   'lgtbi/evidencia/cis-3568-2026.csv': ['fuentes_lgtbi', {id:'cis-3568'}, 'fuentes.0.evidencia_encuesta.hash_csv'],
   'lgtbi/evidencia/fra-d1_1-espana-2023.csv': ['fuentes_lgtbi', {id:'fra-iii-2023'}, 'fuentes.0.agregado_verificado.hash_csv'],
   'catalog.json': ['buscar_indicadores', { consulta: 'paro' }, 'indicadores'],
+  'podcast/episodios.json': ['sobre_los_datos', {}, 'podcast.feed'], // episodios del podcast semanal (ingest/podcast)
   'adelantos/*.json': { fuera: 'la descarga nocturna completa con ellos la serie del indicador; llegan al MCP dentro de cada indicador' },
   'historico/*.json': { fuera: 'la descarga nocturna los une a la serie (paro desde 1976); llegan dentro de consultar_indicador' },
   'estado/reintentos.json': { fuera: 'lista interna del revisor de datos (reintentos.py); lo que se está reintentando lo da sobre_los_datos en control_de_calidad.se_esta_reintentando' },
@@ -236,6 +237,7 @@ const PAGINAS = {
   'gl': ['consultar_indicador', { indicador: 'tasa-paro' }, 'otras_lenguas.gl.enlace'],
   'eu': ['consultar_indicador', { indicador: 'tasa-paro' }, 'otras_lenguas.eu.enlace'],
   'boletin': { fuera: 'alta en el boletín por correo: lo que cuenta son los mismos datos' },
+  'podcast': ['sobre_los_datos', {}, 'podcast.feed'], // el boletín leído; el episodio y su transcripción, en `podcast`
   'mcp': { fuera: 'el propio servidor MCP y su página' },
   'mcp-datos': { fuera: 'los ficheros que lee el servidor MCP' },
   'panel-salud.json': { fuera: 'estado interno de la publicación' },

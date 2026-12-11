@@ -1571,6 +1571,8 @@ async function sobre(ctx, args) {
       actividades: ACTIVIDADES_DOCENTES.map((a) => ({ actividad: a.id, titulo: a.titulo, curso: a.nivel, materia: a.materia, minutos: a.minutos, enlace: `${SITE}/docentes/${a.id}/` })),
       enlace: `${SITE}/docentes/`,
     },
+    // Podcast semanal (11-12-2026): el boletín de los lunes leído con voz sintética; las cifras son las del boletín.
+    podcast: await podcastResumen(ctx),
     en_ingles: { que_es: 'How is Spain doing?: portada, 50 indicadores y la explicación del servidor MCP en inglés. El nombre en inglés y la página de cada indicador van en `en_ingles` de `consultar_indicador`.', enlace: `${SITE}/en/`, servidor_mcp: `${SITE}/en/mcp/` },
     // Catalán, gallego y euskera (idea A4, 11-12-2026): portada y los mismos 50 indicadores que en inglés.
     otras_lenguas: { que_es: 'Com va Espanya? (catalán), Como vai España? (gallego) y Nola dabil Espainia? (euskera): portada y los 50 indicadores de la versión en inglés, con la cifra, el periodo, la UE, las comunidades y la fuente. El nombre y la página de cada indicador en cada lengua van en `otras_lenguas` de `consultar_indicador`.', ca: `${SITE}/ca/`, gl: `${SITE}/gl/`, eu: `${SITE}/eu/` },
@@ -1580,6 +1582,16 @@ async function sobre(ctx, args) {
     como_seguir: '`ver: "fuentes"` lista los organismos; `ver: "erratas"`, las correcciones de la web; `ver: "revisiones"`, los datos que ha cambiado la fuente.',
     enlace: `${SITE}/metodologia/`,
   };
+}
+
+async function podcastResumen(ctx) {
+  const P = await cargar(ctx, '/mcp-datos/podcast.json').catch(() => null);
+  if (!P) return null;
+  return sinVacios({
+    que_es: P.que_es, feed: P.feed, enlace: `${SITE}/podcast/`, plataformas: P.plataformas?.length ? P.plataformas : null,
+    ultimo_episodio: P.episodios?.[0] ?? 'El primer episodio sale el lunes 14 de diciembre de 2026, con el boletín.',
+    anteriores: P.episodios?.length > 1 ? P.episodios.slice(1).map((e) => ({ numero: e.numero, fecha: e.fecha, datos_de: e.datos_de, titulo: e.titulo, transcripcion: e.transcripcion })) : null,
+  });
 }
 
 // --- Informes de los organismos -------------------------------------------------------------------------------------

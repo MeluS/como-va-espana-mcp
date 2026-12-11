@@ -11,6 +11,7 @@ import { contextoDe } from './contexto-historico';
 import { datoPublicado, loadCalendario, loadRecogidas } from './calendario';
 import { loadHistorial } from './historial';
 import { TEMPLATES, headlineParts, type PortadaHeadline } from './titular';
+import { loadEpisodios, minutos } from './podcast';
 // Las piezas del correo las comparten el boletín, los avisos y las confirmaciones.
 import { MAIL, F, SERIF, chip, recordTag, tone as tonePiece, kicker, h2Fila, cifraGrande, boton, esqueleto, reenvio, reenvioTexto } from '../../worker/plantilla-correo.js';
 
@@ -62,6 +63,8 @@ export type Issue = {
   luz: IssueLuz | null;
   /** Semana sin nada que contar: no se envía. */
   empty: boolean;
+  /** El episodio del podcast grabado con este número, si ya está publicado. */
+  podcast: { href: string; duracion: string } | null;
 };
 export type IssueLuz = { value: string; what: string; period: string; change: string | null; tone: Tone; note: string; href: string; source: { name: string; url: string } };
 
@@ -326,8 +329,14 @@ export function buildIssue(): Issue {
     agenda,
     agendaMore: proximas.length - agenda.length,
     luz: issueLuz(generated, byId),
+    podcast: podcastDe(generated),
     empty: !hasWeek && rows.length === 0 && newLaws.length === 0,
   };
+}
+
+function podcastDe(generated: string): Issue['podcast'] {
+  const ep = loadEpisodios().find((e) => e.boletin === generated);
+  return ep ? { href: `/podcast/${ep.fecha}/`, duracion: minutos(ep.duracion) } : null;
 }
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -421,7 +430,10 @@ ${kicker('Calendario')}
 </td></tr></table></td></tr>`);
   }
   const pie = (href: string, t: string, fuerte = false) => `<a class="${fuerte ? 'd-ink' : 'd-mut'}" href="${href}" style="color:${fuerte ? MAIL.ink : MAIL.muted}${fuerte ? ';font-weight:bold' : ''}">${t}</a>`;
+  // El episodio del podcast de este número, en una línea: los correos no reproducen audio.
+  const audio = n.podcast ? `<tr><td class="d-rule" style="padding:14px 0;border-bottom:1px solid ${MAIL.rule};${F};font-size:14px;line-height:1.5;color:${MAIL.ink}"><a class="d-ink" href="${abs(n.podcast.href)}" style="color:${MAIL.ink};font-weight:bold">&#9654;&nbsp;Escúchalo en ${esc(n.podcast.duracion)} minutos</a> <span class="d-mut" style="color:${MAIL.muted}">· voces sintéticas, mismas cifras</span></td></tr>` : '';
   const filas = `${TUYO}
+${audio}
 ${lead ? '' : `<tr><td class="d-ink" style="${SERIF};font-size:28px;line-height:1.2;font-weight:600;color:${MAIL.ink};padding-top:24px">Datos oficiales, con su fuente y periodo</td></tr>`}
 ${parts.join('\n')}
 <tr><td style="padding:28px 0 0">${boton(`${SITE}/`, 'Ver todos los datos en la web')}</td></tr>
@@ -435,6 +447,7 @@ ${parts.join('\n')}
 /** El mismo correo en texto sin formato, para quien lo lee así. */
 export function issueText(n: Issue): string {
   const out: string[] = ['¿CÓMO VA ESPAÑA? · La semana en datos', n.range, '', TUYO_TEXTO];
+  if (n.podcast) out.push(`Escúchalo en ${n.podcast.duracion} minutos (voces sintéticas, mismas cifras): ${abs(n.podcast.href)}`, '');
   const punto = (p: IssuePoint) => [`- ${p.text}`, ...(p.change ? [`  ${p.change}`] : []), ...(p.record ? [`  ${p.record}`] : []), `  Fuente: ${p.source.name} · ${p.source.url}`, `  ${abs(p.href)}`];
   const [lead, ...others] = n.points;
   if (lead) out.push('LA CIFRA DE LA SEMANA', '', ...punto(lead), '');
