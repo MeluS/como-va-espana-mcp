@@ -99,7 +99,7 @@ export const SECTION_PAGES: Record<string, SectionPage> = {
       { title: 'Confianza', ids: ['confianza-consumidor', 'sentimiento-economico'] },
       { title: 'Quiebras y deudas sin pagar', ids: ['quiebras-empresas', 'concursos-acreedores', 'concursos-empresas', 'concursos-personas', 'monitorios'] },
       { title: 'Hogares y consumo', ids: ['ahorro-hogares', 'deuda-hogares', 'comercio-minorista', 'cifra-negocios-servicios'] },
-      { title: 'Coches y vehículos', ids: ['matriculaciones-turismos', 'matriculaciones-electrificados', 'turismos-por-mil-habitantes', 'parque-etiqueta-cero-pct', 'turismos-15-anos-pct'] },
+      { title: 'Coches y vehículos', ids: ['matriculaciones-turismos', 'turismos-matriculados-mes', 'matriculaciones-electrificados', 'turismos-por-mil-habitantes', 'parque-etiqueta-cero-pct', 'turismos-15-anos-pct'] },
       { title: 'Turismo', ids: ['turistas-internacionales', 'gasto-turistico', 'gasto-turista-medio'] },
       { title: 'Hoteles', ids: ['pernoctaciones-hoteleras', 'viajeros-hoteles', 'ocupacion-hotelera', 'precio-habitacion-hotel'] },
       { title: 'Los viajes de los que viven en España', ids: ['viajes-residentes', 'personas-viajeras'] },
