@@ -142,7 +142,7 @@ export const FRASES = [
   ['2026-12-06', '4,5 puntos más que un año antes', { dato: 'agua embalsada', ...V('sube', 4.5, 'puntos', 'un año antes') }, 'cierta'],
   ['2026-12-02', 'En octubre de 2026 entraron en España 13,8 millones de visitantes internacionales', { dato: 'visitantes internacionales', valor: 13.8, unidad: 'millones', periodo: 'octubre de 2026' }, 'cierta'],
   ['2026-12-02', 'Son un 3,6 % más que en octubre de 2025', { dato: 'visitantes internacionales', periodo: '2026-10', ...V('sube', 3.6, '%', 'octubre de 2025') }, 'cierta'],
-  ['2026-12-02', 'El máximo de la serie se alcanzó en agosto de 2026, con 18,5 millones de personas', { dato: 'turistas', valor: 18.5, unidad: 'millones de personas', periodo: 'agosto de 2026' }, 'cierta'],
+  ['2026-12-02', 'El máximo de la serie se alcanzó en agosto de 2026, con 18,5 millones de personas', { dato: 'visitantes internacionales', valor: 18.5, unidad: 'millones de personas', periodo: 'agosto de 2026' }, 'cierta'],
   ['2026-12-08', 'En noviembre de 2026 había 3,5 millones de personas afiliadas al régimen de autónomos (RETA) el último día del mes', { dato: 'autónomos', valor: 3.5, unidad: 'millones de personas', periodo: '2026-11' }, 'cierta'],
   ['2026-12-04', 'España tenía 3,3 millones de empresas activas, incluidos los autónomos, a 1 de enero de 2025', { dato: 'empresas activas', valor: 3.3, unidad: 'millones de empresas', periodo: '1 de enero de 2025' }, 'cierta'],
 

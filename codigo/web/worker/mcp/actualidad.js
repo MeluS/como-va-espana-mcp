@@ -875,7 +875,7 @@ async function aFondo(ctx, args) {
     const porPct = grandes.slice().sort((a, b) => b.porcentaje - a.porcentaje);
     const cuencas = [...new Set(E.embalses.map((e) => e.cuenca))].map((c) => ({ cuenca: c, ...suma(E.embalses.filter((e) => e.cuenca === c)) })).sort((a, b) => b.capacidad_hm3 - a.capacidad_hm3);
     return {
-      espana: suma(E.embalses),
+      espana: { fecha: E.fecha, ...suma(E.embalses) },
       sequia_y_escasez: sequiaDe(await cargar(ctx, '/mcp-datos/sequia.json')),
       mas_llenos: porPct.slice(0, tope).map(fila),
       mas_vacios: porPct.slice(-tope).reverse().map(fila),
