@@ -39,7 +39,7 @@ Está publicado en el [registro oficial de MCP](https://registry.modelcontextpro
 
 ## Qué es
 
-[¿Cómo va España?](https://comovaespana.es) reúne en una sola web los datos oficiales del país, sin opinión: <!-- inicio:n_es -->más de 560<!-- fin:n_es --> indicadores con su serie histórica, el dato de cada municipio, provincia y comunidad, la comparación con la Unión Europea, el balance de cada presidente, el Gobierno, el Congreso, las elecciones, las encuestas, el CIS, las leyes del BOE y los Presupuestos.
+[¿Cómo va España?](https://comovaespana.es) reúne en una sola web los datos oficiales del país, sin opinión: <!-- inicio:n_es -->más de 580<!-- fin:n_es --> indicadores con su serie histórica, el dato de cada municipio, provincia y comunidad, la comparación con la Unión Europea, el balance de cada presidente, el Gobierno, el Congreso, las elecciones, las encuestas, el CIS, las leyes del BOE y los Presupuestos.
 
 El servidor MCP da todo eso a tu asistente. En lugar de contestar de memoria, consulta el dato de hoy y te dice de dónde sale.
 
@@ -65,7 +65,7 @@ El servidor MCP da todo eso a tu asistente. En lugar de contestar de memoria, co
 La lista se rehace sola cada día a partir del propio servidor, así que siempre coincide con lo que da.
 
 <!-- inicio:datos -->
-**565 indicadores** en 14 secciones. Pulsa en una sección para ver sus indicadores, su fuente oficial, cada cuánto se publican, desde cuándo hay serie y a qué niveles se dan. Cada nombre enlaza a su ficha en la web, con el último dato y su periodo.
+**582 indicadores** en 14 secciones. Pulsa en una sección para ver sus indicadores, su fuente oficial, cada cuánto se publican, desde cuándo hay serie y a qué niveles se dan. Cada nombre enlaza a su ficha en la web, con el último dato y su periodo.
 
 <details><summary><b>Empleo</b> (57)</summary>
 
@@ -144,7 +144,7 @@ La lista se rehace sola cada día a partir del propio servidor, así que siempre
 | [Saldo comercial de bienes](https://comovaespana.es/indicador/saldo-comercial-bienes/) | Agencia Tributaria (Departamento de Aduanas), estadísticas de comercio exterior | mensual | 2011-01 | comunidad, provincia |
 | [Tasa de cobertura del comercio exterior](https://comovaespana.es/indicador/cobertura-comercial/) | Agencia Tributaria (Departamento de Aduanas), estadísticas de comercio exterior | mensual | 2011-01 | comunidad, provincia |
 | [Saldo con el exterior (cuenta corriente)](https://comovaespana.es/indicador/saldo-exterior/) | Eurostat; el último año, Banco de España (balanza de pagos) y PIB del INE | anual | 1995 | España |
-| [PIB en euros](https://comovaespana.es/indicador/pib-euros/) | INE, Contabilidad Nacional Trimestral | trimestral | 1995-Q4 | España |
+| [PIB en euros (últimos cuatro trimestres)](https://comovaespana.es/indicador/pib-euros/) | INE, Contabilidad Nacional Trimestral | trimestral | 1995-Q4 | España |
 | [Consumo de los hogares, variación anual](https://comovaespana.es/indicador/pib-consumo-hogares/) | INE, Contabilidad Nacional Trimestral | trimestral | 1996-Q1 | media UE, países UE |
 | [Consumo público, variación anual](https://comovaespana.es/indicador/pib-consumo-publico/) | INE, Contabilidad Nacional Trimestral | trimestral | 1996-Q1 | media UE, países UE |
 | [Inversión, variación anual](https://comovaespana.es/indicador/pib-inversion/) | INE, Contabilidad Nacional Trimestral | trimestral | 1996-Q1 | media UE, países UE |
@@ -161,7 +161,7 @@ La lista se rehace sola cada día a partir del propio servidor, así que siempre
 
 </details>
 
-<details><summary><b>Empresas y hogares</b> (45)</summary>
+<details><summary><b>Empresas y hogares</b> (48)</summary>
 
 | Indicador | Fuente | Frecuencia | Desde | También por |
 |---|---|---|---|---|
@@ -175,8 +175,11 @@ La lista se rehace sola cada día a partir del propio servidor, así que siempre
 | [Cabras](https://comovaespana.es/indicador/cabezas-caprino/) | Ministerio de Agricultura, Pesca y Alimentación, Encuestas ganaderas | anual | 2010-11 | comunidad, provincia |
 | [Afiliación de autónomos al RETA el último día del mes](https://comovaespana.es/indicador/autonomos/) | Seguridad Social (el último mes, de su banco de datos; la serie larga, vía Banco de España) | mensual | 1982-01 | España |
 | [Rendimiento medio de los autónomos en el IRPF](https://comovaespana.es/indicador/rendimiento-medio-autonomos/) | Agencia Tributaria, Estadística de los rendimientos de actividades económicas en el IRPF (tributación de la actividad por modalidad de determinación del rendimiento y comunidad autónoma) | anual | 2007 | comunidad |
-| [Coches matriculados](https://comovaespana.es/indicador/matriculaciones-turismos/) | Dirección General de Tráfico (vía Banco de España) | mensual | 1960-12 | España |
+| [Coches matriculados (últimos 12 meses)](https://comovaespana.es/indicador/matriculaciones-turismos/) | Dirección General de Tráfico (vía Banco de España) | mensual | 1960-12 | España |
 | [Vehículos eléctricos e híbridos matriculados](https://comovaespana.es/indicador/matriculaciones-electrificados/) | Dirección General de Tráfico (vía Banco de España) | mensual | 2021-12 | España |
+| [Coches enchufables entre los matriculados](https://comovaespana.es/indicador/turismos-enchufables-pct/) | Dirección General de Tráfico, microdatos de matriculaciones de vehículos (cálculo propio) | mensual | 2020-12 | comunidad, provincia |
+| [Coches eléctricos entre los matriculados](https://comovaespana.es/indicador/turismos-electricos-pct/) | Dirección General de Tráfico, microdatos de matriculaciones de vehículos (cálculo propio) | mensual | 2020-12 | comunidad, provincia |
+| [Coches enchufables matriculados](https://comovaespana.es/indicador/turismos-enchufables-matriculados/) | Dirección General de Tráfico, microdatos de matriculaciones de vehículos (cálculo propio) | mensual | 2020-12 | comunidad, provincia |
 | [Turismos por cada 1.000 habitantes](https://comovaespana.es/indicador/turismos-por-mil-habitantes/) | Dirección General de Tráfico, datos municipales de información general (parque de vehículos a 31 de diciembre y población del padrón a 1 de enero) | anual | 2023 | comunidad, provincia, municipio |
 | [Vehículos con etiqueta Cero](https://comovaespana.es/indicador/parque-etiqueta-cero-pct/) | Dirección General de Tráfico, datos municipales de información general (parque de vehículos a 31 de diciembre y población del padrón a 1 de enero) | anual | 2023 | comunidad, provincia, municipio |
 | [Coches con 15 años o más](https://comovaespana.es/indicador/turismos-15-anos-pct/) | Dirección General de Tráfico, datos municipales de información general (parque de vehículos a 31 de diciembre y población del padrón a 1 de enero) | anual | 2023 | comunidad, provincia, municipio |
@@ -258,13 +261,14 @@ La lista se rehace sola cada día a partir del propio servidor, así que siempre
 
 </details>
 
-<details><summary><b>Vivienda</b> (44)</summary>
+<details><summary><b>Vivienda</b> (46)</summary>
 
 | Indicador | Fuente | Frecuencia | Desde | También por |
 |---|---|---|---|---|
 | [Precio de la vivienda](https://comovaespana.es/indicador/precio-vivienda/) | INE, Índice de Precios de Vivienda | trimestral | 2007-Q1 | comunidad, media UE, países UE |
 | [Precio del alquiler](https://comovaespana.es/indicador/precio-alquiler/) | INE, Índice de Precios de Vivienda en Alquiler | anual | 2012 | comunidad, provincia, municipio |
 | [Hipotecas sobre viviendas](https://comovaespana.es/indicador/hipotecas-vivienda/) | INE, Estadística de Hipotecas | mensual | 2003-01 | comunidad |
+| [Importe medio de las hipotecas sobre viviendas](https://comovaespana.es/indicador/importe-medio-hipoteca/) | INE, Estadística de Hipotecas | mensual | 2003-01 | España |
 | [Hipotecas a tipo fijo](https://comovaespana.es/indicador/hipotecas-tipo-fijo/) | INE, Estadística de Hipotecas | mensual | 2003-01 | España |
 | [Años de renta para comprar una vivienda](https://comovaespana.es/indicador/vivienda-anos-renta/) | Banco de España, indicadores de accesibilidad de la vivienda (cuadro 1.5 de la Síntesis de indicadores) | trimestral | 1987-Q1 | España |
 | [Parte de la renta que se iría en la hipoteca](https://comovaespana.es/indicador/hipoteca-esfuerzo/) | Banco de España, indicadores de accesibilidad de la vivienda (cuadro 1.5 de la Síntesis de indicadores) | trimestral | 1987-Q1 | España |
@@ -284,6 +288,7 @@ La lista se rehace sola cada día a partir del propio servidor, así que siempre
 | [Precio medio de compraventa de una vivienda](https://comovaespana.es/indicador/precio-compraventa-vivienda/) | INE, Indicadores Urbanos (con las escrituras de compraventa del Consejo General del Notariado) | anual | 2010 | municipio |
 | [Precio de compraventa de la vivienda por metro cuadrado](https://comovaespana.es/indicador/precio-compraventa-vivienda-m2/) | INE, Indicadores Urbanos (con las escrituras de compraventa del Consejo General del Notariado) | anual | 2010 | municipio |
 | [Viviendas nuevas visadas](https://comovaespana.es/indicador/visados-obra-nueva/) | Ministerio de Transportes, visados de dirección de obra (los últimos meses, de su Boletín Estadístico; la serie larga, vía Banco de España) | mensual | 1991-11 | comunidad, provincia |
+| [Viviendas terminadas](https://comovaespana.es/indicador/viviendas-terminadas/) | Ministerio de Transportes, certificados de fin de obra de los Colegios de Arquitectos Técnicos (Boletín Estadístico) | mensual | 1991-11 | España |
 | [Edad de emancipación](https://comovaespana.es/indicador/edad-emancipacion/) | Eurostat | anual | 2000 | media UE, países UE |
 | [Personas que viven en hogares con sobrecarga de gastos de vivienda](https://comovaespana.es/indicador/sobrecarga-vivienda/) | Eurostat | anual | 2004 | media UE, países UE |
 | [Parte de la renta que se va en el alquiler](https://comovaespana.es/indicador/alquiler-esfuerzo/) | INE, Encuesta de Condiciones de Vida (microdatos), cálculo propio | anual | 2013 | comunidad |
@@ -309,7 +314,7 @@ La lista se rehace sola cada día a partir del propio servidor, así que siempre
 
 </details>
 
-<details><summary><b>Cuentas públicas</b> (70)</summary>
+<details><summary><b>Cuentas públicas</b> (74)</summary>
 
 | Indicador | Fuente | Frecuencia | Desde | También por |
 |---|---|---|---|---|
@@ -326,6 +331,10 @@ La lista se rehace sola cada día a partir del propio servidor, así que siempre
 | [Lo que aporta España a la UE](https://comovaespana.es/indicador/ue-aportacion-espana/) | Comisión Europea, DG de Presupuestos (EU spending and revenue) | anual | 2000 | España |
 | [Fondos de cohesión 2021-2027 cobrados](https://comovaespana.es/indicador/fondos-cohesion-pagado/) | Comisión Europea, DG de Política Regional (Cohesion Open Data Platform) | anual | 2022 | comunidad |
 | [Fondos de cohesión 2021-2027 cobrados, sobre lo asignado](https://comovaespana.es/indicador/fondos-cohesion-pagado-pct/) | Comisión Europea, DG de Política Regional (Cohesion Open Data Platform) | anual | 2022 | comunidad |
+| [Fondos de recuperación resueltos en el territorio](https://comovaespana.es/indicador/fondos-recuperacion-territorio/) | Gobierno de España, Plan de Recuperación: seguimiento por comunidad autónoma (herramienta ELISA) | mensual | 2026-10 | comunidad |
+| [Fondos de recuperación por habitante](https://comovaespana.es/indicador/fondos-recuperacion-por-habitante/) | Gobierno de España, Plan de Recuperación (ELISA); población del INE (cálculo propio) | mensual | 2026-10 | comunidad |
+| [Beneficiarios de los fondos de recuperación](https://comovaespana.es/indicador/fondos-recuperacion-beneficiarios/) | Gobierno de España, Plan de Recuperación: seguimiento por comunidad autónoma (herramienta ELISA) | mensual | 2026-10 | comunidad |
+| [Fondos de recuperación con el pago reconocido por el Estado](https://comovaespana.es/indicador/fondos-recuperacion-obligaciones/) | Ministerio de Hacienda, datos periódicos de ejecución del Plan de Recuperación | mensual | 2021-12 | España |
 | [Importe de los contratos públicos adjudicados](https://comovaespana.es/indicador/contratos-adjudicados-importe/) | Ministerio de Hacienda, Plataforma de Contratación del Sector Público (datos abiertos) | mensual | 2025-11 | España |
 | [Importe de los contratos menores](https://comovaespana.es/indicador/contratos-menores-importe/) | Ministerio de Hacienda, Plataforma de Contratación del Sector Público (datos abiertos) | mensual | 2025-11 | España |
 | [Contratos públicos adjudicados con una sola oferta](https://comovaespana.es/indicador/contratos-una-oferta-pct/) | Ministerio de Hacienda, Plataforma de Contratación del Sector Público (datos abiertos) | mensual | 2025-11 | España |
@@ -386,11 +395,14 @@ La lista se rehace sola cada día a partir del propio servidor, así que siempre
 
 </details>
 
-<details><summary><b>Infraestructuras</b> (37)</summary>
+<details><summary><b>Infraestructuras</b> (40)</summary>
 
 | Indicador | Fuente | Frecuencia | Desde | También por |
 |---|---|---|---|---|
 | [Inversión pública](https://comovaespana.es/indicador/inversion-publica-pib/) | Eurostat; el último año, IGAE (contabilidad nacional trimestral de las administraciones públicas) | anual | 1995 | media UE, países UE |
+| [Puntualidad del AVE y la Larga Distancia](https://comovaespana.es/indicador/puntualidad-ave-larga-distancia/) | Renfe, informe mensual de puntualidad de servicios comerciales (AVE y Larga Distancia) | mensual | 2026-01 | España |
+| [Puntualidad de la Media Distancia](https://comovaespana.es/indicador/puntualidad-media-distancia/) | Renfe, informe mensual de puntualidad de servicios de Media Distancia | mensual | 2026-01 | España |
+| [Puntualidad de Cercanías](https://comovaespana.es/indicador/puntualidad-cercanias/) | Renfe, informes mensuales de puntualidad de Cercanías de cada núcleo (suma de los núcleos: cálculo propio) | mensual | 2026-01 | España |
 | [Viajeros del transporte urbano](https://comovaespana.es/indicador/viajeros-transporte-urbano/) | Instituto Nacional de Estadística, Estadística de Transporte de Viajeros | mensual | 1996-01 | España |
 | [Viajeros del metro](https://comovaespana.es/indicador/viajeros-metro/) | Instituto Nacional de Estadística, Estadística de Transporte de Viajeros | mensual | 1996-01 | municipio |
 | [Viajeros del autobús urbano](https://comovaespana.es/indicador/viajeros-autobus-urbano/) | Instituto Nacional de Estadística, Estadística de Transporte de Viajeros | mensual | 1996-01 | comunidad, municipio |
@@ -524,7 +536,7 @@ La lista se rehace sola cada día a partir del propio servidor, así que siempre
 
 </details>
 
-<details><summary><b>Servicios públicos</b> (122)</summary>
+<details><summary><b>Servicios públicos</b> (127)</summary>
 
 | Indicador | Fuente | Frecuencia | Desde | También por |
 |---|---|---|---|---|
@@ -588,6 +600,11 @@ La lista se rehace sola cada día a partir del propio servidor, así que siempre
 | [Población con buena salud](https://comovaespana.es/indicador/salud-percibida-buena/) | INE, Indicadores de Calidad de Vida (Encuesta de Condiciones de Vida) | anual | 2004 | comunidad |
 | [Gasto sanitario público por habitante](https://comovaespana.es/indicador/gasto-sanitario-ccaa-habitante/) | Ministerio de Sanidad, Estadística de Gasto Sanitario Público | anual | 2002 | comunidad |
 | [Gasto sanitario de las comunidades](https://comovaespana.es/indicador/gasto-sanitario-ccaa-pib/) | Ministerio de Sanidad, Estadística de Gasto Sanitario Público | anual | 2002 | comunidad |
+| [Vacunación del sarampión, primera dosis](https://comovaespana.es/indicador/vacunacion-sarampion-1/) | Ministerio de Sanidad, Sistema de Información de Vacunaciones (SIVAMIN) | anual | 2017 | comunidad, países UE |
+| [Vacunación del sarampión, segunda dosis](https://comovaespana.es/indicador/vacunacion-sarampion-2/) | Ministerio de Sanidad, Sistema de Información de Vacunaciones (SIVAMIN) | anual | 2017 | comunidad, países UE |
+| [Vacunación de difteria, tétanos y tos ferina (tercera dosis)](https://comovaespana.es/indicador/vacunacion-dtp3/) | Ministerio de Sanidad, Sistema de Información de Vacunaciones (SIVAMIN) | anual | 2017 | comunidad, países UE |
+| [Vacunación del virus del papiloma humano (niñas)](https://comovaespana.es/indicador/vacunacion-vph/) | OMS y UNICEF, estimaciones de cobertura de vacunación contra el VPH, con los datos del Ministerio de Sanidad | anual | 2010 | países UE |
+| [Vacunación del virus del papiloma humano a los 13 años (chicas)](https://comovaespana.es/indicador/vacunacion-vph-13-chicas/) | Ministerio de Sanidad, Sistema de Información de Vacunaciones (SIVAMIN) | anual | 2017 | comunidad |
 | [Envases de medicamentos con receta del SNS](https://comovaespana.es/indicador/recetas-envases/) | Ministerio de Sanidad, Facturación de recetas médicas del SNS | mensual | 2003-01 | comunidad |
 | [Gasto en recetas del SNS](https://comovaespana.es/indicador/recetas-gasto/) | Ministerio de Sanidad, Facturación de recetas médicas del SNS | mensual | 2003-01 | comunidad |
 | [Gasto medio por receta del SNS](https://comovaespana.es/indicador/recetas-gasto-envase/) | Ministerio de Sanidad, Facturación de recetas médicas del SNS | mensual | 2003-01 | comunidad |
@@ -800,7 +817,7 @@ Hay más configuraciones listas para copiar (Windsurf, Gemini CLI, Codex, prueba
 ## Herramientas
 
 <!-- inicio:herramientas -->
-50 herramientas, todas de solo lectura y con título. El asistente elige cuál usar; no hace falta saber sus nombres.
+52 herramientas, todas de solo lectura y con título. El asistente elige cuál usar; no hace falta saber sus nombres.
 
 ### Indicadores y territorios
 
@@ -814,6 +831,8 @@ Hay más configuraciones listas para copiar (Windsurf, Gemini CLI, Codex, prueba
 | `proximas_publicaciones` | Qué datos oficiales salen en los próximos días y a qué hora (INE, Banco de España, SEPE, Seguridad Social). |
 | `ultimos_datos` | Lo publicado en los últimos días; con `territorio`, los datos nuevos de un lugar. |
 | `informes_de_organismos` | Calendario y últimos informes del Banco de España, BCE, OCDE, FMI, Comisión Europea, AIReF, CNMC y Funcas, explicados y con los datos oficiales al lado. |
+| `informe_de_lugar` | El informe «Cómo va» de un municipio, provincia o comunidad: sus cifras principales frente a España, con su periodo, y las notas para la prensa local. |
+| `previsiones_economicas` | Lo que prevén el FMI, la Comisión Europea, la OCDE y el Banco de España para el PIB, la inflación, el paro, el déficit y la deuda, y cuánto acertaron otros años. |
 
 ### Todo el INE y Eurostat, en directo
 
@@ -883,6 +902,10 @@ Hay más configuraciones listas para copiar (Windsurf, Gemini CLI, Codex, prueba
 | `historias` | Historias con datos cruzados: dos datos frente a frente en las ciudades de más de 50.000 habitantes, sin decir por qué pasa. |
 | `estudios_consumo` | Estudios de consumo de OCU (supermercados, cesta de la compra, solvencia familiar...), marcados como fuente no oficial. |
 | `fuentes_lgtbi` | Registros oficiales, encuestas, estudios e índices sobre personas LGTBI+, con su método, alcance y límites. |
+| `donde_vivir` | Ordena provincias o municipios grandes con los pesos que da la persona (alquiler, paro, renta, clima...), con el porqué de cada uno; sin pesos no hay clasificación. |
+| `desde_que_naciste` | Cómo era España el año en que naciste frente al último dato, con los euros de entonces en euros de hoy. |
+| `juego_mas_o_menos` | El juego diario ¿Más o menos?: cinco preguntas con datos oficiales, de una en una, con la solución y su periodo. |
+| `actividades_de_clase` | Actividades de clase para ESO, Bachillerato y FP con el currículo y la solución con las cifras de hoy, las guías «Cómo leer…», el reto con tu municipio y la guía de la IA en clase. |
 
 ### Para entender y citar
 
@@ -892,15 +915,6 @@ Hay más configuraciones listas para copiar (Windsurf, Gemini CLI, Codex, prueba
 | `sobre_los_datos` | Método, licencia, fuentes, fe de erratas, revisiones de las fuentes y contacto. |
 | `search` | Búsqueda general, para los conectores de investigación (ChatGPT). |
 | `fetch` | El documento completo de un resultado de `search`. |
-
-### Otras
-
-| Herramienta | Qué hace |
-|---|---|
-| `informe_de_lugar` | Informe de un municipio, provincia o comunidad |
-| `actividades_de_clase` | Actividades de clase con datos reales (para docentes) |
-| `previsiones_economicas` | Previsiones económicas de los organismos y si acertaron |
-| `donde_vivir` | ¿Dónde vivirías mejor? Ordenar lugares con tus prioridades |
 <!-- fin:herramientas -->
 
 Además trae cinco guiones (*prompts*): `como_va_espana`, `radiografia_de_un_lugar`, `comparar_presidentes`, `explicar_un_dato` y `que_dice_la_prensa`.
@@ -971,10 +985,10 @@ Full English version: **[README.en.md](README.en.md)**.
 **¿Cómo va España?** ("How is Spain doing?") is a free, remote, read-only MCP server with Spain's official statistics, always with their source and period.
 
 - **URL:** `https://comovaespana.es/mcp` (Streamable HTTP, no authentication, no API key)
-- **What's inside:** <!-- inicio:n_en -->560+<!-- fin:n_en --> indicators (unemployment, GDP, inflation, housing, debt, pensions, wages, energy...) with full history, for every municipality, province and region, compared with the EU; each Prime Minister's term; Government, Congress votes, election results, polls, CIS surveys, laws (BOE), the state budget, public contracts and grants, and press headlines kept in separate tools.
+- **What's inside:** <!-- inicio:n_en -->580+<!-- fin:n_en --> indicators (unemployment, GDP, inflation, housing, debt, pensions, wages, energy...) with full history, for every municipality, province and region, compared with the EU; each Prime Minister's term; Government, Congress votes, election results, polls, CIS surveys, laws (BOE), the state budget, public contracts and grants, and press headlines kept in separate tools.
 - **Sources:** INE, Eurostat, Bank of Spain, ECB, Social Security, SEPE, BOE, Congress, Ministry of the Interior, CIS, OECD, IMF and other public bodies. Updated daily.
 - **Every answer** carries `fuente` (official source), `enlace` (link to the page), `como_citar` (ready-made citation), the exact source series code and whether the figure is provisional.
-- **<!-- inicio:h_en -->50<!-- fin:h_en --> tools**, including `search` and `fetch` for ChatGPT research connectors, and charts rendered in-chat via MCP Apps.
+- **<!-- inicio:h_en -->52<!-- fin:h_en --> tools**, including `search` and `fetch` for ChatGPT research connectors, and charts rendered in-chat via MCP Apps.
 - **Source code:** the server's code is in [`codigo/`](codigo/LEEME.en.md) (MIT), mirrored automatically from the website's repository.
 - **Language:** responses are in Spanish; ask your assistant in any language and it will translate.
 

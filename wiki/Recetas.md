@@ -33,6 +33,8 @@ Para un tramo concreto: `{"indicador": "tasa-paro", "desde": "2008-T1", "hasta":
 
 Para los municipios, `{"indicador": "renta-media", "nivel": "municipios"}`: ordena los de más de 20.000 habitantes con el último dato, como las páginas de `/clasificacion/` de la web, y en `entre_todos_los_municipios` da los diez primeros y los diez últimos de todos. Si de ese indicador no hay clasificación de municipios, la respuesta dice de cuáles sí (`clasificaciones_de_municipios`).
 
+Dentro de un territorio, `dentro_de`: con `"nivel": "municipios"`, todos los municipios de una provincia o comunidad, también los pequeños (`{"indicador": "poblacion", "nivel": "municipios", "dentro_de": "Teruel", "orden": "menor_a_mayor"}`); con `"nivel": "provincias"`, las provincias de una comunidad (`{"indicador": "tasa-paro", "nivel": "provincias", "dentro_de": "Andalucía"}`, para «¿qué provincia andaluza tiene más paro?»).
+
 ## Comprobar las cifras de un texto
 
 > Comprueba las cifras de este artículo. ¿Es verdad que el paro está en el 10,5 %?
@@ -53,6 +55,7 @@ El asistente lee el texto (o el PDF que le hayas dado) y saca las cifras; el ser
 - Una fila por cifra, con la frase literal en `cita`. Hasta 20 por llamada.
 - `fecha_del_texto` importa: un texto de marzo citaba el dato de marzo. Sin ella se coteja como si fuera de hoy.
 - `periodo` solo si el texto lo dice («en el tercer trimestre», «en 2024»).
+- Pasa `estado_citado` si la frase califica el dato como avance, provisional, estimado, previsión o definitivo. Sin estado declarado o identificable, el cotejo es numérico. La explicación y la cita conservan la marca de la observación. Si el número coincide y la edición carece de estado documentado, la afirmación sobre su estado queda sin comprobar.
 - Si el texto nombra la estadística («según la EPA»), va en `fuente_citada`, y lo mejor es pasar en `dato` el identificador exacto de `buscar_indicadores`.
 - Las causas, las opiniones, las previsiones, las promesas, los récords y los puestos en una clasificación van con `tipo: "otra"` y salen como «no comprobable».
 - No hay ningún campo para quién lo dice: el veredicto es sobre la cifra.
@@ -115,7 +118,17 @@ Estas consultas directas no pasan por las comprobaciones de la web: el asistente
 ## Cuentas de bolsillo
 
 - `calculadoras` con `{"calculo": "lo_que_ha_subido_la_vida", "desde_ano": 2010, "importe": 1000}`: cuánto valen hoy 1.000 € de 2010.
+- `donde_vivir` con `{"nivel": "municipios", "comunidad": "Andalucía", "alquiler": 4, "invierno": 3}`: los municipios grandes ordenados por lo que se pide, con el porqué de cada uno.
+- `desde_que_naciste` con `{"ano": 1990}`: cómo era España en 1990 frente al último dato, en 27 datos, con frases para leer y los euros de entonces en euros de hoy.
+- `juego_mas_o_menos` sin nada: las cinco preguntas del juego de hoy; el asistente las hace de una en una y da la solución con su periodo.
 - `calcular_tu_inflacion` con `{"lugar": "Valencia", "alimentos": 30, "vivienda_y_luz": 25, "transporte": 15}`: la inflación de una cesta propia (pesos en %).
+
+## Para clase
+
+- `actividades_de_clase` con `{"curso": "eso12", "materia": "Matemáticas"}`: las actividades de 1.º y 2.º de ESO de Matemáticas, con su tema y sus minutos.
+- `actividades_de_clase` con `{"actividad": "porcentajes"}`: la actividad entera, con el saber del currículo, los pasos, las preguntas con respuesta modelo y la solución con las cifras de hoy y su periodo.
+- `actividades_de_clase` con `{"municipio": "Teruel"}`: el reto con tu municipio, con las preguntas y las cifras de ese municipio frente a España.
+- `actividades_de_clase` con `{"guia": "ia en clase"}`: cómo usar un asistente de IA en el aula, con la regla de comprobar cada cifra, las preguntas que funcionan y las actividades para trabajarlo.
 
 ## Estudios de consumo de OCU
 

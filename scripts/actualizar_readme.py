@@ -33,6 +33,8 @@ GRUPOS = [
         ("proximas_publicaciones", "Qué datos oficiales salen en los próximos días y a qué hora (INE, Banco de España, SEPE, Seguridad Social)."),
         ("ultimos_datos", "Lo publicado en los últimos días; con `territorio`, los datos nuevos de un lugar."),
         ("informes_de_organismos", "Calendario y últimos informes del Banco de España, BCE, OCDE, FMI, Comisión Europea, AIReF, CNMC y Funcas, explicados y con los datos oficiales al lado."),
+        ("informe_de_lugar", "El informe «Cómo va» de un municipio, provincia o comunidad: sus cifras principales frente a España, con su periodo, y las notas para la prensa local."),
+        ("previsiones_economicas", "Lo que prevén el FMI, la Comisión Europea, la OCDE y el Banco de España para el PIB, la inflación, el paro, el déficit y la deuda, y cuánto acertaron otros años."),
     ]),
     ("Todo el INE y Eurostat, en directo", [
         ("buscar_catalogo", "Busca entre las unas 7.000 tablas del INE y 7.600 conjuntos de Eurostat, también los que la web no tiene preparados, y dice si ya hay un indicador revisado con ese dato."),
@@ -81,6 +83,10 @@ GRUPOS = [
         ("historias", "Historias con datos cruzados: dos datos frente a frente en las ciudades de más de 50.000 habitantes, sin decir por qué pasa."),
         ("estudios_consumo", "Estudios de consumo de OCU (supermercados, cesta de la compra, solvencia familiar...), marcados como fuente no oficial."),
         ("fuentes_lgtbi", "Registros oficiales, encuestas, estudios e índices sobre personas LGTBI+, con su método, alcance y límites."),
+        ("donde_vivir", "Ordena provincias o municipios grandes con los pesos que da la persona (alquiler, paro, renta, clima...), con el porqué de cada uno; sin pesos no hay clasificación."),
+        ("desde_que_naciste", "Cómo era España el año en que naciste frente al último dato, con los euros de entonces en euros de hoy."),
+        ("juego_mas_o_menos", "El juego diario ¿Más o menos?: cinco preguntas con datos oficiales, de una en una, con la solución y su periodo."),
+        ("actividades_de_clase", "Actividades de clase para ESO, Bachillerato y FP con el currículo y la solución con las cifras de hoy, las guías «Cómo leer…», el reto con tu municipio y la guía de la IA en clase."),
     ]),
     ("Para entender y citar", [
         ("glosario", "Qué significa cada término: tasa de paro, IPC, déficit, prima de riesgo..."),
@@ -101,6 +107,8 @@ GRUPOS_EN = [
         ("proximas_publicaciones", "Which official figures come out in the next few days and at what time (INE, Bank of Spain, SEPE, Social Security)."),
         ("ultimos_datos", "What was published in the last few days; with `territorio`, the new figures for a place."),
         ("informes_de_organismos", "Calendar and latest reports from the Bank of Spain, ECB, OECD, IMF, European Commission, AIReF, CNMC and Funcas, explained and with the official data alongside."),
+        ("informe_de_lugar", "The «How is it going» report of a municipality, province or region: its main figures against Spain, with their period, and notes for the local press."),
+        ("previsiones_economicas", "What the IMF, the European Commission, the OECD and the Bank of Spain forecast for GDP, inflation, unemployment, the deficit and debt, and how accurate they were in past years."),
     ]),
     ("All of INE and Eurostat, live", [
         ("buscar_catalogo", "Searches some 7,000 INE tables and 7,600 Eurostat datasets, including those the website has not prepared, and says whether a reviewed indicator already has that figure."),
@@ -149,6 +157,10 @@ GRUPOS_EN = [
         ("historias", "Stories with crossed data: two figures side by side in cities of over 50,000 inhabitants, without saying why it happens."),
         ("estudios_consumo", "Consumer studies by OCU (supermarkets, shopping basket, household solvency...), marked as a non-official source."),
         ("fuentes_lgtbi", "Official records, surveys, studies and indices on LGTBI+ people, with their method, scope and limits."),
+        ("donde_vivir", "Ranks provinces or large municipalities by the weights the person gives (rent, unemployment, income, climate...), with the reasons for each; no weights, no ranking."),
+        ("desde_que_naciste", "What Spain was like in the year you were born against the latest figure, with the euros of then in today's euros."),
+        ("juego_mas_o_menos", "The daily «More or less?» game: five questions with official data, one at a time, with the answer and its period."),
+        ("actividades_de_clase", "Classroom activities for secondary school and vocational training with the curriculum and the answer using today's figures, the «How to read…» guides, the challenge with your municipality and the guide to AI in class."),
     ]),
     ("To understand and cite", [
         ("glosario", "What each term means: unemployment rate, CPI, deficit, risk premium..."),
