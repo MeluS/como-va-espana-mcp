@@ -786,6 +786,8 @@ export function ficherosMcp(): Map<string, () => string> {
   f.set('proyecciones.json', () => json(readData('demografia/proyecciones.json')));
   f.set('aeropuertos.json', () => json(readData('transporte/aeropuertos.json')));
   f.set('puertos.json', () => json(readData('transporte/puertos.json')));
+  f.set('fondos-recuperacion.json', () => json(readData('europa/fondos-recuperacion.json')));
+  f.set('puntualidad-renfe.json', () => json(readData('transporte/puntualidad-renfe.json')));
   // Sin `ediciones`, que es la copia de cada boletín que guarda el script para no volver a bajarlo.
   f.set('personal-administraciones.json', () => { const p = readData<any>('empleo/personal-administraciones.json'); if (p) delete p.ediciones; return json(p); });
   f.set('parlamento-europeo.json', () => json(readData('europa/parlamento-europeo.json')));

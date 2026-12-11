@@ -289,6 +289,17 @@ await caso('comparar_territorios', { indicador: 'medicos-colegiados-100mil', niv
 await caso('comparar_territorios', { indicador: 'medicos-colegiados', nivel: 'provincias', limite: 60 }, 'ok', (o) => assert.ok(o.clasificacion.length === 52 && o.clasificacion[0].nombre === 'Madrid', JSON.stringify(o).slice(0, 300)));
 // Viviendas terminadas (certificados de fin de obra): el total de cada año completo, como los visados.
 await caso('consultar_indicador', { indicador: 'viviendas-terminadas' }, 'ok', (o) => assert.ok(o.totales_anuales?.anos_completos?.some((a) => a.ano === '2025' && a.total === 88254) && /^\d{4}-\d{2}$/.test(o.ultimo_dato?.periodo), JSON.stringify(o.totales_anuales ?? o).slice(0, 300)));
+// Coches enchufables de la DGT (microdatos): las 52 provincias, con Madrid entre ellas, y España en % de los turismos.
+await caso('comparar_territorios', { indicador: 'turismos-enchufables-pct', nivel: 'provincias', limite: 60 }, 'ok', (o) => assert.ok(o.clasificacion.length === 52 && /^\d{4}-\d{2}$/.test(o.periodo) && o.clasificacion.some((c) => /Madrid/.test(c.nombre)), JSON.stringify(o).slice(0, 300)));
+await caso('consultar_indicador', { indicador: 'turismos-electricos-pct' }, 'ok', (o) => assert.ok(o.ultimo_dato?.valor > 0 && o.ultimo_dato.valor < 100 && /^\d{4}-\d{2}$/.test(o.ultimo_dato.periodo), JSON.stringify(o.ultimo_dato)));
+// Plan de Recuperación: las 19 comunidades con lo del Estado y lo suyo, y los mayores perceptores (Adif arriba).
+await caso('consultar_indicador', { indicador: 'fondos-recuperacion-territorio' }, 'ok', (o) => { const p = o.plan_de_recuperacion; assert.ok(p?.comunidades?.lista?.length === 19 && p.comunidades.lista.every((c) => c.total_millones > 0 && c.beneficiarios > 0) && p.mayores_perceptores?.primeros?.length === 25 && p.mayores_perceptores.primeros[0].millones > 1000 && p.obligaciones_reconocidas?.obligaciones_millones > 50000, JSON.stringify(p ?? o).slice(0, 400)); });
+await caso('consultar_territorio', { lugar: 'Aragón', indicador: 'fondos-recuperacion-por-habitante' }, 'ok', (o) => assert.ok(o.ultimo_dato?.valor > 100, JSON.stringify(o.ultimo_dato)));
+// Puntualidad de Renfe: cada núcleo de Cercanías del último mes, y el detalle del AVE.
+await caso('consultar_indicador', { indicador: 'puntualidad-cercanias' }, 'ok', (o) => { const d = o.detalle_renfe; assert.ok(d?.por_nucleo?.length >= 10 && d.por_nucleo.every((n) => n.a_su_hora_pct > 0 && n.a_su_hora_pct <= 100 && n.circulaciones > 0) && d.por_nucleo.some((n) => /Madrid/.test(n.nucleo)), JSON.stringify(d ?? o).slice(0, 400)); });
+await caso('consultar_indicador', { indicador: 'puntualidad-ave-larga-distancia' }, 'ok', (o) => assert.ok(o.detalle_renfe?.ultimo_mes?.a_su_hora_pct <= o.detalle_renfe.ultimo_mes.menos_de_15_min_pct && /^\d{4}-\d{2}$/.test(o.ultimo_dato?.periodo), JSON.stringify(o.detalle_renfe ?? o).slice(0, 300)));
+// Vacunación (OMS y UNICEF con los datos de Sanidad): año, % y los países de la UE.
+await caso('consultar_indicador', { indicador: 'vacunacion-sarampion-1' }, 'ok', (o) => assert.ok(Number(o.ultimo_dato?.periodo) >= 2025 && o.ultimo_dato.valor >= 80 && o.ultimo_dato.valor <= 100, JSON.stringify(o.ultimo_dato)));
 // Importe medio de las hipotecas sobre viviendas (INE): importe entre número, en euros.
 await caso('buscar_indicadores', { consulta: 'importe medio de las hipotecas' }, 'ok', (o) => assert.ok(JSON.stringify(o).includes('importe-medio-hipoteca'), JSON.stringify(o).slice(0, 300)));
 // Plazas MIR del BOE por comunidad: las 17 comunidades (las de la AGE solo suman en España).
