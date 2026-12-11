@@ -45,9 +45,9 @@ export const loadFicheros = (): FicheroFresco[] => readData<{ ficheros?: Fichero
 // Días que pueden pasar desde que acaba el periodo del último dato sin que sea raro. Son márgenes amplios: una
 // estadística anual europea tarda a menudo dos años. Sirven para detectar una serie abandonada, no un retraso de días.
 // Para el Censo de Viviendas 2021, comprobar la nueva edición tras diciembre de 2027.
-const MARGEN: Record<string, number> = { diaria: 10, semanal: 21, mensual: 150, trimestral: 240, semestral: 450, anual: 1000, censal: 2191 };
+export const MARGEN: Record<string, number> = { diaria: 10, semanal: 21, mensual: 150, trimestral: 240, semestral: 450, anual: 1000, censal: 2191 };
 // Series que por su naturaleza cambian muy de tarde en tarde.
-const MARGEN_PROPIO: Record<string, number> = { 'salario-minimo': 450 };
+export const MARGEN_PROPIO: Record<string, number> = { 'salario-minimo': 450 };
 
 const forma = (t: string) => t.replace(/\d/g, '9');
 
@@ -100,6 +100,9 @@ export function estados(ahora = new Date()): Map<string, EstadoDato> {
   cache = out;
   return out;
 }
+
+/** Días que pueden pasar tras el final del último periodo antes de que el dato se marque como antiguo y avise. */
+export const margenDe = (i: Indicator): number => MARGEN_PROPIO[i.id] ?? MARGEN[i.frequency ?? 'anual'] ?? MARGEN.anual;
 
 export const estadoDe = (i: Indicator | string): EstadoDato | undefined => estados().get(typeof i === 'string' ? i : i.id);
 

@@ -2027,4 +2027,5 @@ export const INDICADORES = [
   },
 ];
 
+export { ultimo as ultimoDato };
 export { buscar, indicadorDe, enCorto, datoCorto, lugaresDe, tipoDe, cabeceraLugar, otrosLugares, consultarIndicador, consultarTerritorio, compararPresidentes, balancePresidente, dato, periodo, variacionAnual, fuenteDe, fuenteCita, nivelesDe };

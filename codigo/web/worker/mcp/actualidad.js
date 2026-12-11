@@ -18,7 +18,7 @@ import { zonasResumen } from '../../src/lib/zonas-tensionadas.ts';
 import { buscarSocios } from '../../src/lib/comercio.ts';
 import { recogida } from './recogida.js';
 import { Aviso, VIA, n, pct, eur, fechaLarga, fechaHora, slug, sinVacios, terminos, registroDe, buscarLineas, texto, limite } from './comun.js';
-import { datoCorto, buscar } from './herramientas.js';
+import { datoCorto, buscar, ultimoDato } from './herramientas.js';
 import { SALIDA_RESUMEN } from './contratos.js';
 import { aportacionesDelMes } from '../apoyo.js';
 import { estadoStripe } from '../apoyo-stripe.js';
@@ -1385,8 +1385,40 @@ function loQueSeLleva(T) {
 
 // --- Glosario -----------------------------------------------------------------------------------------------------
 
+/** Ficha técnica de un indicador: la misma que /glosario/ (fuente y códigos, tratamiento, publicación, territorios, web y MCP). */
+async function fichaTecnica(ctx, ix, consulta) {
+  let x = ix.porId.get(String(consulta).trim().toLowerCase());
+  if (!x) {
+    const r = buscar(ix, consulta);
+    x = r.exacto ? r.lista[0] : null;
+    if (!x) throw new Aviso(`No hay ningún indicador que se llame «${consulta}». Busca el identificador con \`buscar_indicadores\`.`);
+  }
+  const F = await leer(ctx, `/mcp-datos/fichas-tecnicas/${x.s}.json`, 'las fichas técnicas');
+  const f = F.find((y) => y.id === x.id);
+  if (!f) throw new Aviso(`La ficha técnica de «${x.n}» no está lista todavía.`);
+  const enlace = `${SITE}/glosario/#dato-${f.id}`;
+  return sinVacios({
+    indicador: f.nombre, id: f.id, seccion: f.seccion.nombre, que_mide: f.descripcion,
+    ultimo_dato: { ...ultimoDato(x, f.ultimo.periodo, f.ultimo.v), serie_desde: f.ultimo.desde, datos_en_la_serie: f.ultimo.datos },
+    fuente: { nombre: f.fuente, url: f.fuente_url, organismos: f.organismos },
+    codigos_de_serie: f.codigos.map((c) => sinVacios({ ambito: c.ambito, organismo: c.org, codigo: c.code, que_parte: c.role, url: c.url })),
+    como_se_trata: f.tratamiento,
+    unidad: f.unidad, decimales: f.decimales,
+    publicacion: sinVacios({ frecuencia: f.publicacion.frecuencia, proxima: f.publicacion.proxima ? sinVacios({ fecha: f.publicacion.proxima.fecha, hora_peninsular: f.publicacion.proxima.hora, periodo: f.publicacion.proxima.periodo, publicacion: f.publicacion.proxima.nombre, calendario_de_la_fuente: f.publicacion.proxima.url }) : null }),
+    recogida: f.recogida,
+    aviso_si_no_llega: `Si pasan ${f.aviso_dias} días desde el final del último periodo sin un dato nuevo, la web lo marca como antiguo y avisa.`,
+    estado: f.estado ? sinVacios({ estado: f.estado.rotulo, aviso: f.estado.aviso }) : null,
+    territorios: { llega_a: f.llega_a, comunidades: f.territorios.ccaa, provincias: f.territorios.prov, municipios: f.territorios.muni, media_ue: f.territorios.ue, paises_ue: f.territorios.paises },
+    licencia_de_la_fuente: f.licencia,
+    en_la_web: f.web.map((w) => ({ que: w.texto, enlace: `${SITE}${w.href}` })),
+    en_el_mcp: f.mcp,
+    enlace, como_citar: `${f.nombre}, ${f.fuente} (${f.ultimo.periodo_texto}), ${VIA} (${SITE}/indicador/${f.id}/).`,
+  });
+}
+
 async function glosario(ctx, args) {
   const [G, ix] = await Promise.all([leer(ctx, '/mcp-datos/glosario.json', 'el glosario'), cargarIndice(ctx)]);
+  if (args.indicador) return fichaTecnica(ctx, ix, args.indicador);
   const enlace = `${SITE}/glosario/`;
   const uno = (t) => sinVacios({ termino: t.termino, que_significa: t.texto, indicador_relacionado: t.ver && ix.porId.has(t.ver) ? { id: t.ver, nombre: ix.porId.get(t.ver).n } : null, cifra_vigente: t.pagina ? { herramienta: 'parametros_oficiales', enlace: `${SITE}${t.pagina}` } : null, enlace: `${enlace}#${t.id}` });
   if (!args.termino) {
@@ -1957,9 +1989,12 @@ export const ACTUALIDAD = [
   },
   {
     nombre: 'glosario',
-    titulo: 'Glosario: qué significa cada término',
-    descripcion: 'Explica en llano los términos que aparecen en los datos: variación interanual, punto porcentual, mediana, PIB, EPA, paro registrado frente a paro de la EPA, IPC, déficit y deuda, euríbor, prima de riesgo, AROPE, real decreto-ley, presupuestos prorrogados... Sin argumentos, lista los términos.',
-    entrada: z.object({ termino: texto(80).optional().describe('El término: «prima de riesgo», «EPA», «punto porcentual».') }),
+    titulo: 'Glosario: qué significa cada término y ficha técnica de cada dato',
+    descripcion: 'Explica en llano los términos que aparecen en los datos: variación interanual, punto porcentual, mediana, PIB, EPA, paro registrado frente a paro de la EPA, IPC, déficit y deuda, euríbor, prima de riesgo, AROPE, real decreto-ley, presupuestos prorrogados... Sin argumentos, lista los términos. Con `indicador` («tasa-paro»), la ficha técnica de ese dato: de dónde sale y el código de cada serie (España, territorios y UE), cómo se trata, cada cuánto se publica y la próxima fecha, cómo y cuándo se recoge, su último dato con el periodo, hasta qué territorio llega y dónde sale en la web y en el MCP.',
+    entrada: z.object({
+      termino: texto(80).optional().describe('El término: «prima de riesgo», «EPA», «punto porcentual».'),
+      indicador: texto(80).optional().describe('El identificador de un indicador («tasa-paro») o su nombre: da su ficha técnica completa.'),
+    }),
     hacer: glosario,
   },
   {

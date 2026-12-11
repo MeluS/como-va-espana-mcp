@@ -1556,6 +1556,16 @@ await caso('parametros_oficiales', { parametro: 'unicornios' }, 'aviso');
 await caso('glosario', {});
 for (const t of ['IPC', 'EPA', 'déficit', 'prima de riesgo', 'euríbor', 'PIB per cápita', 'tasa de paro', 'AROPE']) await caso('glosario', { termino: t });
 await caso('glosario', { termino: 'zzzqqq' }, 'aviso');
+// Ficha técnica: la misma de /glosario/, con códigos, tratamiento, publicación y periodo junto a la cifra.
+await caso('glosario', { indicador: 'tasa-paro' }, 'ok', (o) => {
+  assert.equal(o.id, 'tasa-paro');
+  assert.ok(/\(.+\)$/.test(o.ultimo_dato.texto), `periodo entre paréntesis: ${o.ultimo_dato.texto}`);
+  assert.ok(o.codigos_de_serie.some((c) => c.codigo === 'EPA452434') && o.codigos_de_serie.some((c) => c.ambito === 'Provincias'), 'código de España y de provincias');
+  assert.ok(o.como_se_trata.length && o.publicacion.frecuencia === 'Trimestral' && o.territorios.llega_a === 'Provincia', JSON.stringify(o).slice(0, 300));
+  assert.ok(o.en_la_web.some((w) => w.enlace.endsWith('/indicador/tasa-paro/')) && o.en_el_mcp.includes('consultar_indicador'));
+});
+await caso('glosario', { indicador: 'paro registrado' }, 'ok', (o) => assert.equal(o.id, 'paro-registrado'));
+await caso('glosario', { indicador: 'zzzqqq' }, 'aviso');
 for (const ver of ['general', 'fuentes', 'erratas', 'revisiones', 'cambios', 'prensa']) await caso('sobre_los_datos', { ver });
 // Sala de prensa: los diez errores con su ejemplo (cada cifra con su periodo entre paréntesis) y el kit con los logos.
 await caso('sobre_los_datos', { ver: 'prensa' }, 'ok', (o) => {

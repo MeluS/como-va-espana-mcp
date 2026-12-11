@@ -28,6 +28,7 @@ import { awardText, isEntity } from './contratos';
 import { topicList } from './leyes';
 import { authorShort } from './tramitacion';
 import { TERMS } from './glosario';
+import { fichasTecnicas } from './ficha-tecnica';
 import { SECTIONS, PORTADA, SPECIAL } from './sections';
 import { SECTION_PAGES } from './section-pages';
 import { loadMundo, loadPrevisiones, rankingsMundo } from './mundo-data';
@@ -766,6 +767,9 @@ export function ficherosMcp(): Map<string, () => string> {
   }));
   f.set('panorama.json', () => json(panorama()));
   f.set('glosario.json', () => json(glosario()));
+  // Ficha técnica de cada indicador (fuente y códigos, tratamiento, publicación y recogida, territorios, web y MCP), por
+  // sección: la misma que enseña /glosario/ y que da `glosario` con `indicador`.
+  for (const sec of new Set(fichasTecnicas().map((x) => x.seccion.slug))) f.set(`fichas-tecnicas/${sec}.json`, () => json(fichasTecnicas().filter((x) => x.seccion.slug === sec)));
   f.set('parametros.json', () => json(parametros()));
   f.set('previsiones.json', () => json(readData('previsiones/previsiones.json')));
   f.set('trafico-24h.json', () => json(readData('trafico/fallecidos-24h.json')));
