@@ -819,7 +819,7 @@ There are more ready-to-copy configurations (Windsurf, Gemini CLI, Codex, a `cur
 ## Tools
 
 <!-- inicio:herramientas -->
-52 tools, all read-only and with a title. The assistant picks which one to use; you don't need to know their names.
+53 tools, all read-only and with a title. The assistant picks which one to use; you don't need to know their names.
 
 ### Indicators and territories
 
@@ -907,6 +907,7 @@ There are more ready-to-copy configurations (Windsurf, Gemini CLI, Codex, a `cur
 | `donde_vivir` | Ranks provinces or large municipalities by the weights the person gives (rent, unemployment, income, climate...), with the reasons for each; no weights, no ranking. |
 | `desde_que_naciste` | What Spain was like in the year you were born against the latest figure, with the euros of then in today's euros. |
 | `juego_mas_o_menos` | The daily «More or less?» game: five questions with official data, one at a time, with the answer and its period. |
+| `juegos_del_dia` | The daily games of the website: «Sort» (five provinces from most to least), «The mystery province» (guess it from data clues), «The untitled chart», «Hone in» (guess a figure) and «In what year?», each with its answer, period and source. |
 | `actividades_de_clase` | Classroom activities for secondary school and vocational training with the curriculum and the answer using today's figures, the «How to read…» guides, the challenge with your municipality and the guide to AI in class. |
 
 ### To understand and cite
