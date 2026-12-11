@@ -302,6 +302,9 @@ await caso('consultar_indicador', { indicador: 'puntualidad-cercanias' }, 'ok', 
 await caso('consultar_indicador', { indicador: 'puntualidad-ave-larga-distancia' }, 'ok', (o) => assert.ok(o.detalle_renfe?.ultimo_mes?.a_su_hora_pct <= o.detalle_renfe.ultimo_mes.menos_de_15_min_pct && /^\d{4}-\d{2}$/.test(o.ultimo_dato?.periodo), JSON.stringify(o.detalle_renfe ?? o).slice(0, 300)));
 // Vacunación (OMS y UNICEF con los datos de Sanidad): año, % y los países de la UE.
 await caso('consultar_indicador', { indicador: 'vacunacion-sarampion-1' }, 'ok', (o) => assert.ok(Number(o.ultimo_dato?.periodo) >= 2025 && o.ultimo_dato.valor >= 80 && o.ultimo_dato.valor <= 100, JSON.stringify(o.ultimo_dato)));
+await caso('consultar_indicador', { indicador: 'vacunacion-sarampion-1' }, 'ok', (o) => assert.ok(o.todas_las_vacunas?.espana?.some((d) => d.dosis === 'TV - d2' && d.cobertura_pct > 80) && o.todas_las_vacunas.espana.length >= 30 && /SIVAMIN/.test(o.fuente?.nombre ?? ''), JSON.stringify(o.todas_las_vacunas ?? o).slice(0, 300)));
+await caso('consultar_territorio', { lugar: 'Aragón', indicador: 'vacunacion-dtp3' }, 'ok', (o) => assert.ok(Number(o.ultimo_dato?.periodo) >= 2025 && o.ultimo_dato.valor > 50 && o.ultimo_dato.valor <= 100, JSON.stringify(o).slice(0, 300)));
+await caso('comparar_territorios', { indicador: 'vacunacion-vph-13-chicas', nivel: 'comunidades' }, 'ok', (o) => assert.ok(o.clasificacion?.length >= 17 && /^\d{4}$/.test(o.periodo), JSON.stringify(o).slice(0, 300)));
 // Importe medio de las hipotecas sobre viviendas (INE): importe entre número, en euros.
 await caso('buscar_indicadores', { consulta: 'importe medio de las hipotecas' }, 'ok', (o) => assert.ok(JSON.stringify(o).includes('importe-medio-hipoteca'), JSON.stringify(o).slice(0, 300)));
 // Plazas MIR del BOE por comunidad: las 17 comunidades (las de la AGE solo suman en España).

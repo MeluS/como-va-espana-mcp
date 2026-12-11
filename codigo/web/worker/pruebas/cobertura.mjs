@@ -88,6 +88,7 @@ const DATOS = {
   'transporte/puntualidad-renfe.json': ['consultar_indicador', { indicador: 'puntualidad-cercanias' }, 'detalle_renfe.por_nucleo'],
   'transporte/matriculaciones-provincia.json': { fuera: 'recuento de turismos por mes, provincia y motor que guarda matriculaciones_provincia.py para no volver a bajar los ficheros de la DGT; lo que suman llega en consultar_indicador, consultar_territorio y comparar_territorios (turismos-enchufables-pct, turismos-electricos-pct, turismos-enchufables-matriculados)' },
   'europa/fondos-recuperacion.json': ['consultar_indicador', { indicador: 'fondos-recuperacion-territorio' }, 'plan_de_recuperacion.mayores_perceptores'],
+  'salud/vacunacion-sivamin.json': ['consultar_indicador', { indicador: 'vacunacion-sarampion-1' }, 'todas_las_vacunas.espana'],
   'transporte/aeropuertos.json': ['consultar_indicador', { indicador: 'pasajeros-aeropuertos' }, 'por_aeropuerto'],
   'transporte/puertos.json': ['consultar_indicador', { indicador: 'mercancias-puertos' }, 'por_autoridad_portuaria'],
   'transporte/aeropuertos-meses.json': { fuera: 'Histórico mes a mes de cada aeropuerto que guarda el script para no volver a descargar los años ya leídos; la serie de España, comunidad y provincia ya está en consultar_indicador y consultar_territorio' },
