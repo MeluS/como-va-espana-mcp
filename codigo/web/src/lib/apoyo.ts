@@ -33,7 +33,7 @@ export const GASTO_IA_CHAT = 'IA del chat';
 // (`sobre_los_datos.financiacion.reglas_del_dinero`). Decidido el 9-12-2026 («Mantener la regla tal cual»):
 // ni partidos, ni gobiernos, ni empresas, ni publicidad (la misma que «Sin dueño político» de /apoya/).
 export const REGLAS_DINERO: [string, string][] = [
-  ['Sí', 'aportaciones voluntarias de los lectores y la cuota de quien paga el Pro del chat, al mismo precio para todos.'],
+  ['Sí', 'aportaciones voluntarias de los lectores, la cuota de los socios (solo personas) y la de quien paga el Pro del chat, al mismo precio para todos.'],
   ['Nunca', 'dinero de partidos, gobiernos ni empresas, ni publicidad.'],
   ['Pague quien pague', 'no decide qué datos salen ni cómo se cuentan, y no sabe nada de los lectores.'],
 ];

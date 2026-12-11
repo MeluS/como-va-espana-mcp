@@ -234,6 +234,7 @@ const PAGINAS = {
   'panel-salud.json': { fuera: 'estado interno de la publicación' },
   'apoya': ['sobre_los_datos', {}, 'financiacion'],
   'cuentas': ['sobre_los_datos', {}, 'financiacion'],
+  'socios': ['sobre_los_datos', {}, 'financiacion'],
   'contacto': ['sobre_los_datos', {}, 'contacto'],
   'privacidad': { fuera: 'política de privacidad' },
   'condiciones': { fuera: 'condiciones de uso de la web y del MCP, sin datos' },

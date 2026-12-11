@@ -14,6 +14,7 @@
 // API comprobada con la documentación oficial (misma versión que worker/buscador/stripe.js):
 // https://docs.stripe.com/api/checkout/sessions/create · https://docs.stripe.com/webhooks#verify-official-libraries
 import { STRIPE_VERSION } from './buscador/stripe.js';
+import { apuntarSocio } from './socios.js';
 
 export const IMPORTES = [3, 5, 10, 20];
 export const IMPORTE_MAX = 500;
@@ -83,6 +84,9 @@ async function stripe(env, ruta, campos, idempotencia) {
   } catch { return null; } finally { clearTimeout(t); }
 }
 
+/** Crea una sesión de Checkout con la clave del apoyo (también la usan los socios, worker/socios.js). */
+export const stripeCheckout = (env, campos) => stripe(env, '/checkout/sessions', campos, crypto.randomUUID());
+
 function deLaWeb(request) {
   const o = request.headers.get('origin');
   return !o || o === new URL(request.url).origin || o === SITIO;
@@ -95,7 +99,7 @@ async function crearPago(request, env) {
   try { c = (await request.json()) ?? {}; } catch { /* vacío */ }
   const importe = importeValido(c.importe), cada = c.cada === 'mes' ? 'mes' : c.cada === 'una' ? 'una' : null;
   if (!importe || !cada) return json({ ok: false, error: `Elige una cantidad entre 1 y ${IMPORTE_MAX} € y si es cada mes o una vez.` }, 400);
-  const s = await stripe(env, '/checkout/sessions', camposCheckout(importe, cada), crypto.randomUUID());
+  const s = await stripeCheckout(env, camposCheckout(importe, cada));
   let url = null;
   try { const u = new URL(s?.url ?? ''); if (u.protocol === 'https:' && u.hostname === 'checkout.stripe.com') url = u.href; } catch { /* sin URL */ }
   if (!url || s.livemode !== !modoPruebas(env)) return json({ ok: false, error: 'No se ha podido abrir el pago. Inténtalo de nuevo.' }, 503);
@@ -126,7 +130,8 @@ export function leerEvento(e) {
   } else if (e?.type === 'invoice.paid') {
     // Desde 2025 la suscripción y sus metadatos van en invoice.parent.subscription_details.
     const meta = o.parent?.subscription_details?.metadata ?? o.subscription_details?.metadata ?? {};
-    if (meta.origen === 'apoyo' && Number(o.amount_paid) > 0) fila = { id: `stripe:${o.id}`, tipo: 'cuota.pagada', importe: euros(o.amount_paid), moneda: o.currency, el: fecha(o.status_transitions?.paid_at ?? o.created) };
+    // La cuota de socio (worker/socios.js) es dinero que entra igual que una cuota de apoyo.
+    if ((meta.origen === 'apoyo' || meta.origen === 'socio') && Number(o.amount_paid) > 0) fila = { id: `stripe:${o.id}`, tipo: 'cuota.pagada', importe: euros(o.amount_paid), moneda: o.currency, el: fecha(o.status_transitions?.paid_at ?? o.created) };
   } else if (e?.type === 'charge.refunded' && o.metadata?.origen === 'apoyo') {
     // amount_refunded es lo devuelto en total: en una segunda devolución parcial solo cuenta lo nuevo.
     const antes = Number(e.data?.previous_attributes?.amount_refunded) || 0, ahora = Number(o.amount_refunded) || 0;
@@ -147,8 +152,10 @@ async function aviso(request, env) {
   try { e = JSON.parse(cuerpo); } catch { return json({ ok: false, error: 'json' }, 400); }
   // Un evento del otro modo (pruebas frente a real) no es de esta configuración.
   if (e?.livemode !== !modoPruebas(env)) return json({ ok: false, error: 'modo' }, 400);
+  // El alta y los pagos de los socios se apuntan aparte (tabla `socios`); su dinero, además, como cualquier cuota.
+  const socio = await apuntarSocio(env, e);
   const f = leerEvento(e);
-  if (!f) return json({ ok: true, ignorado: true });
+  if (!f) return json({ ok: true, ...(socio ? { socio: true } : { ignorado: true }) });
   await env.DB.prepare('CREATE TABLE IF NOT EXISTS apoyo_bmc (id TEXT PRIMARY KEY, tipo TEXT NOT NULL, importe REAL NOT NULL, moneda TEXT NOT NULL, el TEXT NOT NULL, recibido_el TEXT NOT NULL, claves TEXT)').run();
   await env.DB.prepare('INSERT OR IGNORE INTO apoyo_bmc (id, tipo, importe, moneda, el, recibido_el, claves) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)')
     .bind(f.id, f.tipo, f.importe, f.moneda, f.el, new Date().toISOString(), `stripe:${e.type}`).run();

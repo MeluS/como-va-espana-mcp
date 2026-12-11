@@ -22,6 +22,7 @@ import { datoCorto, buscar } from './herramientas.js';
 import { SALIDA_RESUMEN } from './contratos.js';
 import { aportacionesDelMes } from '../apoyo.js';
 import { estadoStripe } from '../apoyo-stripe.js';
+import { resumenSocios } from '../socios.js';
 import { sueldoNeto, puestoSalario, frasePuesto, COTIZACION, COTIZACION_EMPRESA } from '../../src/lib/nomina.ts';
 import { reciboImpuestos } from '../../src/lib/recibo.ts';
 import { portadaVigente } from './titulares-portada.js';
@@ -1417,6 +1418,13 @@ async function aportadoEsteMes(ctx) {
   } catch { return null; }
 }
 
+async function sociosHoy(ctx) {
+  try {
+    const s = await resumenSocios(ctx.env ?? {});
+    return sinVacios({ socios_hoy: s.socios, con_cuantos_se_paga_la_web: s.meta, cuota: 'La misma para todos: 3 € al mes o 30 € al año. Solo personas, nunca empresas, partidos ni organizaciones. No cierra ningún dato ni decide qué se publica.', hazte_socio: `${SITE}/socios/` });
+  } catch { return null; }
+}
+
 /** Lo que cuesta este mes de verdad, como la franja, /apoya/ y /cuentas/; el estimado si D1 falla. */
 async function costeEsteMes(ctx) {
   try {
@@ -1527,7 +1535,7 @@ async function sobre(ctx, args) {
     },
     licencia: { nombre: LICENSE.name, texto: LICENSE.long, url: LICENSE.url, condiciones: `La licencia general se aplica a la elaboración propia de ${SITE_NAME}; cada fuente conserva sus condiciones. Los estudios de OCU tienen derechos por edición y canal y no heredan esta licencia. Las encuestas y los resultados históricos recopilados en Wikipedia llevan CC BY-SA 4.0. Dos fuentes oficiales piden más que citar: los datos de la CNMC (telecomunicaciones) son CC BY-SA 4.0, así que lo derivado se comparte con la misma licencia, y los de Red Eléctrica (generación, demanda y PVPC) solo admiten uso informativo y no comercial; cada indicador lo dice en su campo «licencia».` },
     financiacion: sinVacios({
-      como_se_paga: 'La paga quien la hace, con la ayuda de aportaciones voluntarias de los lectores (con tarjeta en Stripe o en Buy Me a Coffee). No recibe dinero de partidos, gobiernos ni empresas, ni lleva publicidad. No hace falta pagar para usar la web, los datos ni este servidor.',
+      como_se_paga: 'La paga quien la hace, con la ayuda de los socios (una cuota fija de 3 € al mes o 30 € al año, solo personas) y de aportaciones voluntarias de los lectores (con tarjeta en Stripe o en Buy Me a Coffee). No recibe dinero de partidos, gobiernos ni empresas, ni lleva publicidad. No hace falta pagar para usar la web, los datos ni este servidor.',
       reglas_del_dinero: REGLAS_DINERO_TEXTO,
       gastos_al_mes: GASTOS_WEB.map((g) => sinVacios({ que: g.que, para: g.para, euros: Math.round(g.euros_mes * 100) / 100, estimado: g.estimado || null, nota: g.nota })),
       // Lo mismo que la web (decisión del 9-12-2026): lo que cuesta este mes de verdad, con la IA del chat gastada en
@@ -1536,6 +1544,8 @@ async function sobre(ctx, args) {
       total_estimado_al_mes_euros: Math.round(TOTAL_MES),
       cifras_de: REVISADO,
       aportado_este_mes: await aportadoEsteMes(ctx),
+      // Socios con cuota fija (worker/socios.js, /socios/): cuántos hay hoy y cuántos pagarían lo que cuesta el mes.
+      socios: await sociosHoy(ctx),
       // Las cuentas de /cuentas/ (worker/cuentas.js): lo que entra y lo que cuesta cada mes, con la IA del chat gastada de verdad.
       cuentas_por_mes: await cuentasPorMes(ctx),
       excedente: EXCEDENTE,
