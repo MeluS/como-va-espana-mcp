@@ -1423,6 +1423,17 @@ for (const a of ACTIVIDADES_CLASE) await caso('actividades_de_clase', { activida
   const pagina = await limpio(new URL(o.enlace).pathname);
   assert.ok(pagina.includes(o.titulo) && pagina.includes(o.preguntas[0].respuesta_modelo.slice(0, 60)), `la página de ${a.actividad} no dice lo mismo`);
   assert.ok(!POLITICA.test(JSON.stringify([o.titulo, o.objetivo, o.pasos, o.preguntas, o.solucion_con_los_datos_de_hoy])), `${a.actividad}: nombres de partidos o presidentes`);
+  // Descargas (Word, Excel y PowerPoint): cada enlace es un fichero de la web y es un ZIP de Office.
+  assert.ok(Object.keys(o.descargas ?? {}).length === 4, `descargas de ${a.actividad}`);
+  if (hayDist) for (const u of Object.values(o.descargas)) {
+    const f = `${DIST}${new URL(u).pathname.slice(1)}`;
+    assert.ok(fs.existsSync(f) && fs.readFileSync(f).subarray(0, 2).toString() === 'PK', `falta o no es de Office: ${u}`);
+  }
+});
+await caso('actividades_de_clase', { curso: 'bach' }, 'ok', (o) => {
+  const p = o.packs_por_curso?.bach;
+  assert.ok(p && Object.keys(o.packs_por_curso).length === 1 && p.word_alumnado.endsWith('/docentes/pack/bach-alumnado.docx'), `pack de Bachillerato: ${JSON.stringify(o.packs_por_curso)}`);
+  if (hayDist) for (const u of [p.word_alumnado, p.word_con_soluciones]) assert.ok(fs.existsSync(`${DIST}${new URL(u).pathname.slice(1)}`), `falta ${u}`);
 });
 // Guías «Cómo leer…»: la lista sin filtros, cada guía con su ejemplo de hoy y su página.
 let GUIAS_CLASE = [];
