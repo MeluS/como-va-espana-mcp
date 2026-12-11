@@ -1307,7 +1307,9 @@ const historiaComoLaPagina = async (o) => {
 };
 let OTRAS_HISTORIAS = [];
 await caso('historias', {}, 'ok', async (o) => {
-  assert.equal(o.historia, 'renta-y-edad');
+  // Sin `historia`, la más reciente: sale una nueva cada lunes.
+  assert.match(o.publicada, /^\d{4}-\d{2}-\d{2}$/);
+  assert.ok(o.otras_historias.every((x) => x.publicada <= o.publicada), 'la primera es la más reciente');
   await historiaComoLaPagina(o);
   OTRAS_HISTORIAS = o.otras_historias;
   assert.ok(OTRAS_HISTORIAS.length >= 5, `otras historias: ${OTRAS_HISTORIAS.length}`);

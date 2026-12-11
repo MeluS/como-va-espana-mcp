@@ -751,7 +751,7 @@ export function ficherosMcp(): Map<string, () => string> {
   f.set('historias.json', () => json({
     minimo_habitantes: CIUDAD_MIN,
     historias: historias().map((h) => ({
-      id: h.id, tema: h.tema, href: h.href, titular: h.titular, entradilla: h.entradilla, hechos: h.hechos, medida: h.medida, ayuda: h.ayuda, notas: h.notas, fuentes: h.fuentes, r: Math.round(h.r * 1000) / 1000, lineal: Math.round(h.lineal * 1000) / 1000, tramo: h.tramo,
+      id: h.id, tema: h.tema, publicada: h.publicada, href: h.href, titular: h.titular, entradilla: h.entradilla, hechos: h.hechos, medida: h.medida, ayuda: h.ayuda, notas: h.notas, fuentes: h.fuentes, r: Math.round(h.r * 1000) / 1000, lineal: Math.round(h.lineal * 1000) / 1000, tramo: h.tramo,
       x: { id: h.x.id, nombre: h.x.nombre, unidad: h.x.unidad, con: h.x.con, dec: h.x.dec, t: h.x.t, periodo: h.x.periodo, fuente: h.x.fuente, fuente_url: h.x.fuenteUrl, mediana: h.medianaX },
       y: { id: h.y.id, nombre: h.y.nombre, unidad: h.y.unidad, con: h.y.con, dec: h.y.dec, t: h.y.t, periodo: h.y.periodo, fuente: h.y.fuente, fuente_url: h.y.fuenteUrl, mediana: h.medianaY },
       sin_dato: h.sinDato, puntos: h.puntos.map((p) => [p.codigo, p.nombre, p.href, p.x, p.y, p.pob]),

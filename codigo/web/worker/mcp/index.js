@@ -112,6 +112,8 @@ async function ejecutar(h, args, pet) {
         ? `La fuente declaró una antigüedad de ${obj.fuente.edad_cache_http_segundos} segundos para esta respuesta.`
         : 'La fuente puede responder desde caché. Se desconoce la edad de la copia. El periodo de cada cifra indica cuándo se midió.',
     };
+    // Una búsqueda que no encuentra nada suma en «(sin resultado) herramienta», sin el texto buscado (worker/busquedas.js).
+    if (obj && (obj.encontrados === 0 || obj.encontradas === 0)) apuntar(pet, `${SIN_RESULTADO} ${h.nombre}`);
     if (h.salida) h.salida.parse(obj);
     return await resultado(obj, !!(h.salida && h.copia));
   } catch (e) {
@@ -231,6 +233,7 @@ const mcp = createMcpHandler(servidor, { maxRequestBodySize: MAX_ENTRADA, onerro
 // --- Uso ----------------------------------------------------------------------------------------------------
 
 export const CONEXION = '(conexión)'; // no es una herramienta: cuenta los `initialize` (ver panel.js)
+export const SIN_RESULTADO = '(sin resultado)'; // delante del nombre: búsquedas de esa herramienta que no encontraron nada
 const CLIENTES = [[/claude/i, 'claude'], [/openai|chatgpt/i, 'chatgpt'], [/cursor/i, 'cursor'], [/vscode|copilot|visual studio/i, 'vscode'], [/gemini|google/i, 'google'], [/mistral|le ?chat/i, 'mistral'], [/inspector/i, 'inspector'], [/python|node|undici|curl|go-http|okhttp|axios/i, 'programa']];
 const clienteDe = (ua) => CLIENTES.find(([re]) => re.test(ua ?? ''))?.[1] ?? 'otros';
 let tabla = false;

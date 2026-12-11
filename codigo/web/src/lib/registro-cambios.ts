@@ -4,6 +4,7 @@
 // La comprobación de cada PR está en web/scripts/registro-cambios.mjs; las reglas, en CLAUDE.md.
 import fs from 'node:fs';
 import path from 'node:path';
+import { CALENDARIO, hoyHistorias } from './historias';
 
 export type TipoCambio = 'seccion' | 'datos' | 'herramienta' | 'mcp' | 'chat' | 'diseno' | 'mejora' | 'difusion';
 export type Cambio = { fecha: string; tipo: TipoCambio; titulo: string; texto?: string; enlace?: string };
@@ -39,6 +40,10 @@ export function loadCambios(): Cambio[] {
       if (fallo) throw new Error(`registro-cambios/${f}: entrada «${e.titulo ?? '?'}» con ${fallo} no válido.`);
       todos.push({ fecha: e.fecha, tipo: e.tipo, titulo: e.titulo.trim(), ...(e.texto ? { texto: e.texto.trim() } : {}), ...(e.enlace ? { enlace: e.enlace } : {}), orden: todos.length });
     }
+  }
+  // Las historias con datos que salen solas cada lunes (src/lib/historias.ts) se apuntan el día que se publican.
+  for (const h of CALENDARIO.filter((x) => x.desde > '2026-12-10' && x.desde <= hoyHistorias())) {
+    todos.push({ fecha: h.desde, tipo: 'datos', titulo: `Historia con datos de la semana: ${h.tema[0].toLowerCase()}${h.tema.slice(1)}`, texto: 'Dos datos, uno frente al otro, en las ciudades de más de 50.000 habitantes, con una gráfica para buscar la tuya.', enlace: `/historias/${h.id}/`, orden: todos.length });
   }
   todos.sort((a, b) => b.fecha.localeCompare(a.fecha) || a.orden - b.orden);
   cache = todos.map(({ orden, ...c }) => c);

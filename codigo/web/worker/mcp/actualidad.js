@@ -1109,7 +1109,7 @@ async function actividadesDeClase(ctx, args) {
 
 async function historiasDatos(ctx, args) {
   const K = await leer(ctx, '/mcp-datos/historias.json', 'las historias con datos');
-  const lista = K.historias.map((h) => ({ historia: h.id, tema: h.tema, titular: h.titular, enlace: `${SITE}${h.href}` }));
+  const lista = K.historias.map((h) => ({ historia: h.id, tema: h.tema, titular: h.titular, publicada: h.publicada, enlace: `${SITE}${h.href}` }));
   const h = args.historia ? K.historias.find((x) => x.id === slug(args.historia) || norm(x.tema) === norm(args.historia)) : K.historias[0];
   if (!h) throw new Aviso(`No hay ninguna historia «${args.historia}».`, { historias: lista });
   const enlace = `${SITE}${h.href}`;
@@ -1134,7 +1134,7 @@ async function historiasDatos(ctx, args) {
   const ordenadas = h.puntos.slice().sort((a, b) => b[orden] - a[orden]);
   const eje = (e) => ({ indicador: e.id, nombre: e.nombre, unidad: e.unidad, periodo: e.t, periodo_texto: e.periodo, mediana_de_las_ciudades: e.mediana, fuente: sinVacios({ nombre: e.fuente, url: e.fuente_url }), enlace: `${SITE}/indicador/${e.id}/` });
   return sinVacios({
-    historia: h.id, tema: h.tema,
+    historia: h.id, tema: h.tema, publicada: h.publicada,
     titular: h.titular,
     texto: `${h.titular}. ${h.y.nombre} (${h.y.periodo}) frente a ${h.x.nombre.toLowerCase()} (${h.x.periodo}) en ${h.puntos.length} ciudades de más de ${n(K.minimo_habitantes)} habitantes. ${h.medida}`,
     que_es: h.entradilla,
@@ -1800,9 +1800,9 @@ export const ACTUALIDAD = [
   {
     nombre: 'historias',
     titulo: 'Historias con datos cruzados',
-    descripcion: 'Las historias con datos cruzados de la web: dos datos, uno frente al otro, en las ciudades de más de 50.000 habitantes, con lo que se ve y sin decir por qué pasa. Hay seis: renta y edad, paro y renta, esperanza de vida y renta, precio de la vivienda y renta, desigualdad y renta, y criminalidad y renta (sin `historia`, la lista sale en `otras_historias`). Da el titular, la correlación, las ciudades de los extremos, la fuente y el periodo de cada dato y, con `ciudad`, dónde cae una ciudad. No atribuyas causas. Úsalo para «¿las ciudades más envejecidas son más pobres?», «¿hay menos paro en las ciudades ricas?», «¿se vive más años donde hay más renta?», «¿hay más delitos en las ciudades pobres?» o «¿dónde está Getafe en renta y edad?».',
+    descripcion: 'Las historias con datos cruzados de la web: dos datos, uno frente al otro, en las ciudades de más de 50.000 habitantes, con lo que se ve y sin decir por qué pasa. Sale una nueva cada lunes: sin `historia` da la más reciente y la lista de las demás en `otras_historias` (renta y edad, paro y renta, vivienda y renta, criminalidad y renta…), cada una con su fecha en `publicada`. Da el titular, la correlación, las ciudades de los extremos, la fuente y el periodo de cada dato y, con `ciudad`, dónde cae una ciudad. No atribuyas causas. Úsalo para «¿las ciudades más envejecidas son más pobres?», «¿hay menos paro en las ciudades ricas?», «¿se vive más años donde hay más renta?», «¿hay más delitos en las ciudades pobres?» o «¿dónde está Getafe en renta y edad?».',
     entrada: z.object({
-      historia: texto(60).optional().describe('Qué historia: «renta-y-edad» (por defecto), «paro-y-renta», «esperanza-de-vida-y-renta», «vivienda-y-renta», «desigualdad-y-renta» o «criminalidad-y-renta».'),
+      historia: texto(60).optional().describe('Qué historia, por su identificador o su tema, por ejemplo «renta-y-edad», «paro-y-renta» o «criminalidad-y-renta». Sin ella, la más reciente (la de esta semana).'),
       ciudad: texto(80).optional().describe('Una ciudad de más de 50.000 habitantes (nombre o código INE) para ver sus dos datos y su puesto.'),
       orden: z.enum(['y', 'x']).optional().describe('Por qué dato se ordena la lista de ciudades: `y`, el vertical (el primero del nombre de la historia; por defecto) o `x`, el horizontal.'),
       limite: limite(160, 10),
