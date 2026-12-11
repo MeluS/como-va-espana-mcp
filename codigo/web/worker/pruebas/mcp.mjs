@@ -1285,6 +1285,18 @@ await caso('juego_mas_o_menos', {}, 'ok', (o) => {
   for (const p of o.preguntas.filter((x) => /alquiler anunciado/i.test(x.tema))) assert.ok(/Fotocasa/.test(p.contexto + p.solucion), 'alquiler sin Fotocasa');
 });
 await caso('juego_mas_o_menos', { fecha: '2026-12-11' }, 'ok', (o) => assert.ok(o.juego.endsWith('n.º 1'), o.juego));
+// «Juegos de hoy»: los cinco juegos con su solución, periodo y fuente; la provincia con la distancia de cada intento.
+await caso('juegos_del_dia', {}, 'ok', (o) => {
+  assert.ok(o.ordena?.lugares?.length === 5 && o.ordena.solucion.length === 5 && o.ordena.periodo, `ordena: ${JSON.stringify(o.ordena).slice(0, 300)}`);
+  assert.ok(o.provincia?.pistas?.length === 5 && o.provincia.solucion && o.provincia.distancias.length >= 50 && o.provincia.distancias.every((d) => d.km > 0 && d.hacia), 'provincia');
+  assert.ok(o.grafica?.opciones?.length === 4 && o.grafica.puntos.length >= 15 && o.grafica.pistas.length === 4, 'gráfica');
+  assert.ok(o.afina && o.afina.minimo < o.afina.maximo && o.afina.solucion, 'afina');
+  assert.ok(o.ano?.datos?.length === 3 && o.ano.solucion >= 1995, 'año');
+  if (/alquiler anunciado/i.test(o.ordena.tema)) assert.match(JSON.stringify(o.ordena), /Fotocasa/);
+});
+await caso('juegos_del_dia', { juego: 'grafica', fecha: '2026-12-11' }, 'ok', (o) => assert.ok(o.grafica && !o.ordena && o.numero === 1, JSON.stringify(o).slice(0, 200)));
+await caso('juegos_del_dia', { fecha: '2999-01-01' }, 'aviso');
+await caso('juegos_del_dia', { fecha: '2026-12-01' }, 'aviso');
 await caso('juego_mas_o_menos', { fecha: '2999-01-01' }, 'aviso');
 await caso('juego_mas_o_menos', { fecha: 'mañana' }, 'aviso');
 // «¿Dónde vivirías mejor?»: sin pesos no hay clasificación; con pesos, cada lugar con su porqué, el periodo y la fuente.

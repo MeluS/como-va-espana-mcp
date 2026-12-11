@@ -36,6 +36,7 @@ export const EJEMPLOS = {
   donde_vivir: {"alquiler": 4, "paro": 3, "sol": 1},
   desde_que_naciste: {"ano": 1990},
   juego_mas_o_menos: {},
+  juegos_del_dia: { juego: 'provincia' },
   calcular_tu_inflacion: {"lugar": "Madrid"},
   datos_a_fondo: {"tema": "piramide_de_poblacion"},
   glosario: {"termino": "IPC"},

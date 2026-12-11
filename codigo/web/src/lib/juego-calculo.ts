@@ -39,7 +39,7 @@ export type JuegoPregunta = {
 };
 
 /** Número aleatorio repetible a partir de una cadena (la fecha): mulberry32 sobre un hash FNV. */
-function azar(semilla: string) {
+export function azar(semilla: string) {
   let h = 2166136261;
   for (let k = 0; k < semilla.length; k++) { h ^= semilla.charCodeAt(k); h = Math.imul(h, 16777619); }
   let a = h >>> 0;
@@ -51,6 +51,9 @@ function azar(semilla: string) {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
+
+/** Primer día de los juegos diarios: el n.º 1. */
+export const INICIO_JUEGOS = '2026-12-11';
 
 const DIA = 86400000;
 /** Número del juego de una fecha (AAAA-MM-DD): el primero es el n.º 1. */

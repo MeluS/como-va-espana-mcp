@@ -5,6 +5,7 @@ import { z } from 'zod';
 import { SITE } from '../../src/lib/reuse.ts';
 import { desdeQueNaciste } from '../../src/lib/naciste-calculo.ts';
 import { juegoDelDia, hoyEnEspana, numeroDe } from '../../src/lib/juego-calculo.ts';
+import { ordenaDelDia, provinciaDelDia, provinciaIntento, graficaDelDia, afinaDelDia, anoDelDia, JUEGOS } from '../../src/lib/juegos-calculo.ts';
 import { cargar } from './datos.js';
 import { Aviso, VIA, sinVacios } from './comun.js';
 
@@ -59,6 +60,58 @@ async function juego(ctx, args) {
   });
 }
 
+function fechaJuego(args, inicio) {
+  const hoy = hoyEnEspana();
+  if (!args.fecha) return hoy;
+  const fecha = String(args.fecha).slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(fecha) || Number.isNaN(Date.parse(fecha))) throw new Aviso('La fecha va como AAAA-MM-DD («2026-12-11»).');
+  if (fecha > hoy) throw new Aviso('El juego de un día futuro no se puede ver antes de tiempo.');
+  if (numeroDe({ inicio }, fecha) < 1) throw new Aviso(`El primer juego fue el ${inicio}.`);
+  return fecha;
+}
+
+const fuenteCorta = (f) => String(f).split(/[;(]/)[0].trim();
+
+async function juegos(ctx, args) {
+  const [J, X] = await Promise.all([cargar(ctx, '/juego/datos.json'), cargar(ctx, '/juegos/datos.json')]);
+  if (!J?.duelos?.length || !X?.graficas?.length) throw new Aviso('Los juegos de hoy no están disponibles ahora mismo.');
+  const fecha = fechaJuego(args, X.inicio);
+  const cual = args.juego ?? 'todos';
+  const out = { fecha, numero: numeroDe(X, fecha) };
+  const quiere = (id) => cual === 'todos' || cual === id;
+  if (quiere('ordena')) {
+    const G = ordenaDelDia(J, fecha);
+    if (G) out.ordena = sinVacios({ juego: 'Ordena', como_jugar: 'Enseña los cinco lugares en este orden y pide que los ordene de más a menos. Después di cuántos ha dejado en su sitio y da la solución con las cifras.', tema: G.tema, pregunta: G.pregunta, lugares: G.lugares.map((l) => l.n), solucion: G.solucion.map((l) => `${l.n}: ${l.texto}`), periodo: G.periodo, fuente: fuenteCorta(G.fuente), nota: G.nota ?? null, enlace: G.enlace });
+  }
+  if (quiere('provincia')) {
+    const G = provinciaDelDia(J, X, fecha);
+    if (G) out.provincia = {
+      juego: 'La provincia misteriosa',
+      como_jugar: `Da la primera pista y pide una provincia. Si falla, di a cuántos kilómetros está y hacia dónde (de \`distancias\`) y da la pista siguiente; la última es \`pista_final\`. Hay ${G.intentos} intentos. No digas la solución antes.`,
+      pistas: G.pistas.map((p) => `${p.tema}: ${p.texto} (${p.periodo}). ${p.puesto}.`), pista_final: G.pista_final, intentos: G.intentos,
+      solucion: G.provincia.n, enlace: G.enlace,
+      distancias: G.provincias.filter((p) => p.c !== G.provincia.c).map((p) => { const r = provinciaIntento(G, X, p.c); return { provincia: p.n, km: r.km, hacia: r.hacia }; }),
+    };
+  }
+  if (quiere('grafica')) {
+    const G = graficaDelDia(X, fecha);
+    if (G) out.grafica = { juego: 'La gráfica sin título', como_jugar: 'Describe la forma de la línea (o dibújala con los puntos) sin decir qué dato es y da las cuatro opciones. Con cada fallo, da la pista siguiente. No digas la solución antes.', puntos: G.puntos.map((p) => [p.t.slice(0, 4), p.v]), opciones: G.opciones.map((o) => o.nombre), pistas: G.pistas, solucion: G.solucion, enlace: G.serie.enlace };
+  }
+  if (quiere('afina')) {
+    const G = afinaDelDia(J, fecha, X);
+    if (G) out.afina = sinVacios({ juego: 'Afina', como_jugar: 'Haz la pregunta y pide una cifra entre el mínimo y el máximo. Después da el dato y los puntos: 100 menos 400 por cada parte del recorrido que se desvíe (cero si se aleja una cuarta parte).', pregunta: G.pregunta, pista: G.pista, minimo: G.min, maximo: G.max, solucion: G.texto, periodo: G.periodo, fuente: fuenteCorta(G.fuente), nota: G.nota ?? null, enlace: G.enlace });
+  }
+  if (quiere('ano')) {
+    const G = anoDelDia(X, fecha);
+    if (G) out.ano = { juego: '¿En qué año?', como_jugar: `Da los tres datos y pide un año entre ${G.desde} y ${G.hasta}. Si acierta, 100 puntos; 15 menos por cada año de diferencia.`, datos: G.datos.map((d) => `${d.tema}: ${d.texto}`), solucion: G.ano, detalle: G.datos.map((d) => `${d.tema}: ${d.texto} (${d.periodo}, ${fuenteCorta(d.fuente)})`) };
+  }
+  if (cual === 'todos' || cual === 'mas_o_menos') out.mas_o_menos = 'Las cinco preguntas de «¿Más o menos?» se piden con la herramienta `juego_mas_o_menos`.';
+  out.enlace = `${SITE}/juegos/`;
+  out.aviso = fecha === hoyEnEspana() ? null : 'Es el juego de otro día: las cifras son las del último dato publicado hoy.';
+  out.como_citar = `«Juegos de hoy», ${VIA} (${SITE}/juegos/), con los últimos datos de cada organismo.`;
+  return sinVacios(out);
+}
+
 export const NACISTE = [{
   nombre: 'desde_que_naciste',
   titulo: 'España desde que naciste: cuánto ha cambiado todo desde un año',
@@ -76,4 +129,13 @@ export const NACISTE = [{
     fecha: z.string().max(10).optional().describe('El día del juego, AAAA-MM-DD (por defecto, hoy en España). No vale un día futuro.'),
   }),
   hacer: juego,
+}, {
+  nombre: 'juegos_del_dia',
+  titulo: 'Juegos de hoy: Ordena, La provincia misteriosa, La gráfica sin título, Afina y ¿En qué año?',
+  descripcion: 'Los juegos diarios de la web (/juegos/), los mismos para todos y con el último dato publicado: «Ordena» (cinco provincias de más a menos en un dato), «La provincia misteriosa» (adivinarla con pistas de datos, con la distancia y el rumbo de cada intento), «La gráfica sin título» (qué dato de España dibuja una serie de unos treinta años, entre cuatro), «Afina» (acertar una cifra) y «¿En qué año?» (tres datos de un mismo año). Trae cada juego con su solución, periodo y fuente. Úsalo cuando la persona quiera jugar: juega por turnos y no enseñes la solución antes de que conteste. Para las preguntas de «¿Más o menos?», `juego_mas_o_menos`.',
+  entrada: z.object({
+    juego: z.enum(['todos', 'ordena', 'provincia', 'grafica', 'afina', 'ano']).optional().describe('Un juego («ordena», «provincia», «grafica», «afina», «ano») o «todos» (por defecto).'),
+    fecha: z.string().max(10).optional().describe('El día del juego, AAAA-MM-DD (por defecto, hoy en España). No vale un día futuro.'),
+  }),
+  hacer: juegos,
 }];
