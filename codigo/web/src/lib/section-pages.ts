@@ -296,7 +296,7 @@ export const SECTION_PAGES: Record<string, SectionPage> = {
     headline: (c) => ['El ', `${n(c.v, 1)} %`, ' de la energía que se consume es renovable'],
     charts: [{ a: 'electricidad-renovables', title: 'Electricidad renovable: España frente a la UE' }, { a: 'precio-electricidad', title: 'Precio de la electricidad · ' + ambitoIndicador('precio-electricidad'), aLabel: ambitoIndicador('precio-electricidad') }, { a: 'agua-embalsada' }, { a: 'emisiones-gei' }],
     groups: [
-      { title: 'Energía y clima', ids: ['renovables', 'dependencia-energetica', 'consumo-energia-final-hab', 'emisiones-gei', 'emisiones-gei-trimestre', 'superficie-ecologica-pct', 'espacios-protegidos-pct', 'capturas-pesca'] },
+      { title: 'Energía y clima', ids: ['renovables', 'dependencia-energetica', 'consumo-energia-final-hab', 'emisiones-gei', 'emisiones-gei-trimestre', 'superficie-ecologica-pct', 'espacios-protegidos-pct', 'cosecha-cereales', 'capturas-pesca'] },
       { title: 'Calidad del aire', ids: ['particulas-pm25', 'particulas-pm10'] },
       { title: 'Electricidad', ids: ['demanda-electrica', 'demanda-electrica-hab', 'generacion-electrica-ree', 'generacion-renovable-ree', 'precio-electricidad', 'precio-luz-pvpc', 'electricidad-fosiles', 'emisiones-co2-electricidad', 'factor-emision-electricidad'] },
       { title: 'Lo que pagan los hogares por la energía', ids: ['precio-luz-hogares', 'precio-gas-hogares', 'precio-gas-mibgas'] },
