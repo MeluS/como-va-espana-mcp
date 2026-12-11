@@ -94,6 +94,8 @@ const DATOS = {
   'transporte/aeropuertos.json': ['consultar_indicador', { indicador: 'pasajeros-aeropuertos' }, 'por_aeropuerto'],
   'transporte/puertos.json': ['consultar_indicador', { indicador: 'mercancias-puertos' }, 'por_autoridad_portuaria'],
   'transporte/aeropuertos-meses.json': { fuera: 'Histórico mes a mes de cada aeropuerto que guarda el script para no volver a descargar los años ya leídos; la serie de España, comunidad y provincia ya está en consultar_indicador y consultar_territorio' },
+  'transporte/aeropuertos-meses-operaciones.json': { fuera: 'Operaciones mes a mes de cada aeropuerto que guarda el script para no volver a descargar los años ya leídos; la serie de España, comunidad y provincia ya está en consultar_indicador y consultar_territorio' },
+  'transporte/aeropuertos-meses-mercancias.json': { fuera: 'Mercancía mes a mes de cada aeropuerto que guarda el script para no volver a descargar los años ya leídos; la serie de España, comunidad y provincia ya está en consultar_indicador y consultar_territorio' },
   'transporte/puertos-meses.json': { fuera: 'Histórico mes a mes de cada autoridad portuaria que guarda el script para no volver a descargar los años ya leídos; la serie de España, comunidad y provincia ya está en consultar_indicador y consultar_territorio' },
   'calidad/calidad.json': ['sobre_los_datos', {}, 'control_de_calidad'],
   'calidad/contraste.json': ['sobre_los_datos', {}, 'control_de_calidad'],

@@ -1105,8 +1105,8 @@ function widgetDe(l) {
 }
 
 const COMPARABLE = /%|€|por |índice|años|‰|veces|puntos|alumnos|hijos|días|UE = 100/;
-// Caracteres de `datos` a partir de los cuales la ficha entera de un lugar se aligera (la respuesta admite 70.000 en total).
-const FICHA_ENTERA_MAX = 60_000;
+// Caracteres de la respuesta a partir de los cuales la ficha entera de un lugar se aligera (la respuesta admite 70.000).
+const FICHA_ENTERA_MAX = 68_000;
 
 async function consultarTerritorio(ctx, args) {
   if (!args.indicador && conFechas(args)) rango(args);
@@ -1139,27 +1139,6 @@ async function consultarTerritorio(ctx, args) {
       if (!seccion) throw new Aviso(`No hay ninguna sección «${args.seccion}».`, { secciones: [...ix.secciones].map(([id, nombre]) => ({ id, nombre })) });
     }
     const ficha = l.nivel === 'muni' ? await fichaMunicipio(ctx, ix, l, seccion, args.detalle) : await fichaTerritorio(ctx, ix, l, seccion, args.detalle);
-    // La ficha entera de una comunidad roza lo que cabe en una respuesta (MAX_TEXTO). Antes de que un indicador más la haga
-    // fallar, se queda sin el dato de hace un año de cada fila, que sigue saliendo con `seccion` o con `indicador`.
-    // Si aun así no cabe (más de 300 datos en una comunidad), se quita lo que se repite en `texto` (unidad y periodo), el
-    // código de la serie, el nombre largo de la fuente (queda el organismo) y, en último caso, la cifra sin redondear; todo
-    // sigue saliendo completo con `seccion` o con `indicador`.
-    let recortada = null;
-    if (args.detalle === 'todo' && !seccion && JSON.stringify(ficha.datos).length > FICHA_ENTERA_MAX) {
-      const pasos = [
-        ['`hace_un_anio`', ({ hace_un_anio: _h, ...f }) => f],
-        ['el código de la serie y la unidad y el periodo sueltos (siguen en `texto`)', ({ codigo_serie: _c, periodo_codigo: _p, periodo: _q, unidad: _u, ...f }) => f],
-        ['el nombre completo de la fuente (queda el organismo)', (f) => (f.fuente ? { ...f, fuente: String(f.fuente).split(/[,(]/)[0].trim() } : f)],
-        ['la cifra sin redondear (`valor`)', ({ valor: _v, ...f }) => f],
-      ];
-      const quitados = [];
-      for (const [que, quitar] of pasos) {
-        if (JSON.stringify(ficha.datos).length <= FICHA_ENTERA_MAX) break;
-        ficha.datos = ficha.datos.map(quitar);
-        quitados.push(que);
-      }
-      recortada = `Para que la ficha entera quepa en una respuesta, las filas van sin ${quitados.join('; ')}. Pide una \`seccion\` para verlo todo.`;
-    }
     const anunciado = !seccion || seccion === 'vivienda' ? await alquilerAnunciado(ctx, l.nivel, l.codigo, l.nombre, l.href) : null;
     // Una comunidad, frente a las regiones de la UE (Eurostat, NUTS 2).
     const europa = l.nivel === 'ccaa' && !seccion ? europaDe(await cargar(ctx, '/mcp-datos/regiones-ue.json'), l.codigo) : [];
@@ -1167,8 +1146,8 @@ async function consultarTerritorio(ctx, args) {
     const trafico = (l.nivel === 'ccaa' || l.nivel === 'prov') && (!seccion || seccion === 'servicios-publicos') ? await trafico24h(ctx, l) : null;
     // Un municipio: si es zona de mercado residencial tensionado (Ministerio de Vivienda, Ley 12/2023).
     const zona = l.nivel === 'muni' && (!seccion || seccion === 'vivienda') ? zonaDeMunicipio(await cargar(ctx, '/mcp-datos/zonas-tensionadas.json'), l.codigo, l.nombre) : null;
-    return {
-      lugar: cabeceraLugar(l), ...(nota ? { aviso: nota } : {}), ...(anunciado ? { alquiler_anunciado: anunciado } : {}), ...ficha, ...(recortada ? { aviso_de_tamano: recortada } : {}),
+    const out = {
+      lugar: cabeceraLugar(l), ...(nota ? { aviso: nota } : {}), ...(anunciado ? { alquiler_anunciado: anunciado } : {}), ...ficha,
       ...(europa.length ? { europa: { que_es: 'Esta comunidad entre las regiones NUTS 2 de los 27 países de la Unión Europea, con la misma definición en todas (Eurostat). Para el dato de España por comunidad, el del INE en `datos`, que puede ser más reciente.', fuente: 'Eurostat, estadísticas regionales', indicadores: europa.map(({ indicador_web: _w, ...e }) => e), enlace: `${abs(l.href)}#europa` } } : {}),
       ...(trafico ? { muertes_en_carretera_este_ano: trafico } : {}),
       ...(zona ? { zona_tensionada: { ...zona, enlace: zona.declarada ? `${abs(l.href)}#zona-tensionada` : `${SITE}/vivienda/#zonas-tensionadas` } } : {}),
@@ -1180,6 +1159,31 @@ async function consultarTerritorio(ctx, args) {
       enlace: abs(l.href),
       como_citar: `Datos de ${l.nombre} según las fuentes oficiales indicadas en cada dato, ${VIA} (${abs(l.href)}).`,
     };
+    // La ficha entera de una comunidad roza lo que cabe en una respuesta (MAX_TEXTO). Si la respuesta entera pasa de
+    // FICHA_ENTERA_MAX, las filas se aligeran por pasos hasta que quepa: sin el dato de hace un año, sin lo que se repite
+    // en `texto` (unidad y periodo) ni el código de la serie, con solo el organismo de la fuente, sin la cifra sin
+    // redondear y, en último caso, sin la cifra de España al lado. Todo sigue saliendo completo con `seccion` o con
+    // `indicador`, y `aviso_de_tamano` dice lo que falta.
+    if (args.detalle === 'todo' && !seccion && JSON.stringify(out).length > FICHA_ENTERA_MAX) {
+      const pasos = [
+        ['`hace_un_anio`', ({ hace_un_anio: _h, ...f }) => f],
+        ['el código de la serie y la unidad y el periodo sueltos (siguen en `texto`)', ({ codigo_serie: _c, periodo_codigo: _p, periodo: _q, unidad: _u, ...f }) => f],
+        ['el nombre completo de la fuente (queda el organismo)', (f) => (f.fuente ? { ...f, fuente: String(f.fuente).split(/[,(]/)[0].trim() } : f)],
+        ['la cifra sin redondear (`valor`)', ({ valor: _v, ...f }) => f],
+        ['la cifra de España (`espana`)', ({ espana: _e, ...f }) => f],
+      ];
+      const quitados = [];
+      for (const [que, quitar] of pasos) {
+        if (JSON.stringify(out).length + 400 <= FICHA_ENTERA_MAX) break;
+        out.datos = out.datos.map(quitar);
+        quitados.push(que);
+      }
+      // Si ni así cabe, se dejan fuera las últimas filas y se dice cuántas: siguen saliendo con `seccion`.
+      let fuera = 0;
+      while (JSON.stringify(out).length + 500 > FICHA_ENTERA_MAX && out.datos.length) { out.datos.pop(); fuera++; }
+      out.aviso_de_tamano = `Para que la ficha entera quepa en una respuesta, las filas van sin ${quitados.join('; ')}${fuera ? `, y faltan los ${fuera} últimos datos` : ''}. Pide una \`seccion\` para verlo todo.`;
+    }
+    return out;
   }
 
   let { x, entendido } = await indicadorDe(ctx, args.indicador);
