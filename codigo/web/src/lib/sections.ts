@@ -118,6 +118,7 @@ export const RECURSOS_GRUPOS: { name: string; items: { href: string; name: strin
     { href: '/mcp/', name: 'Para asistentes de IA (MCP)', lead: 'Conecta Claude, ChatGPT o Gemini a estos datos.' },
   ] },
   { name: 'Sobre la web', items: [
+    { href: '/glosario/', name: 'Glosario y catálogo de datos', lead: 'Cada dato con su fuente, su código, cómo se trata y cuándo sale.' },
     { href: '/metodologia/', name: 'Cómo se hace esta web', lead: 'Fuentes, método y las mismas reglas para todos.' },
     { href: '/cambios/', name: 'Registro de cambios', lead: 'Todo lo que se añade, con su fecha.' },
     { href: '/erratas/', name: 'Fe de erratas', lead: 'Los errores corregidos y cómo avisar de uno.' },
