@@ -13,11 +13,13 @@ El plan gratuito admite un conector personalizado. En los planes de equipo lo a�
 
 ## ChatGPT
 
-1. En ChatGPT web, abre la página de complementos y pulsa **+**. Elige la opción para añadir un servidor MCP personalizado (*Add custom MCP server*). Si tu cuenta muestra la interfaz anterior, busca **Crear** en la sección **Aplicaciones** de los ajustes. [Abrir complementos de ChatGPT](https://chatgpt.com/plugins)
-2. Escribe el nombre **Cómo va España** y la dirección `https://comovaespana.es/mcp`. En autenticación, elige **Ninguna** (*No authentication*).
-3. Revisa el aviso de conexión, crea el complemento e instálalo. En la interfaz anterior, pulsa **Escanear herramientas** y después **Crear**. Abre una conversación nueva, escribe `@` y selecciona **Cómo va España**.
+¿Cómo va España? está en el directorio oficial de complementos de ChatGPT desde el 11 de diciembre de 2026.
 
-OpenAI documenta permisos de lectura para Pro y compatibilidad MCP completa para Business, Enterprise y Edu. Todas las herramientas de Cómo va España son de lectura. Si falta la opción para añadir el servidor, comprueba los permisos de tu cuenta o consulta con quien administra tu espacio de trabajo. Guía revisada el 6 de diciembre de 2026. [Permisos y pasos oficiales de OpenAI](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt)
+1. Abre [¿Cómo va España? en ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6b1acd0a3a888191ba2ee658f53356ae), o busca «Cómo va España» en [Complementos](https://chatgpt.com/plugins).
+2. Pulsa **+** (o **Añadir**) y acepta la conexión. No pide cuenta ni contraseña.
+3. En una conversación nueva, escribe `@` y selecciona **¿Cómo va España?**, o pregúntale directamente por un dato de España.
+
+Si tu cuenta no lo encuentra en el directorio, añádelo a mano: en Complementos, pulsa **Añadir**, elige *Add custom MCP server*, pega `https://comovaespana.es/mcp` y elige **Ninguna** en autenticación. En las cuentas de empresa o educación, quien administra el espacio de trabajo decide qué complementos se pueden usar. [Ayuda oficial de OpenAI](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt)
 
 ## Gemini
 
