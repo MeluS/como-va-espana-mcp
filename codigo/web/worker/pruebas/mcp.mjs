@@ -287,6 +287,8 @@ await caso('comparar_territorios', { indicador: 'tasa-paro', nivel: 'provincias'
 // Médicos colegiados del INE: por comunidad (tasa) y por provincia (número), con las 52 provincias.
 await caso('comparar_territorios', { indicador: 'medicos-colegiados-100mil', nivel: 'comunidades' }, 'ok', (o) => assert.ok(o.clasificacion.length >= 17 && /^\d{4}$/.test(o.periodo) && /100\.000/.test(o.indicador.unidad), JSON.stringify(o).slice(0, 300)));
 await caso('comparar_territorios', { indicador: 'medicos-colegiados', nivel: 'provincias', limite: 60 }, 'ok', (o) => assert.ok(o.clasificacion.length === 52 && o.clasificacion[0].nombre === 'Madrid', JSON.stringify(o).slice(0, 300)));
+// Viviendas terminadas (certificados de fin de obra): el total de cada año completo, como los visados.
+await caso('consultar_indicador', { indicador: 'viviendas-terminadas' }, 'ok', (o) => assert.ok(o.totales_anuales?.anos_completos?.some((a) => a.ano === '2025' && a.total === 88254) && /^\d{4}-\d{2}$/.test(o.ultimo_dato?.periodo), JSON.stringify(o.totales_anuales ?? o).slice(0, 300)));
 // Plazas MIR del BOE por comunidad: las 17 comunidades (las de la AGE solo suman en España).
 await caso('comparar_territorios', { indicador: 'plazas-mir', nivel: 'comunidades' }, 'ok', (o) => { const c = o.clasificacion.filter((x) => !x.referencia); assert.ok(c.length === 17 && o.territorios_con_dato === 17 && /^\d{4}$/.test(o.periodo) && /Madrid|Andaluc/.test(c[0].nombre), JSON.stringify(o).slice(0, 300)); });
 // En el resumen de vivienda, el alquiler de referencia (anuncios, Índice Inmobiliario Fotocasa) va delante del oficial.
