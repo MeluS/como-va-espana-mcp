@@ -26,12 +26,13 @@ https://comovaespana.es/mcp
 <p align="center">
   <a href="https://cursor.com/install-mcp?name=como-va-espana&config=eyJ1cmwiOiJodHRwczovL2NvbW92YWVzcGFuYS5lcy9tY3AifQ%3D%3D"><img src="https://img.shields.io/badge/Cursor-Add_in_one_click-111111?style=for-the-badge" alt="Add to Cursor"></a>
   <a href="https://vscode.dev/redirect/mcp/install?name=como-va-espana&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fcomovaespana.es%2Fmcp%22%7D"><img src="https://img.shields.io/badge/VS_Code-Add_in_one_click-0098FF?style=for-the-badge" alt="Add to VS Code"></a>
+  <a href="https://chatgpt.com/plugins/plugin_asdk_app_6b1acd0a3a888191ba2ee658f53356ae"><img src="https://img.shields.io/badge/ChatGPT-Install_plugin-10A37F?style=for-the-badge&logo=openai&logoColor=white" alt="Install in ChatGPT"></a>
   <a href="https://glama.ai/mcp/connectors/es.comovaespana/como-va-espana"><img src="https://img.shields.io/badge/Glama-verified_listing-FFD60A?style=for-the-badge" alt="Listing on Glama"></a>
 </p>
 
 **Free, no sign-up and no API key.** It is a remote server (Streamable HTTP): there is nothing to install, you just add the address to your assistant. It works with Claude, ChatGPT, Gemini, Claude Code, Cursor, VS Code and any client that supports remote MCP servers.
 
-It is published in the [official MCP registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=es.comovaespana) as `es.comovaespana/como-va-espana`.
+It is in [ChatGPT's official plugin directory](https://chatgpt.com/plugins/plugin_asdk_app_6b1acd0a3a888191ba2ee658f53356ae) (approved by OpenAI on 11 December 2026) and published in the [official MCP registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=es.comovaespana) as `es.comovaespana/como-va-espana`.
 
 > This repository is the server's public guide and, for transparency, its [source code](codigo/LEEME.en.md). The server is already running at `comovaespana.es/mcp`; you don't need to download or run anything from here.
 

@@ -26,12 +26,13 @@ https://comovaespana.es/mcp
 <p align="center">
   <a href="https://cursor.com/install-mcp?name=como-va-espana&config=eyJ1cmwiOiJodHRwczovL2NvbW92YWVzcGFuYS5lcy9tY3AifQ%3D%3D"><img src="https://img.shields.io/badge/Cursor-A%C3%B1adir_en_un_clic-111314?style=for-the-badge&logo=cursor&logoColor=white" alt="Añadir a Cursor"></a>
   <a href="https://vscode.dev/redirect/mcp/install?name=como-va-espana&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fcomovaespana.es%2Fmcp%22%7D"><img src="https://img.shields.io/badge/VS_Code-A%C3%B1adir_en_un_clic-0098FF?style=for-the-badge&logo=visualstudiocode&logoColor=white" alt="Añadir a VS Code"></a>
+  <a href="https://chatgpt.com/plugins/plugin_asdk_app_6b1acd0a3a888191ba2ee658f53356ae"><img src="https://img.shields.io/badge/ChatGPT-Instalar_complemento-10A37F?style=for-the-badge&logo=openai&logoColor=white" alt="Instalar en ChatGPT"></a>
   <a href="https://glama.ai/mcp/connectors/es.comovaespana/como-va-espana"><img src="https://img.shields.io/badge/Glama-ficha_verificada-FFD60A?style=for-the-badge" alt="Ficha en Glama"></a>
 </p>
 
 **Gratis, sin registro y sin clave.** Es un servidor remoto (Streamable HTTP): no hay que instalar nada, solo añadir la dirección en tu asistente. Funciona con Claude, ChatGPT, Gemini, Claude Code, Cursor, VS Code y cualquier cliente compatible con MCP.
 
-Está publicado en el [registro oficial de MCP](https://registry.modelcontextprotocol.io/v0.1/servers?search=es.comovaespana) como `es.comovaespana/como-va-espana`.
+Está en el [directorio oficial de complementos de ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6b1acd0a3a888191ba2ee658f53356ae) (aprobado por OpenAI el 11 de diciembre de 2026) y publicado en el [registro oficial de MCP](https://registry.modelcontextprotocol.io/v0.1/servers?search=es.comovaespana) como `es.comovaespana/como-va-espana`.
 
 > Este repositorio es la guía pública del servidor y, por transparencia, su [código](codigo/LEEME.md). El servidor ya está en marcha en `comovaespana.es/mcp`; no hace falta descargar ni ejecutar nada de aquí.
 
