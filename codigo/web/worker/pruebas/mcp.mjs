@@ -315,6 +315,7 @@ await caso('buscar_indicadores', { consulta: 'presos' }, 'ok', (o) => assert.mat
 await caso('buscar_indicadores', { consulta: 'turismo rural' }, 'ok', (o) => assert.equal(o.indicadores[0].id, 'pernoctaciones-turismo-rural', JSON.stringify(o).slice(0, 300)));
 await caso('buscar_indicadores', { consulta: 'jóvenes que viven con sus padres' }, 'ok', (o) => assert.equal(o.indicadores[0].id, 'jovenes-con-sus-padres', JSON.stringify(o).slice(0, 300)));
 await caso('buscar_indicadores', { consulta: 'cuánta gente está en la cárcel' }, 'ok', (o) => assert.match(o.indicadores[0].id, /^presos/, JSON.stringify(o).slice(0, 300)));
+await caso('buscar_indicadores', { consulta: 'cuántos inmigrantes llegaron el año pasado' }, 'ok', (o) => assert.equal(o.indicadores[0].id, 'inmigraciones-exterior', JSON.stringify(o).slice(0, 300)));
 await caso('buscar_indicadores', { consulta: 'turistas' }, 'ok', (o) => assert.equal(o.indicadores[0].id, 'turistas-extranjeros', JSON.stringify(o).slice(0, 300)));
 await caso('buscar_indicadores', { consulta: 'vacantes' }, 'ok', (o) => assert.equal(o.indicadores[0].id, 'vacantes', JSON.stringify(o).slice(0, 300)));
 await caso('buscar_indicadores', { consulta: 'cuánta gente usa internet' }, 'ok', (o) => assert.ok(o.indicadores.some((i) => i.id === 'usuarios-internet'), JSON.stringify(o).slice(0, 300)));
