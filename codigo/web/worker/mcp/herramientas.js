@@ -1800,6 +1800,36 @@ async function ultimosDeUnLugar(ctx, args, K, ix) {
   };
 }
 
+const diaMadrid = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Madrid' });
+const horaMadrid = new Intl.DateTimeFormat('es-ES', { timeZone: 'Europe/Madrid', hour: 'numeric', minute: '2-digit', hour12: false });
+
+/**
+ * Lo que la web marca como nuevo, con la misma regla que la banda de la portada (11-12-2026): lo
+ * llegado en las últimas 24 horas, recogido a la hora de su publicación o con la descarga de la noche; si no hay nada,
+ * lo del último día con publicaciones de los tres últimos días. `novedades` viene de /mcp-datos/calendario.json.
+ */
+export function loNuevoEnLaWeb(novedades, ahora, datoDe) {
+  const edad = (g) => Math.max(0, ahora - Date.parse(g.llego));
+  const validas = (novedades ?? []).filter((g) => Number.isFinite(Date.parse(g.llego)));
+  let lista = validas.filter((g) => edad(g) < DIA);
+  let dia = null;
+  if (!lista.length) {
+    dia = validas.filter((g) => edad(g) < 3 * DIA).map((g) => diaMadrid.format(new Date(g.llego))).sort().at(-1) ?? null;
+    lista = dia ? validas.filter((g) => edad(g) < 3 * DIA && diaMadrid.format(new Date(g.llego)) === dia) : [];
+  }
+  if (!lista.length) return null;
+  return {
+    regla: 'Lo mismo que la banda de la portada de la web: lo que ha llegado a la web en las últimas 24 horas, recogido a la hora de su publicación o con la descarga de la noche, sin series diarias ni semanales. Si en 24 horas no ha llegado nada, lo del último día con publicaciones (`dia`).',
+    ...(dia ? { dia, nota: 'En las últimas 24 horas no ha llegado ningún dato nuevo: esto es lo último que llegó.' } : {}),
+    publicaciones: lista.map((g) => ({
+      que_se_publico: g.que, periodo: g.periodo,
+      llego_a_la_web: `${diaMadrid.format(new Date(g.llego))}, ${horaMadrid.format(new Date(g.llego))} (hora peninsular)`,
+      indicadores: g.ids.slice(0, 4).map(datoDe).filter(Boolean),
+      ...(g.ids.length > 4 ? { otros_indicadores: g.ids.slice(4, 16) } : {}),
+    })),
+  };
+}
+
 async function ultimosDatos(ctx, args) {
   const [K, ix] = await Promise.all([cargar(ctx, '/mcp-datos/calendario.json'), cargarIndice(ctx)]);
   if (!K) throw new Aviso('No se ha podido leer el calendario de publicaciones.');
@@ -1823,9 +1853,11 @@ async function ultimosDatos(ctx, args) {
     como_seguir: `\`informes_de_organismos\` con \`articulo: "${art.slug}"\` da el texto entero, sus gráficas y las series oficiales de contexto.`,
     nota: 'Resumen propio del informe de su organismo; sus conclusiones no son estadísticas oficiales de la web.',
   } : null;
+  const loNuevo = loNuevoEnLaWeb(K.novedades, ahora, datoDe);
   return {
     ultimos_dias: dias,
     ...(informe ? { informe_de_ultima_hora: informe } : {}),
+    ...(loNuevo ? { lo_nuevo_en_la_web: loNuevo } : {}),
     publicaciones: pasadas.slice(0, limite).map((p) => ({
       fecha: p.fecha, hora: p.hora, que_se_publico: p.nombre, ...(p.periodo ? { periodo: p.periodo } : {}), organismo: p.fuente,
       indicadores: (p.top?.length ? p.top : p.ids).slice(0, 4).map(datoDe).filter(Boolean),
@@ -1949,7 +1981,7 @@ export const INDICADORES = [
   {
     nombre: 'ultimos_datos',
     titulo: 'Últimos datos publicados',
-    descripcion: 'Qué datos oficiales se han publicado en los últimos días y cómo han quedado los indicadores afectados (si en las últimas 24 horas ha salido un informe de un organismo, como la OCDE o el Banco de España, va delante en `informe_de_ultima_hora`, como en la franja «Última hora» de la web); los grandes (paro, afiliación, IPC, EPA, PIB, vivienda…) traen en `noticia` el artículo de la web de ese día, con su titular y su enlace, y en `para_tu_pieza` el kit para la prensa: la cifra con su periodo, los cambios, las comunidades más alta y más baja, la cita lista, el código para insertar la gráfica, la imagen y el CSV (lo mismo que /prensa/). Con `territorio`, los datos nuevos de ese municipio, provincia o comunidad (paro registrado, población, renta, alquiler, criminalidad...), cada uno con la cifra de ese lugar, su periodo y cuándo llegó: lo mismo que avisa el botón «Avísame de este lugar» de su ficha. Úsalo para «¿qué datos han salido esta semana?», «¿cuál es el último dato de inflación publicado?» o «¿qué datos nuevos hay de Palencia?».',
+    descripcion: 'Qué datos oficiales se han publicado en los últimos días y cómo han quedado los indicadores afectados (si en las últimas 24 horas ha salido un informe de un organismo, como la OCDE o el Banco de España, va delante en `informe_de_ultima_hora`, como en la franja «Última hora» de la web); en `lo_nuevo_en_la_web`, lo que la web marca como nuevo (lo llegado en las últimas 24 horas, también con la descarga de la noche, con su hora de llegada); los grandes (paro, afiliación, IPC, EPA, PIB, vivienda…) traen en `noticia` el artículo de la web de ese día, con su titular y su enlace, y en `para_tu_pieza` el kit para la prensa: la cifra con su periodo, los cambios, las comunidades más alta y más baja, la cita lista, el código para insertar la gráfica, la imagen y el CSV (lo mismo que /prensa/). Con `territorio`, los datos nuevos de ese municipio, provincia o comunidad (paro registrado, población, renta, alquiler, criminalidad...), cada uno con la cifra de ese lugar, su periodo y cuándo llegó: lo mismo que avisa el botón «Avísame de este lugar» de su ficha. Úsalo para «¿qué datos han salido esta semana?», «¿cuál es el último dato de inflación publicado?» o «¿qué datos nuevos hay de Palencia?».',
     entrada: z.object({
       dias: z.coerce.number().int().min(1).max(45).optional().describe('Cuántos días hacia atrás (7 por defecto).'),
       limite: z.coerce.number().int().min(1).max(40).optional().describe('Cuántas publicaciones (o datos del lugar) como mucho (15 por defecto).'),

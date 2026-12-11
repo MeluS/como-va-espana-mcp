@@ -1,6 +1,6 @@
 {
   "que_es": "Copia del código del servidor MCP de ¿Cómo va España? (https://comovaespana.es/mcp), hecha sola desde el repositorio de la web.",
-  "ficheros": 175,
+  "ficheros": 177,
   "paquetes_npm": {
     "@modelcontextprotocol/server": "2.4.0",
     "astro": "^7.4.13",
@@ -53,6 +53,7 @@
     "web/src/lib/contratos.ts",
     "web/src/lib/cotejo.ts",
     "web/src/lib/data.ts",
+    "web/src/lib/datos-hoy.ts",
     "web/src/lib/docentes-datos.ts",
     "web/src/lib/docentes-guias.ts",
     "web/src/lib/docentes.ts",
@@ -102,6 +103,7 @@
     "web/src/lib/news-context.ts",
     "web/src/lib/news-lados.ts",
     "web/src/lib/nomina.ts",
+    "web/src/lib/novedades-web.ts",
     "web/src/lib/ocu.ts",
     "web/src/lib/parametros.ts",
     "web/src/lib/preguntas.ts",

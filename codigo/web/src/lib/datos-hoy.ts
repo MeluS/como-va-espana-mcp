@@ -1,0 +1,84 @@
+// Selección de la banda de portada. Sin lecturas de ficheros: la caducidad también se usa en el navegador.
+type Barometro = { date: string; problems?: readonly unknown[] | null; problems_incomplete?: boolean };
+const fechaMadrid = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Madrid' });
+
+/** Un avance sin clasificar o un estudio sin problemas no desplaza al último barómetro completo. */
+export function ultimoCisCompleto<T extends Barometro>(barometros: readonly T[]): T | null {
+  return [...barometros]
+    .filter((b) => b.problems?.length && !b.problems_incomplete)
+    .sort((a, b) => b.date.localeCompare(a.date))[0] ?? null;
+}
+
+/** El puesto corresponde a la lista completa del CIS, antes de elegir problemas con indicadores relacionados. */
+export function preocupacionesConPuesto<T extends { pct: number }>(problemas: readonly T[]): (T & { puesto: number })[] {
+  return [...problemas]
+    .filter((p) => Number.isFinite(p.pct))
+    .sort((a, b) => b.pct - a.pct)
+    .map((p, index) => ({ ...p, puesto: index + 1 }));
+}
+
+// --- Lo nuevo: una sola regla para la banda de la portada, la lista de últimos datos, la ficha y el MCP ----------
+// Decisión (11-12-2026, opción A del lienzo «Datos del día»): un dato o un informe cuenta como nuevo
+// 24 horas desde que llega a la web, venga con la recogida a la hora o con la descarga de la noche, y lleva al lado
+// su hora de llegada («Hoy, 9:56», «Ayer, 13:11»). Si en 24 horas no ha llegado nada, la banda enseña en gris lo del
+// último día con publicaciones de los tres últimos días («Publicado el viernes»); si tampoco, vuelve al CIS.
+
+/** Cuánto dura algo como nuevo. */
+export const DURACION_NOVEDAD_MS = 24 * 3600_000;
+/** Hasta cuándo atrás busca la banda «lo último que llegó» cuando no hay nada en 24 horas. */
+export const VENTANA_ULTIMO_DIA_MS = 72 * 3600_000;
+
+const horaMadrid = new Intl.DateTimeFormat('es-ES', { timeZone: 'Europe/Madrid', hour: 'numeric', minute: '2-digit', hour12: false });
+const semanaMadrid = new Intl.DateTimeFormat('es-ES', { timeZone: 'Europe/Madrid', weekday: 'long' });
+
+/** La edad en milisegundos, o NaN si la fecha no vale. Lo que llega «del futuro» (relojes desfasados) cuenta como recién llegado. */
+function edad(iso: string, ahora: number): number {
+  const t = Date.parse(iso);
+  return Number.isFinite(t) && Number.isFinite(ahora) ? Math.max(0, ahora - t) : NaN;
+}
+
+/** Si algo que llegó en `iso` sigue siendo nuevo en `ahora`. */
+export function esNovedad(iso: string, ahora: number = Date.now()): boolean {
+  return edad(iso, ahora) < DURACION_NOVEDAD_MS;
+}
+
+export type ModoBanda = 'recientes' | 'ultimo-dia' | 'nada';
+
+/**
+ * Qué enseña la banda: las llegadas de las últimas 24 horas; si no hay, las del último día (peninsular) con alguna de
+ * las de los tres últimos días; si tampoco, nada. `visibles` va en el orden de `llegadas`.
+ */
+export function estadoBanda(llegadas: readonly string[], ahora: number = Date.now()): { modo: ModoBanda; visibles: boolean[]; dia: string | null } {
+  const edades = llegadas.map((iso) => edad(iso, ahora));
+  if (edades.some((e) => e < DURACION_NOVEDAD_MS)) return { modo: 'recientes', visibles: edades.map((e) => e < DURACION_NOVEDAD_MS), dia: null };
+  const dias = llegadas.map((iso, k) => (edades[k] < VENTANA_ULTIMO_DIA_MS ? fechaMadrid.format(new Date(iso)) : ''));
+  const dia = dias.filter(Boolean).sort().at(-1) ?? null;
+  if (!dia) return { modo: 'nada', visibles: llegadas.map(() => false), dia: null };
+  return { modo: 'ultimo-dia', visibles: dias.map((d) => d === dia), dia };
+}
+
+/** «Hoy, 9:56», «Ayer, 13:11» o, más atrás, «Vie, 9:00»; hora peninsular. */
+export function etiquetaLlegada(iso: string, ahora: number = Date.now()): string {
+  const t = new Date(iso);
+  if (!Number.isFinite(t.getTime())) return '';
+  const hora = horaMadrid.format(t);
+  const dia = fechaMadrid.format(t);
+  if (dia === fechaMadrid.format(new Date(ahora))) return `Hoy, ${hora}`;
+  if (dia === fechaMadrid.format(new Date(ahora - 86400_000))) return `Ayer, ${hora}`;
+  const s = semanaMadrid.format(t).slice(0, 3);
+  return `${s[0].toUpperCase()}${s.slice(1)}, ${hora}`;
+}
+
+/** Rótulo de la banda: «Lo último publicado» o, sin nada en 24 horas, «Publicado ayer» / «Publicado el viernes». */
+export function rotuloBanda(modo: ModoBanda, dia: string | null, ahora: number = Date.now()): string {
+  if (modo !== 'ultimo-dia' || !dia) return 'Lo último publicado';
+  if (dia === fechaMadrid.format(new Date(ahora - 86400_000))) return 'Publicado ayer';
+  return `Publicado el ${semanaMadrid.format(new Date(`${dia}T12:00:00Z`))}`;
+}
+
+/** Si la banda enseña algo que llegó en `iso`, dado su estado. */
+export function muestraLlegada(iso: string, estado: { modo: ModoBanda; dia: string | null }, ahora: number = Date.now()): boolean {
+  if (estado.modo === 'recientes') return esNovedad(iso, ahora);
+  if (estado.modo === 'ultimo-dia') { const t = new Date(iso); return Number.isFinite(t.getTime()) && fechaMadrid.format(t) === estado.dia; }
+  return false;
+}

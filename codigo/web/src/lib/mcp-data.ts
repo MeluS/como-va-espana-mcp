@@ -24,6 +24,7 @@ import { loadBalanceIndex, loadBalance, balancePresidents, indicatorOf, euValue,
 import { CONTEXTO, TABLA_MANDATOS, SELECCION, avisoDe } from './balance-contexto';
 import { compareData, mandateCell } from './balance-compare';
 import { loadCalendario, loadRecogidas } from './calendario';
+import { gruposNovedad } from './novedades-web';
 import { todayIso } from './reuse';
 import { tipoDato, medidaDe } from './serie-origen';
 import { loadHistorial, revisionesDe } from './historial';
@@ -267,6 +268,9 @@ export function mcpCalendar() {
     // El artículo de /noticias-de-datos/ de cada dato nuevo (ingest/articulos/datos.py): `ultimos_datos` lo enlaza en cada publicación.
     articulos: loadArticulosDatos().filter((a) => Date.parse(a.publicado) >= desde).map((a) => ({ indicador: a.indicador, periodo: a.periodo_texto, titulo: a.titulo, slug: a.slug, publicado: a.publicado, kit: kitMcp(a) })),
     // Las series por territorio con un periodo nuevo estos días (data/historial/territorios.json): `ultimos_datos` con `territorio`.
+    // Lo que la web marca como nuevo (banda de la portada, etiqueta «Nuevo», ficha): lo llegado en los tres últimos días,
+    // recogido a la hora o con la noche, agrupado como en la banda. `ultimos_datos` aplica la regla de las 24 horas.
+    novedades: gruposNovedad().map((g) => ({ que: g.nombre, llego: g.llego, ids: g.novedades.map((n) => n.indicador), periodo: g.novedades[0]?.periodo_texto ?? g.periodo })),
     territorios: Object.entries(loadTerritorial()).filter(([, e]) => e.desde && Date.parse(e.desde) >= desde).map(([serie, e]) => ({ serie, ...e })),
   };
 }

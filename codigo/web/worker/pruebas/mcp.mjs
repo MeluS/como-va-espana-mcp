@@ -930,6 +930,17 @@ await caso('informes_de_organismos', {}, 'ok', (o) => assert.ok(Array.isArray(o.
 }
 await caso('ultimos_datos', {});
 await caso('ultimos_datos', { dias: 30, limite: 40 });
+// Lo que la web marca como nuevo (banda de la portada, ficha): cada publicación con su hora de llegada, su periodo y sus cifras con periodo.
+await caso('ultimos_datos', {}, 'ok', (o) => {
+  const n = o.lo_nuevo_en_la_web;
+  if (!n) return;
+  assert.ok(n.regla && n.publicaciones.length, 'lo_nuevo_en_la_web sin regla o vacío');
+  for (const p of n.publicaciones) {
+    assert.match(p.llego_a_la_web, /^\d{4}-\d{2}-\d{2}, \d{1,2}:\d{2} \(hora peninsular\)$/);
+    assert.ok(p.que_se_publico && p.periodo, `publicación sin nombre o periodo: ${JSON.stringify(p)}`);
+    for (const d of p.indicadores) assert.ok(/\(.+\)$/.test(d.ultimo_dato) && d.enlace, `dato sin periodo o enlace: ${JSON.stringify(d)}`);
+  }
+});
 // El artículo de /noticias-de-datos/ de un dato nuevo llega en `noticia`, con su enlace (vacío si no ha salido ninguno en 45 días).
 await caso('ultimos_datos', { dias: 45, limite: 40 }, 'ok', (o) => {
   for (const p of o.publicaciones ?? []) if (p.noticia) { assert.match(p.noticia.enlace, /\/noticias-de-datos\/\d{4}-\d{2}-\d{2}-[a-z0-9-]+\/$/); assert.ok(p.noticia.titulo); }
