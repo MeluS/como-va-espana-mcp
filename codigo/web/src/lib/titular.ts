@@ -63,7 +63,11 @@ export const TEMPLATES: Readonly<Record<string, Template>> = {
     title: (v, p) => `El euríbor a 12 meses se situó en el ${v} % ${p}`, note: 'Es una observación diaria, no la media mensual que se emplea como referencia en muchas hipotecas.' },
   'precio-electricidad': { unit: '€/MWh', frequency: 'diaria', priority: 45, maxAge: 2, decimals: 2, scope: 'mercado diario peninsular; zona española de OMIE',
     title: (v, p) => `El precio mayorista de la electricidad fue de ${v} €/MWh ${p}`, note: 'Es la media diaria del mercado diario peninsular, zona española de OMIE. No es el precio de la factura doméstica, que incluye otros componentes.' },
-  'gasolina-95': { unit: '€/litro', frequency: 'semanal', priority: 65, maxAge: 14, decimals: 3,
+  // La gasolina de cada día, de la fuente original (el Ministerio, cada estación): va antes que el boletín semanal de la
+  // Comisión Europea, que solo sale en portada si el Ministerio deja de dar datos más de dos días (la misma familia).
+  'gasolina-95-estaciones': { unit: '€/litro', frequency: 'diaria', priority: 66, maxAge: 2, decimals: 3, family: 'gasolina', scope: 'España; media simple de las estaciones de servicio',
+    title: (v, p) => `La gasolina 95 costaba de media ${v} €/litro ${p}`, note: 'Es la media simple de los precios con impuestos que las gasolineras comunican al Ministerio para la Transición Ecológica.' },
+  'gasolina-95': { unit: '€/litro', frequency: 'semanal', priority: 65, maxAge: 14, decimals: 3, family: 'gasolina',
     title: (v, p) => `La gasolina 95 costaba de media ${v} €/litro ${p}`, note: 'Es el precio de venta al público con impuestos observado el lunes, según el boletín semanal de la Comisión Europea.' },
   'agua-embalsada': { unit: '% de la capacidad', frequency: 'semanal', priority: 65, maxAge: 14, decimals: 1,
     title: (v, p) => `Los embalses estaban al ${v} % de su capacidad ${p}`, note: 'Es una medición semanal de las reservas de los embalses españoles.' },
@@ -270,7 +274,7 @@ export function generatePortada(input: EditorialInputs, now = new Date()): Porta
   for (const h of candidates) {
     const t = TEMPLATES[h.id], section = h.evidence.section;
     if (headlines.length >= 6) break;
-    if ((sections.get(section) ?? 0) >= 2 || (t.family && families.has(t.family)) || (t.frequency === 'diaria' && daily >= 2)) continue;
+    if ((sections.get(section) ?? 0) >= 2 || (t.family && families.has(t.family)) || (t.frequency === 'diaria' && daily >= 3)) continue;
     headlines.push(h); sections.set(section, (sections.get(section) ?? 0) + 1);
     if (t.family) families.add(t.family);
     if (t.frequency === 'diaria') daily++;
