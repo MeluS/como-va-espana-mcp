@@ -71,7 +71,7 @@ export function mcpIndex() {
       return {
         id: i.id, n: i.name, s: i.section, u: i.unit, d: i.decimals ?? 1, f: i.frequency ?? null, ...(i.cadencia_publicacion ? { cadencia: i.cadencia_publicacion } : {}), ...(i.edicion_cohorte ? { edicion_cohorte: i.edicion_cohorte } : {}), src: i.source, su: s.source_url ?? i.source_url ?? null, desc: i.description ?? null, ...(i.ayuda ? { ay: i.ayuda } : {}),
         b: i.better ?? 'neutral', dl: i.delta ?? null, k: isVar(i.id) ? 'v' : 'n', m: i.moment === 'inicio' ? 1 : i.moment === 'curso' ? 2 : 0, lv: levelsOf(i), w: ambitoEspecial(i.id),
-        // Si se puede pintar en el mapa interactivo (/mapa/): tiene dato por territorio y no es un total.
+        // Si se puede pintar en el mapa interactivo (/mapa/): tiene dato por comunidad, provincia o municipio (también los totales).
         mp: enMapa.has(i.id) ? 1 : 0,
         // Dato de un portal (Fotocasa, idealista): sus condiciones de uso en lugar de la licencia abierta.
         ...(i.licencia_propia ? { lp: i.licencia_propia } : {}),

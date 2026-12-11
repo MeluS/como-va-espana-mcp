@@ -88,7 +88,10 @@ export function withSpain(rows: RankRow[], t: string, es: Point[]): RankRow[] {
 /** Los totales (personas, hipotecas, viviendas...) se suman entre territorios: España no es comparable como una fila más. */
 /** Sumas (el dato de España es el de todos los territorios juntos): no se pone España en la lista de territorios. */
 const SUMAS = new Set(['exportaciones-bienes', 'importaciones-bienes', 'saldo-comercial-bienes', 'antenas-5g']);
+/** Medias que van en «personas» y no se suman: el tamaño medio del hogar (personas por hogar). */
+const NO_SUMAS = new Set(['tamano-hogar']);
 export function isTotal(i: Indicator): boolean {
+  if (NO_SUMAS.has(i.id)) return false;
   return ['personas', 'hipotecas', 'viviendas', 'sociedades'].includes(i.unit) || SUMAS.has(i.id);
 }
 
