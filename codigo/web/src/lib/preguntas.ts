@@ -193,6 +193,7 @@ const TOPICS: Topic[] = [
   { k: ['impuesto', 'recaudacion', 'recauda hacienda', 'recauda'], ids: ['recaudacion-total', 'presion-fiscal'] },
   { k: ['iva'], ids: ['recaudacion-iva'] },
   { k: ['irpf'], ids: ['recaudacion-irpf'] },
+  { k: ['irpf medio', 'irpf de media', 'cuanto se paga de irpf', 'cuanto se paga de renta', 'cuanto pagamos de irpf', 'irpf por declarante', 'irpf por declaracion', 'cuota media del irpf'], ids: ['irpf-medio-declarante', 'recaudacion-irpf'] },
   { k: ['incendios', 'incendios forestales', 'hectareas quemadas', 'superficie quemada', 'cuanto se ha quemado', 'fuegos forestales'], ids: ['superficie-quemada'] },
   { k: ['fondos de recuperacion', 'fondos next generation', 'plan de recuperacion', 'prtr', 'mrr', 'mecanismo de recuperacion', 'fondos ngeu'], ids: ['fondos-recuperacion-territorio', 'fondos-recuperacion-por-habitante', 'fondos-recuperacion-obligaciones', 'fondos-recuperacion-beneficiarios'] },
   { k: ['electricos matriculados', 'enchufables', 'hibridos enchufables', 'vehiculo electrico', 'venta coches electricos'], ids: ['turismos-enchufables-pct', 'turismos-electricos-pct', 'turismos-enchufables-matriculados'] },

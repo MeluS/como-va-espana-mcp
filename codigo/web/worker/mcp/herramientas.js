@@ -1366,19 +1366,27 @@ async function municipiosDentroDe(ctx, args) {
     if (otra) { x = otra; m = METRICS.find((o) => o.id === x.id); entendido = { texto: `«${args.indicador}» se ha entendido como el indicador «${x.n}» (${x.id}), que es el que está en las fichas de los municipios.` }; }
   }
   if (!m) throw new Aviso(`«${x.n}» no está en las fichas de los municipios, así que no se puede ordenar dentro de un territorio.`, { indicadores_de_municipio: METRICS.map((o) => ({ indicador: o.id, nombre: o.name })) });
-  const { lista } = await lugaresDe(ctx, args.dentro_de, null);
-  const l = lista.find((o) => o.nivel === 'prov') ?? lista.find((o) => o.nivel === 'ccaa');
-  if (!l) throw new Aviso(`«${args.dentro_de}» no es una provincia ni una comunidad autónoma.`, { como_seguir: 'Pasa en `dentro_de` el nombre de una provincia («Teruel») o de una comunidad («Aragón»).' });
-  const provincias = l.nivel === 'prov' ? [l.codigo] : CCAA_PROV[l.codigo] ?? [];
+  const personas = args.medida === 'personas';
+  if (personas && m.k !== 'paro') throw new Aviso('`medida: "personas"` solo sirve con el paro registrado («paro-registrado»): ordena por el número de parados en vez de por cada 100 habitantes.');
+  let l;
+  if (args.dentro_de) {
+    const { lista } = await lugaresDe(ctx, args.dentro_de, null);
+    l = lista.find((o) => o.nivel === 'prov') ?? lista.find((o) => o.nivel === 'ccaa');
+    if (!l) throw new Aviso(`«${args.dentro_de}» no es una provincia ni una comunidad autónoma.`, { como_seguir: 'Pasa en `dentro_de` el nombre de una provincia («Teruel») o de una comunidad («Aragón»).' });
+  } else {
+    l = { nivel: 'es', codigo: 'es', nombre: 'España', href: '/clasificacion/' };
+  }
+  const provincias = l.nivel === 'es' ? Object.values(CCAA_PROV).flat() : l.nivel === 'prov' ? [l.codigo] : CCAA_PROV[l.codigo] ?? [];
   const ficheros = (await Promise.all(provincias.map((c) => cargar(ctx, `/mcp-datos/municipios/${c}.json`)))).filter(Boolean);
   if (!ficheros.length) throw new Aviso(`No se han podido leer los municipios de ${l.nombre}.`);
   const f0 = ficheros[0];
-  const filas = ficheros.flatMap((f) => f.rows.map((r) => [r[0], r[1], f.prov, valueOf(r, m), capText(f, m.id, valueOf(r, m) ?? 0)])).filter((r) => r[3] != null);
+  const valor = (r) => (personas ? r[m.col] : valueOf(r, m));
+  const filas = ficheros.flatMap((f) => f.rows.map((r) => [r[0], r[1], f.prov, valor(r), capText(f, m.id, valor(r) ?? 0)])).filter((r) => r[3] != null);
   if (!filas.length) throw new Aviso(`Ningún municipio de ${l.nombre} tiene dato de «${m.name}».`);
   const asc = args.orden === 'menor_a_mayor';
   filas.sort((a, b) => (asc ? a[3] - b[3] : b[3] - a[3]) || a[1].localeCompare(b[1], 'es'));
-  const esParo = m.k === 'paro';
-  const textoDe = (v, tope) => esParo ? `${n(v, 1)} parados registrados por cada 100 habitantes` : `${n(v, m.dec)}${m.suffix}${tope ?? ''}`;
+  const esParo = m.k === 'paro' && !personas;
+  const textoDe = (v, tope) => personas ? `${n(v, 0)} parados registrados` : esParo ? `${n(v, 1)} parados registrados por cada 100 habitantes` : `${n(v, m.dec)}${m.suffix}${tope ?? ''}`;
   let puesto = 0, contados = 0, anterior;
   const todas = filas.map(([codigo, nombre, provincia, valor, tope]) => {
     contados++; if (valor !== anterior) puesto = contados; anterior = valor;
@@ -1388,10 +1396,11 @@ async function municipiosDentroDe(ctx, args) {
   const fuente = fuenteDe(x, 'muni');
   const enlace = abs(l.href);
   const periodo = f0.t?.[m.k] ?? '';
-  const es = esParo ? f0.es?.paro : f0.es?.[m.k];
+  const es = personas ? null : esParo ? f0.es?.paro : f0.es?.[m.k];
   return {
-    indicador: { id: x.id, nombre: m.name, unidad: esParo ? 'parados registrados por cada 100 habitantes' : x.u }, ...(entendido ? { aviso: entendido } : {}),
-    nivel: 'municipios', dentro_de: { nombre: l.nombre, tipo: tipoDe(l) }, ambito: `Todos los municipios de ${l.nombre} con dato, también los más pequeños`,
+    indicador: { id: x.id, nombre: m.name, unidad: personas ? 'parados registrados (personas)' : esParo ? 'parados registrados por cada 100 habitantes' : x.u }, ...(entendido ? { aviso: entendido } : {}),
+    nivel: 'municipios', ...(l.nivel === 'es' ? {} : { dentro_de: { nombre: l.nombre, tipo: tipoDe(l) } }), ambito: l.nivel === 'es' ? 'Todos los municipios de España con dato, también los más pequeños' : `Todos los municipios de ${l.nombre} con dato, también los más pequeños`,
+    ...(personas ? { medida: 'personas', como_se_mide: 'Número de parados registrados en el SEPE en el municipio, sin dividir por su población: los municipios grandes salen arriba por tamaño. Para comparar municipios de distinto tamaño, sin `medida` (parados por cada 100 habitantes).' } : {}),
     periodo: f0.tr?.[m.k] ?? periodo, periodo_texto: periodo, ...(f0.st?.[m.k] ? { estado: f0.st[m.k] } : {}), orden: asc ? 'de menor a mayor' : 'de mayor a menor',
     territorios_con_dato: todas.length, clasificacion,
     ...(clasificacion.length < todas.length ? { el_ultimo: todas.at(-1), nota: `Se muestran ${clasificacion.length} de los ${todas.length} municipios con dato. Con \`limite\` se piden hasta 60.` } : {}),
@@ -1442,7 +1451,9 @@ async function portalDentroDe(ctx, args, x) {
 }
 
 async function compararMunicipios(ctx, args) {
-  if (args.dentro_de) return municipiosDentroDe(ctx, args);
+  // «¿Qué municipio tiene más parados?»: el número de parados registrados (no por habitante) se ordena con las fichas
+  // de todos los municipios, en España o dentro de un territorio.
+  if (args.dentro_de || args.medida === 'personas') return municipiosDentroDe(ctx, args);
   if (PORTAL_MUNI.has(String(args.indicador).trim().toLowerCase())) return portalDentroDe(ctx, args, (await indicadorDe(ctx, args.indicador)).x);
   const I = await cargar(ctx, '/mcp-datos/clasificacion-municipios/indice.json');
   if (!I?.ids) throw new Aviso('No se han podido leer las clasificaciones de municipios.');
@@ -1484,6 +1495,7 @@ async function compararMunicipios(ctx, args) {
 
 async function compararTerritorios(ctx, args) {
   if (args.nivel === 'municipios') return compararMunicipios(ctx, args);
+  if (args.medida === 'personas') throw new Aviso('`medida: "personas"` solo se usa con `nivel: "municipios"` y el paro registrado.');
   // Las provincias de una comunidad: la misma clasificación de provincias, solo con las suyas.
   let dentro = null;
   if (args.dentro_de) {
@@ -1952,14 +1964,15 @@ export const INDICADORES = [
   {
     nombre: 'comparar_territorios',
     titulo: 'Clasificación por comunidades, provincias, municipios o países de la UE',
-    descripcion: 'Ordena las comunidades autónomas, las provincias, los municipios o los 27 países de la UE según un indicador, con su último dato. Con comunidades o provincias, `mapa` enlaza ese mismo dato pintado en el mapa interactivo de la web, para que el usuario lo vea y se mueva por él. Con `municipios`, la lista es la de los de más de 20.000 habitantes (población, renta, paro, vivienda, criminalidad, cuentas del ayuntamiento y otras 25 cifras) y `entre_todos_los_municipios` da los primeros y los últimos de los 8.100. Con `dentro_de`, los municipios de una provincia o comunidad, también los pequeños. Úsalo para «¿qué comunidad tiene más paro?», «provincias con la vivienda más cara», «municipios más ricos», «pueblo de Teruel con menos habitantes» o «¿qué puesto ocupa España en la UE en deuda pública?».',
+    descripcion: 'Ordena las comunidades autónomas, las provincias, los municipios o los 27 países de la UE según un indicador, con su último dato. Con comunidades o provincias, `mapa` enlaza ese mismo dato pintado en el mapa interactivo de la web, para que el usuario lo vea y se mueva por él. Con `municipios`, la lista es la de los de más de 20.000 habitantes (población, renta, paro, vivienda, criminalidad, cuentas del ayuntamiento y otras 25 cifras) y `entre_todos_los_municipios` da los primeros y los últimos de los 8.100. Con `dentro_de`, los municipios de una provincia o comunidad, también los pequeños. Con `medida: "personas"` y el paro registrado, el número de parados de cada municipio. Úsalo para «¿qué comunidad tiene más paro?», «provincias con la vivienda más cara», «municipios más ricos», «pueblo de Teruel con menos habitantes» o «¿qué puesto ocupa España en la UE en deuda pública?».',
     entrada: z.object({
       indicador: texto().describe(INDICADOR),
       periodo: texto(10).optional().describe('Corte exacto de la clasificación, por ejemplo 2026-11, 2025-Q2 o 2024. Si falta, se indica sin sustituir el periodo.'),
       nivel: z.enum(['comunidades', 'provincias', 'municipios', 'paises_ue']).describe('Qué se compara: comunidades autónomas, provincias, municipios (los de más de 20.000 habitantes, con el último dato) o países de la Unión Europea.'),
       orden: z.enum(['mayor_a_menor', 'menor_a_mayor']).optional().describe('De mayor a menor por defecto.'),
       limite: z.coerce.number().int().min(1).max(60).optional().describe('Cuántos territorios mostrar como máximo (todos por defecto; 20 en los municipios). Al poner un límite, la referencia nacional se da aparte.'),
-      dentro_de: texto(80).optional().describe('Con `municipios`: solo los de esa provincia o comunidad autónoma, todos, también los pequeños. Para «¿qué pueblo de Teruel tiene menos habitantes?» o «municipio más rico de Galicia». Con `provincias`: solo las de esa comunidad, para «¿qué provincia andaluza tiene más paro?».'),
+      medida: z.enum(['por_habitante', 'personas']).optional().describe('Solo con «paro-registrado» y `municipios`: `personas` ordena por el número de parados (para «¿qué municipio tiene más parados?»), en toda España o con `dentro_de`. Por defecto, parados por cada 100 habitantes.'),
+    dentro_de: texto(80).optional().describe('Con `municipios`: solo los de esa provincia o comunidad autónoma, todos, también los pequeños. Para «¿qué pueblo de Teruel tiene menos habitantes?» o «municipio más rico de Galicia». Con `provincias`: solo las de esa comunidad, para «¿qué provincia andaluza tiene más paro?».'),
     }),
     salida: SALIDA_COMPARAR,
     hacer: compararTerritorios,
