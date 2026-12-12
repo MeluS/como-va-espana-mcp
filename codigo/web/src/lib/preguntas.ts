@@ -441,6 +441,7 @@ const TOPICS: Topic[] = [
   { k: ['delitos de odio', 'delito de odio', 'racismo', 'xenofobia', 'homofobia', 'agresiones racistas'], ids: ['delitos-odio', 'delitos-odio-tasa'] },
   { k: ['cuanto tarda la justicia', 'cuanto tarda un juicio', 'duracion de los juicios', 'lentitud de la justicia', 'cuanto dura un pleito', 'juicio por despido'], ids: ['justicia-duracion-civil', 'justicia-duracion-social', 'justicia-duracion-despidos', 'justicia-duracion-penal'] },
   { k: ['embalse', 'pantano', 'agua embalsada', 'sequia', 'reserva agua', 'agua'], ids: ['agua-embalsada'] },
+  { k: ['electricidad renovable', 'electricidad es renovable', 'electricidad viene de renovables', 'luz renovable', 'electricidad limpia'], ids: ['generacion-renovable-ree', 'electricidad-renovables'] },
   { k: ['renovable', 'energia renovable', 'energia limpia'], ids: ['generacion-renovable-ree', 'renovables', 'electricidad-renovables'] },
   { k: ['solar', 'fotovoltaica'], ids: ['electricidad-solar'] },
   { k: ['eolica'], ids: ['electricidad-eolica'] },
@@ -552,8 +553,11 @@ const topics = () => (compiled ??= TOPICS.flatMap((t, n) => t.k.map((k) => ({ ke
 
 // En el alquiler la referencia son los portales: el nombre del dato oficial no cambia ese orden. Tampoco en
 // «energía renovable» y «viviendas turísticas», que son también la forma corriente de preguntar por el tema:
-// se da antes la electricidad renovable del mes (Red Eléctrica) y el porcentaje de viviendas.
+// se da antes la electricidad renovable del mes (Red Eléctrica, la fuente original, que va dos meses por delante de
+// Eurostat) y el porcentaje de viviendas.
 const SIN_NOMBRE_ENTERO = new Set(['precio-alquiler', 'alquiler-medio', 'alquiler-m2', 'alquiler-indice', 'renovables', 'viviendas-turisticas']);
+// Estos solo valen por su nombre si la pregunta es el nombre y nada más («Electricidad renovables», la de Eurostat).
+const SOLO_NOMBRE_EXACTO = new Set(['electricidad-renovables']);
 // Palabras del nombre de un dato que acotan a quién se mide: si la pregunta no las lleva, ese dato no vale por su nombre.
 const SOLO_SI_SE_NOMBRA = ['discapacidad'].map((w) => stem(w));
 const nombresCache = new WeakMap<AskIndex, { id: string; name: string[] }[]>();
@@ -568,6 +572,7 @@ function nombreEntero(ix: AskIndex, seq: string[]): { id: string; from: number; 
   let mejor: { id: string; from: number; len: number } | null = null;
   for (const { id, name } of lista) {
     if (name.length > seq.length || (mejor && name.length <= mejor.len)) continue;
+    if (SOLO_NOMBRE_EXACTO.has(id) && name.length !== seq.length) continue;
     for (let s = 0; s + name.length <= seq.length; s++) {
       if (name.every((w, j) => seq[s + j] === w)) { mejor = { id, from: s, len: name.length }; break; }
     }

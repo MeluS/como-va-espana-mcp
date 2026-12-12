@@ -62,6 +62,9 @@ export async function alquilerAnunciado(ctx, nivel, codigo = '', nombre = 'Espa�
     texto: `${eur(last.v)} (${mes(last.t)}), según el ${FC}`,
     ...(anual != null ? { variacion_anual: `${pct(anual)} en un año` } : {}),
     ...(antes ? { hace_un_anio: `${eur(antes.v)} (${mes(antes.t)})` } : {}),
+    // En los municipios la variación es la que publica Fotocasa en su nota; la serie de la web empieza más tarde, y su
+    // primer dato no es el de un año antes (el chat los juntaba como si lo fuera).
+    ...(lv === 'muni' && anual != null ? { variacion_anual_frente_a: `${mes(last.t.replace(/^\d{4}/, (a) => String(Number(a) - 1)))}, según la nota de Fotocasa; esa cifra de partida no se publica para este municipio, así que no la des ni uses otra en su lugar` } : {}),
     piso_de_80_m2: `${fmtNumber(Math.round(last.v * 80), 0)} € al mes`,
     ...(deEs ? { espana: `${eur(deEs.v)} (${mes(deEs.t)})` } : {}),
     ...(nota ? { aviso: nota } : {}),
