@@ -74,7 +74,7 @@ export const SECTION_PAGES: Record<string, SectionPage> = {
     groups: [
       { title: 'Crecimiento', ids: ['pib-variacion-anual', 'pib-euros', 'pib-per-capita', 'produccion-industrial'] },
       { title: 'Industria y construcción, mes a mes', ids: ['cifra-negocios-industria', 'produccion-construccion', 'consumo-cemento', 'confianza-empresarial'] },
-      { title: 'Productividad e innovación', ids: ['productividad-hora', 'productividad-hora-variacion', 'gasto-id-pib', 'investigadores', 'patentes-europeas'] },
+      { title: 'Productividad e innovación', ids: ['productividad-hora', 'productividad-hora-variacion', 'gasto-id-pib', 'investigadores', 'patentes-europeas', 'empresas-innovadoras-pct', 'empresas-ia-pct', 'empresas-venden-internet-pct'] },
       { title: 'Con el exterior', ids: ['balanza-cuenta-corriente', 'saldo-exterior', 'inversion-extranjera-directa', 'posicion-inversion-internacional-pib', 'deuda-externa-pib'] },
       { title: 'Lo que se vende y se compra fuera', ids: ['exportaciones-bienes', 'importaciones-bienes', 'saldo-comercial-bienes', 'cobertura-comercial'] },
     ],
@@ -218,7 +218,7 @@ export const SECTION_PAGES: Record<string, SectionPage> = {
       { a: 'riqueza-10-mas-rico', b: 'riqueza-50-mas-pobre', title: 'La riqueza del 10 % más rico y la de la mitad más pobre', aLabel: '10 % más rico', bLabel: 'Mitad más pobre', note: 'Parte de toda la riqueza de los hogares (casas, ahorros e inversiones, menos deudas) que tiene cada grupo.' },
     ],
     groups: [
-      { title: 'Pobreza', ids: ['riesgo-pobreza', 'pobreza-infantil', 'pobreza-mayores', 'llegar-fin-de-mes'] },
+      { title: 'Pobreza', ids: ['riesgo-pobreza', 'pobreza-infantil', 'pobreza-mayores', 'llegar-fin-de-mes', 'personas-sin-hogar-alojadas'] },
       { title: 'Lo que no se pueden permitir', ids: ['gastos-imprevistos-no-puede', 'vacaciones-no-puede', 'temperatura-vivienda-no-puede', 'comida-proteinas-no-puede'] },
       { title: 'Ingreso mínimo vital', ids: ['imv-hogares', 'imv-beneficiarios', 'imv-cuantia-hogar'] },
       { title: 'Reparto de la renta', ids: ['gini', 'renta-s80-s20', 'brecha-salarial'] },
