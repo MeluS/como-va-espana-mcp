@@ -1773,6 +1773,10 @@ async function previsionesEconomicas(ctx, args) {
   const num = (v, d) => n(v, d);
   const cifra = (v, x) => `${num(x, v.decimales)} ${v.unidad === '%' ? '%' : v.unidad === '% del PIB' ? '% del PIB' : '%'}`;
   const de = (e) => e.nombre.replace(/^.*, /, '').replace(/^(Proyecciones|Previsiones) de /, '');
+  // La URL de la edición vigente puede cambiar de contenido. La huella
+  // identifica la descarga utilizada y solo se ofrece si se verificó.
+  const archivo = e => e.archivo_url && e.archivo_sha256
+    ? { url: e.archivo_url, sha256: e.archivo_sha256 } : undefined;
   const fuenteDe = (o, e) => `${o.nombre_largo}, ${o.informe} (${de(e)})`;
   const base = {
     aviso: 'Son previsiones, no datos: cada organismo las rehace en cada edición. Se dan tal como salieron, con la edición y el mes de cada una; cuando ya se conoce el dato real, va al lado la diferencia en puntos, sin valorar por qué se desvió.',
@@ -1794,7 +1798,7 @@ async function previsionesEconomicas(ctx, args) {
           organismo: o.nombre,
           ediciones: o.ediciones.filter((e) => e.valores[v.k]?.[anio] !== undefined).map((e) => {
             const x = e.valores[v.k][anio];
-            return sinVacios({ edicion: e.nombre, publicada: mesPv(e.publicado), prevision: x, desvio: real === undefined ? null : Math.round((x - real) * 100) / 100,
+            return sinVacios({ edicion: e.nombre, publicada: mesPv(e.publicado), prevision: x, archivo_consultado: archivo(e), desvio: real === undefined ? null : Math.round((x - real) * 100) / 100,
               texto: `${o.nombre}: ${cifra(v, x)} (${de(e)})` });
           }),
         })).filter((t) => t.ediciones.length);
@@ -1824,7 +1828,7 @@ async function previsionesEconomicas(ctx, args) {
           const ant = o.ediciones.slice(0, -1).reverse().find((x) => x.valores[v.k]?.[anios[0]] !== undefined);
           const cambio = ant && vals[anios[0]] !== undefined ? Math.round((vals[anios[0]] - ant.valores[v.k][anios[0]]) * 100) / 100 : null;
           return sinVacios({
-            organismo: o.nombre, edicion: e.nombre, publicada: mesPv(e.publicado), por_ano: vals,
+            organismo: o.nombre, edicion: e.nombre, publicada: mesPv(e.publicado), por_ano: vals, archivo_consultado: archivo(e),
             cambio_desde_la_anterior: cambio === null ? null : { anio: Number(anios[0]), puntos: cambio, edicion_anterior: ant.nombre },
             texto: `${o.nombre} prevé ${v.nombre.toLowerCase()}: ${Object.entries(vals).map(([a, x]) => `${cifra(v, x)} en ${a}`).join(', ')} (${fuenteDe(o, e)})`,
           });

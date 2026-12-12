@@ -1301,6 +1301,12 @@ await caso('previsiones_economicas', {}, 'ok', (o) => {
   const paro = o.por_variable.find((v) => v.variable === 'Tasa de paro');
   assert.ok(paro?.lo_ultimo_que_preven?.length >= 2 && paro.lo_ultimo_que_preven.every((x) => /\(/.test(x.texto)), `paro: ${JSON.stringify(paro).slice(0, 300)}`);
 });
+await caso('previsiones_economicas', { organismo: 'comision', variable: 'pib', anio: 2025 }, 'ok', (o) => {
+  const ed = o.por_variable[0].previsiones[0].ediciones.find(e => e.edicion === 'Previsiones de otoño de 2024');
+  assert.equal(ed?.prevision, 2.35);
+  assert.equal(new URL(ed.archivo_consultado.url).origin, 'https://economy-finance.ec.europa.eu');
+  assert.match(ed.archivo_consultado.sha256, /^[0-9a-f]{64}$/);
+});
 await caso('previsiones_economicas', { variable: 'paro', organismo: 'bde', anio: 2024 }, 'ok', (o) => assert.ok(o.por_variable?.[0]?.previsiones?.[0]?.ediciones?.length >= 2 && o.por_variable[0].dato_real?.valor > 0, `paro de 2024 según el Banco de España: ${JSON.stringify(o).slice(0, 300)}`));
 // Mapa de la inflación, «Tu inflación», las calculadoras y lo que se lleva el alquiler (PR del 3-12-2026).
 await caso('datos_a_fondo', { tema: 'mapa_de_la_inflacion' }, 'ok', (o) => {
