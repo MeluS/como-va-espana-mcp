@@ -1,40 +1,60 @@
 const UA = "comovaespana-ingest/0.1 (+https://xn--comovaespaa-beb.es)";
+const MAX_ESPERA = 120_000;
 
-/** fetch con reintentos y espera exponencial. */
-export async function get(url: string, tries = 4): Promise<Response> {
-  let last: unknown;
-  for (let i = 0; i < tries; i++) {
+function esperaIndicada(valor: string | null): number {
+  if (!valor) return 0;
+  if (/^\d+$/.test(valor)) return Number(valor) * 1000;
+  const fecha = Date.parse(valor);
+  return Number.isFinite(fecha) ? Math.max(0, fecha - Date.now()) : 0;
+}
+
+export class ErrorHttp extends Error {
+  readonly estado: number;
+  readonly aplazado: boolean;
+
+  constructor(estado: number, url: string, aplazado: boolean) {
+    super(`HTTP ${estado} en ${url}`);
+    this.estado = estado;
+    this.aplazado = aplazado;
+  }
+}
+
+// La conexión y la lectura comparten un máximo de peticiones. El INE puede
+// pedir una sola lectura del JSON sin perder los reintentos de conexión.
+async function descargar<T>(url: string, tries: number, leer: (r: Response) => Promise<T>, lecturas = tries): Promise<T> {
+  let pendientes = lecturas;
+  for (let i = 0; ; i++) {
+    let espera = 1500 * 2 ** i;
     try {
       const res = await fetch(url, {
         headers: { "user-agent": UA, accept: "application/json, text/csv;q=0.9, */*;q=0.5" },
         signal: AbortSignal.timeout(300_000),
       });
-      if (res.ok) return res;
-      if (res.status < 500 && res.status !== 429) {
-        throw new Error(`HTTP ${res.status} en ${url}`);
+      if (res.ok) {
+        pendientes--;
+        return await leer(res);
       }
-      last = new Error(`HTTP ${res.status} en ${url}`);
+      await res.body?.cancel().catch(() => {});
+      const minimo = esperaIndicada(res.headers.get("retry-after"));
+      espera = Math.max(espera, minimo);
+      throw new ErrorHttp(res.status, url, minimo > 0);
     } catch (e) {
-      last = e;
-      if (e instanceof Error && /HTTP 4\d\d/.test(e.message) && !/HTTP 429/.test(e.message)) throw e;
+      // Una espera larga queda para el siguiente ciclo, sin adelantarla.
+      if (i + 1 >= tries || pendientes <= 0 || espera > MAX_ESPERA) throw e;
+      if (e instanceof ErrorHttp && e.estado < 500 && e.estado !== 429 && e.estado !== 408) throw e;
     }
-    await new Promise((r) => setTimeout(r, 1500 * 2 ** i));
+    await new Promise((r) => setTimeout(r, espera));
   }
-  throw last;
 }
 
-export async function getJson<T = any>(url: string, tries = 3): Promise<T> {
-  // Algunas respuestas grandes llegan cortadas: se reintenta si el JSON no es válido.
-  let last: unknown;
-  for (let i = 0; i < tries; i++) {
-    try {
-      return (await (await get(url)).json()) as T;
-    } catch (e) {
-      last = e;
-      if (i < tries - 1) await new Promise((r) => setTimeout(r, 2000 * (i + 1)));
-    }
-  }
-  throw last;
+export function get(url: string, tries = 4): Promise<Response> {
+  return descargar(url, tries, async (r) => r);
+}
+
+export function getJson<T = any>(url: string, tries = 3): Promise<T> {
+  // Algunas respuestas grandes llegan cortadas. Repetir la lectura sin
+  // multiplicar los cuatro intentos de red por el número de lecturas.
+  return descargar(url, 4, (r) => r.json() as Promise<T>, tries);
 }
 
 export async function getText(url: string, encoding = "utf-8"): Promise<string> {
