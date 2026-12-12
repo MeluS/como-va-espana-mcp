@@ -1,13 +1,7 @@
 # Copia la carpeta wiki/ a la wiki de GitHub del repositorio cada vez que cambia en main.
 # La wiki se edita aquí, con revisión en PR; la de GitHub es solo el escaparate.
 #
-# GitHub no crea el repositorio de la wiki hasta que alguien guarda su primera página desde la web
-# (pestaña «Wiki» → «Create the first page» → «Save page»). Hasta entonces este paso no puede copiar
-# nada: lo dice en el resumen de la ejecución y termina sin error. Después, lánzalo a mano una vez
-# («Run workflow») o espera a la copia del día.
-#
-# Va también cada día, después de «Actualizar el README»: lo que ese paso guarda con el token de las Actions
-# no lanza otros flujos, así que la página «Herramientas» rehecha llega a la wiki por aquí.
+# El flujo del catálogo llama a este trabajo con la revisión que acaba de verificar.
 name: Publicar la wiki
 
 on:
@@ -17,6 +11,11 @@ on:
   schedule:
     - cron: "47 6 * * *"
   workflow_dispatch:
+  workflow_call:
+    inputs:
+      revision:
+        type: string
+        required: true
 
 permissions:
   contents: write
@@ -27,17 +26,27 @@ concurrency:
 
 jobs:
   publicar:
+    if: github.ref == 'refs/heads/main'
+    timeout-minutes: 5
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          ref: ${{ inputs.revision || github.sha }}
       - name: Copiar wiki/ a la wiki de GitHub
         env:
           TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
         run: |
+          REVISION=$(git rev-parse HEAD)
+          git fetch -q origin main
+          if [ -n "$(git diff --name-only "$REVISION" FETCH_HEAD -- wiki)" ]; then
+            echo "::error::Hay una revisión más reciente de la wiki"
+            exit 1
+          fi
           if ! git clone -q "https://x-access-token:${TOKEN}@github.com/${REPO}.wiki.git" "$RUNNER_TEMP/wiki" 2>/dev/null; then
-            echo "La wiki aún no existe: crea su primera página en https://github.com/${REPO}/wiki y vuelve a lanzar este paso." | tee -a "$GITHUB_STEP_SUMMARY"
-            exit 0
+            echo "::error::No se pudo copiar la wiki. Verifica la conexión, los permisos y que ya exista su primera página."
+            exit 1
           fi
           # Las páginas se enlazan entre sí como Pagina.md para que funcionen también en la carpeta del repositorio;
           # en la wiki de GitHub el enlace va sin la extensión.
@@ -50,6 +59,6 @@ jobs:
           if git diff --cached --quiet; then echo "La wiki ya estaba al día." | tee -a "$GITHUB_STEP_SUMMARY"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -q -m "Wiki: copia de wiki/ en ${GITHUB_SHA::7}"
+          git commit -q -m "Wiki: copia de wiki/ en ${REVISION::7}"
           git push -q
-          echo "Wiki publicada desde ${GITHUB_SHA::7}." | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "Wiki publicada desde ${REVISION::7}." | tee -a "$GITHUB_STEP_SUMMARY"

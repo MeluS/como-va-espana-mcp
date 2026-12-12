@@ -2,7 +2,7 @@
 
 > Esta página se rehace sola cada día preguntando al servidor (`scripts/actualizar_wiki.py`). Cada descripción es la misma que lee el asistente.
 
-El servidor tiene **53 herramientas**, todas de solo lectura: no cambian nada, no guardan nada y dan siempre lo mismo con los mismos datos. El asistente elige cuál usar; no hace falta saber sus nombres. Si quieres ver qué combinación de herramientas encaja con cada tipo de pregunta, mira [Recetas](Recetas.md).
+El servidor tiene **53 herramientas**, todas de solo lectura: no modifican los datos publicados. El asistente elige cuál usar; no hace falta saber sus nombres. Si quieres ver qué combinación de herramientas encaja con cada tipo de pregunta, mira [Recetas](Recetas.md).
 
 ## Índice
 
@@ -131,7 +131,7 @@ Cuándo publican sus informes el Banco de España (estabilidad financiera, proye
 
 **Informe de un municipio, provincia o comunidad**
 
-El informe «Cómo va <lugar> en <año>»: doce cifras clave de un municipio, provincia o comunidad (población, paro, afiliados, renta, alquiler según el Índice Inmobiliario Fotocasa, vivienda, criminalidad, edad, cuentas del ayuntamiento…), cada una con su periodo, su cambio en un año y el dato de España; en los municipios, las cuentas del ayuntamiento frente a la mediana de los de su tamaño; en provincias y comunidades, notas listas para la prensa local. Para un dato suelto o la serie, `consultar_territorio`.
+El informe «Cómo va &lt;lugar&gt; en &lt;año&gt;»: doce cifras clave de un municipio, provincia o comunidad (población, paro, afiliados, renta, alquiler según el Índice Inmobiliario Fotocasa, vivienda, criminalidad, edad, cuentas del ayuntamiento…), cada una con su periodo, su cambio en un año y el dato de España; en los municipios, las cuentas del ayuntamiento frente a la mediana de los de su tamaño; en provincias y comunidades, notas listas para la prensa local. Para un dato suelto o la serie, `consultar_territorio`.
 
 | Parámetro | Tipo | Obligatorio | Qué es |
 |---|---|---|---|
@@ -186,7 +186,7 @@ Pide al INE, en ese momento, las cifras de cualquier tabla (por su número) o se
 |---|---|---|---|
 | `tabla` | texto | no | El número de la tabla del INE (como «65334»), de `buscar_catalogo`. |
 | `serie` | texto | no | O el código de una serie del INE (como «EPA452434»). |
-| `filtros` | lista de texto (hasta 8) | no | Filtros «variable:valor» de `ver_dimensiones`, uno por variable: ["18:451", "349:16473"]. |
+| `filtros` | lista de texto (hasta 8) | no | Filtros «variable:valor» de `ver_dimensiones`, uno por variable: \["18:451", "349:16473"\]. |
 | `ultimos` | número entero, de 1 a 24 | no | Cuántos periodos, los más recientes (12 por defecto, 24 como mucho). |
 
 ### `consultar_eurostat`
@@ -198,8 +198,8 @@ Pide a Eurostat, en ese momento, las cifras de cualquier conjunto de datos (por 
 | Parámetro | Tipo | Obligatorio | Qué es |
 |---|---|---|---|
 | `conjunto` | texto | sí | El código del conjunto de Eurostat (une_rt_m, prc_hicp_manr, nama_10_gdp), de `buscar_catalogo`. |
-| `filtros` | lista de texto (hasta 10) | no | Filtros «dimensión=código» de `ver_dimensiones`: ["unit=PC_ACT", "sex=T", "age=TOTAL", "s_adj=SA"]. |
-| `paises` | lista de texto (hasta 10) | no | Países o regiones (códigos de Eurostat): ["ES", "EU27_2020"] por defecto; también "DE", "FR", "ES30" (Madrid)... |
+| `filtros` | lista de texto (hasta 10) | no | Filtros «dimensión=código» de `ver_dimensiones`: \["unit=PC_ACT", "sex=T", "age=TOTAL", "s_adj=SA"\]. |
+| `paises` | lista de texto (hasta 10) | no | Países o regiones (códigos de Eurostat): \["ES", "EU27_2020"\] por defecto; también "DE", "FR", "ES30" (Madrid)... |
 | `ultimos` | número entero, de 1 a 24 | no | Cuántos periodos, los más recientes (12 por defecto, 24 como mucho). |
 
 ### `consultar_bde`
@@ -210,7 +210,7 @@ Pide al Banco de España, en ese momento, las cifras de hasta 10 series de su Bo
 
 | Parámetro | Tipo | Obligatorio | Qué es |
 |---|---|---|---|
-| `series` | lista de texto (hasta 10) | sí | Códigos de serie del Banco de España: ["D_BEEA2020", "DN_1TI2T0135"]. |
+| `series` | lista de texto (hasta 10) | sí | Códigos de serie del Banco de España: \["D_BEEA2020", "DN_1TI2T0135"\]. |
 | `ultimos` | número entero, de 1 a 24 | no | Cuántos periodos, los más recientes (12 por defecto, 24 como mucho). |
 
 ### `buscar_datasets`
@@ -410,8 +410,8 @@ El simulador de escaños de la web: cuántos diputados tendría cada candidatura
 
 | Parámetro | Tipo | Obligatorio | Qué es |
 |---|---|---|---|
-| `porcentajes` | lista de texto (hasta 12) | no | El porcentaje de voto en España de las candidaturas que quieras cambiar, una por elemento: ["PP=36", "PSOE=26.5"]. Las demás se ajustan en proporción. Sin él, el reparto real. |
-| `suman` | lista de texto (hasta 10) | no | Candidaturas cuya suma de escaños quieres comparar con la mayoría absoluta: ["PP", "Vox"]. |
+| `porcentajes` | lista de texto (hasta 12) | no | El porcentaje de voto en España de las candidaturas que quieras cambiar, una por elemento: \["PP=36", "PSOE=26.5"\]. Las demás se ajustan en proporción. Sin él, el reparto real. |
+| `suman` | lista de texto (hasta 10) | no | Candidaturas cuya suma de escaños quieres comparar con la mayoría absoluta: \["PP", "Vox"\]. |
 | `provincia` | texto | no | Una circunscripción (provincia, Ceuta o Melilla; nombre o código INE de dos cifras) para ver su reparto, candidatura a candidatura. |
 | `limite` | número entero, de 1 a 52 | no | Cuántos resultados como mucho (10 por defecto). |
 
