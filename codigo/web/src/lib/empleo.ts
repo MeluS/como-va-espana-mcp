@@ -1,7 +1,7 @@
 // Paro por sexo, edad y sector, y contratos, en un municipio (SEPE). Funciones puras: las usan la ficha del
 // municipio (al construirla) y el servidor MCP. El fichero lo escribe ingest/scripts/empleo_municipios.py.
 
-/** Cifras de un municipio tal como vienen: -1 es «menos de 5» (el SEPE no publica la cifra). */
+/** Cifras de un municipio tal como vienen: -1 es «menos de 5» (el SEPE no publica la cifra), -2 es una suma incompleta. */
 export type EmpleoCrudo = { p?: number[]; pa?: number[]; c?: number[]; ca?: number[]; c12?: [number, number | null]; c12a?: [number, number | null] };
 export type EmpleoMeta = {
   paro: { periodo: string; anterior: string; espana?: Record<string, number> };
@@ -34,6 +34,7 @@ const ok = (v: number | undefined | null): v is number => v != null && v >= 0;
 const suma = (...v: (number | undefined)[]) => (v.every(ok) ? (v as number[]).reduce((a, b) => a + b, 0) : null);
 /** Con casillas ocultas (cada una, de 1 a 4), ¿se sabe al menos que la suma queda por debajo de 5? */
 const seguroMenos5 = (v: (number | undefined)[]) => {
+  if (v.includes(-2)) return false;
   const ocultas = v.filter((x) => !ok(x)).length;
   return ocultas > 0 && (v.filter(ok) as number[]).reduce((a, b) => a + b, 0) + 4 * ocultas < 5;
 };
@@ -44,7 +45,7 @@ const pct = (v: number | null, total: number) => (v == null || !total ? null : (
  */
 function filas(total: number, defs: [string, string][], casillas: (number | undefined)[][], es?: (number | null | undefined)[]): Fila[] {
   const valores = casillas.map((c) => suma(...c));
-  const resto = valores.filter((x) => x == null).length === 1 ? total - valores.reduce<number>((a, x) => a + (x ?? 0), 0) : null;
+  const resto = !casillas.some(c => c.includes(-2)) && valores.filter((x) => x == null).length === 1 ? total - valores.reduce<number>((a, x) => a + (x ?? 0), 0) : null;
   return valores.map((x, i) => {
     const v = x ?? (resto != null && resto >= 5 ? resto : null);
     return {

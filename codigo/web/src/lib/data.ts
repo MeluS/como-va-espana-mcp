@@ -133,6 +133,7 @@ export function lastUpdate(): string | null {
 
 /** Nombre corto y natural de una comunidad o provincia: "Rioja, La" pasa a "La Rioja". */
 export function placeName(name: string): string {
+  name = name.trim();
   const fixed: Record<string, string> = {
     'Asturias, Principado de': 'Asturias', 'Balears, Illes': 'Baleares', 'Madrid, Comunidad de': 'Madrid', 'Murcia, Región de': 'Murcia',
     'Navarra, Comunidad Foral de': 'Navarra', 'Comunitat Valenciana': 'Comunidad Valenciana', 'Castilla - La Mancha': 'Castilla-La Mancha',
