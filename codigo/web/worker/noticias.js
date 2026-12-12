@@ -44,7 +44,7 @@ async function claveGithub(kid, renovar = false) {
 }
 
 /** Las afirmaciones del token si es válido y viene de la tarea de noticias (o de la noche) de este repositorio en main. */
-export async function verificarToken(token, { ahora = Date.now(), clave = claveGithub } = {}) {
+export async function verificarToken(token, { ahora = Date.now(), clave = claveGithub, audiencia = AUDIENCIA, flujos = FLUJOS } = {}) {
   const partes = (token ?? '').split('.');
   if (partes.length !== 3) return null;
   let cab, cuerpo;
@@ -57,11 +57,11 @@ export async function verificarToken(token, { ahora = Date.now(), clave = claveG
   const ok = await crypto.subtle.verify('RSASSA-PKCS1-v1_5', k, b64url(partes[2]), new TextEncoder().encode(`${partes[0]}.${partes[1]}`));
   if (!ok) return null;
   const s = ahora / 1000;
-  if (cuerpo.iss !== EMISOR || cuerpo.aud !== AUDIENCIA) return null;
+  if (cuerpo.iss !== EMISOR || cuerpo.aud !== audiencia) return null;
   if (!(cuerpo.exp > s) || (cuerpo.nbf && cuerpo.nbf > s + 60)) return null;
   if (String(cuerpo.repository).toLowerCase() !== REPO || cuerpo.ref !== 'refs/heads/main') return null;
   const flujo = String(cuerpo.workflow_ref ?? '').toLowerCase();
-  if (!FLUJOS.some((f) => flujo.startsWith(`${REPO}/.github/workflows/${f}@`))) return null;
+  if (!flujos.some((f) => flujo.startsWith(`${REPO}/.github/workflows/${f}@`))) return null;
   return cuerpo;
 }
 

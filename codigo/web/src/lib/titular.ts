@@ -302,7 +302,8 @@ function genericLatest(input: EditorialInputs, ind: EditorialIndicator, arrival:
   // Solo si lo llegado es justo el último punto de la serie: nunca un dato viejo con fecha de hoy.
   if (current.t !== arrival.t || (arrival.v !== undefined && arrival.v !== current.v)) return null;
   const bounds = periodBounds(current.t)!;
-  if (bounds[0] > time) return null;
+  const edad = TEMPLATES[ind.id]?.maxAge ?? ({ mensual: 100, trimestral: 200, anual: 550 } as Record<string, number>)[ind.frequency];
+  if (!edad || bounds[0] > time || time >= bounds[1] + edad * DAY) return null;
   const status = statusOf(series, current);
   if (status && !['avance', 'provisional', 'definitivo', 'estimación', 'estimado'].includes(status)) return null;
   if (/[bd]/i.test(current.marca_eurostat ?? '')) return null;
@@ -331,7 +332,7 @@ function genericLatest(input: EditorialInputs, ind: EditorialIndicator, arrival:
   return {
     id: ind.id, title, summary, period: current.t, period_label: editorialPeriod(current.t, ind.moment), source, status,
     published_at: null, observed_at: arrival.at, retrieved_at: retrieved,
-    valid_until: new Date(millis(arrival.at) + ULTIMO_DATO_MS).toISOString(),
+    valid_until: new Date(Math.min(millis(arrival.at) + ULTIMO_DATO_MS, bounds[1] + edad * DAY)).toISOString(),
     evidence: { ...evidence, fingerprint },
     reason: 'Último dato llegado a la web en las últimas 24 horas.',
   };

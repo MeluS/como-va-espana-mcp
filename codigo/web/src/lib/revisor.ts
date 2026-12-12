@@ -38,8 +38,12 @@ export function calendarioPorRecoger(ahora = Date.now()) {
   return (loadCalendario()?.publicaciones ?? [])
     .filter((p) => p.auto && !p.prevista && !hechas.has(p.uid) && Date.parse(p.inicio) > ahora - 2 * dia && Date.parse(p.inicio) < ahora + 4 * dia)
     .filter((p) => {
-      const pts = loadSeries(p.ids[0])?.points ?? [];
-      return !(p.periodo && pts.some((x) => x.t >= p.periodo!));
+      return !p.periodo || !p.ids.every(id => {
+        const serie = loadSeries(id);
+        const t = p.periodo!;
+        const definitivo = ['ipc-general', 'ipca-general'].includes(p.ids[0]) && !/avance/i.test(p.titulo);
+        return serie?.points.some(x => x.t === t) && (!definitivo || (serie.estado?.[t] ?? 'definitivo') === 'definitivo');
+      });
     })
     .map((p) => ({ uid: p.uid, nombre: p.nombre, fuente: p.fuente, inicio: p.inicio }));
 }

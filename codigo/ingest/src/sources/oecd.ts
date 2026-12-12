@@ -3,7 +3,7 @@ import { getText } from "../http.ts";
 import { conEstado } from "../estado.ts";
 import type { Point } from "../types.ts";
 
-const URL = "https://sdmx.oecd.org/public/rest/data/OECD.ITF,DSD_INFRINV@DF_INFRINV,1.0/ESP.A.INV.EUR.RAIL+ROAD+AIR+MAR.V+Q?startPeriod=1995&format=csvfile";
+const URL = "https://sdmx.oecd.org/public/rest/data/OECD.ITF,DSD_INFRINV@DF_INFRINV,1.0/ESP.A.INV.EUR.RAIL+ROAD.V+Q?startPeriod=1995&format=csvfile";
 // El servicio responde con error 500 a dos peticiones a la vez: se pide todo en una y se reparte.
 let todo: Promise<Map<string, Point[]>> | undefined;
 
@@ -11,7 +11,7 @@ async function descargar(): Promise<Map<string, Point[]>> {
   // Además falla a rachas: se insiste con calma antes de darlo por caído.
   let csv = "";
   for (let i = 0; ; i++) {
-    try { csv = await getText(URL); break; } catch (e) { if (i >= 3) throw e; await new Promise((r) => setTimeout(r, 20_000)); }
+    try { csv = await getText(i % 2 ? URL.replace("RAIL+ROAD", "") : URL); break; } catch (e) { if (i >= 3) throw e; await new Promise((r) => setTimeout(r, 20_000)); }
   }
   return leerInversionOCDE(csv);
 }

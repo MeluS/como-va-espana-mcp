@@ -268,7 +268,25 @@ export function loadIaLeyes(): Record<string, IaLaw> {
 let iaSec: Record<string, IaText> | null = null;
 /** «En pocas palabras» de cada sección (ingest/ia/secciones.py). */
 export function loadIaSecciones(): Record<string, IaText> {
-  return (iaSec ??= readJson<{ items: Record<string, IaText> }>('ia/secciones.json')?.items ?? {});
+  if (iaSec) return iaSec;
+  type Resumen = IaText & { base?: Record<string, [string, number, string | null][]> };
+  const textos = readJson<{ items: Record<string, Resumen> }>('ia/secciones.json')?.items ?? {};
+  iaSec = Object.fromEntries(Object.entries(textos).filter(([, r]) => {
+    const fuentes = Object.entries(r.base ?? {});
+    return fuentes.length > 0 && fuentes.every(([id, referencias]) => {
+      const s = loadSeries(id);
+      return s.points.at(-1)?.t === referencias[0]?.[0] && referencias.every(([t, v, estado]) =>
+        s.points.some(p => p.t === t && p.v === v) && (s.estado?.[t] ?? null) === estado);
+    });
+  }));
+  for (const resumen of Object.values(iaSec) as Resumen[]) {
+    const estados = Object.values(resumen.base ?? {}).map(ref => ref[0]?.[2]);
+    if (estados.includes('provisional') && !/provisional/i.test(resumen.text))
+      resumen.text += ' Algunos datos de esta sección son provisionales.';
+    if (estados.includes('estimado') && !/estimad|estimaci/i.test(resumen.text))
+      resumen.text += ' Algunas cifras de esta sección son estimaciones.';
+  }
+  return iaSec;
 }
 let iaSemana: IaWeek | null = null;
 /** Recalcula con los hechos actuales: un texto guardado no sustituye los datos ni las reglas editoriales.
