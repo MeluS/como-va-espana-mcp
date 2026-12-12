@@ -1679,6 +1679,14 @@ function cisBalance(c, quien) {
   });
 }
 
+// Los periodos de un indicador ya están en `como_se_compara` cuando son dos observaciones sueltas («2017 → 2025»):
+// entonces no se repiten (un área entera pasaba del tope de respuesta). Si son medias o cursos, van siempre.
+const periodosDichos = (r) => {
+  const p = r.periodos;
+  return !!p?.al_empezar && !!p.al_acabar && Object.keys(p).length === 2 && [p.al_empezar, p.al_acabar].every((v) => v.observaciones === 1 && v.desde === v.hasta)
+    && r.how === `${p.al_empezar.desde} → ${p.al_acabar.desde}`;
+};
+
 async function balancePresidente(ctx, args) {
   const { B, p } = await presidenteDe(ctx, args.presidente);
   let variante = p.balances[0];
@@ -1718,7 +1726,7 @@ async function balancePresidente(ctx, args) {
     indicadores: filas.map((r) => ({
       indicador: r.id, nombre: r.n, area: r.ar, ...(r.un ? { unidad: r.un } : {}),
       ...(r.k === 'tasa' ? { media_del_mandato: r.b, recorrido: r.ch } : { al_empezar: r.a, al_acabar: r.b, cambio: r.ch }),
-      ...(r.sub ? { detalle: r.sub } : {}), como_se_compara: r.how, periodos_nacionales: r.periodos, valoracion: VEREDICTO[r.v],
+      ...(r.sub ? { detalle: r.sub } : {}), como_se_compara: r.how, ...(periodosDichos(r) ? {} : { periodos_nacionales: r.periodos }), valoracion: VEREDICTO[r.v],
       ...(r.eu ? { media_ue: r.eu } : {}), ...(r.gap ? { frente_a_la_ue: r.gap } : {}), ...(r.metodo_ocde ? { metodologia_ocde: r.metodo_ocde } : {}), ...(r.metodo_eurostat ? { metodologia_eurostat: r.metodo_eurostat } : {}), ...(r.margenes_nivel ? { margenes_nivel: r.margenes_nivel } : {}), ...(r.note ? { nota: r.note } : {}), fuente: r.src,
     })),
     ...(bal.cis ? { lo_que_preocupaba_segun_el_cis: cisBalance(bal.cis, p.short) } : {}),

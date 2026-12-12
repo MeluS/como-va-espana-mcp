@@ -406,7 +406,9 @@ function noticias() {
     lados: { cortes: [CORTE_IZQUIERDA, CORTE_DERECHA], medios_por_lado: mediosPorLado(m.outlets ?? []) },
     puntos_ciegos: (() => {
       const pc = puntosCiegos(h?.stories ?? [], loadTitulares()?.items ?? [], m.outlets ?? []);
-      const fila = (p: any) => ({ id: p.id, noticia: p.title, tema: p.topic, ultima_vez: p.last_seen, medios: p.medios, por_lados: p.lados });
+      // Solo las que publica /noticias/ llevan ancla (igual que el lateral de la página): `en_pagina`.
+      const enPagina = new Set(storiesOnPage().map((s: any) => s.id));
+      const fila = (p: any) => ({ id: p.id, noticia: p.title, tema: p.topic, ultima_vez: p.last_seen, medios: p.medios, por_lados: p.lados, en_pagina: enPagina.has(p.id) });
       return { explicacion: PUNTOS_CIEGOS.explicacion, sin_medios_de_la_izquierda: pc.izquierda.slice(0, 10).map(fila), sin_medios_de_la_derecha: pc.derecha.slice(0, 10).map(fila) };
     })(),
   };

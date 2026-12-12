@@ -461,7 +461,7 @@ const TOPICS: Topic[] = [
   { k: ['depositos bancarios', 'ahorro en los bancos', 'dinero en los bancos', 'depositos por provincia', 'cuanto dinero hay en los bancos'], ids: ['depositos-hogares-empresas'] },
   { k: ['balanza de pagos', 'cuenta corriente', 'balanza por cuenta corriente', 'superavit exterior', 'deficit exterior', 'saldo exterior'], ids: ['balanza-cuenta-corriente', 'saldo-exterior'] },
   { k: ['subempleo', 'subempleados', 'quieren trabajar mas horas', 'trabajar mas horas', 'jornada parcial no deseada'], ids: ['subempleo'] },
-  { k: ['hogares con todos en paro', 'hogares con todos los activos en paro', 'hogares sin trabajo', 'familias en paro', 'hogares en paro', 'todos en paro'], ids: ['hogares-todos-parados'] },
+  { k: ['hogares con todos en paro', 'hogares con todos los activos en paro', 'hogares sin trabajo', 'familias en paro', 'hogares en paro', 'todos en paro', 'todos sus miembros en paro', 'todos miembros en paro', 'hogares todos miembros paro', 'todos sus miembros parados', 'hogares todos parados', 'todos parados', 'hogares donde todos estan en paro'], ids: ['hogares-todos-parados'] },
   { k: ['paro por estudios', 'paro segun estudios', 'paro universitarios', 'paro con carrera', 'paro titulados', 'paro estudios superiores'], ids: ['paro-estudios-superiores', 'paro-estudios-basicos'] },
   { k: ['paro sin estudios', 'paro con la eso', 'paro estudios basicos'], ids: ['paro-estudios-basicos', 'paro-estudios-superiores'] },
   { k: ['cuantas empresas hay', 'empresas activas', 'numero de empresas', 'empresas que hay', 'tejido empresarial', 'dirce'], ids: ['empresas-activas'] },

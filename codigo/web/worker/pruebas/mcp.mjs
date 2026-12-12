@@ -743,6 +743,7 @@ await caso('buscar_indicadores', { consulta: 'viviendas vacías' }, 'ok', (o) =>
 await caso('datos_a_fondo', { tema: 'viviendas_sin_residentes' }, 'ok', (o) => assert.ok(o.vacias?.pct > 5 && o.vacias.por_provincias.length === 52, 'sin las vacías del INE'));
 await caso('buscar_indicadores', { consulta: 'cuánto paga de media una familia de luz' }, 'ok', (o) => assert.equal(o.indicadores[0].id, 'gasto-luz-hogar', JSON.stringify(o.indicadores?.slice(0, 3).map((i) => i.id))));
 await caso('buscar_indicadores', { consulta: 'factura de la luz' }, 'ok', (o) => assert.equal(o.indicadores[0].id, 'gasto-luz-hogar', JSON.stringify(o.indicadores?.slice(0, 3).map((i) => i.id))));
+await caso('buscar_indicadores', { consulta: 'cuántos hogares tienen a todos sus miembros en paro' }, 'ok', (o) => assert.equal(o.indicadores[0].id, 'hogares-todos-parados', JSON.stringify(o.indicadores?.slice(0, 3).map((i) => i.id))));
 await caso('buscar_indicadores', { consulta: 'cuánta gente vive sola' }, 'ok', (o) => assert.equal(o.indicadores[0].id, 'personas-viven-solas', JSON.stringify(o.indicadores?.slice(0, 3).map((i) => i.id))));
 await caso('buscar_indicadores', { consulta: 'hogares de una sola persona' }, 'ok', (o) => assert.ok(o.indicadores?.some((i) => i.id === 'hogares-unipersonales-pct'), 'no encuentra los hogares de una persona'));
 await caso('buscar_indicadores', { consulta: 'xyzzy qwerty' }, 'ok', null, true);
@@ -944,7 +945,9 @@ await caso('comparar_presidentes', {});
 for (const i of ['tasa de paro', 'deuda pública', 'ipc', 'precio de la vivienda', 'pib']) await caso('comparar_presidentes', { indicador: i });
 await caso('comparar_presidentes', { indicador: 'unicornios' }, 'aviso');
 for (const p of ['Sánchez', 'Rajoy', 'Zapatero', 'Aznar', 'pedro sanchez', 'José María Aznar']) await caso('balance_presidente', { presidente: p });
-await caso('balance_presidente', { presidente: 'González' }, 'aviso', (o) => assert.ok(o.error.includes('Felipe González'), o.error));
+// Desde el 12-dic-2026 la web ya tiene balance de González (la descarga nocturna llegó a los indicadores mínimos):
+// el MCP lo da igual que la web.
+await caso('balance_presidente', { presidente: 'González' }, 'ok', (o) => assert.equal(o.presidente?.nombre, 'Felipe González', JSON.stringify(o).slice(0, 300)));
 await caso('balance_presidente', { presidente: 'Sánchez', area: 'empleo', todos: true });
 await caso('balance_presidente', { presidente: 'Rajoy', valoracion: 'peor' });
 await caso('balance_presidente', { presidente: 'Franco' }, 'aviso');

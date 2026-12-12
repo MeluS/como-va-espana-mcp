@@ -225,7 +225,7 @@ async function titulares(ctx, args) {
   }
   if (!args.consulta && N.puntos_ciegos) {
     const pc = N.puntos_ciegos;
-    const fila = (p) => sinVacios({ noticia: p.noticia, tema: TEMAS[p.tema] ?? p.tema, medios: p.medios, por_lados: p.por_lados && { izquierda: p.por_lados.izquierda, centro: p.por_lados.centro, derecha: p.por_lados.derecha } , enlace: `${enlace}#n-${p.id}` });
+    const fila = (p) => sinVacios({ noticia: p.noticia, tema: TEMAS[p.tema] ?? p.tema, medios: p.medios, por_lados: p.por_lados && { izquierda: p.por_lados.izquierda, centro: p.por_lados.centro, derecha: p.por_lados.derecha } , enlace: p.en_pagina ? `${enlace}#n-${p.id}` : enlace });
     out.puntos_ciegos = { que_son: pc.explicacion, sin_medios_de_la_izquierda: pc.sin_medios_de_la_izquierda.slice(0, 5).map(fila), sin_medios_de_la_derecha: pc.sin_medios_de_la_derecha.slice(0, 5).map(fila) };
   }
   if (N.lados) out.lados_de_la_escala = `Izquierda: menos de ${String(N.lados.cortes[0]).replace('.', ',')}; centro: de ${String(N.lados.cortes[0]).replace('.', ',')} a ${String(N.lados.cortes[1]).replace('.', ',')}; derecha: más de ${String(N.lados.cortes[1]).replace('.', ',')}. La web sigue ${N.lados.medios_por_lado.izquierda} medios a la izquierda, ${N.lados.medios_por_lado.centro} en el centro y ${N.lados.medios_por_lado.derecha} a la derecha (${N.lados.medios_por_lado.sin_dato} sin nota del CIS).`;
