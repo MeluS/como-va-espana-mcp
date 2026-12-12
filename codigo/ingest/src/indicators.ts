@@ -6425,9 +6425,10 @@ export const INDICATORS: IndicatorDef[] = [
   },
   // Tanda 7 de la ampliación del catálogo (2026-12-11): medio ambiente que reúne Eurostat con los datos que le mandan el
   // Ministerio de Agricultura (agricultura ecológica) y el MITECO (Natura 2000 y espacios protegidos).
-  eu2("superficie-ecologica-pct", "energia-clima", "Tierras de cultivo ecológico", "% de la superficie agraria", 1, "anual", "up",
-    "Parte de la superficie agraria utilizada que se cultiva con métodos de producción ecológica certificados (o en conversión a ellos). Eurostat la reúne con los datos que le manda el Ministerio de Agricultura, Pesca y Alimentación, que la publica el mismo año (octubre); el porcentaje del Ministerio puede diferir algo porque usa otra superficie agraria de referencia (2024: 12,31 % frente a 11,9 %).",
+  conAdelanto(eu2("superficie-ecologica-pct", "energia-clima", "Tierras de cultivo ecológico", "% de la superficie agraria", 1, "anual", "up",
+    "Parte de la superficie agraria utilizada que se cultiva con métodos de producción ecológica certificados (o en conversión a ellos). La elabora el Ministerio de Agricultura, Pesca y Alimentación, que da el año N en noviembre del N + 1; Eurostat lo recoge un año después. El último año del Ministerio es provisional: lo calcula con la superficie agraria de un año anterior y se corrige al cerrarlo (2024: 12,3 % provisional, 11,9 % definitivo).",
     "sdg_02_40", { unit: "PC_UAA", crops: "UAAXK0000", agprdmet: "TOTAL" }, "pp"),
+    "Eurostat; el último año, Ministerio de Agricultura, Pesca y Alimentación (Estadísticas de producción ecológica, provisional)"),
   eu2("espacios-protegidos-pct", "energia-clima", "Territorio protegido", "% de la superficie terrestre", 1, "anual", "up",
     "Parte de la superficie terrestre del país dentro de espacios protegidos de la Red Natura 2000 y de otras figuras de protección nacionales, sin contar dos veces lo que se solapa. Eurostat la calcula con los datos que le manda el Ministerio para la Transición Ecológica.",
     "env_bio4", { unit: "PC", areaprot: "TPA" }, "pp"),
