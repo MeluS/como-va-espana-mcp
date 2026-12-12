@@ -195,7 +195,7 @@ export const SECTION_PAGES: Record<string, SectionPage> = {
       { a: 'fecundidad' },
     ],
     groups: [
-      { title: 'Cuántos somos', ids: ['poblacion', 'poblacion-nacida-extranjero', 'poblacion-extranjera-pct', 'nacidos-extranjero'] },
+      { title: 'Cuántos somos', ids: ['poblacion', 'poblacion-nacionalidad-espanola', 'poblacion-nacionalidad-extranjera', 'poblacion-nacida-extranjero', 'poblacion-extranjera-pct', 'nacidos-extranjero'] },
       { title: 'Quién llega y quién se va', ids: ['saldo-migratorio', 'migracion-exterior', 'espanoles-extranjero'] },
       { title: 'Llegadas irregulares', ids: ['llegadas-irregulares', 'llegadas-irregulares-canarias'] },
       { title: 'Asilo', ids: ['solicitudes-asilo', 'solicitudes-asilo-100mil', 'asilo-reconocimiento-pct'] },
