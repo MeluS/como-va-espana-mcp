@@ -50,8 +50,8 @@ Da un indicador para el conjunto de España: el último dato con su periodo, el 
 | Parámetro | Tipo | Obligatorio | Qué es |
 |---|---|---|---|
 | `indicador` | texto | sí | Identificador del indicador (por ejemplo «tasa-paro»), tal como lo devuelve `buscar_indicadores`. También vale su nombre. |
-| `desde` | texto | no | Primer periodo de la serie: un año (2008), un trimestre (2008-T1), un mes (2008-01) o un día (2008-01-15). Con `desde`, `cambio_en_el_intervalo` dice cuánto ha cambiado desde el mismo periodo de ese año, con las dos cifras. |
-| `hasta` | texto | no | Último periodo de la serie, con el mismo formato que `desde`. Con cualquiera de los dos límites, cita dato_del_intervalo y como_citar. ultimo_dato conserva el último de toda la edición. |
+| `desde` | texto | no | Primer periodo de la serie: un año (2008), un semestre (2008-S2), un trimestre (2008-T1), un mes (2008-01) o un día (2008-01-15). Con `desde`, `cambio_en_el_intervalo` dice cuánto ha cambiado desde el mismo periodo de ese año, con las dos cifras. |
+| `hasta` | texto | no | Último periodo de la serie, con el mismo formato que `desde`. Un semestre incluye hasta junio (S1) o diciembre (S2). Con cualquiera de los dos límites, cita dato_del_intervalo y como_citar. ultimo_dato conserva el último de toda la edición. |
 | `max_puntos` | número entero, de 1 a 500 | no | Cuántos puntos de la serie como mucho (60 por defecto). Sin fechas se dan los más recientes; con fechas, repartidos por el rango. |
 | `publicado_el` | texto | no | Un día (AAAA-MM-DD) para ver la serie tal como estaba publicada ese día, antes de las revisiones posteriores de la fuente. Reconstruye los valores españoles; omite UE, estados e imágenes no historizados y etiqueta los metadatos como actuales. Sirve para comprobar una cita antigua. |
 | `imagen` | sí o no (`true`/`false`) | no | `true` para adjuntar la imagen PNG de la gráfica (unos 30 KB) dentro de la respuesta. Por defecto no va: la respuesta queda en unos 13 KB y la dirección de la imagen sigue en `grafica.imagen`. |
@@ -70,8 +70,8 @@ Da los datos de un lugar de España: un municipio (los 8.100 que hay), una provi
 | `indicador` | texto | no | Identificador del indicador (por ejemplo «tasa-paro»), tal como lo devuelve `buscar_indicadores`. También vale su nombre. Opcional: sin él se devuelve la ficha del lugar. |
 | `seccion` | texto | no | En la ficha, solo los datos de una sección (empleo, vivienda, demografia...), todos y con la cifra exacta, la fuente completa y el código de cada serie (`codigo_serie`). Las secciones de cada lugar, en `mas_datos.por_seccion`. |
 | `detalle` | uno de: `principales`, `todo` | no | En la ficha: `principales` (por defecto), los datos principales de cada sección; `todo`, la ficha entera (más de 300 datos en una comunidad, con las filas abreviadas: mejor una `seccion`). |
-| `desde` | texto | no | Con `indicador`: primer periodo de la serie (2015, 2015-T1, 2015-01). `cambio_en_el_intervalo` dice cuánto ha cambiado desde el mismo periodo de ese año, con las dos cifras. |
-| `hasta` | texto | no | Con indicador: último periodo de la serie. Con un intervalo, cita dato_del_intervalo y como_citar. ultimo_dato conserva el último de toda la edición. |
+| `desde` | texto | no | Con `indicador`: primer periodo de la serie (2015, 2015-S2, 2015-T1, 2015-01). `cambio_en_el_intervalo` dice cuánto ha cambiado desde el mismo periodo de ese año, con las dos cifras. |
+| `hasta` | texto | no | Con indicador: último periodo de la serie, incluidos semestres (2015-S1 o 2015-S2). Con un intervalo, cita dato_del_intervalo y como_citar. ultimo_dato conserva el último de toda la edición. |
 | `max_puntos` | número entero, de 1 a 500 | no | Con `indicador`: cuántos puntos de la serie como mucho (40 por defecto). |
 
 ### `comparar_territorios`
