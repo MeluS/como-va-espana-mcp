@@ -223,6 +223,13 @@ function refs(f: Fetch, def: IndicatorDef, role?: string): SeriesRef[] {
 
 /** Las series de origen del dato de España de un indicador. */
 export function seriesRefs(def: IndicatorDef): SeriesRef[] {
+  if (def.id === "nomina-pensiones") {
+    return [
+      { ...SCRIPT["scripts/pensiones_territorios.py"], role: "Importe total desde noviembre de 2026" },
+      { org: "Banco de España", code: "D_1JCDP000 (cuadro be2420)", role: "Número de pensiones hasta octubre de 2026", url: "https://www.bde.es/webbe/es/estadisticas/compartido/datos/csv/be2420.csv" },
+      { org: "Banco de España", code: "D_1JCDI000 (cuadro be2421)", role: "Media hasta octubre de 2026", url: "https://www.bde.es/webbe/es/estadisticas/compartido/datos/csv/be2421.csv" },
+    ];
+  }
   if (def.fetch.kind === "static" && def.fetch.script === "scripts/comercio_exterior.py") {
     return [{org: "Agencia Tributaria (Aduanas)", code: "Serie Ccio total. Comercio declarado de terceros países y de la UE. Serie histórica hasta diciembre de 2023 y nueva metodología desde enero de 2024", url: "https://sede.agenciatributaria.gob.es/Sede/estadisticas/estadisticas-comercio-exterior/principales-resultados.html"}];
   }
