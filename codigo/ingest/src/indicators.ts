@@ -2622,7 +2622,7 @@ export const INDICATORS: IndicatorDef[] = [
   // Lo que pagan los hogares por la luz y el gas, con todos los impuestos: Eurostat es quien lo publica (lo recogen
   // el MITECO y la CNMC con datos de las comercializadoras). Semestral; la banda de consumo es la de un hogar medio.
   eu2("precio-luz-hogares", "energia-clima", "Precio de la luz para los hogares", "€/kWh", 4, "semestral", "down",
-    "Lo que paga de media un hogar por cada kWh de electricidad, con todos los impuestos y cargos, en el semestre, para un consumo de entre 2.500 y 5.000 kWh al año (el de un hogar medio). Junta los contratos del mercado libre y los del PVPC. A diferencia del precio mayorista de OMIE, es el de la factura.",
+    "Lo que paga de media un hogar por cada kWh de electricidad, con todos los impuestos y cargos, en el semestre, para un consumo de entre 2.500 y 5.000 kWh al año (el de un hogar medio). Junta los contratos del mercado libre y los del PVPC. A diferencia del precio mayorista de OMIE, es el de la factura. Lo que gasta de media un hogar en luz en todo el año está en «Gasto medio de un hogar en electricidad».",
     "nrg_pc_204", { nrg_cons: "KWH2500-4999", tax: "I_TAX", currency: "EUR", unit: "KWH" }, "pct"),
   // Lo que gasta de media un hogar en electricidad en todo el año: la Encuesta de Presupuestos Familiares (INE), código
   // 04.5.1 de la COICOP 2018/EPF, a precios corrientes. Responde a «¿cuánto paga una familia de luz?».
