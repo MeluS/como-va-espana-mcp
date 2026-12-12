@@ -122,3 +122,10 @@ export function medidaDe(i: Indicator, s: Pick<Series, 'source_name'>): Medida {
   if (base && !esEstimacionAlquiler(i.id)) out.base = `${base} = 100`;
   return out;
 }
+
+/** En la comparación internacional, España puede usar una fuente distinta a la ficha nacional. */
+export function fuenteEuropea(id: string, nacional: string, refs?: SeriesRef[] | null): string {
+  if (['vacunacion-sarampion-1', 'vacunacion-sarampion-2', 'vacunacion-dtp3', 'vacunacion-vph'].includes(id))
+    return 'OMS y UNICEF, estimaciones de cobertura de vacunación (WUENIC)';
+  return [...new Set(refs?.map(r => r.org))].join(' y ') || nacional;
+}

@@ -29,7 +29,7 @@ import { Aviso, abs, VIA, palabras, texto, fechaLarga, sinVacios, GRAFICA, IMAGE
 import { esComercioAEAT, desdeMetodoAEAT } from '../../src/lib/rupturas.ts';
 import { thin } from '../../src/lib/chart.ts';
 import { MAS_RECIENTE } from '../../src/lib/mas-reciente.ts';
-import { fuentesCalendarioCensal, tipoDato, tipoFrase, codigoTexto, nombreFuenteTerritorial } from '../../src/lib/serie-origen.ts';
+import { fuentesCalendarioCensal, fuenteEuropea, tipoDato, tipoFrase, codigoTexto, nombreFuenteTerritorial } from '../../src/lib/serie-origen.ts';
 import { serieEnFecha } from '../../src/lib/historial-calc.ts';
 import { contextoDe } from '../../src/lib/contexto-historico.ts';
 import { EN, enHref } from '../../src/lib/en.ts';
@@ -747,7 +747,7 @@ async function consultarIndicador(ctx, args) {
   out.primer_dato = dato(x, pts[0].t, pts[0].v);
   if (ue) {
     const u = ue[ue.length - 1];
-    out.media_ue = { ...dato(x, u.t, u.v), ...metodologia(u), ...(u.s ? {estado: u.s} : {}), ...(x.id === 'gasto-pensiones-pib' ? {ambito:'UE27', medida:'Gasto conjunto en pensiones ESSPROS sobre PIB conjunto'} : {}), fuente: 'Eurostat', ...(x.id === 'ipc-general' ? {medida:'IPCA, variación interanual', ambito:'UE27'} : {}), ...(x.se?.length ? { codigo_serie: x.se.map(serieOrigen) } : {}) };
+    out.media_ue = { ...dato(x, u.t, u.v), ...metodologia(u), ...(u.s ? {estado: u.s} : {}), ...(x.id === 'gasto-pensiones-pib' ? {ambito:'UE27', medida:'Gasto conjunto en pensiones ESSPROS sobre PIB conjunto'} : {}), fuente: fuenteEuropea(x.id, x.src, x.se), ...(x.id === 'ipc-general' ? {medida:'IPCA, variación interanual', ambito:'UE27'} : {}), ...(x.se?.length ? { codigo_serie: x.se.map(serieOrigen) } : {}) };
   }
   out.serie = serieDe(pts, args, max, ue ? { nombre: 'media_ue', mapa: new Map(ue.map((p) => [p.t, p.v])) } : null);
   const cambio = cambioEnIntervalo(x, pts, args);
@@ -768,6 +768,8 @@ async function consultarIndicador(ctx, args) {
   if (x.id === 'balanza-cuenta-corriente') out.fuente.cuadro_mensual = cuadroBde;
   out.enlace = indicatorUrl(x.id);
   out.descargas = { csv: `${SITE}/datos/${x.id}.csv`, json: `${SITE}/datos/${x.id}.json` };
+  if (d.files?.eu_csv) out.descargas.csv_ue = d.files.eu_csv;
+  if (d.files?.cuencas_csv) Object.assign(out.descargas, { csv_cuencas: d.files.cuencas_csv, json_cuencas: d.files.cuencas_json });
   out.como_citar = citeText(x.ind, { ...last, status: x.id === 'saldo-exterior' ? d.last_status : d.status?.[last.t] });
   if (last.comparacion_interior) out.como_citar += ' ' + citaBalance(last.comparacion_interior);
   out.licencia = licenciaDato(x);
@@ -1272,7 +1274,7 @@ async function consultarTerritorio(ctx, args) {
       if (marcas.length) out.serie.estado_por_periodo = Object.fromEntries(marcas.map(p => [p.t, p.s]));
       out.nota = 'El histórico municipal se ha filtrado al intervalo solicitado. La serie completa está en el CSV.';
     }
-    out.descargas = { csv_municipios: `${SITE}/datos/${x.id}.muni.csv` };
+    out.descargas = { json_municipios: `${SITE}/datos/${x.id}.muni.json`, csv_municipios: `${SITE}/datos/${x.id}.muni.csv` };
   } else {
     const D = await cargar(ctx, `/datos/${x.id}.${nivel}.json`);
     if (D?.metodologia) out.metodologia = D.metodologia;
@@ -1301,7 +1303,7 @@ async function consultarTerritorio(ctx, args) {
     const marcas = pts.filter(p => p.s && periodos.has(p.t));
     if (marcas.length) out.serie.estado_por_periodo = Object.fromEntries(marcas.map(p => [p.t, p.s]));
     if (last.s) out.ultimo_dato.estado = last.s;
-    out.descargas = { csv: `${SITE}/datos/${x.id}.${nivel}.csv` };
+    out.descargas = { json: `${SITE}/datos/${x.id}.${nivel}.json`, csv: `${SITE}/datos/${x.id}.${nivel}.csv` };
     out[GRAFICA] = graficaDe(x, donde.nombre, donde.tipo === 'provincia' ? `la provincia de ${donde.nombre}` : donde.nombre, pts, es?.size ? { etiqueta: 'España', puntos: D.es } : null, { puntos: out.serie.puntos, pedido: conFechas(args) }, `${donde.enlace}#dato-${x.id}`, nombreFuenteTerritorial(x.src, x.sr?.[nivel]));
   }
   const corte = x.sr?.[nivel]?.latest_scope;
@@ -1585,20 +1587,20 @@ async function compararTerritorios(ctx, args) {
     }
     if (esp) out.puesto_de_espana = `${esp.puesto} de ${c.total}, ${out.orden}${c.empates?.length ? ', empatada con ' + c.empates.join(', ') : ''} (${c.cohorte})`;
     const eu = x.se?.find((r) => r.org === 'Eurostat');
-    out.fuente = { nombre: 'Eurostat', ...(eu ? { codigo_serie: [{ organismo: 'Eurostat', codigo: eu.code.replace(/,? ?geo=EU27_2020/, '').replace(' ()', ''), nota: 'Cada país es el mismo conjunto con su código en `geo`.' }] } : {}), nota: 'Las series por país son siempre de Eurostat, aunque el dato de España de la web venga de otra fuente: puede no coincidir exactamente con el de `consultar_indicador`.' };
+    out.fuente = { nombre: fuenteEuropea(x.id, x.src, x.se), ...(eu ? { codigo_serie: [{ organismo: 'Eurostat', codigo: eu.code.replace(/,? ?geo=EU27_2020/, '').replace(' ()', ''), nota: 'Cada país es el mismo conjunto con su código en `geo`.' }] } : {}), nota: 'España se compara con el mismo criterio que los demás países. El dato puede diferir del de `consultar_indicador`.' };
   } else {
     if (todas.some((f) => f.referencia)) out.nota_espana = 'El dato marcado como `referencia` es el conjunto de España. Solo los territorios cuentan en los puestos y en el total.';
     out.fuente = fuenteDe(x, k);
   }
   out.mejor_si = x.b === 'up' ? 'sube' : x.b === 'down' ? 'baja' : 'ni una cosa ni otra (indicador neutral)';
   out.enlace = `${indicatorUrl(x.id)}#${k === 'ccaa' ? 'comunidades' : k === 'prov' ? 'provincias' : 'paises'}`;
-  out.descargas = { csv: `${SITE}/datos/${x.id}.${k}.csv` };
+  out.descargas = { json: `${SITE}/datos/${x.id}.${k}.json`, csv: `${SITE}/datos/${x.id}.${k}.csv` };
   // El mismo dato pintado en el mapa interactivo de la web, en ese periodo (solo comunidades y provincias).
   if (k !== 'paises' && x.mp) out.mapa = `${SITE}/mapa/?d=${encodeURIComponent(x.id)}&n=${k}&t=${encodeURIComponent(c.t)}`;
   out.como_citar = `${x.n} por ${k === 'ccaa' ? 'comunidades autónomas' : k === 'prov' ? 'provincias' : 'países de la UE'} (${periodOf(x.ind, c.t)}). Fuente: ${fuenteCita(x, out.fuente.nombre)}, ${VIA} (${indicatorUrl(x.id)}).`;
   out.licencia = licenciaDato(x);
   Object.assign(out, ayudaDe(x));
-  if (k === 'paises') out.como_citar = `${out.medida ?? x.n}, ${c.cohorte}, ${out.periodo_texto}${out.fase_publicacion ? ', ' + out.fase_publicacion : ''} (${c.total} países con dato${c.estimados ? ', ' + c.estimados + ' estimados' : ''}). Fuente: Eurostat, ${VIA} (${out.enlace}).`;
+  if (k === 'paises') out.como_citar = `${out.medida ?? x.n}, ${c.cohorte}, ${out.periodo_texto}${out.fase_publicacion ? ', ' + out.fase_publicacion : ''} (${c.total} países con dato${c.estimados ? ', ' + c.estimados + ' estimados' : ''}). Fuente: ${out.fuente.nombre}, ${VIA} (${out.enlace}).`;
   return out;
 }
 

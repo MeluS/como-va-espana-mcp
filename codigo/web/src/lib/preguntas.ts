@@ -96,7 +96,7 @@ const TOPICS: Topic[] = [
   { k: ['alquiler metro cuadrado', 'alquiler m2', 'alquiler metro', 'metro cuadrado alquiler'], ids: ['alquiler-fotocasa', 'alquiler-idealista', 'alquiler-m2', 'alquiler-medio'] },
   { k: ['tasa de paro', 'paro EPA'], ids: ['tasa-paro'] },
   { k: ['paro', 'parado', 'desempleo', 'desempleado', 'sin trabajo'], ids: ['tasa-paro', 'paro-registrado'] },
-  { k: ['paro registrado', 'apuntado paro', 'lista paro', 'sepe'], ids: ['paro-registrado'] },
+  { k: ['paro registrado', 'parados registrados', 'desempleados registrados', 'personas inscritas en el sepe', 'apuntado paro', 'lista paro', 'sepe'], ids: ['paro-registrado'] },
   { k: ['tasa de paro municipal', 'tasa de paro por municipio', 'tasa de paro de mi ciudad', 'tasa de paro de la ciudad', 'paro por ciudades', 'paro en las ciudades'], ids: ['tasa-paro-municipios'] },
   { k: ['paro juvenil', 'paro joven', 'desempleo juvenil', 'desempleo joven', 'joven paro', 'joven parado', 'tasa paro juvenil', 'tasa paro joven', 'paro menor 25'], ids: ['tasa-paro-juvenil'] },
   { k: ['paro mujer', 'paro femenino', 'mujer paro', 'tasa paro mujer', 'tasa paro femenino'], ids: ['tasa-paro-mujeres'] },
