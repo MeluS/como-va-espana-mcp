@@ -91,6 +91,8 @@ const DATOS = {
   'transporte/puntualidad-renfe.json': ['consultar_indicador', { indicador: 'puntualidad-cercanias' }, 'detalle_renfe.por_nucleo'],
   'transporte/matriculaciones-provincia.json': { fuera: 'recuento de turismos por mes, provincia y motor que guarda matriculaciones_provincia.py para no volver a bajar los ficheros de la DGT; lo que suman llega en consultar_indicador, consultar_territorio y comparar_territorios (turismos-enchufables-pct, turismos-electricos-pct, turismos-enchufables-matriculados)' },
   'europa/fondos-recuperacion.json': ['consultar_indicador', { indicador: 'fondos-recuperacion-territorio' }, 'plan_de_recuperacion.mayores_perceptores'],
+  // El gasto sin redondear alimenta el total en millones y el acumulado por habitante.
+  'salud/recetas-gasto-euros.json': ['consultar_indicador', { indicador: 'recetas-gasto' }, 'ultimo_dato.valor'],
   'salud/vacunacion-sivamin.json': ['consultar_indicador', { indicador: 'vacunacion-sarampion-1' }, 'todas_las_vacunas.espana'],
   'transporte/aeropuertos.json': ['consultar_indicador', { indicador: 'pasajeros-aeropuertos' }, 'por_aeropuerto'],
   'transporte/puertos.json': ['consultar_indicador', { indicador: 'mercancias-puertos' }, 'por_autoridad_portuaria'],
