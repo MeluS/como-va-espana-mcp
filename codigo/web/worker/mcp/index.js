@@ -7,7 +7,7 @@ import { INFORMES } from './informes.js';
 //   POST /mcp   el protocolo (Streamable HTTP, sin sesión). Sirve la revisión 2026-07-28 y las de 2025.
 //   GET  /mcp   desde un navegador lleva a la página que explica cómo conectarlo (/mcp/).
 //
-// De quien lo usa no guarda nada: solo un contador por día, herramienta y tipo de programa (tabla `mcp_uso`).
+// Uso agregado en mcp_uso y cuota temporal por huella en mcp_control. No se guarda el texto de las consultas.
 import { McpServer, createMcpHandler } from '@modelcontextprotocol/server';
 import { z } from 'zod';
 import { SITE, SITE_NAME, LICENSE } from '../../src/lib/reuse.ts';
@@ -288,8 +288,19 @@ function cuentaLocal(ip, ahora) {
 
 // --- Entrada -------------------------------------------------------------------------------------------------
 
-const CORS = {
-  'access-control-allow-origin': '*',
+// Se admite a clientes sin Origin (escritorio y servidores). En navegador se comprueba
+// el origen completo. MCP_ORIGENES permite añadir integraciones HTTPS sin cambiar el código.
+const ORIGENES = new Set([SITE, 'https://chat.comovaespana.es', 'https://claude.ai', 'https://chatgpt.com', 'https://gemini.google.com']);
+function permitido(origen, url, env) {
+  if (origen === null || origen === url.origin && origen !== 'null' || ORIGENES.has(origen)) return true;
+  try {
+    const u = new URL(origen);
+    return u.protocol === 'https:' && u.origin === origen && (env.MCP_ORIGENES ?? '').split(',').some(o => o.trim() === origen);
+  } catch { return false; }
+}
+const CABECERAS_MCP = {
+  'vary': 'Origin',
+  'cache-control': 'no-store',
   'access-control-allow-methods': 'GET, POST, DELETE, OPTIONS',
   'access-control-allow-headers': 'content-type, accept, authorization, mcp-protocol-version, mcp-session-id, mcp-method, mcp-name, last-event-id',
   'access-control-expose-headers': 'mcp-session-id, mcp-protocol-version',
@@ -310,7 +321,6 @@ async function sseAJson(r) {
 export { esRutaMcp } from '../rutas.js';
 
 export async function rutasMcp(request, env, ctx, url) {
-  if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
   // Una persona que abre la dirección en el navegador ve la página que explica cómo conectarlo.
   if (request.method === 'GET' || request.method === 'HEAD') {
     // Con la barra final es siempre la página (también para buscadores y vistas previas, que no piden HTML).
@@ -319,6 +329,10 @@ export async function rutasMcp(request, env, ctx, url) {
     if (url.pathname === '/mcp/' && !flujo) return env.ASSETS.fetch(request);
     if (acepta.includes('text/html') && !flujo) return Response.redirect(new URL('/mcp/', url), 302);
   }
+  const origen = request.headers.get('origin');
+  if (!permitido(origen, url, env)) return new Response(null, { status: 403, headers: { vary: 'Origin', 'cache-control': 'no-store' } });
+  const CORS = origen ? { ...CABECERAS_MCP, 'access-control-allow-origin': origen } : CABECERAS_MCP;
+  if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
   const ahora = Date.now();
   const cuenta = cuentaLocal(request.headers.get('cf-connecting-ip'), ahora);
   if (cuenta && (cuenta.unidades >= PRESUPUESTO_MCP.porMinuto || cuenta.rechazos >= PRESUPUESTO_MCP.porMinuto)) {
@@ -337,7 +351,12 @@ export async function rutasMcp(request, env, ctx, url) {
       return new Response(JSON.stringify({ jsonrpc: '2.0', id: null, error: { code: -32600, message: 'El cuerpo supera el límite de 64 KiB.' } }), { status: 413, headers: { 'content-type': 'application/json', 'cache-control': 'no-store', ...CORS } });
     }
   }
-  const externa = cuerpo?.method === 'tools/call' && DIRECTO.some((h) => h.abierta && h.nombre === cuerpo.params?.name);
+  // Desde 2025-06-18 MCP utiliza un mensaje por petición. No delegar al modo
+  // de compatibilidad del SDK una agrupación sin una reserva individual de cuota.
+  if (Array.isArray(cuerpo)) {
+    return Response.json({ jsonrpc: '2.0', id: null, error: { code: -32600, message: 'Envía un solo mensaje MCP por petición.' } }, { status: 400, headers: CORS });
+  }
+  const externa = cuerpo?.method === 'tools/call' && HERRAMIENTAS.some((h) => h.abierta && h.nombre === cuerpo.params?.name);
   const peso = externa ? PRESUPUESTO_MCP.costeExterna : 1;
   try {
     if ((externa && cuenta?.externasAgotadas) || !await permitirMcp(env, request, peso, ahora)) {
@@ -376,7 +395,11 @@ export async function rutasMcp(request, env, ctx, url) {
   if (r.ok) contarConexion(cuerpo, request, pet);
   if (soloJson && (r.headers.get('content-type') ?? '').startsWith('text/event-stream')) r = await sseAJson(r);
   const headers = new Headers(r.headers);
-  for (const [k, v] of Object.entries(CORS)) headers.set(k, v);
+  headers.delete('access-control-allow-origin');
+  for (const [k, v] of Object.entries(CORS)) {
+    if (k === 'vary') headers.append(k, v);
+    else headers.set(k, v);
+  }
   headers.set('cache-control', 'no-store');
   return new Response(r.body, { status: r.status, statusText: r.statusText, headers });
 }

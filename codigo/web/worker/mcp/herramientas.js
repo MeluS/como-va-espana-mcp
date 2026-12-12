@@ -389,7 +389,8 @@ async function buscarIndicadores(ctx, args) {
   const cuenta = (slug) => ix.lista.filter((x) => x.s === slug).length;
   if (!args.consulta && !seccion) {
     return {
-      total_indicadores: ix.lista.length,
+      version_catalogo: ix.version_catalogo, total_indicadores: ix.lista.length,
+      fuente: { nombre: 'Catálogo de indicadores de ¿Cómo va España?', url: `${SITE}/datos/indicadores.json` },
       secciones: [...ix.secciones].map(([id, nombre]) => ({ id, nombre, indicadores: cuenta(id) })),
       como_seguir: 'Pasa `consulta` con lo que buscas en español («paro», «alquiler», «deuda pública») o `seccion` para ver todos los indicadores de una sección.',
       datos_actualizados: ix.actualizado, enlace: `${SITE}/datos-abiertos/`,
@@ -404,7 +405,7 @@ async function buscarIndicadores(ctx, args) {
   const limite = args.limite ?? (args.consulta ? 10 : 60);
   const saltar = args.saltar ?? 0;
   const pagina = todos.slice(saltar, saltar + limite);
-  const out = { consulta: args.consulta ?? null, ...(seccion ? { seccion: ix.secciones.get(seccion) } : {}), encontrados: todos.length, ...(saltar ? { desde_el: saltar + 1 } : {}), indicadores: pagina.map((x) => enCorto(x, ix)) };
+  const out = { version_catalogo: ix.version_catalogo, consulta: args.consulta ?? null, ...(seccion ? { seccion: ix.secciones.get(seccion) } : {}), encontrados: todos.length, ...(saltar ? { desde_el: saltar + 1 } : {}), indicadores: pagina.map((x) => enCorto(x, ix)) };
   if (todos.length > saltar + limite) out.nota = `Hay ${todos.length}: se muestran del ${saltar + 1} al ${saltar + pagina.length}. Pasa \`saltar: ${saltar + limite}\` para ver los siguientes, sube \`limite\` o afina la consulta.`;
   else if (saltar && !pagina.length) out.nota = `Hay ${todos.length}: con \`saltar: ${saltar}\` no queda ninguno.`;
   if (!todos.length) out.nota = 'Ningún indicador coincide. Prueba con otra palabra en español, más corta («paro», «vivienda», «pensiones»), o llama sin `consulta` para ver las secciones.';

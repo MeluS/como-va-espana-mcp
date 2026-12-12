@@ -79,6 +79,6 @@ export async function cargarIndice(ctx) {
     porId.set(x.id, x);
     ask[x.id] = [x.n, x.u, x.d, x.lv & 7, x.k, x.dl ?? (x.u.startsWith('%') ? 'pp' : 'pct'), x.src, x.b];
   }
-  indice = { actualizado: raw.updated_at, calidad: raw.calidad ?? null, secciones: new Map(raw.sections), lista: raw.ind, porId, ask: { ind: ask, ccaa: [], prov: [], muni: [], pais: [], pres: [] } };
+  indice = { version_catalogo: raw.version_catalogo, actualizado: raw.updated_at, calidad: raw.calidad ?? null, secciones: new Map(raw.sections), lista: raw.ind, porId, ask: { ind: ask, ccaa: [], prov: [], muni: [], pais: [], pres: [] } };
   return indice;
 }

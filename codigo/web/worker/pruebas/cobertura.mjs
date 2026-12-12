@@ -172,6 +172,7 @@ const DATOS = {
 
 const SECCION = (slug) => ['resumen_de_espana', {}, null, slug];
 const PAGINAS = {
+  'revision.json': ['buscar_indicadores', {}, 'version_catalogo'],
   'lgtbi': ['fuentes_lgtbi', {}, 'fuentes'],
   'index.html': ['resumen_de_espana', {}, 'cifras_principales'],
   'indicador': ['consultar_indicador', { indicador: 'ipc-general' }, 'ultimo_dato'],
@@ -454,6 +455,10 @@ async function indicadores() {
   const lista = await (await fetch(`${WEB}/datos/indicadores.json`)).json();
   let n = 0;
   let records = 0;
+  const revision = await (await fetch(`${WEB}/revision.json`)).json();
+  const catalogo = await llamar('buscar_indicadores', {});
+  if (!revision.catalogo || catalogo.o?.version_catalogo !== revision.catalogo ||
+      catalogo.o?.total_indicadores !== lista.indicators.length) falla('La revisión, el MCP y la descarga de indicadores no coinciden.');
   for (const ind of lista.indicators) {
     const r = await llamar('consultar_indicador', { indicador: ind.id, max_puntos: 1 });
     if (r.error) { falla(`Indicador ${ind.id}: el MCP da error: ${r.error}`); continue; }

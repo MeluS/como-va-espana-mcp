@@ -216,7 +216,9 @@ assert.ok(mala.error, 'una llamada sin argumentos obligatorios debe avisar');
 const abre = await fetch(URL_MCP, { headers: { accept: 'text/html' }, redirect: 'manual' });
 assert.ok([200, 301, 302, 307, 308, 405].includes(abre.status), `GET /mcp devuelve ${abre.status}`);
 const previa = await fetch(URL_MCP, { method: 'OPTIONS', headers: { origin: 'https://claude.ai', 'access-control-request-method': 'POST' } });
-assert.equal(previa.headers.get('access-control-allow-origin'), '*');
+assert.equal(previa.status, 204);
+assert.equal(previa.headers.get('access-control-allow-origin'), 'https://claude.ai');
+assert.match(previa.headers.get('vary') ?? '', /origin/i);
 
 // ---------- Indicadores ----------
 await caso('resumen_de_espana', {}, 'ok', (o) => assert.ok(o.secciones?.length >= 10 || o.apartados?.length >= 10 || JSON.stringify(o).length > 3000));
@@ -235,6 +237,10 @@ await caso('resumen_de_espana', { seccion: 'no-existe' }, 'aviso');
 for (const q of ['paro', 'precio de la vivienda', 'inflación', 'deuda pública', 'salario mínimo', 'listas de espera', 'luz', 'pib', 'alquiler', 'natalidad', 'embalses', 'criminalidad', 'pensiones', 'gasolina', 'euríbor', 'epa', 'unemployment rate', 'house prices', 'gdp', 'desempleo', 'okupación']) {
   await caso('buscar_indicadores', { consulta: q }, 'ok', (o) => assert.ok(o.indicadores?.length > 0, 'sin resultados'));
 }
+await caso('buscar_indicadores', {}, 'ok', (o) => {
+  assert.match(o.version_catalogo, /^[a-f0-9]{20}$/);
+  assert.equal(o.total_indicadores, o.secciones.reduce((n, s) => n + s.indicadores, 0));
+});
 // Pensión media de hombres y de mujeres (Seguridad Social, pensiones_sexo.py): la búsqueda la encuentra y la serie llega.
 await caso('buscar_indicadores', { consulta: 'pensión media de las mujeres' }, 'ok', (o) => assert.ok(o.indicadores?.some((i) => i.id === 'pension-media-mujeres'), `sin pension-media-mujeres: ${JSON.stringify(o).slice(0, 300)}`));
 for (const id of ['pension-media-hombres', 'pension-media-mujeres', 'pension-media-jubilacion-hombres', 'pension-media-jubilacion-mujeres']) {

@@ -47,7 +47,7 @@ export const loadFicheros = (): FicheroFresco[] => readData<{ ficheros?: Fichero
 // Para el Censo de Viviendas 2021, comprobar la nueva edición tras diciembre de 2027.
 export const MARGEN: Record<string, number> = { diaria: 10, semanal: 21, mensual: 150, trimestral: 240, semestral: 450, anual: 1000, censal: 2191 };
 // Series que por su naturaleza cambian muy de tarde en tarde.
-export const MARGEN_PROPIO: Record<string, number> = { 'salario-minimo': 450 };
+export const MARGEN_PROPIO: Record<string, number> = { 'salario-minimo': 450, presos: 855, 'presos-100mil': 855, 'gasolina-95-estaciones': 1, 'gasoleo-a-estaciones': 1 };
 
 const forma = (t: string) => t.replace(/\d/g, '9');
 
