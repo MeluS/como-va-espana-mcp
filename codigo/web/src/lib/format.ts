@@ -1,4 +1,5 @@
 // Funciones puras, compartidas por el servidor (build) y el navegador.
+import dirce from '../../../ingest/ruptura-dirce.json' with { type: 'json' };
 import type { ComparacionInterior } from './balance-interior';
 export type Point = { edicion_bde?: string; comparacion_interior?: ComparacionInterior; t: string; v: number; calculo?: { numerador: number; denominador: number; escala: number; periodo_denominador?: string }; origen?: import('../../../ingest/src/types').OrigenObservacion; obs_status_ocde?: 'B'; marca_eurostat?: string; s?: 'provisional' | 'avance' | 'estimado' | 'previsión' };
 
@@ -142,6 +143,7 @@ export function yearAgo(points: Point[], id?: string): Point | null {
   const targetYear = Number(last.t.slice(0, 4)) - 1;
   let target = `${targetYear}${last.t.slice(4)}`;
   // OMIE cotiza todos los días. Un hueco (o un 29 de febrero sin aniversario) no tiene sustituto.
+  if (id === dirce.indicador && target < dirce.periodo && last.t >= dirce.periodo) return null;
   if (id === 'viviendas-turisticas-pct' && target < '2023-08' && last.t >= '2023-08') return null;
   if (id === 'precio-electricidad' || id === 'precio-luz-pvpc' || last.t.length !== 10) return points.find((p) => p.t === target) ?? null;
   // El aniversario del 29 de febrero es el último día de febrero del año anterior.

@@ -7,6 +7,8 @@ import { flagOf, flagSvg, FLAG_H } from './flags';
 
 export type LineData = { es: Point[]; eu?: Point[] };
 export type LineOpts = {
+  /** Primera observación de una nueva definición; interrumpe el trazo entre los dos segmentos. */
+  corte?: string;
   unit: string;
   decimals: number;
   /** «inicio» si el dato de un trimestre es el de su primer día (la población). */
@@ -218,7 +220,7 @@ function sinPuntos(opts: LineOpts, width: number) {
 
 function descripcionVisible(nombre: string, puntos: Point[], opts: LineOpts, union = false) {
   const punto = (p: Point) => `${periodOf(opts,p.t)}: ${fmtValue(p.v,opts.unit,opts.decimals)}`;
-  const ruptura = opts.events?.find(e => e.label === notaMetodoAEAT && tNum(puntos[0].t) < e.t && e.t <= tNum(puntos[puntos.length-1].t));
+  const ruptura = opts.events?.find(e => (e.label === notaMetodoAEAT || (opts.corte && e.t === tNum(opts.corte))) && tNum(puntos[0].t) < e.t && e.t <= tNum(puntos[puntos.length-1].t));
   if (ruptura) return `${nombre}. Periodo visible de ${punto(puntos[0])} a ${punto(puntos[puntos.length-1])}. ${ruptura.label}`;
   const min = puntos.reduce((a,b) => a.v <= b.v ? a : b);
   const max = puntos.reduce((a,b) => a.v >= b.v ? a : b);
@@ -275,7 +277,10 @@ export function renderLine(data: LineData, opts: LineOpts, width = 720): { svg: 
   const right = width - rightPad;
   const X = (t: number) => left + ((t - t0) / (t1 - t0)) * (right - left);
   const Y = (v: number) => top + ((hi - v) / (hi - lo)) * (bottom - top);
-  const path = (pts: Point[]) => pts.map((p, i) => `${i ? 'L' : 'M'}${X(tNum(p.t)).toFixed(1)} ${Y(p.v).toFixed(1)}`).join('');
+  const path = (pts: Point[]) => pts.map((p, i) => {
+    const inicio = i === 0 || (opts.corte && pts[i - 1].t < opts.corte && p.t >= opts.corte);
+    return `${inicio ? 'M' : 'L'}${X(tNum(p.t)).toFixed(1)} ${Y(p.v).toFixed(1)}`;
+  }).join('');
 
   const aria = opts.ariaSerieVisible ? `${opts.ariaSerieVisible}. Periodo visible: ${es[0].t}–${es[es.length-1].t}. ${es.map(p=>`${p.t}: ${fmtValue(p.v,opts.unit,opts.decimals)}`).join('; ')}. La tabla siguiente contiene la serie completa.` : opts.from != null || opts.to != null || (opts.showEu === false && data.eu?.length)
     ? [opts.titulo, descripcionVisible(opts.esLabel ?? 'España', es, opts), ...(eu.length ? [descripcionVisible(opts.euLabel ?? 'UE', eu, opts, true)] : [])].filter(Boolean).join(' ')

@@ -1,4 +1,4 @@
-import { rupturaITF, esComercioAEAT, desdeMetodoAEAT, notaMetodoAEAT } from './rupturas';
+import { dirce, tramoDirce, rupturaITF, esComercioAEAT, desdeMetodoAEAT, notaMetodoAEAT } from './rupturas';
 import { resumenIPC } from './resumen-ipc';
 import { countryRanking } from './compare';
 import { tipoDato } from './serie-origen';
@@ -13,6 +13,11 @@ function textoCalculado(i: Indicator, serie: ReturnType<typeof loadSeries>, avis
   const ultimo = serie.points.at(-1);
   if (!ultimo) return '';
   const estado = marcaUltimo(i, serie);
+  if (i.id === dirce.indicador) {
+    const anterior = yearAgo(tramoDirce(i.id, serie.points), i.id);
+    const referencia = anterior ? ` El 1 de enero de ${anterior.t} había ${valueText(i, anterior.v)}.` : '';
+    return `El 1 de enero de ${ultimo.t} había ${valueText(i, ultimo.v)}.${referencia} ${dirce.nota}`;
+  }
   if (i.id === 'ipc-general') {
     const r = countryRanking(i);
     const exacta = r?.t === ultimo.t ? r : countryRanking(i, ultimo.t);
@@ -54,7 +59,7 @@ export function resumenDeSerie(i: Indicator): string {
 /** Web y MCP seleccionan el mismo texto incluso si queda prosa antigua en la caché editorial. */
 export function resumenDeFicha(i: Indicator, serie = loadSeries(i.id), ue = loadEu(i.id)) {
   const aviso = rupturaITF(i.id)?.nota ?? avisoEurostat(serie.points, ue);
-  const ia = !i.id.startsWith('fondos-cohesion-pagado') && !i.id.startsWith('viviendas-turisticas') && i.id !== 'precio-luz-pvpc' && i.id !== 'autonomos' && i.id !== 'ipc-general' && i.id !== 'gasto-pensiones-pib' && i.id !== 'desahucios-alquiler' && !aviso && !esEstimacionAlquiler(i.id) && loadIaIndicadores()[i.id];
+  const ia = i.id !== dirce.indicador && !i.id.startsWith('fondos-cohesion-pagado') && !i.id.startsWith('viviendas-turisticas') && i.id !== 'precio-luz-pvpc' && i.id !== 'autonomos' && i.id !== 'ipc-general' && i.id !== 'gasto-pensiones-pib' && i.id !== 'desahucios-alquiler' && !aviso && !esEstimacionAlquiler(i.id) && loadIaIndicadores()[i.id];
   if (ia) return { texto: ia.text, generado: ia.generated_at, automatico: false, aviso };
   return { texto: textoCalculado(i, serie, aviso), automatico: true, aviso };
 }

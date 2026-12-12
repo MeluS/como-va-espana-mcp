@@ -1,4 +1,4 @@
-import { AVISO_CAMBIO_ECV } from './format';
+import { AVISO_CAMBIO_ECV, fmtDate } from './format';
 import { notaMetodo } from './balance';
 // Balance de mandato: lo que no sale de un cálculo y está escrito a mano, igual de escueto para todos los presidentes.
 // Son hechos con fecha, no valoraciones. Si se añade un presidente, lleva las mismas piezas.
@@ -169,6 +169,8 @@ export function avisoDe(r: Row, i: Indicator, from: string, to: string | null, t
     out.push(`Márgenes estimados al 95 % (${margenes.join(', ')}). ${AVISO_CAMBIO_ECV}`);
   }
   if (r.break) out.push(r.break.note);
+  if (i.id === 'empresas-activas' && !r.break && r.t0 + '-01-01' < from)
+    out.push(`El punto inicial corresponde al 1 de enero de ${r.t0}, anterior al inicio del mandato (${fmtDate(from)}).`);
   const metodos = [...new Set([notaMetodo(r.metodologia, 'España'), notaMetodo(r.eu?.es?.metodologia, 'España'), notaMetodo(r.eu?.metodologia, 'la UE')].filter(Boolean))];
   if (metodos.length) out.push(metodos.join(' '));
   if (i.id === 'egresados-afiliados') out.push('Las fechas son las de observación de la afiliación en marzo, cuatro años después de graduarse, no las del curso de graduación.');

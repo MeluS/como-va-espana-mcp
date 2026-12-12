@@ -1,6 +1,6 @@
 // Datos de la comparativa entre presidentes: cada indicador del balance que comparten al menos dos mandatos,
 // con su recorrido contado desde la toma de posesión. No calcula nada nuevo: usa las series y las cifras de cada balance.
-import { desdeMetodoAEAT, esComercioAEAT } from './rupturas';
+import { dirce, desdeMetodoAEAT, esComercioAEAT } from './rupturas';
 import { loadCatalog } from './data';
 import { fmtNumber, tNum, signOf } from './format';
 import { loadBalance, balancePresidents, indicatorOf, balValue, balChange, periodosBalance, balancePoints, rolling, shortName, yearsIn } from './balance';
@@ -48,9 +48,10 @@ export function compareData(): { pres: CmpPres[]; inds: CmpInd[] } {
       const v = inside.map((q) => round(q.v));
       // Los dos extremos son los del balance, para que la gráfica y la lista digan lo mismo.
       if (kind === 'nivel') { v[0] = round(r.v0!); v[v.length - 1] = round(r.v1!); }
-      const corte = esComercioAEAT(i.id) ? inside.findIndex(q => q.t >= desdeMetodoAEAT) : -1;
+      const fechaCorte = i.id === dirce.indicador ? dirce.periodo : esComercioAEAT(i.id) ? desdeMetodoAEAT : null;
+      const corte = fechaCorte ? inside.findIndex(q => q.t >= fechaCorte) : -1;
       s.push({
-        ...(r.metodologia?.rupturas?.length ? { ruptura: true } : {}),
+        ...(r.metodologia?.rupturas?.length || (i.id === dirce.indicador && r.break) ? { ruptura: true } : {}),
         ...(corte > 0 ? { corte } : {}),
         p: p.key, periodos: periodosBalance(r, i),
         x: inside.map((q, k) => Number((k === 0 && kind === 'nivel' ? 0 : Math.max(0, tNum(q.t) - start)).toFixed(2))),

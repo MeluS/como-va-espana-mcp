@@ -26,7 +26,7 @@ import { empleoDe, sinCifra } from '../../src/lib/empleo.ts';
 import { cargar, cargarIndice, cargarTexto } from './datos.js';
 import { ALQUILER, ANUNCIOS, alquilerAnunciado } from './alquiler.js';
 import { Aviso, abs, VIA, palabras, texto, fechaLarga, sinVacios, GRAFICA, IMAGEN } from './comun.js';
-import { esComercioAEAT, desdeMetodoAEAT } from '../../src/lib/rupturas.ts';
+import { dirce, tramoDirce, esComercioAEAT, desdeMetodoAEAT } from '../../src/lib/rupturas.ts';
 import { thin } from '../../src/lib/chart.ts';
 import { MAS_RECIENTE } from '../../src/lib/mas-reciente.ts';
 import { fuentesCalendarioCensal, fuenteEuropea, tipoDato, tipoFrase, codigoTexto, nombreFuenteTerritorial } from '../../src/lib/serie-origen.ts';
@@ -177,6 +177,10 @@ const conFechas = (args) => [args.desde, args.hasta].some((v) => v !== undefined
  * el tramo pedido o los últimos quince años, con el selector de años para ver el resto.
  */
 function graficaDe(x, quien, lugar, puntos, otra, serie, enlace, fuente = x.src) {
+  if (x.id === dirce.indicador && !serie.pedido) {
+    puntos = tramoDirce(x.id, puntos);
+    if (otra) otra = { ...otra, puntos: otra.puntos.filter(p => p.t >= puntos[0].t) };
+  }
   const p = serie.puntos;
   const y0 = Math.floor(tNum(puntos[0].t) + 1e-6);
   const y1 = Math.floor(tNum(puntos[puntos.length - 1].t) + 1e-6);
@@ -208,6 +212,10 @@ function cambioEnIntervalo(x, puntos, args) {
   const fin = dentro.at(-1), suf = fin.t.slice(4);
   const ini = dentro.find((p) => p.t.slice(4) === suf && p.t < fin.t) ?? dentro[0];
   if (ini === fin) return null;
+  if (x.id === dirce.indicador && ini.t < dirce.periodo && fin.t >= dirce.periodo) {
+    return { desde: dato(x, ini.t, ini.v), hasta: dato(x, fin.t, fin.v), comparable: false,
+      texto: dirce.nota, fuente: dirce.fuente };
+  }
   const dec = x.ind.decimals ?? 1, pp = (x.ind.delta ?? (x.ind.unit === '%' ? 'pp' : 'pct')) === 'pp';
   const k = 10 ** Math.min(dec, 2);
   const dif = pp ? (Math.round(fin.v * k) - Math.round(ini.v * k)) / k : fin.v - ini.v;
@@ -737,12 +745,13 @@ async function consultarIndicador(ctx, args) {
     const ia = (await cargar(ctx, '/mcp-datos/ia-indicadores.json'))?.[x.id];
     if (ia?.texto) out.resumen = { texto: ia.texto, aviso: ia.aviso || (ia.automatico ? 'Resumen calculado directamente con las observaciones de la serie.' : `Texto de ${SITE_NAME}, generado con inteligencia artificial solo a partir de los datos de esta ficha y comprobado cifra a cifra por un programa. No explica causas.`), ...(ia.generado ? { generado_el: ia.generado.slice(0, 10) } : {}) };
   }
-  const comparables = esComercioAEAT(x.id) && pts.at(-1).t >= desdeMetodoAEAT ? pts.filter(p => p.t >= desdeMetodoAEAT) : pts;
+  const comparables = esComercioAEAT(x.id) && pts.at(-1).t >= desdeMetodoAEAT ? pts.filter(p => p.t >= desdeMetodoAEAT) : tramoDirce(x.id, pts);
   const inicioITF = pts.find(p => p.obs_status_ocde === 'B');
   if (!avisoMetodo) {
     Object.assign(out, extremos(x, inicioITF ? pts.filter(p => p.t >= inicioITF.t) : comparables));
     if (inicioITF) out.periodo_de_extremos = { desde: inicioITF.t, hasta: last.t, motivo: 'Tramo comparable desde la ruptura señalada por la OCDE.' };
   }
+  if (x.id === dirce.indicador) out.periodo_de_extremos = { desde: comparables[0].t, hasta: comparables.at(-1).t, motivo: dirce.nota };
   if (esComercioAEAT(x.id)) out.extremos_desde = comparables[0].t;
   out.primer_dato = dato(x, pts[0].t, pts[0].v);
   if (ue) {
@@ -1294,7 +1303,12 @@ async function consultarTerritorio(ctx, args) {
     // Puesto entre los territorios con dato en ese periodo, de mayor a menor.
     const mismos = D.regions.map((g) => g.points[g.points.length - 1]).filter((p) => p && p.t === last.t);
     if (mismos.length > 1) out.puesto = `${mismos.filter((p) => p.v > last.v).length + 1} de ${mismos.length} ${nivel === 'ccaa' ? 'comunidades y ciudades autónomas' : 'provincias'}, de mayor a menor`;
-    Object.assign(out, extremos(x, pts));
+    const tramo = tramoDirce(x.id, pts);
+    Object.assign(out, extremos(x, tramo));
+    if (x.id === dirce.indicador) {
+      out.ruptura_de_serie = { desde: dirce.referencia, explicacion: dirce.nota, fuente: dirce.fuente };
+      out.periodo_de_extremos = { desde: tramo[0].t, hasta: last.t, motivo: dirce.nota };
+    }
     out.serie = serieDe(pts, args, args.max_puntos ?? 40, es?.size ? { nombre: 'espana', mapa: es } : null);
     out.serie.total_puntos = pts.length;
     const cambio = cambioEnIntervalo(x, pts, args);

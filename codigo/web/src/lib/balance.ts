@@ -2,7 +2,7 @@
 // Aquí no se calcula ningún veredicto: solo se da formato a lo que ya viene calculado, igual para todos los presidentes.
 import { readData, loadCatalog, loadSeries, type Indicator } from './data';
 import { fmtNumber, tNum, finPeriodo, periodLabel, type Point, signOf, periodOf } from './format';
-import { desdeMetodoAEAT, esComercioAEAT } from './rupturas';
+import { dirce, desdeMetodoAEAT, esComercioAEAT } from './rupturas';
 import { niceTicks } from './chart';
 
 export type Verdict = 'mejor' | 'peor' | 'igual' | 'sin-valorar';
@@ -106,7 +106,7 @@ export type Change = { main: string; sub: string; flat: boolean };
 /** El cambio entre los dos extremos: en puntos si es un porcentaje, en tanto por ciento si no, y también descontando precios si son euros. */
 export function balChange(r: Row, i: Indicator): Change {
   if (r.metodologia?.rupturas?.length) return { main: 'Sin comparación', sub: notaMetodo(r.metodologia, 'España'), flat: false };
-  if (r.break && r.d == null) return { main: 'Sin comparación', sub: r.break.note, flat: false };
+  if (r.break && r.d == null) return { main: i.id === dirce.indicador ? 'No comparable' : 'Sin comparación', sub: r.break.note, flat: false };
   if (r.kind === 'tasa') {
     return { main: `Entre ${balValue(r.min[1], i)} y ${balValue(r.max[1], i)}`, sub: `Mínimo en ${periodShort(r.min[0])} y máximo en ${periodShort(r.max[0])}`, flat: false };
   }
@@ -158,6 +158,7 @@ export const monthYear = (iso: string) => `${MESES[Number(iso.slice(5, 7)) - 1]}
 
 /** Con qué se compara: la media de doce meses o el dato de cada extremo. */
 export function howCompared(r: Row, i: Indicator): string {
+  if (i.id === dirce.indicador && r.break) return `${periodOf(i, r.t0, true)} y ${periodOf(i, r.t1, true)} · no comparable`;
   if (r.kind === 'tasa') return 'Media del mandato';
   if (r.media) return i.frequency === 'trimestral' ? 'Media de 4 trimestres' : i.frequency === 'semestral' ? 'Media de 2 semestres' : 'Media de 12 meses';
   return `${periodOf(i, r.t0, true)} → ${periodOf(i, r.t1, true)}`;
@@ -293,7 +294,8 @@ export function balSpark(r: Row, i: Indicator, from: string, w = 112, h = 28): S
   const X = (x: number) => 2 + ((x - x0) / (x1 - x0 || 1)) * (w - 4);
   const Y = (v: number) => 2 + ((hi - v) / (hi - lo || 1)) * (h - 4);
   const start = tNum(from);
-  const corte = esComercioAEAT(i.id) ? pts.findIndex(p => p.t >= desdeMetodoAEAT) : -1;
+  const fechaCorte = i.id === dirce.indicador ? dirce.periodo : esComercioAEAT(i.id) ? desdeMetodoAEAT : null;
+  const corte = fechaCorte ? pts.findIndex(p => p.t >= fechaCorte) : -1;
   return { d: pts.map((p, k) => `${k && k !== corte ? 'L' : 'M'}${X(xs[k]).toFixed(1)},${Y(p.v).toFixed(1)}`).join(' '), x0: start > x0 && start < x1 ? X(start) : null, w, h };
 }
 
@@ -313,7 +315,7 @@ export function aligned(id: string, pres: President[]): { series: Aligned[]; pp:
   const out: Aligned[] = [];
   for (const p of pres) {
     const row = loadBalance(p.key)?.rows.find((r) => r.id === id);
-    if (!row || row.kind !== 'nivel' || row.v0 === undefined) continue;
+    if (!row || row.kind !== 'nivel' || row.v0 === undefined || (id === dirce.indicador && row.break)) continue;
     const a = tNum(row.t0);
     const b = tNum(row.t1);
     const start = tNum(p.start);

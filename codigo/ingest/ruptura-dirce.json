@@ -1,0 +1,8 @@
+{
+  "indicador": "empresas-activas",
+  "periodo": "2023",
+  "fecha": "2023-01-01",
+  "referencia": "1 de enero de 2023",
+  "nota": "El INE cambió la definición de empresa activa en el DIRCE. La observación del 1 de enero de 2023 es la primera de la nueva serie. Las variaciones deben calcularse dentro de cada definición.",
+  "fuente": "https://www.ine.es/dynt3/metadatos/RespuestaDatos.html?oper=43"
+}

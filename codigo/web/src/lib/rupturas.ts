@@ -1,6 +1,15 @@
 import comercio from '../../../ingest/comercio-aeat.json' with { type: 'json' };
 import itf from '../../../ingest/ruptura-itf.json' with { type: 'json' };
 
+import dirce from '../../../ingest/ruptura-dirce.json' with { type: 'json' };
+export { dirce };
+
+/** Observaciones de empresas con la misma definición que la última disponible. */
+export function tramoDirce<T extends { t: string }>(id: string, pts: T[]): T[] {
+  if (id !== dirce.indicador || !pts.length || pts[pts.length - 1].t < dirce.periodo) return pts;
+  return pts.filter(p => p.t >= dirce.periodo);
+}
+
 export const rupturaITF = (id: string) => itf.indicadores.includes(id) ? itf : null;
 
 export const esComercioAEAT = (id: string) => comercio.indicadores.includes(id);
@@ -9,6 +18,7 @@ export const notaMetodoAEAT = comercio.nota;
 
 /** Cambios de definición que parten una serie: se marcan en la gráfica del indicador y se explican debajo. */
 export const RUPTURAS: Record<string, { t: number; when: string; text: string }> = {
+  [dirce.indicador]: { t: Number(dirce.periodo), when: dirce.referencia, text: dirce.nota },
   ...Object.fromEntries(comercio.indicadores.map(id => [id, {
     t: Number(comercio.desde.slice(0, 4)), when: 'Enero de 2024', text: comercio.nota,
   }])),
