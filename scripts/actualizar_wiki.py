@@ -5,8 +5,7 @@ Pregunta a https://comovaespana.es/mcp qué herramientas y qué guiones tiene y 
 `wiki/Herramientas.md`: cada herramienta con su descripción completa y sus parámetros, tal
 como los ve el asistente. Las demás páginas de `wiki/` se escriben a mano.
 
-Lo lanza cada día .github/workflows/actualizar.yml, justo después del README; también se
-puede lanzar a mano:
+El flujo diario y el comando manual generan también los dos README con la misma captura.
 
     python3 scripts/actualizar_wiki.py
 
@@ -14,7 +13,7 @@ Solo usa la biblioteca estándar de Python.
 """
 from pathlib import Path
 
-from actualizar_readme import GRUPOS, celda, llamar
+from actualizar_readme import GRUPOS, celda, escapar
 
 PAGINA = Path(__file__).resolve().parent.parent / "wiki" / "Herramientas.md"
 TIPOS = {"string": "texto", "integer": "número entero", "number": "número", "boolean": "sí o no (`true`/`false`)",
@@ -47,8 +46,8 @@ def bloque(t):
     oblig = set(t.get("inputSchema", {}).get("required", []))
     out = [f"### `{t['name']}`", ""]
     if t.get("title"):
-        out += [f"**{t['title']}**", ""]
-    out += [t["description"].strip(), ""]
+        out += [f"**{escapar(t['title'])}**", ""]
+    out += [escapar(t["description"].strip()), ""]
     if props:
         out += ["| Parámetro | Tipo | Obligatorio | Qué es |", "|---|---|---|---|"]
         for n, s in props.items():
@@ -59,12 +58,7 @@ def bloque(t):
     return out
 
 
-def main():
-    tools = llamar("tools/list")["tools"]
-    try:
-        prompts = llamar("prompts/list").get("prompts", [])
-    except Exception:  # noqa: BLE001 - los guiones son un extra: sin ellos la página sale igual
-        prompts = []
+def renderizar(tools, prompts):
     por_nombre = {t["name"]: t for t in tools}
     grupos, vistas = [], set()
     for grupo, lista in GRUPOS:
@@ -79,8 +73,8 @@ def main():
     out = ["# Herramientas", "",
            "> Esta página se rehace sola cada día preguntando al servidor (`scripts/actualizar_wiki.py`). "
            "Cada descripción es la misma que lee el asistente.", "",
-           f"El servidor tiene **{len(tools)} herramientas**, todas de solo lectura: no cambian nada, no guardan nada y "
-           "dan siempre lo mismo con los mismos datos. El asistente elige cuál usar; no hace falta saber sus nombres. "
+           f"El servidor tiene **{len(tools)} herramientas**, todas de solo lectura: no modifican los datos publicados. "
+           "El asistente elige cuál usar; no hace falta saber sus nombres. "
            "Si quieres ver qué combinación de herramientas encaja con cada tipo de pregunta, mira [Recetas](Recetas.md).", ""]
     out += ["## Índice", ""]
     for grupo, nombres in grupos:
@@ -98,10 +92,9 @@ def main():
             args = ", ".join(f"`{a['name']}`" + ("" if a.get("required") else " (opcional)") for a in p.get("arguments", [])) or "nada"
             out.append(f"| `{p['name']}` | {celda(p.get('description', ''))} | {args} |")
         out.append("")
-    PAGINA.parent.mkdir(exist_ok=True)
-    PAGINA.write_text("\n".join(out).rstrip() + "\n", encoding="utf-8")
-    print(f"Wiki al día: {len(tools)} herramientas y {len(prompts)} guiones")
+    return "\n".join(out).rstrip() + "\n"
 
 
 if __name__ == "__main__":
+    from actualizar_readme import main
     main()

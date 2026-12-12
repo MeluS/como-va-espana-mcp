@@ -11,6 +11,7 @@ Así el README dice siempre lo mismo que el servidor. Lo lanza cada día
 Solo usa la biblioteca estándar de Python. No escribe cifras de los datos
 (cambian cada día): solo qué hay, de dónde sale y desde cuándo.
 """
+import html
 import json
 import re
 import sys
@@ -207,7 +208,7 @@ def llamar(metodo, params=None):
     with urllib.request.urlopen(req, timeout=60) as r:
         d = json.load(r)
     if "error" in d:
-        raise RuntimeError(f"{metodo}: {d['error']}")
+        raise RuntimeError(f"Error del servidor en {metodo}")
     return d["result"]
 
 
@@ -215,12 +216,12 @@ def herramienta(nombre, args):
     res = llamar("tools/call", {"name": nombre, "arguments": args})
     texto = res["content"][0]["text"]
     if res.get("isError"):
-        raise RuntimeError(f"{nombre}: {texto}")
+        raise RuntimeError(f"Error de la herramienta {nombre}")
     return json.loads(texto)
 
 
 def celda(texto):
-    return texto.replace("|", "\\|").replace("\n", " ")
+    return escapar(texto).replace("|", "\\|").replace("\n", " ")
 
 
 def bloque_herramientas(tools, idioma="es"):
@@ -256,18 +257,75 @@ def bloque_herramientas(tools, idioma="es"):
     return "\n".join(out).rstrip()
 
 
-def indicadores_de(seccion):
-    """Todos los indicadores de una sección, de 100 en 100 con `saltar`."""
-    lista, vistos = [], set()
+def escapar(texto):
+    exigir(not re.search(r"(?i)(?:github_pat_|ghp_[A-Za-z0-9]{20}|sk_live_|-----BEGIN .*PRIVATE KEY|[\w.+-]+@[\w.-]+\.[a-z]{2,})", str(texto)),
+           "Contenido privado en el catálogo")
+    return html.escape(str(texto), quote=False).replace("[", r"\[").replace("]", r"\]")
+
+
+def exigir(condicion, mensaje):
+    if not condicion:
+        raise ValueError(mensaje)
+
+
+def listar(tipo):
+    elementos, cursores = [], set()
+    params = {}
     while True:
-        datos = herramienta("buscar_indicadores", {"seccion": seccion, "limite": 100, "saltar": len(lista)})
-        nuevos = [i for i in datos.get("indicadores", []) if i["id"] not in vistos]
-        lista += nuevos
-        vistos.update(i["id"] for i in nuevos)
-        if len(lista) >= datos.get("encontrados", 0):
-            return lista
-        if not nuevos:
-            raise RuntimeError(f"La sección {seccion} tiene {datos.get('encontrados')} indicadores y solo se han podido leer {len(lista)}")
+        pagina = llamar(f"{tipo}/list", params)
+        elementos.extend(pagina[tipo])
+        cursor = pagina.get("nextCursor")
+        if not cursor:
+            break
+        exigir(cursor not in cursores and len(cursores) < 100 and pagina[tipo], "Paginación incompleta")
+        cursores.add(cursor)
+        params = {"cursor": cursor}
+    nombres = [x["name"] for x in elementos]
+    exigir(nombres and len(set(nombres)) == len(nombres), f"Lista de {tipo} vacía o repetida")
+    for x in elementos:
+        claves = [x["name"], *x.get("inputSchema", {}).get("properties", {})]
+        claves += [a["name"] for a in x.get("arguments", [])]
+        exigir(all(re.fullmatch(r"[a-zA-Z0-9_.-]+", k) for k in claves), "Identificador inválido")
+    return elementos
+
+
+def datos_abiertos():
+    with urllib.request.urlopen("https://comovaespana.es/datos/indicadores.json", timeout=60) as r:
+        return json.load(r)
+
+
+def captura():
+    indice = herramienta("buscar_indicadores", {})
+    exigir(indice.get("version_catalogo") or indice.get("datos_actualizados"), "Catálogo sin fecha ni versión")
+    tools, prompts = listar("tools"), listar("prompts")
+    abiertos = datos_abiertos()
+    referencia = {i["id"]: i for i in abiertos["indicators"]}
+    exigir(0 < len(referencia) == len(abiertos["indicators"]) == abiertos["total"]
+           == indice["total_indicadores"], "Totales inconsistentes")
+    grupos, vistos = {}, set()
+    for s in indice["secciones"]:
+        sid = s["id"]
+        exigir(sid not in grupos and s["indicadores"] > 0, "Sección vacía o repetida")
+        grupo = grupos[sid] = []
+        while len(grupo) < s["indicadores"]:
+            pagina = herramienta("buscar_indicadores", {"seccion": sid, "limite": 100, "saltar": len(grupo)})
+            exigir(pagina.get("version_catalogo") == indice.get("version_catalogo")
+                   and pagina["encontrados"] == s["indicadores"] and pagina["indicadores"], "Sección incompleta")
+            for item in pagina["indicadores"]:
+                clave = item["id"]
+                exigir(clave in referencia and clave not in vistos and re.fullmatch(r"[a-z0-9-]+", clave),
+                       "Indicador ajeno o repetido")
+                ref = referencia[clave]
+                exigir(ref["section"] == sid and item["seccion"] == s["nombre"] and ref["name"] == item["nombre"]
+                       and item["enlace"] == ref["url"] == f"https://comovaespana.es/indicador/{clave}/",
+                       "No coinciden título, sección o enlace")
+                grupo.append(item)
+                vistos.add(clave)
+        exigir(len(grupo) == s["indicadores"], "Demasiados indicadores en la sección")
+    exigir(vistos == referencia.keys(), "Faltan indicadores")
+    exigir(tools == listar("tools") and prompts == listar("prompts") and indice == herramienta("buscar_indicadores", {}),
+           "Ha cambiado la publicación durante la lectura")
+    return indice, grupos, tools, prompts
 
 
 def bloque_datos(indice, por_seccion, idioma="es"):
@@ -282,9 +340,9 @@ def bloque_datos(indice, por_seccion, idioma="es"):
             frecuencia = i.get("frecuencia", "")
             if en:
                 frecuencia = FRECUENCIAS_EN.get(frecuencia, frecuencia)
-            filas.append(f"| [{celda(i['nombre'])}]({i['enlace']}) | {celda(i.get('fuente', ''))} | {frecuencia} | {i.get('desde', '')} | {niveles} |")
+            filas.append(f"| [{celda(i['nombre'])}]({i['enlace']}) | {celda(i.get('fuente', ''))} | {celda(frecuencia)} | {celda(i.get('desde', ''))} | {celda(niveles)} |")
         nombre = SECCIONES_EN.get(s["id"], s["nombre"]) if en else s["nombre"]
-        out += [f"<details><summary><b>{nombre}</b> ({len(filas)})</summary>", "",
+        out += [f"<details><summary><b>{escapar(nombre)}</b> ({len(filas)})</summary>", "",
                 T["cab_d"], "|---|---|---|---|---|", *filas, "", "</details>", ""]
     return "\n".join(out).rstrip()
 
@@ -298,11 +356,16 @@ def poner(texto, clave, contenido, en_linea=False):
 
 
 def main():
-    tools = llamar("tools/list")["tools"]
-    indice = herramienta("buscar_indicadores", {})
+    from actualizar_wiki import PAGINA, renderizar
+    for intento in range(2):
+        try:
+            indice, por_seccion, tools, prompts = captura()
+            break
+        except (ValueError, KeyError, RuntimeError):
+            if intento:
+                raise
     total = indice["total_indicadores"]
     redondo = total // 10 * 10
-    por_seccion = {s["id"]: indicadores_de(s["id"]) for s in indice["secciones"]}
     n_en = f"{redondo}+" if redondo < total else f"{total}"
     texto = README.read_text(encoding="utf-8")
     texto = poner(texto, "herramientas", bloque_herramientas(tools))
@@ -310,13 +373,22 @@ def main():
     texto = poner(texto, "n_es", f"más de {redondo}" if redondo < total else f"{total}", en_linea=True)
     texto = poner(texto, "n_en", n_en, en_linea=True)
     texto = poner(texto, "h_en", str(len(tools)), en_linea=True)
-    README.write_text(texto, encoding="utf-8")
+    espanol = texto
     # La versión en inglés: mismas marcas, mismos datos.
     texto = README_EN.read_text(encoding="utf-8")
     texto = poner(texto, "herramientas", bloque_herramientas(tools, "en"))
     texto = poner(texto, "datos", bloque_datos(indice, por_seccion, "en"))
     texto = poner(texto, "n_en", n_en, en_linea=True)
-    README_EN.write_text(texto, encoding="utf-8")
+    wiki = renderizar(tools, prompts)
+    for pagina in (espanol, texto):
+        enlaces = re.findall(r"\]\(https://comovaespana.es/indicador/([a-z0-9-]+)/\)", pagina.split("<!-- inicio:datos -->")[1].split("<!-- fin:datos -->")[0])
+        exigir(enlaces == [i["id"] for grupo in por_seccion.values() for i in grupo], "Enlaces incompletos")
+    for ruta, contenido in [(README, espanol), (README_EN, texto), (PAGINA, wiki)]:
+        if ruta.read_text(encoding="utf-8") != contenido:
+            ruta.write_text(contenido, encoding="utf-8")
+    version = indice.get("version_catalogo", indice.get("datos_actualizados"))
+    if re.fullmatch(r"[a-f0-9TZ:.+-]{1,48}", str(version)):
+        print("Versión del catálogo", version)
     print(f"README y README.en al día: {len(tools)} herramientas, {total} indicadores")
 
 

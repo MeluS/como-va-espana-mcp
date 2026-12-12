@@ -3,15 +3,35 @@
 name: Actualizar el README
 
 on:
+  pull_request:
+    paths: ["scripts/**", ".github/workflows/**"]
   schedule:
     - cron: "17 6 * * *"
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
+
+concurrency:
+  group: actualizar-catalogo-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - run: python3 scripts/test_catalogo.py
   actualizar:
+    needs: pruebas
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+    timeout-minutes: 10
+    outputs:
+      revision: ${{ steps.version.outputs.sha }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
@@ -19,7 +39,10 @@ jobs:
         with:
           python-version: "3.12"
       - run: python3 scripts/actualizar_readme.py
-      - run: python3 scripts/actualizar_wiki.py
+      - name: Verificar el alcance
+        run: |
+          git diff --check
+          git diff --exit-code -- . ':!README.md' ':!README.en.md' ':!wiki/Herramientas.md'
       - name: Guardar si ha cambiado
         run: |
           if git diff --quiet; then echo "Sin cambios"; exit 0; fi
@@ -28,3 +51,12 @@ jobs:
           git add README.md README.en.md wiki/Herramientas.md
           git commit -m "README (también en inglés) y wiki: herramientas e indicadores al día con el servidor"
           git push
+      - id: version
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+  wiki:
+    needs: actualizar
+    permissions:
+      contents: write
+    uses: ./.github/workflows/wiki.yml
+    with:
+      revision: ${{ needs.actualizar.outputs.revision }}
