@@ -1058,8 +1058,8 @@ curl https://comovaespana.es/mcp \
 ## Detalles técnicos
 
 - **Dirección:** `https://comovaespana.es/mcp`
-- **Transporte:** Streamable HTTP, sin sesión. Admite las revisiones recientes del protocolo y las anteriores.
-- **Autenticación:** ninguna. CORS abierto.
+- **Transporte:** Streamable HTTP, sin sesión. Un mensaje por petición. La revisión se negocia al conectar.
+- **Autenticación:** ninguna. Las consultas desde un navegador requieren un origen admitido.
 - **Respuestas:** JSON en español con `fuente`, `enlace`, `como_citar`, `ultimo_dato.estado` y `fuente.codigo_serie`.
 - **Gráficas:** extensión MCP Apps (`ui://como-va-espana/grafica.html`) e imagen PNG en `/grafica/<indicador>.png`.
 - **Uso razonable:** cada conexión dispone de 450 unidades por minuto. Una consulta sencilla consume 1 y una consulta a una fuente externa consume 6. El máximo es de 450 sencillas o 75 externas, y puedes combinar ambas dentro del mismo saldo. Para descargas masivas, usa la [API abierta](https://comovaespana.es/datos-abiertos/#api).

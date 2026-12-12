@@ -1058,8 +1058,8 @@ Prefer files? The same data is available as CSV and JSON in the [open API](https
 ## Technical details
 
 - **Address:** `https://comovaespana.es/mcp`
-- **Transport:** Streamable HTTP, stateless. Supports recent and earlier protocol revisions.
-- **Authentication:** none. Open CORS.
+- **Transport:** Streamable HTTP, stateless. One message per request. The client negotiates the protocol revision when connecting.
+- **Authentication:** none. Browser requests require an allowed origin.
 - **Responses:** JSON in Spanish with `fuente`, `enlace`, `como_citar`, `ultimo_dato.estado` and `fuente.codigo_serie`.
 - **Charts:** MCP Apps extension (`ui://como-va-espana/grafica.html`) and PNG image at `/grafica/<indicator>.png`.
 - **Fair use:** each connection has 450 units per minute. A simple query uses 1 and a query to an external source uses 6, so the maximum is 450 simple or 75 external queries, which you can combine within the same budget. For bulk downloads, use the [open API](https://comovaespana.es/datos-abiertos/#api).
