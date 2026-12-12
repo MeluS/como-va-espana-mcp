@@ -19,6 +19,7 @@ import urllib.request
 from pathlib import Path
 
 URL = "https://comovaespana.es/mcp"
+CABECERAS = {"accept": "application/json", "user-agent": "como-va-espana-mcp-readme/1.0"}
 README = Path(__file__).resolve().parent.parent / "README.md"
 README_EN = Path(__file__).resolve().parent.parent / "README.en.md"
 
@@ -203,8 +204,7 @@ def llamar(metodo, params=None):
     if params is not None:
         cuerpo["params"] = params
     req = urllib.request.Request(URL, data=json.dumps(cuerpo).encode(), headers={
-        "content-type": "application/json", "accept": "application/json",
-        "user-agent": "como-va-espana-mcp-readme/1.0"})
+        **CABECERAS, "content-type": "application/json"})
     with urllib.request.urlopen(req, timeout=60) as r:
         d = json.load(r)
     if "error" in d:
@@ -290,7 +290,8 @@ def listar(tipo):
 
 
 def datos_abiertos():
-    with urllib.request.urlopen("https://comovaespana.es/datos/indicadores.json", timeout=60) as r:
+    req = urllib.request.Request("https://comovaespana.es/datos/indicadores.json", headers=CABECERAS)
+    with urllib.request.urlopen(req, timeout=60) as r:
         return json.load(r)
 
 
