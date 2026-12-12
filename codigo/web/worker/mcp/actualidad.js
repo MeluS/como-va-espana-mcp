@@ -6,7 +6,7 @@ import { z } from 'zod';
 import { norm, placeKey } from '../../src/lib/preguntas.ts';
 import { periodOf, periodLabel, datoAntiguo, haceCuanto } from '../../src/lib/format.ts';
 import { GRUPOS_PARAMETROS, slugGrupo, valorParametro, vigenciaParametro, textoParametro } from '../../src/lib/parametros.ts';
-import { GASTOS as GASTOS_WEB, TOTAL_MES, COSTE_SIN_IA_CHAT, META_MES, REVISADO, SUPPORT_URL, EXCEDENTE, REGLAS_DINERO_TEXTO } from '../../src/lib/apoyo.ts';
+import { GASTOS as GASTOS_WEB, META_MES, REVISADO, SUPPORT_URL, EXCEDENTE, REGLAS_DINERO_TEXTO } from '../../src/lib/apoyo.ts';
 import { cuentas as leerCuentas } from '../cuentas.js';
 import { ACTIVIDADES as ACTIVIDADES_DOCENTES } from '../../src/lib/docentes.ts';
 import { CONTACTO, MOTIVOS as MOTIVOS_CONTACTO, BUSCAMOS, CONDICION, RESPUESTA } from '../../src/lib/contacto.ts';
@@ -1518,20 +1518,16 @@ async function sociosHoy(ctx) {
   } catch { return null; }
 }
 
-/** Lo que cuesta este mes de verdad, como la franja, /apoya/ y /cuentas/; el estimado si D1 falla. */
-async function costeEsteMes(ctx) {
-  try {
-    const m = (await leerCuentas(ctx.env ?? {})).meses[0];
-    if (m) return { total_al_mes_euros: Math.round(m.cuesta.total), total_al_mes_de: m.mes, ia_del_chat_este_mes_euros: m.cuesta.ia_del_chat, como_se_cuenta: 'Gastos fijos del mes más lo gastado de verdad en la IA del chat hasta hoy (no su tope).' };
-  } catch { /* sin D1 */ }
-  return { total_al_mes_euros: Math.round(COSTE_SIN_IA_CHAT), como_se_cuenta: 'Gastos fijos del mes, sin la IA del chat (no se ha podido leer lo gastado).' };
+/** Lo que cuesta la web al mes: 150 €, como la franja, /apoya/ y /cuentas/ (la suma de `gastos_al_mes`). */
+async function costeEsteMes() {
+  return { total_al_mes_euros: META_MES, como_se_cuenta: `La suma de los gastos de cada mes, con el tope de la IA del chat y una reserva que la redondea a ${META_MES} €.` };
 }
 
 /** Las cuentas de cada mes, como /cuentas/: lo que entra, lo que cuesta y la diferencia. Nada si D1 falla. */
 async function cuentasPorMes(ctx) {
   try {
     const c = await leerCuentas(ctx.env ?? {});
-    return { meses: c.meses.map((m) => ({ mes: m.mes, en_curso: m.en_curso || null, entra_euros: m.entra.total, apoyos_euros: m.entra.apoyos, aportaciones: m.entra.aportaciones, pro_del_chat_euros: m.entra.pro_del_chat, cuesta_euros: m.cuesta.total, ia_del_chat_euros: m.cuesta.ia_del_chat, diferencia_euros: m.diferencia })), notas: c.notas, como_se_cuenta_la_ia: c.ia_del_chat.como, enlace: c.enlace };
+    return { meses: c.meses.map((m) => ({ mes: m.mes, en_curso: m.en_curso || null, entra_euros: m.entra.total, apoyos_euros: m.entra.apoyos, aportaciones: m.entra.aportaciones, pro_del_chat_euros: m.entra.pro_del_chat, cuesta_euros: m.cuesta.total, diferencia_euros: m.diferencia })), notas: c.notas, enlace: c.enlace };
   } catch { return null; }
 }
 
@@ -1631,15 +1627,13 @@ async function sobre(ctx, args) {
       como_se_paga: 'La paga quien la hace, con la ayuda de los socios (una cuota fija de 3 € al mes o 30 € al año, solo personas) y de aportaciones voluntarias de los lectores (una vez, con tarjeta en Stripe). No recibe dinero de partidos, gobiernos ni empresas, ni lleva publicidad. No hace falta pagar para usar la web, los datos ni este servidor.',
       reglas_del_dinero: REGLAS_DINERO_TEXTO,
       gastos_al_mes: GASTOS_WEB.map((g) => sinVacios({ que: g.que, para: g.para, euros: Math.round(g.euros_mes * 100) / 100, estimado: g.estimado || null, nota: g.nota })),
-      // Lo mismo que la web (decisión del 9-12-2026): lo que cuesta este mes de verdad, con la IA del chat gastada en
-      // lugar de su tope; `total_estimado_al_mes_euros` es la suma de `gastos_al_mes`, con el tope.
-      ...(await costeEsteMes(ctx)),
-      total_estimado_al_mes_euros: Math.round(TOTAL_MES),
+      // Lo mismo que la web (11-12-2026): 150 € en todas partes, la suma de `gastos_al_mes`.
+      ...(await costeEsteMes()),
       cifras_de: REVISADO,
       aportado_este_mes: await aportadoEsteMes(ctx),
       // Socios con cuota fija (worker/socios.js, /socios/): cuántos hay hoy y cuántos pagarían lo que cuesta el mes.
       socios: await sociosHoy(ctx),
-      // Las cuentas de /cuentas/ (worker/cuentas.js): lo que entra y lo que cuesta cada mes, con la IA del chat gastada de verdad.
+      // Las cuentas de /cuentas/ (worker/cuentas.js): lo que entra y lo que cuesta cada mes (150 €).
       cuentas_por_mes: await cuentasPorMes(ctx),
       meta_al_mes_euros: META_MES,
       excedente: EXCEDENTE,

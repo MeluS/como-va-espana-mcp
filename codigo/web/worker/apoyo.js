@@ -94,10 +94,10 @@ export async function aportacionesDelMes(env) {
   const desde = (await env.DB.prepare("SELECT recibido_el AS d FROM apoyo_bmc WHERE tipo NOT LIKE 'prueba:%' ORDER BY recibido_el LIMIT 1").first())?.d ?? null;
   const m = { euros: 0, aportaciones: 0, devueltas: 0 };
   for (const f of filas.results ?? []) acumular(m, f);
-  // Lo que cuesta este mes de verdad (worker/cuentas.js: gastos fijos + IA del chat gastada), lo mismo que /cuentas/.
+  // Lo que cuesta el mes (150 €, como /cuentas/) y, para el panel, lo real (fijos + IA del chat gastada).
   // Import dinámico: cuentas.js importa este fichero.
   let cuesta = null;
-  try { const { cuentas } = await import('./cuentas.js'); const c = (await cuentas(env)).meses.find((x) => x.mes === mes); if (c) cuesta = { total: c.cuesta.total, ia_del_chat: c.cuesta.ia_del_chat }; } catch { /* sin D1 */ }
+  try { const { cuentas } = await import('./cuentas.js'); const c = (await cuentas(env)).meses.find((x) => x.mes === mes); if (c) cuesta = { total: c.cuesta.total, real: c.cuesta.real, ia_del_chat: c.cuesta.ia_del_chat }; } catch { /* sin D1 */ }
   return { configurado: !!env.BMC_WEBHOOK_SECRET, mes, euros: redondear(m.euros), aportaciones: m.aportaciones, desde, cuesta, stripe: estadoStripe(env), stripe_falta: estadoStripe(env) ? null : (faltaStripe(env) ?? 'permiso_para_la_clave_real') };
 }
 

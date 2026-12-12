@@ -6,38 +6,43 @@ export const REVISADO = '2026-12-09';
 
 export type Gasto = { que: string; para: string; euros_mes: number; estimado?: boolean; nota?: string };
 
-export const GASTOS: Gasto[] = [
+// Lo que cuesta la web cada mes: 150 € en toda ella (decidido el 11-12-2026, «150 € en todos lados»). Es la suma de
+// la tabla de gastos, con el tope de la IA del chat, más una reserva que la redondea a 150 €. La enseñan la franja,
+// /apoya/, /cuentas/, /socios/, el aviso tras descargar y el MCP. Ninguna página la cambia por lo gastado de verdad.
+export const META_MES = 150;
+export const GASTO_IA_CHAT = 'IA del chat';
+export const GASTO_RESERVA = 'Reserva';
+
+const GASTOS_SIN_RESERVA: Gasto[] = [
   { que: 'Cloudflare', para: 'Servidores, publicación de la web y servidor MCP', euros_mes: 10 },
   { que: 'Google Workspace', para: 'La dirección boletin@comovaespana.es', euros_mes: 8.1 },
   { que: 'Brevo', para: 'Envío del boletín semanal y de los avisos por correo', euros_mes: 7 },
   { que: 'Inteligencia artificial', para: 'Los resúmenes «En pocas palabras» y la explicación de las leyes', euros_mes: 8, estimado: true, nota: 'Depende de cuántos textos se escriben cada mes.' },
   // Chat con IA (chat.comovaespana.es): se cuenta el tope que se permite gastar (BUSCADOR_IA_PRESUPUESTO_MES_USD en
   // wrangler.jsonc, 100 $ desde el 9-12-2026), pasado a euros. Al cambiar el tope, cambiar esta línea.
-  { que: 'IA del chat', para: 'Las respuestas de chat.comovaespana.es, redactadas por la IA con los datos de la web', euros_mes: 86, estimado: true, nota: 'Es el tope de 100 $ al mes: se paga lo que se usa, como mucho eso.' },
+  { que: GASTO_IA_CHAT, para: 'Las respuestas de chat.comovaespana.es, redactadas por la IA con los datos de la web', euros_mes: 86, nota: 'Es el tope de 100 $ al mes.' },
   { que: 'API de X', para: 'Los posts automáticos de cada dato nuevo', euros_mes: 2, estimado: true, nota: 'Se paga por post publicado.' },
   { que: 'Dominio', para: 'La dirección de la web', euros_mes: 16 / 12, nota: '16 € al año.' },
   { que: 'Personal', para: 'Parte del trabajo de quien hace la web', euros_mes: 20 },
 ];
+const SIN_RESERVA = GASTOS_SIN_RESERVA.reduce((s, g) => s + g.euros_mes, 0);
+export const GASTOS: Gasto[] = [
+  ...GASTOS_SIN_RESERVA,
+  { que: GASTO_RESERVA, para: 'Para los meses en que se gaste más o no se llegue', euros_mes: Math.round((META_MES - SIN_RESERVA) * 100) / 100, nota: `Redondea el total a ${META_MES} €.` },
+];
 
-// Suma con el tope de la IA del chat: lo más que puede costar un mes. Solo para «total_estimado» del MCP y el panel.
-export const TOTAL_MES = GASTOS.reduce((s, g) => s + g.euros_mes, 0);
-export const eurosTexto = (v: number) => `${v.toLocaleString('es-ES', { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 })} €`;
+/** Lo que cuesta la web al mes: la suma de GASTOS, 150 €. */
+export const TOTAL_MES = META_MES;
+export const eurosTexto = (v: number) => `${v.toLocaleString('es-ES', { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 })} €`;
 
 // La IA del chat se cuenta en dólares (BUSCADOR_IA_PRESUPUESTO_MES_USD): este cambio pasa lo gastado a euros en
-// /cuentas/. Es el mismo que da los 86 € de la línea «IA del chat» (100 $). Revisado el 9-12-2026.
+// el panel. Es el mismo que da los 86 € de la línea «IA del chat» (100 $). Revisado el 9-12-2026.
 export const EUR_POR_USD = 0.86;
-export const GASTO_IA_CHAT = 'IA del chat';
 
-// Lo que cuesta la web antes de saber lo gastado en la IA del chat (las tablas de /apoya/ y /cuentas/ lo cambian por lo
-// real al cargar): nunca se enseña el tope.
-export const COSTE_SIN_IA_CHAT = GASTOS.filter((g) => g.que !== GASTO_IA_CHAT).reduce((s, g) => s + g.euros_mes, 0);
 // La única cuota fija es la de socio (/socios/, worker/socios.js); en /apoya/ queda la aportación de una vez.
 export const CUOTA_SOCIO = { mes: 3, ano: 30 };
-// La meta de cada mes (decidida el 11-12-2026): una cifra redonda, algo por encima de lo que
-// cuesta la web con el tope de la IA del chat. Es la que enseñan la franja, /apoya/, /socios/, el aviso y el MCP.
-export const META_MES = 150;
-export const EXCEDENTE = `La meta es de ${META_MES} € al mes, algo más de lo que cuesta la web. Lo que sobre un mes se guarda para los meses en que no se llegue.`;
-/** Cuántos socios a 3 € al mes llegan a `euros` (por defecto, la meta): 50 en la franja, /apoya/, /socios/ y el MCP. */
+export const EXCEDENTE = `La web cuesta ${META_MES} € al mes, con una reserva incluida. Lo que sobre un mes se guarda para los meses en que no se llegue.`;
+/** Cuántos socios a 3 € al mes llegan a `euros` (por defecto, los 150 €): 50 en la franja, /apoya/, /socios/ y el MCP. */
 export const sociosParaPagar = (euros: number = META_MES) => Math.max(1, Math.ceil(euros / CUOTA_SOCIO.mes));
 
 // De quién se acepta dinero (P6 del plan para crecer, 9-12-2026). Lo enseñan /cuentas/ y el MCP

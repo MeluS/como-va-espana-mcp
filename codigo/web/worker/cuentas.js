@@ -5,11 +5,12 @@
 //   GET /api/apoyo/cuentas            {"meses":[{"mes":"2026-12","entra":{…},"cuesta":{…},"diferencia":-136}], …}
 //   GET /api/apoyo/cuentas?formato=csv  lo mismo, una fila por mes
 //
-// Entra: las aportaciones (tabla apoyo_bmc, Buy Me a Coffee y Stripe, sin pruebas) y el Pro del chat, que aún no
-// cobra (sale a 0 con la nota). No hay más orígenes: la web no acepta dinero de partidos, gobiernos ni empresas. Cuesta: los gastos fijos de src/lib/apoyo.ts y,
-// en lugar del tope de la IA del chat, lo que se ha gastado de verdad ese mes (buscador_plan_reservas, en dólares).
+// Entra: las aportaciones (tabla apoyo_bmc: socios y aportaciones por Stripe, y las cuotas viejas de Buy Me a Coffee, sin pruebas) y el Pro del chat, que aún no
+// cobra (sale a 0 con la nota). No hay más orígenes: la web no acepta dinero de partidos, gobiernos ni empresas. Cuesta: 150 € cada mes, la suma de GASTOS
+// de src/lib/apoyo.ts (con el tope de la IA del chat y la reserva). `cuesta.real` (fijos + IA gastada de verdad, de
+// buscador_plan_reservas en dólares) solo lo usa el panel privado.
 import { aportacionesPorMes } from './apoyo.js';
-import { GASTOS, TOTAL_MES, REVISADO, EUR_POR_USD, GASTO_IA_CHAT } from '../src/lib/apoyo.ts';
+import { GASTOS, TOTAL_MES, REVISADO, EUR_POR_USD, GASTO_IA_CHAT, GASTO_RESERVA } from '../src/lib/apoyo.ts';
 
 const PRIMER_MES = '2026-12'; // el primer mes con aportaciones (Buy Me a Coffee, 4-12-2026)
 const r2 = (n) => Math.round(n * 100) / 100;
@@ -38,7 +39,7 @@ async function iaChatPorMes(env) {
 
 /** Arma las cuentas. `aportes` y `ia` se pasan en las pruebas; si no, se leen de D1. */
 export function armarCuentas({ aportes = [], ia = new Map(), proActivo = false, hoy = new Date() } = {}) {
-  const fijos = GASTOS.filter((g) => g.que !== GASTO_IA_CHAT);
+  const fijos = GASTOS.filter((g) => g.que !== GASTO_IA_CHAT && g.que !== GASTO_RESERVA);
   const fijosMes = fijos.reduce((s, g) => s + g.euros_mes, 0);
   const porMes = new Map(aportes.map((a) => [a.mes, a]));
   const actual = mesMadrid(hoy);
@@ -47,10 +48,10 @@ export function armarCuentas({ aportes = [], ia = new Map(), proActivo = false, 
     const iaEur = r2((ia.get(mes) ?? 0) * EUR_POR_USD);
     const entra = { apoyos: r2(a.euros), aportaciones: a.aportaciones, devueltas: a.devueltas, pro_del_chat: 0 };
     const totalEntra = r2(entra.apoyos + entra.pro_del_chat);
-    const totalCuesta = r2(fijosMes + iaEur);
+    const totalCuesta = r2(TOTAL_MES);
     return {
       mes, en_curso: mes === actual, entra: { ...entra, total: totalEntra },
-      cuesta: { fijos: r2(fijosMes), ia_del_chat: iaEur, total: totalCuesta },
+      cuesta: { fijos: r2(fijosMes), ia_del_chat: iaEur, real: r2(fijosMes + iaEur), total: totalCuesta },
       diferencia: r2(totalEntra - totalCuesta),
     };
   });
@@ -60,8 +61,8 @@ export function armarCuentas({ aportes = [], ia = new Map(), proActivo = false, 
     ia_del_chat: { que: GASTO_IA_CHAT, como: `Lo gastado de verdad cada mes en las respuestas de chat.comovaespana.es, pasado de dólares a euros a ${String(EUR_POR_USD).replace('.', ',')} € por dólar. El tope es de 100 $ al mes.`, tope_euros_mes: r2(GASTOS.find((g) => g.que === GASTO_IA_CHAT)?.euros_mes ?? 0) },
     notas: {
       pro_del_chat: proActivo ? 'El Pro del chat cobra, pero sus cobros aún no se suman aquí.' : 'El Pro del chat (5,99 € al mes) todavía no cobra.',
-      en_curso: 'El mes en curso suma lo que ha entrado hasta hoy y los gastos fijos del mes entero.',
-      lo_que_falta: 'Lo que falta lo pone quien hace la web. Si un mes sobra, se dedica a mejorar la web y el servicio.',
+      en_curso: 'El mes en curso suma lo que ha entrado hasta hoy frente a los 150 € del mes entero.',
+      lo_que_falta: 'Lo que falta lo pone quien hace la web. Si un mes sobra, se guarda para los meses en que no se llegue.',
     },
     gastos_estimados_al_mes: Math.round(TOTAL_MES),
     gastos_revisados_el: REVISADO,
