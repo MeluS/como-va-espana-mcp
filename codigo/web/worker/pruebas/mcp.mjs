@@ -774,6 +774,11 @@ await caso('consultar_territorio', { lugar: 'Galicia', indicador: 'salario-medio
   assert.ok(r.some((x) => x.id === 'salario-medio-epa' && /€\/mes \(\d{4}\)/.test(x.ultimo_dato) && x.que_es), `datos_mas_recientes en Galicia: ${JSON.stringify(o.datos_mas_recientes).slice(0, 300)}`);
 });
 await caso('consultar_indicador', { indicador: 'coste-salarial-trabajador' }, 'ok', (o) => assert.ok(!o.datos_mas_recientes && /trimestre/.test(o.ultimo_dato?.texto ?? JSON.stringify(o.ultimo_dato)), `coste salarial: ${JSON.stringify(o.ultimo_dato).slice(0, 160)}`));
+await caso('consultar_indicador', { indicador: 'tasa-paro', max_puntos: 1 }, 'ok', (o) => {
+  assert.match(o.integridad.sha256_json, /^[a-f0-9]{64}$/);
+  assert.match(o.integridad.version_catalogo, /^[a-f0-9]{20}$/);
+  assert.equal(o.integridad.manifiesto, 'https://comovaespana.es/datos/integridad.json');
+});
 await caso('consultar_indicador', { indicador: 'tasa-paro', desde: '2030' }, 'ok');
 await caso('consultar_indicador', { indicador: 'tasa-paro', desde: '2020', hasta: '2010' }, 'aviso');
 await caso('consultar_indicador', { indicador: 'unicornios rosas' }, 'aviso');

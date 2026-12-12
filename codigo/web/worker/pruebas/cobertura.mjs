@@ -15,6 +15,7 @@
 //  4. El periodo que da el MCP no es el que enseña la web: cada ficha de indicador, cada comunidad y provincia, una
 //     muestra de municipios, la portada, las secciones, el mapa de la inflación, el alquiler anunciado y la ECV.
 import fs from 'node:fs';
+import { createHash } from 'node:crypto';
 import path from 'node:path';
 
 const WEB = (process.env.WEB_URL ?? 'http://127.0.0.1:8787').replace(/\/$/, '');
@@ -180,7 +181,7 @@ const PAGINAS = {
   // Las gráficas insertables; el widget de un lugar (/insertar/municipio/ y /insertar/lugar/<id>/, worker/widget-lugar.js) va en
   // `insertar_en_tu_web` de consultar_territorio, que comprueba la prueba del MCP (mcp.mjs).
   'insertar': ['consultar_indicador', { indicador: 'ipc-general' }, 'ultimo_dato'],
-  'datos': ['consultar_indicador', { indicador: 'ipc-general' }, 'ultimo_dato'],
+  'datos': ['consultar_indicador', { indicador: 'ipc-general' }, 'integridad.sha256_json'],
   'buscar': ['buscar_indicadores', { consulta: 'paro juvenil' }, 'indicadores'],
   'buscador': { fuera: 'interfaz que orquesta las herramientas MCP existentes; no incorpora otra fuente ni nuevos datos' },
   'buscar.json': ['buscar_indicadores', { consulta: 'paro juvenil' }, 'indicadores'],
@@ -456,12 +457,19 @@ async function indicadores() {
   let n = 0;
   let records = 0;
   const revision = await (await fetch(`${WEB}/revision.json`)).json();
+  const bytes = Buffer.from(await (await fetch(WEB + '/datos/integridad.json')).arrayBuffer());
+  const manifiesto = JSON.parse(bytes.toString('utf8'));
+  if (createHash('sha256').update(bytes).digest('hex') !== revision.integridad ||
+      manifiesto.catalogo !== revision.catalogo) falla('La huella de las descargas no corresponde a la revisión.');
   const catalogo = await llamar('buscar_indicadores', {});
   if (!revision.catalogo || catalogo.o?.version_catalogo !== revision.catalogo ||
       catalogo.o?.total_indicadores !== lista.indicators.length) falla('La revisión, el MCP y la descarga de indicadores no coinciden.');
   for (const ind of lista.indicators) {
     const r = await llamar('consultar_indicador', { indicador: ind.id, max_puntos: 1 });
     if (r.error) { falla(`Indicador ${ind.id}: el MCP da error: ${r.error}`); continue; }
+    const huella = manifiesto.archivos['/datos/' + ind.id + '.json']?.sha256;
+    if (!huella || r.o?.integridad?.sha256_json !== huella || r.o.integridad.version_catalogo !== revision.catalogo)
+      falla('Huella del JSON distinta en el MCP para ' + ind.id);
     const p = r.o?.ultimo_dato?.periodo_texto;
     if (!p) { falla(`Indicador ${ind.id}: el MCP no da el periodo del último dato.`); continue; }
     const u = r.o.ultimo_dato;

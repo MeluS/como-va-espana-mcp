@@ -500,6 +500,8 @@ function citarIntervalo(out, x, estados, organismo, corte) {
   return out;
 }
 
+// El índice de avisos es estático durante toda la vida de esta publicación.
+let indicadoresConAvisos;
 async function consultarIndicador(ctx, args) {
   const { ix, x, entendido } = await indicadorDe(ctx, args.indicador);
   const d = await cargar(ctx, `/datos/${x.id}.json`);
@@ -554,7 +556,11 @@ async function consultarIndicador(ctx, args) {
     ...(x.e ? { estado_del_dato: { estado: x.e[0], aviso: x.e[1], mas: `${SITE}/estado/` } } : {}),
   };
   // «Seguir este dato» de la ficha: aviso de la web cuando salga un periodo nuevo (los datos diarios y semanales no se siguen).
-  if ((await cargar(ctx, '/avisos/indice.json'))?.datos?.some((f) => f[0] === x.id)) out.seguir_este_dato = `${SITE}/avisos/?dato=${x.id}`;
+  if (!indicadoresConAvisos) {
+    const filas = (await cargar(ctx, '/avisos/indice.json'))?.datos;
+    if (filas) indicadoresConAvisos = new Set(filas.map((f) => f[0]));
+  }
+  if (indicadoresConAvisos?.has(x.id)) out.seguir_este_dato = `${SITE}/avisos/?dato=${x.id}`;
   // Los 50 indicadores de la versión en inglés de la web (/en/): su nombre en inglés y su página, para quien pregunta en inglés.
   if (EN[x.id]) out.en_ingles = { nombre: EN[x.id].name, enlace: `${SITE}${enHref(x.id)}` };
   // Los mismos 50 en catalán, gallego y euskera (/ca/, /gl/, /eu/): su nombre y su página en cada lengua.
@@ -777,6 +783,10 @@ async function consultarIndicador(ctx, args) {
   if (x.id === 'balanza-cuenta-corriente') out.fuente.cuadro_mensual = cuadroBde;
   out.enlace = indicatorUrl(x.id);
   out.descargas = { csv: `${SITE}/datos/${x.id}.csv`, json: `${SITE}/datos/${x.id}.json` };
+  if (ix.sha256_json?.[x.id]) out.integridad = {
+    version_catalogo: ix.version_catalogo, sha256_json: ix.sha256_json[x.id],
+    manifiesto: `${SITE}/datos/integridad.json`,
+  };
   if (d.files?.eu_csv) out.descargas.csv_ue = d.files.eu_csv;
   if (d.files?.cuencas_csv) Object.assign(out.descargas, { csv_cuencas: d.files.cuencas_csv, json_cuencas: d.files.cuencas_json });
   out.como_citar = citeText(x.ind, { ...last, status: x.id === 'saldo-exterior' ? d.last_status : d.status?.[last.t] });

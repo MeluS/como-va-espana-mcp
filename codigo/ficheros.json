@@ -1,6 +1,6 @@
 {
   "que_es": "Copia del código del servidor MCP de ¿Cómo va España? (https://comovaespana.es/mcp), hecha sola desde el repositorio de la web.",
-  "ficheros": 189,
+  "ficheros": 193,
   "paquetes_npm": {
     "@modelcontextprotocol/server": "2.4.0",
     "astro": "^7.4.13",
@@ -12,8 +12,10 @@
     "ingest/comercio-aeat.json",
     "ingest/ecv-quintiles.json",
     "ingest/irav.json",
+    "ingest/pruebas/entrega.py",
     "ingest/ruptura-dirce.json",
     "ingest/ruptura-itf.json",
+    "ingest/scripts/verificar_entrega.py",
     "ingest/src/entregas-conjuntas.json",
     "ingest/src/estado.ts",
     "ingest/src/http.ts",
@@ -25,6 +27,8 @@
     "ingest/src/sources/omie.ts",
     "ingest/src/types.ts",
     "ingest/src/zip.ts",
+    "web/scripts/catalogo.test.mjs",
+    "web/scripts/integridad.mjs",
     "web/src/lib/accidentes-avance.ts",
     "web/src/lib/alimentos.ts",
     "web/src/lib/alquiler-barrios.ts",
