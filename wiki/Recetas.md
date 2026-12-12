@@ -11,6 +11,8 @@ Qué herramientas encajan con cada tipo de pregunta. El asistente las elige solo
 
 Para un tramo concreto: `{"indicador": "tasa-paro", "desde": "2008-T1", "hasta": "2014-T4"}`. Para comprobar una cita antigua: `{"indicador": "ipc-general", "publicado_el": "2026-12-01"}` da la serie tal como estaba publicada ese día (el historial se guarda desde el 30 de noviembre de 2026).
 
+Para consultar solo el segundo semestre de 2024, usa `consultar_indicador` con `{"indicador": "precio-luz-hogares", "desde": "2024-S2", "hasta": "2024-S2"}`. Para el primer semestre, usa `2024-S1` en ambos campos.
+
 ## Una pregunta general
 
 > ¿Cómo va España? ¿Cómo va la economía?
