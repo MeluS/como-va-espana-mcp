@@ -3042,9 +3042,14 @@ export const INDICATORS: IndicatorDef[] = [
     ccaa: { kind: "static", script: "scripts/dgt_series_historicas.py" },
     prov: { kind: "static", script: "scripts/dgt_series_historicas.py" },
   },
-  conIne(eu2("natalidad", "demografia", "Nacimientos por 1.000 habitantes", "‰", 1, "anual", "neutral",
-    "Nacimientos en un año por cada 1.000 habitantes.",
-    "demo_gind", { indic_de: "GBIRTHRT" }, "pct"), "IDB37106"),
+  {
+    ...conIne(eu2("natalidad", "demografia", "Nacimientos por 1.000 habitantes", "‰", 1, "anual", "neutral",
+      "Nacimientos en un año por cada 1.000 habitantes.",
+      "demo_gind", { indic_de: "GBIRTHRT" }, "pct"), "IDB37106"),
+    // Por comunidad y provincia, la tasa bruta de natalidad de los Indicadores Demográficos Básicos del INE.
+    ccaa: { kind: "ine-tabla", table: 67222, match: ["Fecundidad"] },
+    prov: { kind: "ine-tabla", table: 67223, match: ["Fecundidad"] },
+  },
   eu2("saldo-migratorio", "demografia", "Saldo migratorio", "por 1.000 habitantes", 1, "anual", "neutral",
     "Personas que llegan menos personas que se van en un año, por cada 1.000 habitantes.",
     "demo_gind", { indic_de: "CNMIGRATRT" }, "pct"),
