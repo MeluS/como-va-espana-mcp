@@ -1,7 +1,20 @@
 """Respuestas locales, sin llamadas al servidor."""
 import unittest
 from unittest.mock import patch
+import io
 import actualizar_readme as a
+
+
+class Transporte(unittest.TestCase):
+    def test_identidad_del_generador(self):
+        with patch("urllib.request.urlopen", side_effect=[io.BytesIO(b'{"result":{}}'), io.BytesIO(b'{}')]) as abrir:
+            a.llamar("tools/list")
+            a.datos_abiertos()
+        self.assertEqual(len(abrir.call_args_list), 2)
+        for llamada in abrir.call_args_list:
+            req = llamada.args[0]
+            self.assertEqual(req.get_header("User-agent"), "como-va-espana-mcp-readme/1.0")
+            self.assertEqual(req.get_header("Accept"), "application/json")
 
 
 class Catalogo(unittest.TestCase):
