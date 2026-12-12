@@ -1,3 +1,4 @@
+import { esMediaNominalPension } from './pensiones-nominales.ts';
 // Funciones puras, compartidas por el servidor (build) y el navegador.
 import dirce from '../../../ingest/ruptura-dirce.json' with { type: 'json' };
 import type { ComparacionInterior } from './balance-interior';
@@ -201,6 +202,10 @@ export function computeDelta(
   if (opts.id?.startsWith('fondos-cohesion-pagado')) {
     const diferencia = dir === 'flat' ? 'Sin cambios' : `${dir === 'up' ? '+' : '−'}${text}`;
     return { text: `${diferencia} respecto al acumulado al cierre de ${prev.t}`, dir, tone: 'neutral', ref: prev.t };
+  }
+  if (opts.id && esMediaNominalPension(opts.id)) {
+    const cambio = dir === 'flat' ? 'Sin cambios' : `${dir === 'up' ? 'Sube' : 'Baja'} ${text}`;
+    return { text: `${cambio} en términos nominales en un año`, dir, tone: 'neutral', ref: periodLabel(prev.t, true) };
   }
   const better = opts.better ?? 'neutral';
   const tone = dir === 'flat' || better === 'neutral' ? 'neutral' : dir === better ? 'good' : 'bad';

@@ -1,3 +1,4 @@
+import { esMediaNominalPension, medidaPension } from './pensiones-nominales.ts';
 // Código de cada serie en su fuente oficial y estado del dato (provisional, avance, definitivo...) tal como lo marca la fuente.
 // Lo escribe ingest/ en el catálogo (`series`, `series_regions`, `status_from`) y en cada serie (`estado`).
 import { limiteBde } from '../../../ingest/src/sources/balanza-edicion.ts';
@@ -117,6 +118,7 @@ export function medidaDe(i: Indicator, s: Pick<Series, 'source_name'>): Medida {
   else if (/datos? brutos?|\bdato base\b|\boriginal(es)?\b/i.test(txt)) out.ajuste_estacional = ajustes.NSA;
   // Precios: volumen encadenado o precios constantes (descuenta la inflación) frente a precios corrientes.
   if (/unit=CLV|chain linked volume|vol[uú]men(es)? encadenad|precios constantes/i.test(txt)) out.precios = 'Volumen encadenado: descuenta la subida de los precios';
+  else if (esMediaNominalPension(i.id)) out.precios = medidaPension;
   else if (/unit=CP_|current prices|precios corrientes/i.test(txt)) out.precios = 'Precios corrientes: no descuenta la subida de los precios';
   const base = /\b(?:base|año base)\s+(\d{4})\b/i.exec(txt)?.[1] ?? /unit=I(\d{2})\b/.exec(txt)?.[1]?.replace(/^/, '20') ?? /\b(\d{4})\s*=\s*100\b/.exec(txt)?.[1];
   if (base && !esEstimacionAlquiler(i.id)) out.base = `${base} = 100`;

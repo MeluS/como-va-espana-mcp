@@ -375,6 +375,28 @@ try {
     assert.equal(raro.veredicto, 'no_comparable');
     assert.match(raro.explicacion, /periodo/);
   });
+  await caso('INSS: euros corrientes y pensiones en vigor a día 1', async () => {
+    const jubilacion = { dato: 'pension-media-jubilacion', unidad: '€/mes', periodo: '2025-12', valor: 1512.73 };
+    const ejemplos = [
+      ['A 31 de diciembre de 2025 la pensión media fue de 1.512,73 €.', 'no_comparable'],
+      ['La pensión media al 31/12/2025 fue de 1.512,73 €.', 'no_comparable'],
+      ['La pensión media al cierre de diciembre fue de 1.512,73 €.', 'no_comparable'],
+      ['A 1 de noviembre de 2025 la pensión fue de 1.512,73 €.', 'no_comparable'],
+      ['La pensión media ajustada por inflación fue de 1.512,73 euros constantes.', 'no_comparable'],
+      ['La pensión de jubilación a 1 de diciembre de 2025 fue de 1.512,73 euros corrientes.', 'coincide'],
+      ['El artículo publicado el 31 de diciembre de 2025 da la pensión a 1 de diciembre de 2025 sin ajustar por inflación.', 'coincide'],
+    ];
+    for (const [cita, esperado] of ejemplos) {
+      const r = await una({ ...jubilacion, cita }, '2026-12-09');
+      assert.equal(r.veredicto, esperado, cita);
+      if (esperado === 'coincide') assert.match(r.como_citar, /euros corrientes.*día 1/);
+      else assert.match(r.enlace, /seg-social/);
+    }
+    for (const [dia, esperado] of [['01','coincide'],['31','no_comparable']]) {
+      const r = await una({ ...jubilacion, periodo: '2025-12-' + dia }, '2026-12-09');
+      assert.equal(r.veredicto, esperado);
+    }
+  });
   await caso('veinte cifras caben en una respuesta', async () => {
     const muchas = indice.ind.filter((x) => x.lv & 1).slice(0, MAX_CIFRAS).map((x) => ({ cita: `«${x.n}» en Andalucía es de ${x.last[1]} ${x.u}, según el texto que se comprueba, con una frase larga para medir el tamaño`, dato: x.id, valor: 1, unidad: x.u, lugar: 'Andalucía' }));
     const r = await llamar({ cifras: muchas, fecha_del_texto: '2026-12-01' });

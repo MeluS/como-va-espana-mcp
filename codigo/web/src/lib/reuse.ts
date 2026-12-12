@@ -1,3 +1,4 @@
+import { esMediaNominalPension, medidaPension, referenciaPension } from './pensiones-nominales.ts';
 import { componentesBde } from '../../../ingest/src/sources/balanza-edicion.ts';
 import { notasVivienda } from './documentos-vivienda.ts';
 import { fechasParaCita } from './procedencia.ts';
@@ -48,7 +49,8 @@ export function shareText(i: Citable, last: Last): string {
   const metodo = !last.edicionHistorica && esComercioAEAT(i.id) ? `Comercio declarado con ${last.t >= desdeMetodoAEAT ? 'nueva metodología' : 'metodología histórica'}. ` : '';
   const nota = notaEurostat(last.marca_eurostat);
   const ambito = ambitoEspecial(i.id);
-  return `${i.name}: ${valueText(i, last.v)} (${periodOf(i, last.t)}). ${ambito ? ambito + '. ' : ''}${marca}${metodo}${nota ? `Eurostat: ${nota}. ` : ''}Fuente: ${last.origen?.nombre ?? i.source}${i.licencia_propia && i.source_url ? ` (${i.source_url})` : ''}`;
+  const pension = esMediaNominalPension(i.id) ? medidaPension + ' ' + referenciaPension + ' ' : '';
+  return `${i.name}: ${valueText(i, last.v)} (${periodOf(i, last.t)}). ${ambito ? ambito + '. ' : ''}${pension}${marca}${metodo}${nota ? `Eurostat: ${nota}. ` : ''}Fuente: ${last.origen?.nombre ?? i.source}${i.licencia_propia && i.source_url ? ` (${i.source_url})` : ''}`;
 }
 
 export function citeText(i: Citable, last: Last): string {

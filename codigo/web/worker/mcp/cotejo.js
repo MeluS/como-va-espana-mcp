@@ -1,3 +1,4 @@
+import { esMediaNominalPension, medidaPension, referenciaPension, estadisticaPensiones } from '../../src/lib/pensiones-nominales.ts';
 // `comprobar_cifras`: el asistente lee un texto (un artículo, un discurso, un PDF), saca sus cifras y las manda aquí;
 // el servidor las coteja con las series publicadas y devuelve un veredicto por cifra. Aquí no hay IA: el cálculo es el de
 // src/lib/cotejo.ts, el mismo que usará el chat.
@@ -458,6 +459,41 @@ function estadoLiteral(cita) {
   return marcas.length === 1 ? marcas[0][1] : null;
 }
 
+// La referencia de estas seis series es mensual y corresponde a las pensiones en vigor el día 1.
+// Una noticia puede publicarse otro día. Solo se interpreta la fecha que califica la observación.
+function referenciaMediaPension(c) {
+  const frase = norm(c.cita);
+  const medida = norm([c.dato, c.unidad, c.cita].join(' '))
+    .replace(/\b(?:sin deflactar|no deflactad[oa]s?|no (?:en )?euros constantes)\b/g, '')
+    .replace(/\b(?:sin (?:ajustar|corregir|descontar)|no (?:ajustad[oa]s?|corregid[oa]s?)) (?:por |la |el )*(?:inflacion|ipc)\b/g, '');
+  if (/\b(?:euros?|precios?) (?:constantes|reales)\b|\ben terminos reales\b|\bdeflactad[oa]s?\b|\b(?:ajustad[oa]s?|corregid[oa]s?) (?:por |a |al |la |el )*(?:inflacion|ipc)\b/.test(medida)) {
+    return { aviso: 'Esta media se publica en euros corrientes. Una media en euros constantes requiere un índice de precios y un periodo base.' };
+  }
+  if (/\b(?:al|a) (?:cierre|fin|final|ultimo dia) (?:del mes|de mes|de (?:enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre))\b/.test(frase)) {
+    return { aviso: referenciaPension + ' El cierre del mes es otro corte.' };
+  }
+  const dias = [];
+  if (/^\d{4}-\d\d-\d\d$/.test(c.t ?? '')) dias.push(c.t);
+  for (const m of frase.matchAll(/\b(?:a|al|el) (?:dia )?(?:(\d{4}-\d\d-\d\d)|(\d{1,2}) de ([a-z]+)(?: de (\d{4}))?|(\d{1,2})\/(\d{1,2})\/(\d{4}))\b/g)) {
+    if (/\b(?:publicad[oa]|fechad[oa]|escrit[oa]|publico|publicacion|nota|informe|articulo)\s*$/.test(frase.slice(0, m.index))) continue;
+    if (/^,?\s+(?:se (?:publico|difundio)|aparecio|se dio a conocer)\b/.test(frase.slice(m.index + m[0].length))) continue;
+    if (m[5]) {
+      dias.push([m[7], m[6].padStart(2,'0'), m[5].padStart(2,'0')].join('-'));
+      continue;
+    }
+    const mes = MESES.indexOf(m[3]) + 1;
+    if (!m[1] && !mes) continue;
+    dias.push(m[1] ?? [m[4] ?? c.t?.slice(0,4) ?? '', String(mes).padStart(2,'0'), m[2].padStart(2,'0')].join('-'));
+  }
+  const mesSolicitado = c.t?.slice(0,7);
+  for (const dia of dias) {
+    if (!dia.endsWith('-01') || (mesSolicitado && mesSolicitado !== dia.slice(0,7))) {
+      return { aviso: referenciaPension + ' La fecha citada y el periodo de la observación deben corresponder al mismo dato.' };
+    }
+  }
+  return { periodo: dias.find(dia => /^\d{4}-/.test(dia))?.slice(0,7) };
+}
+
 async function comprobarUna(ctx, ix, c, n) {
   const fila = { n, cita: c.cita };
   const sale = (veredicto, explicacion, mas = {}) => ({ ...fila, veredicto, veredicto_texto: VEREDICTOS[veredicto], explicacion, ...mas });
@@ -469,6 +505,13 @@ async function comprobarUna(ctx, ix, c, n) {
     operacion, dato: { nombre: operacion.nombre }, fuente: { nombre: 'INE' }, enlace: operacion.enlace,
   });
   const s = seriesDe(ix, c);
+  if (s.principal && esMediaNominalPension(s.principal.id)) {
+    const ref = referenciaMediaPension(c);
+    if (ref.aviso) return sale('no_comparable', ref.aviso, {
+      dato: enCorto(s.principal), fuente: { nombre: 'Seguridad Social (INSS)' }, enlace: estadisticaPensiones,
+    });
+    if (ref.periodo && !c.periodoIlegible) c = { ...c, t: ref.periodo };
+  }
   const ecv = coberturaEcv(c.dato, c.cita, s.principal?.id, c.t);
   if (ecv) return sale('no_comparable', ecv.nota, {
     operacion:ecv, dato:{nombre:ecv.nombre}, fuente:{nombre:ecv.organismo}, enlace:ecv.enlace,
@@ -673,7 +716,7 @@ async function comprobarUna(ctx, ix, c, n) {
     ...(otras.length ? { otras_series: otras } : {}),
     ...(avisos.length ? { avisos } : {}),
     fuente, enlace,
-    ...(P ? { como_citar: `${x.n}${lugar ? ` en ${lugar}` : ''}: ${conPeriodo(x, P)}${estado ? ` (${estado})` : ''}. Fuente: ${fuenteCita(x, fuente.nombre)}, ${VIA} (${enlace}).` } : {}),
+    ...(P ? { como_citar: `${x.n}${lugar ? ` en ${lugar}` : ''}: ${conPeriodo(x, P)}${estado ? ` (${estado})` : ''}. ${esMediaNominalPension(x.id) ? medidaPension + ' ' + referenciaPension + ' ' : ''}Fuente: ${fuenteCita(x, fuente.nombre)}, ${VIA} (${enlace}).` } : {}),
   }, c, r, d.nivel === 'es');
 }
 
