@@ -1415,6 +1415,10 @@ const historiaComoLaPagina = async (o) => {
   assert.ok(o.ciudades.cuantas > 100 && o.ciudades.primeras.length === 10, `ciudades de ${o.historia}: ${o.ciudades.cuantas}`);
   assert.ok(!SIN_CAUSAS.test(JSON.stringify([o.titular, o.lo_que_se_ve, o.cuanto_ayuda_un_dato_a_acertar_el_otro, o.notas_de_metodo])), `${o.historia} no atribuye causas`);
 };
+await caso('sobre_los_datos', { ver:'profesionales' }, 'ok', o => {
+  assert.equal(o.guias.length,9);
+  assert.ok(o.guias.every(g=>g.plantilla.endsWith('.xlsx') && g.enlace && g.ejemplo));
+});
 await caso('cruzar_datos', {}, 'ok', o => {
   assert.equal(o.total + o.sin_datos.length, 50);
   assert.equal(o.fuente, 'Eurostat');
@@ -1423,6 +1427,7 @@ await caso('cruzar_datos', {}, 'ok', o => {
 });
 await caso('cruzar_datos', { cruce: 'infancia', pais: 'ES' }, 'ok', async o => {
   assert.ok((await limpio('/detras-del-dato/infancia/')).includes(o.pregunta));
+  assert.ok(o.recursos['datos.csv'].endsWith('/infancia/datos.csv'));
   assert.equal(o.ventanas[0].filas.ES.valores.length, 3);
   assert.ok(o.ventanas[0].filas.EU27_2020);
 });

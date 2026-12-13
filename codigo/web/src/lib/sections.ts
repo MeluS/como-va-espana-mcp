@@ -113,10 +113,10 @@ export const RECURSOS_GRUPOS: { name: string; items: { href: string; name: strin
     { href: '/informes/', name: 'Informes de los organismos', lead: 'Lo que publican el Banco de España, la AIReF, el FMI o la OCDE.' },
   ] },
   { name: 'Para tu trabajo', items: [
+    { href: '/profesionales/', name: 'Para profesionales', lead: 'Guías, plantillas e informes para tu trabajo.' },
     { href: '/prensa/', name: 'Prensa', lead: 'El último dato con su cita y su gráfica, y cómo usarlos gratis.' },
     { href: '/prensa-local/', name: 'Prensa local', lead: 'Los datos de tu provincia, el día que salen.' },
     { href: '/docentes/', name: 'Docentes', lead: 'Actividades de clase con datos reales, listas para imprimir.' },
-    { href: '/medios-y-centros/', name: 'Medios y centros educativos', lead: 'Cómo citar, insertar y reutilizar los datos.' },
     { href: '/datos-abiertos/', name: 'Datos abiertos y API', lead: 'Todos los datos en CSV y JSON, con su licencia.' },
     { href: '/mcp/', name: 'Para asistentes de IA (MCP)', lead: 'Conecta Claude, ChatGPT o Gemini a estos datos.' },
   ] },

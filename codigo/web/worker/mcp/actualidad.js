@@ -1534,6 +1534,10 @@ async function cuentasPorMes(ctx) {
 async function sobre(ctx, args) {
   const ix = await cargarIndice(ctx);
   const ver = args.ver ?? 'general';
+  if (ver === 'profesionales') {
+    const datos = await leer(ctx, '/mcp-datos/profesionales.json', 'las guías para profesionales');
+    return { ...datos, enlace: SITE+'/profesionales/', fuente: SITE_NAME };
+  }
   if (ver === 'prensa') {
     const P = await leer(ctx, '/mcp-datos/prensa.json', 'lo que la web ofrece a la prensa');
     return { ...P, enlace: P.sala_de_prensa, como_citar: `Sala de prensa de ${SITE_NAME} (${P.sala_de_prensa}).` };
@@ -1954,7 +1958,8 @@ export const ACTUALIDAD = [
         return {id, pregunta, operacion, formula, limite, fuentes, unidad, unidad_cambio, fecha, periodo: args.desde + '–' + f.hasta,
           ventanas, metodo: datos.metodo, paises: datos.paises, enlace: SITE + f.href + '#desde-' + args.desde};
       }
-      return { ...f, anteriores, ventanas, metodo: datos.metodo, paises: datos.paises, enlace: SITE + f.href };
+      const recursos = Object.fromEntries(['datos.csv','datos.xlsx','grafica.png','grafica.svg'].map(a=>[a,SITE+f.href+a]));
+      return { ...f, recursos, anteriores, ventanas, metodo: datos.metodo, paises: datos.paises, enlace: SITE + f.href };
     },
   },
   {
@@ -2052,9 +2057,9 @@ export const ACTUALIDAD = [
   {
     nombre: 'sobre_los_datos',
     titulo: 'Sobre los datos: método, licencia y erratas',
-    descripcion: 'De dónde salen los datos de ¿Cómo va España? y cómo usarlos: las reglas de la web, la licencia (CC BY 4.0), cómo citar, los organismos de origen, la fe de erratas, el registro de cambios de la web (`ver: "cambios"`: qué se ha añadido y cuándo), las revisiones que hacen las fuentes oficiales de datos ya publicados y cuándo terminó la última descarga completa de los datos (`control_de_calidad.recogida`). Úsalo cuando haga falta explicar la fiabilidad, el origen o la licencia de un dato, si los datos están al día, cuánto cuesta la web, cómo se paga y sus cuentas de cada mes (lo que entra y lo que cuesta, `financiacion.cuentas_por_mes`), o cómo escribir a la web (correo de contacto para prensa, propuestas y colaboradores, y qué perfiles se buscan). Para periodistas y verificadores, `ver: "prensa"`: los diez errores frecuentes al contar un dato y el kit de prensa (logos, cómo presentar la web). Trae también la lista de actividades para docentes (`material_docente`; el detalle, con `actividades_de_clase`) la versión en inglés de la web (`en_ingles`) y la de catalán, gallego y euskera (`otras_lenguas`).',
+    descripcion: 'De dónde salen los datos de ¿Cómo va España? y cómo usarlos: las reglas de la web, la licencia (CC BY 4.0), cómo citar, los organismos de origen, la fe de erratas, el registro de cambios de la web (`ver: "cambios"`: qué se ha añadido y cuándo), las revisiones que hacen las fuentes oficiales de datos ya publicados y cuándo terminó la última descarga completa de los datos (`control_de_calidad.recogida`). Úsalo cuando haga falta explicar la fiabilidad, el origen o la licencia de un dato, si los datos están al día, cuánto cuesta la web, cómo se paga y sus cuentas de cada mes (lo que entra y lo que cuesta, `financiacion.cuentas_por_mes`), o cómo escribir a la web (correo de contacto para prensa, propuestas y colaboradores, y qué perfiles se buscan). Para guías de trabajo y plantillas Excel, `ver: "profesionales"`. Para periodistas y verificadores, `ver: "prensa"`: los diez errores frecuentes al contar un dato y el kit de prensa (logos, cómo presentar la web). Trae también la lista de actividades para docentes (`material_docente`; el detalle, con `actividades_de_clase`) la versión en inglés de la web (`en_ingles`) y la de catalán, gallego y euskera (`otras_lenguas`).',
     entrada: z.object({
-      ver: z.enum(['general', 'fuentes', 'erratas', 'revisiones', 'cambios', 'prensa']).optional().describe('`general` (por defecto), `fuentes` (organismos), `erratas` (correcciones de la web), `revisiones` (cambios de las fuentes), `cambios` (lo que se ha ido añadiendo a la web, con su fecha) o `prensa` (para periodistas: los diez errores frecuentes al contar un dato, con un ejemplo con el último dato, logos, textos para presentar la web y cómo se financia).'),
+      ver: z.enum(['general', 'fuentes', 'erratas', 'revisiones', 'cambios', 'prensa', 'profesionales']).optional().describe('`general` (por defecto), `fuentes` (organismos), `erratas` (correcciones de la web), `revisiones` (cambios de las fuentes), `cambios` (lo que se ha ido añadiendo a la web, con su fecha), `profesionales` (guías y plantillas de Excel) o `prensa` (para periodistas: los diez errores frecuentes al contar un dato, con un ejemplo con el último dato, logos, textos para presentar la web y cómo se financia).'),
       limite: limite(50, 20),
     }),
     hacer: sobre,
