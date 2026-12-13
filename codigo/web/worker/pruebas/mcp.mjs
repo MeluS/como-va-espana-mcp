@@ -1415,6 +1415,18 @@ const historiaComoLaPagina = async (o) => {
   assert.ok(o.ciudades.cuantas > 100 && o.ciudades.primeras.length === 10, `ciudades de ${o.historia}: ${o.ciudades.cuantas}`);
   assert.ok(!SIN_CAUSAS.test(JSON.stringify([o.titular, o.lo_que_se_ve, o.cuanto_ayuda_un_dato_a_acertar_el_otro, o.notas_de_metodo])), `${o.historia} no atribuye causas`);
 };
+await caso('cruzar_datos', {}, 'ok', o => {
+  assert.equal(o.total + o.sin_datos.length, 50);
+  assert.equal(o.fuente, 'Eurostat');
+  assert.ok(o.cruces.every(x => x.fuentes.length && x.fuentes.every(f => f.serie && new URL(f.url).hostname === 'ec.europa.eu')));
+  assert.ok(o.cruces.every(x => x.enlace.includes('/detras-del-dato/')));
+});
+await caso('cruzar_datos', { cruce: 'infancia', pais: 'ES' }, 'ok', async o => {
+  assert.ok((await limpio('/detras-del-dato/infancia/')).includes(o.pregunta));
+  assert.equal(o.ventanas[0].filas.ES.valores.length, 3);
+  assert.ok(o.ventanas[0].filas.EU27_2020);
+});
+await caso('cruzar_datos', { cruce: 'no-existe' }, 'aviso');
 let OTRAS_HISTORIAS = [];
 await caso('historias', {}, 'ok', async (o) => {
   // Sin `historia`, la más reciente: sale una nueva cada lunes.

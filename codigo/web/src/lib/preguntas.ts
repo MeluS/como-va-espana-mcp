@@ -525,6 +525,7 @@ const PAGES: { k: string[]; t: string; u: string }[] = [
   { k: ['precio de la vivienda y renta', 'vivienda y renta', 'renta y vivienda', 'renta y precio de la vivienda'], t: 'Precio de la vivienda y renta en las ciudades grandes, uno frente a otra', u: '/historias/vivienda-y-renta/' },
   { k: ['desigualdad y renta', 'renta y desigualdad', 'ciudades ricas y desiguales'], t: 'Desigualdad y renta en las ciudades grandes, una frente a otra', u: '/historias/desigualdad-y-renta/' },
   { k: ['criminalidad y renta', 'renta y criminalidad', 'delincuencia y renta', 'renta y delincuencia', 'delitos y renta'], t: 'Criminalidad y renta en las ciudades grandes, una frente a otra', u: '/historias/criminalidad-y-renta/' },
+  { k: ['detrás del dato', 'detras del dato', 'cruces de datos', 'España frente a Europa', 'cruzar datos'], t: 'Detrás del dato · Comparaciones con la UE', u: '/detras-del-dato/' },
   { k: ['historias con datos', 'datos cruzados', 'historias'], t: 'Historias con datos: dos cifras, una frente a la otra', u: '/historias/' },
   { k: ['simulador de escanos', 'simular escanos', 'ley d hondt', 'dhondt', 'reparto de escanos', 'ultimo escano'], t: 'Simulador de escaños del Congreso', u: '/gobierno/elecciones/simulador/' },
   { k: ['elecciones autonomicas', 'elecciones andaluzas', 'elecciones catalanas', 'elecciones vascas', 'elecciones gallegas', 'elecciones regionales', 'parlamento autonomico'], t: 'Elecciones autonómicas: resultados en cada comunidad', u: '/gobierno/elecciones/autonomicas/' },

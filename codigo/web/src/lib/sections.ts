@@ -95,6 +95,7 @@ export const PARA_TI = [
   { href: '/lo-tuyo/', name: 'Lo tuyo', lead: 'Tu lugar y los datos que sigues, en una página y sin cuenta.' },
   { href: '/desde-que-naciste/', name: 'España desde que naciste', lead: 'Pon tu año y mira cuánto ha cambiado todo desde entonces.' },
   { href: '/juegos/', name: 'Juegos de hoy', lead: 'Seis juegos diarios con datos de España: ¿más o menos?, ordena, la provincia misteriosa y más.' },
+  { href: '/detras-del-dato/', name: 'Detrás del dato', lead: 'España y Europa, al cruzar dos cifras.' },
   { href: '/historias/', name: 'Historias con datos', lead: 'Una cada lunes: dos cifras, una frente a la otra.' },
   { href: '/podcast/', name: 'Podcast «La semana en datos»', lead: 'Lo que ha cambiado en la semana, en unos minutos, para escuchar.' },
 ];

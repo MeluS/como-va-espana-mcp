@@ -1914,6 +1914,50 @@ export const ACTUALIDAD = [
     hacer: actividadesDeClase,
   },
   {
+    nombre: 'cruzar_datos',
+    titulo: 'Detrás del dato · España frente a Europa',
+    descripcion: 'Descubre cruces de Eurostat por tema o indicador. Con cruce devuelve las series de partida, variaciones, fórmula, avisos y países. Los valores siguen el orden de las fuentes y el resultado calculado va al final. Para vivienda el índice ya es el cociente. Conserva los periodos y las cautelas. No atribuyas causas.',
+    entrada: z.object({
+      consulta: texto(100).optional().describe('Busca por tema, palabra o indicador.'),
+      cruce: texto(80).optional().describe('Identificador de la lista, como infancia o precio-frente-a-ingresos.'),
+      pais: texto(12).optional().describe('Código de país, por ejemplo PT. Incluye siempre España y UE-27.'),
+      desde: z.coerce.number().int().min(1900).max(2200).optional().describe('Inicio de una ventana disponible para el cruce.'),
+      limite: limite(50, 10),
+    }),
+    hacer: async (ctx, args) => {
+      const datos = await leer(ctx, '/mcp-datos/cruces.json', 'los cruces europeos');
+      const enlace = SITE + '/detras-del-dato/';
+      if (!args.cruce) {
+        if (args.pais || args.desde) throw new Aviso('Selecciona el cruce al que aplicar el país o el periodo.', { enlace });
+        const palabras = norm(args.consulta || '').split(/\s+/).filter(p => p.length > 2 && !['las','los','del','con','por','que','una','frente'].includes(p));
+        const lista = datos.fichas.filter(f => {
+          const texto = norm([f.id, f.pregunta, f.tema, ...f.fuentes.flatMap(r => [r.id, r.nombre])].join(' '));
+          return palabras.every(p => texto.includes(p));
+        });
+        return { enlace, fuente: 'Eurostat', metodo: datos.metodo, total: lista.length, sin_datos: datos.sin_datos, destacada: datos.destacada,
+          cruces: lista.slice(0, args.limite ?? 10).map(f => ({ cruce: f.id, pregunta: f.pregunta, periodo: f.periodo, conclusion: f.conclusion, fecha: f.fecha,
+            fuentes: f.fuentes.map(({ serie, url }) => ({ serie, url })),
+            desde: f.ventanas.map(v => v.desde), avisos: f.avisos.length, enlace: SITE + f.href })) };
+      }
+      const f = datos.fichas.find(c => c.id === slug(args.cruce));
+      if (!f) throw new Aviso('Cruce no disponible. Consulta primero la lista.', { enlace });
+      const pais = args.pais?.toUpperCase();
+      if (pais && !Object.hasOwn(datos.paises, pais)) throw new Aviso('País desconocido.', { paises: datos.paises });
+      const ventanas = f.ventanas.filter(v => !args.desde || v.desde === args.desde).map(v => ({
+        ...v, filas: Object.fromEntries(Object.entries(v.filas).filter(([k]) => !pais || [pais, 'ES', 'EU27_2020'].includes(k))),
+      }));
+      if (!ventanas.length) throw new Aviso('El periodo no está disponible.', { desde: f.ventanas.map(v => v.desde) });
+      if (pais && ventanas.every(v => !v.filas[pais])) throw new Aviso('No hay datos comparables para ese país y periodo.', { enlace: SITE + f.href });
+      const anteriores = datos.historial[f.id].slice(0,-1).reverse().slice(0,5).map(({fecha, periodo, conclusion, matiz})=>({fecha, periodo, conclusion, matiz}));
+      if (args.desde && args.desde !== f.ventanas[0].desde) {
+        const {id, pregunta, operacion, formula, limite, fuentes, unidad, unidad_cambio, fecha} = f;
+        return {id, pregunta, operacion, formula, limite, fuentes, unidad, unidad_cambio, fecha, periodo: args.desde + '–' + f.hasta,
+          ventanas, metodo: datos.metodo, paises: datos.paises, enlace: SITE + f.href + '#desde-' + args.desde};
+      }
+      return { ...f, anteriores, ventanas, metodo: datos.metodo, paises: datos.paises, enlace: SITE + f.href };
+    },
+  },
+  {
     nombre: 'historias',
     titulo: 'Historias con datos cruzados',
     descripcion: 'Las historias con datos cruzados de la web: dos datos, uno frente al otro, en las ciudades de más de 50.000 habitantes, con lo que se ve y sin decir por qué pasa. Sale una nueva cada lunes: sin `historia` da la más reciente y la lista de las demás en `otras_historias` (renta y edad, paro y renta, vivienda y renta, criminalidad y renta…), cada una con su fecha en `publicada`. Da el titular, la correlación, las ciudades de los extremos, la fuente y el periodo de cada dato y, con `ciudad`, dónde cae una ciudad. No atribuyas causas. Úsalo para «¿las ciudades más envejecidas son más pobres?», «¿hay menos paro en las ciudades ricas?», «¿se vive más años donde hay más renta?», «¿hay más delitos en las ciudades pobres?» o «¿dónde está Getafe en renta y edad?».',

@@ -30,6 +30,7 @@ export const EJEMPLOS = {
   contratos_y_subvenciones: {},
   informes_de_organismos: {},
   previsiones_economicas: {"variable": "paro"},
+  cruzar_datos: { cruce: "infancia", pais: "ES" },
   historias: {"ciudad": "Vigo"},
   actividades_de_clase: {"curso": "eso12", "materia": "Matemáticas"},
   calculadoras: {"calculo": "sueldo_neto", "sueldo": 30000},

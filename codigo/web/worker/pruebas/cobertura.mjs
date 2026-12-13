@@ -32,6 +32,8 @@ const MUESTRA_MUNICIPIOS = Number(process.env.MUNICIPIOS ?? (LOCAL ? 60 : 12));
 // Las claves admiten «*» (cualquier texto sin barras).
 
 const DATOS = {
+  'europa/informes-cruces.json': ['cruzar_datos', { cruce: 'infancia' }, 'ediciones'],
+  'europa/tipsho60.json': ['cruzar_datos', { cruce: 'precio-frente-a-ingresos' }, 'ventanas'],
   'lgtbi/fuentes.json': ['fuentes_lgtbi', {}, 'fuentes'],
   'lgtbi/evidencia/cis-3568-2026.csv': ['fuentes_lgtbi', {id:'cis-3568'}, 'fuentes.0.evidencia_encuesta.hash_csv'],
   'lgtbi/evidencia/fra-d1_1-espana-2023.csv': ['fuentes_lgtbi', {id:'fra-iii-2023'}, 'fuentes.0.agregado_verificado.hash_csv'],
@@ -208,6 +210,7 @@ const PAGINAS = {
   'impuestos': ['datos_a_fondo', { tema: 'presion_y_esfuerzo_fiscal' }, 'presion_fiscal'],
   'media': ['datos_a_fondo', { tema: 'presion_y_esfuerzo_fiscal' }, 'video'], // vídeos pequeños de la web (public/media)
   'calculadoras': ['calculadoras', { calculo: 'cuota_hipoteca', importe: 200000, anos: 30 }, 'cuota_al_mes'],
+  'detras-del-dato': ['cruzar_datos', {}, 'cruces'],
   'historias': ['historias', {}, 'titular'],
   'previsiones': ['previsiones_economicas', {}, 'por_variable'],
   'grafica-a-medida': ['consultar_indicador', { indicador: 'ipc-general' }, 'grafica.a_medida'],

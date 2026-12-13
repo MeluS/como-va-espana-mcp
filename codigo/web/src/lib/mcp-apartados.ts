@@ -19,6 +19,7 @@ import { loadEncuestas, loadCis, loadCisHistorico } from './encuestas';
 import { loadMapa, loadCestas, gastoPorGrupo } from './inflacion';
 import { loadCalendario } from './calendario';
 import { datosCalculadoras } from './calculadoras';
+import { cruces } from './cruces';
 import { historias, CIUDAD_MIN } from './historias';
 import { docentesMcp, guiasMcp } from './docentes-datos';
 import { IA_EN_CLASE } from './docentes-ia';
@@ -758,6 +759,7 @@ export function ficherosMcp(): Map<string, () => string> {
   // Sala de prensa: la guía de los diez errores (con el último dato) y el kit sobre la web, los mismos que /prensa/errores/ y /prensa/kit/.
   f.set('prensa.json', () => json(prensaMcp()));
   // Historias con datos cruzados (/historias/…): lo mismo que enseña la página, con los puntos como [código, nombre, enlace, x, y, habitantes].
+  f.set('cruces.json', () => json(cruces()));
   f.set('historias.json', () => json({
     minimo_habitantes: CIUDAD_MIN,
     historias: historias().map((h) => ({
