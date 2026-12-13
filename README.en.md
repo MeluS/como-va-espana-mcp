@@ -923,7 +923,7 @@ There are more ready-to-copy configurations (Windsurf, Gemini CLI, Codex, a `cur
 ## Tools
 
 <!-- inicio:herramientas -->
-53 tools, all read-only and with a title. The assistant picks which one to use; you don't need to know their names.
+54 tools, all read-only and with a title. The assistant picks which one to use; you don't need to know their names.
 
 ### Indicators and territories
 
@@ -1022,6 +1022,12 @@ There are more ready-to-copy configurations (Windsurf, Gemini CLI, Codex, a `cur
 | `sobre_los_datos` | Method, licence, sources, corrections, source revisions and contact. |
 | `search` | General search, for research connectors (ChatGPT). |
 | `fetch` | The full document of a `search` result. |
+
+### Other
+
+| Tool | What it does |
+|---|---|
+| `cruzar_datos` | Detrás del dato · España frente a Europa |
 <!-- fin:herramientas -->
 
 It also comes with five *prompts*: `como_va_espana`, `radiografia_de_un_lugar`, `comparar_presidentes`, `explicar_un_dato` and `que_dice_la_prensa`.

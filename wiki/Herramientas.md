@@ -2,7 +2,7 @@
 
 > Esta página se rehace sola cada día preguntando al servidor (`scripts/actualizar_wiki.py`). Cada descripción es la misma que lee el asistente.
 
-El servidor tiene **53 herramientas**, todas de solo lectura: no modifican los datos publicados. El asistente elige cuál usar; no hace falta saber sus nombres. Si quieres ver qué combinación de herramientas encaja con cada tipo de pregunta, mira [Recetas](Recetas.md).
+El servidor tiene **54 herramientas**, todas de solo lectura: no modifican los datos publicados. El asistente elige cuál usar; no hace falta saber sus nombres. Si quieres ver qué combinación de herramientas encaja con cada tipo de pregunta, mira [Recetas](Recetas.md).
 
 ## Índice
 
@@ -15,6 +15,7 @@ El servidor tiene **53 herramientas**, todas de solo lectura: no modifican los d
 - **Leyes y Presupuestos:** [`buscar_leyes`](#buscar_leyes), [`consultar_ley`](#consultar_ley), [`iniciativas_legislativas`](#iniciativas_legislativas), [`presupuestos_del_estado`](#presupuestos_del_estado)
 - **Actualidad y dinero público:** [`titulares_de_prensa`](#titulares_de_prensa), [`medios_de_comunicacion`](#medios_de_comunicacion), [`contratos_y_subvenciones`](#contratos_y_subvenciones), [`datos_a_fondo`](#datos_a_fondo), [`calculadoras`](#calculadoras), [`calcular_tu_inflacion`](#calcular_tu_inflacion), [`parametros_oficiales`](#parametros_oficiales), [`historias`](#historias), [`estudios_consumo`](#estudios_consumo), [`fuentes_lgtbi`](#fuentes_lgtbi), [`donde_vivir`](#donde_vivir), [`desde_que_naciste`](#desde_que_naciste), [`juego_mas_o_menos`](#juego_mas_o_menos), [`juegos_del_dia`](#juegos_del_dia), [`actividades_de_clase`](#actividades_de_clase)
 - **Para entender y citar:** [`glosario`](#glosario), [`sobre_los_datos`](#sobre_los_datos), [`search`](#search), [`fetch`](#fetch)
+- **Otras:** [`cruzar_datos`](#cruzar_datos)
 
 ## Indicadores y territorios
 
@@ -723,11 +724,11 @@ Explica en llano los términos que aparecen en los datos: variación interanual,
 
 **Sobre los datos: método, licencia y erratas**
 
-De dónde salen los datos de ¿Cómo va España? y cómo usarlos: las reglas de la web, la licencia (CC BY 4.0), cómo citar, los organismos de origen, la fe de erratas, el registro de cambios de la web (`ver: "cambios"`: qué se ha añadido y cuándo), las revisiones que hacen las fuentes oficiales de datos ya publicados y cuándo terminó la última descarga completa de los datos (`control_de_calidad.recogida`). Úsalo cuando haga falta explicar la fiabilidad, el origen o la licencia de un dato, si los datos están al día, cuánto cuesta la web, cómo se paga y sus cuentas de cada mes (lo que entra y lo que cuesta, `financiacion.cuentas_por_mes`), o cómo escribir a la web (correo de contacto para prensa, propuestas y colaboradores, y qué perfiles se buscan). Para periodistas y verificadores, `ver: "prensa"`: los diez errores frecuentes al contar un dato y el kit de prensa (logos, cómo presentar la web). Trae también la lista de actividades para docentes (`material_docente`; el detalle, con `actividades_de_clase`) la versión en inglés de la web (`en_ingles`) y la de catalán, gallego y euskera (`otras_lenguas`).
+De dónde salen los datos de ¿Cómo va España? y cómo usarlos: las reglas de la web, la licencia (CC BY 4.0), cómo citar, los organismos de origen, la fe de erratas, el registro de cambios de la web (`ver: "cambios"`: qué se ha añadido y cuándo), las revisiones que hacen las fuentes oficiales de datos ya publicados y cuándo terminó la última descarga completa de los datos (`control_de_calidad.recogida`). Úsalo cuando haga falta explicar la fiabilidad, el origen o la licencia de un dato, si los datos están al día, cuánto cuesta la web, cómo se paga y sus cuentas de cada mes (lo que entra y lo que cuesta, `financiacion.cuentas_por_mes`), o cómo escribir a la web (correo de contacto para prensa, propuestas y colaboradores, y qué perfiles se buscan). Para guías de trabajo y plantillas Excel, `ver: "profesionales"`. Para periodistas y verificadores, `ver: "prensa"`: los diez errores frecuentes al contar un dato y el kit de prensa (logos, cómo presentar la web). Trae también la lista de actividades para docentes (`material_docente`; el detalle, con `actividades_de_clase`) la versión en inglés de la web (`en_ingles`) y la de catalán, gallego y euskera (`otras_lenguas`).
 
 | Parámetro | Tipo | Obligatorio | Qué es |
 |---|---|---|---|
-| `ver` | uno de: `general`, `fuentes`, `erratas`, `revisiones`, `cambios`, `prensa` | no | `general` (por defecto), `fuentes` (organismos), `erratas` (correcciones de la web), `revisiones` (cambios de las fuentes), `cambios` (lo que se ha ido añadiendo a la web, con su fecha) o `prensa` (para periodistas: los diez errores frecuentes al contar un dato, con un ejemplo con el último dato, logos, textos para presentar la web y cómo se financia). |
+| `ver` | uno de: `general`, `fuentes`, `erratas`, `revisiones`, `cambios`, `prensa`, `profesionales` | no | `general` (por defecto), `fuentes` (organismos), `erratas` (correcciones de la web), `revisiones` (cambios de las fuentes), `cambios` (lo que se ha ido añadiendo a la web, con su fecha), `profesionales` (guías y plantillas de Excel) o `prensa` (para periodistas: los diez errores frecuentes al contar un dato, con un ejemplo con el último dato, logos, textos para presentar la web y cómo se financia). |
 | `limite` | número entero, de 1 a 50 | no | Cuántos resultados como mucho (20 por defecto). |
 
 ### `search`
@@ -749,6 +750,22 @@ Devuelve el documento completo de un resultado de `search`: los datos, su fuente
 | Parámetro | Tipo | Obligatorio | Qué es |
 |---|---|---|---|
 | `id` | texto | sí | El `id` de un resultado de `search`, por ejemplo «indicador:tasa-paro» o «ley:BOE-A-2023-12203». También vale la dirección de una página de la web. |
+
+## Otras
+
+### `cruzar_datos`
+
+**Detrás del dato · España frente a Europa**
+
+Descubre cruces de Eurostat por tema o indicador. Con cruce devuelve las series de partida, variaciones, fórmula, avisos y países. Los valores siguen el orden de las fuentes y el resultado calculado va al final. Para vivienda el índice ya es el cociente. Conserva los periodos y las cautelas. No atribuyas causas.
+
+| Parámetro | Tipo | Obligatorio | Qué es |
+|---|---|---|---|
+| `consulta` | texto | no | Busca por tema, palabra o indicador. |
+| `cruce` | texto | no | Identificador de la lista, como infancia o precio-frente-a-ingresos. |
+| `pais` | texto | no | Código de país, por ejemplo PT. Incluye siempre España y UE-27. |
+| `desde` | número entero, de 1900 a 2200 | no | Inicio de una ventana disponible para el cruce. |
+| `limite` | número entero, de 1 a 50 | no | Cuántos resultados como mucho (10 por defecto). |
 
 ## Guiones (*prompts*)
 

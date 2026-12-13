@@ -921,7 +921,7 @@ Hay más configuraciones listas para copiar (Windsurf, Gemini CLI, Codex, prueba
 ## Herramientas
 
 <!-- inicio:herramientas -->
-53 herramientas, todas de solo lectura y con título. El asistente elige cuál usar; no hace falta saber sus nombres.
+54 herramientas, todas de solo lectura y con título. El asistente elige cuál usar; no hace falta saber sus nombres.
 
 ### Indicadores y territorios
 
@@ -1020,6 +1020,12 @@ Hay más configuraciones listas para copiar (Windsurf, Gemini CLI, Codex, prueba
 | `sobre_los_datos` | Método, licencia, fuentes, fe de erratas, revisiones de las fuentes y contacto. |
 | `search` | Búsqueda general, para los conectores de investigación (ChatGPT). |
 | `fetch` | El documento completo de un resultado de `search`. |
+
+### Otras
+
+| Herramienta | Qué hace |
+|---|---|
+| `cruzar_datos` | Descubre cruces de Eurostat por tema o indicador. |
 <!-- fin:herramientas -->
 
 Además trae cinco guiones (*prompts*): `como_va_espana`, `radiografia_de_un_lugar`, `comparar_presidentes`, `explicar_un_dato` y `que_dice_la_prensa`.
@@ -1093,7 +1099,7 @@ Full English version: **[README.en.md](README.en.md)**.
 - **What's inside:** <!-- inicio:n_en -->680+<!-- fin:n_en --> indicators (unemployment, GDP, inflation, housing, debt, pensions, wages, energy...) with full history, for every municipality, province and region, compared with the EU; each Prime Minister's term; Government, Congress votes, election results, polls, CIS surveys, laws (BOE), the state budget, public contracts and grants, and press headlines kept in separate tools.
 - **Sources:** INE, Eurostat, Bank of Spain, ECB, Social Security, SEPE, BOE, Congress, Ministry of the Interior, CIS, OECD, IMF and other public bodies. Updated daily.
 - **Every answer** carries `fuente` (official source), `enlace` (link to the page), `como_citar` (ready-made citation), the exact source series code and whether the figure is provisional.
-- **<!-- inicio:h_en -->53<!-- fin:h_en --> tools**, including `search` and `fetch` for ChatGPT research connectors, and charts rendered in-chat via MCP Apps.
+- **<!-- inicio:h_en -->54<!-- fin:h_en --> tools**, including `search` and `fetch` for ChatGPT research connectors, and charts rendered in-chat via MCP Apps.
 - **Source code:** the server's code is in [`codigo/`](codigo/LEEME.en.md) (MIT), mirrored automatically from the website's repository.
 - **Language:** responses are in Spanish; ask your assistant in any language and it will translate.
 
