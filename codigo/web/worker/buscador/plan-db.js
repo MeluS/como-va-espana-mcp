@@ -10,7 +10,7 @@ export async function tablasPlan(env) {
       id TEXT PRIMARY KEY, owner TEXT NOT NULL, solicitud_id TEXT NOT NULL, periodo TEXT NOT NULL,
       dia TEXT NOT NULL, mes TEXT NOT NULL, estado TEXT NOT NULL DEFAULT 'reservada',
       cuota INTEGER NOT NULL DEFAULT 1, llamadas INTEGER NOT NULL DEFAULT 1,
-      coste_microusd INTEGER NOT NULL, coste_estimado INTEGER NOT NULL, coste_confirmado INTEGER NOT NULL DEFAULT 0,
+      coste_microusd INTEGER NOT NULL, coste_estimado INTEGER NOT NULL, coste_saldo INTEGER, coste_confirmado INTEGER NOT NULL DEFAULT 0,
       input_tokens INTEGER NOT NULL DEFAULT 0, output_tokens INTEGER NOT NULL DEFAULT 0,
       cache_creation_input_tokens INTEGER NOT NULL DEFAULT 0, cache_read_input_tokens INTEGER NOT NULL DEFAULT 0,
       modelo TEXT NOT NULL, creado_el INTEGER NOT NULL, terminado_el INTEGER,
@@ -35,6 +35,13 @@ export async function tablasPlan(env) {
     `CREATE TABLE IF NOT EXISTS buscador_plan_locks (clave TEXT PRIMARY KEY, token TEXT NOT NULL, hasta INTEGER NOT NULL)`,
     `CREATE TABLE IF NOT EXISTS buscador_plan_acciones (clave TEXT PRIMARY KEY, n INTEGER NOT NULL)`,
   ].map(sql => env.DB.prepare(sql)));
+  // Un Worker anterior puede seguir escribiendo durante el despliegue. Sus filas
+  // conservan el coste histórico como saldo mediante COALESCE.
+  const tieneSaldo = async () => (await env.DB.prepare('PRAGMA table_info(buscador_plan_reservas)').all()).results.some(c => c.name === 'coste_saldo');
+  if (!await tieneSaldo()) {
+    try { await env.DB.prepare('ALTER TABLE buscador_plan_reservas ADD COLUMN coste_saldo INTEGER').run(); }
+    catch (e) { if (!await tieneSaldo()) throw e; }
+  }
   listas.add(env.DB);
 }
 export function validarOwner(identity) {
