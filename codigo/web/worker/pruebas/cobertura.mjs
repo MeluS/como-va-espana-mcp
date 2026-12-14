@@ -41,6 +41,8 @@ const DATOS = {
   'podcast/episodios.json': ['sobre_los_datos', {}, 'podcast.feed'], // episodios del podcast semanal (ingest/podcast)
   'adelantos/*.json': { fuera: 'la descarga nocturna completa con ellos la serie del indicador; llegan al MCP dentro de cada indicador' },
   'historico/*.json': { fuera: 'la descarga nocturna los une a la serie (paro desde 1976); llegan dentro de consultar_indicador' },
+  // El aviso de revisión caduca cuando cambia el dato. Se comprueba para cada serie en indicadores().
+  'estado/revision-fuentes.json': ['consultar_indicador', { indicador: 'graduacion-eso' }, 'ultimo_dato'],
   'estado/reintentos.json': { fuera: 'lista interna del revisor de datos (reintentos.py); lo que se está reintentando lo da sobre_los_datos en control_de_calidad.se_esta_reintentando' },
   'cambios.json': { fuera: 'registro interno de qué cambió cada noche (fechas de las páginas para los buscadores)' },
   'cuentas-locales/deuda-viva.json': { fuera: 'deuda de cada ayuntamiento en miles de euros, de la que sale la serie ayto-deuda-habitante; la deuda por habitante llega en consultar_territorio y consultar_indicador' },
@@ -473,6 +475,7 @@ async function indicadores() {
   const catalogo = await llamar('buscar_indicadores', {});
   if (!revision.catalogo || catalogo.o?.version_catalogo !== revision.catalogo ||
       catalogo.o?.total_indicadores !== lista.indicators.length) falla('La revisión, el MCP y la descarga de indicadores no coinciden.');
+  const revisadas = LOCAL ? JSON.parse(fs.readFileSync(path.join(RAIZ, 'data/estado/revision-fuentes.json'), 'utf8')).series : {};
   for (const ind of lista.indicators) {
     const r = await llamar('consultar_indicador', { indicador: ind.id, max_puntos: 1 });
     if (r.error) { falla(`Indicador ${ind.id}: el MCP da error: ${r.error}`); continue; }
@@ -482,6 +485,12 @@ async function indicadores() {
     const p = r.o?.ultimo_dato?.periodo_texto;
     if (!p) { falla(`Indicador ${ind.id}: el MCP no da el periodo del último dato.`); continue; }
     const u = r.o.ultimo_dato;
+    const nota = revisadas[ind.id];
+    if (nota) {
+      const vigente = ind.last.t === nota.t && ind.last.v === nota.v && r.o.estado_del_dato?.estado === 'Dato antiguo';
+      const visible = Boolean(r.o.estado_del_dato?.aviso?.includes(nota.aviso));
+      if (vigente !== visible) falla('Revisión de la fuente ausente o desfasada en el MCP para ' + ind.id);
+    }
     if (u.periodo !== ind.last.t || u.valor !== ind.last.v) falla(`Indicador ${ind.id}: valor o periodo distinto de la descarga pública (MCP ${u.periodo} = ${u.valor}; descarga ${ind.last.t} = ${ind.last.v}).`);
     if (r.o.indicador?.unidad !== ind.unit || r.o.fuente?.nombre !== ind.source || r.o.fuente?.url !== ind.source_url) falla(`Indicador ${ind.id}: unidad o procedencia distinta de la descarga pública.`);
     if (u.estado !== (ind.last.status ?? 'sin indicar')) falla(`Indicador ${ind.id}: estado distinto de la descarga pública.`);

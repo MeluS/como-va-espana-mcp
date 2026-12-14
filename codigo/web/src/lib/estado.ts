@@ -69,6 +69,7 @@ export function estados(ahora = new Date()): Map<string, EstadoDato> {
       if (!previa || p.periodo > previa.periodo) salidas.set(id, { periodo: p.periodo, fecha: p.fecha, fuente: p.fuente });
     }
   }
+  const revision = readData<{fecha: string; series: Record<string, { t: string; v: number; aviso: string }>}>('estado/revision-fuentes.json');
   const out = new Map<string, EstadoDato>();
   for (const i of loadCatalog()) {
     const s = loadSeries(i.id);
@@ -92,7 +93,11 @@ export function estados(ahora = new Date()): Map<string, EstadoDato> {
     } else if (salida && forma(salida.periodo) === forma(ultimo) && salida.periodo > ultimo) {
       out.set(i.id, { ...base, estado: 'pendiente', aviso: `La fuente (${salida.fuente}) ha publicado ya el dato de ${periodOf(i, salida.periodo)} y la web todavía enseña el de ${periodOf(i, ultimo)}.` });
     } else if (antiguo) {
-      out.set(i.id, { ...base, estado: 'antiguo', aviso: `El último dato es de ${periodOf(i, ultimo)}: es más antiguo de lo habitual para un dato de frecuencia ${i.frequency ?? 'anual'}. Puede que la fuente no haya publicado nada más reciente.` });
+      const nota = revision?.series[i.id];
+      const motivo = nota && nota.t === ultimo && nota.v === s.points.at(-1)?.v
+        ? `Revisión del ${revision!.fecha.split('-').reverse().join('/')}. ${nota.aviso}`
+        : 'Puede que la fuente no haya publicado nada más reciente.';
+      out.set(i.id, { ...base, estado: 'antiguo', aviso: `El último dato es de ${periodOf(i, ultimo)}. ${motivo}` });
     } else {
       out.set(i.id, { ...base, estado: 'al-dia', aviso: '' });
     }
