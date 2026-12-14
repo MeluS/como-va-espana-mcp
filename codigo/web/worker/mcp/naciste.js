@@ -39,23 +39,17 @@ async function juego(ctx, args) {
   const D = await cargar(ctx, '/juego/datos.json');
   if (!D?.duelos?.length) throw new Aviso('El juego «¿Más o menos?» no está disponible ahora mismo.');
   const hoy = hoyEnEspana();
-  let fecha = hoy;
-  if (args.fecha) {
-    fecha = String(args.fecha).slice(0, 10);
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(fecha) || Number.isNaN(Date.parse(fecha))) throw new Aviso('La fecha va como AAAA-MM-DD («2026-12-11»).');
-    if (fecha > hoy) throw new Aviso('El juego de un día futuro no se puede ver antes de tiempo.');
-    if (numeroDe(D, fecha) < 1) throw new Aviso(`El primer juego fue el ${D.inicio}.`);
-  }
+  const fecha = fechaJuego(args, D.inicio);
   const j = juegoDelDia(D, fecha);
   return sinVacios({
     juego: `¿Más o menos? n.º ${j.numero}`, fecha: j.fecha,
-    como_jugar: 'Haz las preguntas de una en una: enseña `contexto` y `pregunta`, espera la respuesta de la persona (una de las dos `opciones`) y solo entonces di si acierta con `solucion`, su periodo y su fuente. No enseñes `respuesta` ni `solucion` antes. Al final, di cuántas ha acertado de cinco y enlaza la página para compartir el resultado.',
+    como_jugar: 'Haz las preguntas de una en una: enseña `contexto` y `pregunta`, espera la respuesta de la persona (una de las dos `opciones`) y solo entonces di si acierta con `solucion`, su periodo y su fuente. No enseñes `respuesta` ni `solucion` antes. Cada acierto vale 20 puntos. Al final, di cuántas ha acertado de cinco y enlaza el juego.',
     aviso: fecha === hoy ? null : 'Es el juego de otro día: las cifras son las del último dato publicado hoy, y pueden ser más nuevas que las que vio quien jugó ese día.',
     preguntas: j.preguntas.map((p) => sinVacios({
       numero: p.numero, tema: p.tema, contexto: p.contexto, pregunta: p.pregunta, opciones: [p.opciones.mas, p.opciones.menos],
       respuesta: p.opciones[p.respuesta], solucion: p.solucion, periodo: p.periodo, fuente: p.fuente, nota: p.nota ?? null, enlace: p.enlace,
     })),
-    enlace: `${SITE}/juego/`,
+    enlace: `${SITE}/juego/${fecha === hoy ? '' : `?practica=${fecha}`}`,
     como_citar: `«¿Más o menos?», el juego diario de ${VIA} (${SITE}/juego/), con los últimos datos de cada organismo.`,
   });
 }
@@ -64,7 +58,7 @@ function fechaJuego(args, inicio) {
   const hoy = hoyEnEspana();
   if (!args.fecha) return hoy;
   const fecha = String(args.fecha).slice(0, 10);
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(fecha) || Number.isNaN(Date.parse(fecha))) throw new Aviso('La fecha va como AAAA-MM-DD («2026-12-11»).');
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(fecha) || Number.isNaN(Date.parse(fecha)) || !new Date(fecha).toISOString().startsWith(fecha)) throw new Aviso('La fecha va como AAAA-MM-DD («2026-12-11»).');
   if (fecha > hoy) throw new Aviso('El juego de un día futuro no se puede ver antes de tiempo.');
   if (numeroDe({ inicio }, fecha) < 1) throw new Aviso(`El primer juego fue el ${inicio}.`);
   return fecha;
@@ -81,13 +75,13 @@ async function juegos(ctx, args) {
   const quiere = (id) => cual === 'todos' || cual === id;
   if (quiere('ordena')) {
     const G = ordenaDelDia(J, fecha);
-    if (G) out.ordena = sinVacios({ juego: 'Ordena', como_jugar: 'Enseña los cinco lugares en este orden y pide que los ordene de más a menos. Después di cuántos ha dejado en su sitio y da la solución con las cifras.', tema: G.tema, pregunta: G.pregunta, lugares: G.lugares.map((l) => l.n), solucion: G.solucion.map((l) => `${l.n}: ${l.texto}`), periodo: G.periodo, fuente: fuenteCorta(G.fuente), nota: G.nota ?? null, enlace: G.enlace });
+    if (G) out.ordena = sinVacios({ juego: 'Ordena', como_jugar: 'Enseña los cinco lugares en este orden y pide que los ordene de más a menos. Cada posición acertada vale 20 puntos. Después da la solución con las cifras.', tema: G.tema, pregunta: G.pregunta, lugares: G.lugares.map((l) => l.n), solucion: G.solucion.map((l) => `${l.n}: ${l.texto}`), periodo: G.periodo, fuente: fuenteCorta(G.fuente), nota: G.nota ?? null, enlace: G.enlace });
   }
   if (quiere('provincia')) {
     const G = provinciaDelDia(J, X, fecha);
     if (G) out.provincia = {
       juego: 'La provincia misteriosa',
-      como_jugar: `Da la primera pista y pide una provincia. Si falla, di a cuántos kilómetros está y hacia dónde (de \`distancias\`) y da la pista siguiente; la última es \`pista_final\`. Hay ${G.intentos} intentos. No digas la solución antes.`,
+      como_jugar: `Da la primera pista y pide una provincia. Si falla, di a cuántos kilómetros está y hacia dónde (de \`distancias\`) y da la pista siguiente; la última es \`pista_final\`. Hay ${G.intentos} intentos. Empieza con 100 puntos y resta 15 por fallo. Si agota los intentos sin acertar, son 0 puntos. No digas la solución antes.`,
       pistas: G.pistas.map((p) => `${p.tema}: ${p.texto} (${p.periodo}). ${p.puesto}.`), pista_final: G.pista_final, intentos: G.intentos,
       solucion: G.provincia.n, enlace: G.enlace,
       distancias: G.provincias.filter((p) => p.c !== G.provincia.c).map((p) => { const r = provinciaIntento(G, X, p.c); return { provincia: p.n, km: r.km, hacia: r.hacia }; }),
@@ -95,18 +89,18 @@ async function juegos(ctx, args) {
   }
   if (quiere('grafica')) {
     const G = graficaDelDia(X, fecha);
-    if (G) out.grafica = { juego: 'La gráfica sin título', como_jugar: 'Describe la forma de la línea (o dibújala con los puntos) sin decir qué dato es y da las cuatro opciones. Con cada fallo, da la pista siguiente. No digas la solución antes.', puntos: G.puntos.map((p) => [p.t.slice(0, 4), p.v]), opciones: G.opciones.map((o) => o.nombre), pistas: G.pistas, solucion: G.solucion, enlace: G.serie.enlace };
+    if (G) out.grafica = { juego: 'La gráfica sin título', como_jugar: 'Describe o dibuja la línea con los años y da las cuatro opciones. Tras el primer fallo, da la unidad y la escala. Tras el segundo, el máximo. Se ganan 100, 65 o 30 puntos según el intento. Con tres fallos da la solución y 0 puntos.', puntos: G.puntos.map((p) => [p.t.slice(0, 4), p.v]), opciones: G.opciones.map((o) => o.nombre), pistas: G.pistas, solucion: G.solucion, enlace: G.serie.enlace };
   }
   if (quiere('afina')) {
     const G = afinaDelDia(J, fecha, X);
-    if (G) out.afina = sinVacios({ juego: 'Afina', como_jugar: 'Haz la pregunta y pide una cifra entre el mínimo y el máximo. Después da el dato y los puntos: 100 menos 400 por cada parte del recorrido que se desvíe (cero si se aleja una cuarta parte).', pregunta: G.pregunta, pista: G.pista, minimo: G.min, maximo: G.max, solucion: G.texto, periodo: G.periodo, fuente: fuenteCorta(G.fuente), nota: G.nota ?? null, enlace: G.enlace });
+    if (G) out.afina = sinVacios({ juego: 'Afina', como_jugar: 'Haz la pregunta y pide una cifra entre el mínimo y el máximo. Después da el dato y los puntos: 100 menos 400 por cada parte del recorrido que se desvíe (cero si se aleja una cuarta parte).', pregunta: G.pregunta, unidad: G.unidad, paso: G.paso, pista: G.pista, minimo: G.min, maximo: G.max, solucion: G.texto, periodo: G.periodo, fuente: fuenteCorta(G.fuente), nota: G.nota ?? null, enlace: G.enlace });
   }
   if (quiere('ano')) {
     const G = anoDelDia(X, fecha);
     if (G) out.ano = { juego: '¿En qué año?', como_jugar: `Da los tres datos y pide un año entre ${G.desde} y ${G.hasta}. Si acierta, 100 puntos; 15 menos por cada año de diferencia.`, datos: G.datos.map((d) => `${d.tema}: ${d.texto}`), solucion: G.ano, detalle: G.datos.map((d) => `${d.tema}: ${d.texto} (${d.periodo}, ${fuenteCorta(d.fuente)})`) };
   }
   if (cual === 'todos' || cual === 'mas_o_menos') out.mas_o_menos = 'Las cinco preguntas de «¿Más o menos?» se piden con la herramienta `juego_mas_o_menos`.';
-  out.enlace = `${SITE}/juegos/`;
+  out.enlace = `${SITE}/juegos/${fecha === hoyEnEspana() ? '' : `?practica=${fecha}`}`;
   out.aviso = fecha === hoyEnEspana() ? null : 'Es el juego de otro día: las cifras son las del último dato publicado hoy.';
   out.como_citar = `«Juegos de hoy», ${VIA} (${SITE}/juegos/), con los últimos datos de cada organismo.`;
   return sinVacios(out);
@@ -126,16 +120,16 @@ export const NACISTE = [{
   titulo: '¿Más o menos? El juego diario con datos reales',
   descripcion: 'El juego diario de la web: cinco preguntas al día, las mismas para todos, con el último dato publicado de cada tema. Unas comparan dos provincias («¿tiene Huelva más o menos paro que A Coruña?»), otras una cifra de España con una redonda («¿más o menos de 1.400 € de salario mínimo?») y otras si un dato ha subido o bajado en un año (más de cien temas). Trae la pregunta, la respuesta, la solución con su periodo y la fuente. Úsalo cuando la persona quiera jugar o un reto con datos: pregunta de una en una y no enseñes la respuesta antes de que conteste.',
   entrada: z.object({
-    fecha: z.string().max(10).optional().describe('El día del juego, AAAA-MM-DD (por defecto, hoy en España). No vale un día futuro.'),
+    fecha: z.string().max(10).optional().describe('Día del juego, AAAA-MM-DD. Por defecto, hoy en España. Elige un día anterior para practicar. No vale un día futuro.'),
   }),
   hacer: juego,
 }, {
   nombre: 'juegos_del_dia',
   titulo: 'Juegos de hoy: Ordena, La provincia misteriosa, La gráfica sin título, Afina y ¿En qué año?',
-  descripcion: 'Los juegos diarios de la web (/juegos/), los mismos para todos y con el último dato publicado: «Ordena» (cinco provincias de más a menos en un dato), «La provincia misteriosa» (adivinarla con pistas de datos, con la distancia y el rumbo de cada intento), «La gráfica sin título» (qué dato de España dibuja una serie de unos treinta años, entre cuatro), «Afina» (acertar una cifra) y «¿En qué año?» (tres datos de un mismo año). Trae cada juego con su solución, periodo y fuente. Úsalo cuando la persona quiera jugar: juega por turnos y no enseñes la solución antes de que conteste. Para las preguntas de «¿Más o menos?», `juego_mas_o_menos`.',
+  descripcion: 'Los juegos diarios de la web (/juegos/), los mismos para todos y con el último dato publicado: «Ordena» (cinco provincias o comunidades de más a menos en un dato), «La provincia misteriosa» (adivinarla con pistas de datos, con la distancia y el rumbo de cada intento), «La gráfica sin título» (qué dato de España dibuja una serie de al menos quince años, entre cuatro), «Afina» (acertar una cifra) y «¿En qué año?» (tres datos de un mismo año). Trae cada juego con su solución, periodo y fuente. Úsalo cuando la persona quiera jugar: juega por turnos y no enseñes la solución antes de que conteste. Para las preguntas de «¿Más o menos?», `juego_mas_o_menos`.',
   entrada: z.object({
     juego: z.enum(['todos', 'ordena', 'provincia', 'grafica', 'afina', 'ano']).optional().describe('Un juego («ordena», «provincia», «grafica», «afina», «ano») o «todos» (por defecto).'),
-    fecha: z.string().max(10).optional().describe('El día del juego, AAAA-MM-DD (por defecto, hoy en España). No vale un día futuro.'),
+    fecha: z.string().max(10).optional().describe('Día del juego, AAAA-MM-DD. Por defecto, hoy en España. Elige un día anterior para practicar. No vale un día futuro.'),
   }),
   hacer: juegos,
 }];

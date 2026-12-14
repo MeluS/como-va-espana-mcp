@@ -1,8 +1,13 @@
 // «¿Más o menos?», el juego diario: elige las cinco preguntas de un día, las mismas para todos, sin acceso a ficheros,
 // para que la página (en el navegador) y el servidor MCP (`juego_mas_o_menos`) den las mismas. Las cifras salen de
 // /juego/datos.json (lib/juego.ts), que se rehace con cada dato nuevo: siempre el último dato publicado, con su periodo.
-import { periodOf } from './format';
-import { cifra } from './naciste-calculo';
+import { periodOf, fmtNumber } from './format';
+// Los juegos comparan el dato con la precisión de cada serie. Redondear
+// a millones o quitar los decimales de «personas por hogar» oculta diferencias.
+export function cifraJuego(v: number, unidad: string, dec: number) {
+  const u = unidad === '€/mes' ? '€ al mes' : unidad;
+  return [fmtNumber(v, dec), u].filter(Boolean).join(' ');
+}
 
 export type JuegoLugar = { c: string; n: string; v: number };
 export type JuegoDuelo = {
@@ -93,9 +98,9 @@ function duelo(d: JuegoDuelo, r: () => number, numero: number): JuegoPregunta | 
     if (a === b) continue;
     const dif = Math.abs(a.v - b.v) / Math.max(Math.abs(a.v), Math.abs(b.v));
     if (dif < 0.06 && Math.abs(a.v - b.v) < rango * 0.2) continue;
-    if (cifra(a.v, d.unidad, d.decimales) === cifra(b.v, d.unidad, d.decimales)) continue;
+    if (cifraJuego(a.v, d.unidad, d.decimales) === cifraJuego(b.v, d.unidad, d.decimales)) continue;
     const per = periodOf({ moment: d.moment }, d.t);
-    const ta = cifra(a.v, d.unidad, d.decimales), tb = cifra(b.v, d.unidad, d.decimales);
+    const ta = cifraJuego(a.v, d.unidad, d.decimales), tb = cifraJuego(b.v, d.unidad, d.decimales);
     const respuesta = b.v > a.v ? 'mas' : 'menos';
     return {
       numero, tipo: 'duelo', tema: d.nombre,
@@ -110,12 +115,14 @@ function duelo(d: JuegoDuelo, r: () => number, numero: number): JuegoPregunta | 
   return null;
 }
 
-function umbral(u: JuegoUmbral, r: () => number, numero: number): JuegoPregunta {
+function umbral(u: JuegoUmbral, r: () => number, numero: number): JuegoPregunta | null {
   const per = periodOf({ moment: u.moment }, u.ultimo.t);
-  const c = redondo(u.ultimo.v, r);
-  const tc = cifra(c, u.unidad, u.decimales).replace(/,0+(?=\D|$)/, ''), tv = cifra(u.ultimo.v, u.unidad, u.decimales);
+  const c = Number(redondo(u.ultimo.v, r).toFixed(u.decimales));
+  if (u.unidad.startsWith('%') && !u.unidad.includes('PIB') && c > 100) return null;
+  const tc = cifraJuego(c, u.unidad, u.decimales).replace(/,0+(?=\D|$)/, ''), tv = cifraJuego(u.ultimo.v, u.unidad, u.decimales);
+  if (cifraJuego(c, u.unidad, u.decimales) === tv) return null;
   const respuesta = u.ultimo.v > c ? 'mas' : 'menos';
-  const contexto = u.antes ? fin(`${u.nombre} ${enPer(periodOf({ moment: u.moment }, u.antes.t))}: ${cifra(u.antes.v, u.unidad, u.decimales)}${u.sufijo ?? ''}`) : `${u.nombre} en España.`;
+  const contexto = u.antes ? fin(`${u.nombre} ${enPer(periodOf({ moment: u.moment }, u.antes.t))}: ${cifraJuego(u.antes.v, u.unidad, u.decimales)}${u.sufijo ?? ''}`) : fin(u.nombre.includes('España') ? u.nombre : `${u.nombre} en España`);
   return {
     numero, tipo: 'umbral', tema: u.nombre,
     contexto, pregunta: `¿Y en el último dato (${per}): más o menos de ${tc}?`,
@@ -132,11 +139,11 @@ const HACE: Record<number, string> = { 1: 'un año antes', 5: 'cinco años antes
 /** «¿Ha subido o bajado en uno, cinco o diez años?»: solo si el cambio es claro, para no preguntar por un redondeo. */
 function tendencia(u: JuegoUmbral, r: () => number, numero: number): JuegoPregunta | null {
   const hs = (u.hace ?? []).filter((h) => h.v > 0 && Math.abs(u.ultimo.v - h.v) / h.v >= (h.anos === 1 ? 0.01 : 0.03)
-    && cifra(u.ultimo.v, u.unidad, u.decimales) !== cifra(h.v, u.unidad, u.decimales));
+    && cifraJuego(u.ultimo.v, u.unidad, u.decimales) !== cifraJuego(h.v, u.unidad, u.decimales));
   if (!hs.length) return null;
   const h = hs[Math.floor(r() * hs.length)];
   const per = periodOf({ moment: u.moment }, u.ultimo.t), perH = periodOf({ moment: u.moment }, h.t);
-  const tv = cifra(u.ultimo.v, u.unidad, u.decimales), th = cifra(h.v, u.unidad, u.decimales);
+  const tv = cifraJuego(u.ultimo.v, u.unidad, u.decimales), th = cifraJuego(h.v, u.unidad, u.decimales);
   const respuesta = u.ultimo.v > h.v ? 'mas' : 'menos';
   return {
     numero, tipo: 'tendencia', tema: u.nombre,

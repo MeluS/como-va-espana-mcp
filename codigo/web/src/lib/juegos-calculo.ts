@@ -3,8 +3,7 @@
 // (`juegos_del_dia`) den lo mismo. Las cifras salen de /juego/datos.json (lib/juego.ts: el último dato de cada provincia
 // y de España) y de /juegos/datos.json (lib/juegos.ts: series largas de España y el centro de cada provincia).
 import { periodOf } from './format';
-import { cifra } from './naciste-calculo';
-import { azar, numeroDe, type JuegoDatos, type JuegoDuelo, type JuegoUmbral } from './juego-calculo';
+import { cifraJuego as cifra, azar, numeroDe, type JuegoDatos, type JuegoDuelo, type JuegoUmbral } from './juego-calculo';
 import { CCAA, CCAA_PROV } from './ccaa-prov';
 
 export type GraficaSerie = {
@@ -17,12 +16,12 @@ export type GraficaSerie = {
 export type JuegosDatos = { inicio: string; generado: string; graficas: GraficaSerie[]; centros: Record<string, [number, number]>; fichas: Record<string, string> };
 
 export const JUEGOS = [
-  { id: 'mas-o-menos', nombre: '¿Más o menos?', que: 'Dos lugares o una cifra: elige más o menos.', min: '1 min', enlace: '/juego/' },
-  { id: 'ordena', nombre: 'Ordena', que: 'Pon cinco provincias de más a menos.', min: '1 min', enlace: '/juegos/ordena/' },
-  { id: 'provincia', nombre: 'La provincia misteriosa', que: 'Adivínala con pistas de datos.', min: '2 min', enlace: '/juegos/provincia/' },
-  { id: 'grafica', nombre: 'La gráfica sin título', que: '¿Qué dato dibuja esta línea?', min: '1 min', enlace: '/juegos/grafica/' },
-  { id: 'afina', nombre: 'Afina', que: 'Acierta la cifra con un deslizador.', min: '30 s', enlace: '/juegos/afina/' },
-  { id: 'ano', nombre: '¿En qué año?', que: 'Tres datos de un mismo año. ¿Cuál es?', min: '30 s', enlace: '/juegos/ano/' },
+  { id: 'mas-o-menos', nombre: '¿Más o menos?', que: 'Compara cifras en cinco preguntas.', min: '1 min', enlace: '/juego/' },
+  { id: 'ordena', nombre: 'Ordena', que: 'Ordena cinco lugares de más a menos.', min: '1 min', enlace: '/juegos/ordena/' },
+  { id: 'provincia', nombre: 'La provincia misteriosa', que: 'Encuéntrala en seis intentos.', min: '2 min', enlace: '/juegos/provincia/' },
+  { id: 'grafica', nombre: 'La gráfica sin título', que: 'Reconoce el dato por su evolución.', min: '1 min', enlace: '/juegos/grafica/' },
+  { id: 'afina', nombre: 'Afina', que: 'Estima el valor de un dato.', min: '30 s', enlace: '/juegos/afina/' },
+  { id: 'ano', nombre: '¿En qué año?', que: 'Descubre el año con tres cifras.', min: '30 s', enlace: '/juegos/ano/' },
 ] as const;
 export type JuegoId = (typeof JUEGOS)[number]['id'];
 
@@ -44,7 +43,7 @@ const ano = (t: string) => t.slice(0, 4);
 
 export type OrdenaLugar = { c: string; n: string; v: number; texto: string };
 export type OrdenaJuego = {
-  numero: number; fecha: string; tema: string; pregunta: string; periodo: string; t: string; moment?: string;
+  numero: number; fecha: string; tema: string; unidad: string; nivel: JuegoDuelo['nivel']; pregunta: string; periodo: string; t: string; moment?: string;
   fuente: string; enlace: string; nota?: string; sufijo?: string;
   /** En el orden en que se enseñan (revuelto). */
   lugares: OrdenaLugar[];
@@ -78,7 +77,7 @@ export function ordenaDelDia(J: JuegoDatos, fecha: string): OrdenaJuego | null {
     let ver = baraja(sol, r);
     if (ver.every((x, i) => x === sol[i]) || ver.every((x, i) => x === sol[sol.length - 1 - i])) ver = [ver[1], ver[0], ...ver.slice(2)];
     return {
-      numero, fecha, tema: d.nombre, pregunta: `${d.nombre}: ordena de más a menos.`, periodo: periodOf({ moment: d.moment }, d.t), t: d.t,
+      numero, fecha, tema: d.nombre, unidad: d.unidad, nivel: d.nivel, pregunta: `${d.nombre} (${d.unidad}). Ordena de más a menos.`, periodo: periodOf({ moment: d.moment }, d.t), t: d.t,
       ...(d.moment ? { moment: d.moment } : {}), fuente: d.fuente, enlace: d.enlace, ...(d.nota ? { nota: d.nota } : {}), ...(d.sufijo ? { sufijo: d.sufijo } : {}),
       lugares: ver, solucion: sol,
     };
@@ -98,7 +97,7 @@ export const INTENTOS_PROVINCIA = 6;
 export type ProvinciaPista = { tema: string; texto: string; periodo: string; t: string; moment?: string; puesto: string; fuente: string; enlace: string };
 export type ProvinciaJuego = {
   numero: number; fecha: string; provincia: { c: string; n: string }; comunidad: string; enlace: string;
-  /** Cinco pistas de datos, de la que menos dice a la que más, y la última: la comunidad. */
+  /** Cinco pistas de datos y la comunidad como pista final. */
   pistas: ProvinciaPista[]; pista_final: string; intentos: number;
   provincias: { c: string; n: string }[];
 };
@@ -120,23 +119,27 @@ export function provinciaDelDia(J: JuegoDatos, X: JuegosDatos, fecha: string): P
       const xs = [...d.lugares].sort((a, b) => b.v - a.v);
       const i = xs.findIndex((x) => x.c === p.c);
       if (i < 0) return [];
-      const arriba = i + 1, abajo = xs.length - i;
+      const arriba = 1 + xs.filter((x) => x.v > xs[i].v).length;
+      const abajo = 1 + xs.filter((x) => x.v < xs[i].v).length;
       // Lo extremo que es: 0 = en mitad de la tabla, 1 = la primera o la última.
       const extremo = Math.abs(i / (xs.length - 1) - 0.5) * 2;
       const puesto = arriba <= abajo ? (arriba === 1 ? `la más alta de ${xs.length}` : `la ${ordinal(arriba)} más alta de ${xs.length}`) : (abajo === 1 ? `la más baja de ${xs.length}` : `la ${ordinal(abajo)} más baja de ${xs.length}`);
       return [{ d, v: xs[i].v, puesto, extremo: d.id === 'poblacion' ? 2 : extremo }];
     });
     if (posibles.length < 5) continue;
-    // Las pistas que más dicen (donde la provincia destaca), en orden de menos a más claras.
-    const cinco = baraja([...posibles].sort((a, b) => b.extremo - a.extremo).slice(0, 8), r).slice(0, 5).sort((a, b) => a.extremo - b.extremo);
+    // La población da una referencia inicial. Después, datos donde la provincia destaca.
+    const poblacion = posibles.find((x) => x.d.id === 'poblacion');
+    const destacadas = posibles.filter((x) => x !== poblacion).sort((a, b) => b.extremo - a.extremo).slice(0, 8);
+    const cinco = baraja(destacadas, r).slice(0, poblacion ? 4 : 5);
+    if (poblacion) cinco.unshift(poblacion);
     const una = CCAA_PROV[cc.k].length === 1;
     return {
       numero, fecha, provincia: { c: p.c, n: p.n }, comunidad: cc.n, enlace: `https://comovaespana.es${X.fichas[p.c] ?? '/territorios/'}`,
       pistas: cinco.map(({ d, v, puesto }) => ({
         tema: d.nombre, texto: `${texto(v, d)}${d.sufijo ?? ''}`, periodo: periodOf({ moment: d.moment }, d.t), t: d.t, ...(d.moment ? { moment: d.moment } : {}),
-        puesto: `${puesto === '' ? '' : `Es ${puesto}`}`, fuente: d.fuente, enlace: d.enlace,
+        puesto: `Es ${puesto}`, fuente: d.fuente, enlace: d.enlace,
       })),
-      pista_final: una ? `Es una comunidad autónoma de una sola provincia: ${cc.n}.` : `Está en ${cc.n}.`,
+      pista_final: ['51', '52'].includes(p.c) ? 'Es una ciudad autónoma del norte de África.' : una ? `Es una comunidad autónoma de una sola provincia: ${cc.n}.` : `Está en ${cc.n}.`,
       intentos: INTENTOS_PROVINCIA,
       provincias: [...nombres].map(([c, n]) => ({ c, n })).sort((a, b) => a.n.localeCompare(b.n, 'es')),
     };
@@ -191,16 +194,22 @@ export function parecidos(a: string, b: string): boolean {
 export function graficaDelDia(X: JuegosDatos, fecha: string): GraficaJuego | null {
   const numero = numeroDe(X, fecha);
   const r = azar(`grafica:${fecha}`);
-  const [s] = rueda(X.graficas, 'grafica', numero);
+  const [s] = rueda(X.graficas.filter((g) => g.puntos.some((p) => p.v !== g.puntos[0].v)), 'grafica', numero);
   if (!s) return null;
   // Tres más de otros temas, para que no se pueda acertar solo por el grupo.
-  const otras = baraja(X.graficas.filter((g) => g.id !== s.id), r);
+  const otras = baraja(X.graficas.filter((g) => g.id !== s.id && g.nombre !== s.nombre), r);
+  // Combina una alternativa de magnitud comparable y datos familiares.
+  // Evita que una única opción de las cuatro encaje con la unidad.
+  const unidadBase = (g: GraficaSerie) => g.unidad.split(/[ /]/)[0];
+  const candidatas = [...otras.filter((g) => unidadBase(g) === unidadBase(s)).slice(0, 1),
+    ...otras.filter((g) => g.conocida), ...otras];
   const elegidas: GraficaSerie[] = [];
   // Y que no se parezcan en el nombre a la buena ni entre sí («Precio del gas» frente a «Precios de la energía»).
   const libre = (g: GraficaSerie) => !parecidos(g.nombre, s.nombre) && !elegidas.some((e) => parecidos(g.nombre, e.nombre));
-  for (const g of otras) { if (elegidas.length === 3) break; if (g.grupo !== s.grupo && !elegidas.some((e) => e.grupo === g.grupo) && libre(g)) elegidas.push(g); }
+  for (const g of candidatas) { if (elegidas.length === 3) break; if (g.grupo !== s.grupo && !elegidas.some((e) => e.grupo === g.grupo) && libre(g)) elegidas.push(g); }
   for (const g of otras) { if (elegidas.length === 3) break; if (!elegidas.includes(g) && libre(g)) elegidas.push(g); }
   for (const g of otras) { if (elegidas.length === 3) break; if (!elegidas.includes(g)) elegidas.push(g); }
+  if (elegidas.length < 3) return null;
   const max = s.puntos.reduce((a, b) => (b.v > a.v ? b : a));
   const u = s.puntos.at(-1)!;
   const per = periodOf({ moment: s.moment }, u.t);
@@ -209,7 +218,7 @@ export function graficaDelDia(X: JuegosDatos, fecha: string): GraficaJuego | nul
     numero, fecha, serie: { id: s.id, nombre: s.nombre, unidad: s.unidad, decimales: s.decimales, ...(s.moment ? { moment: s.moment } : {}), fuente: s.fuente, enlace: s.enlace },
     puntos: s.puntos, opciones: baraja([s, ...elegidas], r).map((g) => ({ id: g.id, nombre: g.nombre })),
     pistas: [
-      `Va de ${ano(s.puntos[0].t)} a ${ano(u.t)}, un punto por año.`,
+      `Va de ${ano(s.puntos[0].t)} a ${ano(u.t)}, ${s.puntos.length} observaciones anuales.`,
       fin(`Se mide ${unidad}`),
       fin(`Su valor más alto fue en ${ano(max.t)}: ${cifra(max.v, s.unidad, s.decimales)}`),
       `Es un dato de ${s.grupo}.`,
@@ -246,14 +255,14 @@ export function afinaDelDia(J: JuegoDatos, fecha: string, X?: JuegosDatos): Afin
       const g = o.g; const pts = g.puntos.slice(0, -1);
       const p = pts[Math.floor(r() * pts.length)];
       if (!p) continue;
-      tema = g.nombre; v = p.v; t = p.t; moment = g.moment; unidad = g.unidad; dec = g.decimales; sufijo = ''; fuente = g.fuente; enlace = g.enlace; nota = undefined; donde = 'en España';
+      tema = g.nombre; v = p.v; t = p.t; moment = g.moment; unidad = g.unidad; dec = g.decimales; sufijo = ''; fuente = g.fuente; enlace = g.enlace; nota = undefined; donde = 'España';
       const u = g.puntos.at(-1)!;
-      pista = fin(`Hoy (${periodOf({ moment: g.moment }, u.t)}) es ${cifra(u.v, g.unidad, g.decimales)}`);
+      pista = fin(`Último dato (${periodOf({ moment: g.moment }, u.t)}) · ${cifra(u.v, g.unidad, g.decimales)}`);
       const vs = g.puntos.map((x) => x.v);
       ancho = Math.max((Math.max(...vs) - Math.min(...vs)) * 1.3, Math.abs(v) * 0.1);
-      pregunta = `${tema} en España en ${periodOf({ moment: g.moment }, p.t).replace(/^diciembre de |^cuarto trimestre de /, '')}: ¿cuánto era?`;
+      pregunta = `${tema} · España · ${periodOf({ moment: g.moment }, p.t)}`;
     } else if (o.u) {
-      const u = o.u; tema = u.nombre; v = u.ultimo.v; t = u.ultimo.t; moment = u.moment; unidad = u.unidad; dec = u.decimales; sufijo = u.sufijo ?? ''; fuente = u.fuente; enlace = u.enlace; nota = u.nota; donde = 'en España';
+      const u = o.u; tema = u.nombre; v = u.ultimo.v; t = u.ultimo.t; moment = u.moment; unidad = u.unidad; dec = u.decimales; sufijo = u.sufijo ?? ''; fuente = u.fuente; enlace = u.enlace; nota = u.nota; donde = 'España';
       pista = u.antes ? fin(`En ${periodOf({ moment: u.moment }, u.antes.t)} era ${cifra(u.antes.v, u.unidad, u.decimales)}${sufijo}`) : null;
       ancho = Math.min(Math.abs(v) * 1.5, Math.max(Math.abs(v) * 0.2, u.antes ? Math.abs(v - u.antes.v) * 3 : Math.abs(v)));
     } else {
@@ -261,23 +270,31 @@ export function afinaDelDia(J: JuegoDatos, fecha: string, X?: JuegosDatos): Afin
       if (xs.length < 10) continue;
       const l = xs[Math.floor(r() * xs.length)];
       const med = xs[Math.floor(xs.length / 2)];
-      tema = d.nombre; v = l.v; t = d.t; moment = d.moment; unidad = d.unidad; dec = d.decimales; sufijo = d.sufijo ?? ''; fuente = d.fuente; enlace = d.enlace; nota = d.nota; donde = `en ${l.n}`;
+      tema = d.nombre; v = l.v; t = d.t; moment = d.moment; unidad = d.unidad; dec = d.decimales; sufijo = d.sufijo ?? ''; fuente = d.fuente; enlace = d.enlace; nota = d.nota; donde = l.n;
       const otro = med.c === l.c ? xs[0] : med;
       pista = fin(`En ${otro.n}, ${cifra(otro.v, d.unidad, d.decimales)}${sufijo}`);
       ancho = Math.max((xs[0].v - xs[xs.length - 1].v) * 1.6, Math.abs(v) * 0.05);
     }
     if (!(v > 0) || !(ancho > 0)) continue;
-    // El dato cae en cualquier punto entre un 25 % y un 75 % del recorrido.
-    const paso = redondoPaso(ancho / 120);
-    const dp = Math.max(0, -Math.floor(Math.log10(paso)) + 1);
-    const red = (x: number) => Math.round(x * 10 ** dp) / 10 ** dp;
-    const min = red(Math.max(0, Math.floor((v - ancho * (0.25 + r() * 0.5)) / paso) * paso));
-    const max = red(Math.ceil((min + ancho) / paso) * paso);
+    // La escala tiene extremos redondos, pero cada cifra publicada se puede
+    // introducir exactamente, incluso si hay más valores que píxeles.
+    const paso = 10 ** -dec;
+    const red = (x: number) => Number(x.toFixed(dec));
+    v = red(v);
+    if (v <= 0) continue;
+    const tramo = Math.max(paso, redondoPaso(ancho / 12));
+    const amplitud = Math.max(10, Math.ceil(ancho / tramo)) * tramo;
+    const techo = unidad.startsWith('%') && !unidad.includes('PIB') && v <= 100 ? 100 : Infinity;
+    const base = Math.floor((v - amplitud * (0.25 + r() * 0.5)) / tramo) * tramo;
+    const min = red(Math.max(0, Math.min(base, techo - amplitud)));
+    const max = red(Math.min(techo, min + amplitud));
     if (!(max > v && min < v)) continue;
+    const centro = red((min + max) / 2);
+    const inicio = centro === v ? red(min + (max - min) / 3) : centro;
     const per = periodOf({ moment }, t);
     return {
-      numero, fecha, tema, pregunta: pregunta || `${tema} ${donde}: ¿cuánto es en el último dato (${per})?`, pista,
-      min, max, paso, inicio: red(Math.round((min + max) / 2 / paso) * paso), unidad, decimales: dec,
+      numero, fecha, tema, pregunta: pregunta || [tema, donde === 'España' && tema.includes('España') ? '' : donde, per].filter(Boolean).join(' · '), pista,
+      min, max, paso, inicio, unidad, decimales: dec,
       valor: v, texto: `${cifra(v, unidad, dec)}${sufijo}`, periodo: per, t, ...(moment ? { moment } : {}), fuente, enlace, ...(nota ? { nota } : {}),
     };
   }
@@ -298,13 +315,17 @@ export function anoDelDia(X: JuegosDatos, fecha: string): AnoJuego | null {
   const numero = numeroDe(X, fecha);
   const r = azar(`ano:${fecha}`);
   const todos = X.graficas.filter((g) => g.conocida).flatMap((g) => g.puntos.map((p) => Number(ano(p.t))));
+  if (!todos.length) return null;
   const hasta = Math.max(...todos) - 1, desde = Math.max(1995, Math.min(...todos));
   const anos = Array.from({ length: hasta - desde + 1 }, (_, k) => ({ id: String(desde + k) }));
   for (const a of rueda(anos, 'ano', numero, 7)) {
     const y = Number(a.id);
     // Solo años cerrados: el dato de ese año tiene que ser el de su último periodo.
     const con = baraja(X.graficas.filter((g) => g.conocida).filter((g) => { const p = g.puntos.find((q) => ano(q.t) === a.id); return p && g.puntos.some((q) => Number(ano(q.t)) > y); }), r);
-    const tres: GraficaSerie[] = [];
+    // Una referencia con evolución de largo plazo ayuda a ubicar la década.
+    const referencia = con.find((g) => ['poblacion', 'salario-minimo', 'pension-media', 'pib-per-capita',
+      'afiliados-ss-ultimo-dia', 'esperanza-vida', 'edad-media', 'precio-vivienda-m2'].includes(g.id));
+    const tres: GraficaSerie[] = referencia ? [referencia] : [];
     for (const g of con) { if (tres.length === 3) break; if (!tres.some((e) => e.grupo === g.grupo)) tres.push(g); }
     if (tres.length < 3) continue;
     return {
@@ -322,9 +343,9 @@ export const anoPuntos = (G: Pick<AnoJuego, 'ano'>, y: number) => Math.max(0, 10
 
 export type Cuadro = 'ok' | 'ko' | 'medio';
 /** Texto para compartir todos los juegos de un día. */
-export function textoJuegos(numero: number, filas: { nombre: string; cuadros: Cuadro[] }[], url: string): string {
+export function textoJuegos(numero: number, filas: { nombre: string; cuadros: Cuadro[]; puntos: number }[], url: string): string {
   const c = { ok: '🟩', ko: '🟥', medio: '🟨' };
-  return [`¿Cómo va España? · Juegos n.º ${numero}`, ...filas.map((f) => `${f.nombre} ${f.cuadros.map((x) => c[x]).join('')}`), url].join('\n');
+  return [`¿Cómo va España? · Juegos n.º ${numero} · ${filas.reduce((s, f) => s + f.puntos, 0)} puntos`, ...filas.map((f) => `${f.nombre} · ${f.puntos} ${f.cuadros.map((x) => c[x]).join('')}`), url].join('\n');
 }
 /** Cinco cuadros para un juego de puntos (Afina, ¿En qué año?): uno por cada 20 puntos. */
 export const cuadrosPuntos = (p: number): Cuadro[] => [0, 1, 2, 3, 4].map((k) => (p >= (k + 1) * 20 ? 'ok' : p > k * 20 ? 'medio' : 'ko'));
