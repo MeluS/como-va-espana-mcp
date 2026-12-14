@@ -5,6 +5,15 @@ type Guia = {
 };
 
 export const guias: Guia[] = [
+  { id: 'chat', perfil: 'Chat para profesionales', titulo: 'Preparar y verificar un informe con el chat',
+    intro: 'Si trabajas en prensa, investigación o en un ayuntamiento, prueba con un caso concreto. ¿Cómo ha cambiado el empleo en tu municipio?',
+    pasos: [
+      ['Elegir el lugar', 'Busca tu municipio en el mapa o en el listado. En el chat puedes cambiar Getafe por su nombre antes de enviar la pregunta.', '/territorios/municipios/'],
+      ['Contrastar las cifras', 'Abre la ficha de Getafe y comprueba el mes del paro y el año de población. Para comparar meses, elige el mismo mes del año anterior.', '/municipio/getafe/'],
+      ['Documentar el resultado', 'Anota en la plantilla el indicador, el territorio, el periodo y el enlace a la fuente. Comprueba los datos antes de citar el informe.', '/metodologia/'],
+    ], cuidado: 'El paro registrado cuenta personas inscritas. Dividirlo entre toda la población no da la tasa de paro de la EPA.',
+    consulta: 'Informe de Getafe (Madrid)',
+    entrega: 'Un informe municipal con cifras que puedes contrastar y citar.' },
   { id: 'periodistas', perfil: 'Periodistas', titulo: 'Preparar una noticia de paro local con datos del SEPE',
     intro: 'Prepara el titular, el contexto y la cita de tu provincia el día que se publica el paro registrado.',
     pasos: [

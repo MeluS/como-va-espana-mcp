@@ -1,6 +1,7 @@
 // «La semana en datos»: el número del boletín semanal, hecho con los mismos datos que la web.
 // Los puntos de arriba comparten las plantillas verificables de la portada; la lista de datos sale de las series.
 // La página /boletin/ lo enseña y /boletin/ultimo.json lo entrega al Worker, que lo envía los lunes (worker/boletin.js).
+import { enlaceChat } from './acceso-chat';
 import { loadCatalog, loadLeyes, loadIaSemana, readData } from './data';
 import { instanteCompilacion } from './instante';
 import { latest } from './latest';
@@ -360,6 +361,12 @@ export { MAIL };
 export const TUYO = '<!--TUYO-->';
 export const TUYO_TEXTO = '{{TUYO}}';
 const PIE_BOLETIN = 'Recibes «La semana en datos» porque te apuntaste en comovaespana.es y confirmaste la dirección. Sale los lunes y no lleva publicidad. El servicio de envío registra si lo abres y qué enlaces pulsas; la web no usa esos datos.';
+function preguntaSemanal(n: Issue) {
+  const tema = n.points[0]?.what || n.rows[0]?.name;
+  return tema ? `¿Cómo ha cambiado el indicador «${tema}» en España en el último año? Indica los periodos y la fuente.`
+    : '¿Cómo ha cambiado la tasa de paro en España en el último año?';
+}
+
 export function issueHtml(n: Issue): string {
   const small = (html: string, pad = '8px 0 0') => `<tr><td class="d-mut" style="padding:${pad};${F};font-size:12px;line-height:1.5;color:${MAIL.muted}">${html}</td></tr>`;
   const src = (p: { source: { name: string; url: string } }) => `Fuente: <a class="d-mut" href="${esc(p.source.url)}" style="color:${MAIL.muted}">${esc(p.source.name)}</a>`;
@@ -433,10 +440,12 @@ ${kicker('Calendario')}
   const pie = (href: string, t: string, fuerte = false) => `<a class="${fuerte ? 'd-ink' : 'd-mut'}" href="${href}" style="color:${fuerte ? MAIL.ink : MAIL.muted}${fuerte ? ';font-weight:bold' : ''}">${t}</a>`;
   // El episodio del podcast de este número, en una línea: los correos no reproducen audio.
   const audio = n.podcast ? `<tr><td class="d-rule" style="padding:14px 0;border-bottom:1px solid ${MAIL.rule};${F};font-size:14px;line-height:1.5;color:${MAIL.ink}"><a class="d-ink" href="${abs(n.podcast.href)}" style="color:${MAIL.ink};font-weight:bold">&#9654;&nbsp;Escúchalo en ${esc(n.podcast.duracion)} minutos</a> <span class="d-mut" style="color:${MAIL.muted}">· voces sintéticas, mismas cifras</span></td></tr>` : '';
+  const pregunta = preguntaSemanal(n);
   const filas = `${TUYO}
 ${audio}
 ${lead ? '' : `<tr><td class="d-ink" style="${SERIF};font-size:28px;line-height:1.2;font-weight:600;color:${MAIL.ink};padding-top:24px">Datos oficiales, con su fuente y periodo</td></tr>`}
 ${parts.join('\n')}
+<tr><td class="d-ink" style="padding-top:24px;${F};font-size:16px;line-height:1.5;color:${MAIL.ink}">${kicker('Pregunta de la semana')}<a class="d-ink" style="color:${MAIL.ink};font-weight:bold" href="${esc(enlaceChat(pregunta))}">${esc(pregunta)}</a>${small('Ábrela en el chat y edítala antes de enviar.')}</td></tr>
 <tr><td style="padding:28px 0 0">${boton(`${SITE}/`, 'Ver todos los datos en la web')}</td></tr>
 <tr><td>${reenvio(SITE, 'boletin')}</td></tr>`;
   return esqueleto({
@@ -471,6 +480,8 @@ export function issueText(n: Issue): string {
     for (const a of n.agenda) out.push(`- ${a.day}, ${a.time} · ${a.name} (${a.sub})`);
     out.push('', `Calendario completo: ${abs('/calendario/')}`, `Avisos en cuanto salgan: ${abs('/avisos/')}`, '');
   }
+  const pregunta = preguntaSemanal(n);
+  out.push('PREGUNTA DE LA SEMANA', pregunta, 'Ábrela en el chat y edítala antes de enviar.', enlaceChat(pregunta), '');
   out.push(reenvioTexto(SITE, 'boletin'), '');
   out.push('--', '¿Ves un error o echas algo en falta? Responde a este correo: lo lee una persona.', 'Recibes «La semana en datos» porque te apuntaste en comovaespana.es y confirmaste la dirección. Sale los lunes y no lleva publicidad. El servicio de envío registra si lo abres y qué enlaces pulsas; la web no usa esos datos.', 'Darte de baja: {{BAJA}}');
   return out.join('\n');

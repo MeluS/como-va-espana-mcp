@@ -1416,7 +1416,8 @@ const historiaComoLaPagina = async (o) => {
   assert.ok(!SIN_CAUSAS.test(JSON.stringify([o.titular, o.lo_que_se_ve, o.cuanto_ayuda_un_dato_a_acertar_el_otro, o.notas_de_metodo])), `${o.historia} no atribuye causas`);
 };
 await caso('sobre_los_datos', { ver:'profesionales' }, 'ok', o => {
-  assert.equal(o.guias.length,9);
+  assert.equal(o.guias.length,10);
+  assert.ok(o.guias.some(g=>g.enlace.endsWith('/profesionales/chat/') && g.ejemplo.includes('Getafe')));
   assert.ok(o.guias.every(g=>g.plantilla.endsWith('.xlsx') && g.enlace && g.ejemplo));
 });
 await caso('cruzar_datos', {}, 'ok', o => {
