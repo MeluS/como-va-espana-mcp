@@ -8,6 +8,7 @@ import { periodOf, periodLabel, datoAntiguo, haceCuanto } from '../../src/lib/fo
 import { GRUPOS_PARAMETROS, slugGrupo, valorParametro, vigenciaParametro, textoParametro } from '../../src/lib/parametros.ts';
 import { GASTOS as GASTOS_WEB, META_MES, REVISADO, SUPPORT_URL, EXCEDENTE, REGLAS_DINERO_TEXTO } from '../../src/lib/apoyo.ts';
 import { cuentas as leerCuentas } from '../cuentas.js';
+import { cuota, compararHipoteca, EJEMPLO_HIPOTECA, SIMULADOR_HIPOTECA } from '../../src/lib/hipoteca.ts';
 import { ACTIVIDADES as ACTIVIDADES_DOCENTES } from '../../src/lib/docentes.ts';
 import { CONTACTO, MOTIVOS as MOTIVOS_CONTACTO, BUSCAMOS, CONDICION, RESPUESTA } from '../../src/lib/contacto.ts';
 import { SITE, SITE_NAME, LICENSE, indicatorUrl } from '../../src/lib/reuse.ts';
@@ -1140,6 +1141,7 @@ async function actividadesDeClase(ctx, args) {
       solucion_con_los_datos_de_hoy: a.solucion, antiguedad: a.antiguedad,
       errores_habituales: a.errores_habituales, variante_mas_facil: a.variante_mas_facil, variante_mas_dificil: a.variante_mas_dificil, rubrica: a.rubrica,
       indicadores: a.indicadores,
+      simulador_hipotecario: a.id === 'politica-monetaria' ? SITE + SIMULADOR_HIPOTECA : undefined,
       descargas: {
         word_alumnado: `${SITE}/docentes/${a.id}/ficha-alumnado.docx`, word_con_soluciones: `${SITE}/docentes/${a.id}/ficha-docente.docx`,
         excel_con_los_datos: `${SITE}/docentes/${a.id}/datos.xlsx`, diapositivas_powerpoint: `${SITE}/docentes/${a.id}/diapositivas.pptx`,
@@ -1218,9 +1220,6 @@ async function historiasDatos(ctx, args) {
 
 // --- Calculadoras (/calculadoras/) --------------------------------------------------------------------------------
 
-/** La cuota mensual de un préstamo con cuotas iguales (la misma fórmula que la página). */
-const cuota = (prestamo, anos, tipo) => { const m = anos * 12; const i = tipo / 100 / 12; return i > 0 ? (prestamo * i) / (1 - (1 + i) ** -m) : prestamo / m; };
-
 async function calculadoras(ctx, args) {
   const K = await leer(ctx, '/mcp-datos/calculadoras.json', 'las calculadoras');
   const enlace = `${SITE}/calculadoras/`;
@@ -1257,9 +1256,25 @@ async function calculadoras(ctx, args) {
     };
   }
   if (c === 'cuota_hipoteca') {
-    const prestamo = args.importe ?? 150000; const plazo = Math.min(40, Math.max(1, args.anos ?? 25));
+    const prestamo = args.importe ?? EJEMPLO_HIPOTECA.capital, plazo = args.anos ?? EJEMPLO_HIPOTECA.anos;
     const fijo = typeof args.tipo_fijo === 'number';
-    const dif = args.diferencial ?? 1;
+    const dif = args.diferencial ?? EJEMPLO_HIPOTECA.diferencial;
+    if (args.mes_a !== undefined || args.mes_b !== undefined) {
+      if (fijo || !args.mes_a || !args.mes_b) throw new Aviso('Para comparar el euríbor indica mes_a y mes_b en formato AAAA-MM, sin tipo_fijo.');
+      if (prestamo < 100) throw new Aviso('El simulador de clase admite un capital mínimo de 100 €.');
+      const serie = await leer(ctx, '/datos/euribor-12m.json', 'el euríbor a 12 meses');
+      const buscarMes = (t) => serie.points.find(p => p.t === t && t >= '1999-01' && Number.isFinite(p.v));
+      const a = buscarMes(args.mes_a), b = buscarMes(args.mes_b);
+      if (!a || !b) throw new Aviso('Elige dos meses con dato del euríbor desde enero de 1999 hasta ' + mesL(serie.points.at(-1).t) + '.');
+      const prestamoClase = { capital: prestamo, anos: plazo, diferencial: dif };
+      const r = compararHipoteca(prestamoClase, a, b);
+      return {
+        calculo: 'Simulador hipotecario', prestamo: prestamoClase, mes_a: r.a, mes_b: r.b,
+        diferencia_mensual_euros: r.diferencia, enlace: SITE + SIMULADOR_HIPOTECA,
+        fuente: { nombre: serie.source, url: serie.source_url },
+        como_se_calcula: 'Importes en euros y tipos en porcentaje anual. Cuota de B menos cuota de A, con el mismo capital, plazo y diferencial en puntos. Euríbor mensual a 12 meses más diferencial, mínimo del 0 %. Sistema francés a tipo constante en cada escenario, sin gastos.',
+      };
+    }
     const tipo = fijo ? args.tipo_fijo : Math.max(0, K.euribor + dif);
     const f = cuota(prestamo, plazo, tipo);
     const otro = (etq, eur, t) => (typeof eur === 'number' ? { con: `${etq} (${n(eur, 3)} %${t ? `, ${mesL(t)}` : ''})`, cuota_al_mes: `${n(cuota(prestamo, plazo, Math.max(0, eur + dif)))} €` } : null);
@@ -1268,7 +1283,7 @@ async function calculadoras(ctx, args) {
       interes: fijo ? `${n(tipo, 2)} % fijo` : `${n(tipo, 2)} %: euríbor a 12 meses de ${mesL(K.t.euribor)} (${n(K.euribor, 3)} %) más un diferencial de ${n(dif, 2)} puntos`,
       cuota_al_mes: `${n(f)} €`, total_a_devolver: `${n(f * plazo * 12)} €`, intereses: `${n(f * plazo * 12 - prestamo)} €`,
       comparacion: fijo ? null : [otro('el euríbor de hace un año', K.euriborPrev, K.t.euribor_hace_un_ano), otro('el más alto desde 2000', K.euriborMax, K.t.euribor_max), otro('el más bajo desde 2000', K.euriborMin, K.t.euribor_min)].filter(Boolean),
-      fuente: { nombre: 'Banco de España, euríbor a 12 meses (media mensual)', url: `${SITE}/indicador/euribor-12m/` },
+      fuente: { nombre: 'Banco Central Europeo, euríbor a 12 meses (media mensual)', url: `${SITE}/indicador/euribor-12m/` },
       como_se_calcula: 'Préstamo francés: cuotas mensuales iguales. Sin comisiones ni seguros. En una variable la cuota cambia cuando se revisa el euríbor.',
       enlace: `${enlace}#hipoteca`, como_citar: cita('Cuota de una hipoteca con el euríbor actual'),
     });
@@ -1977,7 +1992,7 @@ export const ACTUALIDAD = [
   {
     nombre: 'calculadoras',
     titulo: 'Calculadoras: sueldo neto, recibo de impuestos, subida de precios, hipoteca y piso',
-    descripcion: 'Las cinco cuentas de la página de calculadoras de la web, con los datos oficiales de hoy: el sueldo neto de un bruto anual (cotización a la Seguridad Social y retención del IRPF con el algoritmo de la Agencia Tributaria del año, según hijos y situación familiar) y por encima de qué parte de los asalariados queda (deciles de salarios del INE), el recibo de impuestos de un sueldo (IRPF y cotización del trabajador y de la empresa, y a qué se dedica cada euro según el gasto por funciones de las administraciones de la IGAE), cuánto ha subido la vida desde un año (IPC), si un sueldo ha subido más o menos que los precios, la cuota de una hipoteca con el euríbor actual (o a tipo fijo) y cuántos años de sueldo cuesta un piso. Úsalo para «¿cuánto me queda limpio de 30.000 € brutos?», «¿gano más que la media?», «¿a dónde van mis impuestos si gano 30.000 €?», «¿cuánto valen hoy 1.000 € de 2010?», «¿he perdido poder de compra?» o «¿cuánto pagaría de hipoteca por 200.000 € a 30 años?».',
+    descripcion: 'Las cinco cuentas de la página de calculadoras de la web, con los datos oficiales de hoy: el sueldo neto de un bruto anual (cotización a la Seguridad Social y retención del IRPF con el algoritmo de la Agencia Tributaria del año, según hijos y situación familiar) y por encima de qué parte de los asalariados queda (deciles de salarios del INE), el recibo de impuestos de un sueldo (IRPF y cotización del trabajador y de la empresa, y a qué se dedica cada euro según el gasto por funciones de las administraciones de la IGAE), cuánto ha subido la vida desde un año (IPC), si un sueldo ha subido más o menos que los precios, la cuota de una hipoteca con el euríbor actual, a tipo fijo o comparando dos meses del euríbor (mes_a y mes_b) y cuántos años de sueldo cuesta un piso. Úsalo para «¿cuánto me queda limpio de 30.000 € brutos?», «¿gano más que la media?», «¿a dónde van mis impuestos si gano 30.000 €?», «¿cuánto valen hoy 1.000 € de 2010?», «¿he perdido poder de compra?» o «¿cuánto pagaría de hipoteca por 200.000 € a 30 años?».',
     entrada: z.object({
       calculo: z.enum(['sueldo_neto', 'recibo_impuestos', 'lo_que_ha_subido_la_vida', 'sueldo_frente_a_precios', 'cuota_hipoteca', 'anos_de_sueldo_para_un_piso']).describe('Qué cuenta.'),
       desde_ano: z.coerce.number().int().min(1950).max(2100).optional().describe('Subida de precios y sueldo: el año de partida (el mismo mes del último IPC).'),
@@ -1986,6 +2001,8 @@ export const ACTUALIDAD = [
       sueldo_ahora: z.coerce.number().min(0).optional().describe('Sueldo de hoy, en euros (en la misma unidad que el de entonces).'),
       anos: z.coerce.number().int().min(1).max(40).optional().describe('Hipoteca: plazo en años (25 por defecto).'),
       diferencial: z.coerce.number().min(0).max(10).optional().describe('Hipoteca variable: puntos que se suman al euríbor (1 por defecto).'),
+      mes_a: z.string().optional().describe('Hipoteca variable. Primer mes del euríbor para comparar, AAAA-MM. Requiere mes_b.'),
+      mes_b: z.string().optional().describe('Hipoteca variable. Segundo mes del euríbor para comparar, AAAA-MM. Requiere mes_a.'),
       tipo_fijo: z.coerce.number().min(0).max(20).optional().describe('Hipoteca fija: el interés anual en %. Sin él, variable con el euríbor.'),
       metros: z.coerce.number().min(10).max(1000).optional().describe('Piso: superficie en m² (90 por defecto).'),
       precio_m2: z.coerce.number().min(0).optional().describe('Piso: precio del metro cuadrado (por defecto, la media de España).'),

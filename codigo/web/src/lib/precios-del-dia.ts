@@ -6,8 +6,10 @@
 // de cada indicador (la misma regla que la portada). El euro-dólar, el oro y el tipo del BCE son neutros.
 import { loadCatalog, loadSeries, loadEu, loadRegions, placeName, type Indicator } from './data';
 import { fmtNumber, periodLabel, type Point } from './format';
+import { cuota, EJEMPLO_HIPOTECA } from './hipoteca';
 import { contextoDe } from './contexto-historico';
 
+export { cuota };
 export const PRECIOS_DIA_URL = '/mercados/del-dia/';
 
 type Grupo = { titulo: string; ids: string[] };
@@ -133,18 +135,12 @@ function extrasCarburante(f: Ficha, id: string, semanal: string) {
   };
 }
 
-/** Cuota mensual de un préstamo francés. */
-export function cuota(capital: number, anos: number, tipo: number): number {
-  const r = tipo / 100 / 12, n = anos * 12;
-  return r === 0 ? capital / n : (capital * r) / (1 - (1 + r) ** -n);
-}
-
 function extrasEuribor(f: Ficha) {
   const mes = f.ultimo.t.slice(0, 7);
   const delMes = f.serie.filter((p) => p.t.startsWith(mes));
   const oficial = loadSeries('euribor-12m').points.at(-1);
   const ano = haceDias(f.serie, 365);
-  const ej = { capital: 150000, anos: 25, diferencial: 1 };
+  const ej = EJEMPLO_HIPOTECA;
   return {
     mes: { mes, dias: delMes.length, media: Math.round((delMes.reduce((s, p) => s + p.v, 0) / delMes.length) * 1000) / 1000, hasta: f.ultimo.t },
     oficial: oficial ? { t: oficial.t, v: oficial.v } : null,

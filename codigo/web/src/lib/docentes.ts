@@ -635,12 +635,13 @@ export const ACTIVIDADES: Actividad[] = [
     materia: 'Economía',
     saber: { texto: 'La política monetaria y la estabilidad de precios. Funcionamiento del mercado monetario. La inflación: teorías explicativas. Efecto de las políticas monetarias sobre la inflación, el crecimiento y el bienestar.', ...RD_BACHILLERATO },
     minutos: 50,
-    objetivo: 'Seguir la cadena del tipo del BCE al euríbor y a las hipotecas, y comparar la inflación con el objetivo del 2 % del BCE.',
+    objetivo: 'Usar el simulador hipotecario para ver cómo cambia la cuota de una hipoteca al variar el euríbor y relacionar los tipos del BCE con su objetivo de inflación del 2 %.',
     pasos: [
       { texto: 'Anotad el tipo del BCE, el euríbor a 12 meses y el tipo de las hipotecas nuevas, con sus fechas.', minutos: 10 },
-      { texto: 'Mirad las gráficas de los tres desde 2021: ¿se mueven juntos? ¿Cuál se mueve primero?', minutos: 15 },
+      { texto: 'Mirad las gráficas de los tres desde 2021. ¿Se mueven juntos? ¿Cuál se mueve primero?', minutos: 10 },
+      { texto: 'En el simulador hipotecario, comparad el último mes publicado con el mismo mes del año anterior. Mantened 150.000 €, 25 años y un diferencial de 1 punto. Anotad la fuente, los meses, los tipos y las cuotas. ¿Cuánto cambia la cuota mensual?', minutos: 10 },
       { texto: 'Anotad la inflación de España y la de la UE (índice armonizado) del mismo mes. ¿Están por encima o por debajo del 2 % que busca el BCE?', minutos: 10 },
-      { texto: 'Explicad con un esquema por qué subir los tipos puede frenar la inflación y qué efectos tiene sobre quien tiene una hipoteca variable.', minutos: 15 },
+      { texto: 'Explicad con un esquema por qué subir los tipos puede frenar la inflación y qué efectos tiene sobre quien tiene una hipoteca variable.', minutos: 10 },
     ],
     preguntas: [
       { pregunta: '¿Qué relación hay entre el tipo del BCE y el euríbor?', respuesta: 'El euríbor es el tipo al que se prestan los bancos entre sí y se mueve con lo que se espera del tipo del BCE: cuando el BCE sube o anuncia subidas, el euríbor sube.' },
@@ -650,7 +651,7 @@ export const ACTIVIDADES: Actividad[] = [
     indicadores: ['tipo-bce', 'euribor-12m', 'tipo-hipotecas-nuevas', 'ipc-general'],
     errores: ['Confundir el euríbor con el tipo del BCE.', 'Comparar la inflación de España de un mes con la de la UE de otro.', 'Pensar que la subida de tipos baja los precios al momento: tarda meses.'],
     facil: 'Solo el tipo del BCE y el euríbor del último mes.',
-    dificil: 'Calculad cuánto cambia la cuota de una hipoteca de 150.000 € a 25 años con el euríbor de hoy y con el de hace un año (más un diferencial de 1 punto).',
+    dificil: 'Elegid otros dos meses. Antes de calcular, decid en cuál se pagarán más intereses en la primera cuota. Comprobadlo y explicad por qué cambia también la parte que devuelve capital.',
   },
   {
     id: 'crear-empresa',

@@ -243,6 +243,7 @@ const PAGINAS = {
   'medios-y-centros': { fuera: 'lleva a /profesionales/ (se partió en Prensa y Para docentes el 2026-12-10)' },
   'prensa': ['ultimos_datos', {}, 'publicaciones'], // /prensa/errores/ y /prensa/kit/: sobre_los_datos con ver: "prensa"
   'docentes': ['actividades_de_clase', {}, 'actividades'],
+  'docentes/politica-monetaria': ['actividades_de_clase', { actividad: 'politica-monetaria' }, 'simulador_hipotecario'],
   'en': ['consultar_indicador', { indicador: 'tasa-paro' }, 'en_ingles.enlace'],
   // Catalán, gallego y euskera (idea A4): los mismos 50 indicadores, con su página en cada lengua.
   'ca': ['consultar_indicador', { indicador: 'tasa-paro' }, 'otras_lenguas.ca.enlace'],
@@ -434,6 +435,8 @@ async function cobertura() {
     const d = PAGINAS[e] ?? (secciones.has(e) ? SECCION(e) : null);
     await comprobarDeclarada(`web/${e}`, d);
   }
+  // Actividad generada en la ruta dinámica /docentes/[id]/.
+  await comprobarDeclarada('web/docentes/politica-monetaria/', PAGINAS['docentes/politica-monetaria']);
   // Las páginas fijas dentro de cada apartado.
   const PAGES = path.join(RAIZ, 'web/src/pages');
   let subpaginas = 0;

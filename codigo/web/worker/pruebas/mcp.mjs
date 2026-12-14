@@ -1450,6 +1450,13 @@ await caso('historias', { historia: 'Criminalidad y renta', ciudad: 'Getafe' }, 
 await caso('historias', { ciudad: 'Getafe', orden: 'x', limite: 3 }, 'ok', (o) => { assert.equal(o.ciudad.ciudad, 'Getafe'); assert.match(o.ciudad.texto, /\(\d{4}\)/); assert.equal(o.ciudades.primeras.length, 3); });
 await caso('historias', { ciudad: 'Villanueva de la Nada' }, 'aviso');
 await caso('historias', { historia: 'no-existe' }, 'aviso');
+await caso('calculadoras', { calculo: 'cuota_hipoteca', mes_a: '2021-01', mes_b: '2023-01', diferencial: 0 }, 'ok', (o) => {
+  assert.equal(o.mes_a.cuota, 500);
+  assert.equal(o.mes_b.periodo, '2023-01');
+  assert.equal(o.diferencia_mensual_euros, Number((o.mes_b.cuota - 500).toFixed(2)));
+});
+await caso('calculadoras', { calculo: 'cuota_hipoteca', mes_a: '2021-01' }, 'aviso');
+await caso('calculadoras', { calculo: 'cuota_hipoteca', mes_a: '2021-01', mes_b: '2099-12' }, 'aviso');
 await caso('calculadoras', { calculo: 'cuota_hipoteca', importe: 150000, anos: 25, tipo_fijo: 0 }, 'ok', (o) => assert.equal(o.cuota_al_mes, '500 €'));
 await caso('calculadoras', { calculo: 'cuota_hipoteca', importe: 200000, anos: 30 }, 'ok', (o) => assert.ok(/euríbor/.test(o.interes) && o.comparacion.length === 3, `hipoteca: ${JSON.stringify(o).slice(0, 300)}`));
 await caso('calculadoras', { calculo: 'anos_de_sueldo_para_un_piso' }, 'ok', (o) => assert.ok(o.anos_de_sueldo > 2 && o.anos_de_sueldo < 30 && o.serie.puntos.length > 5, `piso: ${JSON.stringify(o).slice(0, 300)}`));
@@ -1506,6 +1513,7 @@ const PAGINA_DOCENTES = await limpio('/docentes/');
 // Ni partidos ni presidentes en las actividades: material de clase neutral.
 const POLITICA = /\b(PSOE|PP|Vox|Sumar|Podemos|S[aá]nchez|Feij[oó]o|Rajoy|Zapatero|Aznar|Gonz[aá]lez)\b/;
 for (const a of ACTIVIDADES_CLASE) await caso('actividades_de_clase', { actividad: a.actividad }, 'ok', async (o) => {
+  if (a.actividad === 'politica-monetaria') assert.equal(o.simulador_hipotecario, o.enlace + '#simulador-hipotecario');
   assert.ok(o.curriculo?.saber_basico && o.curriculo.enlace.startsWith('https://www.boe.es/'), `currículo de ${a.actividad}`);
   assert.ok(o.pasos.length && o.preguntas.length && o.preguntas.every((q) => q.respuesta_modelo), `preguntas de ${a.actividad}`);
   assert.ok(o.solucion_con_los_datos_de_hoy?.length >= 2, `solución de ${a.actividad}`);

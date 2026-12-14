@@ -8,6 +8,7 @@ import { fmtNumber, yearAgo, periodOf, datoAntiguo, type Point } from './format'
 import { CCAA, CCAA_PROV } from './ccaa-prov';
 import { ACTIVIDADES, RUBRICA, type Actividad } from './docentes';
 import { GUIAS, type Guia } from './docentes-guias';
+import { compararHipoteca, EJEMPLO_HIPOTECA } from './hipoteca';
 import { sueldoNeto, COTIZACION } from './nomina';
 import { historias, fmtCorrelacion } from './historias';
 import type { Parametros } from './parametros';
@@ -387,9 +388,16 @@ const CALCULOS: Record<string, () => Linea[]> = {
     ];
     const ue = conUe('ipc-general');
     if (ue) out.push({ antes: `Inflación ${enPeriodo('ipc-general', ue.t).toLowerCase()}: España ${n('ipc-general', ue.es)} % y la UE ${nEu('ipc-general', ue.eu)} % (índice armonizado), frente al objetivo del 2 % del BCE.`, fuente: 'INE y Eurostat' });
-    const eu = serie('euribor-12m'), u = eu.at(-1)!, p = enT('euribor-12m', u.t)?.prev;
-    const cuota = (tipo: number, capital = 150000, meses = 300) => { const i = tipo / 100 / 12; return i === 0 ? capital / meses : (capital * i) / (1 - (1 + i) ** -meses); };
-    if (p) out.push({ antes: `Hipoteca de 150.000 € a 25 años con euríbor + 1 punto: ${fmtNumber(cuota(u.v + 1), 2)} € al mes con el euríbor de ${periodOf(ind('euribor-12m'), u.t)} y ${fmtNumber(cuota(p.v + 1), 2)} € con el de ${periodOf(ind('euribor-12m'), p.t)}.` });
+    const eu = serie('euribor-12m'), u = eu.at(-1)!, p = yearAgo(eu);
+    if (p) {
+      const { a, b, diferencia } = compararHipoteca(EJEMPLO_HIPOTECA, p, u);
+      const mes = (x: typeof a) => `${periodOf(ind('euribor-12m'), x.periodo)} (euríbor del ${fmtNumber(x.euribor, 3)} %, tipo del ${fmtNumber(x.tipo, 3)} %), ${fmtNumber(x.cuota, 2)} €`;
+      out.push({
+        antes: `Hipoteca de 150.000 € a 25 años con euríbor + 1 punto. En ${mes(a)} al mes. En ${mes(b)} al mes. `,
+        cifra: diferencia === 0 ? 'La cuota se mantiene.' : `Se pagan ${fmtNumber(Math.abs(diferencia), 2)} € ${diferencia > 0 ? 'más' : 'menos'} al mes.`,
+        fuente: fuente('euribor-12m'),
+      });
+    }
     return out;
   },
   'crear-empresa'() {
