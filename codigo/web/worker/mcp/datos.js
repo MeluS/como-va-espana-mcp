@@ -35,7 +35,10 @@ export async function cargarTexto(ctx, ruta, tipo = 'text/plain') {
   if (viva) return viva.texto;
   const r = await ctx.env.ASSETS.fetch(new Request(new URL(ruta, ctx.origen)));
   if (r.status !== 200 || !(r.headers.get('content-type') ?? '').includes(tipo)) { await r.body?.cancel(); return null; }
-  return new TextDecoder().decode(await leerAcotado(r, MAX_ARCHIVO));
+  // El índice nacional y municipal de contratos ya supera 8 MiB. Solo este recurso estático
+  // propio admite hasta 12 MiB. Se mantiene la lectura acotada incluso sin Content-Length.
+  const limite = ruta === '/mcp-datos/contratos-mayores.txt' ? 12 * 1024 * 1024 : MAX_ARCHIVO;
+  return new TextDecoder().decode(await leerAcotado(r, limite));
 }
 
 // Las noticias se ponen al día cada hora sin recompilar la web (worker/noticias.js): sus tres ficheros se leen de R2

@@ -33,7 +33,9 @@ export async function stripe(env, ruta, { method = 'GET', campos, idempotencia }
 }
 export async function precioStripe(env) {
   const p = await stripe(env, `/prices/${env.BUSCADOR_STRIPE_PRICE_ID}`);
-  if (p.id !== env.BUSCADOR_STRIPE_PRICE_ID || p.livemode!==modoStripe(env) || p.active !== true || p.type !== 'recurring' ||
+  const esperado = env.BUSCADOR_PRECIO_ESPERADO;
+  if ((esperado && esperado !== `${p.unit_amount}:${p.currency}:${p.recurring?.interval}`) ||
+      p.id !== env.BUSCADOR_STRIPE_PRICE_ID || p.livemode!==modoStripe(env) || p.active !== true || p.type !== 'recurring' ||
       !['month', 'year'].includes(p.recurring?.interval) || p.recurring?.interval_count !== 1 ||
       !Number.isSafeInteger(p.unit_amount) || p.unit_amount <= 0 || !/^[a-z]{3}$/.test(p.currency ?? '') ||
       p.billing_scheme !== 'per_unit' || p.recurring?.usage_type !== 'licensed') {
@@ -50,7 +52,7 @@ export async function precioStripe(env) {
 const preciosPublicos=new WeakMap();
 export async function precioPublicoStripe(env) {
   exigirPagos(env);
-  const clave=`${env.STRIPE_SECRET_KEY}:${env.BUSCADOR_STRIPE_PRICE_ID}`,previo=preciosPublicos.get(env.DB);
+  const clave=`${env.STRIPE_SECRET_KEY}:${env.BUSCADOR_STRIPE_PRICE_ID}:${env.BUSCADOR_PRECIO_ESPERADO}`,previo=preciosPublicos.get(env.DB);
   if(previo?.clave===clave && previo.hasta>Date.now()) return previo.promesa;
   // Solo la presentación puede reutilizar un precio verificado durante un
   // minuto. Checkout vuelve a consultarlo antes de crear cualquier sesión.
