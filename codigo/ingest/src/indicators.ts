@@ -89,11 +89,12 @@ const LICENCIA_CNMC = {
   condiciones:
     "Datos de la CNMC: se pueden reutilizar, también con fines comerciales, citando «Origen de los datos: Comisión Nacional de los Mercados y la Competencia (CNMC)», indicando la fecha de actualización y si se han modificado, y compartiendo lo que se haga con ellos con la misma licencia.",
 };
+// Red Eléctrica autorizó la reutilización de REData en la web (respuesta del 14-12-2026): ya no es solo uso no comercial.
 const LICENCIA_REE = {
-  nombre: "uso informativo y no comercial (aviso legal de Red Eléctrica)",
-  url: "https://www.ree.es/es/aviso-legal",
+  nombre: "autorización de Red Eléctrica (REData)",
+  url: "https://www.ree.es/es/datos",
   condiciones:
-    "Datos de Red Eléctrica: su aviso legal permite publicarlos con fines informativos y no comerciales, citando a Red Eléctrica como fuente, sin alterar su sentido e indicando la fecha de la última actualización. Para cualquier otro uso hace falta su autorización previa y por escrito.",
+    "Datos de Red Eléctrica (REData), que ¿Cómo va España? reutiliza con autorización de Red Eléctrica. Al reutilizarlos, cita a Red Eléctrica como fuente, con enlace a https://www.ree.es/es/datos, sin alterar su sentido e indicando la fecha de la última actualización.",
 };
 
 // `decimals` son los decimales con los que el organismo publica la cifra (8-12-2026): si el INE da la

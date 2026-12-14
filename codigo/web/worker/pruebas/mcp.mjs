@@ -809,10 +809,10 @@ await caso('consultar_indicador', { indicador: 'alquiler-fotocasa' }, 'ok', (o) 
 });
 await caso('consultar_indicador', { indicador: 'alquiler-idealista' }, 'ok', (o) => assert.ok(/idealista/.test(o.licencia) && !/CC BY/.test(o.licencia) && o.ultimo_dato?.periodo, `idealista en el MCP: ${JSON.stringify(o).slice(0, 300)}`));
 await caso('consultar_indicador', { indicador: 'alquiler-piso-fotocasa' }, 'ok', (o) => assert.ok(o.ultimo_dato?.valor > 600 && o.ultimo_dato?.valor < 2500 && /Fotocasa/.test(o.licencia), `piso de Fotocasa en el MCP: ${JSON.stringify(o).slice(0, 300)}`));
-// Fuentes oficiales que piden más que la licencia de la web (auditoría del 8-12-2026): la CNMC, compartir igual; Red Eléctrica, uso no comercial.
+// Fuentes oficiales que piden más que la licencia de la web (auditoría del 8-12-2026): la CNMC, compartir igual; Red Eléctrica, con su autorización (14-12-2026).
 await caso('consultar_indicador', { indicador: 'internet-fijo-100hab' }, 'ok', (o) => assert.ok(/^CC BY-SA 4\.0/.test(o.licencia) && /misma licencia/.test(o.licencia), `CNMC en el MCP: ${o.licencia}`));
-await caso('consultar_indicador', { indicador: 'demanda-electrica' }, 'ok', (o) => assert.ok(/no comercial/.test(o.licencia) && /ree\.es\/es\/aviso-legal/.test(o.licencia) && !/^CC BY/.test(o.licencia), `Red Eléctrica en el MCP: ${o.licencia}`));
-await caso('datos_a_fondo', { tema: 'generacion_electrica' }, 'ok', (o) => assert.match(o.licencia ?? '', /no comercial/, 'la generación eléctrica no lleva las condiciones de Red Eléctrica'));
+await caso('consultar_indicador', { indicador: 'demanda-electrica' }, 'ok', (o) => assert.ok(/autorización de Red Eléctrica/.test(o.licencia) && !/no comercial/.test(o.licencia) && /ree\.es\/es\/datos/.test(o.licencia) && !/^CC BY/.test(o.licencia), `Red Eléctrica en el MCP: ${o.licencia}`));
+await caso('datos_a_fondo', { tema: 'generacion_electrica' }, 'ok', (o) => assert.match(o.licencia ?? '', /autorización de Red Eléctrica/, 'la generación eléctrica no lleva las condiciones de Red Eléctrica'));
 // Mejoras pequeñas de la auditoría del 8-12-2026.
 // El resumen no repite cada titular dos veces (`titulares` y `puntos`): pesaba el doble.
 await caso('resumen_de_espana', {}, 'ok', (o) => { assert.ok(!o.lo_ultimo || (!('titulares' in o.lo_ultimo) && o.lo_ultimo.puntos?.length), 'el resumen repite los titulares'); assert.ok(JSON.stringify(o).length < 20_000, `el resumen pesa ${JSON.stringify(o).length} caracteres`); });
