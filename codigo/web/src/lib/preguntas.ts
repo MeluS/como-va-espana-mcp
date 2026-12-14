@@ -25,6 +25,7 @@ export type AskIndex = {
   muni: [string, string, 0 | 1 | 2][];
   /** Países de la UE con página de comparación: [nombre, dirección]. */
   pais: [string, string][];
+  seriesPaises?: string[];
   /** Presidentes con balance: [nombre corto, dirección, título]. */
   pres: [string, string, string][];
   /** Informe «Cómo va <lugar>» de comunidades (`c<código>`) y provincias (`p<código>`): la parte final de /como-va/<…>/. */
@@ -680,6 +681,18 @@ export function parse(q: string, ix: AskIndex): Parsed {
   const ordinales = ['primer','segundo','tercer','cuarto'];
   // «El año pasado» es el último año entero; «que / con el año pasado» compara y se deja.
   const normalizada = consulta
+    .replace(/\b(?:del|el) ultimo trimestre\b/g, ' ')
+    .replace(/\b(?:del|el) mes pasado\b/g, () => {
+      const hoy = new Date();
+      return new Date(Date.UTC(hoy.getUTCFullYear(), hoy.getUTCMonth() - 1, 1)).toISOString().slice(0,7);
+    })
+    .replace(/\b(\d{1,2})\/(\d{1,2})\/([12]\d{3})\b/g, (_, d, m, y) => y + '-' + m.padStart(2,'0') + '-' + d.padStart(2,'0'))
+    .replace(/\b(\d{1,2})\/([12]\d{3})\b/g, (_, m, y) => y + '-' + m.padStart(2,'0'))
+    .replace(/\b([12]\d{3})\/(\d{1,2})\b/g, (_, y, m) => y + '-' + m.padStart(2,'0'))
+    .replace(/\b(primer|segundo) semestre\s+(?:de\s+)?([12]\d{3})\b/g, (_, s, y) => y + (s === 'primer' ? '-S1' : '-S2'))
+    .replace(/\b([12]\d{3})[-\s]*s\s*(\d)\b/g, '$1-S$2')
+    .replace(/\bs\s*(\d)[-\s]*(?:de\s+)?([12]\d{3})\b/g, '$2-S$1')
+    .replace(/\b(\d)[º.ª]*\s*(?:semestre|s)[-\s]*(?:de\s+)?([12]\d{3})\b/g, '$2-S$1')
     .replace(/(?<!\b(?:que|con) )\b(?:el|del) ano pasado\b/g, ' ' + (new Date().getFullYear() - 1) + ' ')
     // «¿Cuántos muertos hubo en las carreteras?»: el verbo en medio separa las dos palabras del tema.
     .replace(/\b(muertos|fallecidos|heridos)\s+(?:hubo|hay|ha habido|han habido)\s+(?=(?:en\s+)?(?:las?\s+|el\s+)?(?:carreteras?|trafico)\b)/g, '$1 ')
@@ -693,7 +706,7 @@ export function parse(q: string, ix: AskIndex): Parsed {
     .replace(/\b(\d)[º.ª]*\s*(?:trimestre|t|q)[-\s]*(?:de\s+)?([12]\d{3})\b/g, '$2-Q$1')
     .replace(mesAnio, (_, mes, anio) => anio + '-' + String(meses.findIndex(m => m.startsWith(mes)) + 1).padStart(2, '0'));
   const fechas: string[] = [];
-  const sinFechas = normalizada.replace(/\b[12]\d{3}(?:-Q\d|-\d{2}(?:-\d{2})?)?\b/g, fecha => {
+  const sinFechas = normalizada.replace(/\b[12]\d{3}(?:-[QS]\d|-\d{2}(?:-\d{2})?)?\b/g, fecha => {
     fechas.push(fecha);
     return ' ';
   });
@@ -701,7 +714,8 @@ export function parse(q: string, ix: AskIndex): Parsed {
   const all = tokens(sinFechas);
   const used = all.map(() => false);
   const out: Parsed = { ids: [], place: null, also: [], year: null, links: [], unknown: [], serpavi };
-  const imposible = fechas.find(t => t.length === 10 && !diaValido(t));
+  const imposible = fechas.find(t => (t.length === 10 && !diaValido(t))
+    || /^\d{4}-S[03-9]$/.test(t) || (/^\d{4}-\d{2}$/.test(t) && !diaValido(t + '-01')));
   if (imposible) out.avisoConsulta = 'La fecha ' + imposible + ' no existe en el calendario.';
   else if (pideIsla(consulta)) out.avisoConsulta = 'La serie territorial no ofrece datos para la isla solicitada. Puedes consultar su provincia por separado.';
   if (fechas.length) {
@@ -918,12 +932,19 @@ export function extrasWeb(q: string, p: Parsed, ix: AskIndex): { delante: { t: s
 /** Distancia de edición con tope: ¿están a `max` letras o menos? */
 function distancia(a: string, b: string, max: number): number {
   if (Math.abs(a.length - b.length) > max) return max + 1;
+  let anterior: number[] = [];
   let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
   for (let i = 1; i <= a.length; i++) {
     const cur = [i];
     let fila = i;
-    for (let j = 1; j <= b.length; j++) { cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); fila = Math.min(fila, cur[j]); }
+    for (let j = 1; j <= b.length; j++) {
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      // Dos letras contiguas intercambiadas, como «Barcleona».
+      if (i > 1 && j > 1 && a[i-1] === b[j-2] && a[i-2] === b[j-1]) cur[j] = Math.min(cur[j], anterior[j-2] + 1);
+      fila = Math.min(fila, cur[j]);
+    }
     if (fila > max) return max + 1;
+    anterior = prev;
     prev = cur;
   }
   return prev[b.length];
@@ -948,21 +969,27 @@ function vocabulario(ix: AskIndex): Map<number, string[]> {
 export function corregir(q: string, ix: AskIndex): string | null {
   const v = vocabulario(ix);
   const conocida = (w: string) => v.get(w.length)?.includes(w);
+  const lugares = namesOf(ix);
+  const prioridad = (c: string) => lugares.get(c)?.some(p => p.level !== 'muni' || (p.rank ?? Infinity) < 100) ? 1 : 0;
   let cambio = false;
-  const out = tokens(q).map((w) => {
+  // Mantener los separadores de las fechas al corregir una palabra.
+  const out = norm(q).replace(/[a-z0-9]+/g, (w) => {
     if (w.length < 5 || /\d/.test(w) || STOP.has(w) || FILLER.has(w) || conocida(w)) return w;
+    if (w === 'inflaccion') { cambio = true; return 'inflacion'; }
     const max = w.length >= 9 ? 2 : 1;
-    let mejor = '', d = max + 1;
+    let mejor = '', d = max + 1, empate = false;
     for (let l = w.length - max; l <= w.length + max; l++) for (const c of v.get(l) ?? []) {
       if (c[0] !== w[0]) continue;
       const x = distancia(w, c, max);
-      if (x < d) { d = x; mejor = c; }
+      if (x > max) continue;
+      if (x < d || (x === d && prioridad(c) > prioridad(mejor))) { d = x; mejor = c; empate = false; }
+      else if (x === d && prioridad(c) === prioridad(mejor)) empate = true;
     }
-    if (!mejor) return w;
+    if (!mejor || empate) return w;
     cambio = true;
     return mejor;
   });
-  return cambio ? out.join(' ') : null;
+  return cambio ? out : null;
 }
 
 /** El informe «Cómo va <lugar>» de un municipio, provincia o comunidad, o null si no lo tiene. */

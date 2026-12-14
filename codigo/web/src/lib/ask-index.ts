@@ -41,6 +41,7 @@ export function askIndex(): AskIndex {
     ccaa: Object.entries(CCAA).map(([code, name]) => [code, name, territoryHref('ccaa', code)!]),
     prov: Object.entries(PROVINCIAS).map(([code, name]) => [code, name, territoryHref('prov', code)!, provCcaa.get(code) ?? '']),
     muni: mu.rows.slice().sort((a, b) => (b[2] ?? 0) - (a[2] ?? 0)).map((r) => [r[0], r[1], !hasPage(r) ? 0 : mu.meta.dup.includes(slugOf(r[1])) ? 2 : 1]),
+    seriesPaises: cat.filter(i => i.has_paises).map(i => i.id),
     pais: countryList(cat).map((c) => [c.name, c.href]),
     pres: HIDDEN.has('balance') ? [] : balancePresidents().map((p) => [shortName(p.key), `/balance/${p.key}/`, `¿Qué España ${p.end ? 'dejó' : 'deja'} ${shortName(p.key)}?`]),
     // Informe «Cómo va <lugar>» de cada comunidad y provincia (el de un municipio va en la dirección de su ficha).
