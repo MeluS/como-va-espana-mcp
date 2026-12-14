@@ -1,3 +1,4 @@
+import { POLITICA_DATOS, AVISO_CONTENIDO, pedir, restringido } from './contenido.js';
 import { LGTBI } from './lgtbi.js';
 import { INFORMES } from './informes.js';
 // Servidor MCP de ¿Cómo va España?: deja que un asistente (Claude, ChatGPT, Cursor...) consulte los datos de la web
@@ -35,6 +36,7 @@ const HORA = 3600_000;
 export const HERRAMIENTAS = [ACTUALIDAD[0], ...INDICADORES, ...INFORMES, ...COTEJO, ...POLITICA, ...ACTUALIDAD.slice(1), ...DONDE, ...NACISTE, ...CONSUMO, ...DIRECTO, ...CONECTORES, ...LGTBI];
 
 export const INSTRUCCIONES = [
+  POLITICA_DATOS,
   // Lo esencial cabe en el primer párrafo: algunos clientes solo leen los primeros 500 caracteres.
   `Datos de España reunidos por ${SITE_NAME} (${SITE}), sin opinión: indicadores oficiales con su serie, por municipio, provincia y comunidad y frente a la UE; Gobierno, Congreso, elecciones, encuestas, CIS, leyes, Presupuestos y prensa. También estudios de consumo de OCU, identificados como fuente no oficial. Di el periodo de cada cifra, cita su fuente y enlaza la página de \`enlace\`. No atribuyas causas.`,
   'Para tablas y series de OCU usa `estudios_consumo`: catálogo, ediciones, método, muestra y resultados autorizados para MCP. Cita «según OCU»; no son estadísticas oficiales. Una edición puede tener ficha y enlace sin tablas por permisos o validación. No conviertas esa ausencia en cero, no infieras representatividad nacional y no unas cestas o grupos_comparables diferentes. Las condiciones de las tablas OCU son propias de cada edición y canal: no les asignes CC BY 4.0. Los resúmenes propios de informes públicos OCU se consultan con `informes_de_organismos` y siguen el flujo editorial normal; no dependen del permiso de redistribución de tablas. Conserva su fuente no oficial y la marca real de IA.',
@@ -84,9 +86,11 @@ async function imagenDe(ruta) {
 // La respuesta va una sola vez, como texto. La copia estructurada (`structuredContent`) repetía cada respuesta entera y, en
 // los programas que pasan las dos al modelo, ocupaba el doble. El contrato (`salida`) se sigue comprobando en cada llamada,
 // pero solo se anuncia y se copia en las herramientas con `copia` (search y fetch: OpenAI pide las dos formas).
-async function resultado(obj, conCopia) {
+async function resultado(obj, conCopia, nombre) {
   const texto = JSON.stringify(obj);
   if (texto.length > MAX_TEXTO) throw new Aviso('La respuesta es demasiado extensa. Acota la consulta con fechas, sección o un límite menor.');
+  // Un mismo control antes de generar el texto, la copia estructurada y la gráfica.
+  if (restringido(obj, nombre === 'ultimos_datos') || restringido(obj?.[GRAFICA])) return fallo({ error: AVISO_CONTENIDO });
   const content = [{ type: 'text', text: texto }];
   if (obj?.[IMAGEN]) {
     const data = await imagenDe(obj[IMAGEN]);
@@ -96,7 +100,7 @@ async function resultado(obj, conCopia) {
   if (new TextEncoder().encode(JSON.stringify(r)).byteLength > MAX_RESPUESTA) throw new Aviso('La respuesta completa supera el presupuesto de tamaño. Reduce max_puntos o desactiva imagen.');
   return r;
 }
-const fallo = (obj) => ({ isError: true, content: [{ type: 'text', text: JSON.stringify(obj) }] });
+const fallo = (obj) => ({ isError: true, content: [{ type: 'text', text: JSON.stringify(restringido(obj) ? {error:AVISO_CONTENIDO} : obj) }] });
 
 let activas = 0;
 async function ejecutar(h, args, pet) {
@@ -116,7 +120,7 @@ async function ejecutar(h, args, pet) {
     // Una búsqueda que no encuentra nada suma en «(sin resultado) herramienta», sin el texto buscado (worker/busquedas.js).
     if (obj && (obj.encontrados === 0 || obj.encontradas === 0)) apuntar(pet, `${SIN_RESULTADO} ${h.nombre}`);
     if (h.salida) h.salida.parse(obj);
-    return await resultado(obj, !!(h.salida && h.copia));
+    return await resultado(obj, !!(h.salida && h.copia), h.nombre);
   } catch (e) {
     if (e instanceof Aviso) return fallo({ error: e.message, ...e.extra });
     if (e instanceof CuerpoGrande) return fallo({ error: 'Los datos solicitados superan el límite de lectura. Acota la consulta con filtros o fechas.' });
@@ -127,7 +131,6 @@ async function ejecutar(h, args, pet) {
 
 // --- Guiones y documentos ---------------------------------------------------------------------------------------
 
-const pedir = (texto) => ({ messages: [{ role: 'user', content: { type: 'text', text: texto } }] });
 const CIERRE = 'Da el periodo de cada cifra, cita su fuente y enlaza la página de ¿Cómo va España? que viene con él. Distingue las estadísticas oficiales de los estudios de OCU y otras fuentes no oficiales. No des opiniones ni atribuyas causas.';
 
 /** Guiones listos para usar: aparecen como órdenes o sugerencias en los programas que los enseñan. */
@@ -139,22 +142,22 @@ const GUIONES = [
   {
     nombre: 'radiografia_de_un_lugar', titulo: 'Radiografía de un lugar', descripcion: 'Los datos de un municipio, una provincia o una comunidad, comparados con España.',
     entrada: z.object({ lugar: z.string().trim().min(1).max(120).describe('Municipio, provincia o comunidad autónoma.') }),
-    hacer: ({ lugar }) => pedir(`Usa \`consultar_territorio\` con el lugar «${lugar}» y hazme su radiografía: población, paro, renta, vivienda y lo demás que haya, comparado con el conjunto de España. Añade con \`resultados_elecciones\` qué se votó allí en las últimas elecciones generales con datos. ${CIERRE}`),
+    hacer: ({ lugar }) => pedir(`Usa \`consultar_territorio\` con el lugar indicado y hazme su radiografía: población, paro, renta, vivienda y lo demás que haya, comparado con el conjunto de España. Añade con \`resultados_elecciones\` qué se votó allí en las últimas elecciones generales con datos. ${CIERRE}`, { lugar }),
   },
   {
     nombre: 'comparar_presidentes', titulo: 'Comparar presidentes con contexto', descripcion: 'Cómo se movió un indicador con cada presidente, con las mismas reglas y el aviso de contexto.',
     entrada: z.object({ indicador: z.string().trim().max(120).optional().describe('El indicador: paro, deuda, vivienda... Vacío para la tabla resumen.') }),
-    hacer: ({ indicador }) => pedir(`Usa \`comparar_presidentes\`${indicador ? ` con el indicador «${indicador}»` : ''} y enséñame cómo quedó con cada presidente del Gobierno. Transmite el aviso de contexto que trae la respuesta y lo que le tocó a cada uno, y no digas quién gobernó mejor. ${CIERRE}`),
+    hacer: ({ indicador }) => pedir(`Usa \`comparar_presidentes\`${indicador ? ` para el indicador solicitado` : ''} y enséñame cómo quedó con cada presidente del Gobierno. Transmite el aviso de contexto que trae la respuesta y lo que le tocó a cada uno, y no digas quién gobernó mejor. ${CIERRE}`, { indicador }),
   },
   {
     nombre: 'explicar_un_dato', titulo: 'Explicar un dato', descripcion: 'Un indicador explicado: qué mide, cuánto vale, cómo ha cambiado y cómo queda frente a la UE.',
     entrada: z.object({ indicador: z.string().trim().min(1).max(120).describe('El indicador: «tasa de paro», «IPC», «deuda pública»...') }),
-    hacer: ({ indicador }) => pedir(`Explícame el dato «${indicador}»: búscalo con \`buscar_indicadores\`, léelo con \`consultar_indicador\` y dime qué mide, cuánto vale ahora, cómo ha cambiado en un año y desde su máximo o mínimo, y cómo queda frente a la media de la UE si existe. Si aparece algún término técnico, acláralo con \`glosario\`. ${CIERRE}`),
+    hacer: ({ indicador }) => pedir(`Explícame el indicador solicitado: búscalo con \`buscar_indicadores\`, léelo con \`consultar_indicador\` y dime qué mide, cuánto vale ahora, cómo ha cambiado en un año y desde su máximo o mínimo, y cómo queda frente a la media de la UE si existe. Si aparece algún término técnico, acláralo con \`glosario\`. ${CIERRE}`, { indicador }),
   },
   {
     nombre: 'que_dice_la_prensa', titulo: '¿Qué dice la prensa?', descripcion: 'Cómo titula cada medio un asunto, con la orientación de cada uno según el CIS.',
     entrada: z.object({ asunto: z.string().trim().max(120).optional().describe('El asunto. Vacío para las noticias del día.') }),
-    hacer: ({ asunto }) => pedir(`Usa \`titulares_de_prensa\`${asunto ? ` con la consulta «${asunto}»` : ''} y enséñame cómo titula cada medio${asunto ? ' ese asunto' : ' las noticias que cuentan más medios a la vez'}, ordenados por la orientación que les da el CIS y con el enlace a cada titular. No resumas las noticias ni valores a los medios: solo titulares, enlaces y la nota de orientación con su explicación.`),
+    hacer: ({ asunto }) => pedir(`Usa \`titulares_de_prensa\`${asunto ? ` con el asunto indicado` : ''} y enséñame cómo titula cada medio${asunto ? ' ese asunto' : ' las noticias que cuentan más medios a la vez'}, ordenados por la orientación que les da el CIS y con el enlace a cada titular. No resumas las noticias ni valores a los medios: solo titulares, enlaces y la nota de orientación con su explicación.`, { asunto }),
   },
   {
     nombre: 'comprobar_un_texto', titulo: 'Comprobar las cifras de un texto', descripcion: 'Coteja las cifras de un artículo, un discurso o un informe con las series oficiales, una por una y con su periodo.',
@@ -167,11 +170,10 @@ const GUIONES = [
       '1) Léelo entero y saca cada afirmación que lleve una cifra sobre España, una comunidad, una provincia o un municipio: una fila por cifra, con la frase literal en `cita`. No resumas ni corrijas la frase.',
       '2) En cada fila pon qué mide (`dato`: «tasa de paro», «paro registrado», «IPC», «alquiler»; si el texto dice la estadística, búscala antes con `buscar_indicadores` y usa su identificador), el `valor` como número, la `unidad` tal como la da el texto, el `lugar` si no es España, y el `periodo` solo si el texto lo dice. Si la cifra es un cambio («sube un 12 % desde 2018»), `tipo: "variacion"` con `desde` y `sentido`. Si dice «más de», «casi» o «unos», ponlo en `matiz`. Si el texto nombra la estadística («según la EPA»), ponla en `fuente_citada`.',
       '3) Las causas, las opiniones, las previsiones, las promesas, los récords y los puestos en una clasificación van con `tipo: "otra"`: no se cotejan.',
-      `4) Pasa \`fecha_del_texto\`${fecha ? ` (${fecha})` : ' si la sabes'}: un texto antiguo citaba el dato de entonces. No pongas en ningún campo quién lo dice ni de qué partido o medio es.`,
+      `4) Pasa \`fecha_del_texto\`${fecha ? ' con la fecha indicada' : ' si la sabes'}: un texto antiguo citaba el dato de entonces. No pongas en ningún campo quién lo dice ni de qué partido o medio es.`,
       '5) Enséñame el resultado en una tabla: la cita, el veredicto, nuestro dato con su periodo, la fuente y el enlace. No lo resumas en «verdadero» o «falso» ni pongas nota al texto: el veredicto es sobre cada cifra. «Sin dato» y «no comparable» no son errores del texto. Di también qué afirmaciones con cifras no has podido pasar y por qué.',
       CIERRE,
-      ...(texto ? ['', 'Texto:', texto] : []),
-    ].join('\n')),
+    ].join('\n'), { texto, fecha }),
   },
 ];
 
@@ -221,6 +223,7 @@ function servidor(c) {
   s.registerResource('indicadores', 'comovaespana://indicadores', { title: 'Catálogo de indicadores', description: 'Todos los indicadores con su identificador, sección, unidad, frecuencia y fuente.', mimeType: 'application/json' }, async (uri) => {
     const ix = await cargarIndice({ env: entorno, origen: SITE });
     const lista = ix.lista.map((x) => ({ id: x.id, nombre: x.n, seccion: ix.secciones.get(x.s) ?? x.s, unidad: x.u, frecuencia: x.f, desde: x.t0, fuente: x.src, enlace: `${SITE}/indicador/${x.id}/` }));
+    if (restringido(lista) || restringido(ix.actualizado)) throw new Error(AVISO_CONTENIDO);
     return { contents: [{ uri: uri.href, mimeType: 'application/json', text: JSON.stringify({ actualizado: ix.actualizado, licencia: LICENSE.name, indicadores: lista }) }] };
   });
   s.registerResource('grafica', APP, { title: 'Gráfica de un indicador', description: 'La gráfica que se dibuja dentro del chat con la respuesta de `consultar_indicador` y `consultar_territorio`, con selector de años.', mimeType: APP_TIPO, _meta: { ui: APP_UI } }, async (uri) => ({
@@ -376,6 +379,13 @@ export async function rutasMcp(request, env, ctx, url) {
   } catch (e) {
     console.error('mcp control', e?.message);
     return new Response(JSON.stringify({ jsonrpc: '2.0', id: cuerpo?.id ?? null, error: { code: -32000, message: 'El control de capacidad no está disponible. Inténtalo dentro de un momento.' } }), { status: 503, headers: { 'content-type': 'application/json', 'retry-after': '60', 'cache-control': 'no-store', ...CORS } });
+  }
+  // Aplicar la cuota también a las peticiones rechazadas. Antes del SDK,
+  // para que tampoco un error de validación devuelva fragmentos de la entrada.
+  if (['tools/call', 'prompts/get', 'resources/read'].includes(cuerpo?.method) && restringido(cuerpo.params)) {
+    const id = cuerpo.id;
+    const valido = typeof id === 'number' || (typeof id === 'string' && !restringido(id));
+    return Response.json({jsonrpc:'2.0', id:valido ? id : null, error:{code:-32602, message:AVISO_CONTENIDO}}, {headers:CORS});
   }
   entorno = env;
   const pet = { ctx, cliente: clienteDe(request.headers.get('user-agent')) };
