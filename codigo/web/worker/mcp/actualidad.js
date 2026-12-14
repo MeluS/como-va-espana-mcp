@@ -1529,7 +1529,7 @@ async function aportadoEsteMes(ctx) {
 async function sociosHoy(ctx) {
   try {
     const s = await resumenSocios(ctx.env ?? {});
-    return sinVacios({ socios_hoy: s.socios, con_cuantos_se_llega_a_la_meta: s.meta, meta_al_mes_euros: s.meta_euros, cuota: 'La misma para todos: 3 € al mes o 30 € al año. Solo personas, nunca empresas, partidos ni organizaciones. No cierra ningún dato ni decide qué se publica.', hazte_socio: `${SITE}/socios/` });
+    return sinVacios({ socios_hoy: s.socios, fundadores: { primeros: s.meta, plazas_cubiertas: s.fundadores?.total, reconocimiento: 'Las primeras 50 altas con cuota pagada pueden figurar de forma permanente con su nombre abreviado, si lo eligen. Se puede pedir que se retire. Sin privilegios editoriales.' }, con_cuantos_se_llega_a_la_meta: s.meta, meta_al_mes_euros: s.meta_euros, cuota: 'La misma para todos: 3 € al mes o 30 € al año. Solo personas, nunca empresas, partidos ni organizaciones. No cierra ningún dato ni decide qué se publica.', hazte_socio: `${SITE}/socios/` });
   } catch { return null; }
 }
 

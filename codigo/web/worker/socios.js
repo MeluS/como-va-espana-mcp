@@ -24,7 +24,7 @@ const json = (obj, status = 200, cache = 'no-store') =>
   new Response(JSON.stringify(obj), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': cache } });
 
 /** Campos de Checkout para la cuota de socio (exportada para la prueba). */
-export function camposSocio(plan) {
+export function camposSocio(plan, fundador = false) {
   const mes = plan === 'mes';
   return {
     mode: 'subscription',
@@ -40,6 +40,7 @@ export function camposSocio(plan) {
     'metadata[persona]': 'si',
     'subscription_data[metadata][origen]': 'socio',
     'subscription_data[metadata][plan]': plan,
+    'subscription_data[metadata][fundador_publico]': fundador ? 'si' : 'no',
     // El nombre para la lista, opcional; se guarda solo como «Nombre I.».
     'custom_fields[0][key]': 'nombre',
     'custom_fields[0][type]': 'text',
@@ -75,7 +76,7 @@ export function leerSocio(e) {
     const meta = sd.metadata ?? {};
     const sub = sd.subscription ?? o.subscription;
     if (meta.origen === 'socio' && sub && Number(o.amount_paid) > 0) {
-      return { id: String(sub), plan: meta.plan === 'ano' ? 'ano' : 'mes', prueba, el: new Date((Number(o.status_transitions?.paid_at ?? o.created) || Date.now() / 1000) * 1000).toISOString() };
+      return { id: String(sub), publico: meta.fundador_publico === 'si', plan: meta.plan === 'ano' ? 'ano' : 'mes', prueba, el: new Date((Number(o.status_transitions?.paid_at ?? o.created) || Date.now() / 1000) * 1000).toISOString() };
     }
   }
   return null;
@@ -83,6 +84,23 @@ export function leerSocio(e) {
 
 async function tabla(env) {
   await env.DB.prepare('CREATE TABLE IF NOT EXISTS socios (id TEXT PRIMARY KEY, plan TEXT, nombre TEXT, prueba INTEGER NOT NULL DEFAULT 0, alta_el TEXT, ultimo_pago_el TEXT, oculto INTEGER NOT NULL DEFAULT 0)').run();
+}
+
+// Una fila por suscripción real con cuota cobrada. La numeración se conserva tras una baja.
+// El nombre se sigue leyendo de socios para respetar ocultaciones, incluso tras el alta.
+async function tablasCampana(env) {
+  await env.DB.batch([
+    env.DB.prepare('CREATE TABLE IF NOT EXISTS socios_primer_pago (numero INTEGER PRIMARY KEY AUTOINCREMENT, id TEXT UNIQUE NOT NULL, el TEXT NOT NULL, plan TEXT NOT NULL, publico INTEGER NOT NULL)'),
+    env.DB.prepare('CREATE TABLE IF NOT EXISTS socios_uso (dia TEXT PRIMARY KEY, inicios INTEGER NOT NULL DEFAULT 0, vistas INTEGER NOT NULL DEFAULT 0)'),
+  ]);
+}
+
+export async function captacionSocios(env, inicio) {
+  if (!env.DB) return null;
+  await tablasCampana(env);
+  const altas = await env.DB.prepare("SELECT COUNT(*) AS n, COUNT(CASE WHEN plan = 'ano' THEN 1 END) AS anuales FROM socios_primer_pago WHERE el >= ?1").bind(inicio).first();
+  const pagos = await env.DB.prepare("SELECT COALESCE(SUM(inicios), 0) AS n, COALESCE(SUM(vistas), 0) AS vistas FROM socios_uso WHERE dia >= ?1").bind(inicio).first();
+  return { vistas: pagos.vistas, inicios: pagos.n, altas: altas.n, anuales: altas.anuales, mensual: (altas.n - altas.anuales) * CUOTAS.mes + altas.anuales * CUOTAS.ano / 12 };
 }
 
 /** Lo llama el aviso de Stripe (apoyo-stripe.js) con cada evento ya firmado y del modo correcto. */
@@ -94,8 +112,13 @@ export async function apuntarSocio(env, e) {
     await env.DB.prepare('INSERT INTO socios (id, nombre, prueba, alta_el) VALUES (?1, ?2, ?3, ?4) ON CONFLICT(id) DO UPDATE SET nombre = excluded.nombre, alta_el = COALESCE(socios.alta_el, excluded.alta_el)')
       .bind(s.id, s.nombre, s.prueba ? 1 : 0, s.el).run();
   } else {
-    await env.DB.prepare("INSERT INTO socios (id, plan, prueba, alta_el, ultimo_pago_el) VALUES (?1, ?2, ?3, ?4, ?4) ON CONFLICT(id) DO UPDATE SET plan = excluded.plan, ultimo_pago_el = MAX(COALESCE(socios.ultimo_pago_el, ''), excluded.ultimo_pago_el)")
-      .bind(s.id, s.plan, s.prueba ? 1 : 0, s.el).run();
+    await tablasCampana(env);
+    await env.DB.batch([
+      env.DB.prepare("INSERT INTO socios (id, plan, prueba, alta_el, ultimo_pago_el) VALUES (?1, ?2, ?3, ?4, ?4) ON CONFLICT(id) DO UPDATE SET plan = excluded.plan, ultimo_pago_el = MAX(COALESCE(socios.ultimo_pago_el, ''), excluded.ultimo_pago_el)")
+        .bind(s.id, s.plan, s.prueba ? 1 : 0, s.el),
+      ...(s.prueba ? [] : [env.DB.prepare(`INSERT INTO socios_primer_pago (id, el, plan, publico) VALUES (?1, ?2, ?3, ?4)
+        ON CONFLICT(id) DO UPDATE SET el = MIN(el, excluded.el)`).bind(s.id, s.el, s.plan, Number(s.publico))]),
+    ]);
   }
   return true;
 }
@@ -114,7 +137,15 @@ export async function sociosActivos(env, ahora = Date.now()) {
 /** Cuántos socios hay y cuántos hacen falta para la meta de cada mes (META_MES, 150 €) con la cuota mensual. */
 export async function resumenSocios(env) {
   const { socios, nombres } = await sociosActivos(env).catch(() => ({ socios: 0, nombres: [] }));
-  return { socios, meta: sociosParaPagar(META_MES), meta_euros: META_MES, cuota: CUOTAS, nombres, stripe: estadoStripe(env) };
+  const meta = sociosParaPagar(META_MES);
+  let fundadores = null;
+  if (env.DB) {
+    await tablasCampana(env);
+    const { results } = await env.DB.prepare(`SELECT CASE WHEN p.publico = 1 AND s.oculto = 0 THEN s.nombre END AS nombre
+      FROM socios_primer_pago p JOIN socios s ON p.id = s.id WHERE s.prueba = 0 ORDER BY p.numero LIMIT ?1`).bind(meta).all();
+    fundadores = { total: results.length, nombres: results.map(f => f.nombre).filter(Boolean) };
+  }
+  return { socios, meta, meta_euros: META_MES, cuota: CUOTAS, nombres, fundadores, stripe: estadoStripe(env), demo: env.ENTORNO === 'dev' };
 }
 
 async function alta(request, env) {
@@ -126,14 +157,31 @@ async function alta(request, env) {
   const plan = c.plan === 'mes' || c.plan === 'ano' ? c.plan : null;
   if (!plan) return json({ ok: false, error: 'Elige la cuota: 3 € al mes o 30 € al año.' }, 400);
   if (c.persona !== true) return json({ ok: false, error: 'Ser socio es solo para personas: marca que pagas a título personal.' }, 400);
-  const s = await stripeCheckout(env, camposSocio(plan));
+  const s = await stripeCheckout(env, camposSocio(plan, c.fundador === true));
   let url = null;
   try { const u = new URL(s?.url ?? ''); if (u.protocol === 'https:' && u.hostname === 'checkout.stripe.com') url = u.href; } catch { /* sin URL */ }
   if (!url || s.livemode !== !modoPruebas(env)) return json({ ok: false, error: 'No se ha podido abrir el pago. Inténtalo de nuevo.' }, 503);
+  if (env.DB && s.livemode) {
+    try {
+      await tablasCampana(env);
+      await env.DB.prepare('INSERT INTO socios_uso (dia, inicios) VALUES (?1, 1) ON CONFLICT(dia) DO UPDATE SET inicios = inicios + 1')
+        .bind(new Date().toISOString().slice(0, 10)).run();
+    } catch { console.warn('No se pudo contar el inicio de la cuota'); }
+  }
   return json({ ok: true, url });
 }
 
 export async function rutasSocios(request, env, url) {
+  // Solo cuenta la página de alta abierta, no el contador de portada ni la vuelta de Stripe.
+  if (url.pathname === '/api/socios/vista' && request.method === 'POST') {
+    if (url.origin !== SITIO || request.headers.get('origin') !== SITIO || url.search || request.body) return new Response(null, { status: 400 });
+    if (env.DB && request.headers.get('DNT') !== '1' && request.headers.get('Sec-GPC') !== '1') {
+      await tablasCampana(env);
+      await env.DB.prepare('INSERT INTO socios_uso (dia, vistas) VALUES (?1, 1) ON CONFLICT(dia) DO UPDATE SET vistas = vistas + 1')
+        .bind(new Date().toISOString().slice(0, 10)).run();
+    }
+    return new Response(null, { status: 204 });
+  }
   if (url.pathname === '/api/socios' && request.method === 'GET') return json(await resumenSocios(env), 200, 'public, max-age=300');
   if (url.pathname === '/api/socios/alta' && request.method === 'POST') return alta(request, env);
   return null;
