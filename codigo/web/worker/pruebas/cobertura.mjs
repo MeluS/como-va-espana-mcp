@@ -43,6 +43,7 @@ const DATOS = {
   'historico/*.json': { fuera: 'la descarga nocturna los une a la serie (paro desde 1976); llegan dentro de consultar_indicador' },
   // El aviso de revisión caduca cuando cambia el dato. Se comprueba para cada serie en indicadores().
   'estado/revision-fuentes.json': ['consultar_indicador', { indicador: 'graduacion-eso' }, 'ultimo_dato'],
+  'estado/universidades.json': { fuera: 'diagnóstico de descarga por tabla para el panel. Las series se consultan en consultar_indicador' },
   'estado/reintentos.json': { fuera: 'lista interna del revisor de datos (reintentos.py); lo que se está reintentando lo da sobre_los_datos en control_de_calidad.se_esta_reintentando' },
   'cambios.json': { fuera: 'registro interno de qué cambió cada noche (fechas de las páginas para los buscadores)' },
   'cuentas-locales/deuda-viva.json': { fuera: 'deuda de cada ayuntamiento en miles de euros, de la que sale la serie ayto-deuda-habitante; la deuda por habitante llega en consultar_territorio y consultar_indicador' },
