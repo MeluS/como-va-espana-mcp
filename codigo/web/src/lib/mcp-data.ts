@@ -3,6 +3,7 @@ import { ambitoEspecial } from './ambito-indicador';
 // funciones que usan las páginas, para que un asistente reciba exactamente las cifras que enseña la web.
 // Se publican en /mcp-datos/ y solo los lee el Worker: su forma puede cambiar sin aviso (la API estable es /datos/).
 import { loadArticulosDatos } from './articulos-datos';
+import { articuloDatoEnTodas } from './articulos-lengua';
 import { kitMcp } from './kit-dato';
 import { alquilerContratosDe, loadSerpaviDetalle, type FilaAlquiler, type ZonaAlquiler } from './alquiler-barrios';
 import { loadCatalog, loadSeries, loadRegions, lastUpdate, placeName, PROVINCIAS, type Indicator } from './data';
@@ -266,7 +267,7 @@ export function mcpCalendar() {
       .map((p) => ({ fuente: p.fuente, nombre: p.nombre, titulo: p.titulo, inicio: p.inicio, fecha: p.fecha, hora: p.hora, periodo: p.periodo_texto, ids: p.ids, top: p.destacados, prevista: p.prevista, auto: p.auto, nota: p.nota ?? null, url: p.url })),
     recogidas: loadRecogidas().map((r) => ({ nombre: r.nombre, fuente: r.fuente, periodo: r.periodo_texto, recogida: r.recogida, ids: r.ids, sin_cambios: !!r.sin_cambios })),
     // El artículo de /noticias-de-datos/ de cada dato nuevo (ingest/articulos/datos.py): `ultimos_datos` lo enlaza en cada publicación.
-    articulos: loadArticulosDatos().filter((a) => Date.parse(a.publicado) >= desde).map((a) => ({ indicador: a.indicador, periodo: a.periodo_texto, titulo: a.titulo, slug: a.slug, publicado: a.publicado, kit: kitMcp(a) })),
+    articulos: loadArticulosDatos().filter((a) => Date.parse(a.publicado) >= desde).map((a) => ({ indicador: a.indicador, periodo: a.periodo_texto, titulo: a.titulo, slug: a.slug, publicado: a.publicado, kit: kitMcp(a), ...(articuloDatoEnTodas(a.slug) ? { traducido: true } : {}) })),
     // Las series por territorio con un periodo nuevo estos días (data/historial/territorios.json): `ultimos_datos` con `territorio`.
     // Lo que la web marca como nuevo (banda de la portada, etiqueta «Nuevo», ficha): lo llegado en los tres últimos días,
     // recogido a la hora o con la noche, agrupado como en la banda. `ultimos_datos` aplica la regla de las 24 horas.

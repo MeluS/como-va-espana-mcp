@@ -29,6 +29,7 @@ import { Aviso, abs, VIA, palabras, texto, fechaLarga, sinVacios, GRAFICA, IMAGE
 import { calendarioHref } from '../../src/i18n/paginas/calendario.ts';
 import { clasificacionHref } from '../../src/i18n/paginas/clasificaciones.ts';
 import { balanceHref, compararHref } from '../../src/i18n/balance/formato.ts';
+import { noticiasDatosHref } from '../../src/i18n/paginas/articulos.ts';
 import { dirce, tramoDirce, esComercioAEAT, desdeMetodoAEAT } from '../../src/lib/rupturas.ts';
 import { thin } from '../../src/lib/chart.ts';
 import { MAS_RECIENTE } from '../../src/lib/mas-reciente.ts';
@@ -1948,7 +1949,7 @@ async function ultimosDatos(ctx, args) {
   // La noticia de la web sobre ese dato (/noticias-de-datos/), si la hay: mismo indicador y mismo periodo.
   const noticiaDe = (p) => {
     const a = (K.articulos ?? []).find((x) => p.ids.includes(x.indicador) && x.periodo === p.periodo);
-    return a ? { noticia: { titulo: a.titulo, enlace: `${SITE}/noticias-de-datos/${a.slug}/`, publicada: a.publicado }, ...(a.kit ? { para_tu_pieza: a.kit } : {}) } : {};
+    return a ? { noticia: { titulo: a.titulo, enlace: `${SITE}/noticias-de-datos/${a.slug}/`, publicada: a.publicado, ...(a.traducido ? enLenguas(args.idioma, (l) => noticiasDatosHref(l, a.slug)) : {}) }, ...(a.kit ? { para_tu_pieza: a.kit } : {}) } : {};
   };
   // Como la banda «Nuevo hoy» y la franja «Última hora» de la web: un informe de un organismo de las últimas 24 horas va delante.
   const I = await cargar(ctx, ctx.canalConsumo === 'web' ? '/mcp-datos/informes-web.json' : '/mcp-datos/informes.json').catch(() => null);
@@ -2099,6 +2100,7 @@ export const INDICADORES = [
       limite: z.coerce.number().int().min(1).max(40).optional().describe('Cuántas publicaciones (o datos del lugar) como mucho (15 por defecto).'),
       territorio: texto(120).optional().describe('Solo los datos nuevos de un lugar: nombre del municipio, la provincia o la comunidad autónoma («Palencia», «Getafe», «Castilla y León»), o el código INE de cinco cifras de un municipio.'),
       tipo: z.enum(['municipio', 'provincia', 'comunidad', 'isla']).optional().describe('Con `territorio`, para elegir cuando el nombre vale para varios (Palencia es municipio y provincia). Sin él, el más pequeño.'),
+      idioma: IDIOMA_CONVERSACION,
     }),
     salida: SALIDA_ULTIMOS,
     hacer: ultimosDatos,

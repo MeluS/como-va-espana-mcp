@@ -4,6 +4,7 @@ import { readData, listData, loadCatalog, loadSeries } from './data';
 import { periodOf, periodLabel, fmtValue, computeDelta, tNum, cap } from './format';
 import { ocuPublicData, type OcuPublicEdition } from './ocu';
 import { tipoDato } from './serie-origen';
+import { informeEnTodas } from './articulos-lengua';
 
 export type Organismo = { clave: string; nombre: string; nombre_largo?: string; web: string; calendario?: string; vigilancia: string[]; sin_vigilancia?: string };
 export type InformePrevisto = {
@@ -100,7 +101,8 @@ export function mcpInformes(canal: 'web' | 'mcp' = 'mcp') {
     // `visto`: ya ha salido (yaVisto), y el MCP no lo da como próximo.
     informes: previstos.map((i) => { const v = yaVisto(i, vistos); return v ? { ...i, visto: v.detectado, visto_articulo: v.articulo } : i; }),
     vistos: vistos.filter((v) => v.estado === 'borrador').slice(0, 40),
-    articulos: loadArticulos(canal),
+    // `traducido`: el artículo está en inglés, catalán, gallego y euskera (el MCP da su enlace en `en_ingles`/`otras_lenguas`).
+    articulos: loadArticulos(canal).map((a) => (informeEnTodas(a.slug) ? { ...a, traducido: true } : a)),
   };
 }
 

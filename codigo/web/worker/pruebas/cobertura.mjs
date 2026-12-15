@@ -144,6 +144,11 @@ const DATOS = {
   'europa/parlamento-europeo/plenos/*.json': { fuera: 'Copia de cada sesión del Pleno que guarda el script para no volver a bajarla; lo que se vota y el voto de cada partido están en parlamento_europeo' },
   'ia/indicadores.json': ['consultar_indicador', { indicador: 'tasa-paro' }, 'resumen'],
   'ia/balance.json': ['balance_presidente', { presidente: 'Sánchez' }, 'resumen'],
+  // Traducciones con IA de los artículos que escribe la web (ingest/ia/traducir.py): el MCP da el texto una vez, en
+  // castellano, y el enlace a la página en cada lengua (`en_ingles`/`otras_lenguas`, con `idioma`).
+  'traducciones/articulos-datos/*.json': ['ultimos_datos', { dias: 45, limite: 40 }, null],
+  'traducciones/informes/*.json': ['informes_de_organismos', {}],
+  'traducciones/balance/*.json': { fuera: 'el «En resumen» del balance traducido para las páginas en otras lenguas; balance_presidente da el resumen una vez y el enlace a la página en cada lengua' },
   'ia/leyes.json': ['buscar_leyes', {}, null],
   'ia/secciones.json': ['resumen_de_espana', {}, null],
   'ia/semana.json': ['resumen_de_espana', {}, 'lo_ultimo'],
@@ -350,6 +355,15 @@ const SUBPAGINAS = {
   'ca/classificacions': ['comparar_territorios', { indicador: 'renta-media', nivel: 'municipios' }, 'otras_lenguas.ca.enlace'],
   'gl/clasificacions': ['comparar_territorios', { indicador: 'renta-media', nivel: 'municipios' }, 'otras_lenguas.gl.enlace'],
   'eu/sailkapenak': ['comparar_territorios', { indicador: 'renta-media', nivel: 'municipios' }, 'otras_lenguas.eu.enlace'],
+  // Noticias de datos e informes traducidos con IA: el MCP da cada artículo una vez y su enlace en cada lengua cuando está traducido.
+  'en/data-news': ['ultimos_datos', { dias: 45, limite: 40 }, null],
+  'ca/noticies-de-dades': ['ultimos_datos', { dias: 45, limite: 40 }, null],
+  'gl/noticias-de-datos': ['ultimos_datos', { dias: 45, limite: 40 }, null],
+  'eu/datu-berriak': ['ultimos_datos', { dias: 45, limite: 40 }, null],
+  'en/reports': ['informes_de_organismos', {}],
+  'ca/informes': ['informes_de_organismos', {}],
+  'gl/informes': ['informes_de_organismos', {}],
+  'eu/txostenak': ['informes_de_organismos', {}],
   'en/record': ['balance_presidente', { presidente: 'Sánchez' }, 'en_ingles.enlace'],
   'ca/balanc': ['balance_presidente', { presidente: 'Sánchez' }, 'otras_lenguas.ca.enlace'],
   'gl/balance': ['balance_presidente', { presidente: 'Sánchez' }, 'otras_lenguas.gl.enlace'],

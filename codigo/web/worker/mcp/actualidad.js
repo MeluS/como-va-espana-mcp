@@ -25,6 +25,7 @@ import { previsionesHref } from '../../src/i18n/paginas/previsiones.ts';
 import { impuestosHref } from '../../src/i18n/paginas/impuestos.ts';
 import { parametrosHref } from '../../src/i18n/paginas/parametros.ts';
 import { calendarioHref } from '../../src/i18n/paginas/calendario.ts';
+import { informesHref } from '../../src/i18n/paginas/articulos.ts';
 import { docentesHref, actividadHref, guiaHref, iaHref } from '../../src/i18n/docentes/textos.ts';
 import { datoCorto, buscar, ultimoDato, IDIOMA_CONVERSACION } from './herramientas.js';
 import { SALIDA_RESUMEN } from './contratos.js';
@@ -1753,7 +1754,7 @@ async function informesDeOrganismos(ctx, args) {
   };
   const datoArt = (d) => sinVacios({ indicador: d.nombre, valor: d.valor, periodo: d.periodo_texto, texto: `${d.valor} (${d.periodo_texto})`, fuente: d.fuente_larga || d.fuente, contexto: contextoDato(d), enlace: indicador(d.id) });
   if (args.articulo) {
-    const s = norm(args.articulo).replace(/^.*\/informes\//, '').replace(/\/$/, '');
+    const s = norm(args.articulo).replace(/^.*\/(informes|reports|txostenak)\//, '').replace(/\/$/, '');
     const a = (I.articulos ?? []).find((x) => x.slug === s || norm(x.titulo).includes(s) || x.url === args.articulo);
     if (!a) throw new Aviso(`No hay ningún artículo «${args.articulo}».`, { articulos: (I.articulos ?? []).slice(0, 10).map((x) => ({ articulo: x.slug, titulo: x.titulo })) });
     const enlace = `${SITE}/informes/${a.slug}/`;
@@ -1783,7 +1784,7 @@ async function informesDeOrganismos(ctx, args) {
       aviso: a.estudio_consumo
         ? 'Ficha de un estudio de OCU, organización de consumidores. Sus resultados son estudios o encuestas, no estadísticas oficiales. Los resultados disponibles respetan las condiciones de uso y la revisión de esta edición.'
         : `${a.ia === true ? 'Texto generado con inteligencia artificial' : `Resumen propio de ${SITE_NAME}`} a partir del informe de ${a.organismo_con_articulo}; las cifras y citas del resumen se comprobaron contra su texto. Lo que dice el informe pertenece a su fuente${a.organismo === 'ocu' ? ', una organización de consumidores, y no es una estadística oficial' : ''}; los \`datos_oficiales\` son el contexto de la web, con su periodo.${a.organismo === 'ocu' ? ' La publicación del resumen no depende del permiso de redistribución de tablas.' : ''}`,
-      enlace, como_citar: `${a.titulo}, ${VIA} (${enlace}), a partir del informe de ${a.organismo_con_articulo}.`,
+      enlace, ...(a.traducido ? enLenguasWeb(args.idioma, (l) => informesHref(l, a.slug)) : {}), como_citar: `${a.titulo}, ${VIA} (${enlace}), a partir del informe de ${a.organismo_con_articulo}.`,
     });
   }
   return {
