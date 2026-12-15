@@ -138,7 +138,7 @@ export function deltaEn(points: Point[], i: { id: string; unit: string; decimals
 /** Gráfica de líneas sencilla y en inglés (sin la franja de gobiernos ni el cursor de la ficha en español). La usan
  * también /ca/, /gl/ y /eu/ con sus rótulos (`es`, `ue`), su formato de número (`fmt`) y el signo del tanto por ciento
  * delante en euskera (`pctDelante`). */
-export function lineSvgEn(es: Point[], eu: Point[], opts: { unit: string; dec: number; aria: string; width?: number; height?: number; from?: string; fmt?: (v: number, dec: number) => string; es?: string; ue?: string; pctDelante?: boolean }): string {
+export function lineSvgEn(es: Point[], eu: Point[], opts: { unit: string; dec: number; aria: string; width?: number; height?: number; from?: string; fmt?: (v: number, dec: number) => string; es?: string; ue?: string; pctDelante?: boolean; mark?: { a: number; b: number | null }; events?: number[] }): string {
   const numEn = opts.fmt ?? numEnGb;
   // Con rótulos de otra lengua («Espainia % 10,18»), el margen derecho crece para que quepan.
   const W = opts.width ?? 720, H = opts.height ?? 300, L = 52, R = opts.es ? Math.max(92, Math.round(20 + 7.6 * (opts.es.length + 8))) : 92, T = 16, B = 30;
@@ -162,6 +162,17 @@ export function lineSvgEn(es: Point[], eu: Point[], opts: { unit: string; dec: n
     const y = Y(v).toFixed(1);
     s += `<line class="${Math.abs(v) < step / 1e6 && lo < 0 ? 'zero' : 'grid'}" x1="${L}" x2="${W - R}" y1="${y}" y2="${y}"/><text x="${L - 8}" y="${(Number(y) + 4).toFixed(1)}" text-anchor="end">${tick(v)}</text>`;
   }
+  // El mandato resaltado y los sucesos numerados (balance de mandato), como en la gráfica de la web en castellano.
+  const Xn = (x: number) => L + ((x - t0) / (t1 - t0 || 1)) * (W - L - R);
+  if (opts.mark) {
+    const ma = Math.max(opts.mark.a, t0), mb = Math.min(opts.mark.b ?? t1, t1);
+    if (mb > ma) s += `<rect class="mark" x="${Xn(ma).toFixed(1)}" y="${T}" width="${(Xn(mb) - Xn(ma)).toFixed(1)}" height="${(H - T - B).toFixed(1)}"/>`;
+  }
+  (opts.events ?? []).forEach((e, k) => {
+    if (e <= t0 || e >= t1) return;
+    const x = Xn(e).toFixed(1);
+    s += `<line class="event-line" x1="${x}" x2="${x}" y1="${T + 14}" y2="${H - B}"/><circle class="event-dot" cx="${x}" cy="${T + 8}" r="7"/><text class="event-n" x="${x}" y="${T + 11.5}" text-anchor="middle">${k + 1}</text>`;
+  });
   const y0 = Math.ceil(t0), y1 = Math.floor(t1), every = Math.max(1, Math.ceil((y1 - y0 + 1) / 8));
   for (let y = y0; y <= y1; y += every) {
     const x = L + ((y - t0) / (t1 - t0 || 1)) * (W - L - R);

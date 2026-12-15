@@ -344,7 +344,7 @@ export const yearsIn = (p: President) => p.days / 365.25;
 
 const DASH = ['', '7 4', '2 4', '10 3 2 3'];
 /** Dibuja los mandatos alineados. El presidente de la página va en trazo fuerte; los demás, en grises con distinto trazo. Las líneas no llevan color de partido; el nombre al final de cada una, sí. */
-export function alignedSvg(data: { series: Aligned[]; pp: boolean }, current: string, width: number, aria: string): string {
+export function alignedSvg(data: { series: Aligned[]; pp: boolean }, current: string, width: number, aria: string, rot?: { inicio: string; anos: (y: number) => string; fmt: (v: number, d: number) => string }): string {
   const wide = width >= 620;
   const height = wide ? 380 : 300;
   const all = data.series.flatMap((s) => s.pts);
@@ -357,7 +357,7 @@ export function alignedSvg(data: { series: Aligned[]; pp: boolean }, current: st
   const ticks = niceTicks(lo, hi, 4);
   lo = ticks[0];
   hi = ticks[ticks.length - 1];
-  const fmt = (v: number) => `${data.pp && v > 0 ? '+' : ''}${fmtNumber(v, 0).replace(/^-/, MINUS)}`;
+  const fmt = (v: number) => `${data.pp && v > 0 ? '+' : ''}${(rot ? rot.fmt(v, 0) : fmtNumber(v, 0)).replace(/^-/, MINUS)}`;
   const left = Math.max(...ticks.map((v) => fmt(v).length)) * 6.7 + 12;
   // En ancho, nombre y cambio al final de cada línea; en el móvil, solo el nombre.
   const labels = data.series.map((s) => (wide ? `${s.label} ${s.end}` : s.label));
@@ -376,7 +376,7 @@ export function alignedSvg(data: { series: Aligned[]; pp: boolean }, current: st
   for (let y = 0; y <= xMax + 1e-6; y += step) {
     // Sin rótulo si quedaría pegado a «Inicio».
     if (y > 0 && X(y) - X(0) < (wide ? 72 : 125)) continue;
-    const label = y === 0 ? 'Inicio' : `${y} ${y === 1 ? 'año' : 'años'}`;
+    const label = y === 0 ? (rot?.inicio ?? 'Inicio') : rot ? rot.anos(y) : `${y} ${y === 1 ? 'año' : 'años'}`;
     s += `<text x="${X(y).toFixed(1)}" y="${height - 8}" text-anchor="${y === 0 ? 'start' : 'middle'}">${label}</text>`;
   }
   // El presidente de la página se pinta el último para que quede encima.

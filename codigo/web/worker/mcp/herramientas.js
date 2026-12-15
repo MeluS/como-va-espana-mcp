@@ -28,6 +28,7 @@ import { ALQUILER, ANUNCIOS, alquilerAnunciado } from './alquiler.js';
 import { Aviso, abs, VIA, palabras, texto, fechaLarga, sinVacios, GRAFICA, IMAGEN, enLenguas } from './comun.js';
 import { calendarioHref } from '../../src/i18n/paginas/calendario.ts';
 import { clasificacionHref } from '../../src/i18n/paginas/clasificaciones.ts';
+import { balanceHref, compararHref } from '../../src/i18n/balance/formato.ts';
 import { dirce, tramoDirce, esComercioAEAT, desdeMetodoAEAT } from '../../src/lib/rupturas.ts';
 import { thin } from '../../src/lib/chart.ts';
 import { MAS_RECIENTE } from '../../src/lib/mas-reciente.ts';
@@ -1701,7 +1702,7 @@ async function compararPresidentes(ctx, args) {
       como_leer_la_tabla: 'En «A → B», A es el valor al empezar el mandato y B al acabar (o ahora). Los porcentajes sueltos son el cambio en el mandato; «al año», la media anual.',
       indicadores_que_se_pueden_comparar: porArea,
       como_seguir: 'Pasa `indicador` para ver uno de ellos con cada presidente. `balance_presidente` da el balance entero de uno.',
-      reglas: REGLAS, metodo: METODO, enlace: `${SITE}/balance/comparar/`,
+      reglas: REGLAS, metodo: METODO, enlace: `${SITE}/balance/comparar/`, ...enLenguas(args.idioma, compararHref),
       como_citar: `Comparativa de mandatos con datos oficiales, ${VIA} (${SITE}/balance/comparar/). ${aviso}`,
     };
   }
@@ -1720,7 +1721,7 @@ async function compararPresidentes(ctx, args) {
     mandatos: i.s.map((s) => ({ ...quien(s.p), periodos_nacionales: s.periodos, ...(tasa ? { media: s.b.replace(' de media en el mandato', ''), recorrido: s.ch, ...(s.sub ? { detalle: s.sub } : {}) } : { al_empezar: s.a, al_acabar: s.b, cambio: s.ch, ...(s.sub ? { detalle: s.sub } : {}) }) })),
     sin_serie: B.presidents.filter((p) => !i.s.some((s) => s.p === p.key)).map((p) => p.name),
     mejor_si: x.b === 'up' ? 'sube' : x.b === 'down' ? 'baja' : 'ni una cosa ni otra (indicador neutral)',
-    reglas: REGLAS, metodo: METODO, fuente: fuenteDe(x), enlace,
+    reglas: REGLAS, metodo: METODO, fuente: fuenteDe(x), enlace, ...enLenguas(args.idioma, compararHref, `?i=${x.id}`),
     como_citar: `${x.n} en cada mandato. Fuente: ${x.src}; cálculo de ${SITE_NAME} (${enlace}). ${aviso}`,
   };
 }
@@ -1799,7 +1800,7 @@ async function balancePresidente(ctx, args) {
     ...(p.balances.length > 1 ? { otros_balances: p.balances.filter((b) => b.id !== variante.id).map((b) => ({ desde: b.from, que_es: b.government ? 'contado desde ese Gobierno' : 'mandato entero', ...(b.government ? { como_pedirlo: `desde_gobierno: ${b.from.slice(0, 4)}` } : {}) })) } : {}),
     areas,
     como_seguir: 'Pasa `area` para ver todos los indicadores de un área, `valoracion` para quedarte con los que mejoran o empeoran, o `todos: true` para la lista entera.',
-    reglas: REGLAS, metodo: METODO, enlace, descargas: { csv: `${SITE}/balance/${variante.id}.csv` },
+    reglas: REGLAS, metodo: METODO, enlace, ...enLenguas(args.idioma, (l) => balanceHref(l, variante.id)), descargas: { csv: `${SITE}/balance/${variante.id}.csv` },
     como_citar: `Balance de mandato de ${p.name} (${bal.from.slice(0, 4)} – ${bal.to ? bal.to.slice(0, 4) : 'hoy'}), con datos oficiales y las mismas reglas para todos los presidentes, ${VIA} (${enlace}).`,
   };
 }
@@ -2060,7 +2061,7 @@ export const INDICADORES = [
     nombre: 'comparar_presidentes',
     titulo: 'Comparar los mandatos de los presidentes',
     descripcion: 'Compara cómo se movió un indicador con cada presidente del Gobierno (Aznar, Zapatero, Rajoy y Sánchez): el valor al empezar el mandato, al acabar y el cambio, con las mismas reglas para todos. Sin `indicador`, devuelve la tabla resumen de los mandatos (paro, afiliación, PIB, inflación, deuda, déficit, salario mínimo, pensiones, vivienda y prima de riesgo) y la lista de indicadores que se pueden comparar. La respuesta incluye un aviso de contexto: cada presidente recibió un país distinto y le tocó un mundo distinto.',
-    entrada: z.object({ indicador: texto().optional().describe(`${INDICADOR} Opcional: sin él se devuelve la tabla resumen.`) }),
+    entrada: z.object({ indicador: texto().optional().describe(`${INDICADOR} Opcional: sin él se devuelve la tabla resumen.`), idioma: IDIOMA_CONVERSACION }),
     hacer: compararPresidentes,
   },
   {
@@ -2073,6 +2074,7 @@ export const INDICADORES = [
       valoracion: z.enum(['mejor', 'peor', 'sin_cambio', 'sin_valorar']).optional().describe('Solo los indicadores con esa valoración.'),
       todos: z.boolean().optional().describe('Todos los indicadores del balance (más de 200 en los mandatos recientes) en vez de los principales.'),
       desde_gobierno: z.coerce.string().trim().max(10).optional().describe('Año en que empezó uno de sus gobiernos (por ejemplo 2020 o 2023 para Sánchez), para contar el balance desde ahí y no desde el principio.'),
+      idioma: IDIOMA_CONVERSACION,
     }),
     hacer: balancePresidente,
   },

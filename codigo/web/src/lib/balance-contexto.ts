@@ -126,8 +126,8 @@ export const SUCESOS: { t: number; label: string }[] = [
 
 // Avisos de lectura por indicador. `ids` admite el identificador entero o un prefijo acabado en «*».
 // `from` y `to` limitan el aviso a los balances cuyo periodo toca esas fechas.
-type Aviso = { ids: string[]; text: string; from?: string; to?: string };
-const AVISOS: Aviso[] = [
+export type Aviso = { ids: string[]; text: string; from?: string; to?: string };
+export const AVISOS: Aviso[] = [
   { ids: ['temporalidad', 'contratos-indefinidos', 'contratos-indefinidos-pct', 'contratos-temporales', 'contratos-firmados'], from: '2021-12-30', text: 'La reforma laboral de 2022 limitó los contratos temporales: parte del cambio viene de la propia norma.' },
   { ids: ['salario-minimo'], text: 'Lo fija el Gobierno por decreto.' },
   { ids: ['inversion-ferrocarril-real', 'inversion-carreteras-real', 'inversion-ferrocarril-habitante', 'inversion-carreteras-habitante', 'inversion-ferrocarril-km', 'inversion-ferrocarril-km-av', 'inversion-carreteras-km', 'red-alta-velocidad', 'red-ferroviaria', 'red-autovias'], text: 'Las obras tardan años: parte de lo que se invierte o se abre en un mandato se decidió en mandatos anteriores.' },
