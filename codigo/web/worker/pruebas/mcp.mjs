@@ -1527,6 +1527,10 @@ await caso('sobre_los_datos', {}, 'ok', (o) => assert.ok(o.otras_lenguas?.ca?.en
 await caso('consultar_indicador', { indicador: 'huelgas-numero', max_puntos: 2, idioma: 'eu' }, 'ok', (o) => assert.ok(!o.en_ingles && Object.keys(o.otras_lenguas ?? {}).join() === 'eu' && o.otras_lenguas.eu.nombre === 'Grebak', `idioma eu: ${JSON.stringify([o.en_ingles, o.otras_lenguas])}`));
 await caso('consultar_indicador', { indicador: 'huelgas-numero', max_puntos: 2, idioma: 'es' }, 'ok', (o) => assert.ok(!o.en_ingles && !o.otras_lenguas, 'idioma es: sin otras lenguas'));
 await caso('sobre_los_datos', { idioma: 'gl' }, 'ok', (o) => assert.ok(!o.en_ingles?.secciones && o.otras_lenguas?.secciones?.every((x) => x.gl && !x.ca && !x.eu), 'sobre_los_datos con idioma gl'));
+await caso('consultar_territorio', { lugar: 'Getafe' }, 'ok', (o) => assert.ok(o.en_ingles?.enlace === 'https://comovaespana.es/en/municipality/getafe/' && o.otras_lenguas?.eu?.enlace === 'https://comovaespana.es/eu/udalerria/getafe/' && o.otras_lenguas.gl.enlace.endsWith('/gl/concello/getafe/'), `Getafe en otras lenguas: ${JSON.stringify([o.en_ingles, o.otras_lenguas])}`));
+await caso('consultar_territorio', { lugar: 'Andalucía' }, 'ok', (o) => assert.ok(o.en_ingles?.nombre === 'Andalusia' && o.en_ingles.enlace === 'https://comovaespana.es/en/regions/andalucia/' && o.otras_lenguas?.ca?.enlace === 'https://comovaespana.es/ca/territoris/andalucia/', `Andalucía en otras lenguas: ${JSON.stringify([o.en_ingles, o.otras_lenguas])}`));
+await caso('consultar_territorio', { lugar: 'Valencia', tipo: 'provincia', idioma: 'ca' }, 'ok', (o) => assert.ok(!o.en_ingles && Object.keys(o.otras_lenguas ?? {}).join() === 'ca' && o.otras_lenguas.ca.nombre === 'València' && o.otras_lenguas.ca.enlace.endsWith('/ca/territoris/valencia/'), `Valencia con idioma ca: ${JSON.stringify([o.en_ingles, o.otras_lenguas])}`));
+await caso('consultar_territorio', { lugar: 'Getafe', idioma: 'es' }, 'ok', (o) => assert.ok(!o.en_ingles && !o.otras_lenguas, 'idioma es: sin otras lenguas'));
 await caso('sobre_los_datos', {}, 'ok', (o) => assert.ok(o.en_ingles?.secciones?.length >= 12 && o.en_ingles.secciones.some((x) => x.seccion === 'empleo' && x.enlace === 'https://comovaespana.es/en/jobs/') && o.otras_lenguas?.secciones?.some((x) => x.seccion === 'empleo' && x.eu?.enlace === 'https://comovaespana.es/eu/enplegua/' && x.ca?.nombre === 'Ocupació i salaris'), `sobre_los_datos: sin las secciones en otras lenguas ${JSON.stringify(o.en_ingles?.secciones?.[0])}`));
 await caso('sobre_los_datos', {}, 'ok', (o) => assert.ok(o.material_docente?.actividades?.length >= 12 && o.material_docente.actividades.every((a) => a.actividad && a.titulo && /\/docentes\/[a-z0-9-]+\/$/.test(a.enlace)) && o.material_docente.enlace.endsWith('/docentes/') && o.en_ingles?.enlace.endsWith('/en/'), `sobre_los_datos: sin el material docente o el inglés ${JSON.stringify(o.material_docente)}`));
 // Actividades de clase: la lista, los filtros y cada actividad con su currículo, respuestas y la solución de la página.
@@ -1734,7 +1738,8 @@ if (hayDist) {
     // El widget de un lugar lo genera el Worker (worker/widget-lugar.js): lo prueban widget-lugar.mjs y el bloque de arriba.
     if (sinQ.startsWith('/insertar/lugar/')) continue;
     // Las fichas de los municipios de menos de 1.000 habitantes no son ficheros: las sirve el Worker (worker/municipios-pequenos.js).
-    if ((sinQ.startsWith('/municipio/') || sinQ.startsWith('/como-va/')) && !fs.existsSync(f)) {
+    // Y las de los municipios en inglés, catalán, gallego y euskera (worker/municipios-lenguas.js).
+    if ((sinQ.startsWith('/municipio/') || sinQ.startsWith('/como-va/') || /^\/(en\/municipality|ca\/municipi|gl\/concello|eu\/udalerria)\//.test(sinQ)) && !fs.existsSync(f)) {
       if (!html.has(sinQ)) { const r = await fetch(new URL(sinQ, URL_MCP)); html.set(sinQ, r.ok ? await r.text() : null); }
       const pag = html.get(sinQ);
       if (pag == null) { rotos++; fallos.push(`Enlace que no existe: ${u}\n    en ${de}`); }

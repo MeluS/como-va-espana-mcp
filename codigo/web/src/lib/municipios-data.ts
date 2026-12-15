@@ -169,6 +169,7 @@ export function muniOfProv(pv: string): MuniRow[] {
 }
 
 let vecinosCache: Map<string, string[]> | null = null;
+let vecinosFilas: Map<string, MuniRow> | null = null;
 /** Los municipios que lindan con este, sacados de los mapas de cada provincia (comparten algún vértice de la frontera).
  *  Si no linda con ninguno de su provincia (una isla), los más cercanos por el centro del mapa. Del más al menos poblado. */
 export function vecinos(code: string, max = 8): MuniRow[] {
@@ -199,6 +200,6 @@ export function vecinos(code: string, max = 8): MuniRow[] {
       }
     }
   }
-  const rows = new Map(loadMunicipios().rows.map((r) => [r[0], r]));
+  const rows = (vecinosFilas ??= new Map(loadMunicipios().rows.map((r) => [r[0], r])));
   return (vecinosCache.get(code) ?? []).map((c) => rows.get(c)).filter((r): r is MuniRow => !!r).sort((a, b) => (b[2] ?? 0) - (a[2] ?? 0)).slice(0, max);
 }
