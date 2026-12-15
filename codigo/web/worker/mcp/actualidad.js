@@ -19,7 +19,7 @@ import { zonasResumen } from '../../src/lib/zonas-tensionadas.ts';
 import { buscarSocios } from '../../src/lib/comercio.ts';
 import { recogida } from './recogida.js';
 import { Aviso, VIA, n, pct, eur, fechaLarga, fechaHora, slug, sinVacios, terminos, registroDe, buscarLineas, texto, limite } from './comun.js';
-import { datoCorto, buscar, ultimoDato } from './herramientas.js';
+import { datoCorto, buscar, ultimoDato, IDIOMA_CONVERSACION } from './herramientas.js';
 import { SALIDA_RESUMEN } from './contratos.js';
 import { aportacionesDelMes } from '../apoyo.js';
 import { estadoStripe } from '../apoyo-stripe.js';
@@ -27,6 +27,8 @@ import { resumenSocios } from '../socios.js';
 import { sueldoNeto, puestoSalario, frasePuesto, COTIZACION, COTIZACION_EMPRESA } from '../../src/lib/nomina.ts';
 import { reciboImpuestos } from '../../src/lib/recibo.ts';
 import { portadaVigente } from './titulares-portada.js';
+import { RUTAS_SECCION, seccionHref } from '../../src/i18n/paginas-seccion.ts';
+import { seccionEn } from '../../src/lib/traducciones.ts';
 
 const leer = async (ctx, ruta, que) => {
   const v = await cargar(ctx, ruta);
@@ -1679,9 +1681,9 @@ async function sobre(ctx, args) {
     },
     // Podcast semanal (11-12-2026): el boletín de los lunes leído con voz sintética; las cifras son las del boletín.
     podcast: await podcastResumen(ctx),
-    en_ingles: { que_es: 'How is Spain doing?: portada con 50 cifras destacadas, la ficha en inglés de cada indicador (todos, ordenados por secciones) y la explicación del servidor MCP en inglés. El nombre en inglés y la página de cada indicador van en `en_ingles` de `consultar_indicador`.', enlace: `${SITE}/en/`, servidor_mcp: `${SITE}/en/mcp/` },
-    // Catalán, gallego y euskera (idea A4, 11-12-2026): portada y, desde el 15-12-2026, la ficha de cada indicador.
-    otras_lenguas: { que_es: 'Com va Espanya? (catalán), Como vai España? (gallego) y Nola dabil Espainia? (euskera): portada con 50 cifras destacadas y la ficha de cada indicador (todos, ordenados por secciones), con la cifra, el periodo, la UE, las comunidades y la fuente. El nombre y la página de cada indicador en cada lengua van en `otras_lenguas` de `consultar_indicador`.', ca: `${SITE}/ca/`, gl: `${SITE}/gl/`, eu: `${SITE}/eu/` },
+    en_ingles: { que_es: 'How is Spain doing?: portada con 50 cifras destacadas, la página de cada sección (titular, todos sus indicadores, listas, gráficas, comparación con la UE y comunidades, en `secciones`), la ficha en inglés de cada indicador y la explicación del servidor MCP en inglés. El nombre en inglés y la página de cada indicador van en `en_ingles` de `consultar_indicador`.', enlace: `${SITE}/en/`, servidor_mcp: `${SITE}/en/mcp/`, secciones: (args.idioma && args.idioma !== 'en') ? undefined : Object.keys(RUTAS_SECCION).map((k) => ({ seccion: k, nombre: seccionEn('en', k), enlace: `${SITE}${seccionHref('en', k)}` })) },
+    // Catalán, gallego y euskera (idea A4, 11-12-2026): portada y, desde el 15-12-2026, la ficha de cada indicador y la página de cada sección.
+    otras_lenguas: { que_es: 'Com va Espanya? (catalán), Como vai España? (gallego) y Nola dabil Espainia? (euskera): portada con 50 cifras destacadas, la página de cada sección (en `secciones`, con su dirección en cada lengua) y la ficha de cada indicador, con la cifra, el periodo, la UE, las comunidades y la fuente. El nombre y la página de cada indicador en cada lengua van en `otras_lenguas` de `consultar_indicador`.', ca: `${SITE}/ca/`, gl: `${SITE}/gl/`, eu: `${SITE}/eu/`, secciones: (args.idioma && !['ca', 'gl', 'eu'].includes(args.idioma)) ? undefined : Object.keys(RUTAS_SECCION).map((k) => ({ seccion: k, ...Object.fromEntries(['ca', 'gl', 'eu'].filter((l) => !args.idioma || args.idioma === l).map((l) => [l, { nombre: seccionEn(l, k), enlace: `${SITE}${seccionHref(l, k)}` }])) })) },
     como_citar: 'Cada respuesta trae un campo `como_citar` con el dato o estudio, su periodo, la fuente y la dirección de la página. Los estudios OCU se identifican como encuestas o estudios de consumo.',
     limites: ['Los datos dicen qué pasó, no por qué: no atribuyen causas.', 'Las series cambian cuando la fuente revisa sus datos: `ver: "revisiones"` las recoge.', 'Los textos marcados como generados con inteligencia artificial pueden contener errores; las cifras no pasan por ningún modelo.'],
     mas: { metodologia: `${SITE}/metodologia/`, neutralidad: `${SITE}/metodologia/#neutralidad`, fe_de_erratas: `${SITE}/erratas/`, estado_de_los_datos: `${SITE}/estado/`, datos_abiertos_y_api: `${SITE}/datos-abiertos/`, servidor_mcp: `${SITE}/mcp/`, glosario: `${SITE}/glosario/`, contacto: `${SITE}/contacto/` },
@@ -2077,6 +2079,7 @@ export const ACTUALIDAD = [
     descripcion: 'De dónde salen los datos de ¿Cómo va España? y cómo usarlos: las reglas de la web, la licencia (CC BY 4.0), cómo citar, los organismos de origen, la fe de erratas, el registro de cambios de la web (`ver: "cambios"`: qué se ha añadido y cuándo), las revisiones que hacen las fuentes oficiales de datos ya publicados y cuándo terminó la última descarga completa de los datos (`control_de_calidad.recogida`). Úsalo cuando haga falta explicar la fiabilidad, el origen o la licencia de un dato, si los datos están al día, cuánto cuesta la web, cómo se paga y sus cuentas de cada mes (lo que entra y lo que cuesta, `financiacion.cuentas_por_mes`), o cómo escribir a la web (correo de contacto para prensa, propuestas y colaboradores, y qué perfiles se buscan). Para guías de trabajo y plantillas Excel, `ver: "profesionales"`. Para periodistas y verificadores, `ver: "prensa"`: los diez errores frecuentes al contar un dato y el kit de prensa (logos, cómo presentar la web). Trae también la lista de actividades para docentes (`material_docente`; el detalle, con `actividades_de_clase`) la versión en inglés de la web (`en_ingles`) y la de catalán, gallego y euskera (`otras_lenguas`).',
     entrada: z.object({
       ver: z.enum(['general', 'fuentes', 'erratas', 'revisiones', 'cambios', 'prensa', 'profesionales']).optional().describe('`general` (por defecto), `fuentes` (organismos), `erratas` (correcciones de la web), `revisiones` (cambios de las fuentes), `cambios` (lo que se ha ido añadiendo a la web, con su fecha), `profesionales` (guías y plantillas de Excel) o `prensa` (para periodistas: los diez errores frecuentes al contar un dato, con un ejemplo con el último dato, logos, textos para presentar la web y cómo se financia).'),
+      idioma: IDIOMA_CONVERSACION,
       limite: limite(50, 20),
     }),
     hacer: sobre,
