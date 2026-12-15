@@ -6,6 +6,9 @@
 import { computeDelta, datoAntiguo, yearAgo, fmtNumber, type Point } from './format';
 import { EN_GROUPS } from './en';
 import { TRAD, unidadEn } from './traducciones';
+import { CA_MES, GL_MES, EU_MES, periodoCa, periodoGl, periodoEu, antiguoCa, antiguoGl, antiguoEu, urteaEu } from './periodos-lengua';
+
+export { urteaEu };
 
 export type Lengua = 'ca' | 'gl' | 'eu';
 export const LENGUAS: Lengua[] = ['ca', 'gl', 'eu'];
@@ -47,72 +50,7 @@ export interface Def {
   pctDelante: boolean;
 }
 
-// ——— Periodos ———
-const CA_MES = ['gener', 'febrer', 'març', 'abril', 'maig', 'juny', 'juliol', 'agost', 'setembre', 'octubre', 'novembre', 'desembre'];
-const GL_MES = ['xaneiro', 'febreiro', 'marzo', 'abril', 'maio', 'xuño', 'xullo', 'agosto', 'setembro', 'outubro', 'novembro', 'decembro'];
-const EU_MES = ['urtarrila', 'otsaila', 'martxoa', 'apirila', 'maiatza', 'ekaina', 'uztaila', 'abuztua', 'iraila', 'urria', 'azaroa', 'abendua'];
-
-const ORD_CA = ['1r', '2n', '3r', '4t'];
-/** «de gener», «d'abril». */
-const deCa = (m: string) => (/^[aeiouàèéíòóú]/i.test(m) ? `d'${m}` : `de ${m}`);
-
-function periodoCa(t: string, moment?: string, short = false): string {
-  const y = t.slice(0, 4);
-  if (moment === 'inicio' && t.length === 4) return `1 de gener de ${y}`;
-  if (moment === 'inicio' && t[5] === 'Q') return `1 ${deCa(CA_MES[(Number(t[6]) - 1) * 3])} de ${y}`;
-  if (t.length === 4) return y;
-  if (t[5] === 'Q') return short ? `T${t[6]} ${y}` : `${ORD_CA[Number(t[6]) - 1]} trimestre de ${y}`;
-  if (t[5] === 'S') return short ? `S${t[6]} ${y}` : `${ORD_CA[Number(t[6]) - 1]} semestre de ${y}`;
-  const m = CA_MES[Number(t.slice(5, 7)) - 1];
-  if (t.length === 7) return short ? `${m.slice(0, 3)}. ${y}` : `${m} de ${y}`;
-  return `${Number(t.slice(8, 10))} ${deCa(short ? `${m.slice(0, 3)}.` : m)} de ${y}`;
-}
-function antiguoCa(p: string): string {
-  if (/^\d{4}$/.test(p)) return `Dada de ${p}`;
-  if (/^\d/.test(p)) return `Dada del ${p}`;
-  return `Dada ${deCa(p)}`;
-}
-
-function periodoGl(t: string, moment?: string, short = false): string {
-  const y = t.slice(0, 4);
-  if (moment === 'inicio' && t.length === 4) return `1 de xaneiro de ${y}`;
-  if (moment === 'inicio' && t[5] === 'Q') return `1 de ${GL_MES[(Number(t[6]) - 1) * 3]} de ${y}`;
-  if (t.length === 4) return y;
-  if (t[5] === 'Q') return short ? `T${t[6]} ${y}` : `${t[6]}.º trimestre de ${y}`;
-  if (t[5] === 'S') return short ? `S${t[6]} ${y}` : `${t[6]}.º semestre de ${y}`;
-  const m = GL_MES[Number(t.slice(5, 7)) - 1];
-  if (t.length === 7) return short ? `${m.slice(0, 3)}. ${y}` : `${m} de ${y}`;
-  return `${Number(t.slice(8, 10))} de ${short ? `${m.slice(0, 3)}.` : m} de ${y}`;
-}
-function antiguoGl(p: string): string {
-  if (/^\d{4}$/.test(p)) return `Dato de ${p}`;
-  if (/^\d/.test(p)) return `Dato do ${p}`;
-  return `Dato de ${p}`;
-}
-
-/** Sufijo del año en euskera: «2026ko», «2021eko», «2010eko», «2011ko». Depende de cómo se lee el número. */
-export function urteaEu(y: string | number): string {
-  const n = Number(y), r = n % 100, u = n % 10;
-  let eko = false;
-  if (r === 11) eko = false;
-  else if (u === 1 || u === 5) eko = true; // bat → bateko, bost → bosteko
-  else if (u === 0 && r !== 0) eko = Math.floor(r / 10) % 2 === 1; // hamar, hogeita hamar… → hamarreko; hogei, berrogei… → hogeiko
-  return `${n}${eko ? 'eko' : 'ko'}`;
-}
-/** El día en euskera va en absolutivo: «azaroaren 30a». */
-const egunaEu = (d: number) => `${d}a`;
-
-function periodoEu(t: string, moment?: string, short = false): string {
-  const y = t.slice(0, 4);
-  if (moment === 'inicio' && t.length === 4) return `${urteaEu(y)} urtarrilaren 1a`;
-  if (moment === 'inicio' && t[5] === 'Q') return `${urteaEu(y)} ${EU_MES[(Number(t[6]) - 1) * 3]}ren 1a`;
-  if (t.length === 4) return y;
-  if (t[5] === 'Q') return short ? `${y} H${t[6]}` : `${urteaEu(y)} ${t[6]}. hiruhilekoa`;
-  if (t[5] === 'S') return short ? `${y} S${t[6]}` : `${urteaEu(y)} ${t[6]}. seihilekoa`;
-  const m = EU_MES[Number(t.slice(5, 7)) - 1];
-  if (t.length === 7) return short ? `${urteaEu(y)} ${m.slice(0, 3)}.` : `${urteaEu(y)} ${m}`;
-  return `${urteaEu(y)} ${m}ren ${egunaEu(Number(t.slice(8, 10)))}`;
-}
+// ——— Periodos ——— (en lib/periodos-lengua.ts, que también usa el navegador sin cargar las traducciones)
 
 // ——— Comunidades autónomas (por código del INE) ———
 const CCAA_CA: Record<string, string> = { '01': 'Andalusia', '02': 'Aragó', '03': 'Astúries', '04': 'Illes Balears', '05': 'Canàries', '06': 'Cantàbria', '07': 'Castella i Lleó', '08': 'Castella-la Manxa', '09': 'Catalunya', '10': 'Comunitat Valenciana', '11': 'Extremadura', '12': 'Galícia', '13': 'Madrid', '14': 'Múrcia', '15': 'Navarra', '16': 'País Basc', '17': 'La Rioja', '18': 'Ceuta', '19': 'Melilla' };
@@ -330,7 +268,7 @@ const GL: Def = {
 // ——— Euskera ———
 const EU: Def = {
   code: 'eu', nombre: 'Euskara', enLengua: 'Euskaraz', sitio: 'Nola dabil Espainia?', locale: 'eu_ES', ruta: 'adierazlea',
-  meses: EU_MES, periodo: periodoEu, antiguo: (p) => `Datua: ${p}`, ccaa: CCAA_EU, pctDelante: true,
+  meses: EU_MES, periodo: periodoEu, antiguo: antiguoEu, ccaa: CCAA_EU, pctDelante: true,
   grupos: {
     jobs: { name: 'Lana eta soldatak', lead: 'Langabezia, enplegua eta irabaziak.' },
     economy: { name: 'Ekonomia', lead: 'Hazkundea, ekoizpena eta munduko gainerako herrialdeekiko merkataritza.' },

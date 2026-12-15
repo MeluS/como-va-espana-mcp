@@ -18,7 +18,8 @@ import { buscarAlimento, textoOrigen, textoOM, periodoConsumo, unidadConsumo, te
 import { zonasResumen } from '../../src/lib/zonas-tensionadas.ts';
 import { buscarSocios } from '../../src/lib/comercio.ts';
 import { recogida } from './recogida.js';
-import { Aviso, VIA, n, pct, eur, fechaLarga, fechaHora, slug, sinVacios, terminos, registroDe, buscarLineas, texto, limite } from './comun.js';
+import { Aviso, VIA, n, pct, eur, fechaLarga, fechaHora, slug, sinVacios, terminos, registroDe, buscarLineas, texto, limite, enLenguas } from './comun.js';
+import { calculadorasHref } from '../../src/i18n/paginas/calculadoras.ts';
 import { datoCorto, buscar, ultimoDato, IDIOMA_CONVERSACION } from './herramientas.js';
 import { SALIDA_RESUMEN } from './contratos.js';
 import { aportacionesDelMes } from '../apoyo.js';
@@ -1250,6 +1251,7 @@ async function calculadoras(ctx, args) {
     return a;
   };
   const pieIpc = { fuente: { nombre: 'INE, Índice de Precios de Consumo (variación anual del índice general)', url: 'https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176802' }, datos_hasta: ultimoIpc, ...(avisoIpc ? { estado_del_ultimo_ipc: K.ipcEstado, aviso: avisoIpc } : {}), como_se_calcula: `Se encadena la variación anual del IPC de cada ${K.month}, como en la calculadora de la web.` };
+  const lenguas = (ancla) => enLenguas(args.idioma, calculadorasHref, `#${ancla}`);
   const cita = (que) => `${que}, calculado con datos oficiales, ${VIA} (${enlace}).`;
   const c = args.calculo;
   if (c === 'lo_que_ha_subido_la_vida') {
@@ -1259,7 +1261,7 @@ async function calculadoras(ctx, args) {
       subida_de_los_precios: `${n((f - 1) * 100, 1)} %`,
       resultado: `${n(imp)} € de ${K.month} de ${a} equivalen a ${n(imp * f)} € de ${ultimoIpc}.`,
       al_reves: `${n(imp)} € de hoy equivalen a ${n(imp / f)} € de ${a}.`,
-      ...pieIpc, enlace: `${enlace}#inflacion`, como_citar: cita('Lo que ha subido la vida') + (avisoIpc ? ` ${avisoIpc}` : ''),
+      ...pieIpc, enlace: `${enlace}#inflacion`, ...lenguas('inflacion'), como_citar: cita('Lo que ha subido la vida') + (avisoIpc ? ` ${avisoIpc}` : ''),
     };
   }
   if (c === 'sueldo_frente_a_precios') {
@@ -1270,7 +1272,7 @@ async function calculadoras(ctx, args) {
       calculo: 'Tu sueldo frente a los precios', desde: `${K.month} de ${a}`, hasta: ultimoIpc,
       poder_de_compra: Math.abs(d) < 0.05 ? 'Igual' : `${d > 0 ? '+' : '−'}${n(Math.abs(d), 1)} %`,
       resultado: `El sueldo ha ${rise >= 0 ? 'subido' : 'bajado'} un ${n(Math.abs(rise), 1)} % y los precios han subido un ${n((f - 1) * 100, 1)} %. Para comprar hoy lo mismo que entonces con ${n(args.sueldo_entonces)} € hacen falta ${n(need)} €.`,
-      ...pieIpc, enlace: `${enlace}#sueldo`, como_citar: cita('Sueldo frente a los precios') + (avisoIpc ? ` ${avisoIpc}` : ''),
+      ...pieIpc, enlace: `${enlace}#sueldo`, ...lenguas('sueldo'), como_citar: cita('Sueldo frente a los precios') + (avisoIpc ? ` ${avisoIpc}` : ''),
     };
   }
   if (c === 'cuota_hipoteca') {
@@ -1303,7 +1305,7 @@ async function calculadoras(ctx, args) {
       comparacion: fijo ? null : [otro('el euríbor de hace un año', K.euriborPrev, K.t.euribor_hace_un_ano), otro('el más alto desde 2000', K.euriborMax, K.t.euribor_max), otro('el más bajo desde 2000', K.euriborMin, K.t.euribor_min)].filter(Boolean),
       fuente: { nombre: 'Banco Central Europeo, euríbor a 12 meses (media mensual)', url: `${SITE}/indicador/euribor-12m/` },
       como_se_calcula: 'Préstamo francés: cuotas mensuales iguales. Sin comisiones ni seguros. En una variable la cuota cambia cuando se revisa el euríbor.',
-      enlace: `${enlace}#hipoteca`, como_citar: cita('Cuota de una hipoteca con el euríbor actual'),
+      enlace: `${enlace}#hipoteca`, ...lenguas('hipoteca'), como_citar: cita('Cuota de una hipoteca con el euríbor actual'),
     });
   }
   if (c === 'sueldo_neto') {
@@ -1328,7 +1330,7 @@ async function calculadoras(ctx, args) {
       avisos: ['Es una estimación para un asalariado del Régimen General, sin discapacidad ni otras circunstancias personales. No sirve para el País Vasco y Navarra, que tienen sus propias tablas de retención, ni para Ceuta, Melilla y La Palma, donde la retención es menor.', 'La retención es lo que se descuenta en la nómina, no el impuesto final: la declaración de la renta puede salir a pagar o a devolver, y en ella sí cuenta la comunidad autónoma.', D && Number(D.periodo) < N.ejercicio ? `Los deciles de salarios son de ${D.periodo}, el último año publicado por el INE; el sueldo se calcula con las reglas de ${N.ejercicio}.` : null].filter(Boolean),
       fuente: { nombre: `Agencia Tributaria, algoritmo de cálculo del tipo de retención del IRPF de ${N.ejercicio}; Seguridad Social, bases y tipos de cotización de ${N.ejercicio}`, url: 'https://sede.agenciatributaria.gob.es/Sede/Retenciones.shtml' },
       como_se_calcula: 'Cotización: contingencias comunes, desempleo, formación profesional y mecanismo de equidad intergeneracional sobre el sueldo de cada mes con las pagas prorrateadas, hasta la base máxima, más la cuota de solidaridad por lo que la supera. Retención: el algoritmo de la Agencia Tributaria (gastos, reducción por rendimientos del trabajo, mínimo personal y por hijos, escala y límites). Los hijos cuentan por mitades salvo en la situación monoparental.',
-      enlace: `${enlace}#neto`, como_citar: cita(`Sueldo neto con las reglas de ${N.ejercicio}`),
+      enlace: `${enlace}#neto`, ...lenguas('neto'), como_citar: cita(`Sueldo neto con las reglas de ${N.ejercicio}`),
     });
   }
   if (c === 'recibo_impuestos') {
@@ -1377,7 +1379,7 @@ async function calculadoras(ctx, args) {
     datos_usados: sinVacios({ precio_m2: args.precio_m2 ? null : `${n(K.m2)} € el m² (${periodOf(null, K.t.m2)}), media de España`, sueldo: args.sueldo ? null : `${n(K.salary)} € brutos al año, salario medio de ${periodOf(null, K.t.salario)} (INE)` }),
     serie: ult ? { que_es: `Un piso de ${K.superficie} m² en años de salario medio de cada año`, ultimo: `${n(ult[1], 1)} años (${ult[0]})`, puntos: K.piso_en_anos } : null,
     fuente: { nombre: 'Precio del metro cuadrado: Ministerio de Vivienda (valor tasado). Salario medio: INE.', url: `${enlace}#piso` },
-    enlace: `${enlace}#piso`, como_citar: cita('Años de sueldo para pagar un piso'),
+    enlace: `${enlace}#piso`, ...lenguas('piso'), como_citar: cita('Años de sueldo para pagar un piso'),
   });
 }
 
@@ -2010,7 +2012,7 @@ export const ACTUALIDAD = [
   {
     nombre: 'calculadoras',
     titulo: 'Calculadoras: sueldo neto, recibo de impuestos, subida de precios, hipoteca y piso',
-    descripcion: 'Las cinco cuentas de la página de calculadoras de la web, con los datos oficiales de hoy: el sueldo neto de un bruto anual (cotización a la Seguridad Social y retención del IRPF con el algoritmo de la Agencia Tributaria del año, según hijos y situación familiar) y por encima de qué parte de los asalariados queda (deciles de salarios del INE), el recibo de impuestos de un sueldo (IRPF y cotización del trabajador y de la empresa, y a qué se dedica cada euro según el gasto por funciones de las administraciones de la IGAE), cuánto ha subido la vida desde un año (IPC), si un sueldo ha subido más o menos que los precios, la cuota de una hipoteca con el euríbor actual, a tipo fijo o comparando dos meses del euríbor (mes_a y mes_b) y cuántos años de sueldo cuesta un piso. Úsalo para «¿cuánto me queda limpio de 30.000 € brutos?», «¿gano más que la media?», «¿a dónde van mis impuestos si gano 30.000 €?», «¿cuánto valen hoy 1.000 € de 2010?», «¿he perdido poder de compra?» o «¿cuánto pagaría de hipoteca por 200.000 € a 30 años?».',
+    descripcion: 'Las cinco cuentas de la página de calculadoras de la web, con los datos oficiales de hoy: el sueldo neto de un bruto anual (cotización a la Seguridad Social y retención del IRPF con el algoritmo de la Agencia Tributaria del año, según hijos y situación familiar) y por encima de qué parte de los asalariados queda (deciles de salarios del INE), el recibo de impuestos de un sueldo (IRPF y cotización del trabajador y de la empresa, y a qué se dedica cada euro según el gasto por funciones de las administraciones de la IGAE), cuánto ha subido la vida desde un año (IPC), si un sueldo ha subido más o menos que los precios, la cuota de una hipoteca con el euríbor actual, a tipo fijo o comparando dos meses del euríbor (mes_a y mes_b) y cuántos años de sueldo cuesta un piso. Úsalo para «¿cuánto me queda limpio de 30.000 € brutos?», «¿gano más que la media?», «¿a dónde van mis impuestos si gano 30.000 €?», «¿cuánto valen hoy 1.000 € de 2010?», «¿he perdido poder de compra?» o «¿cuánto pagaría de hipoteca por 200.000 € a 30 años?». `en_ingles` y `otras_lenguas` enlazan la misma calculadora en inglés, catalán, gallego y euskera.',
     entrada: z.object({
       calculo: z.enum(['sueldo_neto', 'recibo_impuestos', 'lo_que_ha_subido_la_vida', 'sueldo_frente_a_precios', 'cuota_hipoteca', 'anos_de_sueldo_para_un_piso']).describe('Qué cuenta.'),
       desde_ano: z.coerce.number().int().min(1950).max(2100).optional().describe('Subida de precios y sueldo: el año de partida (el mismo mes del último IPC).'),
@@ -2030,6 +2032,7 @@ export const ACTUALIDAD = [
       hijos_menores_de_3: z.coerce.number().int().min(0).max(16).optional().describe('Sueldo neto: cuántos de esos hijos tienen menos de 3 años.'),
       situacion_familiar: z.enum(['general', 'conyuge-sin-ingresos', 'monoparental']).optional().describe('Sueldo neto: `general` (por defecto: sin pareja, o con pareja que gana más de 1.500 € al año), `conyuge-sin-ingresos` (casado y el cónyuge no gana más de 1.500 € al año) o `monoparental` (vive solo con sus hijos).'),
       contrato: z.enum(['indefinido', 'temporal']).optional().describe('Sueldo neto: `temporal` si el contrato dura menos de un año (retención mínima del 2 %).'),
+      idioma: IDIOMA_CONVERSACION,
     }),
     hacer: calculadoras,
   },

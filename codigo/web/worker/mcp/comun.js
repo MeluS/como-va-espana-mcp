@@ -92,3 +92,13 @@ export function fechas(args) {
 export const texto = (max = 200) => z.string().trim().min(1).max(max);
 export const fecha = z.coerce.string().trim().max(12).optional();
 export const limite = (max, porDefecto) => z.coerce.number().int().min(1).max(max).optional().describe(`Cuántos resultados como mucho (${porDefecto} por defecto).`);
+
+/** La página en inglés, catalán, gallego y euskera: solo el enlace (los datos van una vez); con `idioma`, solo esa lengua, y ninguna si es `es`. */
+export function enLenguas(idioma, href, resto = '') {
+  if (idioma === 'es') return {};
+  const out = {};
+  if (!idioma || idioma === 'en') out.en_ingles = { enlace: `${SITE}${href('en')}${resto}` };
+  const otras = ['ca', 'gl', 'eu'].filter((l) => !idioma || idioma === l);
+  if (otras.length) out.otras_lenguas = Object.fromEntries(otras.map((l) => [l, { enlace: `${SITE}${href(l)}${resto}` }]));
+  return out;
+}

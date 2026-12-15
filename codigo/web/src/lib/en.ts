@@ -4,6 +4,9 @@
 // `consultar_indicador`) leen esta misma lista.
 import { computeDelta, datoAntiguo, yearAgo, type Point } from './format';
 import { TRAD, unidadEn } from './traducciones';
+import { periodEn } from './periodos-lengua';
+
+export { periodEn };
 
 export interface EnIndicator { name: string; about: string; unit?: string; source?: string }
 export interface EnGroup { slug: string; name: string; lead: string; ids: string[] }
@@ -93,20 +96,8 @@ const UNIT: Record<string, string> = {
 };
 export const unitEn = (id: string, unit: string) => EN[id]?.unit ?? UNIT[unit] ?? unidadEn('en', unit);
 
-const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
 /** «Q3 2026», «November 2026», «30 Nov 2026», «2025». Con `moment: 'inicio'`, el primer día del periodo. */
-export function periodEn(t: string, moment?: string, short = false): string {
-  const y = t.slice(0, 4);
-  if (moment === 'inicio' && t.length === 4) return `1 January ${y}`;
-  if (moment === 'inicio' && t[5] === 'Q') return `1 ${MONTHS[(Number(t[6]) - 1) * 3]} ${y}`;
-  if (t.length === 4) return y;
-  if (t[5] === 'Q') return `Q${t[6]} ${y}`;
-  if (t[5] === 'S') return `H${t[6]} ${y}`;
-  const m = MONTHS[Number(t.slice(5, 7)) - 1];
-  if (t.length === 7) return short ? `${m.slice(0, 3)} ${y}` : `${m} ${y}`;
-  return `${Number(t.slice(8, 10))} ${short ? m.slice(0, 3) : m} ${y}`;
-}
 
 /** El periodo como en la etiqueta de la web: si acabó hace más de un año, «Data for 2024» (va en amarillo). */
 export function periodTagEn(t: string, moment?: string): { text: string; old: boolean } {

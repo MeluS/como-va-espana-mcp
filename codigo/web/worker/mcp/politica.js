@@ -6,7 +6,7 @@ import { SITE, SITE_NAME } from '../../src/lib/reuse.ts';
 import { POSITION as VOTO } from '../../src/lib/votaciones.ts';
 import { ESCANOS, MAYORIA, simular } from '../../src/lib/escanos.ts';
 import { cargar, cargarLineas } from './datos.js';
-import { Aviso, abs, VIA, n, pct, eur, fechaLarga, slug, sinVacios, terminos, metaDe, registroDe, buscarLineas, fechas, texto, fecha, limite } from './comun.js';
+import { Aviso, abs, VIA, n, pct, eur, fechaLarga, slug, sinVacios, terminos, metaDe, registroDe, buscarLineas, fechas, texto, fecha, limite, enLenguas } from './comun.js';
 import { lugaresDe, tipoDe, cabeceraLugar, otrosLugares, IDIOMA_CONVERSACION } from './herramientas.js';
 import { gobiernoHref } from '../../src/i18n/paginas/gobierno.ts';
 import { eleccionesHref } from '../../src/i18n/paginas/elecciones.ts';
@@ -92,16 +92,6 @@ async function gobierno(ctx, args) {
     enlace: `${SITE}/gobierno/`, ...enLenguas(args.idioma, gobiernoHref),
     como_citar: `Composición del Gobierno de España. Fuente: ${g.fuente}, ${VIA} (${SITE}/gobierno/).`,
   };
-}
-
-/** La página en inglés, catalán, gallego y euskera (/gobierno/, /gobierno/elecciones/…): solo el enlace (los datos van una vez); con `idioma`, solo esa lengua. */
-function enLenguas(idioma, href) {
-  if (idioma === 'es') return {};
-  const out = {};
-  if (!idioma || idioma === 'en') out.en_ingles = { enlace: `${SITE}${href('en')}` };
-  const otras = ['ca', 'gl', 'eu'].filter((l) => !idioma || idioma === l);
-  if (otras.length) out.otras_lenguas = Object.fromEntries(otras.map((l) => [l, { enlace: `${SITE}${href(l)}` }]));
-  return out;
 }
 
 /** Lo que cobran los cargos públicos (/gobierno/sueldos/): Hacienda para el Gobierno y los altos cargos, el Congreso para los diputados. */

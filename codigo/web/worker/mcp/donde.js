@@ -6,7 +6,9 @@ import { fmtNumber } from '../../src/lib/format.ts';
 import { SITE } from '../../src/lib/reuse.ts';
 import { CCAA } from '../../src/lib/ccaa-prov.ts';
 import { cargar } from './datos.js';
-import { Aviso, VIA, texto, sinVacios } from './comun.js';
+import { Aviso, VIA, texto, sinVacios, enLenguas } from './comun.js';
+import { IDIOMA_CONVERSACION } from './herramientas.js';
+import { dondeVivirHref } from '../../src/i18n/paginas/donde-vivir.ts';
 
 const CLAVES = ['alquiler', 'comprar', 'paro', 'renta', 'sueldo', 'seguridad', 'sanidad', 'internet', 'aire', 'sol', 'invierno', 'verano'];
 const NOMBRE = {
@@ -69,7 +71,7 @@ async function dondeVivir(ctx, args) {
       sin_pesos: 'Sin pesos no hay clasificación: la web no ordena los lugares por su cuenta. Pregunta a la persona qué le importa y pasa cada cosa con un peso de 1 (poco) a 4 (lo que más); 0 o sin pasar, no cuenta.',
       cosas_que_se_pueden_pesar: cosas, niveles_de_peso: D.niveles.map((n, i) => `${i} = ${n}`),
       lugares: nivel === 'prov' ? `las ${D.lugares.prov.length} provincias` : `los ${D.lugares.muni.length} municipios de 20.000 habitantes o más`,
-      enlace: `${SITE}/donde-vivir/`, ...pie,
+      enlace: `${SITE}/donde-vivir/`, ...enLenguas(args.idioma, dondeVivirHref), ...pie,
     });
   }
   const todos = D.lugares[nivel];
@@ -117,9 +119,10 @@ async function dondeVivir(ctx, args) {
     } else buscado = ficha(res[j], j);
   }
   const enlace = enlaceCon(nivel, comunidad, pesos);
+  const lenguas = enLenguas(args.idioma, dondeVivirHref, new URL(enlace).search);
   const fueraTexto = fuera.length ? `${fuera.length} ${nivel === 'prov' ? 'provincias' : 'municipios'} no entran en el orden porque les falta el dato de algo que se ha pesado (no se rellena con el de la provincia ni con una media): ${fuera.slice(0, 15).map((x) => `${x.l.n} (sin ${x.faltan.join(', ')})`).join('; ')}${fuera.length > 15 ? '…' : ''}.` : null;
   if (!res.length) {
-    return sinVacios({ pesos: elegidas.map(({ c, w }) => ({ cosa: c.t, peso: w, nivel: D.niveles[w] })), sin_resultado: `Ningún lugar${comunidad ? ` de ${CCAA[comunidad]}` : ''} tiene dato de todo lo que se ha pesado. Quita alguna cosa.`, fuera_del_orden: fueraTexto, no_se_pesa: avisoNivel, cosas_pesadas: cosas.filter((x) => pesos[x.cosa] > 0), enlace, ...pie });
+    return sinVacios({ pesos: elegidas.map(({ c, w }) => ({ cosa: c.t, peso: w, nivel: D.niveles[w] })), sin_resultado: `Ningún lugar${comunidad ? ` de ${CCAA[comunidad]}` : ''} tiene dato de todo lo que se ha pesado. Quita alguna cosa.`, fuera_del_orden: fueraTexto, no_se_pesa: avisoNivel, cosas_pesadas: cosas.filter((x) => pesos[x.cosa] > 0), enlace, ...lenguas, ...pie });
   }
   return sinVacios({
     pesos: elegidas.map(({ c, w }) => ({ cosa: c.t, peso: w, nivel: D.niveles[w] })),
@@ -130,7 +133,7 @@ async function dondeVivir(ctx, args) {
     lugar_buscado: buscado,
     primeros: res.slice(0, limite).map(ficha),
     cosas_pesadas: cosas.filter((x) => pesos[x.cosa] > 0),
-    enlace, ...pie,
+    enlace, ...lenguas, ...pie,
   });
 }
 
@@ -139,13 +142,14 @@ const peso = (k) => z.coerce.number().int().min(0).max(4).optional().describe(`P
 export const DONDE = [{
   nombre: 'donde_vivir',
   titulo: '¿Dónde vivirías mejor? Ordenar lugares con tus prioridades',
-  descripcion: 'Lo mismo que la herramienta «¿Dónde vivirías mejor?» de la web: ordena las 52 provincias o los municipios de 20.000 habitantes o más con los pesos que se le dan (0 a 4) a alquiler (según el Índice Inmobiliario Fotocasa), precio de compra, paro, renta, sueldo, delitos, espera para operarse, fibra, aire, horas de sol, inviernos suaves y veranos frescos. Solo entran en el orden los lugares con dato de todo lo pesado (los demás se dicen aparte; un municipio no toma el dato de su provincia, así que sueldo y espera solo valen entre provincias). Cada lugar trae su encaje (0 a 100) y el porqué: el valor, el periodo, la fuente y el puesto en cada cosa. Sin pesos no hay clasificación (la web no la hace por su cuenta): da la lista de cosas. Úsalo para «¿dónde me conviene vivir si quiero alquiler barato y sol?» o «¿qué tal queda Valladolid si me importa la sanidad?». Presenta el resultado como el orden según lo pedido, nunca como «el mejor sitio para vivir».',
+  descripcion: 'Lo mismo que la herramienta «¿Dónde vivirías mejor?» de la web: ordena las 52 provincias o los municipios de 20.000 habitantes o más con los pesos que se le dan (0 a 4) a alquiler (según el Índice Inmobiliario Fotocasa), precio de compra, paro, renta, sueldo, delitos, espera para operarse, fibra, aire, horas de sol, inviernos suaves y veranos frescos. Solo entran en el orden los lugares con dato de todo lo pesado (los demás se dicen aparte; un municipio no toma el dato de su provincia, así que sueldo y espera solo valen entre provincias). Cada lugar trae su encaje (0 a 100) y el porqué: el valor, el periodo, la fuente y el puesto en cada cosa. Sin pesos no hay clasificación (la web no la hace por su cuenta): da la lista de cosas. Úsalo para «¿dónde me conviene vivir si quiero alquiler barato y sol?» o «¿qué tal queda Valladolid si me importa la sanidad?». Presenta el resultado como el orden según lo pedido, nunca como «el mejor sitio para vivir». `en_ingles` y `otras_lenguas` enlazan la misma herramienta con los mismos pesos en inglés, catalán, gallego y euskera.',
   entrada: z.object({
     nivel: z.enum(['provincias', 'municipios']).optional().describe('`provincias` (por defecto) o `municipios` (los de 20.000 habitantes o más).'),
     ...Object.fromEntries(CLAVES.map((k) => [k, peso(k)])),
     comunidad: texto(60).optional().describe('Solo los lugares de una comunidad autónoma («Andalucía», «Galicia»).'),
     lugar: texto(80).optional().describe('Un lugar del que se quiere el puesto y el porqué con esos pesos («Valladolid», «Getafe»).'),
     limite: z.coerce.number().int().min(1).max(30).optional().describe('Cuántos lugares como mucho en `primeros` (10 por defecto).'),
+    idioma: IDIOMA_CONVERSACION,
   }),
   hacer: dondeVivir,
 }];

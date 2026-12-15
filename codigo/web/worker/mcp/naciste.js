@@ -7,7 +7,9 @@ import { desdeQueNaciste } from '../../src/lib/naciste-calculo.ts';
 import { juegoDelDia, hoyEnEspana, numeroDe } from '../../src/lib/juego-calculo.ts';
 import { ordenaDelDia, provinciaDelDia, provinciaIntento, graficaDelDia, afinaDelDia, anoDelDia, JUEGOS } from '../../src/lib/juegos-calculo.ts';
 import { cargar } from './datos.js';
-import { Aviso, VIA, sinVacios } from './comun.js';
+import { Aviso, VIA, sinVacios, enLenguas } from './comun.js';
+import { IDIOMA_CONVERSACION } from './herramientas.js';
+import { nacisteHref } from '../../src/i18n/paginas/naciste.ts';
 
 async function naciste(ctx, args) {
   const D = await cargar(ctx, '/desde-que-naciste/datos.json');
@@ -30,7 +32,7 @@ async function naciste(ctx, args) {
       fuente: f.fuente, enlace: f.enlace,
     })),
     metodo: 'Para cada dato, el último que dio la fuente en el año pedido (diciembre o el cuarto trimestre si es mensual o trimestral) frente al último publicado. Si la serie empieza después, se usa su primer año y se dice. Los euros de entonces se pasan a euros de hoy con el IPC del INE, del mismo mes. No hay causas: los datos dicen qué cambió, no por qué.',
-    enlace: `${SITE}/desde-que-naciste/?ano=${ano}`,
+    enlace: `${SITE}/desde-que-naciste/?ano=${ano}`, ...enLenguas(args.idioma, nacisteHref, `?ano=${ano}`),
     como_citar: `«España desde que naciste», ${VIA} (${SITE}/desde-que-naciste/), con los datos de cada organismo y su periodo.`,
   });
 }
@@ -109,10 +111,11 @@ async function juegos(ctx, args) {
 export const NACISTE = [{
   nombre: 'desde_que_naciste',
   titulo: 'España desde que naciste: cuánto ha cambiado todo desde un año',
-  descripcion: 'Lo mismo que «España desde que naciste» de la web: cómo era España en un año (el de nacimiento de la persona, por ejemplo) frente al último dato publicado, en 27 datos de población, trabajo y dinero, vivienda, educación y salud y el país (habitantes, esperanza de vida, edad al casarse, paro, afiliados, salario mínimo, pensión media, precio de la vivienda, años de renta para comprar una casa, euríbor, abandono escolar, médicos, autovías, oficinas bancarias...). Cada dato trae la cifra de entonces y la de ahora con sus periodos, el cambio, una frase lista para leer, los euros de entonces en euros de hoy (IPC) y en pesetas si son de antes de 2002, y avisa si la serie empieza más tarde o cambió de definición. Úsalo para «nací en 1985, ¿cómo ha cambiado España?» o «¿cuánto valía el salario mínimo cuando nací en 1990?».',
+  descripcion: 'Lo mismo que «España desde que naciste» de la web: cómo era España en un año (el de nacimiento de la persona, por ejemplo) frente al último dato publicado, en 27 datos de población, trabajo y dinero, vivienda, educación y salud y el país (habitantes, esperanza de vida, edad al casarse, paro, afiliados, salario mínimo, pensión media, precio de la vivienda, años de renta para comprar una casa, euríbor, abandono escolar, médicos, autovías, oficinas bancarias...). Cada dato trae la cifra de entonces y la de ahora con sus periodos, el cambio, una frase lista para leer, los euros de entonces en euros de hoy (IPC) y en pesetas si son de antes de 2002, y avisa si la serie empieza más tarde o cambió de definición. `en_ingles` y `otras_lenguas` enlazan la misma página en inglés, catalán, gallego y euskera. Úsalo para «nací en 1985, ¿cómo ha cambiado España?» o «¿cuánto valía el salario mínimo cuando nací en 1990?».',
   entrada: z.object({
     ano: z.coerce.number().int().min(1900).max(2100).describe('El año de partida («1990»).'),
     tema: z.string().max(40).optional().describe('Solo un tema: «Población», «Trabajo y dinero», «Vivienda», «Educación y salud» o «El país» (o una palabra del dato, como «paro»).'),
+    idioma: IDIOMA_CONVERSACION,
   }),
   hacer: naciste,
 }, {

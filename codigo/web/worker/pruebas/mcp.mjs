@@ -1379,6 +1379,13 @@ await caso('desde_que_naciste', { ano: '1990' }, 'ok', (o) => {
 await caso('desde_que_naciste', { ano: 2010, tema: 'vivienda' }, 'ok', (o) => assert.ok(o.datos.length >= 2 && o.datos.every((d) => d.tema === 'Vivienda'), JSON.stringify(o).slice(0, 300)));
 await caso('desde_que_naciste', { ano: 1920 }, 'aviso');
 await caso('desde_que_naciste', { ano: 1990, tema: 'unicornios' }, 'aviso');
+await caso('desde_que_naciste', { ano: 1985 }, 'ok', (o) => assert.ok(/\/en\/since-you-were-born\/\?ano=1985$/.test(o.en_ingles?.enlace) && /\/eu\/jaio-zinenetik\/\?ano=1985$/.test(o.otras_lenguas?.eu?.enlace), `naciste en lenguas: ${JSON.stringify([o.en_ingles, o.otras_lenguas])}`));
+await caso('desde_que_naciste', { ano: 1985, idioma: 'ca' }, 'ok', (o) => assert.ok(!o.en_ingles && Object.keys(o.otras_lenguas ?? {}).join() === 'ca', 'naciste: solo en catalán'));
+await caso('desde_que_naciste', { ano: 1985, idioma: 'es' }, 'ok', (o) => assert.ok(!o.en_ingles && !o.otras_lenguas, 'naciste: en castellano, sin enlaces a otras lenguas'));
+await caso('calculadoras', { calculo: 'sueldo_neto', sueldo: 30000 }, 'ok', (o) => assert.ok(/\/en\/calculators\/#neto$/.test(o.en_ingles?.enlace) && /\/gl\/calculadoras\/#neto$/.test(o.otras_lenguas?.gl?.enlace), `calculadoras en lenguas: ${JSON.stringify([o.en_ingles, o.otras_lenguas])}`));
+await caso('calculadoras', { calculo: 'anos_de_sueldo_para_un_piso', idioma: 'eu' }, 'ok', (o) => assert.ok(!o.en_ingles && /\/eu\/kalkulagailuak\/#piso$/.test(o.otras_lenguas?.eu?.enlace) && Object.keys(o.otras_lenguas).length === 1, 'calculadoras: solo en euskera'));
+await caso('donde_vivir', { alquiler: 4, sol: 2 }, 'ok', (o) => assert.ok(/\/en\/where-to-live\/\?alquiler=4&sol=2$/.test(o.en_ingles?.enlace) && /\/ca\/on-viure\/\?alquiler=4&sol=2$/.test(o.otras_lenguas?.ca?.enlace), `donde_vivir en lenguas: ${JSON.stringify([o.en_ingles, o.otras_lenguas])}`));
+await caso('donde_vivir', { paro: 3, idioma: 'es' }, 'ok', (o) => assert.ok(!o.en_ingles && !o.otras_lenguas, 'donde_vivir: en castellano, sin enlaces a otras lenguas'));
 // «¿Más o menos?»: cinco preguntas de temas distintos, cada una con respuesta, periodo y fuente; lo mismo el mismo día.
 await caso('juego_mas_o_menos', {}, 'ok', (o) => {
   assert.ok(o.preguntas.length === 5 && new Set(o.preguntas.map((p) => p.tema)).size === 5, `juego: ${JSON.stringify(o).slice(0, 300)}`);
