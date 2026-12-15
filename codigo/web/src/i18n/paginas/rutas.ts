@@ -1,0 +1,24 @@
+// Páginas sueltas de la web (metodología, datos abiertos, contacto…) en inglés, catalán, gallego y euskera (fase 4 de
+// «traducir la web», 15-12-2026): su carpeta en cada lengua, en el orden [en, ca, gl, eu]. Sin imports de node.
+import type { Idioma } from '../unidades';
+
+type Cuatro = [string, string, string, string];
+const K: Record<Idioma, 0 | 1 | 2 | 3> = { en: 0, ca: 1, gl: 2, eu: 3 };
+
+export const RUTAS_PAGINA: Record<string, Cuatro> = {
+  'metodologia': ['methodology', 'metodologia', 'metodoloxia', 'metodologia'],
+  'datos-abiertos': ['open-data', 'dades-obertes', 'datos-abertos', 'datu-irekiak'],
+  'contacto': ['contact', 'contacte', 'contacto', 'harremanetan'],
+  'accesibilidad': ['accessibility', 'accessibilitat', 'accesibilidade', 'irisgarritasuna'],
+};
+export const paginaHref = (l: Idioma, slug: string) => (RUTAS_PAGINA[slug] ? `/${l}/${RUTAS_PAGINA[slug][K[l]]}/` : null);
+export const hrefsPagina = (slug: string) => ({ ca: paginaHref('ca', slug)!, gl: paginaHref('gl', slug)!, eu: paginaHref('eu', slug)! });
+
+// Rótulo de cada página en el pie de las webs en otras lenguas, en el orden de RUTAS_PAGINA.
+export const PIE_PAGINAS: Record<string, Cuatro> = {
+  'metodologia': ['Methodology and sources', 'Metodologia i fonts', 'Metodoloxía e fontes', 'Metodologia eta iturriak'],
+  'datos-abiertos': ['Open data and API (CSV, JSON)', 'Dades obertes i API (CSV, JSON)', 'Datos abertos e API (CSV, JSON)', 'Datu irekiak eta APIa (CSV, JSON)'],
+  'contacto': ['Contact and get involved', 'Contacte i col·labora', 'Contacto e colabora', 'Harremanetan jarri eta lagundu'],
+  'accesibilidad': ['Accessibility', 'Accessibilitat', 'Accesibilidade', 'Irisgarritasuna'],
+};
+export const piePaginas = (l: Idioma) => Object.keys(RUTAS_PAGINA).map((slug) => ({ href: paginaHref(l, slug)!, name: PIE_PAGINAS[slug][K[l]] }));
