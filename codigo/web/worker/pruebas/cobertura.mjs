@@ -370,6 +370,11 @@ const SUBPAGINAS = {
   'ca/darrere-la-dada': ['cruzar_datos', {}, 'otras_lenguas.ca.enlace'],
   'gl/detras-do-dato': ['cruzar_datos', {}, 'otras_lenguas.gl.enlace'],
   'eu/datuaren-atzean': ['cruzar_datos', {}, 'otras_lenguas.eu.enlace'],
+  // LGTBI+: el MCP da cada ficha una vez (en castellano) y el enlace a la página en cada lengua.
+  'en/lgbti': ['fuentes_lgtbi', {}, 'en_ingles.enlace'],
+  'ca/lgtbi': ['fuentes_lgtbi', {}, 'otras_lenguas.ca.enlace'],
+  'gl/lgtbi': ['fuentes_lgtbi', {}, 'otras_lenguas.gl.enlace'],
+  'eu/lgtbi': ['fuentes_lgtbi', {}, 'otras_lenguas.eu.enlace'],
   'en/record': ['balance_presidente', { presidente: 'Sánchez' }, 'en_ingles.enlace'],
   'ca/balanc': ['balance_presidente', { presidente: 'Sánchez' }, 'otras_lenguas.ca.enlace'],
   'gl/balance': ['balance_presidente', { presidente: 'Sánchez' }, 'otras_lenguas.gl.enlace'],

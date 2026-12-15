@@ -160,6 +160,9 @@ await caso('fuentes_lgtbi', {}, 'ok', (o,r) => {
     if(f.decision==='enlace'){assert.equal(f.observaciones.length,0);assert.match(f.texto,/No hay cifra publicable/);}
   }
 });
+// La página LGTBI+ en otra lengua: solo el enlace, y con `idioma` solo el de esa lengua.
+await caso('fuentes_lgtbi',{idioma:'gl'},'ok',o=>{assert.match(o.otras_lenguas.gl.enlace,/\/gl\/lgtbi\/$/);assert.equal(o.en_ingles,undefined);assert.equal(o.otras_lenguas.ca,undefined);});
+await caso('fuentes_lgtbi',{id:'interior-hechos',idioma:'en'},'ok',o=>{assert.match(o.fuentes[0].en_ingles.enlace,/\/en\/lgbti\/interior-hechos\/$/);assert.match(o.en_ingles.enlace,/\/en\/lgbti\/$/);assert.equal(o.fuentes[0].otras_lenguas,undefined);});
 await caso('fuentes_lgtbi',{id:'cis-3568',pregunta:'P9',periodo:'2026'},'ok',o=>{const f=o.fuentes[0];assert.equal(f.observaciones.length,24);assert.equal(f.resultados_verificados[0].filas[4].base,323);assert.match(f.como_citar,/No comparar directamente/);assert.match(f.como_citar,/No contesta/);});
 await caso('fuentes_lgtbi',{id:'cis-3568',pregunta:'P6',periodo:'2023'},'ok',o=>{assert.equal(o.fuentes[0].observaciones.length,0);assert.equal(o.fuentes[0].resultados_verificados.length,0);assert.match(o.fuentes[0].aviso,/No hay cifra publicable/);});
 await caso('fetch',{id:'lgtbi:cis-3568'},'ok',o=>{assert.match(o.text,/40[.,]4/);assert.match(o.text,/población adulta general/);assert.match(o.text,/No comparar directamente/);assert.match(o.text,/https:\/\/www.cis.es/);});
