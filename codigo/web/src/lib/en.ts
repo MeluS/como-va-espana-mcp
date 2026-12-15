@@ -3,6 +3,7 @@
 // los mismos de la ficha en español: aquí solo se traducen las palabras. La web y el MCP (`en_ingles` de
 // `consultar_indicador`) leen esta misma lista.
 import { computeDelta, datoAntiguo, yearAgo, type Point } from './format';
+import { TRAD, unidadEn } from './traducciones';
 
 export interface EnIndicator { name: string; about: string; unit?: string; source?: string }
 export interface EnGroup { slug: string; name: string; lead: string; ids: string[] }
@@ -73,7 +74,13 @@ export const EN: Record<string, EnIndicator> = {
   'emisiones-gei': { name: 'Greenhouse gas emissions', about: 'Net greenhouse gas emissions within the country, in tonnes of CO₂ equivalent per person.', unit: 'tonnes per person', source: 'Eurostat; latest year, Ministry for the Ecological Transition (MITECO)' },
 };
 
+// El resto del catálogo, con su nombre y su explicación de src/i18n (la fuente y su código, los de la ficha en español).
+for (const [id, f] of Object.entries(TRAD)) if (!EN[id]) EN[id] = { name: f.en[0], about: f.en[1] };
+
+/** Los 50 de la tabla de la portada. */
 export const EN_IDS = EN_GROUPS.flatMap((g) => g.ids);
+/** Todos los indicadores con ficha en inglés: los 50 y los traducidos en src/i18n. */
+export const EN_FICHAS = Object.keys(EN);
 export const enHref = (id: string) => `/en/indicator/${id}/`;
 /** Página en inglés de un indicador, si la tiene. */
 export const tieneIngles = (id: string) => id in EN;
@@ -84,7 +91,7 @@ const UNIT: Record<string, string> = {
   'años': 'years', 'puntos básicos': 'basis points', 'hijos': 'children per woman', 'por 1.000 habitantes': 'per 1,000 people',
   '% de la población': '% of population', 'puntos': 'points', 'días': 'days', 'toneladas por habitante': 'tonnes per person',
 };
-export const unitEn = (id: string, unit: string) => EN[id]?.unit ?? UNIT[unit] ?? unit;
+export const unitEn = (id: string, unit: string) => EN[id]?.unit ?? UNIT[unit] ?? unidadEn('en', unit);
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 

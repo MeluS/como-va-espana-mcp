@@ -1,0 +1,127 @@
+// Indicadores de «desigualdad» en inglés, catalán, gallego y euskera: [nombre, explicación]. Traducción hecha a mano.
+import type { Fila } from '../tipos';
+
+// Lo que repiten las preguntas de opinión de la Encuesta de Condiciones de Vida.
+const ECV = {
+  en: 'It is a question in the Living Conditions Survey: an opinion. There are data for 2013, 2018 and every year since 2021.',
+  ca: 'És una pregunta de l\'Enquesta de Condicions de Vida: una opinió. Hi ha dades del 2013, el 2018 i cada any des del 2021.',
+  gl: 'É unha pregunta da Enquisa de Condicións de Vida: unha opinión. Hai datos de 2013, 2018 e cada ano desde 2021.',
+  eu: 'Bizi Baldintzei buruzko Inkestaren galdera bat da: iritzi bat. 2013ko, 2018ko eta 2021etik urtero datuak daude.',
+};
+
+export default {
+  "pobreza-mayores": {
+    en: ["Risk of poverty or social exclusion among people over 65", "Percentage of people aged 65 or over at risk of poverty or social exclusion."],
+    ca: ["Risc de pobresa o exclusió en majors de 65 anys", "Percentatge de persones de 65 anys o més en risc de pobresa o exclusió social."],
+    gl: ["Risco de pobreza ou exclusión en maiores de 65 anos", "Porcentaxe de persoas de 65 anos ou máis en risco de pobreza ou exclusión social."],
+    eu: ["Pobrezia edo bazterkeria arriskua 65 urtetik gorakoen artean", "Pobrezia edo gizarte-bazterkeria arriskuan dauden 65 urte edo gehiagoko pertsonen ehunekoa."],
+  },
+  "renta-s80-s20": {
+    en: ["Income of the richest 20% compared with the poorest 20%", "How many times the fifth of the population with the highest income earns what the fifth with the lowest income earns (S80/S20 ratio)."],
+    ca: ["Renda del 20 % més ric davant del 20 % més pobre", "Quantes vegades ingressa la cinquena part de la població amb més renda el que ingressa la cinquena part amb menys (ràtio S80/S20)."],
+    gl: ["Renda do 20 % máis rico fronte ao 20 % máis pobre", "Cantas veces ingresa a quinta parte da poboación con máis renda o que ingresa a quinta parte con menos (ratio S80/S20)."],
+    eu: ["% 20 aberatsenaren errenta % 20 pobreenarekin alderatuta", "Errenta handieneko biztanleriaren bostenak errenta txikieneko bostenak baino zenbat aldiz gehiago irabazten duen (S80/S20 ratioa)."],
+  },
+  "vacaciones-no-puede": {
+    en: ["Cannot afford a week's holiday", "Percentage of people living in a household that cannot afford a holiday away from home for at least one week a year."],
+    ca: ["No poden anar-se'n una setmana de vacances", "Percentatge de persones que viuen en una llar que no es pot permetre anar de vacances fora de casa almenys una setmana l'any."],
+    gl: ["Non poden irse unha semana de vacacións", "Porcentaxe de persoas que viven nun fogar que non se pode permitir ir de vacacións fóra da casa polo menos unha semana ao ano."],
+    eu: ["Ezin dute astebeteko oporrik egin", "Urtean gutxienez astebetez etxetik kanpo oporretara joatea ordaindu ezin duen etxe batean bizi diren pertsonen ehunekoa."],
+  },
+  "gastos-imprevistos-no-puede": {
+    en: ["Cannot face an unexpected expense", "Percentage of people living in a household that cannot meet an unexpected expense with its own resources."],
+    ca: ["No poden afrontar una despesa imprevista", "Percentatge de persones que viuen en una llar que no té capacitat per afrontar amb recursos propis una despesa imprevista."],
+    gl: ["Non poden afrontar un gasto imprevisto", "Porcentaxe de persoas que viven nun fogar que non ten capacidade para afrontar cos seus propios recursos un gasto imprevisto."],
+    eu: ["Ezin diote ustekabeko gastu bati aurre egin", "Ustekabeko gastu bati bere baliabideekin aurre egiteko gaitasunik ez duen etxe batean bizi diren pertsonen ehunekoa."],
+  },
+  "temperatura-vivienda-no-puede": {
+    en: ["Cannot keep the home adequately warm or cool", "Percentage of people living in a household that cannot afford to keep the home at an adequate temperature. It is one of the indicators of energy poverty."],
+    ca: ["No poden mantenir la casa a una temperatura adequada", "Percentatge de persones que viuen en una llar que no es pot permetre mantenir l'habitatge a una temperatura adequada. És un dels indicadors de pobresa energètica."],
+    gl: ["Non poden manter a casa a unha temperatura axeitada", "Porcentaxe de persoas que viven nun fogar que non se pode permitir manter a vivenda a unha temperatura axeitada. É un dos indicadores de pobreza enerxética."],
+    eu: ["Ezin dute etxea tenperatura egokian mantendu", "Etxebizitza tenperatura egokian mantentzea ordaindu ezin duen etxe batean bizi diren pertsonen ehunekoa. Pobrezia energetikoaren adierazleetako bat da."],
+  },
+  "comida-proteinas-no-puede": {
+    en: ["Cannot eat meat or fish every other day", "Percentage of people living in a household that cannot afford a meal with meat, chicken or fish (or the vegetarian equivalent) at least every other day."],
+    ca: ["No poden menjar carn o peix cada dos dies", "Percentatge de persones que viuen en una llar que no es pot permetre un àpat de carn, pollastre o peix (o l'equivalent vegetarià) almenys cada dos dies."],
+    gl: ["Non poden comer carne ou peixe cada dous días", "Porcentaxe de persoas que viven nun fogar que non se pode permitir unha comida de carne, polo ou peixe (ou o seu equivalente vexetariano) polo menos cada dous días."],
+    eu: ["Ezin dute bi egunean behin haragirik edo arrainik jan", "Gutxienez bi egunean behin haragi, oilasko edo arrainezko otordu bat (edo horren baliokide begetarianoa) ordaindu ezin duen etxe batean bizi diren pertsonen ehunekoa."],
+  },
+  "llegar-fin-de-mes": {
+    en: ["Households with great difficulty making ends meet", "Percentage of households that say they make ends meet with great difficulty."],
+    ca: ["Llars amb molta dificultat per arribar a final de mes", "Percentatge de llars que declaren arribar a final de mes amb molta dificultat."],
+    gl: ["Fogares con moita dificultade para chegar a fin de mes", "Porcentaxe de fogares que declaran chegar a fin de mes con moita dificultade."],
+    eu: ["Hilabete-amaierara iristeko zailtasun handiak dituzten etxeak", "Hilabete-amaierara zailtasun handiz iristen direla diotenen etxeen ehunekoa."],
+  },
+  "satisfaccion-vida": {
+    en: ["People satisfied with their life", "People aged 16 or over who say their current satisfaction with life is high or very high (7 to 10 on a scale of 0 to 10). It is a question in the Living Conditions Survey: an opinion, not a measure of income. There are data for 2013, 2018 and every year since 2021."],
+    ca: ["Persones satisfetes amb la seva vida", "Persones de 16 anys o més que diuen tenir una satisfacció alta o molt alta amb la seva vida actualment (de 7 a 10, en una escala de 0 a 10). És una pregunta de l'Enquesta de Condicions de Vida: una opinió, no una mesura de la renda. Hi ha dades del 2013, el 2018 i cada any des del 2021."],
+    gl: ["Persoas satisfeitas coa súa vida", "Persoas de 16 anos ou máis que din ter unha satisfacción alta ou moi alta coa súa vida na actualidade (de 7 a 10, nunha escala de 0 a 10). É unha pregunta da Enquisa de Condicións de Vida: unha opinión, non unha medida da renda. Hai datos de 2013, 2018 e cada ano desde 2021."],
+    eu: ["Beren bizitzarekin pozik dauden pertsonak", "Gaur egun beren bizitzarekiko gogobetetasun handia edo oso handia dutela dioten 16 urte edo gehiagoko pertsonak (7tik 10era, 0tik 10erako eskalan). Bizi Baldintzei buruzko Inkestaren galdera bat da: iritzi bat, ez errentaren neurria. 2013ko, 2018ko eta 2021etik urtero datuak daude."],
+  },
+  "confianza-en-los-demas": {
+    en: ["People who trust others", `People aged 16 or over who say they have high or very high trust in most people. ${ECV.en}`],
+    ca: ["Persones que confien en els altres", `Persones de 16 anys o més que diuen tenir una confiança alta o molt alta en la majoria de la gent. ${ECV.ca}`],
+    gl: ["Persoas que confían nos demais", `Persoas de 16 anos ou máis que din ter unha confianza alta ou moi alta na maioría da xente. ${ECV.gl}`],
+    eu: ["Besteengan konfiantza duten pertsonak", `Jende gehienarengan konfiantza handia edo oso handia dutela dioten 16 urte edo gehiagoko pertsonak. ${ECV.eu}`],
+  },
+  "personas-sin-hogar-alojadas": {
+    en: ["Homeless people housed in centres", "Average number of people sleeping each day in shelters, flats and other centres for homeless people that are public or publicly funded. It does not count people sleeping rough who do not use a centre. Published every two years; since 2022 it only counts people over 18 and includes centres that serve only immigrants."],
+    ca: ["Persones sense llar allotjades en centres", "Mitjana de persones que dormen cada dia en albergs, pisos i altres centres d'atenció a persones sense llar, públics o amb finançament públic. No compta els qui dormen al carrer sense passar per un centre. Surt cada dos anys; des del 2022 només compta els majors de 18 anys i suma els centres que atenen només immigrants."],
+    gl: ["Persoas sen fogar aloxadas en centros", "Media de persoas que dormen cada día en albergues, pisos e outros centros de atención a persoas sen fogar, públicos ou con financiamento público. Non conta a quen dorme na rúa sen pasar por un centro. Sae cada dous anos; desde 2022 só conta os maiores de 18 anos e suma os centros que atenden só a inmigrantes."],
+    eu: ["Zentroetan ostatatutako etxerik gabeko pertsonak", "Etxerik gabeko pertsonentzako aterpetxe, pisu eta beste zentro publiko edo publikoki finantzatuetan egunero lo egiten duten pertsonen batez bestekoa. Ez ditu zenbatzen zentroetatik igaro gabe kalean lo egiten dutenak. Bi urtean behin argitaratzen da; 2022tik 18 urtetik gorakoak bakarrik zenbatzen ditu eta etorkinak bakarrik artatzen dituzten zentroak gehitzen ditu."],
+  },
+  "imv-hogares": {
+    en: ["Households receiving the minimum living income", "Minimum living income (IMV) benefits in the month's payroll: one is paid per household (cohabitation unit). It includes those managed by the Basque Country and Navarre. The series starts in January 2024, the first year Social Security publishes on its website."],
+    ca: ["Llars amb ingrés mínim vital", "Prestacions de l'ingrés mínim vital a la nòmina del mes: se'n dona una per llar (unitat de convivència). Inclou les que gestionen el País Basc i Navarra. La sèrie comença el gener de 2024, el primer any que publica la Seguretat Social al seu web."],
+    gl: ["Fogares con ingreso mínimo vital", "Prestacións do ingreso mínimo vital na nómina do mes: dáse unha por fogar (unidade de convivencia). Inclúe as que xestionan o País Vasco e Navarra. A serie comeza en xaneiro de 2024, o primeiro ano que publica a Seguridade Social na súa páxina."],
+    eu: ["Bizitzeko gutxieneko diru-sarrera duten etxeak", "Bizitzeko gutxieneko diru-sarreraren prestazioak hileko nominan: etxe bakoitzeko bat ematen da (bizikidetza-unitatea). Euskadik eta Nafarroak kudeatzen dituztenak barne. Seriea 2024ko urtarrilean hasten da, Gizarte Segurantzak bere webgunean argitaratzen duen lehen urtea."],
+  },
+  "imv-beneficiarios": {
+    en: ["People living on the minimum living income", "Beneficiaries of the minimum living income in the month's payroll: everyone in the households that receive it, children included. It includes the Basque Country and Navarre."],
+    ca: ["Persones que viuen de l'ingrés mínim vital", "Beneficiaris de l'ingrés mínim vital a la nòmina del mes: totes les persones de les llars que el cobren, menors inclosos. Inclou el País Basc i Navarra."],
+    gl: ["Persoas que viven do ingreso mínimo vital", "Beneficiarios do ingreso mínimo vital na nómina do mes: todas as persoas dos fogares que o cobran, menores incluídos. Inclúe o País Vasco e Navarra."],
+    eu: ["Bizitzeko gutxieneko diru-sarreratik bizi diren pertsonak", "Bizitzeko gutxieneko diru-sarreraren onuradunak hileko nominan: kobratzen duten etxeetako pertsona guztiak, adingabeak barne. Euskadi eta Nafarroa barne."],
+  },
+  "imv-cuantia-hogar": {
+    en: ["Average minimum living income per household", "Average monthly amount received by each household with the minimum living income, excluding arrears (the gross payroll amount does include them). It depends on the income the household already has and how many people it has."],
+    ca: ["Ingrés mínim vital mitjà per llar", "Quantia mitjana mensual que cobra cada llar amb ingrés mínim vital, sense els endarreriments (l'import brut de la nòmina sí que els porta). Depèn dels ingressos que ja tingui la llar i de quantes persones la formen."],
+    gl: ["Ingreso mínimo vital medio por fogar", "Contía media mensual que cobra cada fogar con ingreso mínimo vital, sen os atrasos (o importe bruto da nómina si os leva). Depende dos ingresos que xa teña o fogar e de cantos o forman."],
+    eu: ["Etxeko bizitzeko gutxieneko diru-sarrera batez beste", "Bizitzeko gutxieneko diru-sarrera duen etxe bakoitzak hilean batez beste kobratzen duen zenbatekoa, atzerapenak kenduta (nominaren zenbateko gordinak baditu). Etxeak dagoeneko dituen diru-sarreren eta zenbat lagunek osatzen duten araberakoa da."],
+  },
+  "riqueza-10-mas-rico": {
+    en: ["Wealth held by the richest 10%", "Share of households' net wealth (homes, deposits, shares and businesses, minus debts) held by the richest tenth."],
+    ca: ["Riquesa en mans del 10 % més ric", "Part de la riquesa neta de les llars (habitatges, dipòsits, accions i negocis, menys deutes) que té la desena part més rica."],
+    gl: ["Riqueza en mans do 10 % máis rico", "Parte da riqueza neta dos fogares (vivendas, depósitos, accións e negocios, menos débedas) que ten a décima parte máis rica."],
+    eu: ["% 10 aberatsenaren eskuetan dagoen aberastasuna", "Etxeen aberastasun garbiaren (etxebizitzak, gordailuak, akzioak eta negozioak, zorrak kenduta) zein zati duen hamarren aberatsenak."],
+  },
+  "riqueza-50-mas-pobre": {
+    en: ["Wealth held by the poorest half", "Share of households' net wealth held by the half with the least assets."],
+    ca: ["Riquesa en mans de la meitat més pobra", "Part de la riquesa neta de les llars que té la meitat amb menys patrimoni."],
+    gl: ["Riqueza en mans da metade máis pobre", "Parte da riqueza neta dos fogares que ten a metade con menos patrimonio."],
+    eu: ["Erdi pobreenaren eskuetan dagoen aberastasuna", "Etxeen aberastasun garbiaren zein zati duen ondare gutxieneko erdiak."],
+  },
+  "gini-riqueza": {
+    en: ["Wealth inequality (Gini)", "Gini index of households' net wealth: from 0 (everyone has the same) to 100 (one household has everything). Wealth is much more concentrated than income."],
+    ca: ["Desigualtat de la riquesa (Gini)", "Índex de Gini de la riquesa neta de les llars: de 0 (tothom té el mateix) a 100 (una llar ho té tot). La riquesa està molt més concentrada que els ingressos."],
+    gl: ["Desigualdade da riqueza (Gini)", "Índice de Gini da riqueza neta dos fogares: de 0 (todos teñen o mesmo) a 100 (un fogar teno todo). A riqueza está moito máis concentrada ca os ingresos."],
+    eu: ["Aberastasunaren desberdintasuna (Gini)", "Etxeen aberastasun garbiaren Gini indizea: 0tik (denek berdin dute) 100era (etxe batek dena du). Aberastasuna diru-sarrerak baino askoz kontzentratuago dago."],
+  },
+  "riqueza-mediana-hogar": {
+    en: ["Median wealth per household", "Middle value of net wealth when households are ranked from least to most assets."],
+    ca: ["Riquesa mediana per llar", "Valor central de la riquesa neta quan s'ordenen les llars de menys a més patrimoni."],
+    gl: ["Riqueza mediana por fogar", "Valor central da riqueza neta ao ordenar os fogares de menor a maior patrimonio."],
+    eu: ["Etxeko aberastasun mediana", "Aberastasun garbiaren erdiko balioa, etxeak ondare txikienetik handienera ordenatzean."],
+  },
+  "riqueza-financiera-hogares": {
+    en: ["Household savings and investments (financial assets)", "Everything that households (and the non-profit institutions serving them) hold in deposits and cash, shares, investment funds, bonds, insurance and pension plans at the end of the quarter, in billions of euros. It does not include homes or other goods. Series code: DMZ10S0000H.Q."],
+    ca: ["Estalvis i inversions de les llars (actius financers)", "Tot el que tenen les llars (i les institucions sense ànim de lucre al seu servei) en dipòsits i efectiu, accions, fons d'inversió, renda fixa, assegurances i plans de pensions, al final del trimestre, en milers de milions d'euros. No inclou els habitatges ni altres béns. Codi de la sèrie: DMZ10S0000H.Q."],
+    gl: ["Aforros e investimentos dos fogares (activos financeiros)", "Todo o que teñen os fogares (e as institucións sen fins de lucro ao seu servizo) en depósitos e efectivo, accións, fondos de investimento, renda fixa, seguros e plans de pensións, ao remate do trimestre, en miles de millóns de euros. Non inclúe as vivendas nin outros bens. Código da serie: DMZ10S0000H.Q."],
+    eu: ["Etxeen aurrezkiak eta inbertsioak (finantza-aktiboak)", "Etxeek (eta haien zerbitzura dauden irabazi-asmorik gabeko erakundeek) hiruhilekoaren amaieran gordailu eta eskudirutan, akzioetan, inbertsio-funtsetan, errenta finkoan, aseguruetan eta pentsio-planetan duten guztia, mila milioi eurotan. Ez ditu etxebizitzak eta beste ondasunak barne hartzen. Seriearen kodea: DMZ10S0000H.Q."],
+  },
+  "riqueza-financiera-neta-hogares": {
+    en: ["Households' net financial wealth", "Households' financial assets (deposits, shares, funds, insurance and pension plans) minus what they owe (loans, mainly mortgages), at the end of the quarter, in billions of euros. It does not include the value of homes. Series code: DMZ10N0000H.Q."],
+    ca: ["Riquesa financera neta de les llars", "Actius financers de les llars (dipòsits, accions, fons, assegurances i plans de pensions) menys el que deuen (préstecs, sobretot hipoteques), al final del trimestre, en milers de milions d'euros. No inclou el valor dels habitatges. Codi de la sèrie: DMZ10N0000H.Q."],
+    gl: ["Riqueza financeira neta dos fogares", "Activos financeiros dos fogares (depósitos, accións, fondos, seguros e plans de pensións) menos o que deben (préstamos, sobre todo hipotecas), ao remate do trimestre, en miles de millóns de euros. Non inclúe o valor das vivendas. Código da serie: DMZ10N0000H.Q."],
+    eu: ["Etxeen finantza-aberastasun garbia", "Etxeen finantza-aktiboak (gordailuak, akzioak, funtsak, aseguruak eta pentsio-planak) ken zor dutena (maileguak, batez ere hipotekak), hiruhilekoaren amaieran, mila milioi eurotan. Ez du etxebizitzen balioa barne hartzen. Seriearen kodea: DMZ10N0000H.Q."],
+  },
+} satisfies Record<string, Fila>;

@@ -5,11 +5,12 @@
 // `consultar_indicador`) leen esta misma lista. Traducción hecha a mano, sin IA en la compilación ni en la web.
 import { computeDelta, datoAntiguo, yearAgo, fmtNumber, type Point } from './format';
 import { EN_GROUPS } from './en';
+import { TRAD, unidadEn } from './traducciones';
 
 export type Lengua = 'ca' | 'gl' | 'eu';
 export const LENGUAS: Lengua[] = ['ca', 'gl', 'eu'];
 
-interface Ind { name: string; about: string; source: string }
+interface Ind { name: string; about: string; source?: string }
 interface Grupo { name: string; lead: string }
 
 export interface Def {
@@ -192,7 +193,7 @@ const CA: Def = {
   puntos: (n, uno) => `${n} ${uno ? 'punt' : 'punts'}`,
   millones: (u) => `milions de ${u}`,
   t: {
-    inicio: 'Inici', indicadores50: '50 indicadors', saltar: 'Salta al contingut', actualizado: 'Dades actualitzades el', sinFecha: 'Dades oficials, amb la seva font',
+    inicio: 'Inici', indicadores50: 'Tots els indicadors', saltar: 'Salta al contingut', actualizado: 'Dades actualitzades el', sinFecha: 'Dades oficials, amb la seva font',
     leerEs: 'Llegir en castellà', otrasLenguas: 'Altres llengües', principal: 'Principal', paginas: 'Pàgines', redes: 'Xarxes socials',
     kicker: 'Les dades oficials d\'Espanya, en català',
     lead: 'Atur, creixement, preus, deute, habitatge i més, directament de les fonts oficials i actualitzat cada dia. Cada xifra porta el seu període i la seva font, i la web no opina ni atribueix causes.',
@@ -296,7 +297,7 @@ const GL: Def = {
   puntos: (n, uno) => `${n} ${uno ? 'punto' : 'puntos'}`,
   millones: (u) => `millóns de ${u}`,
   t: {
-    inicio: 'Inicio', indicadores50: '50 indicadores', saltar: 'Ir ao contido', actualizado: 'Datos actualizados o', sinFecha: 'Datos oficiais, coa súa fonte',
+    inicio: 'Inicio', indicadores50: 'Todos os indicadores', saltar: 'Ir ao contido', actualizado: 'Datos actualizados o', sinFecha: 'Datos oficiais, coa súa fonte',
     leerEs: 'Ler en castelán', otrasLenguas: 'Outras linguas', principal: 'Principal', paginas: 'Páxinas', redes: 'Redes sociais',
     kicker: 'Os datos oficiais de España, en galego',
     lead: 'Paro, crecemento, prezos, débeda, vivenda e máis, directamente das fontes oficiais e actualizado cada día. Cada cifra leva o seu período e a súa fonte, e a web non opina nin atribúe causas.',
@@ -400,7 +401,7 @@ const EU: Def = {
   puntos: (n) => `${n} puntu`,
   millones: (u) => `milioi ${u}`,
   t: {
-    inicio: 'Hasiera', indicadores50: '50 adierazle', saltar: 'Joan edukira', actualizado: 'Datuak eguneratuta:', sinFecha: 'Datu ofizialak, iturriarekin',
+    inicio: 'Hasiera', indicadores50: 'Adierazle guztiak', saltar: 'Joan edukira', actualizado: 'Datuak eguneratuta:', sinFecha: 'Datu ofizialak, iturriarekin',
     leerEs: 'Gaztelaniaz irakurri', otrasLenguas: 'Beste hizkuntza batzuk', principal: 'Nagusia', paginas: 'Orriak', redes: 'Sare sozialak',
     kicker: 'Espainiako datu ofizialak, euskaraz',
     lead: 'Langabezia, hazkundea, prezioak, zorra, etxebizitza eta gehiago, iturri ofizialetatik zuzenean eta egunero eguneratuta. Zifra bakoitzak bere aldia eta iturria ditu, eta webguneak ez du iritzirik ematen ezta kausarik egozten ere.',
@@ -431,23 +432,27 @@ const EU: Def = {
 };
 
 export const DEFS: Record<Lengua, Def> = { ca: CA, gl: GL, eu: EU };
+// El resto del catálogo, con su nombre y su explicación de src/i18n (la fuente y su código, los de la ficha en español).
+for (const l of LENGUAS) for (const [id, f] of Object.entries(TRAD)) if (!DEFS[l].ind[id]) DEFS[l].ind[id] = { name: f[l][0], about: f[l][1] };
 export const def = (l: Lengua) => DEFS[l];
 
 /** Los mismos 50 indicadores y grupos que /en/ (EN_GROUPS). */
 export const IDS_LENGUAS = EN_GROUPS.flatMap((g) => g.ids);
+/** Todos los indicadores con ficha en las tres lenguas: los 50 y los traducidos en src/i18n. */
+export const IDS_FICHAS = Object.keys(DEFS.ca.ind).filter((id) => LENGUAS.every((l) => DEFS[l].ind[id]));
 export const gruposDe = (l: Lengua) => EN_GROUPS.map((g) => ({ slug: g.slug, ids: g.ids, ...DEFS[l].grupos[g.slug] }));
 
 export const portadaHref = (l: Lengua) => `/${l}/`;
 export const fichaHref = (l: Lengua, id: string) => `/${l}/${DEFS[l].ruta}/${id}/`;
 /** Las páginas equivalentes en las tres lenguas (para hreflang): `id` vacío, la portada. */
 export function hrefsLenguas(id?: string): Record<Lengua, string> | undefined {
-  if (id && !IDS_LENGUAS.includes(id)) return undefined;
+  if (id && !IDS_FICHAS.includes(id)) return undefined;
   return Object.fromEntries(LENGUAS.map((l) => [l, id ? fichaHref(l, id) : portadaHref(l)])) as Record<Lengua, string>;
 }
 
-export const unidad = (l: Lengua, unit: string) => DEFS[l].unidades[unit] ?? unit;
+export const unidad = (l: Lengua, unit: string) => DEFS[l].unidades[unit] ?? unidadEn(l, unit);
 export const num = (v: number, dec = 1) => fmtNumber(v, dec);
-const esPct = (unit: string) => unit === '%' || unit === '% del PIB' || unit === '% de la población';
+const esPct = (unit: string) => unit === '%' || unit.startsWith('% ');
 
 /** La cifra partida en trozos para pintarla grande: «10,2» + «%», o en euskera «%» + «10,2». `unit` es la unidad en español. */
 export function partes(l: Lengua, v: number, unit: string, dec = 1): { antes: string; num: string; despues: string } {

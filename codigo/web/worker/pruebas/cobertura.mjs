@@ -248,7 +248,7 @@ const PAGINAS = {
   'docentes': ['actividades_de_clase', {}, 'actividades'],
   'docentes/politica-monetaria': ['actividades_de_clase', { actividad: 'politica-monetaria' }, 'simulador_hipotecario'],
   'en': ['consultar_indicador', { indicador: 'tasa-paro' }, 'en_ingles.enlace'],
-  // Catalán, gallego y euskera (idea A4): los mismos 50 indicadores, con su página en cada lengua.
+  // Catalán, gallego y euskera (idea A4): todos los indicadores, con su página en cada lengua.
   'ca': ['consultar_indicador', { indicador: 'tasa-paro' }, 'otras_lenguas.ca.enlace'],
   'gl': ['consultar_indicador', { indicador: 'tasa-paro' }, 'otras_lenguas.gl.enlace'],
   'eu': ['consultar_indicador', { indicador: 'tasa-paro' }, 'otras_lenguas.eu.enlace'],

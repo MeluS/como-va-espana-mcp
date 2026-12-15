@@ -1,0 +1,442 @@
+// Indicadores de «energia-clima» en inglés, catalán, gallego y euskera: [nombre, explicación]. Traducción hecha a mano.
+import type { Fila } from '../tipos';
+
+type L = 'en' | 'ca' | 'gl' | 'eu';
+type T4 = Record<L, string>;
+const f = (n: T4, a: T4): Fila => ({ en: [n.en, a.en], ca: [n.ca, a.ca], gl: [n.gl, a.gl], eu: [n.eu, a.eu] });
+
+// Electricidad por tecnología, según Eurostat
+const ELEC = (n: T4, que: T4): Fila => f(n, {
+  en: `Share of the electricity produced each month that comes from ${que.en}. Net generation, according to Eurostat.`,
+  ca: `Part de l'electricitat produïda cada mes que surt ${que.ca}. Generació neta, segons Eurostat.`,
+  gl: `Parte da electricidade producida cada mes que sae ${que.gl}. Xeración neta, segundo Eurostat.`,
+  eu: `Hilero ekoitzitako elektrizitatetik ${que.eu} datorren zatia. Sorkuntza garbia, Eurostaten arabera.`,
+});
+
+const RECARGA: T4 = {
+  en: 'It counts what is in the official register on the last day of the month, as declared by the owners; the register is saved here month by month since December 2026, because it only gives a snapshot of the day. Figures from industry associations use another method.',
+  ca: 'Compta el que hi ha al registre oficial l\'últim dia del mes, segons el que declaren els titulars; el registre es desa aquí mes a mes des del desembre de 2026, perquè només dona la foto del dia. Les xifres de les associacions del sector fan servir un altre mètode.',
+  gl: 'Conta o que hai no rexistro oficial o último día do mes, segundo o que declaran os titulares; o rexistro gárdase aquí mes a mes desde decembro de 2026, porque só dá a foto do día. As cifras das asociacións do sector usan outro método.',
+  eu: 'Hilaren azken egunean erregistro ofizialean dagoena zenbatzen du, titularrek aitortzen dutenaren arabera; erregistroa hemen hilez hile gordetzen da 2026ko abendutik, eguneko argazkia baino ez baitu ematen. Sektoreko elkarteen zifrek beste metodo bat erabiltzen dute.',
+};
+const AUTOC: T4 = {
+  en: 'Each edition is made with the distributors\' data at its date: the 2025 edition gives less capacity than the 2024 one in some regions (Catalonia, Basque Country, Canary Islands, Balearic Islands), and the ministry does not explain it in the table.',
+  ca: 'Cada edició es fa amb les dades de les distribuïdores a la seva data: la del 2025 dona menys potència que la del 2024 en algunes comunitats (Catalunya, País Basc, Canàries, Balears), i el ministeri no ho explica a la taula.',
+  gl: 'Cada edición faise cos datos das distribuidoras á súa data: a de 2025 dá menos potencia ca a de 2024 nalgunhas comunidades (Cataluña, País Vasco, Canarias, Baleares), e o ministerio non o explica na táboa.',
+  eu: 'Edizio bakoitza banatzaileen datuekin egiten da bere datan: 2025ekoak 2024koak baino potentzia txikiagoa ematen du erkidego batzuetan (Katalunia, Euskadi, Kanariak, Balearrak), eta ministerioak ez du taulan azaltzen.',
+};
+const PM = (tam: string, oms: string, ue: string): T4 => ({
+  en: `It is the average of official monitoring stations with data on at least 75% of days. Each municipality, province, region and Spain is the average of its stations, so it says what the networks measure (they have more stations in cities and next to traffic) and not the exposure of the whole population. For reference, the WHO recommends not exceeding ${oms} µg/m³ as an annual average and the EU sets ${ue} µg/m³ as the limit from 2030. There is no data in this format from 2016 to 2021.`,
+  ca: `És la mitjana de les estacions oficials de mesura amb dades d'almenys el 75 % dels dies. Cada municipi, província, comunitat i Espanya és la mitjana de les seves estacions, així que diu el que mesuren les xarxes (que tenen més estacions a les ciutats i al costat del trànsit) i no l'exposició de tota la població. Com a referència, l'OMS recomana no passar de ${oms} µg/m³ de mitjana anual i la UE fixa ${ue} µg/m³ com a límit des del 2030. No hi ha dades en aquest format del 2016 al 2021.`,
+  gl: `É a media das estacións oficiais de medición con datos de polo menos o 75 % dos días. Cada concello, provincia, comunidade e España é a media das súas estacións, así que di o que miden as redes (que teñen máis estacións nas cidades e xunto ao tráfico) e non a exposición de toda a poboación. Como referencia, a OMS recomenda non pasar de ${oms} µg/m³ de media anual e a UE fixa ${ue} µg/m³ como límite desde 2030. Non hai datos neste formato de 2016 a 2021.`,
+  eu: `Gutxienez egunen % 75ean datuak dituzten neurketa-estazio ofizialen batez bestekoa da. Udalerri, probintzia, erkidego bakoitza eta Espainia bere estazioen batez bestekoa dira; beraz, sareek neurtzen dutena adierazten du (estazio gehiago dituzte hirietan eta trafikoaren ondoan), ez biztanle guztien esposizioa. Erreferentzia gisa, OMEk gomendatzen du urteko batez bestekoak ${oms} µg/m³ ez gainditzea, eta EBk ${ue} µg/m³-ko muga ezartzen du 2030etik aurrera. 2016tik 2021era ez dago formatu honetako daturik.`,
+});
+const PROVIS: T4 = {
+  en: 'Only complete months; the most recent are provisional.',
+  ca: 'Només mesos complets; els més recents són provisionals.',
+  gl: 'Só meses completos; os máis recentes son provisionais.',
+  eu: 'Hilabete osoak bakarrik; berrienak behin-behinekoak dira.',
+};
+const BALANCE: T4 = {
+  en: 'final consumption: it does not count energy lost producing electricity or used by the energy sector itself',
+  ca: 'consum final: no compta la que es perd en produir electricitat ni la que fa servir el mateix sector energètic',
+  gl: 'consumo final: non conta a que se perde ao producir electricidade nin a que usa o propio sector enerxético',
+  eu: 'azken kontsumoa: ez du kontatzen elektrizitatea ekoiztean galtzen dena ezta energia-sektoreak berak erabiltzen duena ere',
+};
+const BAL_EUROSTAT: T4 = {
+  en: 'Eurostat calculates it with the energy balance sent by the Ministry for the Ecological Transition.',
+  ca: 'Eurostat la calcula amb el balanç energètic que li envia el Ministeri per a la Transició Ecològica.',
+  gl: 'Eurostat calcúlaa co balance enerxético que lle envía o Ministerio para a Transición Ecolóxica.',
+  eu: 'Eurostatek Trantsizio Ekologikorako Ministerioak bidaltzen dion balantze energetikoarekin kalkulatzen du.',
+};
+const MAPA: T4 = {
+  en: 'the Ministry of Agriculture, Fisheries and Food',
+  ca: 'el Ministeri d\'Agricultura, Pesca i Alimentació',
+  gl: 'o Ministerio de Agricultura, Pesca e Alimentación',
+  eu: 'Nekazaritza, Arrantza eta Elikadura Ministerioak',
+};
+const CORES: T4 = {
+  en: 'according to the sales that operators report to CORES, the public body that monitors oil reserves',
+  ca: 'segons les vendes que comuniquen els operadors a CORES, l\'entitat pública que vigila les reserves de petroli',
+  gl: 'segundo as vendas que comunican os operadores a CORES, a entidade pública que vixía as reservas de petróleo',
+  eu: 'operadoreek CORESi (petrolio-erreserbak zaintzen dituen erakunde publikoari) jakinarazten dizkioten salmenten arabera',
+};
+
+export default {
+  'precio-electricidad': f(
+    { en: 'Electricity price (wholesale market)', ca: 'Preu de l\'electricitat (mercat majorista)', gl: 'Prezo da electricidade (mercado maiorista)', eu: 'Elektrizitatearen prezioa (handizkako merkatua)' },
+    {
+      en: 'Daily average of the marginal price of the OMIE peninsular day-ahead market for the Spanish zone, in €/MWh. The household bill includes other components. In the Canary Islands the peninsular price serves as a reference for demand.',
+      ca: 'Mitjana diària del preu marginal del mercat diari peninsular de la zona espanyola d\'OMIE, en €/MWh. La factura domèstica inclou altres components. A Canàries el preu peninsular serveix de referència per a la demanda.',
+      gl: 'Media diaria do prezo marxinal do mercado diario peninsular da zona española de OMIE, en €/MWh. A factura doméstica inclúe outros compoñentes. En Canarias o prezo peninsular serve de referencia para a demanda.',
+      eu: 'OMIEren Espainiako zonako egun aurreko merkatu penintsularreko prezio marjinalaren eguneko batez bestekoa, €/MWh-tan. Etxeko fakturak beste osagai batzuk ere baditu. Kanarietan prezio penintsularra eskariaren erreferentzia da.',
+    }),
+  'precio-luz-pvpc': f(
+    { en: 'Regulated electricity price (PVPC)', ca: 'Preu de la llum regulada (PVPC)', gl: 'Prezo da luz regulada (PVPC)', eu: 'Argindar araututako prezioa (PVPC)' },
+    {
+      en: 'Simple average of the hourly prices of the energy term of the PVPC 2.0TD tariff in the peninsular market (REData). The hourly prices are added and divided by the 23, 24 or 25 actual hours of the day. The download keeps the sum, the number of hours and the quotient before display rounding. It includes its tolls and charges. The bill also depends on hourly consumption, the power term and taxes. Individuals and micro-enterprises with supply at up to 1 kV and contracted power of up to 10 kW in each time period are eligible. A contract of 10 kW in all periods meets the power limit; exceeding it in a single one rules it out. The OMIE wholesale price is another series.',
+      ca: 'Mitjana simple dels preus horaris del terme d\'energia del PVPC 2.0TD al mercat peninsular (REData). Se sumen els preus horaris i es divideix per les 23, 24 o 25 hores reals del dia. La descàrrega conserva la suma, el nombre d\'hores i el quocient abans de l\'arrodoniment de presentació. Inclou els seus peatges i càrrecs. La factura depèn també del consum horari, el terme de potència i els impostos. S\'hi poden acollir les persones físiques i les microempreses amb subministrament a tensió de fins a 1 kV i potència contractada de fins a 10 kW en cada període horari. Un contracte de 10 kW en tots els períodes compleix el límit de potència; superar-lo en un de sol el deixa fora. El preu majorista d\'OMIE és una altra sèrie.',
+      gl: 'Media simple dos prezos horarios do termo de enerxía do PVPC 2.0TD no mercado peninsular (REData). Súmanse os prezos horarios e divídese polas 23, 24 ou 25 horas reais do día. A descarga conserva a suma, o número de horas e o cociente antes do redondeo de presentación. Inclúe as súas peaxes e cargos. A factura depende tamén do consumo horario, o termo de potencia e os impostos. Poden acollerse as persoas físicas e as microempresas con subministración a tensión de ata 1 kV e potencia contratada de ata 10 kW en cada período horario. Un contrato de 10 kW en todos os períodos cumpre o límite de potencia; superalo nun só déixao fóra. O prezo maiorista de OMIE é outra serie.',
+      eu: 'PVPC 2.0TD tarifaren energia-terminoaren orduko prezioen batez besteko sinplea merkatu penintsularrean (REData). Orduko prezioak batu eta eguneko benetako 23, 24 edo 25 orduekin zatitzen da. Deskargak batura, ordu kopurua eta zatidura gordetzen ditu aurkezpeneko biribildu aurretik. Bere bidesariak eta kargak barne. Fakturak orduko kontsumoaren, potentzia-terminoaren eta zergen mende ere badago. Pertsona fisikoek eta mikroenpresek har dezakete, 1 kV arteko tentsioko hornidurarekin eta ordu-aldi bakoitzean 10 kW arteko potentzia kontratatuarekin. Aldi guztietan 10 kW-eko kontratuak potentzia-muga betetzen du; bakar batean gainditzeak kanpoan uzten du. OMIEren handizkako prezioa beste serie bat da.',
+    }),
+  'precio-luz-hogares': f(
+    { en: 'Electricity price for households', ca: 'Preu de la llum per a les llars', gl: 'Prezo da luz para os fogares', eu: 'Argindarraren prezioa etxeentzat' },
+    {
+      en: 'What a household pays on average per kWh of electricity, with all taxes and charges, in the half-year, for consumption of between 2,500 and 5,000 kWh a year (that of an average household). It combines free-market and PVPC contracts. Unlike the OMIE wholesale price, it is the bill price. What a household spends on average on electricity over the whole year is in «Average household spending on electricity».',
+      ca: 'El que paga de mitjana una llar per cada kWh d\'electricitat, amb tots els impostos i càrrecs, al semestre, per a un consum d\'entre 2.500 i 5.000 kWh l\'any (el d\'una llar mitjana). Ajunta els contractes del mercat lliure i els del PVPC. A diferència del preu majorista d\'OMIE, és el de la factura. El que gasta de mitjana una llar en llum en tot l\'any és a «Despesa mitjana d\'una llar en electricitat».',
+      gl: 'O que paga de media un fogar por cada kWh de electricidade, con todos os impostos e cargos, no semestre, para un consumo de entre 2.500 e 5.000 kWh ao ano (o dun fogar medio). Xunta os contratos do mercado libre e os do PVPC. A diferenza do prezo maiorista de OMIE, é o da factura. O que gasta de media un fogar en luz en todo o ano está en «Gasto medio dun fogar en electricidade».',
+      eu: 'Etxe batek batez beste kWh elektrizitate bakoitzeko ordaintzen duena, zerga eta karga guztiekin, seihilekoan, urtean 2.500 eta 5.000 kWh arteko kontsumorako (batez besteko etxe batena). Merkatu libreko eta PVPCko kontratuak batzen ditu. OMIEren handizkako prezioa ez bezala, fakturakoa da. Etxe batek urte osoan argindarrean batez beste gastatzen duena «Etxe baten batez besteko gastua elektrizitatean» adierazlean dago.',
+    }),
+  'gasto-luz-hogar': f(
+    { en: 'Average household spending on electricity', ca: 'Despesa mitjana d\'una llar en electricitat', gl: 'Gasto medio dun fogar en electricidade', eu: 'Etxe baten batez besteko gastua elektrizitatean' },
+    {
+      en: 'What a household spends on average on electricity in a year, in euros of each year, according to the Household Budget Survey. It is the average of all households, with taxes; it is not the price per kWh (that is «Electricity price for households»).',
+      ca: 'El que gasta de mitjana una llar en electricitat en un any, en euros de cada any, segons l\'Enquesta de Pressupostos Familiars. És la mitjana de totes les llars, amb impostos; no és el preu del kWh (aquest és «Preu de la llum per a les llars»).',
+      gl: 'O que gasta de media un fogar en electricidade nun ano, en euros de cada ano, segundo a Enquisa de Orzamentos Familiares. É a media de todos os fogares, con impostos; non é o prezo do kWh (ese é «Prezo da luz para os fogares»).',
+      eu: 'Etxe batek urtebetean elektrizitatean batez beste gastatzen duena, urte bakoitzeko eurotan, Familia Aurrekontuen Inkestaren arabera. Etxe guztien batez bestekoa da, zergekin; ez da kWh-aren prezioa (hori «Argindarraren prezioa etxeentzat» da).',
+    }),
+  'precio-gas-mibgas': f(
+    { en: 'Wholesale gas price (MIBGAS)', ca: 'Preu del gas al mercat majorista (MIBGAS)', gl: 'Prezo do gas no mercado maiorista (MIBGAS)', eu: 'Gasaren prezioa handizkako merkatuan (MIBGAS)' },
+    {
+      en: 'Monthly average of the MIBGAS index, the day-ahead reference price of natural gas in the Spanish organised market (virtual balancing point), in euros per megawatt hour. It is the wholesale price: the household bill also carries tolls, taxes and margin. Only complete months.',
+      ca: 'Mitjana del mes de l\'índex MIBGAS, el preu de referència del gas natural per al dia següent al mercat organitzat espanyol (punt virtual de balanç), en euros per megawatt hora. És el preu majorista: el de la factura de les llars porta a més peatges, impostos i marge. Només mesos complets.',
+      gl: 'Media do mes do índice MIBGAS, o prezo de referencia do gas natural para o día seguinte no mercado organizado español (punto virtual de balance), en euros por megavatio hora. É o prezo maiorista: o da factura dos fogares leva ademais peaxes, impostos e marxe. Só meses completos.',
+      eu: 'MIBGAS indizearen hileko batez bestekoa, gas naturalaren hurrengo eguneko erreferentzia-prezioa Espainiako merkatu antolatuan (balantze-puntu birtuala), euro megawatt-orduko. Handizkako prezioa da: etxeen fakturak bidesariak, zergak eta marjina ere baditu. Hilabete osoak bakarrik.',
+    }),
+  'precio-gas-hogares': f(
+    { en: 'Natural gas price for households', ca: 'Preu del gas natural per a les llars', gl: 'Prezo do gas natural para os fogares', eu: 'Gas naturalaren prezioa etxeentzat' },
+    {
+      en: 'What a household pays on average per kWh of natural gas, with all taxes and charges, in the half-year, for consumption of between 20 and 200 GJ a year (from about 5,600 to 55,600 kWh, that of a home with gas heating).',
+      ca: 'El que paga de mitjana una llar per cada kWh de gas natural, amb tots els impostos i càrrecs, al semestre, per a un consum d\'entre 20 i 200 GJ l\'any (d\'uns 5.600 a 55.600 kWh, el d\'una casa amb calefacció de gas).',
+      gl: 'O que paga de media un fogar por cada kWh de gas natural, con todos os impostos e cargos, no semestre, para un consumo de entre 20 e 200 GJ ao ano (duns 5.600 a 55.600 kWh, o dunha casa con calefacción de gas).',
+      eu: 'Etxe batek batez beste gas naturalaren kWh bakoitzeko ordaintzen duena, zerga eta karga guztiekin, seihilekoan, urtean 20 eta 200 GJ arteko kontsumorako (5.600 eta 55.600 kWh inguru artean, gas-berokuntza duen etxe batena).',
+    }),
+  'emisiones-gei-trimestre': f(
+    { en: 'Greenhouse gas emissions in the quarter', ca: 'Emissions de gasos d\'efecte hivernacle al trimestre', gl: 'Emisións de gases de efecto invernadoiro no trimestre', eu: 'Berotegi-efektuko gasen isuriak hiruhilekoan' },
+    {
+      en: 'Greenhouse gases emitted in a quarter by businesses and households resident in Spain (heating and cars included), in thousand tonnes of CO₂ equivalent. It is the INE emissions account, which counts by who emits and not where: it includes what ships, planes and lorries of Spanish companies emit abroad, so it does not match the official inventory. It changes a lot from quarter to quarter (more heating in winter): it is compared with the same quarter of the previous year.',
+      ca: 'Gasos d\'efecte hivernacle que emeten en un trimestre les empreses i les llars residents a Espanya (calefacció i cotxe inclosos), en milers de tones de CO₂ equivalent. És el compte d\'emissions de l\'INE, que compta per qui emet i no per on: inclou el que emeten fora els vaixells, avions i camions d\'empreses espanyoles, així que no coincideix amb l\'inventari oficial. Canvia molt d\'un trimestre a l\'altre (més calefacció a l\'hivern): es compara amb el mateix trimestre de l\'any anterior.',
+      gl: 'Gases de efecto invernadoiro que emiten nun trimestre as empresas e os fogares residentes en España (calefacción e coche incluídos), en miles de toneladas de CO₂ equivalente. É a conta de emisións do INE, que conta por quen emite e non por onde: inclúe o que emiten fóra os barcos, avións e camións de empresas españolas, así que non coincide co inventario oficial. Cambia moito dun trimestre a outro (máis calefacción no inverno): compárase co mesmo trimestre do ano anterior.',
+      eu: 'Espainian bizi diren enpresek eta etxeek hiruhileko batean isurtzen dituzten berotegi-efektuko gasak (berokuntza eta autoa barne), CO₂ baliokideko milaka tonatan. INEren isurien kontua da, nork isurtzen duen kontatzen duena eta ez non: Espainiako enpresen itsasontziek, hegazkinek eta kamioiek kanpoan isurtzen dutena barne hartzen du; beraz, ez dator bat inbentario ofizialarekin. Asko aldatzen da hiruhileko batetik bestera (berokuntza gehiago neguan): aurreko urteko hiruhileko berarekin alderatzen da.',
+    }),
+  'dependencia-energetica': f(
+    { en: 'Energy import dependency', ca: 'Dependència energètica de l\'exterior', gl: 'Dependencia enerxética do exterior', eu: 'Kanpoko energia-mendekotasuna' },
+    {
+      en: 'Share of the energy the country consumes that has to be imported.',
+      ca: 'Part de l\'energia que consumeix el país que cal importar.',
+      gl: 'Parte da enerxía que consume o país que hai que importar.',
+      eu: 'Herrialdeak kontsumitzen duen energiatik inportatu behar den zatia.',
+    }),
+  'consumo-agua-hogares': f(
+    { en: 'Household water consumption', ca: 'Consum d\'aigua de les llars', gl: 'Consumo de auga dos fogares', eu: 'Etxeetako ur-kontsumoa' },
+    {
+      en: 'Litres of public mains water each inhabitant uses per day at home. The INE measures it every two years (even years), with the breakdown by region.',
+      ca: 'Litres d\'aigua de la xarxa pública que gasta cada habitant al dia a casa seva. L\'INE ho mesura cada dos anys (anys parells), amb el detall per comunitat autònoma.',
+      gl: 'Litros de auga da rede pública que gasta cada habitante ao día na súa casa. O INE mídeo cada dous anos (anos pares), co detalle por comunidade autónoma.',
+      eu: 'Biztanle bakoitzak etxean egunean gastatzen dituen sare publikoko ur-litroak. INEk bi urtean behin neurtzen du (urte bikoitiak), erkidegoko xehetasunarekin.',
+    }),
+  'precio-agua': f(
+    { en: 'Water price', ca: 'Preu de l\'aigua', gl: 'Prezo da auga', eu: 'Uraren prezioa' },
+    {
+      en: 'Unit cost of water: the average charged per cubic metre (1,000 litres), adding supply and sanitation (sewerage and treatment), according to the INE. It is measured every two years (even years), with the breakdown by region.',
+      ca: 'Cost unitari de l\'aigua: el que es cobra de mitjana per cada metre cúbic (1.000 litres), sumant l\'abastament i el sanejament (clavegueram i depuració), segons l\'INE. Es mesura cada dos anys (anys parells), amb el detall per comunitat autònoma.',
+      gl: 'Custo unitario da auga: o que se cobra de media por cada metro cúbico (1.000 litros), sumando o abastecemento e o saneamento (sumidoiros e depuración), segundo o INE. Mídese cada dous anos (anos pares), co detalle por comunidade autónoma.',
+      eu: 'Uraren kostu unitarioa: metro kubiko bakoitzeko (1.000 litro) batez beste kobratzen dena, hornidura eta saneamendua (estolderia eta araztegia) batuta, INEren arabera. Bi urtean behin neurtzen da (urte bikoitiak), erkidegoko xehetasunarekin.',
+    }),
+  'residuos-municipales-hab': f(
+    { en: 'Municipal waste per inhabitant', ca: 'Residus municipals per habitant', gl: 'Residuos municipais por habitante', eu: 'Udal-hondakinak biztanleko' },
+    {
+      en: 'Kilos of municipal waste (from homes and similar waste from shops and offices) each inhabitant generates in a year, with the common EU definition.',
+      ca: 'Quilos de residus municipals (els de les cases i els semblants de comerços i oficines) que genera cada habitant en un any, amb la definició comuna de la UE.',
+      gl: 'Quilos de residuos municipais (os das casas e os semellantes de comercios e oficinas) que xera cada habitante nun ano, coa definición común da UE.',
+      eu: 'Biztanle bakoitzak urtebetean sortzen dituen udal-hondakinen kiloak (etxeetakoak eta denda eta bulegoetako antzekoak), EBren definizio komunarekin.',
+    }),
+  'reciclaje-residuos-municipales': f(
+    { en: 'Municipal waste recycling', ca: 'Reciclatge de residus municipals', gl: 'Reciclaxe de residuos municipais', eu: 'Udal-hondakinen birziklapena' },
+    {
+      en: 'Share of municipal waste that is recycled, including composting. The EU has set a target of recycling 55% in 2025 and 60% in 2030.',
+      ca: 'Part dels residus municipals que es recicla, inclòs el compostatge. La UE s\'ha fixat reciclar el 55 % el 2025 i el 60 % el 2030.',
+      gl: 'Parte dos residuos municipais que se recicla, incluída a compostaxe. A UE fixouse reciclar o 55 % en 2025 e o 60 % en 2030.',
+      eu: 'Birziklatzen den udal-hondakinen zatia, konpostatzea barne. EBk % 55 birziklatzea ezarri du 2025erako eta % 60 2030erako.',
+    }),
+  'residuos-mezclados-hab': f(
+    { en: 'Unsorted rubbish per inhabitant', ca: 'Escombraries sense separar per habitant', gl: 'Lixo sen separar por habitante', eu: 'Bereizi gabeko zaborra biztanleko' },
+    {
+      en: 'Kilos of mixed waste (the general waste bin, unsorted) collected by municipal services per inhabitant per year. What is not here was collected separately: packaging, glass, paper, organic… With the breakdown by region.',
+      ca: 'Quilos de residus barrejats (el contenidor de rebuig, sense separar) que recullen els serveis municipals per habitant i any. El que no és aquí s\'ha recollit per separat: envasos, vidre, paper, orgànica… Amb el detall per comunitat autònoma.',
+      gl: 'Quilos de residuos mesturados (o colector de resto, sen separar) que recollen os servizos municipais por habitante e ano. O que non está aquí recolleuse por separado: envases, vidro, papel, orgánica… Co detalle por comunidade autónoma.',
+      eu: 'Udal-zerbitzuek biztanle eta urte bakoitzeko biltzen dituzten hondakin nahastuen kiloak (errefusaren edukiontzia, bereizi gabe). Hemen ez dagoena bereizita bildu da: ontziak, beira, papera, organikoa… Erkidegoko xehetasunarekin.',
+    }),
+  'superficie-quemada': f(
+    { en: 'Area burned in forest fires', ca: 'Superfície cremada en incendis forestals', gl: 'Superficie queimada en incendios forestais', eu: 'Baso-suteetan erretako azalera' },
+    {
+      en: 'Hectares burned in the year by forest fires of 30 hectares or more, measured with satellite images by the European Commission\'s EFFIS, by region and province. The current year is a preliminary figure that grows with each fire. Smaller fires do not count, so that years can be compared (EFFIS estimates that those it maps are around 95% of what burns). It is not the official statistic of the Ministry for the Ecological Transition, which adds up the regions\' reports, counts all fires and comes out months later: the figures do not match. Since 2008, when monitoring was already daily.',
+      ca: 'Hectàrees que han cremat durant l\'any els incendis forestals de 30 hectàrees o més, mesurades amb imatges de satèl·lit per l\'EFFIS de la Comissió Europea, per comunitat i província. L\'any en curs és un avançament que creix amb cada incendi. Els incendis més petits no compten, perquè els anys es puguin comparar (l\'EFFIS calcula que els que cartografia són al voltant del 95 % del que es crema). No és l\'estadística oficial del Ministeri per a la Transició Ecològica, que suma els parts de les comunitats, compta tots els incendis i surt mesos després: les xifres no coincideixen. Des del 2008, quan el seguiment ja era diari.',
+      gl: 'Hectáreas que queimaron no ano os incendios forestais de 30 hectáreas ou máis, medidas con imaxes de satélite polo EFFIS da Comisión Europea, por comunidade e provincia. O ano en curso é un avance que medra con cada incendio. Os incendios máis pequenos non contan, para que os anos se poidan comparar (o EFFIS calcula que os que cartografa son arredor do 95 % do que se queima). Non é a estatística oficial do Ministerio para a Transición Ecolóxica, que suma os partes das comunidades, conta todos os incendios e sae meses despois: as cifras non coinciden. Desde 2008, cando o seguimento xa era diario.',
+      eu: 'Urtean 30 hektarea edo gehiagoko baso-suteek erretako hektareak, Europako Batzordearen EFFISek satelite-irudiekin neurtuak, erkidegoka eta probintziaka. Aurtengo urtea aurrerapen bat da, sute bakoitzarekin hazten dena. Sute txikiagoak ez dira kontatzen, urteak alderatu ahal izateko (EFFISen kalkuluz, kartografiatzen dituenak erretzen denaren % 95 inguru dira). Ez da Trantsizio Ekologikorako Ministerioaren estatistika ofiziala; hark erkidegoen txostenak batzen ditu, sute guztiak zenbatzen ditu eta hilabete geroago argitaratzen da: zifrak ez datoz bat. 2008tik, jarraipena egunero egiten zenetik.',
+    }),
+  'particulas-pm25': f(
+    { en: 'Fine particles in the air (PM2.5)', ca: 'Partícules fines a l\'aire (PM2,5)', gl: 'Partículas finas no aire (PM2,5)', eu: 'Partikula finak airean (PM2,5)' },
+    {
+      en: 'Annual average concentration of PM2.5 (particles under 2.5 microns, those that reach deepest into the lungs), in micrograms per cubic metre. ' + PM('', '5', '10').en,
+      ca: 'Concentració mitjana a l\'any de PM2,5 (partícules de menys de 2,5 micres, les que arriben més endins dels pulmons), en micrograms per metre cúbic. ' + PM('', '5', '10').ca,
+      gl: 'Concentración media no ano de PM2,5 (partículas de menos de 2,5 micras, as que chegan máis dentro dos pulmóns), en microgramos por metro cúbico. ' + PM('', '5', '10').gl,
+      eu: 'PM2,5aren urteko batez besteko kontzentrazioa (2,5 mikra baino gutxiagoko partikulak, biriketan sakonen sartzen direnak), mikrogramo metro kubikoko. ' + PM('', '5', '10').eu,
+    }),
+  'particulas-pm10': f(
+    { en: 'Particles in the air (PM10)', ca: 'Partícules a l\'aire (PM10)', gl: 'Partículas no aire (PM10)', eu: 'Partikulak airean (PM10)' },
+    {
+      en: 'Annual average concentration of PM10 (particles under 10 microns), in micrograms per cubic metre. ' + PM('', '15', '20').en,
+      ca: 'Concentració mitjana a l\'any de PM10 (partícules de menys de 10 micres), en micrograms per metre cúbic. ' + PM('', '15', '20').ca,
+      gl: 'Concentración media no ano de PM10 (partículas de menos de 10 micras), en microgramos por metro cúbico. ' + PM('', '15', '20').gl,
+      eu: 'PM10aren urteko batez besteko kontzentrazioa (10 mikra baino gutxiagoko partikulak), mikrogramo metro kubikoko. ' + PM('', '15', '20').eu,
+    }),
+  'consumo-gasolina': f(
+    { en: 'Petrol consumption', ca: 'Consum de gasolina', gl: 'Consumo de gasolina', eu: 'Gasolina-kontsumoa' },
+    {
+      en: `Tonnes of petrol (95, 98 and the old 97) sold in the month in each province, ${CORES.en}. A tonne of petrol is about 1,340 litres. It counts where it is sold, not where the user lives.`,
+      ca: `Tones de gasolina (95, 98 i l'antiga 97) que es venen al mes a cada província, ${CORES.ca}. Una tona de gasolina són uns 1.340 litres. Compta on es ven, no on viu qui la gasta.`,
+      gl: `Toneladas de gasolina (95, 98 e a antiga 97) que se venden no mes en cada provincia, ${CORES.gl}. Unha tonelada de gasolina son uns 1.340 litros. Conta onde se vende, non onde vive quen a gasta.`,
+      eu: `Probintzia bakoitzean hilean saltzen diren gasolina-tonak (95, 98 eta 97 zaharra), ${CORES.eu}. Gasolina-tona bat 1.340 litro inguru da. Non saltzen den kontatzen du, ez erabiltzailea non bizi den.`,
+    }),
+  'consumo-gasoleo-a': f(
+    { en: 'Road diesel consumption', ca: 'Consum de gasoil d\'automoció', gl: 'Consumo de gasóleo de automoción', eu: 'Automobilgintzako gasolio-kontsumoa' },
+    {
+      en: `Tonnes of diesel A (the diesel for cars, vans and lorries) sold in the month in each province, ${CORES.en}. It does not include agricultural diesel (B) or heating oil (C). A tonne of diesel is about 1,190 litres. It counts where it is sold: provinces crossed by lorry routes come out high.`,
+      ca: `Tones de gasoil A (el dièsel de cotxes, furgonetes i camions) que es venen al mes a cada província, ${CORES.ca}. No inclou el gasoil agrícola (B) ni el de calefacció (C). Una tona de gasoil són uns 1.190 litres. Compta on es ven: les províncies de pas de camions surten altes.`,
+      gl: `Toneladas de gasóleo A (o diésel de coches, furgonetas e camións) que se venden no mes en cada provincia, ${CORES.gl}. Non inclúe o gasóleo agrícola (B) nin o de calefacción (C). Unha tonelada de gasóleo son uns 1.190 litros. Conta onde se vende: as provincias de paso de camións saen altas.`,
+      eu: `Probintzia bakoitzean hilean saltzen diren A gasolio-tonak (autoen, furgoneten eta kamioien diesela), ${CORES.eu}. Ez ditu barne hartzen nekazaritzako gasolioa (B) ezta berokuntzakoa (C). Gasolio-tona bat 1.190 litro inguru da. Non saltzen den kontatzen du: kamioi-pasabide diren probintziek zifra altua dute.`,
+    }),
+  'puntos-recarga': f(
+    { en: 'Electric car charging points', ca: 'Punts de recàrrega de cotxes elèctrics', gl: 'Puntos de recarga de coches eléctricos', eu: 'Auto elektrikoak kargatzeko puntuak' },
+    {
+      en: 'Publicly accessible charging points for electric cars (each point can charge one car at a time) in each province. ' + RECARGA.en,
+      ca: 'Punts de recàrrega d\'accés públic per a cotxes elèctrics (cada punt pot carregar un cotxe alhora) a cada província. ' + RECARGA.ca,
+      gl: 'Puntos de recarga de acceso público para coches eléctricos (cada punto pode cargar un coche á vez) en cada provincia. ' + RECARGA.gl,
+      eu: 'Auto elektrikoentzako sarbide publikoko karga-puntuak (puntu bakoitzak auto bat karga dezake aldi berean) probintzia bakoitzean. ' + RECARGA.eu,
+    }),
+  'puntos-recarga-rapida': f(
+    { en: 'Fast charging points', ca: 'Punts de recàrrega ràpida', gl: 'Puntos de recarga rápida', eu: 'Karga azkarreko puntuak' },
+    {
+      en: 'Publicly accessible charging points delivering 50 kW or more (fast and ultra-fast charging, the kind on main roads), in each province. ' + RECARGA.en,
+      ca: 'Punts de recàrrega d\'accés públic que donen 50 kW o més (càrrega ràpida i ultraràpida, la de les carreteres), a cada província. ' + RECARGA.ca,
+      gl: 'Puntos de recarga de acceso público que dan 50 kW ou máis (carga rápida e ultrarrápida, a das estradas), en cada provincia. ' + RECARGA.gl,
+      eu: '50 kW edo gehiago ematen dituzten sarbide publikoko karga-puntuak (karga azkarra eta ultra-azkarra, errepideetakoa), probintzia bakoitzean. ' + RECARGA.eu,
+    }),
+  'puntos-recarga-100mil': f(
+    { en: 'Charging points per 100,000 inhabitants', ca: 'Punts de recàrrega per 100.000 habitants', gl: 'Puntos de recarga por 100.000 habitantes', eu: 'Karga-puntuak 100.000 biztanleko' },
+    {
+      en: 'Publicly accessible charging points for electric cars per 100,000 inhabitants, with the latest INE population. ' + RECARGA.en,
+      ca: 'Punts de recàrrega d\'accés públic per a cotxes elèctrics per cada 100.000 habitants, amb l\'última població de l\'INE. ' + RECARGA.ca,
+      gl: 'Puntos de recarga de acceso público para coches eléctricos por cada 100.000 habitantes, coa última poboación do INE. ' + RECARGA.gl,
+      eu: 'Auto elektrikoentzako sarbide publikoko karga-puntuak 100.000 biztanleko, INEren azken biztanleriarekin. ' + RECARGA.eu,
+    }),
+  'autoconsumo-fotovoltaico': f(
+    { en: 'Rooftop solar self-consumption', ca: 'Autoconsum amb plaques solars', gl: 'Autoconsumo con placas solares', eu: 'Autokontsumoa eguzki-plakekin' },
+    {
+      en: 'Capacity of self-consumption solar panels (on homes, businesses and warehouses that produce electricity for themselves) installed at year end, in megawatts. ' + AUTOC.en,
+      ca: 'Potència de les plaques solars d\'autoconsum (a cases, empreses i naus que produeixen electricitat per a si mateixes) instal·lada a final d\'any, en megawatts. ' + AUTOC.ca,
+      gl: 'Potencia das placas solares de autoconsumo (en casas, empresas e naves que producen electricidade para si mesmas) instalada a final de ano, en megavatios. ' + AUTOC.gl,
+      eu: 'Autokontsumoko eguzki-plaken potentzia (beretzat elektrizitatea ekoizten duten etxe, enpresa eta pabiloietan) urte amaieran instalatua, megawatt-etan. ' + AUTOC.eu,
+    }),
+  'autoconsumo-fotovoltaico-hab': f(
+    { en: 'Solar self-consumption per inhabitant', ca: 'Autoconsum solar per habitant', gl: 'Autoconsumo solar por habitante', eu: 'Eguzki-autokontsumoa biztanleko' },
+    {
+      en: 'Watts of self-consumption solar panels per inhabitant, with the INE population at 1 July. An ordinary domestic panel gives about 400 watts. ' + AUTOC.en,
+      ca: 'Watts de plaques solars d\'autoconsum per habitant, amb la població de l\'INE a 1 de juliol. Un panell domèstic corrent dona uns 400 watts. ' + AUTOC.ca,
+      gl: 'Vatios de placas solares de autoconsumo por habitante, coa poboación do INE a 1 de xullo. Un panel doméstico corrente dá uns 400 vatios. ' + AUTOC.gl,
+      eu: 'Autokontsumoko eguzki-plaken watt-ak biztanleko, INEren uztailaren 1eko biztanleriarekin. Etxeko panel arrunt batek 400 watt inguru ematen ditu. ' + AUTOC.eu,
+    }),
+  'autoconsumo-fotovoltaico-energia': f(
+    { en: 'Electricity from solar self-consumption', ca: 'Electricitat de l\'autoconsum solar', gl: 'Electricidade do autoconsumo solar', eu: 'Eguzki-autokontsumoaren elektrizitatea' },
+    {
+      en: 'Net electricity produced in the year by self-consumption solar panels, in gigawatt hours. There is only data for Spain.',
+      ca: 'Electricitat neta que produeixen durant l\'any les plaques solars d\'autoconsum, en gigawatts hora. Només hi ha dada d\'Espanya.',
+      gl: 'Electricidade neta que producen no ano as placas solares de autoconsumo, en gigavatios hora. Só hai dato de España.',
+      eu: 'Autokontsumoko eguzki-plakek urtean ekoizten duten elektrizitate garbia, gigawatt-orduetan. Espainiako datua bakarrik dago.',
+    }),
+  'consumo-gas-natural': f(
+    { en: 'Natural gas consumption', ca: 'Consum de gas natural', gl: 'Consumo de gas natural', eu: 'Gas naturalaren kontsumoa' },
+    {
+      en: 'Natural gas consumed in the month in Spain, in gigawatt hours: by households, shops and industry and that burned to generate electricity, according to CORES.',
+      ca: 'Gas natural que es consumeix al mes a Espanya, en gigawatts hora: el de llars, comerços i indústria i el que es crema per generar electricitat, segons CORES.',
+      gl: 'Gas natural que se consume no mes en España, en gigavatios hora: o de fogares, comercios e industria e o que se queima para xerar electricidade, segundo CORES.',
+      eu: 'Espainian hilean kontsumitzen den gas naturala, gigawatt-orduetan: etxeena, dendena eta industriarena eta elektrizitatea sortzeko erretzen dena, CORESen arabera.',
+    }),
+  'consumo-gas-generacion': f(
+    { en: 'Natural gas for electricity generation', ca: 'Gas natural per generar electricitat', gl: 'Gas natural para xerar electricidade', eu: 'Elektrizitatea sortzeko gas naturala' },
+    {
+      en: 'Natural gas burned in the month in combined-cycle and cogeneration plants to produce electricity, in gigawatt hours. It rises when there is little water, wind or sun.',
+      ca: 'Gas natural que es crema al mes a les centrals de cicle combinat i de cogeneració per produir electricitat, en gigawatts hora. Puja quan hi ha poca aigua, poc vent o poc sol.',
+      gl: 'Gas natural que se queima no mes nas centrais de ciclo combinado e de coxeración para producir electricidade, en gigavatios hora. Sobe cando hai pouca auga, pouco vento ou pouco sol.',
+      eu: 'Ziklo konbinatuko eta kogenerazioko zentraletan hilean elektrizitatea ekoizteko erretzen den gas naturala, gigawatt-orduetan. Ur, haize edo eguzki gutxi dagoenean igotzen da.',
+    }),
+  'importaciones-gas': f(
+    { en: 'Natural gas imports', ca: 'Importacions de gas natural', gl: 'Importacións de gas natural', eu: 'Gas naturalaren inportazioak' },
+    {
+      en: 'Natural gas entering Spain in the month, in gigawatt hours, by ship (liquefied natural gas) or by pipeline. The page says which countries it comes from.',
+      ca: 'Gas natural que entra a Espanya al mes, en gigawatts hora, en vaixell (gas natural liquat) o per gasoducte. La fitxa diu de quins països ve.',
+      gl: 'Gas natural que entra en España no mes, en gigavatios hora, en barco (gas natural licuado) ou por gasoduto. A ficha di de que países vén.',
+      eu: 'Hilean Espainiara sartzen den gas naturala, gigawatt-orduetan, itsasontziz (gas natural likidotua) edo gasbidez. Fitxak esaten du zein herrialdetatik datorren.',
+    }),
+  'importaciones-crudo': f(
+    { en: 'Crude oil imports', ca: 'Importacions de petroli cru', gl: 'Importacións de petróleo cru', eu: 'Petrolio gordinaren inportazioak' },
+    {
+      en: 'Crude oil Spain buys in the month for its refineries, in thousand tonnes. The page says which countries it comes from.',
+      ca: 'Petroli cru que compra Espanya al mes per a les seves refineries, en milers de tones. La fitxa diu de quins països ve.',
+      gl: 'Petróleo cru que compra España no mes para as súas refinarías, en miles de toneladas. A ficha di de que países vén.',
+      eu: 'Espainiak hilean bere findegietarako erosten duen petrolio gordina, milaka tonatan. Fitxak esaten du zein herrialdetatik datorren.',
+    }),
+  'agua-embalsada': f(
+    { en: 'Water in reservoirs', ca: 'Aigua embassada', gl: 'Auga embalsada', eu: 'Urtegietako ura' },
+    {
+      en: 'How much water Spain\'s reservoirs hold relative to their total capacity, every week. With the breakdown by river basin, by region, by province and reservoir by reservoir.',
+      ca: 'Quanta aigua guarden els embassaments d\'Espanya respecte a la seva capacitat total, cada setmana. Amb el detall per conca hidrogràfica, per comunitat, per província i embassament per embassament.',
+      gl: 'Canta auga gardan os encoros de España respecto á súa capacidade total, cada semana. Co detalle por cunca hidrográfica, por comunidade, por provincia e encoro por encoro.',
+      eu: 'Espainiako urtegiek beren edukiera osoaren aldean zenbat ur gordetzen duten, astero. Arro hidrografikoko, erkidegoko, probintziako eta urtegiz urtegiko xehetasunarekin.',
+    }),
+  'agua-embalsada-consumo': f(
+    { en: 'Reservoir water for supply and irrigation', ca: 'Aigua embassada per a consum i reg', gl: 'Auga embalsada para consumo e rega', eu: 'Kontsumorako eta ureztatzeko urtegietako ura' },
+    {
+      en: 'Fill level of consumptive-use reservoirs, those that supply towns, irrigation and industry.',
+      ca: 'Ompliment dels embassaments d\'ús consumptiu, els que abasteixen poblacions, regadius i indústria.',
+      gl: 'Enchemento dos encoros de uso consuntivo, os que abastecen poboacións, regadíos e industria.',
+      eu: 'Kontsumo-erabilerako urtegien betetze-maila: herriak, ureztatzeak eta industria hornitzen dituztenak.',
+    }),
+  'agua-embalsada-hidroelectrica': f(
+    { en: 'Reservoir water for electricity generation', ca: 'Aigua embassada per produir electricitat', gl: 'Auga embalsada para producir electricidade', eu: 'Elektrizitatea ekoizteko urtegietako ura' },
+    {
+      en: 'Fill level of hydroelectric reservoirs, those used mainly to generate electricity.',
+      ca: 'Ompliment dels embassaments hidroelèctrics, els que es fan servir sobretot per generar electricitat.',
+      gl: 'Enchemento dos encoros hidroeléctricos, os que se usan sobre todo para xerar electricidade.',
+      eu: 'Urtegi hidroelektrikoen betetze-maila: batez ere elektrizitatea sortzeko erabiltzen direnak.',
+    }),
+  'electricidad-renovables': ELEC(
+    { en: 'Renewable electricity', ca: 'Electricitat renovable', gl: 'Electricidade renovable', eu: 'Elektrizitate berriztagarria' },
+    { en: 'renewable sources (water, wind, sun, biomass and others)', ca: 'de fonts renovables (aigua, vent, sol, biomassa i altres)', gl: 'de fontes renovables (auga, vento, sol, biomasa e outras)', eu: 'iturri berriztagarrietatik (ura, haizea, eguzkia, biomasa eta beste batzuk)' }),
+  'electricidad-eolica': ELEC(
+    { en: 'Wind electricity', ca: 'Electricitat eòlica', gl: 'Electricidade eólica', eu: 'Elektrizitate eolikoa' },
+    { en: 'the wind', ca: 'del vent', gl: 'do vento', eu: 'haizetik' }),
+  'electricidad-solar': ELEC(
+    { en: 'Solar electricity', ca: 'Electricitat solar', gl: 'Electricidade solar', eu: 'Eguzki-elektrizitatea' },
+    { en: 'the sun (photovoltaic and solar thermal)', ca: 'del sol (fotovoltaica i termosolar)', gl: 'do sol (fotovoltaica e termosolar)', eu: 'eguzkitik (fotovoltaikoa eta termosolarra)' }),
+  'electricidad-hidraulica': ELEC(
+    { en: 'Hydroelectric power', ca: 'Electricitat hidràulica', gl: 'Electricidade hidráulica', eu: 'Elektrizitate hidraulikoa' },
+    { en: 'hydroelectric plants', ca: 'de centrals hidràuliques', gl: 'de centrais hidráulicas', eu: 'zentral hidraulikoetatik' }),
+  'electricidad-nuclear': ELEC(
+    { en: 'Nuclear electricity', ca: 'Electricitat nuclear', gl: 'Electricidade nuclear', eu: 'Elektrizitate nuklearra' },
+    { en: 'nuclear power plants', ca: 'de centrals nuclears', gl: 'de centrais nucleares', eu: 'zentral nuklearretatik' }),
+  'electricidad-gas': ELEC(
+    { en: 'Electricity from natural gas', ca: 'Electricitat amb gas natural', gl: 'Electricidade con gas natural', eu: 'Gas naturalarekin sortutako elektrizitatea' },
+    { en: 'plants that burn natural gas', ca: 'de centrals que cremen gas natural', gl: 'de centrais que queiman gas natural', eu: 'gas naturala erretzen duten zentraletatik' }),
+  'electricidad-carbon': ELEC(
+    { en: 'Electricity from coal', ca: 'Electricitat amb carbó', gl: 'Electricidade con carbón', eu: 'Ikatzarekin sortutako elektrizitatea' },
+    { en: 'coal-fired plants', ca: 'de centrals de carbó', gl: 'de centrais de carbón', eu: 'ikatz-zentraletatik' }),
+  'electricidad-fosiles': ELEC(
+    { en: 'Electricity from fossil fuels', ca: 'Electricitat amb combustibles fòssils', gl: 'Electricidade con combustibles fósiles', eu: 'Erregai fosilekin sortutako elektrizitatea' },
+    { en: 'fossil fuels (gas, coal and oil products)', ca: 'de combustibles fòssils (gas, carbó i derivats del petroli)', gl: 'de combustibles fósiles (gas, carbón e derivados do petróleo)', eu: 'erregai fosiletatik (gasa, ikatza eta petrolio-eratorriak)' }),
+  'electricidad-generada': f(
+    { en: 'Electricity generated', ca: 'Electricitat generada', gl: 'Electricidade xerada', eu: 'Sortutako elektrizitatea' },
+    {
+      en: 'Net electricity produced in Spain each month, adding all technologies.',
+      ca: 'Electricitat neta produïda a Espanya cada mes, sumant totes les tecnologies.',
+      gl: 'Electricidade neta producida en España cada mes, sumando todas as tecnoloxías.',
+      eu: 'Espainian hilero ekoitzitako elektrizitate garbia, teknologia guztiak batuta.',
+    }),
+  'generacion-electrica-ree': f(
+    { en: 'Electricity produced, according to Red Eléctrica', ca: 'Electricitat produïda, segons Red Eléctrica', gl: 'Electricidade producida, segundo Red Eléctrica', eu: 'Ekoitzitako elektrizitatea, Red Eléctricaren arabera' },
+    {
+      en: 'Electricity produced each month in Spain, adding all technologies, according to Red Eléctrica, the system operator. With the figure for each region: where electricity is produced, which is not where it is consumed. Only complete months; the most recent are provisional and Red Eléctrica revises them. The Eurostat figure («Electricity generated») is the one comparable with other countries and may differ somewhat.',
+      ca: 'Electricitat produïda cada mes a Espanya, sumant totes les tecnologies, segons Red Eléctrica, l\'operador del sistema. Amb la dada de cada comunitat autònoma: on es produeix l\'electricitat, que no és on es consumeix. Només mesos complets; els més recents són provisionals i Red Eléctrica els revisa. La xifra d\'Eurostat («Electricitat generada») és la comparable amb altres països i pot diferir una mica.',
+      gl: 'Electricidade producida cada mes en España, sumando todas as tecnoloxías, segundo Red Eléctrica, o operador do sistema. Co dato de cada comunidade autónoma: onde se produce a electricidade, que non é onde se consume. Só meses completos; os máis recentes son provisionais e Red Eléctrica revísaos. A cifra de Eurostat («Electricidade xerada») é a comparable con outros países e pode diferir algo.',
+      eu: 'Espainian hilero ekoitzitako elektrizitatea, teknologia guztiak batuta, Red Eléctricaren arabera, sistemaren operadorea. Erkidego bakoitzaren datuarekin: elektrizitatea non ekoizten den, ez non kontsumitzen den. Hilabete osoak bakarrik; berrienak behin-behinekoak dira eta Red Eléctricak berrikusten ditu. Eurostaten zifra («Sortutako elektrizitatea») da beste herrialde batzuekin alderagarria, eta zertxobait desberdina izan daiteke.',
+    }),
+  'generacion-renovable-ree': f(
+    { en: 'Renewable electricity, according to Red Eléctrica', ca: 'Electricitat renovable, segons Red Eléctrica', gl: 'Electricidade renovable, segundo Red Eléctrica', eu: 'Elektrizitate berriztagarria, Red Eléctricaren arabera' },
+    {
+      en: 'Share of the electricity produced each month that comes from renewable sources, according to Red Eléctrica, the system operator: hydro, wind, solar, biofuels, other renewables and half of urban waste. With the figure for each region. It is a percentage of what is produced in each area, not of what it consumes. Only complete months; the most recent are provisional. The Eurostat figure («Renewable electricity») is the one comparable with the EU and may differ somewhat.',
+      ca: 'Part de l\'electricitat produïda cada mes que surt de fonts renovables, segons Red Eléctrica, l\'operador del sistema: hidràulica, eòlica, solar, biocombustibles, altres renovables i la meitat dels residus urbans. Amb la dada de cada comunitat autònoma. És un percentatge del que es produeix a cada territori, no del que consumeix. Només mesos complets; els més recents són provisionals. La xifra d\'Eurostat («Electricitat renovable») és la comparable amb la UE i pot diferir una mica.',
+      gl: 'Parte da electricidade producida cada mes que sae de fontes renovables, segundo Red Eléctrica, o operador do sistema: hidráulica, eólica, solar, biocombustibles, outras renovables e a metade dos residuos urbanos. Co dato de cada comunidade autónoma. É unha porcentaxe do que se produce en cada territorio, non do que consome. Só meses completos; os máis recentes son provisionais. A cifra de Eurostat («Electricidade renovable») é a comparable coa UE e pode diferir algo.',
+      eu: 'Hilero ekoitzitako elektrizitatetik iturri berriztagarrietatik datorren zatia, Red Eléctricaren arabera, sistemaren operadorea: hidraulikoa, eolikoa, eguzkikoa, bioerregaiak, beste berriztagarri batzuk eta hiri-hondakinen erdia. Erkidego bakoitzaren datuarekin. Lurralde bakoitzean ekoizten denaren ehunekoa da, ez kontsumitzen duenarena. Hilabete osoak bakarrik; berrienak behin-behinekoak dira. Eurostaten zifra («Elektrizitate berriztagarria») da EBrekin alderagarria, eta zertxobait desberdina izan daiteke.',
+    }),
+  'emisiones-co2-electricidad': f(
+    { en: 'CO2 emitted producing electricity', ca: 'CO2 emès en produir electricitat', gl: 'CO2 emitido ao producir electricidade', eu: 'Elektrizitatea ekoiztean isuritako CO2a' },
+    {
+      en: 'Tonnes of CO2 equivalent emitted each month by plants that burn fuel to produce electricity in Spain (combined cycles, cogeneration, coal, engines and turbines on the islands, non-renewable waste), according to Red Eléctrica, the system operator. ' + PROVIS.en,
+      ca: 'Tones de CO2 equivalent que emeten cada mes les centrals que cremen combustible per produir electricitat a Espanya (cicles combinats, cogeneració, carbó, motors i turbines de les illes, residus no renovables), segons Red Eléctrica, l\'operador del sistema. ' + PROVIS.ca,
+      gl: 'Toneladas de CO2 equivalente que emiten cada mes as centrais que queiman combustible para producir electricidade en España (ciclos combinados, coxeración, carbón, motores e turbinas das illas, residuos non renovables), segundo Red Eléctrica, o operador do sistema. ' + PROVIS.gl,
+      eu: 'Espainian elektrizitatea ekoizteko erregaia erretzen duten zentralek hilero isurtzen dituzten CO2 baliokideko tonak (ziklo konbinatuak, kogenerazioa, ikatza, uharteetako motorrak eta turbinak, hondakin ez-berriztagarriak), Red Eléctricaren arabera, sistemaren operadorea. ' + PROVIS.eu,
+    }),
+  'factor-emision-electricidad': f(
+    { en: 'CO2 per kWh of electricity produced', ca: 'CO2 per kWh d\'electricitat produïda', gl: 'CO2 por kWh de electricidade producida', eu: 'CO2a ekoitzitako elektrizitatearen kWh bakoitzeko' },
+    {
+      en: 'Grams of CO2 equivalent emitted per kilowatt hour produced in Spain in the month, counting all generation (including renewables and nuclear, which do not emit). It is the emission factor published by Red Eléctrica; it falls when there is more sun, wind and water. Only complete months.',
+      ca: 'Grams de CO2 equivalent emesos per cada quilowatt hora produït a Espanya al mes, comptant tota la generació (també la renovable i la nuclear, que no emeten). És el factor d\'emissió que publica Red Eléctrica; baixa quan hi ha més sol, vent i aigua. Només mesos complets.',
+      gl: 'Gramos de CO2 equivalente emitidos por cada quilovatio hora producido en España no mes, contando toda a xeración (tamén a renovable e a nuclear, que non emiten). É o factor de emisión que publica Red Eléctrica; baixa cando hai máis sol, vento e auga. Só meses completos.',
+      eu: 'Espainian hilean ekoitzitako kilowatt-ordu bakoitzeko isuritako CO2 baliokideko gramoak, sorkuntza guztia kontuan hartuta (baita berriztagarria eta nuklearra ere, ez baitute isurtzen). Red Eléctricak argitaratzen duen isuri-faktorea da; eguzki, haize eta ur gehiago dagoenean jaisten da. Hilabete osoak bakarrik.',
+    }),
+  'demanda-electrica': f(
+    { en: 'Electricity consumption', ca: 'Consum d\'electricitat', gl: 'Consumo de electricidade', eu: 'Elektrizitate-kontsumoa' },
+    {
+      en: 'Electricity consumed each month, according to Red Eléctrica, the system operator: the demand reaching the grids, with transmission losses. With the figure for each region since 2013. ' + PROVIS.en,
+      ca: 'Electricitat que es consumeix cada mes, segons Red Eléctrica, l\'operador del sistema: la demanda que arriba a les xarxes, amb les pèrdues del transport. Amb la dada de cada comunitat autònoma des del 2013. ' + PROVIS.ca,
+      gl: 'Electricidade que se consume cada mes, segundo Red Eléctrica, o operador do sistema: a demanda que chega ás redes, coas perdas do transporte. Co dato de cada comunidade autónoma desde 2013. ' + PROVIS.gl,
+      eu: 'Hilero kontsumitzen den elektrizitatea, Red Eléctricaren arabera, sistemaren operadorea: sareetara iristen den eskaria, garraioko galerekin. Erkidego bakoitzaren datuarekin 2013tik. ' + PROVIS.eu,
+    }),
+  'demanda-electrica-hab': f(
+    { en: 'Electricity consumption per inhabitant', ca: 'Consum d\'electricitat per habitant', gl: 'Consumo de electricidade por habitante', eu: 'Elektrizitate-kontsumoa biztanleko' },
+    {
+      en: 'Electricity consumed in a year, by households, businesses and industry, divided by the INE population at 1 July. One megawatt hour is 1,000 kilowatt hours. Complete years since 2013, with Red Eléctrica demand.',
+      ca: 'Electricitat consumida en un any, la de llars, empreses i indústria, entre la població de l\'INE a 1 de juliol. Un megawatt hora són 1.000 quilowatts hora. Anys complets des del 2013, amb la demanda de Red Eléctrica.',
+      gl: 'Electricidade consumida nun ano, a de fogares, empresas e industria, entre a poboación do INE a 1 de xullo. Un megavatio hora son 1.000 quilovatios hora. Anos completos desde 2013, coa demanda de Red Eléctrica.',
+      eu: 'Urtebetean kontsumitutako elektrizitatea (etxeena, enpresena eta industriarena), INEren uztailaren 1eko biztanleriarekin zatituta. Megawatt-ordu bat 1.000 kilowatt-ordu dira. Urte osoak 2013tik, Red Eléctricaren eskariarekin.',
+    }),
+  'superficie-ecologica-pct': f(
+    { en: 'Organic farmland', ca: 'Terres de conreu ecològic', gl: 'Terras de cultivo ecolóxico', eu: 'Laborantza ekologikoko lurrak' },
+    {
+      en: `Share of the utilised agricultural area farmed with certified organic production methods (or in conversion to them). It is compiled by ${MAPA.en}, which gives year N in November of N + 1; Eurostat takes it up a year later. The ministry\'s latest year is provisional: it is calculated with the agricultural area of an earlier year and corrected when closed (2024: 12.3% provisional, 11.9% final).`,
+      ca: `Part de la superfície agrària utilitzada que es conrea amb mètodes de producció ecològica certificats (o en conversió). L'elabora ${MAPA.ca}, que dona l'any N al novembre de N + 1; Eurostat la recull un any després. L'últim any del ministeri és provisional: el calcula amb la superfície agrària d'un any anterior i es corregeix en tancar-lo (2024: 12,3 % provisional, 11,9 % definitiu).`,
+      gl: `Parte da superficie agraria utilizada que se cultiva con métodos de produción ecolóxica certificados (ou en conversión a eles). Elabóraa ${MAPA.gl}, que dá o ano N en novembro do N + 1; Eurostat recóllea un ano despois. O último ano do ministerio é provisional: calcúlao coa superficie agraria dun ano anterior e corríxese ao pechalo (2024: 12,3 % provisional, 11,9 % definitivo).`,
+      eu: `Erabilitako nekazaritza-azaleratik ekoizpen ekologikoko metodo ziurtatuekin (edo horietara bihurtzen ari dena) lantzen den zatia. ${MAPA.eu} egiten du, N urtea N + 1eko azaroan emanez; Eurostatek urtebete geroago jasotzen du. Ministerioaren azken urtea behin-behinekoa da: aurreko urte bateko nekazaritza-azalerarekin kalkulatzen du eta ixtean zuzentzen da (2024: % 12,3 behin-behinekoa, % 11,9 behin betikoa).`,
+    }),
+  'espacios-protegidos-pct': f(
+    { en: 'Protected land', ca: 'Territori protegit', gl: 'Territorio protexido', eu: 'Lurralde babestua' },
+    {
+      en: 'Share of the country\'s land area within protected areas of the Natura 2000 network and other national protection designations, without counting overlaps twice. Eurostat calculates it with data sent by the Ministry for the Ecological Transition.',
+      ca: 'Part de la superfície terrestre del país dins d\'espais protegits de la Xarxa Natura 2000 i d\'altres figures de protecció nacionals, sense comptar dues vegades el que se solapa. Eurostat la calcula amb les dades que li envia el Ministeri per a la Transició Ecològica.',
+      gl: 'Parte da superficie terrestre do país dentro de espazos protexidos da Rede Natura 2000 e doutras figuras de protección nacionais, sen contar dúas veces o que se solapa. Eurostat calcúlaa cos datos que lle envía o Ministerio para a Transición Ecolóxica.',
+      eu: 'Herrialdeko lur-azaleratik Natura 2000 Sareko eta beste babes-figura nazional batzuetako eremu babestuen barruan dagoen zatia, gainjartzen dena bi aldiz kontatu gabe. Eurostatek Trantsizio Ekologikorako Ministerioak bidaltzen dizkion datuekin kalkulatzen du.',
+    }),
+  'consumo-energia-final-hab': f(
+    { en: 'Energy consumed per inhabitant', ca: 'Energia consumida per habitant', gl: 'Enerxía consumida por habitante', eu: 'Kontsumitutako energia biztanleko' },
+    {
+      en: `Energy consumed in a year by households, businesses, transport and services (${BALANCE.en}), per inhabitant and in tonnes of oil equivalent. ${BAL_EUROSTAT.en}`,
+      ca: `Energia que consumeixen en un any les llars, les empreses, el transport i els serveis (${BALANCE.ca}), per habitant i en tones equivalents de petroli. ${BAL_EUROSTAT.ca}`,
+      gl: `Enerxía que consomen nun ano os fogares, as empresas, o transporte e os servizos (${BALANCE.gl}), por habitante e en toneladas equivalentes de petróleo. ${BAL_EUROSTAT.gl}`,
+      eu: `Etxeek, enpresek, garraioak eta zerbitzuek urtebetean kontsumitzen duten energia (${BALANCE.eu}), biztanleko eta petrolio baliokideko tonatan. ${BAL_EUROSTAT.eu}`,
+    }),
+  'consumo-energia-final': f(
+    { en: 'Total energy consumed (final consumption)', ca: 'Energia consumida en total (consum final)', gl: 'Enerxía consumida en total (consumo final)', eu: 'Kontsumitutako energia guztira (azken kontsumoa)' },
+    {
+      en: `All the energy consumed in a year by households, businesses, transport and services in Spain (${BALANCE.en}), in million tonnes of oil equivalent. ${BAL_EUROSTAT.en} The per-inhabitant figure is «Energy consumed per inhabitant».`,
+      ca: `Tota l'energia que consumeixen en un any les llars, les empreses, el transport i els serveis a Espanya (${BALANCE.ca}), en milions de tones equivalents de petroli. ${BAL_EUROSTAT.ca} La xifra per habitant és «Energia consumida per habitant».`,
+      gl: `Toda a enerxía que consomen nun ano os fogares, as empresas, o transporte e os servizos en España (${BALANCE.gl}), en millóns de toneladas equivalentes de petróleo. ${BAL_EUROSTAT.gl} A cifra por habitante é «Enerxía consumida por habitante».`,
+      eu: `Espainian etxeek, enpresek, garraioak eta zerbitzuek urtebetean kontsumitzen duten energia guztia (${BALANCE.eu}), petrolio baliokideko milioika tonatan. ${BAL_EUROSTAT.eu} Biztanleko zifra «Kontsumitutako energia biztanleko» da.`,
+    }),
+  'capturas-pesca': f(
+    { en: 'Catch by the Spanish fishing fleet', ca: 'Pesca capturada per la flota espanyola', gl: 'Pesca capturada pola frota española', eu: 'Espainiako arrantza-flotak harrapatutako arraina' },
+    {
+      en: `Fish and shellfish caught in a year by the Spanish fishing fleet in all the world's seas, in tonnes live weight (excluding aquaculture). Eurostat publishes it with the catch statistics sent by ${MAPA.en}.`,
+      ca: `Peix i marisc que captura en un any la flota pesquera espanyola a tots els mars del món, en tones de pes viu (sense l'aqüicultura). Eurostat ho publica amb l'estadística de captures que li envia ${MAPA.ca}.`,
+      gl: `Peixe e marisco que captura nun ano a frota pesqueira española en todos os mares do mundo, en toneladas de peso vivo (sen a acuicultura). Eurostat publícao coa estatística de capturas que lle envía ${MAPA.gl}.`,
+      eu: `Espainiako arrantza-flotak munduko itsaso guztietan urtebetean harrapatzen dituen arraina eta itsaskiak, pisu biziko tonatan (akuikultura gabe). Eurostatek ${MAPA.eu} bidaltzen dion harrapaketa-estatistikarekin argitaratzen du.`,
+    }),
+  'cosecha-cereales': f(
+    { en: 'Cereal harvest', ca: 'Collita de cereals', gl: 'Colleita de cereais', eu: 'Zereal-uzta' },
+    {
+      en: `Wheat, barley, maize, oats, rye, rice and other cereals harvested in Spain in a year, in thousand tonnes at the EU reference moisture. It varies a lot with rainfall: droughts sink the harvest. Eurostat publishes it with the area and production statistics sent by ${MAPA.en}.`,
+      ca: `Blat, ordi, blat de moro, civada, sègol, arròs i la resta de cereals collits a Espanya en un any, en milers de tones amb la humitat de referència de la UE. Varia molt amb la pluja: les sequeres enfonsen la collita. Eurostat la publica amb les estadístiques de superfícies i produccions que li envia ${MAPA.ca}.`,
+      gl: `Trigo, cebada, millo, avea, centeo, arroz e demais cereais colleitados en España nun ano, en miles de toneladas coa humidade de referencia da UE. Varía moito coa choiva: as secas afunden a colleita. Eurostat publícaa coas estatísticas de superficies e producións que lle envía ${MAPA.gl}.`,
+      eu: `Espainian urtebetean bildutako garia, garagarra, artoa, oloa, zekalea, arroza eta gainerako zerealak, milaka tonatan EBren erreferentziako hezetasunarekin. Asko aldatzen da euriarekin: lehorteek uzta hondoratzen dute. Eurostatek ${MAPA.eu} bidaltzen dizkion azalera- eta ekoizpen-estatistikekin argitaratzen du.`,
+    }),
+} satisfies Record<string, Fila>;

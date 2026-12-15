@@ -1,0 +1,122 @@
+// Indicadores de «precios» en inglés, catalán, gallego y euskera: [nombre, explicación]. Traducción hecha a mano.
+import type { Fila } from '../tipos';
+
+type L = 'en' | 'ca' | 'gl' | 'eu';
+// Grupos del IPC: «Variación anual de los precios del grupo «X» del IPC, uno de los 13 grandes grupos…».
+const grupo = (l: L, g: string) => ({
+  en: `Annual change in prices of the CPI group "${g}", one of the 13 main groups of household spending.`,
+  ca: `Variació anual dels preus del grup «${g}» de l'IPC, un dels 13 grans grups de despesa de les llars.`,
+  gl: `Variación anual dos prezos do grupo «${g}» do IPC, un dos 13 grandes grupos de gasto dos fogares.`,
+  eu: `KPIko «${g}» taldeko prezioen urteko aldakuntza, etxeen gastuaren 13 talde nagusietako bat.`,
+})[l];
+const G = (n: [string, string, string, string]): Fila => ({
+  en: [`CPI: ${n[0]}`, grupo('en', n[0])], ca: [`IPC: ${n[1]}`, grupo('ca', n[1])], gl: [`IPC: ${n[2]}`, grupo('gl', n[2])], eu: [`KPI: ${n[3]}`, grupo('eu', n[3])],
+});
+// Cesta básica: «Variación anual del precio de X, según el IPC».
+const C = (n: [string, string, string, string], que: [string, string, string, string]): Fila => ({
+  en: [`Basic basket: ${n[0]}`, `Annual change in the price of ${que[0]}, according to the CPI.`],
+  ca: [`Cistella bàsica: ${n[1]}`, `Variació anual del preu ${que[1]}, segons l'IPC.`],
+  gl: [`Cesta básica: ${n[2]}`, `Variación anual do prezo ${que[2]}, segundo o IPC.`],
+  eu: [`Oinarrizko saskia: ${n[3]}`, `${que[3]} prezioaren urteko aldakuntza, KPIaren arabera.`],
+});
+// Media de las gasolineras del ministerio.
+const EST = {
+  en: 'Average of the prices reported to the ministry by service stations (about 11,500). It is a simple average of station prices, not weighted by what each one sells, calculated here: the ministry publishes each station\'s price, not the average. The 1st of each month and the last 60 days are kept.',
+  ca: 'Mitjana dels preus que comuniquen al ministeri les estacions de servei (unes 11.500). És una mitjana simple dels preus de les estacions, sense ponderar pel que ven cadascuna, calculada aquí: el ministeri publica el preu de cada estació, no la mitjana. Es desa el dia 1 de cada mes i els darrers 60 dies.',
+  gl: 'Media dos prezos que lle comunican ao ministerio as estacións de servizo (unhas 11.500). É unha media simple dos prezos das estacións, sen ponderar polo que vende cada unha, calculada aquí: o ministerio publica o prezo de cada estación, non a media. Gárdase o día 1 de cada mes e os últimos 60 días.',
+  eu: 'Zerbitzuguneek (11.500 inguru) ministerioari jakinarazten dizkioten prezioen batez bestekoa. Zerbitzuguneen prezioen batez besteko sinplea da, bakoitzak saltzen duenaren arabera haztatu gabe, hemen kalkulatua: ministerioak zerbitzugune bakoitzaren prezioa argitaratzen du, ez batez bestekoa. Hilabete bakoitzeko 1a eta azken 60 egunak gordetzen dira.',
+};
+
+export default {
+  "gasoleo-a": {
+    en: ["Diesel (gasoil A)", "Average pump price of automotive diesel, taxes included, every Monday."],
+    ca: ["Gasoil A (dièsel)", "Preu mitjà de venda al públic del gasoil d'automoció, amb impostos, cada dilluns."],
+    gl: ["Gasóleo A (diésel)", "Prezo medio de venda ao público do gasóleo de automoción, con impostos, cada luns."],
+    eu: ["A gasolioa (diesela)", "Automobilentzako gasolioaren batez besteko salmenta-prezioa, zergak barne, astelehenero."],
+  },
+  "gasolina-95-estaciones": {
+    en: ["95-octane petrol at filling stations", EST.en],
+    ca: ["Gasolina 95 a les benzineres", EST.ca],
+    gl: ["Gasolina 95 nas gasolineiras", EST.gl],
+    eu: ["95 gasolina zerbitzuguneetan", EST.eu],
+  },
+  "gasoleo-a-estaciones": {
+    en: ["Diesel (gasoil A) at filling stations", EST.en],
+    ca: ["Gasoil A (dièsel) a les benzineres", EST.ca],
+    gl: ["Gasóleo A (diésel) nas gasolineiras", EST.gl],
+    eu: ["A gasolioa (diesela) zerbitzuguneetan", EST.eu],
+  },
+  "ipc-energia": {
+    en: ["Energy prices", "Annual change in the price of energy products: electricity, gas, motor fuels and other fuels."],
+    ca: ["Preus de l'energia", "Variació anual del preu dels productes energètics: electricitat, gas, carburants i altres combustibles."],
+    gl: ["Prezos da enerxía", "Variación anual do prezo dos produtos enerxéticos: electricidade, gas, carburantes e outros combustibles."],
+    eu: ["Energiaren prezioak", "Energia-produktuen prezioaren urteko aldakuntza: elektrizitatea, gasa, erregaiak eta beste erregai batzuk."],
+  },
+  "ipc-servicios": {
+    en: ["Prices of services", "Annual change in the price of services: rents, hospitality, transport, insurance, telecommunications and others."],
+    ca: ["Preus dels serveis", "Variació anual del preu dels serveis: lloguers, hostaleria, transport, assegurances, telecomunicacions i altres."],
+    gl: ["Prezos dos servizos", "Variación anual do prezo dos servizos: alugueiros, hostalaría, transporte, seguros, telecomunicacións e outros."],
+    eu: ["Zerbitzuen prezioak", "Zerbitzuen prezioaren urteko aldakuntza: alokairuak, ostalaritza, garraioa, aseguruak, telekomunikazioak eta beste batzuk."],
+  },
+  "ipc-grupo-alcohol-tabaco": G(['Alcoholic beverages and tobacco', 'Begudes alcohòliques i tabac', 'Bebidas alcohólicas e tabaco', 'Edari alkoholdunak eta tabakoa']),
+  "ipc-grupo-vestido": G(['Clothing and footwear', 'Vestit i calçat', 'Vestido e calzado', 'Jantziak eta oinetakoak']),
+  "ipc-grupo-vivienda": G(['Housing, water, electricity and gas', 'Habitatge, aigua, llum i gas', 'Vivenda, auga, luz e gas', 'Etxebizitza, ura, argia eta gasa']),
+  "ipc-grupo-hogar": G(['Furniture and household goods', 'Mobles i articles de la llar', 'Mobles e artigos do fogar', 'Altzariak eta etxeko gauzak']),
+  "ipc-grupo-sanidad": G(['Health', 'Sanitat', 'Sanidade', 'Osasuna']),
+  "ipc-grupo-transporte": G(['Transport', 'Transport', 'Transporte', 'Garraioa']),
+  "ipc-grupo-comunicaciones": G(['Information and communication', 'Informació i comunicacions', 'Información e comunicacións', 'Informazioa eta komunikazioak']),
+  "ipc-grupo-ocio": G(['Recreation, sport and culture', 'Lleure, esport i cultura', 'Lecer, deporte e cultura', 'Aisia, kirola eta kultura']),
+  "ipc-grupo-ensenanza": G(['Education', 'Ensenyament', 'Ensino', 'Irakaskuntza']),
+  "ipc-grupo-restaurantes": G(['Restaurants and accommodation', 'Restaurants i allotjament', 'Restaurantes e aloxamento', 'Jatetxeak eta ostatua']),
+  "ipc-grupo-seguros": G(['Insurance and financial services', 'Assegurances i serveis financers', 'Seguros e servizos financeiros', 'Aseguruak eta finantza-zerbitzuak']),
+  "ipc-grupo-cuidado-personal": G(['Personal care and other', 'Cura personal i altres', 'Coidado persoal e outros', 'Zainketa pertsonala eta bestelakoak']),
+  "cesta-pan": C(['Bread', 'Pa', 'Pan', 'Ogia'], ['bread and bakery products', 'del pa i els productes de fleca', 'do pan e os produtos de panadaría', 'Ogiaren eta okindegiko produktuen']),
+  "cesta-leche": C(['Milk', 'Llet', 'Leite', 'Esnea'], ['whole milk', 'de la llet sencera', 'do leite enteiro', 'Esne osoaren']),
+  "cesta-huevos": C(['Eggs', 'Ous', 'Ovos', 'Arrautzak'], ['eggs', 'dels ous', 'dos ovos', 'Arrautzen']),
+  "cesta-aceite-oliva": C(['Olive oil', 'Oli d\'oliva', 'Aceite de oliva', 'Oliba-olioa'], ['olive oil', 'de l\'oli d\'oliva', 'do aceite de oliva', 'Oliba-olioaren']),
+  "gasto-alimentacion-hogar": {
+    en: ["Spending on food and drink for the home per person", "What households spend each month on food and drink to consume at home, divided by the number of inhabitants. It does not count eating out (bars, restaurants, canteens). It changes with prices and with what is bought, and months do not all have the same number of days: compare it with the same month a year earlier. Published by the Ministry of Agriculture with the consumer panel that a market research company prepares for it from the purchases of about 12,500 households. With what is bought of each product over the last twelve months."],
+    ca: ["Despesa en menjar i beguda per a casa per persona", "El que gasten les llars cada mes en aliments i begudes per consumir a casa, entre el nombre d'habitants. No compta el que es menja fora (bars, restaurants, menjadors). Canvia amb els preus i amb el que es compra, i els mesos no tenen tots els mateixos dies: compareu-ho amb el mateix mes de l'any anterior. Ho publica el Ministeri d'Agricultura amb el panell de consum que li elabora una empresa d'estudis de mercat amb les compres d'unes 12.500 llars. Amb el que es compra de cada producte en els darrers dotze mesos."],
+    gl: ["Gasto en comida e bebida para a casa por persoa", "O que gastan os fogares cada mes en alimentos e bebidas para consumir na casa, entre o número de habitantes. Non conta o que se come fóra (bares, restaurantes, comedores). Cambia cos prezos e co que se merca, e os meses non teñen todos os mesmos días: compárao co mesmo mes do ano anterior. Publícao o Ministerio de Agricultura co panel de consumo que lle elabora unha empresa de estudos de mercado coas compras duns 12.500 fogares. Co que se merca de cada produto nos últimos doce meses."],
+    eu: ["Etxerako janari eta edarietan gastua pertsonako", "Etxeek hilero etxean kontsumitzeko janari eta edarietan gastatzen dutena, biztanle kopuruaren artean. Ez du kanpoan jaten dena zenbatzen (tabernak, jatetxeak, jantokiak). Prezioekin eta erosten denarekin aldatzen da, eta hilabeteek ez dituzte egun berak: alderatu aurreko urteko hilabete berarekin. Nekazaritza Ministerioak argitaratzen du, merkatu-azterketako enpresa batek 12.500 etxe inguruko erosketekin prestatzen dion kontsumo-panelarekin. Azken hamabi hilabeteetan produktu bakoitzetik erosten denarekin."],
+  },
+  "aceite-oliva-origen": {
+    en: ["Extra virgin olive oil at origin", "What is paid for a kilo of extra virgin olive oil as it leaves the mill, before taxes, every week: the price at origin, before bottling, distribution and the shop. With the origin and wholesale market prices of other foods."],
+    ca: ["Oli d'oliva verge extra en origen", "El que es paga per un quilo d'oli d'oliva verge extra a la sortida de l'almàssera, sense impostos, cada setmana: el preu en origen, abans de l'envasament, la distribució i la botiga. Amb el preu en origen i als mercats majoristes d'altres aliments."],
+    gl: ["Aceite de oliva virxe extra en orixe", "O que se paga por un quilo de aceite de oliva virxe extra á saída da almazara, sen impostos, cada semana: o prezo en orixe, antes do envasado, a distribución e a tenda. Co prezo en orixe e nos mercados por xunto doutros alimentos."],
+    eu: ["Oliba-olio birjina estra jatorrian", "Oliba-olio birjina estra kilo batengatik ordaintzen dena olio-errotatik irtetean, zergarik gabe, astero: jatorriko prezioa, ontziratu, banatu eta dendara iritsi aurretik. Beste elikagai batzuen jatorriko eta handizkako merkatuetako prezioekin."],
+  },
+  "cesta-carne": C(['Meat', 'Carn', 'Carne', 'Haragia'], ['fresh, chilled or frozen meat', 'de la carn fresca, refrigerada o congelada', 'da carne fresca, refrixerada ou conxelada', 'Haragi fresko, hoztu edo izoztuaren']),
+  "cesta-pescado": C(['Fresh fish', 'Peix fresc', 'Peixe fresco', 'Arrain freskoa'], ['fresh, chilled or frozen fish', 'del peix fresc, refrigerat o congelat', 'do peixe fresco, refrixerado ou conxelado', 'Arrain fresko, hoztu edo izoztuaren']),
+  "cesta-fruta": C(['Fresh fruit', 'Fruita fresca', 'Froita fresca', 'Fruta freskoa'], ['fresh stone and pome fruit (apples, pears, peaches and similar)', 'de les fruites fresques de pinyol i de llavor (pomes, peres, préssecs i similars)', 'das froitas frescas de óso e de pebida (mazás, peras, pexegos e similares)', 'Hezurdun eta haziko fruta freskoen (sagarrak, udareak, mertxikak eta antzekoak)']),
+  "cesta-patatas": C(['Potatoes', 'Patates', 'Patacas', 'Patatak'], ['potatoes and other tubers', 'de les patates i altres tubercles', 'das patacas e outros tubérculos', 'Patata eta beste tuberkulu batzuen']),
+  "cesta-cafe": C(['Coffee', 'Cafè', 'Café', 'Kafea'], ['coffee and coffee substitutes', 'del cafè i els seus succedanis', 'do café e os seus substitutos', 'Kafearen eta haren ordezkoen']),
+  "cesta-electricidad": C(['Electricity', 'Llum', 'Luz', 'Argia'], ['electricity paid by households', 'de l\'electricitat que paguen les llars', 'da electricidade que pagan os fogares', 'Etxeek ordaintzen duten elektrizitatearen']),
+  "cesta-gas": C(['Natural gas', 'Gas natural', 'Gas natural', 'Gas naturala'], ['natural gas paid by households', 'del gas natural que paguen les llars', 'do gas natural que pagan os fogares', 'Etxeek ordaintzen duten gas naturalaren']),
+  "cesta-gasolina": C(['Petrol', 'Gasolina', 'Gasolina', 'Gasolina'], ['petrol', 'de la gasolina', 'da gasolina', 'Gasolinaren']),
+  "cesta-alquiler": {
+    en: ["Basic basket: Rent", "Annual change in the rent of the main home, according to the CPI (it includes old contracts, which is why it rises less than advertised rents)."],
+    ca: ["Cistella bàsica: Lloguer", "Variació anual del preu del lloguer de l'habitatge principal, segons l'IPC (inclou contractes antics, per això puja menys que els anuncis)."],
+    gl: ["Cesta básica: Alugueiro", "Variación anual do prezo do alugueiro da vivenda principal, segundo o IPC (inclúe contratos antigos, por iso sobe menos ca os anuncios)."],
+    eu: ["Oinarrizko saskia: Alokairua", "Ohiko etxebizitzaren alokairuaren prezioaren urteko aldakuntza, KPIaren arabera (kontratu zaharrak barne hartzen ditu; horregatik iragarkiak baino gutxiago igotzen da)."],
+  },
+  "cesta-restaurantes": C(['Bars and restaurants', 'Bars i restaurants', 'Bares e restaurantes', 'Tabernak eta jatetxeak'], ['bars, cafés and restaurants', 'de bars, cafeteries i restaurants', 'de bares, cafés e restaurantes', 'Taberna, kafetegi eta jatetxeen']),
+  "ipca-general": {
+    en: ["Harmonised inflation (HICP)", "Change in prices over the last twelve months using the common European Union method, the one the ECB uses for its 2% target. It is calculated by the INE, which publishes it before Eurostat. It differs from the CPI mainly in that it leaves out some spending (such as part of public health and education) and in how it weights each product."],
+    ca: ["Inflació harmonitzada (IPCH)", "Variació dels preus en els darrers dotze mesos amb el mètode comú de la Unió Europea, el que fa servir el BCE per al seu objectiu del 2 %. El calcula l'INE, que el publica abans que Eurostat. Es diferencia de l'IPC sobretot en què no compta algunes despeses (com part de la sanitat i l'ensenyament públics) i en com pondera cada producte."],
+    gl: ["Inflación harmonizada (IPCH)", "Variación dos prezos nos últimos doce meses co método común da Unión Europea, o que usa o BCE para o seu obxectivo do 2 %. Calcúlao o INE, que o publica antes ca Eurostat. Diferénciase do IPC sobre todo en que non conta algúns gastos (como parte da sanidade e o ensino públicos) e en como pondera cada produto."],
+    eu: ["Inflazio harmonizatua (KPIH)", "Azken hamabi hilabeteetako prezioen aldakuntza, Europar Batasunaren metodo komunarekin, EBZk bere % 2ko helbururako erabiltzen duena. INEk kalkulatzen du eta Eurostatek baino lehen argitaratzen du. KPItik batez ere bereizten da gastu batzuk zenbatzen ez dituelako (osasun eta hezkuntza publikoaren zati bat, esaterako) eta produktu bakoitza nola haztatzen duen."],
+  },
+  "precios-exportacion": {
+    en: ["Export prices, annual change", "How much the prices at which Spanish industrial companies sell abroad have changed in a year."],
+    ca: ["Preus d'exportació, variació anual", "Quant han canviat en un any els preus als quals venen fora les empreses industrials espanyoles."],
+    gl: ["Prezos de exportación, variación anual", "Canto cambiaron nun ano os prezos aos que venden fóra as empresas industriais españolas."],
+    eu: ["Esportazio-prezioak, urteko aldakuntza", "Espainiako industria-enpresek kanpoan saltzeko prezioak urtebetean zenbat aldatu diren."],
+  },
+  "precios-importacion": {
+    en: ["Import prices, annual change", "How much the prices of industrial products bought from abroad, energy included, have changed in a year. What is paid for imports ends up in companies' prices and then in consumer prices."],
+    ca: ["Preus d'importació, variació anual", "Quant han canviat en un any els preus dels productes industrials que es compren fora, energia inclosa. El que es paga per importar acaba arribant als preus de les empreses i, després, als del consum."],
+    gl: ["Prezos de importación, variación anual", "Canto cambiaron nun ano os prezos dos produtos industriais que se mercan fóra, enerxía incluída. O que se paga por importar acaba chegando aos prezos das empresas e, despois, aos do consumo."],
+    eu: ["Inportazio-prezioak, urteko aldakuntza", "Kanpoan erosten diren industria-produktuen prezioak, energia barne, urtebetean zenbat aldatu diren. Inportatzeagatik ordaintzen dena enpresen prezioetara iristen da eta, ondoren, kontsumokoetara."],
+  },
+} satisfies Record<string, Fila>;
