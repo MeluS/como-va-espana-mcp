@@ -23,6 +23,8 @@ import { calculadorasHref } from '../../src/i18n/paginas/calculadoras.ts';
 import { inflacionHref } from '../../src/i18n/paginas/inflacion.ts';
 import { previsionesHref } from '../../src/i18n/paginas/previsiones.ts';
 import { impuestosHref } from '../../src/i18n/paginas/impuestos.ts';
+import { parametrosHref } from '../../src/i18n/paginas/parametros.ts';
+import { calendarioHref } from '../../src/i18n/paginas/calendario.ts';
 import { docentesHref, actividadHref, guiaHref, iaHref } from '../../src/i18n/docentes/textos.ts';
 import { datoCorto, buscar, ultimoDato, IDIOMA_CONVERSACION } from './herramientas.js';
 import { SALIDA_RESUMEN } from './contratos.js';
@@ -1523,6 +1525,7 @@ async function parametrosOficiales(ctx, args) {
     return sinVacios({
       parametro: parametroCompleto(uno, P, ix),
       tambien: otros.slice(0, 5).map((p) => ({ id: p.id, nombre: p.nombre, texto: textoParametro(p) })),
+      ...enLenguasWeb(args.idioma, parametrosHref, `#${uno.id}`),
       nota: P.nota, como_citar: `${uno.nombre}: ${textoParametro(uno)}, según ${uno.norma}. Recogido en ${SITE_NAME} (${enlaceParam(uno.id)}).`,
     });
   }
@@ -1536,7 +1539,7 @@ async function parametrosOficiales(ctx, args) {
     que_es: 'Las cifras que fija una norma o un organismo y que se usan para calcular ayudas, alquileres, hipotecas, intereses, pensiones y precios regulados. Cada una lleva su norma y el enlace al BOE o al organismo.',
     grupos, salario_minimo_en_europa: P.europa_smi, actualizado: P.updated_at, boe_leido_hasta: P.boe_leido_hasta,
     como_seguir: 'Pasa `parametro` («IPREM», «IRPH», «interés legal», «salario mínimo») para el detalle: qué es, desde cuándo rige, la norma, el próximo valor ya aprobado y, en el IRPH y el euríbor, los últimos meses.',
-    nota: P.nota, enlace, como_citar: cita,
+    nota: P.nota, enlace, ...enLenguasWeb(args.idioma, parametrosHref, g ? `#${slugGrupo(g)}` : ''), como_citar: cita,
   });
 }
 
@@ -1794,7 +1797,7 @@ async function informesDeOrganismos(ctx, args) {
     ...(proximos.length ? {} : { nota: `No hay informes anunciados en ${dias} días${q ? ' de ese organismo' : ''}. Prueba con más días.` }),
     aviso: 'Lo que dice cada informe pertenece a su fuente. Los estudios de OCU son encuestas o estudios de consumo, con metodología y condiciones propias. Para las cifras oficiales relacionadas, usa `consultar_indicador`. Con `articulo` se obtiene el texto o la ficha de estudio; los textos hechos con IA se identifican. Las fechas con `fecha_por_confirmar` son el mes habitual, no una fecha anunciada.',
     hora: 'Hora peninsular española.',
-    enlace: `${SITE}/calendario/#informes`,
+    enlace: `${SITE}/calendario/#informes`, ...enLenguasWeb(args.idioma, calendarioHref, '#informes'),
     como_citar: `Calendario de informes de los organismos, ${VIA} (${SITE}/calendario/#informes).`,
   };
 }
@@ -1941,6 +1944,7 @@ export const ACTUALIDAD = [
       organismo: texto(60).optional().describe('Solo una fuente: Banco de España, BCE, OCDE, FMI, Comisión Europea, Funcas, AIReF, CNMC u OCU (estudios de consumo, fuente no oficial).'),
       dias: z.coerce.number().int().min(1).max(400).optional().describe('Cuántos días hacia delante (90 por defecto).'),
       articulo: texto(200).optional().describe('El artículo de un informe: su identificador (campo `articulo` de la lista `articulos`), su dirección en la web o unas palabras de su título.'),
+      idioma: IDIOMA_CONVERSACION,
     }),
     hacer: informesDeOrganismos,
   },
@@ -2099,6 +2103,7 @@ export const ACTUALIDAD = [
     entrada: z.object({
       parametro: texto(60).optional().describe('El parámetro: «IPREM», «IRPH», «IRAV», «interés legal», «salario mínimo», «butano».'),
       grupo: z.enum(GRUPOS_PARAMETROS.map(slugGrupo)).optional().describe('Solo un grupo, sin `parametro`.'),
+      idioma: IDIOMA_CONVERSACION,
     }),
     hacer: parametrosOficiales,
   },

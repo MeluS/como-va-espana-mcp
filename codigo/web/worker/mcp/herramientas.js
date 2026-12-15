@@ -25,7 +25,8 @@ import { SUMA_ANUAL } from '../../src/lib/suma-anual.ts';
 import { empleoDe, sinCifra } from '../../src/lib/empleo.ts';
 import { cargar, cargarIndice, cargarTexto } from './datos.js';
 import { ALQUILER, ANUNCIOS, alquilerAnunciado } from './alquiler.js';
-import { Aviso, abs, VIA, palabras, texto, fechaLarga, sinVacios, GRAFICA, IMAGEN } from './comun.js';
+import { Aviso, abs, VIA, palabras, texto, fechaLarga, sinVacios, GRAFICA, IMAGEN, enLenguas } from './comun.js';
+import { calendarioHref } from '../../src/i18n/paginas/calendario.ts';
 import { dirce, tramoDirce, esComercioAEAT, desdeMetodoAEAT } from '../../src/lib/rupturas.ts';
 import { thin } from '../../src/lib/chart.ts';
 import { MAS_RECIENTE } from '../../src/lib/mas-reciente.ts';
@@ -1844,7 +1845,7 @@ async function proximasPublicaciones(ctx, args) {
     avisos: `Cualquiera puede pedir que se le avise cuando salga una publicación (por correo, en el navegador, por RSS o en su calendario) en ${SITE}/avisos/; el enlace \`avisame\` de cada una lleva directo a la suya. Allí también se puede seguir un tema entero (empleo, vivienda, sanidad…) o cualquier dato suelto, tenga o no fecha en el calendario (\`seguir_este_dato\` en \`consultar_indicador\`), y elegir si llega al momento, en un resumen diario o con el boletín de los lunes.`,
     hora: 'Hora peninsular española.',
     calendarios_oficiales: K.calendarios.map((c) => ({ organismo: c.nombre, url: c.url })),
-    enlace: `${SITE}/calendario/`,
+    enlace: `${SITE}/calendario/`, ...enLenguas(args.idioma, calendarioHref),
     como_citar: `Calendario de publicaciones de los organismos oficiales, ${VIA} (${SITE}/calendario/).`,
   };
   if (!lista.length) out.nota = filtro ? 'No hay ninguna publicación próxima de este indicador en el calendario: no todos los organismos publican sus fechas con antelación.' : `No hay ninguna publicación prevista en ${dias} días con ese filtro. Prueba con más días.`;
@@ -2082,6 +2083,7 @@ export const INDICADORES = [
       dias: z.coerce.number().int().min(1).max(120).optional().describe('Cuántos días hacia delante (14 por defecto).'),
       indicador: texto().optional().describe('Solo las próximas publicaciones de un indicador (identificador o nombre).'),
       fuente: texto(60).optional().describe('Solo un organismo: INE, Banco de España, SEPE o Seguridad Social.'),
+      idioma: IDIOMA_CONVERSACION,
     }),
     hacer: proximasPublicaciones,
   },
