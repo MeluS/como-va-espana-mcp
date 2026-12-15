@@ -20,6 +20,7 @@ import { buscarSocios } from '../../src/lib/comercio.ts';
 import { recogida } from './recogida.js';
 import { Aviso, VIA, n, pct, eur, fechaLarga, fechaHora, slug, sinVacios, terminos, registroDe, buscarLineas, texto, limite, enLenguas } from './comun.js';
 import { calculadorasHref } from '../../src/i18n/paginas/calculadoras.ts';
+import { docentesHref, actividadHref, guiaHref, iaHref } from '../../src/i18n/docentes/textos.ts';
 import { datoCorto, buscar, ultimoDato, IDIOMA_CONVERSACION } from './herramientas.js';
 import { SALIDA_RESUMEN } from './contratos.js';
 import { aportacionesDelMes } from '../apoyo.js';
@@ -1137,7 +1138,7 @@ async function actividadesDeClase(ctx, args) {
       funcionan_peor: ia.funcionan_peor,
       actividades_para_trabajarlo: ia.actividades.flatMap((id) => { const a = D.actividades.find((x) => x.id === id); return a ? [ficha(a)] : []; }),
       para_saber_mas: ia.intef,
-      enlace: enlaceIa,
+      enlace: enlaceIa, ...enLenguas(args.idioma, iaHref),
       como_citar: `${ia.titulo}, guía para docentes de ${SITE_NAME} (${enlaceIa}), licencia ${LICENSE.name}.`,
     });
   }
@@ -1148,6 +1149,7 @@ async function actividadesDeClase(ctx, args) {
     return sinVacios({
       ...fichaGuia(g), como_se_lee: g.como_se_lee, errores_habituales: g.errores_habituales, ejemplo_con_los_datos_de_hoy: g.ejemplo_con_los_datos_de_hoy,
       actividades_para_practicar: g.actividades.flatMap((id) => { const a = D.actividades.find((x) => x.id === id); return a ? [ficha(a)] : []; }),
+      ...enLenguas(args.idioma, (l) => guiaHref(l, g.id)),
       como_citar: `${g.titulo}, guía de ${SITE_NAME} (${enlaceGuia(g)}), licencia ${LICENSE.name}.`,
     });
   }
@@ -1165,6 +1167,7 @@ async function actividadesDeClase(ctx, args) {
         word_alumnado: `${SITE}/docentes/${a.id}/ficha-alumnado.docx`, word_con_soluciones: `${SITE}/docentes/${a.id}/ficha-docente.docx`,
         excel_con_los_datos: `${SITE}/docentes/${a.id}/datos.xlsx`, diapositivas_powerpoint: `${SITE}/docentes/${a.id}/diapositivas.pptx`,
       },
+      ...enLenguas(args.idioma, (l) => actividadHref(l, a.id)),
       como_citar: `${a.titulo}, actividad de clase de ${SITE_NAME} con datos oficiales (${enlace(a)}), licencia ${LICENSE.name}.`,
       nota: 'Cada cifra de la solución lleva su periodo: son las últimas que ha publicado la fuente. Las cifras de detalle se piden con `consultar_indicador` y los indicadores de `indicadores`.',
     });
@@ -1184,7 +1187,7 @@ async function actividadesDeClase(ctx, args) {
     packs_por_curso: Object.fromEntries(['eso12', 'eso34', 'bach', 'fp'].filter((g) => !args.curso || g === args.curso).map((g) => [g, { curso: NIVELES_DOCENTES[g], word_alumnado: `${SITE}/docentes/pack/${g}-alumnado.docx`, word_con_soluciones: `${SITE}/docentes/pack/${g}-docente.docx` }])),
     como_citar: `Actividades de clase de ${SITE_NAME} con datos oficiales, licencia ${LICENSE.name}.`,
     como_seguir: 'Con `actividad` (su identificador, su número o su título) da el saber del currículo, los pasos con su tiempo, las preguntas con respuesta modelo y la solución con las cifras de hoy, y sus descargas (ficha en Word, datos en Excel y diapositivas). Con `guia`, una guía «Cómo leer…» (una gráfica, un mapa, un porcentaje, un índice…) con un ejemplo de hoy, o la de la IA en clase (`guia: "ia en clase"`). `packs_por_curso` trae todas las actividades de un curso en un Word.',
-    enlace: `${SITE}/docentes/`,
+    enlace: `${SITE}/docentes/`, ...enLenguas(args.idioma, docentesHref),
   };
 }
 
@@ -1941,7 +1944,7 @@ export const ACTUALIDAD = [
   {
     nombre: 'actividades_de_clase',
     titulo: 'Actividades de clase con datos reales (para docentes)',
-    descripcion: 'Las actividades de clase de la página para docentes, para ESO, Bachillerato y FP (Matemáticas, Geografía e Historia, Economía, Economía y Emprendimiento, Educación en Valores Cívicos y Éticos, Digitalización, Ciencias Aplicadas e Itinerario personal para la empleabilidad): cada una con el saber básico del currículo (LOMLOE, con su real decreto en el BOE), el objetivo, los pasos con sus minutos, las preguntas con una respuesta modelo, la solución con las cifras oficiales de hoy y su periodo, los errores habituales, una variante más fácil y otra más difícil y la rúbrica, con sus descargas (ficha en Word, datos en Excel y diapositivas de PowerPoint). Sin `actividad` da la lista, que se filtra por `curso`, `materia` o palabras. Úsalo para «una actividad de estadística para 2.º de ESO», «¿cómo explico la inflación en Bachillerato con datos?», «una práctica de correlación con datos reales», «leer una nómina en FP» o «material para Geografía sobre despoblación». Con `guia`, las guías «Cómo leer…» (una gráfica de líneas, un mapa de colores, un porcentaje y un punto porcentual, una tasa interanual, un dato en % del PIB, una encuesta y su margen de error, un índice base 100 y por qué el periodo va junto a la cifra), para «¿cómo explico la diferencia entre punto y porcentaje?»; con `guia: "ia en clase"`, cómo usar un asistente de IA en el aula comprobando cada cifra. Con `municipio`, el reto con las cifras de ese municipio, para «una actividad de clase con los datos de Teruel».',
+    descripcion: 'Las actividades de clase de la página para docentes, para ESO, Bachillerato y FP (Matemáticas, Geografía e Historia, Economía, Economía y Emprendimiento, Educación en Valores Cívicos y Éticos, Digitalización, Ciencias Aplicadas e Itinerario personal para la empleabilidad): cada una con el saber básico del currículo (LOMLOE, con su real decreto en el BOE), el objetivo, los pasos con sus minutos, las preguntas con una respuesta modelo, la solución con las cifras oficiales de hoy y su periodo, los errores habituales, una variante más fácil y otra más difícil y la rúbrica, con sus descargas (ficha en Word, datos en Excel y diapositivas de PowerPoint). Sin `actividad` da la lista, que se filtra por `curso`, `materia` o palabras. Úsalo para «una actividad de estadística para 2.º de ESO», «¿cómo explico la inflación en Bachillerato con datos?», «una práctica de correlación con datos reales», «leer una nómina en FP» o «material para Geografía sobre despoblación». Con `guia`, las guías «Cómo leer…» (una gráfica de líneas, un mapa de colores, un porcentaje y un punto porcentual, una tasa interanual, un dato en % del PIB, una encuesta y su margen de error, un índice base 100 y por qué el periodo va junto a la cifra), para «¿cómo explico la diferencia entre punto y porcentaje?»; con `guia: "ia en clase"`, cómo usar un asistente de IA en el aula comprobando cada cifra. Con `municipio`, el reto con las cifras de ese municipio, para «una actividad de clase con los datos de Teruel». `en_ingles` y `otras_lenguas` enlazan la misma actividad, guía o lista en inglés, catalán, gallego y euskera (la solución y las respuestas modelo, en castellano).',
     entrada: z.object({
       actividad: texto(80).optional().describe('Una actividad: su identificador (campo `actividad` de la lista), su número o su título.'),
       municipio: texto(80).optional().describe('Un municipio (nombre o código INE de cinco cifras) para el «reto con tu municipio»: preguntas de clase con sus cifras reales, cada una con su periodo y la comparación con España (y la población con su provincia).'),
@@ -1949,6 +1952,7 @@ export const ACTUALIDAD = [
       curso: z.enum(['eso12', 'eso34', 'bach', 'fp']).optional().describe('Solo las de un curso: `eso12` (1.º y 2.º de ESO), `eso34` (3.º y 4.º de ESO), `bach` (Bachillerato) o `fp`.'),
       materia: texto(60).optional().describe('Solo las de una materia, por ejemplo «Matemáticas», «Geografía» o «Economía».'),
       buscar: texto(80).optional().describe('Palabras del tema, por ejemplo «media», «paro» o «despoblación».'),
+      idioma: IDIOMA_CONVERSACION,
     }),
     hacer: actividadesDeClase,
   },

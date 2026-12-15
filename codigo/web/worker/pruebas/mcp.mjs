@@ -1469,6 +1469,10 @@ await caso('sobre_los_datos', { ver:'profesionales' }, 'ok', o => {
   assert.ok(o.guias.every(g=>g.plantilla.endsWith('.xlsx') && g.enlace && g.ejemplo));
 });
 await caso('seguimiento_del_gobierno', { ver: 'diario', idioma: 'gl' }, 'ok', (o) => assert.ok(!o.en_ingles && Object.keys(o.otras_lenguas ?? {}).join() === 'gl' && o.otras_lenguas.gl.enlace === 'https://comovaespana.es/gl/lexislatura/#diario' && !o.diario.some((e) => 'ref' in e), `legislatura con idioma gl: ${JSON.stringify(o.otras_lenguas)}`));
+await caso('actividades_de_clase', { actividad: 'paro', idioma: 'eu' }, 'ok', (o) => assert.ok(!o.en_ingles && Object.keys(o.otras_lenguas ?? {}).join() === 'eu' && o.otras_lenguas.eu.enlace === 'https://comovaespana.es/eu/irakasleak/paro/' && o.solucion_con_los_datos_de_hoy?.length, `actividad en euskera: ${JSON.stringify(o.otras_lenguas)}`));
+await caso('actividades_de_clase', { guia: 'porcentaje-y-punto', idioma: 'en' }, 'ok', (o) => assert.ok(o.en_ingles?.enlace === 'https://comovaespana.es/en/teachers/guides/porcentaje-y-punto/' && !o.otras_lenguas, `guía en inglés: ${JSON.stringify(o.en_ingles)}`));
+await caso('actividades_de_clase', { guia: 'ia en clase', idioma: 'ca' }, 'ok', (o) => assert.ok(o.otras_lenguas?.ca?.enlace === 'https://comovaespana.es/ca/docents/ia-a-classe/' && !o.en_ingles, `IA en clase en catalán: ${JSON.stringify(o.otras_lenguas)}`));
+await caso('actividades_de_clase', { idioma: 'es' }, 'ok', (o) => assert.ok(!o.en_ingles && !o.otras_lenguas && o.actividades.length >= 40, 'en castellano no repite enlaces en otras lenguas'));
 await caso('buscar_votaciones', { consulta:'vivienda', idioma:'ca' }, 'ok', o => {
   assert.match(o.otras_lenguas?.ca?.enlace ?? '', /\/ca\/govern\/votacions\/$/, 'las votaciones en catalán');
   assert.equal(o.en_ingles, undefined);
