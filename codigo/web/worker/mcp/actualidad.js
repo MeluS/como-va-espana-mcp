@@ -21,6 +21,8 @@ import { recogida } from './recogida.js';
 import { Aviso, VIA, n, pct, eur, fechaLarga, fechaHora, slug, sinVacios, terminos, registroDe, buscarLineas, texto, limite, enLenguas, enLenguas as enLenguasWeb } from './comun.js';
 import { calculadorasHref } from '../../src/i18n/paginas/calculadoras.ts';
 import { inflacionHref } from '../../src/i18n/paginas/inflacion.ts';
+import { previsionesHref } from '../../src/i18n/paginas/previsiones.ts';
+import { impuestosHref } from '../../src/i18n/paginas/impuestos.ts';
 import { docentesHref, actividadHref, guiaHref, iaHref } from '../../src/i18n/docentes/textos.ts';
 import { datoCorto, buscar, ultimoDato, IDIOMA_CONVERSACION } from './herramientas.js';
 import { SALIDA_RESUMEN } from './contratos.js';
@@ -556,7 +558,7 @@ async function aFondo(ctx, args) {
       video: F.video ? { titulo: F.video.titulo, duracion: F.video.duracion, cifras_a: F.video.fecha, horizontal: `${SITE}${F.video.horizontal.mp4}`, vertical: `${SITE}${F.video.vertical.mp4}`, nota: 'Locución con voz sintética.' } : null,
       por_comunidades: 'No hay una cifra oficial de presión fiscal por comunidad autónoma.',
       como_seguir: '`consultar_indicador` con `presion-fiscal`, `esfuerzo-fiscal`, `iva-pib`, `impuestos-renta-personas-pib`, `impuesto-sociedades-pib` o `presion-fiscal-cotizaciones` da la serie, la UE y los 27 países; `calculadoras` con `recibo_impuestos` calcula lo que paga un sueldo; `informes_de_organismos` da el artículo del informe.',
-      enlace, como_citar: `Presión fiscal (Eurostat, ${P.anio}) y esfuerzo fiscal (cálculo propio), ${VIA} (${enlace}).`,
+      enlace, ...enLenguasWeb(args.idioma, impuestosHref), como_citar: `Presión fiscal (Eurostat, ${P.anio}) y esfuerzo fiscal (cálculo propio), ${VIA} (${enlace}).`,
     };
   }
   if (tema === 'espana_en_el_mundo') {
@@ -1828,7 +1830,7 @@ async function previsionesEconomicas(ctx, args) {
   const pie = {
     como_leer: 'El PIB y la inflación, en variación anual en %; el paro, en % de la población activa; el saldo y la deuda, en % del PIB (un saldo negativo es déficit). `desvio` es previsión menos dato real, en puntos. El dato real es el que publica hoy la fuente original (INE, Eurostat, IGAE o Banco de España) y puede estar revisado desde la primera vez que salió; los organismos usan sus propias definiciones y pueden no coincidir al decimal.',
     fuente: 'FMI (Perspectivas de la economía mundial), Comisión Europea (AMECO), OCDE (Economic Outlook) y Banco de España (proyecciones de junio y diciembre para el Eurosistema, base MPD del BCE)',
-    enlace, como_citar: `Previsiones de los organismos para España, reunidas por ${SITE_NAME} (${enlace}); cada cifra, con su organismo y su edición.`,
+    enlace, ...enLenguasWeb(args.idioma, previsionesHref), como_citar: `Previsiones de los organismos para España, reunidas por ${SITE_NAME} (${enlace}); cada cifra, con su organismo y su edición.`,
   };
   if (args.anio) {
     const anio = String(args.anio);
@@ -2076,6 +2078,7 @@ export const ACTUALIDAD = [
       variable: z.enum(VARS_PV).optional().describe('Solo una: `pib`, `inflacion`, `paro`, `saldo` (déficit) o `deuda`.'),
       organismo: z.enum(ORGS_PV).optional().describe('Solo uno: `fmi`, `comision`, `ocde` o `bde` (Banco de España).'),
       anio: z.coerce.number().int().min(2000).max(2035).optional().describe('Un año: lo que previó cada edición para ese año y, si ya se conoce, el dato real y la diferencia.'),
+      idioma: IDIOMA_CONVERSACION,
     }),
     hacer: previsionesEconomicas,
   },
