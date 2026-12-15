@@ -30,6 +30,7 @@ import { portadaVigente } from './titulares-portada.js';
 import { RUTAS_SECCION, seccionHref } from '../../src/i18n/paginas-seccion.ts';
 import { RUTAS_PAGINA, paginaHref } from '../../src/i18n/paginas/rutas.ts';
 import { seccionEn } from '../../src/lib/traducciones.ts';
+import { mundoHref, nombreMundo } from '../../src/i18n/mundo.ts';
 
 // Metodología, datos abiertos, contacto y accesibilidad en otra lengua (fase 4 de «traducir la web», 15-12-2026).
 const paginasEnLengua = (l, idioma) => (idioma && idioma !== l ? undefined : Object.fromEntries(Object.keys(RUTAS_PAGINA).map((k) => [k.replace('-', '_'), `${SITE}${paginaHref(l, k)}`])));
@@ -560,12 +561,22 @@ async function aFondo(ctx, args) {
     if (!M) throw new Aviso('No se han podido leer las comparaciones con otros países.');
     const aviso = 'Las cifras de España son las del organismo internacional, que mide igual a todos los países: pueden no coincidir al decimal con las del INE o Eurostat que dan las demás herramientas.';
     const corto = (x) => sinVacios({ id: x.k, indicador: x.n, unidad: x.u, ano: x.y, espana: x.est, puesto_de_espana: x.puesto, media_de_la_ocde: x.refs.find((r) => r.k === 'OCDE')?.t ?? null, enlace: `${SITE}/mundo/${x.k}/` });
+    // La misma página en inglés, catalán, gallego y euskera: solo el nombre y el enlace (las cifras van una vez), y con
+    // `idioma`, solo la de la lengua de la conversación.
+    const enLenguas = (x) => {
+      const de = (l) => sinVacios({ nombre: x ? nombreMundo(l, x.k, x.n) : null, enlace: `${SITE}${mundoHref(l, x?.k)}` });
+      const out = {};
+      if (!args.idioma || args.idioma === 'en') out.en_ingles = de('en');
+      const otras = ['ca', 'gl', 'eu'].filter((l) => !args.idioma || args.idioma === l);
+      if (otras.length) out.otras_lenguas = Object.fromEntries(otras.map((l) => [l, de(l)]));
+      return out;
+    };
     if (!args.consulta) {
       return {
         que_es: `España frente a los ${M.paises} países de la OCDE y del G20 en ${M.indicadores.length} indicadores del Banco Mundial, la OCDE y el FMI, cada uno en su último año con dato de España.`,
         aviso, indicadores: M.indicadores.map(corto),
         como_seguir: 'Con `consulta` (el `id` o el nombre de un indicador: «esperanza de vida», «salario medio») se obtiene la clasificación de todos los países y la evolución desde 2000. `tema: "previsiones_del_fmi"` da lo que prevé el FMI.',
-        enlace: `${SITE}/mundo/`, como_citar: `España en el mundo. Fuentes: Banco Mundial, OCDE y FMI, ${VIA} (${SITE}/mundo/).`,
+        enlace: `${SITE}/mundo/`, ...enLenguas(null), como_citar: `España en el mundo. Fuentes: Banco Mundial, OCDE y FMI, ${VIA} (${SITE}/mundo/).`,
       };
     }
     const q = terminos(args.consulta);
@@ -583,7 +594,7 @@ async function aFondo(ctx, args) {
       como_leer: 'De mayor a menor. Un país sin dato de ese año entra con el último de los tres anteriores y lleva su `ano`.',
       evolucion: { columnas: ['ano', 'espana', 'media_de_la_ocde'], filas: x.serie.map(([y, v]) => [y, v, x.ocde?.find((p) => p[0] === y)?.[1] ?? null]) },
       como_seguir: x.web ? `\`consultar_indicador\` con «${x.web}» da el dato de la fuente española o europea, más reciente y con más detalle.` : null,
-      fuente: fuente(x.src, x.url), enlace, como_citar: `${x.n}, ${x.y}. Fuente: ${x.src}, ${VIA} (${enlace}).`,
+      fuente: fuente(x.src, x.url), enlace, ...enLenguas(x), como_citar: `${x.n}, ${x.y}. Fuente: ${x.src}, ${VIA} (${enlace}).`,
     };
   }
   if (tema === 'coste_de_vida') {
@@ -1686,9 +1697,9 @@ async function sobre(ctx, args) {
     },
     // Podcast semanal (11-12-2026): el boletín de los lunes leído con voz sintética; las cifras son las del boletín.
     podcast: await podcastResumen(ctx),
-    en_ingles: { que_es: 'How is Spain doing?: portada con 50 cifras destacadas, la página de cada sección (titular, todos sus indicadores, listas, gráficas, comparación con la UE y comunidades, en `secciones`), la metodología, los datos abiertos, el contacto y la accesibilidad (en `paginas`), la ficha en inglés de cada indicador y la explicación del servidor MCP en inglés. El nombre en inglés y la página de cada indicador van en `en_ingles` de `consultar_indicador`.', enlace: `${SITE}/en/`, servidor_mcp: `${SITE}/en/mcp/`, paginas: paginasEnLengua('en', args.idioma), secciones: (args.idioma && args.idioma !== 'en') ? undefined : Object.keys(RUTAS_SECCION).map((k) => ({ seccion: k, nombre: seccionEn('en', k), enlace: `${SITE}${seccionHref('en', k)}` })) },
+    en_ingles: { que_es: 'How is Spain doing?: portada con 50 cifras destacadas, la página de cada sección (titular, todos sus indicadores, listas, gráficas, comparación con la UE y comunidades, en `secciones`), la metodología, los datos abiertos, el contacto, la accesibilidad, el glosario, las condiciones, la privacidad y la fe de erratas (en `paginas`), España en el mundo (`datos_a_fondo`) y España en la UE (`comparar_territorios` con `paises_ue`), la ficha en inglés de cada indicador y la explicación del servidor MCP en inglés. El nombre en inglés y la página de cada indicador van en `en_ingles` de `consultar_indicador`.', enlace: `${SITE}/en/`, servidor_mcp: `${SITE}/en/mcp/`, paginas: paginasEnLengua('en', args.idioma), secciones: (args.idioma && args.idioma !== 'en') ? undefined : Object.keys(RUTAS_SECCION).map((k) => ({ seccion: k, nombre: seccionEn('en', k), enlace: `${SITE}${seccionHref('en', k)}` })) },
     // Catalán, gallego y euskera (idea A4, 11-12-2026): portada y, desde el 15-12-2026, la ficha de cada indicador y la página de cada sección.
-    otras_lenguas: { que_es: 'Com va Espanya? (catalán), Como vai España? (gallego) y Nola dabil Espainia? (euskera): portada con 50 cifras destacadas, la página de cada sección (en `secciones`, con su dirección en cada lengua), la metodología, los datos abiertos, el contacto y la accesibilidad (en `paginas`) y la ficha de cada indicador, con la cifra, el periodo, la UE, las comunidades y la fuente. El nombre y la página de cada indicador en cada lengua van en `otras_lenguas` de `consultar_indicador`.', ca: `${SITE}/ca/`, gl: `${SITE}/gl/`, eu: `${SITE}/eu/`, paginas: (args.idioma && !['ca', 'gl', 'eu'].includes(args.idioma)) ? undefined : Object.fromEntries(['ca', 'gl', 'eu'].filter((l) => !args.idioma || args.idioma === l).map((l) => [l, paginasEnLengua(l)])), secciones: (args.idioma && !['ca', 'gl', 'eu'].includes(args.idioma)) ? undefined : Object.keys(RUTAS_SECCION).map((k) => ({ seccion: k, ...Object.fromEntries(['ca', 'gl', 'eu'].filter((l) => !args.idioma || args.idioma === l).map((l) => [l, { nombre: seccionEn(l, k), enlace: `${SITE}${seccionHref(l, k)}` }])) })) },
+    otras_lenguas: { que_es: 'Com va Espanya? (catalán), Como vai España? (gallego) y Nola dabil Espainia? (euskera): portada con 50 cifras destacadas, la página de cada sección (en `secciones`, con su dirección en cada lengua), la metodología, los datos abiertos, el contacto, la accesibilidad, el glosario, las condiciones, la privacidad y la fe de erratas (en `paginas`), España en el mundo (`datos_a_fondo`) y España en la UE (`comparar_territorios` con `paises_ue`) y la ficha de cada indicador, con la cifra, el periodo, la UE, las comunidades y la fuente. El nombre y la página de cada indicador en cada lengua van en `otras_lenguas` de `consultar_indicador`.', ca: `${SITE}/ca/`, gl: `${SITE}/gl/`, eu: `${SITE}/eu/`, paginas: (args.idioma && !['ca', 'gl', 'eu'].includes(args.idioma)) ? undefined : Object.fromEntries(['ca', 'gl', 'eu'].filter((l) => !args.idioma || args.idioma === l).map((l) => [l, paginasEnLengua(l)])), secciones: (args.idioma && !['ca', 'gl', 'eu'].includes(args.idioma)) ? undefined : Object.keys(RUTAS_SECCION).map((k) => ({ seccion: k, ...Object.fromEntries(['ca', 'gl', 'eu'].filter((l) => !args.idioma || args.idioma === l).map((l) => [l, { nombre: seccionEn(l, k), enlace: `${SITE}${seccionHref(l, k)}` }])) })) },
     como_citar: 'Cada respuesta trae un campo `como_citar` con el dato o estudio, su periodo, la fuente y la dirección de la página. Los estudios OCU se identifican como encuestas o estudios de consumo.',
     limites: ['Los datos dicen qué pasó, no por qué: no atribuyen causas.', 'Las series cambian cuando la fuente revisa sus datos: `ver: "revisiones"` las recoge.', 'Los textos marcados como generados con inteligencia artificial pueden contener errores; las cifras no pasan por ningún modelo.'],
     mas: { metodologia: `${SITE}/metodologia/`, neutralidad: `${SITE}/metodologia/#neutralidad`, fe_de_erratas: `${SITE}/erratas/`, estado_de_los_datos: `${SITE}/estado/`, datos_abiertos_y_api: `${SITE}/datos-abiertos/`, servidor_mcp: `${SITE}/mcp/`, glosario: `${SITE}/glosario/`, contacto: `${SITE}/contacto/` },
@@ -2044,6 +2055,7 @@ export const ACTUALIDAD = [
       tema: z.enum(['piramide_de_poblacion', 'nacidos_en_el_extranjero', 'ejecucion_de_la_inversion', 'propiedad_del_alquiler', 'viviendas_sin_residentes', 'inquilinos_por_nacionalidad', 'espana_en_el_mundo', 'previsiones_del_fmi', 'generacion_electrica', 'inflacion_por_hogar', 'mapa_de_la_inflacion', 'lo_que_se_lleva_el_alquiler', 'coste_de_vida', 'embalses', 'precios_de_los_alimentos', 'consumo_de_alimentos', 'zonas_tensionadas', 'comercio_exterior', 'telecomunicaciones', 'presion_y_esfuerzo_fiscal', 'precios_del_dia', 'clima']).describe('Qué apartado.'),
       consulta: texto(80).optional().describe('Acota dentro del apartado, según el tema: un lugar (comunidad, provincia o municipio: «Aragón», «Huelva», «Gijón»), un producto («aceite de oliva»), un embalse o una cuenca («Almendra»), un indicador («salario medio»), un grupo del IPC («alimentos») o un tipo de hogar («alquiler»). Sin ella, el resumen del apartado, que dice en `como_seguir` qué admite.'),
       limite: limite(60, 12).describe('Cuántas filas como mucho en los apartados con lista (años o provincias).'),
+      idioma: IDIOMA_CONVERSACION,
     }),
     hacer: aFondo,
   },

@@ -389,6 +389,9 @@ await caso('comparar_territorios', { indicador: 'deuda-pib', nivel: 'municipios'
 await caso('comparar_territorios', { indicador: 'renta-media', nivel: 'municipios', periodo: '2019' }, 'aviso', (o) => assert.ok(/solo con el último dato/.test(JSON.stringify(o)), JSON.stringify(o).slice(0, 300)));
 // Desde el 2026-12-11 los totales también se pintan en el mapa (con su aviso en la leyenda).
 await caso('comparar_territorios', { indicador: 'poblacion', nivel: 'comunidades' }, 'ok', (o) => assert.ok(o.mapa?.startsWith('https://comovaespana.es/mapa/?d=poblacion&n=ccaa&t='), `un total también se pinta en el mapa: ${o.mapa}`));
+await caso('comparar_territorios', { indicador: 'tasa-paro', nivel: 'paises_ue' }, 'ok', (o) => assert.ok(o.en_ingles?.espana_en_la_ue?.endsWith('/en/europe/') && o.otras_lenguas?.eu?.espana_en_la_ue?.endsWith('/eu/europa/'), `España en la UE en otras lenguas: ${JSON.stringify({ en: o.en_ingles, otras: o.otras_lenguas })}`));
+await caso('comparar_territorios', { indicador: 'tasa-paro', nivel: 'paises_ue', idioma: 'es' }, 'ok', (o) => assert.ok(!o.en_ingles && !o.otras_lenguas, 'en castellano no van los enlaces de otras lenguas'));
+await caso('comparar_territorios', { indicador: 'tasa-paro', nivel: 'comunidades' }, 'ok', (o) => assert.ok(!o.en_ingles && !o.otras_lenguas, 'los enlaces de /europa/ solo van con los países'));
 await caso('comparar_territorios', { indicador: 'tasa-paro', nivel: 'paises_ue' }, 'ok', (o) => assert.ok(!o.mapa, `el mapa no tiene países: ${o.mapa}`));
 await caso('comparar_territorios', { indicador: 'dependencia-lista-espera-pct', nivel: 'comunidades' }, 'ok', (o) => assert.ok(JSON.stringify(o).includes('Melilla'), `lista de espera de la dependencia por comunidad: ${JSON.stringify(o).slice(0, 300)}`));
 await caso('buscar_indicadores', { consulta: 'lista de espera de la dependencia' }, 'ok', (o) => assert.ok(JSON.stringify(o).includes('dependencia-lista-espera'), 'el buscador no encuentra la lista de espera de la dependencia'));
@@ -1315,6 +1318,8 @@ await caso('datos_a_fondo', { tema: 'presion_y_esfuerzo_fiscal' }, 'ok', (o) => 
   assert.ok(o.de_donde_sale?.partidas?.length >= 6 && o.de_donde_sale.partidas.every((p) => p.espana !== undefined), `partidas: ${JSON.stringify(o.de_donde_sale).slice(0, 300)}`);
   assert.ok(o.presion_fiscal_paises_ue.some((p) => p.pais === 'España') && o.enlace.endsWith('/impuestos/'), 'clasificación y enlace');
 });
+await caso('datos_a_fondo', { tema: 'espana_en_el_mundo', consulta: 'tasa de paro' }, 'ok', (o) => assert.ok(o.en_ingles?.enlace?.endsWith('/en/world/tasa-de-paro/') && o.en_ingles.nombre === 'Unemployment rate' && o.otras_lenguas?.eu?.enlace?.endsWith('/eu/mundua/tasa-de-paro/') && o.otras_lenguas.ca.nombre, `paro en otras lenguas: ${JSON.stringify({ en: o.en_ingles, otras: o.otras_lenguas })}`));
+await caso('datos_a_fondo', { tema: 'espana_en_el_mundo', idioma: 'gl' }, 'ok', (o) => assert.ok(!o.en_ingles && Object.keys(o.otras_lenguas ?? {}).join() === 'gl' && o.otras_lenguas.gl.enlace.endsWith('/gl/mundo/'), `solo en gallego: ${JSON.stringify({ en: o.en_ingles, otras: o.otras_lenguas })}`));
 await caso('datos_a_fondo', { tema: 'espana_en_el_mundo', consulta: 'pensión frente al último sueldo' }, 'ok', (o) => assert.ok(o.id === 'pension-sobre-sueldo', `pensión sobre el sueldo: ${JSON.stringify(o).slice(0, 300)}`));
 await caso('datos_a_fondo', { tema: 'espana_en_el_mundo', consulta: 'deuda pública', limite: 5 }, 'ok', (o) => assert.ok(o.paises.length <= 6 && o.paises.some((p) => p.pais === 'España'), 'con límite deben salir los primeros y España'));
 await caso('datos_a_fondo', { tema: 'espana_en_el_mundo', consulta: 'unicornios' }, 'aviso');

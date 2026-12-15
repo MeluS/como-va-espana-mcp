@@ -35,6 +35,7 @@ import { contextoDe } from '../../src/lib/contexto-historico.ts';
 import { EN, enHref } from '../../src/lib/en.ts';
 import { LENGUAS, DEFS, fichaHref } from '../../src/lib/lenguas.ts';
 import { CCAA_EN, provinciaL, territorioHrefL, municipioHrefL } from '../../src/i18n/territorios.ts';
+import { europaHref } from '../../src/i18n/paginas/europa.ts';
 import { zonaDeMunicipio } from '../../src/lib/zonas-tensionadas.ts';
 import { agrupar, ESENCIALES } from '../../src/lib/temas.ts';
 
@@ -1650,6 +1651,14 @@ async function compararTerritorios(ctx, args) {
   out.como_citar = `${x.n} por ${k === 'ccaa' ? 'comunidades autónomas' : k === 'prov' ? 'provincias' : 'países de la UE'} (${periodOf(x.ind, c.t)}). Fuente: ${fuenteCita(x, out.fuente.nombre)}, ${VIA} (${indicatorUrl(x.id)}).`;
   out.licencia = licenciaDato(x);
   Object.assign(out, ayudaDe(x));
+  // España frente a la UE y a cada país (/europa/) en inglés, catalán, gallego y euskera: solo el enlace, y con
+  // `idioma`, solo el de la lengua de la conversación.
+  if (k === 'paises' && args.idioma !== 'es') {
+    const de = (l) => ({ espana_en_la_ue: `${SITE}${europaHref(l)}` });
+    if (!args.idioma || args.idioma === 'en') out.en_ingles = de('en');
+    const otras = LENGUAS.filter((l) => !args.idioma || args.idioma === l);
+    if (otras.length) out.otras_lenguas = Object.fromEntries(otras.map((l) => [l, de(l)]));
+  }
   if (k === 'paises') out.como_citar = `${out.medida ?? x.n}, ${c.cohorte}, ${out.periodo_texto}${out.fase_publicacion ? ', ' + out.fase_publicacion : ''} (${c.total} países con dato${c.estimados ? ', ' + c.estimados + ' estimados' : ''}). Fuente: ${out.fuente.nombre}, ${VIA} (${out.enlace}).`;
   return out;
 }
@@ -2040,6 +2049,7 @@ export const INDICADORES = [
       limite: z.coerce.number().int().min(1).max(60).optional().describe('Cuántos territorios mostrar como máximo (todos por defecto; 20 en los municipios). Al poner un límite, la referencia nacional se da aparte.'),
       medida: z.enum(['por_habitante', 'personas']).optional().describe('Solo con «paro-registrado» y `municipios`: `personas` ordena por el número de parados (para «¿qué municipio tiene más parados?»), en toda España o con `dentro_de`. Por defecto, parados por cada 100 habitantes.'),
     dentro_de: texto(80).optional().describe('Con `municipios`: solo los de esa provincia o comunidad autónoma, todos, también los pequeños. Para «¿qué pueblo de Teruel tiene menos habitantes?» o «municipio más rico de Galicia». Con `provincias`: solo las de esa comunidad, para «¿qué provincia andaluza tiene más paro?».'),
+      idioma: IDIOMA_CONVERSACION,
     }),
     salida: SALIDA_COMPARAR,
     hacer: compararTerritorios,

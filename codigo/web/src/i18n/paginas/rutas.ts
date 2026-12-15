@@ -10,6 +10,10 @@ export const RUTAS_PAGINA: Record<string, Cuatro> = {
   'datos-abiertos': ['open-data', 'dades-obertes', 'datos-abertos', 'datu-irekiak'],
   'contacto': ['contact', 'contacte', 'contacto', 'harremanetan'],
   'accesibilidad': ['accessibility', 'accessibilitat', 'accesibilidade', 'irisgarritasuna'],
+  'glosario': ['glossary', 'glossari', 'glosario', 'glosarioa'],
+  'condiciones': ['terms', 'condicions', 'condicions', 'baldintzak'],
+  'privacidad': ['privacy', 'privadesa', 'privacidade', 'pribatutasuna'],
+  'erratas': ['corrections', 'fe-derrades', 'fe-de-erratas', 'zuzenketak'],
 };
 export const paginaHref = (l: Idioma, slug: string) => (RUTAS_PAGINA[slug] ? `/${l}/${RUTAS_PAGINA[slug][K[l]]}/` : null);
 export const hrefsPagina = (slug: string) => ({ ca: paginaHref('ca', slug)!, gl: paginaHref('gl', slug)!, eu: paginaHref('eu', slug)! });
@@ -20,5 +24,9 @@ export const PIE_PAGINAS: Record<string, Cuatro> = {
   'datos-abiertos': ['Open data and API (CSV, JSON)', 'Dades obertes i API (CSV, JSON)', 'Datos abertos e API (CSV, JSON)', 'Datu irekiak eta APIa (CSV, JSON)'],
   'contacto': ['Contact and get involved', 'Contacte i col·labora', 'Contacto e colabora', 'Harremanetan jarri eta lagundu'],
   'accesibilidad': ['Accessibility', 'Accessibilitat', 'Accesibilidade', 'Irisgarritasuna'],
+  'glosario': ['Glossary', 'Glossari', 'Glosario', 'Glosarioa'],
+  'condiciones': ['Terms of use', 'Condicions d\'ús', 'Condicións de uso', 'Erabilera-baldintzak'],
+  'privacidad': ['Privacy', 'Privadesa', 'Privacidade', 'Pribatutasuna'],
+  'erratas': ['Corrections', 'Fe d\'errades', 'Fe de erratas', 'Akatsen zuzenketak'],
 };
 export const piePaginas = (l: Idioma) => Object.keys(RUTAS_PAGINA).map((slug) => ({ href: paginaHref(l, slug)!, name: PIE_PAGINAS[slug][K[l]] }));
