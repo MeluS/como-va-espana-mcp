@@ -377,6 +377,23 @@ const SUBPAGINAS = {
   'eu/datu-istorioak': ['historias', {}, 'otras_lenguas.eu.enlace'],
   // LGTBI+: el MCP da cada ficha una vez (en castellano) y el enlace a la página en cada lengua.
   // El podcast (audio en castellano): sobre_los_datos da el enlace a su página en cada lengua.
+  // Sala de prensa (también su kit y su guía de errores) y prensa local: sobre_los_datos con ver: "prensa" da el enlace en cada lengua.
+  'en/press': ['sobre_los_datos', { ver: 'prensa' }, 'en_ingles.enlace'],
+  'ca/premsa': ['sobre_los_datos', { ver: 'prensa' }, 'otras_lenguas.ca.enlace'],
+  'gl/prensa': ['sobre_los_datos', { ver: 'prensa' }, 'otras_lenguas.gl.enlace'],
+  'eu/prentsa': ['sobre_los_datos', { ver: 'prensa' }, 'otras_lenguas.eu.enlace'],
+  'en/local-press': ['sobre_los_datos', { ver: 'prensa' }, 'prensa_local.en_ingles.enlace'],
+  'ca/premsa-local': ['sobre_los_datos', { ver: 'prensa' }, 'prensa_local.otras_lenguas.ca.enlace'],
+  'gl/prensa-local': ['sobre_los_datos', { ver: 'prensa' }, 'prensa_local.otras_lenguas.gl.enlace'],
+  'eu/tokiko-prentsa': ['sobre_los_datos', { ver: 'prensa' }, 'prensa_local.otras_lenguas.eu.enlace'],
+  'en/app': { fuera: 'pasos para instalar la web como app, en inglés; no es un dato' },
+  'ca/app': { fuera: 'pasos para instalar la web como app, en catalán; no es un dato' },
+  'gl/app': { fuera: 'pasos para instalar la web como app, en gallego; no es un dato' },
+  'eu/aplikazioa': { fuera: 'pasos para instalar la web como app, en euskera; no es un dato' },
+  'en/offline': { fuera: 'aviso de la app cuando no hay conexión, en inglés' },
+  'ca/sense-connexio': { fuera: 'aviso de la app cuando no hay conexión, en catalán' },
+  'gl/sen-conexion': { fuera: 'aviso de la app cuando no hay conexión, en gallego' },
+  'eu/konexiorik-gabe': { fuera: 'aviso de la app cuando no hay conexión, en euskera' },
   'en/podcast': ['sobre_los_datos', {}, 'podcast.en_ingles.enlace'],
   'ca/podcast': ['sobre_los_datos', {}, 'podcast.otras_lenguas.ca.enlace'],
   'gl/podcast': ['sobre_los_datos', {}, 'podcast.otras_lenguas.gl.enlace'],

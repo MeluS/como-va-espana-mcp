@@ -28,6 +28,7 @@ import { calendarioHref } from '../../src/i18n/paginas/calendario.ts';
 import { informesHref } from '../../src/i18n/paginas/articulos.ts';
 import { detrasHref } from '../../src/i18n/paginas/detras.ts';
 import { podcastHref } from '../../src/i18n/paginas/podcast.ts';
+import { prensaHref, prensaLocalHref } from '../../src/i18n/paginas/prensa.ts';
 import { historiasHref } from '../../src/i18n/paginas/historias.ts';
 import { docentesHref, actividadHref, guiaHref, iaHref } from '../../src/i18n/docentes/textos.ts';
 import { datoCorto, buscar, ultimoDato, IDIOMA_CONVERSACION } from './herramientas.js';
@@ -1590,7 +1591,12 @@ async function sobre(ctx, args) {
   }
   if (ver === 'prensa') {
     const P = await leer(ctx, '/mcp-datos/prensa.json', 'lo que la web ofrece a la prensa');
-    return { ...P, enlace: P.sala_de_prensa, como_citar: `Sala de prensa de ${SITE_NAME} (${P.sala_de_prensa}).` };
+    // La sala de prensa, el kit y la guía de errores en cada lengua: el texto va una vez (en castellano) y el enlace.
+    return {
+      ...P, errores_frecuentes: { ...P.errores_frecuentes, ...enLenguas(args.idioma, (l) => prensaHref(l, 'errores')) }, kit: { ...P.kit, ...enLenguas(args.idioma, (l) => prensaHref(l, 'kit')) },
+      enlace: P.sala_de_prensa, ...enLenguas(args.idioma, (l) => prensaHref(l)), prensa_local: { enlace: `${SITE}/prensa-local/`, ...enLenguas(args.idioma, prensaLocalHref) },
+      como_citar: `Sala de prensa de ${SITE_NAME} (${P.sala_de_prensa}).`,
+    };
   }
   if (ver === 'cambios') {
     const C = await leer(ctx, '/mcp-datos/cambios-web.json', 'el registro de cambios');
