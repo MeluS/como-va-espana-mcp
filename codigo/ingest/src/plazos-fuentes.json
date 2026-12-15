@@ -1,0 +1,20 @@
+{
+  "graduacion-eso": 1450,
+  "graduacion-bachillerato": 1450,
+  "graduacion-fp-medio": 1450,
+  "graduacion-fp-superior": 1450,
+  "gasto-por-alumno": 1100,
+  "gasto-por-universitario": 1100,
+  "mortalidad-evitable": 1200,
+  "mortalidad-tratable": 1200,
+  "fondos-recuperacion-obligaciones": 300,
+  "electricidad-renovables": 105,
+  "electricidad-eolica": 105,
+  "electricidad-solar": 105,
+  "electricidad-hidraulica": 105,
+  "electricidad-nuclear": 105,
+  "electricidad-gas": 105,
+  "electricidad-carbon": 105,
+  "electricidad-fosiles": 105,
+  "electricidad-generada": 105
+}

@@ -41,6 +41,9 @@ export const TEXTOS_CAL: Record<string, Cuatro> = {
   'Sociedades mercantiles': ['Companies created and dissolved', 'Societats mercantils', 'Sociedades mercantís', 'Merkataritza-sozietateak'],
   'Turistas internacionales (FRONTUR)': ['International tourists (FRONTUR)', 'Turistes internacionals (FRONTUR)', 'Turistas internacionais (FRONTUR)', 'Nazioarteko turistak (FRONTUR)'],
   'Turistas internacionales y su gasto': ['International tourists and their spending', 'Turistes internacionals i la seva despesa', 'Turistas internacionais e o seu gasto', 'Nazioarteko turistak eta haien gastua'],
+  'Ventas de las empresas de servicios': ['Service sector turnover', 'Vendes de les empreses de serveis', 'Vendas das empresas de servizos', 'Zerbitzu-enpresen salmentak'],
+  'Morosidad del crédito': ['Non-performing loans', 'Morositat del crèdit', 'Morosidade do crédito', 'Kredituen berankortasuna'],
+  'Balanza de pagos': ['Balance of payments', 'Balança de pagaments', 'Balanza de pagamentos', 'Ordainketa-balantza'],
   'Ventas de la industria': ['Industrial sales', 'Vendes de la indústria', 'Vendas da industria', 'Industriaren salmentak'],
   // Fuentes y organismos
   'INE': ['INE', 'INE', 'INE', 'INE'],

@@ -2,6 +2,7 @@
 // antiguo de lo habitual o si el control de calidad ha retenido el dato nuevo. Lo usan la página /estado/ y el
 // servidor MCP (que avisa en sus respuestas cuando un dato no está al día).
 import { readData, loadCatalog, loadSeries, type Indicator } from './data';
+import plazosFuentes from '../../../ingest/src/plazos-fuentes.json' with { type: 'json' };
 import { pilotoIntegridad, retrasoEntrega } from '../../../ingest/src/integridad';
 import { loadRevisor } from './revisor';
 import { loadCalendario } from './calendario';
@@ -16,6 +17,7 @@ export type EstadoDato = {
   ultimo: string;
   descargado: string | null;
   intento_incompleto?: true;
+  revision?: { fecha: string; aviso: string };
 };
 
 type Incidencia = { fecha: string; fichero: string; id: string; nombre: string; ambito: string; motivos: string[]; afectadas: number; series: number; aceptado?: string; hecho?: string };
@@ -47,7 +49,7 @@ export const loadFicheros = (): FicheroFresco[] => readData<{ ficheros?: Fichero
 // Para el Censo de Viviendas 2021, comprobar la nueva edición tras diciembre de 2027.
 export const MARGEN: Record<string, number> = { diaria: 10, semanal: 21, mensual: 150, trimestral: 240, semestral: 450, anual: 1000, censal: 2191 };
 // Series que por su naturaleza cambian muy de tarde en tarde.
-export const MARGEN_PROPIO: Record<string, number> = { 'salario-minimo': 450, presos: 855, 'presos-100mil': 855, 'gasolina-95-estaciones': 1, 'gasoleo-a-estaciones': 1 };
+export const MARGEN_PROPIO: Record<string, number> = { ...plazosFuentes, 'salario-minimo': 450, presos: 855, 'presos-100mil': 855, 'gasolina-95-estaciones': 1, 'gasoleo-a-estaciones': 1 };
 
 const forma = (t: string) => t.replace(/\d/g, '9');
 
@@ -80,7 +82,8 @@ export function estados(ahora = new Date()): Map<string, EstadoDato> {
     const dias = diasTrasPeriodo(edicion?.publicada ?? ultimo, ahora);
     const margen = edicion ? 400 : MARGEN_PROPIO[i.id] ?? MARGEN[i.frequency ?? 'anual'] ?? MARGEN.anual;
     const piloto = pilotoIntegridad(i.id);
-    const antiguo = retrasoEntrega(i.id, dias) ?? (dias > margen);
+    const transcurridos = Object.hasOwn(plazosFuentes, i.id) ? dias + 1 : dias;
+    const antiguo = retrasoEntrega(i.id, dias) ?? (transcurridos > margen);
     const retenido = retenidos.has(`${i.id}.json`) || (piloto && retenidos.has(`${i.id}.ccaa.json`));
     if (piloto && (retenido || sinActualizar.has(i.id))) {
       const intento = sinActualizar.has(i.id) && lote?.ultimo ? ` Último intento del lote: ${lote.ultimo}.` : '';
@@ -99,7 +102,10 @@ export function estados(ahora = new Date()): Map<string, EstadoDato> {
         : 'Puede que la fuente no haya publicado nada más reciente.';
       out.set(i.id, { ...base, estado: 'antiguo', aviso: `El último dato es de ${periodOf(i, ultimo)}. ${motivo}` });
     } else {
-      out.set(i.id, { ...base, estado: 'al-dia', aviso: '' });
+      const nota = revision?.series[i.id];
+      const comprobada = revision && nota && nota.t === ultimo && nota.v === s.points.at(-1)?.v;
+      out.set(i.id, { ...base, estado: 'al-dia', aviso: '',
+        ...(comprobada ? { revision: { fecha: revision.fecha, aviso: nota.aviso } } : {}) });
     }
   }
   cache = out;
