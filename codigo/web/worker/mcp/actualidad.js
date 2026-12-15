@@ -18,8 +18,9 @@ import { buscarAlimento, textoOrigen, textoOM, periodoConsumo, unidadConsumo, te
 import { zonasResumen } from '../../src/lib/zonas-tensionadas.ts';
 import { buscarSocios } from '../../src/lib/comercio.ts';
 import { recogida } from './recogida.js';
-import { Aviso, VIA, n, pct, eur, fechaLarga, fechaHora, slug, sinVacios, terminos, registroDe, buscarLineas, texto, limite, enLenguas } from './comun.js';
+import { Aviso, VIA, n, pct, eur, fechaLarga, fechaHora, slug, sinVacios, terminos, registroDe, buscarLineas, texto, limite, enLenguas, enLenguas as enLenguasWeb } from './comun.js';
 import { calculadorasHref } from '../../src/i18n/paginas/calculadoras.ts';
+import { inflacionHref } from '../../src/i18n/paginas/inflacion.ts';
 import { docentesHref, actividadHref, guiaHref, iaHref } from '../../src/i18n/docentes/textos.ts';
 import { datoCorto, buscar, ultimoDato, IDIOMA_CONVERSACION } from './herramientas.js';
 import { SALIDA_RESUMEN } from './contratos.js';
@@ -609,7 +610,7 @@ async function aFondo(ctx, args) {
     const tI = C.ultimo.inquilino, tC = C.ultimo.comprador;
     const wI = n(C.pesos.inquilino * 100, 1), wC = n(C.pesos.comprador * 100, 1);
     const aviso = `Cálculo propio de ¿Cómo va España?, no una estadística oficial. Quien busca alquiler: el alquiler anunciado según el Índice Inmobiliario Fotocasa pesa el ${wI} % de su gasto (lo que pesa el alquiler en los hogares de alquiler según la Encuesta de Presupuestos Familiares ${C.epf_year} del INE) y el resto sube lo que el IPC. Quien compra ahora: la cuota de la hipoteca media nueva (Estadística de Hipotecas del INE: importe medio, tipo de interés y plazo) pesa el ${wC} % y el resto sube lo que el IPC. Son precios de quien busca piso o firma hipoteca ahora, no de quien ya tiene contrato o hipoteca. Dilo siempre como cálculo propio, cita «según el Índice Inmobiliario Fotocasa» en el alquiler y da el IPC oficial al lado.`;
-    const pie = { fuentes: [fuente(C.fuentes.alquiler.name, C.fuentes.alquiler.url), fuente(C.fuentes.hipotecas.name, C.fuentes.hipotecas.url), fuente(C.fuentes.ipc.name, C.fuentes.ipc.url), fuente(C.fuentes.epf.name, C.fuentes.epf.url)], enlace,
+    const pie = { fuentes: [fuente(C.fuentes.alquiler.name, C.fuentes.alquiler.url), fuente(C.fuentes.hipotecas.name, C.fuentes.hipotecas.url), fuente(C.fuentes.ipc.name, C.fuentes.ipc.url), fuente(C.fuentes.epf.name, C.fuentes.epf.url)], enlace, ...enLenguasWeb(args.idioma, inflacionHref, '#coste-vida'),
       como_citar: `Coste de vida según la vivienda (cálculo propio con el Índice Inmobiliario Fotocasa y datos del INE: IPC, Estadística de Hipotecas y Encuesta de Presupuestos Familiares ${C.epf_year}), ${VIA} (${enlace}).` };
     const perfiles = (p, ipcI, ipcC, prop) => ({
       quien_busca_alquiler: sinVacios({ coste_de_vida_pct: p.inquilino.v, texto: pc(p.inquilino.v, tI), alquiler_anunciado_subida_pct: p.inquilino.alquiler, alquiler_anunciado_eur_m2: p.inquilino.alquiler_m2 ?? null, segun: 'Índice Inmobiliario Fotocasa', ipc_oficial_pct: ipcI }),
@@ -654,7 +655,7 @@ async function aFondo(ctx, args) {
       return sinVacios({ grupo: r.name, clave: r.key, inflacion_pct: v, texto: v === null ? null : `${n(v, 1)} % (${mesLargo(t)})`, diferencia_con_el_ipc_puntos: v === null || oficial === null ? null : Number((v - oficial).toFixed(1)), hogares_en_la_muestra: I.muestra?.[r.key]?.muestra ?? null, gasto_medio_al_mes_euros: I.muestra?.[r.key]?.gasto_mes ?? null });
     };
     const aviso = `Cálculo propio de ¿Cómo va España?, no una estadística oficial: los índices oficiales del IPC de 45 subgrupos (INE) ponderados con lo que gasta cada tipo de hogar según la Encuesta de Presupuestos Familiares ${I.epf_year} (INE). Para el conjunto de los hogares da ${n(en(I.rows.find((r) => r.key === 'todos')?.points ?? []) ?? 0, 1)} % frente al ${n(oficial ?? 0, 1)} % oficial en ${mesLargo(t)}. Dilo siempre como cálculo propio y da el IPC oficial al lado.`;
-    const pie = { fuente: fuente(I.source, I.source_url), enlace, como_citar: `Inflación por tipo de hogar (cálculo propio con datos del INE: IPC y Encuesta de Presupuestos Familiares ${I.epf_year}), ${VIA} (${enlace}).` };
+    const pie = { fuente: fuente(I.source, I.source_url), enlace, ...enLenguasWeb(args.idioma, inflacionHref, '#hogares'), como_citar: `Inflación por tipo de hogar (cálculo propio con datos del INE: IPC y Encuesta de Presupuestos Familiares ${I.epf_year}), ${VIA} (${enlace}).` };
     if (args.consulta) {
       const q = norm(args.consulta);
       const r = I.rows.find((x) => norm(x.key) === q) ?? I.rows.find((x) => terminos(args.consulta).every((w) => norm(`${x.name} ${x.key.replace(/-/g, ' ')}`).includes(w)));
@@ -1058,7 +1059,7 @@ function mapaInflacion(T, args) {
     grupos: M.grupos.map((x) => x.corto),
     como_leer: `Subida de los precios en un año (variación anual del IPC) en ${mesL(M.t)}, el último mes con todas las provincias.`,
     como_seguir: 'Con `consulta` sale otro grupo («alimentos», «vivienda y luz», «transporte»). `calcular_tu_inflacion` hace la cuenta de una cesta propia; `tema: "inflacion_por_hogar"`, la de cada tipo de hogar.',
-    fuente: FUENTE_IPC, enlace, como_citar: `Inflación por provincias (${mesL(M.t)}). Fuente: INE, ${VIA} (${enlace}).`,
+    fuente: FUENTE_IPC, enlace, ...enLenguasWeb(args.idioma, inflacionHref, '#mapa'), como_citar: `Inflación por provincias (${mesL(M.t)}). Fuente: INE, ${VIA} (${enlace}).`,
   });
 }
 
@@ -1103,7 +1104,7 @@ async function tuInflacion(ctx, args) {
     por_grupos: partes.sort((a, b) => b.euros_mas_al_mes - a.euros_mas_al_mes),
     ...(L.lv === 'es' && M.adelanto ? { adelanto_de_espana: adelantoDe(M) } : {}),
     como_leer: 'Cada gasto se sube con la subida oficial de su grupo del IPC en ese lugar en el último año: es la misma cuenta que la calculadora de la web. No es una estadística oficial.',
-    fuente: FUENTE_IPC, enlace, como_citar: `Cálculo de «Tu inflación» con la variación anual del IPC por grupos (INE, ${mesL(M.t)}), ${VIA} (${enlace}).`,
+    fuente: FUENTE_IPC, enlace, ...enLenguasWeb(args.idioma, inflacionHref, '#tu-inflacion'), como_citar: `Cálculo de «Tu inflación» con la variación anual del IPC por grupos (INE, ${mesL(M.t)}), ${VIA} (${enlace}).`,
   });
 }
 
@@ -2048,6 +2049,7 @@ export const ACTUALIDAD = [
       lugar: texto(80).optional().describe('Provincia o comunidad autónoma («Soria», «Galicia»); sin él, toda España.'),
       tipo_de_hogar: texto(80).optional().describe('Un tipo de hogar para usar su gasto medio («alquiler», «65 años o más», «pareja con hijos», «el 20 % con menos renta»). Los gastos que se pasen aparte lo sustituyen en su grupo.'),
       ...Object.fromEntries(Object.keys(GASTOS).map((k) => [k, z.coerce.number().min(0).max(100000).optional().describe(`Euros al mes en ${k.replace(/_/g, ' ')}.`)])),
+      idioma: IDIOMA_CONVERSACION,
     }),
     hacer: tuInflacion,
   },

@@ -1189,6 +1189,12 @@ await caso('simular_escanos', { porcentajes: ['PP=36', 'PSOE: 26,5 %'], suman: [
 await caso('simular_escanos', { provincia: 'Melilla' }, 'ok', (o) => assert.equal(o.provincia.escanos_en_juego, 1));
 await caso('simular_escanos', { idioma: 'ca' }, 'ok', (o) => assert.ok(!o.en_ingles && o.otras_lenguas?.ca?.enlace === 'https://comovaespana.es/ca/eleccions/simulador/', `simulador en catalán: ${JSON.stringify(o.otras_lenguas)}`));
 await caso('simular_escanos', { idioma: 'es' }, 'ok', (o) => assert.ok(!o.en_ingles && !o.otras_lenguas, 'simulador en castellano: sin otras lenguas'));
+// El mapa de la inflación en las cuatro lenguas: cada apartado enlaza su ancla en la página de la lengua de la conversación.
+await caso('datos_a_fondo', { tema: 'mapa_de_la_inflacion', idioma: 'en' }, 'ok', (o) => assert.ok(o.en_ingles?.enlace === 'https://comovaespana.es/en/inflation/#mapa' && !o.otras_lenguas, `mapa de la inflación en inglés: ${JSON.stringify(o.en_ingles)}`));
+await caso('datos_a_fondo', { tema: 'coste_de_vida', idioma: 'eu' }, 'ok', (o) => assert.ok(!o.en_ingles && o.otras_lenguas?.eu?.enlace === 'https://comovaespana.es/eu/inflazioa/#coste-vida', `coste de vida en euskera: ${JSON.stringify(o.otras_lenguas)}`));
+await caso('datos_a_fondo', { tema: 'inflacion_por_hogar' }, 'ok', (o) => assert.ok(o.en_ingles?.enlace?.endsWith('/en/inflation/#hogares') && o.otras_lenguas?.gl?.enlace?.endsWith('/gl/inflacion/#hogares'), 'inflación por hogar: enlaces en las cuatro lenguas'));
+await caso('calcular_tu_inflacion', { lugar: 'Soria', idioma: 'ca' }, 'ok', (o) => assert.ok(!o.en_ingles && o.otras_lenguas?.ca?.enlace === 'https://comovaespana.es/ca/inflacio/#tu-inflacion', `tu inflación en catalán: ${JSON.stringify(o.otras_lenguas)}`));
+await caso('calcular_tu_inflacion', { idioma: 'es' }, 'ok', (o) => assert.ok(!o.en_ingles && !o.otras_lenguas, 'tu inflación en castellano: sin otras lenguas'));
 await caso('simular_escanos', { porcentajes: ['Partido Inventado=20'] }, 'aviso');
 await caso('simular_escanos', { porcentajes: ['PP=70', 'PSOE=40'] }, 'aviso');
 await caso('resultados_elecciones', { fecha: '1950' }, 'aviso');
