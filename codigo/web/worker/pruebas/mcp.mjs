@@ -1064,6 +1064,18 @@ await caso('ultimos_datos', { territorio: 'Villainventada de Arriba' }, 'aviso')
 }
 
 // ---------- Política ----------
+await caso('gobierno', {}, 'ok', (o) => assert.ok(o.en_ingles?.enlace?.endsWith('/en/government/') && o.otras_lenguas?.gl?.enlace?.endsWith('/gl/goberno/'), `Gobierno en otras lenguas: ${JSON.stringify({ en: o.en_ingles, otras: o.otras_lenguas })}`));
+await caso('gobierno', { idioma: 'eu' }, 'ok', (o) => assert.ok(!o.en_ingles && Object.keys(o.otras_lenguas ?? {}).join() === 'eu', 'solo en euskera'));
+await caso('resultados_elecciones', {}, 'ok', (o) => assert.ok(o.en_ingles?.enlace?.endsWith('/en/elections/') && o.otras_lenguas?.eu?.enlace?.endsWith('/eu/hauteskundeak/'), `Elecciones en otras lenguas: ${JSON.stringify({ en: o.en_ingles, otras: o.otras_lenguas })}`));
+await caso('resultados_elecciones', { idioma: 'ca' }, 'ok', (o) => assert.ok(!o.en_ingles && Object.keys(o.otras_lenguas ?? {}).join() === 'ca', 'solo en catalán'));
+await caso('resultados_elecciones', { fecha: '2011' }, 'ok', (o) => assert.ok(!o.en_ingles && !o.otras_lenguas, 'la página traducida es la de las últimas: una elección antigua no la enlaza'));
+await caso('encuestas_electorales', {}, 'ok', (o) => assert.ok(o.en_ingles?.enlace?.endsWith('/en/polls/') && o.otras_lenguas?.gl?.enlace?.endsWith('/gl/enquisas/'), `Encuestas en otras lenguas: ${JSON.stringify({ en: o.en_ingles, otras: o.otras_lenguas })}`));
+await caso('barometro_cis', { idioma: 'en' }, 'ok', (o) => assert.ok(o.en_ingles?.enlace?.endsWith('/en/polls/cis/') && !o.otras_lenguas, 'CIS: solo en inglés'));
+await caso('barometro_cis', { idioma: 'es' }, 'ok', (o) => assert.ok(!o.en_ingles && !o.otras_lenguas, 'CIS en castellano: sin enlaces a otras lenguas'));
+await caso('presupuestos_del_estado', { ano: 2023 }, 'ok', (o) => assert.ok(o.en_ingles?.enlace?.endsWith('/en/budget/') && o.otras_lenguas?.eu?.enlace?.endsWith('/eu/aurrekontuak/'), `Presupuestos en otras lenguas: ${JSON.stringify({ en: o.en_ingles, otras: o.otras_lenguas })}`));
+await caso('presupuestos_del_estado', { ano: 2026 }, 'ok', (o) => assert.ok(!o.en_ingles && !o.otras_lenguas, 'un año prorrogado no enlaza la página traducida, que es la del último año aprobado'));
+await caso('buscar_leyes', {}, 'ok', (o) => assert.ok(o.en_ingles?.enlace?.endsWith('/en/laws/') && o.otras_lenguas?.ca?.enlace?.endsWith('/ca/lleis/'), `Leyes en otras lenguas: ${JSON.stringify({ en: o.en_ingles, otras: o.otras_lenguas })}`));
+await caso('buscar_leyes', { consulta: 'vivienda', idioma: 'gl' }, 'ok', (o) => assert.ok(!o.en_ingles && Object.keys(o.otras_lenguas ?? {}).join() === 'gl', 'leyes: solo en gallego'));
 await caso('gobierno', { ver: 'actual' }, 'ok', (o) => {
   const miembros = [o.presidente, ...o.vicepresidentes_y_ministros];
   const conBiografia = miembros.filter((m) => m.biografia_oficial);

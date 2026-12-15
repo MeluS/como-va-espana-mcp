@@ -7,7 +7,12 @@ import { POSITION as VOTO } from '../../src/lib/votaciones.ts';
 import { ESCANOS, MAYORIA, simular } from '../../src/lib/escanos.ts';
 import { cargar, cargarLineas } from './datos.js';
 import { Aviso, abs, VIA, n, pct, eur, fechaLarga, slug, sinVacios, terminos, metaDe, registroDe, buscarLineas, fechas, texto, fecha, limite } from './comun.js';
-import { lugaresDe, tipoDe, cabeceraLugar, otrosLugares } from './herramientas.js';
+import { lugaresDe, tipoDe, cabeceraLugar, otrosLugares, IDIOMA_CONVERSACION } from './herramientas.js';
+import { gobiernoHref } from '../../src/i18n/paginas/gobierno.ts';
+import { eleccionesHref } from '../../src/i18n/paginas/elecciones.ts';
+import { encuestasHref, cisHref } from '../../src/i18n/paginas/encuestas.ts';
+import { presupuestosHref } from '../../src/i18n/paginas/presupuestos.ts';
+import { leyesHref } from '../../src/i18n/paginas/leyes.ts';
 
 const leer = async (ctx, ruta, que) => {
   const v = await cargar(ctx, ruta);
@@ -84,9 +89,19 @@ async function gobierno(ctx, args) {
     }),
     datos_actualizados: G.updated_at, fuente: fuente(g.fuente, g.fuente_url), ...(g.atribucion ? { atribucion: g.atribucion } : {}),
     como_seguir: '`ver: "historico"` da todos los gobiernos desde 1977; `ver: "comunidades"`, los gobiernos autonómicos; `congreso_de_los_diputados`, el reparto de escaños; `seguimiento_del_gobierno`, los pasos hasta el nuevo Gobierno y sus datos desde la toma de posesión.',
-    enlace: `${SITE}/gobierno/`,
+    enlace: `${SITE}/gobierno/`, ...enLenguas(args.idioma, gobiernoHref),
     como_citar: `Composición del Gobierno de España. Fuente: ${g.fuente}, ${VIA} (${SITE}/gobierno/).`,
   };
+}
+
+/** La página en inglés, catalán, gallego y euskera (/gobierno/, /gobierno/elecciones/…): solo el enlace (los datos van una vez); con `idioma`, solo esa lengua. */
+function enLenguas(idioma, href) {
+  if (idioma === 'es') return {};
+  const out = {};
+  if (!idioma || idioma === 'en') out.en_ingles = { enlace: `${SITE}${href('en')}` };
+  const otras = ['ca', 'gl', 'eu'].filter((l) => !idioma || idioma === l);
+  if (otras.length) out.otras_lenguas = Object.fromEntries(otras.map((l) => [l, { enlace: `${SITE}${href(l)}` }]));
+  return out;
 }
 
 /** Lo que cobran los cargos públicos (/gobierno/sueldos/): Hacienda para el Gobierno y los altos cargos, el Congreso para los diputados. */
@@ -486,6 +501,7 @@ async function resultadosElecciones(ctx, args) {
       resultados_por_territorio: e.territorios.length ? `Hay resultados por ${e.territorios.map((k) => NIVEL_TXT[k]).join(', ')}: pasa \`lugar\`.` : 'Todavía no hay resultados por territorio de estas elecciones.',
       como_seguir: '`todas: true` lista todas las elecciones generales desde 1977.',
       fuente: fuente(E.fuente, e.fuente_url ?? E.fuente_url), licencia: E.licencia, atribucion: E.atribucion, enlace,
+      ...(e === E.elecciones[0] ? enLenguas(args.idioma, eleccionesHref) : {}),
       como_citar: `Elecciones generales del ${fechaLarga(e.fecha)}. ${e.residentes ? `Participación provisional de residentes en España: ${pct(e.participacion, 2)}, sin CERA. Fuente: ${e.residentes.fuente} (${e.residentes.fuente_url}). ` : ''}Resultados por candidatura: ${E.atribucion ?? E.fuente}, ${VIA} (${enlace}).`,
     };
   }
@@ -580,7 +596,7 @@ async function encuestas(ctx, args) {
   const enlace = `${SITE}/encuestas/`;
   const nombre = new Map(D.partidos.map((p) => [p[0], p[1]]));
   const pie = {
-    fuente: fuente(D.fuente, D.fuente_url), licencia: D.licencia, atribucion: D.atribucion, alcance: D.alcance, enlace,
+    fuente: fuente(D.fuente, D.fuente_url), licencia: D.licencia, atribucion: D.atribucion, alcance: D.alcance, enlace, ...enLenguas(args.idioma, encuestasHref),
     como_citar: `Encuestas electorales recopiladas en Wikipedia (${D.licencia}), ${VIA} (${enlace}). Cada encuesta enlaza a quien la publicó.`,
   };
   const ciclo = args.ciclo ? D.ciclos.find((c) => c.id === String(args.ciclo)) : D.ciclos[D.ciclos.length - 1];
@@ -685,7 +701,7 @@ async function barometroCis(ctx, args) {
   const catalogo = 'https://www.cis.es/es/estudios/catalogo?catalogo=estudio';
   const cobertura = 'El catálogo del MCP reúne una selección de estudios. El catálogo oficial del CIS permite consultar otros meses y cuestionarios.';
   const alcanceExtremos = 'Los máximos y mínimos son los de los barómetros incorporados con dato para esa pregunta.';
-  const pie = { cobertura, catalogo_del_cis: catalogo, fuente: fuente(C.fuente, C.fuente_url), atribucion: C.atribucion, enlace, como_citar: `Barómetros del CIS. Fuente: Centro de Investigaciones Sociológicas, ${VIA} (${enlace}).` };
+  const pie = { cobertura, catalogo_del_cis: catalogo, fuente: fuente(C.fuente, C.fuente_url), atribucion: C.atribucion, enlace, ...enLenguas(args.idioma, cisHref), como_citar: `Barómetros del CIS. Fuente: Centro de Investigaciones Sociológicas, ${VIA} (${enlace}).` };
   const ver = args.ver ?? 'resumen';
   if (ver === 'lista') {
     return { barometros: C.barometros.map((b) => sinVacios({ estudio: b.id, titulo: b.titulo, fecha: b.fecha, muestra: b.muestra, valora_lideres: b.lideres || null, valora_ministros: b.ministros || null, documento_oficial: b.url })), como_seguir: 'Pasa `estudio` para ver uno.', ...pie };
@@ -821,7 +837,8 @@ function gobiernosDe(gobs, textoGob) {
 async function buscarLeyes(ctx, args) {
   const [R, L, gobs] = await Promise.all([leer(ctx, '/mcp-datos/leyes.json', 'las leyes'), leerLineas(ctx, '/mcp-datos/leyes.txt', 'las leyes'), gobiernosPorId(ctx)]);
   const enlace = `${SITE}/leyes/`;
-  const pie = { fuente: fuente(R.fuente, R.fuente_url), alcance: R.alcance, enlace, como_citar: `Leyes de España. Fuente: ${R.fuente}, ${VIA} (${enlace}).` };
+  // La portada y el buscador de leyes están en otras lenguas; cada ley, en castellano.
+  const pie = { fuente: fuente(R.fuente, R.fuente_url), alcance: R.alcance, enlace, ...enLenguas(args.idioma, leyesHref), como_citar: `Leyes de España. Fuente: ${R.fuente}, ${VIA} (${enlace}).` };
   const sinNada = !args.consulta && !args.tipo && !args.ano && !args.gobierno && !args.estado && !args.materia && !args.desde && !args.hasta;
   if (sinNada) {
     const N = R.normas;
@@ -1058,6 +1075,8 @@ async function presupuestos(ctx, args) {
     aviso_al_comparar_anos: 'Los totales de los años aprobados incluyen la Seguridad Social y los de los prorrogados no: entre unos y otros se compara `total_sin_seguridad_social`, nunca `total`.'
       + (origen && sinSS(origen) != null ? ` El de ${ano} (${eur(P.total)}) se compara con los ${eur(sinSS(origen))} de la ley de ${origen.year} sin la Seguridad Social, no con su total de ${eur(origen.total)}. La prórroga no arrastra los créditos de actuaciones que terminaban en ${origen.year}, sobre todo de los fondos europeos de recuperación (artículo 38 de la Ley General Presupuestaria).` : ''),
     fuente: fuente(P.fuente, P.fuente_url), enlace,
+    // La página en otras lenguas es la del último año con ley aprobada, como /presupuestos/.
+    ...(ano === Math.max(...I.years.filter((y) => y.status === 'aprobado').map((y) => y.year)) ? enLenguas(args.idioma, presupuestosHref) : {}),
     como_citar: `Presupuestos Generales del Estado de ${P.ano}. Fuente: ${P.fuente}, ${VIA} (${enlace}).`,
   };
   const nodo = (x) => sinVacios({ codigo: x[0], nombre: x[1], importe: x[2], importe_texto: eur(x[2]), parte_del_total_pct: parte(x[2]) });
@@ -1221,6 +1240,7 @@ export const POLITICA = [
     entrada: z.object({
       ver: z.enum(['actual', 'historico', 'comunidades', 'sueldos']).optional().describe('`actual` (por defecto): el Gobierno de hoy. `historico`: los gobiernos desde 1977. `comunidades`: los gobiernos autonómicos. `sueldos`: lo que cobran el presidente, los ministros, los altos cargos, los diputados, los presidentes autonómicos y los alcaldes.'),
       consulta: texto(80).optional().describe('Para filtrar: un ministerio o una persona («sanidad», «Robles») en `actual`; una comunidad, un presidente o un partido en `comunidades`.'),
+      idioma: IDIOMA_CONVERSACION,
     }),
     hacer: gobierno,
   },
@@ -1257,6 +1277,7 @@ export const POLITICA = [
       voto: z.enum(['si', 'no', 'abstencion']).optional().describe('Con `grupo`: solo las votaciones en las que ese grupo votó así.'),
       ajustadas: z.boolean().optional().describe('Solo las que se decidieron por cinco votos o menos.'),
       limite: limite(50, 15),
+      idioma: IDIOMA_CONVERSACION,
     }),
     hacer: buscarVotaciones,
   },
@@ -1273,6 +1294,7 @@ export const POLITICA = [
       voto: z.enum(['si', 'no', 'abstencion']).optional().describe('Con `partido`: solo las votaciones en las que ese partido votó así.'),
       resultado: z.enum(['aprobada', 'rechazada']).optional().describe('Solo las aprobadas o solo las rechazadas.'),
       limite: limite(50, 15),
+      idioma: IDIOMA_CONVERSACION,
     }),
     hacer: parlamentoEuropeo,
   },
@@ -1287,6 +1309,7 @@ export const POLITICA = [
       tipo: z.enum(['municipio', 'provincia', 'comunidad']).optional().describe('Para elegir cuando el nombre vale para varios (Málaga es municipio y provincia).'),
       todas: z.boolean().optional().describe('`true` para la lista de todas las elecciones generales desde 1977 (o de las europeas o municipales, con `convocatoria`) con su ganador y su participación.'),
       limite: limite(40, 20),
+      idioma: IDIOMA_CONVERSACION,
     }),
     hacer: resultadosElecciones,
   },
@@ -1314,6 +1337,7 @@ export const POLITICA = [
       hasta: fecha.describe('Hasta esa fecha.'),
       hipotesis: z.boolean().optional().describe('Incluir también las hipótesis alternativas de una misma encuesta (por defecto, solo la principal).'),
       limite: limite(40, 8),
+      idioma: IDIOMA_CONVERSACION,
     }),
     hacer: encuestas,
   },
@@ -1326,6 +1350,7 @@ export const POLITICA = [
       problema: texto(80).optional().describe('Un problema para ver su evolución: «vivienda», «paro», «inmigración», «corrupción».'),
       estudio: z.coerce.string().trim().max(10).optional().describe('Número de estudio del CIS (por ejemplo 3587) para ver ese barómetro.'),
       fecha: z.string().trim().max(10).optional().describe('Año y mes del barómetro (2025-06) en vez del número de estudio.'),
+      idioma: IDIOMA_CONVERSACION,
     }),
     hacer: barometroCis,
   },
@@ -1343,6 +1368,7 @@ export const POLITICA = [
       gobierno: texto(60).optional().describe('El Gobierno que la aprobó: un presidente («Rajoy», «Sánchez») o un Gobierno concreto («sanchez-2», «aznar-1»).'),
       estado: z.enum(['vigente', 'derogada', 'anulada', 'vigencia-agotada']).optional().describe('Solo las que están en ese estado.'),
       limite: limite(50, 15),
+      idioma: IDIOMA_CONVERSACION,
     }),
     hacer: buscarLeyes,
   },
@@ -1380,6 +1406,7 @@ export const POLITICA = [
       ver: z.enum(['politicas', 'ministerios']).optional().describe('`politicas` (por defecto): por políticas de gasto. `ministerios`: por ministerios y secciones.'),
       partida: texto(120).optional().describe('Nombre de una política, un ministerio o un programa («pensiones», «defensa», «vivienda»), o el código de un programa («941M»).'),
       limite: limite(20, 8),
+      idioma: IDIOMA_CONVERSACION,
     }),
     hacer: presupuestos,
   },
