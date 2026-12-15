@@ -26,6 +26,7 @@ import { impuestosHref } from '../../src/i18n/paginas/impuestos.ts';
 import { parametrosHref } from '../../src/i18n/paginas/parametros.ts';
 import { calendarioHref } from '../../src/i18n/paginas/calendario.ts';
 import { informesHref } from '../../src/i18n/paginas/articulos.ts';
+import { detrasHref } from '../../src/i18n/paginas/detras.ts';
 import { docentesHref, actividadHref, guiaHref, iaHref } from '../../src/i18n/docentes/textos.ts';
 import { datoCorto, buscar, ultimoDato, IDIOMA_CONVERSACION } from './herramientas.js';
 import { SALIDA_RESUMEN } from './contratos.js';
@@ -1974,6 +1975,7 @@ export const ACTUALIDAD = [
       pais: texto(12).optional().describe('Código de país, por ejemplo PT. Incluye siempre España y UE-27.'),
       desde: z.coerce.number().int().min(1900).max(2200).optional().describe('Inicio de una ventana disponible para el cruce.'),
       limite: limite(50, 10),
+      idioma: IDIOMA_CONVERSACION,
     }),
     hacer: async (ctx, args) => {
       const datos = await leer(ctx, '/mcp-datos/cruces.json', 'los cruces europeos');
@@ -1985,7 +1987,7 @@ export const ACTUALIDAD = [
           const texto = norm([f.id, f.pregunta, f.tema, ...f.fuentes.flatMap(r => [r.id, r.nombre])].join(' '));
           return palabras.every(p => texto.includes(p));
         });
-        return { enlace, fuente: 'Eurostat', metodo: datos.metodo, total: lista.length, sin_datos: datos.sin_datos, destacada: datos.destacada,
+        return { enlace, ...enLenguasWeb(args.idioma, (l) => detrasHref(l)), fuente: 'Eurostat', metodo: datos.metodo, total: lista.length, sin_datos: datos.sin_datos, destacada: datos.destacada,
           cruces: lista.slice(0, args.limite ?? 10).map(f => ({ cruce: f.id, pregunta: f.pregunta, periodo: f.periodo, conclusion: f.conclusion, fecha: f.fecha,
             fuentes: f.fuentes.map(({ serie, url }) => ({ serie, url })),
             desde: f.ventanas.map(v => v.desde), avisos: f.avisos.length, enlace: SITE + f.href })) };
@@ -2003,10 +2005,11 @@ export const ACTUALIDAD = [
       if (args.desde && args.desde !== f.ventanas[0].desde) {
         const {id, pregunta, operacion, formula, limite, fuentes, unidad, unidad_cambio, fecha} = f;
         return {id, pregunta, operacion, formula, limite, fuentes, unidad, unidad_cambio, fecha, periodo: args.desde + '–' + f.hasta,
-          ventanas, metodo: datos.metodo, paises: datos.paises, enlace: SITE + f.href + '#desde-' + args.desde};
+          ventanas, metodo: datos.metodo, paises: datos.paises, enlace: SITE + f.href + '#desde-' + args.desde,
+          ...enLenguasWeb(args.idioma, (l) => detrasHref(l, f.id), '#desde-' + args.desde)};
       }
       const recursos = Object.fromEntries(['datos.csv','datos.xlsx','grafica.png','grafica.svg'].map(a=>[a,SITE+f.href+a]));
-      return { ...f, recursos, anteriores, ventanas, metodo: datos.metodo, paises: datos.paises, enlace: SITE + f.href };
+      return { ...f, recursos, anteriores, ventanas, metodo: datos.metodo, paises: datos.paises, enlace: SITE + f.href, ...enLenguasWeb(args.idioma, (l) => detrasHref(l, f.id)) };
     },
   },
   {

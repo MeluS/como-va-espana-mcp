@@ -1534,6 +1534,17 @@ await caso('cruzar_datos', { cruce: 'infancia', pais: 'ES' }, 'ok', async o => {
   assert.ok(o.ventanas[0].filas.EU27_2020);
 });
 await caso('cruzar_datos', { cruce: 'no-existe' }, 'aviso');
+await caso('cruzar_datos', { cruce: 'exterior', idioma: 'eu' }, 'ok', async o => {
+  // Una sola lengua: la de la conversación, solo con el enlace (el informe va una vez, en castellano).
+  assert.equal(o.en_ingles, undefined, 'con idioma eu no va el inglés');
+  assert.deepEqual(Object.keys(o.otras_lenguas ?? {}), ['eu']);
+  assert.match(o.otras_lenguas.eu.enlace, /\/eu\/datuaren-atzean\/exterior\/$/);
+  assert.ok((await limpio('/eu/datuaren-atzean/exterior/')).includes('energia berriztagarri'), 'la página en euskera');
+});
+await caso('cruzar_datos', { idioma: 'en' }, 'ok', o => {
+  assert.match(o.en_ingles?.enlace ?? '', /\/en\/behind-the-data\/$/);
+  assert.equal(o.otras_lenguas, undefined);
+});
 let OTRAS_HISTORIAS = [];
 await caso('historias', {}, 'ok', async (o) => {
   // Sin `historia`, la más reciente: sale una nueva cada lunes.

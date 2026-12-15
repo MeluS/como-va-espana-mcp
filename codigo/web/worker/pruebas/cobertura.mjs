@@ -148,6 +148,7 @@ const DATOS = {
   // castellano, y el enlace a la página en cada lengua (`en_ingles`/`otras_lenguas`, con `idioma`).
   'traducciones/articulos-datos/*.json': ['ultimos_datos', { dias: 45, limite: 40 }, null],
   'traducciones/informes/*.json': ['informes_de_organismos', {}],
+  'traducciones/detras-del-dato/*.json': ['cruzar_datos', {}],
   'traducciones/balance/*.json': { fuera: 'el «En resumen» del balance traducido para las páginas en otras lenguas; balance_presidente da el resumen una vez y el enlace a la página en cada lengua' },
   'ia/leyes.json': ['buscar_leyes', {}, null],
   'ia/secciones.json': ['resumen_de_espana', {}, null],
@@ -364,6 +365,11 @@ const SUBPAGINAS = {
   'ca/informes': ['informes_de_organismos', {}],
   'gl/informes': ['informes_de_organismos', {}],
   'eu/txostenak': ['informes_de_organismos', {}],
+  // «Detrás del dato»: el MCP da el informe una vez (en castellano) y el enlace a la página en cada lengua.
+  'en/behind-the-data': ['cruzar_datos', {}, 'en_ingles.enlace'],
+  'ca/darrere-la-dada': ['cruzar_datos', {}, 'otras_lenguas.ca.enlace'],
+  'gl/detras-do-dato': ['cruzar_datos', {}, 'otras_lenguas.gl.enlace'],
+  'eu/datuaren-atzean': ['cruzar_datos', {}, 'otras_lenguas.eu.enlace'],
   'en/record': ['balance_presidente', { presidente: 'Sánchez' }, 'en_ingles.enlace'],
   'ca/balanc': ['balance_presidente', { presidente: 'Sánchez' }, 'otras_lenguas.ca.enlace'],
   'gl/balance': ['balance_presidente', { presidente: 'Sánchez' }, 'otras_lenguas.gl.enlace'],
