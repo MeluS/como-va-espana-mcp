@@ -41,6 +41,7 @@ import { reciboImpuestos } from '../../src/lib/recibo.ts';
 import { portadaVigente } from './titulares-portada.js';
 import { RUTAS_SECCION, seccionHref } from '../../src/i18n/paginas-seccion.ts';
 import { RUTAS_PAGINA, paginaHref } from '../../src/i18n/paginas/rutas.ts';
+import { estadoHref } from '../../src/i18n/paginas/estado.ts';
 import { seccionEn } from '../../src/lib/traducciones.ts';
 import { mundoHref, nombreMundo } from '../../src/i18n/mundo.ts';
 
@@ -1675,7 +1676,7 @@ async function sobre(ctx, args) {
       se_esta_reintentando: ix.calidad?.reintentando?.length ? ix.calidad.reintentando.map(([que, desde]) => ({ que, falla_desde: desde })) : null,
       recogida: await recogida(ctx),
       otros_datos: ix.calidad?.ficheros?.[0] ? { vigilados: ix.calidad.ficheros[0], fuera_de_plazo: ix.calidad.ficheros[1].length ? ix.calidad.ficheros[1].map(([que, desde]) => ({ que, sin_novedad_desde: desde })) : null } : null,
-      enlace: `${SITE}/estado/`,
+      enlace: `${SITE}/estado/`, ...enLenguasWeb(args.idioma, estadoHref),
     }),
     guia_del_servidor: {
       que_es: 'La guía de este servidor MCP para personas, con buscador: cómo conectarlo, qué herramienta encaja con cada pregunta, todas las herramientas con sus parámetros, qué significa cada campo de las respuestas y preguntas frecuentes.',

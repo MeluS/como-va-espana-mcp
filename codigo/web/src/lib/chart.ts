@@ -39,7 +39,11 @@ export type LineOpts = {
   /** Portada (versión C del lienzo, 9-12-2026): sombrea la distancia entre España y la UE en los periodos que
    * tienen las dos y pone una raya en el último periodo común si España ya tiene uno más reciente. */
   comun?: boolean;
+  /** Cifras y meses en otra lengua (el comparador en inglés, catalán, gallego o euskera). Sin él, en castellano. */
+  lengua?: LenguaGrafica;
 };
+/** Cómo escribir las cifras y los meses en otra lengua: número con decimales, «%» delante o detrás y meses cortos. */
+export type LenguaGrafica = { num: (v: number, dec: number) => string; pct: (n: string) => string; mes: string[]; vacio: string };
 /** Una etapa de gobierno: apellido del presidente, siglas de su partido, años de inicio y fin (con decimales) y el color del partido, si se conoce. */
 export type Gov = { n: string; p: string; a: number; b: number | null; c?: string };
 
@@ -94,13 +98,15 @@ export function niceTicks(lo: number, hi: number, count = 4): number[] {
   return out;
 }
 
-function tickLabel(v: number, step: number, unit: string): string {
+function tickLabel(v: number, step: number, unit: string, lengua?: LenguaGrafica): string {
   const abs = Math.abs(v);
-  if (abs >= 1e6 || step >= 1e6) return `${fmtNumber(v / 1e6, step < 1e6 ? 1 : 0)} M`;
+  const num = lengua?.num ?? fmtNumber;
+  if (abs >= 1e6 || step >= 1e6) return `${num(v / 1e6, step < 1e6 ? 1 : 0)} M`;
   // Los decimales que hacen falta para que dos marcas no se lean igual (paso 0,25 → dos decimales; 2,5 → uno).
   const mag = Math.floor(Math.log10(step) + 1e-9);
   const half = Math.abs(step / 10 ** mag - 2.5) < 1e-6 ? 1 : 0;
   const dec = Math.min(3, Math.max(0, -mag + half));
+  if (lengua) return unit.startsWith('%') ? lengua.pct(num(v, dec)) : num(v, dec);
   return fmtNumber(v, dec) + (unit.startsWith('%') ? ' %' : '');
 }
 
@@ -114,7 +120,7 @@ function yearStep(span: number, room: number): number {
 const MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
 
 /** Marcas del eje de tiempo: años en las series largas y meses cuando se miran dos años o menos. */
-function timeTicks(t0: number, t1: number, room: number, yearly = false): { t: number; label: string }[] {
+function timeTicks(t0: number, t1: number, room: number, yearly = false, mes = MES): { t: number; label: string }[] {
   const out: { t: number; label: string }[] = [];
   // Con datos anuales no se rotulan meses aunque el periodo sea corto.
   if (t1 - t0 > 2.5 || yearly) {
@@ -127,7 +133,7 @@ function timeTicks(t0: number, t1: number, room: number, yearly = false): { t: n
   for (let m = Math.ceil((t0 * 12 - 1e-6) / step) * step; m / 12 <= t1 + 1e-9; m += step) {
     const y = Math.floor(m / 12 + 1e-9);
     const mo = Math.round(m - y * 12);
-    out.push({ t: m / 12, label: mo === 0 ? String(y) : out.length === 0 ? `${MES[mo]} ${y}` : MES[mo] });
+    out.push({ t: m / 12, label: mo === 0 ? String(y) : out.length === 0 ? `${mes[mo]} ${y}` : mes[mo] });
   }
   return out;
 }
@@ -213,7 +219,7 @@ export function barScale(values: number[], maximum?: number) {
 /** Dibuja una serie de España y, si la hay, la de la UE. Devuelve el SVG y las medidas para el cursor. */
 function sinPuntos(opts: LineOpts, width: number) {
   const height = opts.height ?? 240;
-  const mensaje = 'Sin datos en el periodo seleccionado.';
+  const mensaje = opts.lengua?.vacio ?? 'Sin datos en el periodo seleccionado.';
   return {svg: `<svg class="chart" role="img" aria-label="${esc(mensaje)}" viewBox="0 0 ${width} ${height}"><text x="12" y="36">${mensaje}</text></svg>`,
     meta: {left:0,right:width,top:0,bottom:height,width,height,t0:opts.from ?? 0,t1:opts.to ?? 1,lo:0,hi:1}};
 }
@@ -386,10 +392,12 @@ export function renderMulti(series: MultiSeries[], opts: LineOpts, width = 720):
   const step = ticks.length > 1 ? ticks[1] - ticks[0] : 1;
   lo = ticks[0];
   hi = ticks[ticks.length - 1];
-  const labels = ticks.map((v) => tickLabel(v, step, opts.unit));
-  const left = Math.max(...labels.map((l) => l.length)) * 6.7 + 10;
+  const labels = ticks.map((v) => tickLabel(v, step, opts.unit, opts.lengua));
+  // En otra lengua el «%» va pegado («40%»): se deja un poco más de margen para que no se corte.
+  const left = Math.max(...labels.map((l) => l.length)) * 6.7 + 10 + (opts.lengua ? 8 : 0);
   const u = opts.unit.startsWith('%') ? '%' : '';
-  const endText = cut.map((x) => `${x.label} ${fmtValue(x.points[x.points.length - 1].v, u, opts.decimals)}`);
+  const fin = (v: number) => (opts.lengua ? (u ? opts.lengua.pct(opts.lengua.num(v, opts.decimals)) : opts.lengua.num(v, opts.decimals)) : fmtValue(v, u, opts.decimals));
+  const endText = cut.map((x) => `${x.label} ${fin(x.points[x.points.length - 1].v)}`);
   const flagged = cut.map((x) => flagOf(x.label));
   const anyFlag = flagged.some(Boolean);
   const rightPad = wide ? Math.max(...endText.map((x) => x.length)) * 7.3 + 16 + (anyFlag ? 21 : 0) : 10;
@@ -407,7 +415,7 @@ export function renderMulti(series: MultiSeries[], opts: LineOpts, width = 720):
     s += `<line class="${v === 0 && lo < 0 ? 'zero' : 'grid'}" x1="${left}" x2="${right.toFixed(1)}" y1="${y}" y2="${y}"/>`;
     s += `<text x="${(left - 8).toFixed(1)}" y="${(Y(v) + 4).toFixed(1)}" text-anchor="end">${labels[i]}</text>`;
   });
-  for (const tk of timeTicks(t0, t1, Math.max(2, Math.floor((right - left) / 64)))) {
+  for (const tk of timeTicks(t0, t1, Math.max(2, Math.floor((right - left) / 64)), false, opts.lengua?.mes)) {
     const x = X(tk.t);
     s += `<text x="${x.toFixed(1)}" y="${height - 6}" text-anchor="${x - left < 16 ? 'start' : right - x < 16 ? 'end' : 'middle'}">${tk.label}</text>`;
   }
