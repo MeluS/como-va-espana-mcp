@@ -13,6 +13,8 @@ import { sueldosHref } from '../../src/i18n/paginas/sueldos.ts';
 import { comunidadesHref } from '../../src/i18n/paginas/comunidades.ts';
 import { votacionesHref } from '../../src/i18n/paginas/votaciones.ts';
 import { eleccionesHref } from '../../src/i18n/paginas/elecciones.ts';
+import { otraEleccionHref } from '../../src/i18n/paginas/elecciones-otras.ts';
+import { simuladorHref } from '../../src/i18n/paginas/simulador.ts';
 import { encuestasHref, cisHref } from '../../src/i18n/paginas/encuestas.ts';
 import { presupuestosHref } from '../../src/i18n/paginas/presupuestos.ts';
 import { leyesHref } from '../../src/i18n/paginas/leyes.ts';
@@ -412,7 +414,7 @@ async function eleccionesOtras(ctx, args) {
       como_leer: tipo === 'municipales'
         ? 'Es la suma de todos los municipios de España. El porcentaje es sobre el voto válido. Van ordenadas por concejales: tener más concejales no es tener más votos. No hay aquí resultados de cada ayuntamiento.'
         : `El porcentaje de voto es sobre el voto válido. El cambio en escaños es respecto a las elecciones anteriores, según la fuente.${tipo === 'autonomicas' ? ' Tener más escaños no es gobernar: depende de los pactos (`gobierno` con `ver: comunidades` dice quién gobierna).' : ''}`,
-      ...fuenteDe(e), enlace: enl,
+      ...fuenteDe(e), enlace: enl, ...enLenguas(args.idioma, (l) => otraEleccionHref(l, tipo), ancla ? `#${ancla}` : ''),
       como_citar: `${O.nombre.charAt(0).toUpperCase()}${O.nombre.slice(1)}${donde} del ${fechaLarga(e.fecha)}. Fuente: ${F.atribucion}, ${VIA} (${enl}).`,
     };
   };
@@ -423,7 +425,7 @@ async function eleccionesOtras(ctx, args) {
         elecciones_autonomicas: F.elecciones.map(corto),
         nota: 'Las últimas elecciones de cada comunidad y ciudad autónoma: no son todas del mismo día.',
         como_seguir: 'Pasa `lugar` con el nombre de la comunidad para su resultado completo.',
-        ...fuenteDe(null), enlace,
+        ...fuenteDe(null), enlace, ...enLenguas(args.idioma, (l) => otraEleccionHref(l, tipo)),
         como_citar: `Últimas elecciones autonómicas de cada comunidad. Fuente: ${F.atribucion}, ${VIA} (${enlace}).`,
       };
     }
@@ -446,7 +448,7 @@ async function eleccionesOtras(ctx, args) {
     return {
       [`elecciones_${tipo}`]: F.elecciones.map(corto),
       como_seguir: 'Pasa `fecha` con el año para el resultado completo de una de ellas.',
-      ...fuenteDe(null), enlace,
+      ...fuenteDe(null), enlace, ...enLenguas(args.idioma, (l) => otraEleccionHref(l, tipo)),
       como_citar: `${O.nombre.charAt(0).toUpperCase()}${O.nombre.slice(1)} en España desde ${F.elecciones[F.elecciones.length - 1].fecha.slice(0, 4)}. Fuente: ${F.atribucion}, ${VIA} (${enlace}).`,
     };
   }
@@ -1223,7 +1225,7 @@ async function simularEscanos(ctx, args) {
     como_seguir: 'Con `provincia`, el reparto de una circunscripción. Con `suman`, si varias candidaturas llegan juntas a la mayoría absoluta. Los resultados reales, con `resultados_elecciones`.',
     fuente: fuente(T.fuente, T.fuente_url),
     diputados_por_circunscripcion: fuente(anexo.norma, anexo.url),
-    enlace,
+    enlace, ...enLenguas(args.idioma, simuladorHref),
     como_citar: `${simulado ? 'Simulación del reparto de escaños' : 'Reparto de escaños'} a partir de los votos de las elecciones generales del ${fechaLarga(e.fecha)} (${T.fuente}), ${VIA} (${enlace}).`,
   });
 }
@@ -1319,6 +1321,7 @@ export const POLITICA = [
       suman: z.array(texto(40)).max(10).optional().describe('Candidaturas cuya suma de escaños quieres comparar con la mayoría absoluta: ["PP", "Vox"].'),
       provincia: texto(60).optional().describe('Una circunscripción (provincia, Ceuta o Melilla; nombre o código INE de dos cifras) para ver su reparto, candidatura a candidatura.'),
       limite: limite(52, 10),
+      idioma: IDIOMA_CONVERSACION,
     }),
     hacer: simularEscanos,
   },

@@ -1187,6 +1187,8 @@ await caso('simular_escanos', { porcentajes: ['PP=36', 'PSOE: 26,5 %'], suman: [
   assert.equal(o.provincia.candidaturas.reduce((s, x) => s + x.escanos, 0), o.provincia.escanos_en_juego);
 });
 await caso('simular_escanos', { provincia: 'Melilla' }, 'ok', (o) => assert.equal(o.provincia.escanos_en_juego, 1));
+await caso('simular_escanos', { idioma: 'ca' }, 'ok', (o) => assert.ok(!o.en_ingles && o.otras_lenguas?.ca?.enlace === 'https://comovaespana.es/ca/eleccions/simulador/', `simulador en catalán: ${JSON.stringify(o.otras_lenguas)}`));
+await caso('simular_escanos', { idioma: 'es' }, 'ok', (o) => assert.ok(!o.en_ingles && !o.otras_lenguas, 'simulador en castellano: sin otras lenguas'));
 await caso('simular_escanos', { porcentajes: ['Partido Inventado=20'] }, 'aviso');
 await caso('simular_escanos', { porcentajes: ['PP=70', 'PSOE=40'] }, 'aviso');
 await caso('resultados_elecciones', { fecha: '1950' }, 'aviso');
@@ -1200,6 +1202,11 @@ for (const l of ['Andalucía', 'Cataluña', 'País Vasco', 'Castilla La Mancha',
 }
 await caso('resultados_elecciones', { convocatoria: 'autonomicas', lugar: 'Sevilla', tipo: 'provincia' }, 'ok', (o) => assert.ok(o.eleccion.comunidad === 'Andalucía' && o.aviso, 'una provincia lleva a su comunidad, con aviso'));
 await caso('resultados_elecciones', { convocatoria: 'autonomicas', lugar: 'Narnia' }, 'aviso');
+// Autonómicas, europeas y municipales en otras lenguas: solo el enlace de la lengua de la conversación, con la misma ancla.
+await caso('resultados_elecciones', { convocatoria: 'autonomicas', lugar: 'Galicia', idioma: 'gl' }, 'ok', (o) => assert.ok(!o.en_ingles && o.otras_lenguas?.gl?.enlace === 'https://comovaespana.es/gl/eleccions/autonomicas/#galicia' && Object.keys(o.otras_lenguas).join() === 'gl', `autonómicas en gallego: ${JSON.stringify(o.otras_lenguas)}`));
+await caso('resultados_elecciones', { convocatoria: 'europeas', fecha: 2019, idioma: 'en' }, 'ok', (o) => assert.ok(o.en_ingles?.enlace === 'https://comovaespana.es/en/elections/european/#e-2019' && !o.otras_lenguas, `europeas en inglés: ${JSON.stringify(o.en_ingles)}`));
+await caso('resultados_elecciones', { convocatoria: 'municipales', todas: true }, 'ok', (o) => assert.ok(o.en_ingles?.enlace.endsWith('/en/elections/local/') && o.otras_lenguas?.eu?.enlace.endsWith('/eu/hauteskundeak/udalak/'), `municipales sin idioma: las cuatro lenguas`));
+await caso('resultados_elecciones', { convocatoria: 'municipales', idioma: 'es' }, 'ok', (o) => assert.ok(!o.en_ingles && !o.otras_lenguas, 'municipales en castellano: sin enlaces a otras lenguas'));
 await caso('resultados_elecciones', { convocatoria: 'europeas' }, 'ok', (o) => assert.ok(o.eleccion.fecha === '2024-06-09' && o.escanos_en_juego === 61 && o.resultados[0].escanos === 22, `europeas: ${JSON.stringify(o).slice(0, 300)}`));
 await caso('resultados_elecciones', { convocatoria: 'europeas', fecha: '1987' }, 'ok', (o) => assert.ok(o.eleccion.fecha === '1987-06-10' && o.escanos_en_juego === 60, 'europeas de 1987'));
 await caso('resultados_elecciones', { convocatoria: 'europeas', todas: true }, 'ok', (o) => assert.ok(o.elecciones_europeas.length === 9, 'nueve europeas'));
