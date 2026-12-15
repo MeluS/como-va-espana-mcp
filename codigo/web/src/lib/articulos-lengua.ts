@@ -3,6 +3,8 @@
 // Un texto sin traducción (o que no pasó la comprobación de cifras) se queda sin entrada y la página usa el castellano.
 import { readData } from './data';
 import type { Idioma } from './idioma';
+import { ocuPublicData } from './ocu';
+import { informeOcuL } from './ocu-lengua';
 
 type Traduccion = { hash: string; generated_at: string; model: string } & Partial<Record<Idioma, Record<string, string>>>;
 const cache = new Map<string, Traduccion | null>();
@@ -19,6 +21,9 @@ export function articuloDatoL(l: Idioma, slug: string): Record<string, string> |
 
 /** Los textos de un artículo de informe en esa lengua, por su ruta («claves.0», «secciones.1.parrafos.2»…), o null. */
 export function informeL(l: Idioma, slug: string): Record<string, string> | null {
+  // Las fichas de estudio de OCU («ocu-<edición>») no las escribe la IA: salen del catálogo, traducido a mano.
+  const ocu = slug.startsWith('ocu-') ? informeOcuL(l, ocuPublicData('web').estudios, slug) : null;
+  if (ocu) return ocu;
   const t = leer(`traducciones/informes/${slug}.json`)?.[l];
   return t?.titulo ? t : null;
 }

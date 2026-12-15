@@ -160,6 +160,8 @@ await caso('fuentes_lgtbi', {}, 'ok', (o,r) => {
     if(f.decision==='enlace'){assert.equal(f.observaciones.length,0);assert.match(f.texto,/No hay cifra publicable/);}
   }
 });
+// La historia en otra lengua: solo el enlace, y con `idioma` solo el de esa lengua.
+await caso('historias',{historia:'renta-y-edad',idioma:'ca'},'ok',o=>{assert.match(o.otras_lenguas.ca.enlace,/\/ca\/histories-amb-dades\/renta-y-edad\/$/);assert.equal(o.en_ingles,undefined);});
 // La página LGTBI+ en otra lengua: solo el enlace, y con `idioma` solo el de esa lengua.
 await caso('fuentes_lgtbi',{idioma:'gl'},'ok',o=>{assert.match(o.otras_lenguas.gl.enlace,/\/gl\/lgtbi\/$/);assert.equal(o.en_ingles,undefined);assert.equal(o.otras_lenguas.ca,undefined);});
 await caso('fuentes_lgtbi',{id:'interior-hechos',idioma:'en'},'ok',o=>{assert.match(o.fuentes[0].en_ingles.enlace,/\/en\/lgbti\/interior-hechos\/$/);assert.match(o.en_ingles.enlace,/\/en\/lgbti\/$/);assert.equal(o.fuentes[0].otras_lenguas,undefined);});
@@ -1620,6 +1622,7 @@ await caso('sobre_los_datos', {}, 'ok', (o) => assert.ok(o.otras_lenguas?.ca?.en
 await caso('consultar_indicador', { indicador: 'huelgas-numero', max_puntos: 2, idioma: 'eu' }, 'ok', (o) => assert.ok(!o.en_ingles && Object.keys(o.otras_lenguas ?? {}).join() === 'eu' && o.otras_lenguas.eu.nombre === 'Grebak', `idioma eu: ${JSON.stringify([o.en_ingles, o.otras_lenguas])}`));
 await caso('consultar_indicador', { indicador: 'huelgas-numero', max_puntos: 2, idioma: 'es' }, 'ok', (o) => assert.ok(!o.en_ingles && !o.otras_lenguas, 'idioma es: sin otras lenguas'));
 await caso('sobre_los_datos', { idioma: 'gl' }, 'ok', (o) => assert.ok(!o.en_ingles?.secciones && o.otras_lenguas?.secciones?.every((x) => x.gl && !x.ca && !x.eu), 'sobre_los_datos con idioma gl'));
+await caso('sobre_los_datos', { idioma: 'eu' }, 'ok', (o) => { if (o.podcast) { assert.match(o.podcast.otras_lenguas.eu.enlace, /\/eu\/podcasta\/$/); assert.equal(o.podcast.en_ingles, undefined); } });
 await caso('consultar_territorio', { lugar: 'Getafe' }, 'ok', (o) => assert.ok(o.en_ingles?.enlace === 'https://comovaespana.es/en/municipality/getafe/' && o.otras_lenguas?.eu?.enlace === 'https://comovaespana.es/eu/udalerria/getafe/' && o.otras_lenguas.gl.enlace.endsWith('/gl/concello/getafe/'), `Getafe en otras lenguas: ${JSON.stringify([o.en_ingles, o.otras_lenguas])}`));
 await caso('consultar_territorio', { lugar: 'Andalucía' }, 'ok', (o) => assert.ok(o.en_ingles?.nombre === 'Andalusia' && o.en_ingles.enlace === 'https://comovaespana.es/en/regions/andalucia/' && o.otras_lenguas?.ca?.enlace === 'https://comovaespana.es/ca/territoris/andalucia/', `Andalucía en otras lenguas: ${JSON.stringify([o.en_ingles, o.otras_lenguas])}`));
 await caso('consultar_territorio', { lugar: 'Valencia', tipo: 'provincia', idioma: 'ca' }, 'ok', (o) => assert.ok(!o.en_ingles && Object.keys(o.otras_lenguas ?? {}).join() === 'ca' && o.otras_lenguas.ca.nombre === 'València' && o.otras_lenguas.ca.enlace.endsWith('/ca/territoris/valencia/'), `Valencia con idioma ca: ${JSON.stringify([o.en_ingles, o.otras_lenguas])}`));
@@ -1765,6 +1768,8 @@ await caso('estudios_consumo', { fuente: 'ocu' }, 'ok', (o, r) => {
 });
 for (const args of [{ fuente: 'no-existe' }, { estudio: 'no-existe' }, { edicion: 'no-existe' }, { desde: '2026', hasta: '2025' }]) await caso('estudios_consumo', args, 'aviso');
 await caso('estudios_consumo', { consulta: 'zzzqqq' }, 'ok', o => assert.deepEqual(o.estudios, []));
+await caso('estudios_consumo', { estudio: 'supermercados', idioma: 'eu' }, 'ok', (o) => { assert.match(o.estudios[0].otras_lenguas.eu.enlace, /\/eu\/iturriak\/ocu\/azterketak\/supermercados\/$/); assert.equal(o.estudios[0].en_ingles, undefined); });
+await caso('estudios_consumo', { fuente: 'ocu', idioma: 'en' }, 'ok', (o) => { assert.match(o.en_ingles.enlace, /\/en\/sources\/ocu\/$/); assert.equal(o.otras_lenguas, undefined); });
 {
   const listaOcu = (await llamar('estudios_consumo', { fuente: 'ocu' })).o?.estudios ?? [];
   for (const estudio of listaOcu.slice(0, 3)) {

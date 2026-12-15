@@ -370,7 +370,17 @@ const SUBPAGINAS = {
   'ca/darrere-la-dada': ['cruzar_datos', {}, 'otras_lenguas.ca.enlace'],
   'gl/detras-do-dato': ['cruzar_datos', {}, 'otras_lenguas.gl.enlace'],
   'eu/datuaren-atzean': ['cruzar_datos', {}, 'otras_lenguas.eu.enlace'],
+  // «Historias con datos»: el MCP da la historia una vez (en castellano) y el enlace a la página en cada lengua.
+  'en/data-stories': ['historias', {}, 'en_ingles.enlace'],
+  'ca/histories-amb-dades': ['historias', {}, 'otras_lenguas.ca.enlace'],
+  'gl/historias-con-datos': ['historias', {}, 'otras_lenguas.gl.enlace'],
+  'eu/datu-istorioak': ['historias', {}, 'otras_lenguas.eu.enlace'],
   // LGTBI+: el MCP da cada ficha una vez (en castellano) y el enlace a la página en cada lengua.
+  // El podcast (audio en castellano): sobre_los_datos da el enlace a su página en cada lengua.
+  'en/podcast': ['sobre_los_datos', {}, 'podcast.en_ingles.enlace'],
+  'ca/podcast': ['sobre_los_datos', {}, 'podcast.otras_lenguas.ca.enlace'],
+  'gl/podcast': ['sobre_los_datos', {}, 'podcast.otras_lenguas.gl.enlace'],
+  'eu/podcasta': ['sobre_los_datos', {}, 'podcast.otras_lenguas.eu.enlace'],
   'en/lgbti': ['fuentes_lgtbi', {}, 'en_ingles.enlace'],
   'ca/lgtbi': ['fuentes_lgtbi', {}, 'otras_lenguas.ca.enlace'],
   'gl/lgtbi': ['fuentes_lgtbi', {}, 'otras_lenguas.gl.enlace'],

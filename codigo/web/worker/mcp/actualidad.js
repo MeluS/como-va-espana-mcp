@@ -27,6 +27,8 @@ import { parametrosHref } from '../../src/i18n/paginas/parametros.ts';
 import { calendarioHref } from '../../src/i18n/paginas/calendario.ts';
 import { informesHref } from '../../src/i18n/paginas/articulos.ts';
 import { detrasHref } from '../../src/i18n/paginas/detras.ts';
+import { podcastHref } from '../../src/i18n/paginas/podcast.ts';
+import { historiasHref } from '../../src/i18n/paginas/historias.ts';
 import { docentesHref, actividadHref, guiaHref, iaHref } from '../../src/i18n/docentes/textos.ts';
 import { datoCorto, buscar, ultimoDato, IDIOMA_CONVERSACION } from './herramientas.js';
 import { SALIDA_RESUMEN } from './contratos.js';
@@ -1240,6 +1242,8 @@ async function historiasDatos(ctx, args) {
     ciudad,
     ciudades: { cuantas: h.puntos.length, orden: `de más a menos ${(orden === 3 ? h.x : h.y).nombre.toLowerCase()}`, primeras: ordenadas.slice(0, tope).map(fila), ultimas: ordenadas.slice(-Math.min(tope, 5)).map(fila) },
     ...(h.sin_dato.length ? { sin_alguno_de_los_dos_datos: h.sin_dato } : {}),
+    // La misma historia en inglés, catalán, gallego y euskera: solo el enlace (con `idioma`, solo esa lengua).
+    ...enLenguasWeb(args.idioma, (l) => historiasHref(l, h.id)),
     otras_historias: lista.filter((x) => x.historia !== h.id),
     como_seguir: 'Con `ciudad`, los dos datos de una ciudad y su puesto. Con `orden: "x"`, ordenadas por el dato horizontal. El resto de datos de cada municipio, con `consultar_territorio`.',
     enlace,
@@ -1709,7 +1713,7 @@ async function sobre(ctx, args) {
       enlace: `${SITE}/docentes/`,
     },
     // Podcast semanal (11-12-2026): el boletín de los lunes leído con voz sintética; las cifras son las del boletín.
-    podcast: await podcastResumen(ctx),
+    podcast: await podcastResumen(ctx, args.idioma),
     en_ingles: { que_es: 'How is Spain doing?: portada con 50 cifras destacadas, la página de cada sección (titular, todos sus indicadores, listas, gráficas, comparación con la UE y comunidades, en `secciones`), la metodología, los datos abiertos, el contacto, la accesibilidad, el glosario, las condiciones, la privacidad, la fe de erratas y las guías para profesionales (en `paginas`), España en el mundo (`datos_a_fondo`) y España en la UE (`comparar_territorios` con `paises_ue`), la ficha en inglés de cada indicador y la explicación del servidor MCP en inglés. El nombre en inglés y la página de cada indicador van en `en_ingles` de `consultar_indicador`.', enlace: `${SITE}/en/`, servidor_mcp: `${SITE}/en/mcp/`, paginas: paginasEnLengua('en', args.idioma), secciones: (args.idioma && args.idioma !== 'en') ? undefined : Object.keys(RUTAS_SECCION).map((k) => ({ seccion: k, nombre: seccionEn('en', k), enlace: `${SITE}${seccionHref('en', k)}` })) },
     // Catalán, gallego y euskera (idea A4, 11-12-2026): portada y, desde el 15-12-2026, la ficha de cada indicador y la página de cada sección.
     otras_lenguas: { que_es: 'Com va Espanya? (catalán), Como vai España? (gallego) y Nola dabil Espainia? (euskera): portada con 50 cifras destacadas, la página de cada sección (en `secciones`, con su dirección en cada lengua), la metodología, los datos abiertos, el contacto, la accesibilidad, el glosario, las condiciones, la privacidad, la fe de erratas y las guías para profesionales (en `paginas`), España en el mundo (`datos_a_fondo`) y España en la UE (`comparar_territorios` con `paises_ue`) y la ficha de cada indicador, con la cifra, el periodo, la UE, las comunidades y la fuente. El nombre y la página de cada indicador en cada lengua van en `otras_lenguas` de `consultar_indicador`.', ca: `${SITE}/ca/`, gl: `${SITE}/gl/`, eu: `${SITE}/eu/`, paginas: (args.idioma && !['ca', 'gl', 'eu'].includes(args.idioma)) ? undefined : Object.fromEntries(['ca', 'gl', 'eu'].filter((l) => !args.idioma || args.idioma === l).map((l) => [l, paginasEnLengua(l)])), secciones: (args.idioma && !['ca', 'gl', 'eu'].includes(args.idioma)) ? undefined : Object.keys(RUTAS_SECCION).map((k) => ({ seccion: k, ...Object.fromEntries(['ca', 'gl', 'eu'].filter((l) => !args.idioma || args.idioma === l).map((l) => [l, { nombre: seccionEn(l, k), enlace: `${SITE}${seccionHref(l, k)}` }])) })) },
@@ -1721,11 +1725,11 @@ async function sobre(ctx, args) {
   };
 }
 
-async function podcastResumen(ctx) {
+async function podcastResumen(ctx, idioma) {
   const P = await cargar(ctx, '/mcp-datos/podcast.json').catch(() => null);
   if (!P) return null;
   return sinVacios({
-    que_es: P.que_es, feed: P.feed, enlace: `${SITE}/podcast/`, plataformas: P.plataformas?.length ? P.plataformas : null,
+    que_es: P.que_es, feed: P.feed, enlace: `${SITE}/podcast/`, ...enLenguasWeb(idioma, (l) => podcastHref(l)), plataformas: P.plataformas?.length ? P.plataformas : null,
     ultimo_episodio: P.episodios?.[0] ?? 'El primer episodio sale el lunes 14 de diciembre de 2026, con el boletín.',
     anteriores: P.episodios?.length > 1 ? P.episodios.slice(1).map((e) => ({ numero: e.numero, fecha: e.fecha, datos_de: e.datos_de, titulo: e.titulo, transcripcion: e.transcripcion })) : null,
   });
@@ -2015,12 +2019,13 @@ export const ACTUALIDAD = [
   {
     nombre: 'historias',
     titulo: 'Historias con datos cruzados',
-    descripcion: 'Las historias con datos cruzados de la web: dos datos, uno frente al otro, en las ciudades de más de 50.000 habitantes, con lo que se ve y sin decir por qué pasa. Sale una nueva cada lunes: sin `historia` da la más reciente y la lista de las demás en `otras_historias` (renta y edad, paro y renta, vivienda y renta, criminalidad y renta…), cada una con su fecha en `publicada`. Da el titular, la correlación, las ciudades de los extremos, la fuente y el periodo de cada dato y, con `ciudad`, dónde cae una ciudad. No atribuyas causas. Úsalo para «¿las ciudades más envejecidas son más pobres?», «¿hay menos paro en las ciudades ricas?», «¿se vive más años donde hay más renta?», «¿hay más delitos en las ciudades pobres?» o «¿dónde está Getafe en renta y edad?».',
+    descripcion: 'Las historias con datos cruzados de la web: dos datos, uno frente al otro, en las ciudades de más de 50.000 habitantes, con lo que se ve y sin decir por qué pasa. Sale una nueva cada lunes: sin `historia` da la más reciente y la lista de las demás en `otras_historias` (renta y edad, paro y renta, vivienda y renta, criminalidad y renta…), cada una con su fecha en `publicada`. Da el titular, la correlación, las ciudades de los extremos, la fuente y el periodo de cada dato y, con `ciudad`, dónde cae una ciudad. `en_ingles` y `otras_lenguas` enlazan la misma historia en inglés, catalán, gallego y euskera. No atribuyas causas. Úsalo para «¿las ciudades más envejecidas son más pobres?», «¿hay menos paro en las ciudades ricas?», «¿se vive más años donde hay más renta?», «¿hay más delitos en las ciudades pobres?» o «¿dónde está Getafe en renta y edad?».',
     entrada: z.object({
       historia: texto(60).optional().describe('Qué historia, por su identificador o su tema, por ejemplo «renta-y-edad», «paro-y-renta» o «criminalidad-y-renta». Sin ella, la más reciente (la de esta semana).'),
       ciudad: texto(80).optional().describe('Una ciudad de más de 50.000 habitantes (nombre o código INE) para ver sus dos datos y su puesto.'),
       orden: z.enum(['y', 'x']).optional().describe('Por qué dato se ordena la lista de ciudades: `y`, el vertical (el primero del nombre de la historia; por defecto) o `x`, el horizontal.'),
       limite: limite(160, 10),
+      idioma: IDIOMA_CONVERSACION,
     }),
     hacer: historiasDatos,
   },

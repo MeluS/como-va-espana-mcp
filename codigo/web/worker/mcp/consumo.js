@@ -5,7 +5,9 @@ import { SITE } from '../../src/lib/reuse.ts';
 import { norm } from '../../src/lib/preguntas.ts';
 import { datoAntiguo } from '../../src/lib/format.ts';
 import { cargar } from './datos.js';
-import { Aviso, texto, limite, terminos } from './comun.js';
+import { Aviso, texto, limite, terminos, enLenguas } from './comun.js';
+import { IDIOMA_CONVERSACION } from './herramientas.js';
+import { ocuHref } from '../../src/i18n/paginas/ocu.ts';
 import { SALIDA_ESTUDIOS_CONSUMO } from './contratos.js';
 
 const NATURALEZA = 'Estudios y encuestas de consumo de OCU; no son estadísticas oficiales. Su alcance es el de la muestra y el método de cada edición.';
@@ -70,7 +72,7 @@ export function consultarEstudiosConsumo(D, args = {}, canal = 'mcp') {
     return {
       id: s.id, titulo: s.titulo, tema: s.tema, resumen: s.resumen, frecuencia: s.frecuencia,
       ultima_edicion: s.ultima_edicion, acceso: s.acceso, relacionados: s.relacionados,
-      fuente_url: s.url, enlace: rutaEstudio(s.id), ediciones: completas,
+      fuente_url: s.url, enlace: rutaEstudio(s.id), ...enLenguas(args.idioma, (l) => ocuHref(l, s.id)), ediciones: completas,
       datos_disponibles: completas.some((e) => e.datos_disponibles),
     };
   });
@@ -81,6 +83,7 @@ export function consultarEstudiosConsumo(D, args = {}, canal = 'mcp') {
     ...(!salida.length ? { nota: 'No hay estudios que coincidan con esa búsqueda.' } : {}),
     aviso: 'Conserva el periodo, la muestra, la cesta, la unidad y el método de cada edición. No unas ediciones con distinto grupo_comparable ni deduzcas representatividad o causas. Una ficha sin cifras no significa que el valor sea cero.',
     licencia: LICENCIA_CONSUMO, enlace: salida.length === 1 && args.estudio ? salida[0].enlace : `${SITE}/fuentes/ocu/`,
+    ...(salida.length === 1 && args.estudio ? {} : enLenguas(args.idioma, (l) => ocuHref(l))),
     como_citar: 'Estudios de consumo según OCU, con el periodo y la metodología de cada edición. Fuente no oficial; las condiciones de reutilización se indican por edición y canal.',
     como_seguir: 'Con estudio o edicion se consultan los resultados permitidos. territorio y entidad solo devuelven observaciones explícitas; desde y hasta filtran el periodo observado, no la fecha de publicación.',
   };
@@ -101,7 +104,7 @@ export async function buscarEstudiosConsumo(ctx, consulta) {
 const periodo = () => z.string().trim().regex(/^\d{4}(?:-(?:0[1-9]|1[0-2])(?:-(?:0[1-9]|[12]\d|3[01]))?)?$/).optional();
 export const CONSUMO = [{
   nombre: 'estudios_consumo', titulo: 'Estudios de consumo de OCU',
-  descripcion: 'Catálogo y resultados publicados de los estudios de consumo de OCU: supermercados, cesta de la compra, solvencia familiar, alimentos navideños y satisfacción. Son estudios y encuestas de una organización de consumidores, no estadísticas oficiales. Sin estudio devuelve las fichas; con estudio o edicion, observaciones con periodo, unidad, muestra, método y fuente. Las ediciones sin autorización y validación para este canal conservan la ficha y el enlace, sin cifras. No supone representatividad nacional, no completa territorios sin muestra ni une cestas o métodos diferentes. Úsalo para «datos de OCU», «supermercados baratos» o «solvencia familiar».',
+  descripcion: 'Catálogo y resultados publicados de los estudios de consumo de OCU: supermercados, cesta de la compra, solvencia familiar, alimentos navideños y satisfacción. Son estudios y encuestas de una organización de consumidores, no estadísticas oficiales. Sin estudio devuelve las fichas; con estudio o edicion, observaciones con periodo, unidad, muestra, método y fuente. Las ediciones sin autorización y validación para este canal conservan la ficha y el enlace, sin cifras. No supone representatividad nacional, no completa territorios sin muestra ni une cestas o métodos diferentes. Úsalo para «datos de OCU», «supermercados baratos» o «solvencia familiar». `en_ingles` y `otras_lenguas` enlazan la ficha de cada estudio en inglés, catalán, gallego y euskera (las tablas de OCU, en castellano).',
   entrada: z.object({
     fuente: texto(100).optional().describe('La fuente: OCU. Sin ella, todas las fuentes incorporadas.'),
     estudio: texto(150).optional().describe('Identificador o título de un estudio del catálogo.'),
@@ -112,6 +115,7 @@ export const CONSUMO = [{
     desde: periodo().describe('Inicio del periodo observado: AAAA, AAAA-MM o AAAA-MM-DD.'),
     hasta: periodo().describe('Final inclusivo del periodo observado, con el mismo formato.'),
     limite: limite(100, 24),
+    idioma: IDIOMA_CONVERSACION,
   }),
   salida: SALIDA_ESTUDIOS_CONSUMO,
   hacer: estudiosConsumo,
