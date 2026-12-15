@@ -533,7 +533,7 @@ Apartados que no son una serie simple y que la web trata a fondo; se elige con `
 
 **Calculadoras: sueldo neto, recibo de impuestos, subida de precios, hipoteca y piso**
 
-Las cinco cuentas de la página de calculadoras de la web, con los datos oficiales de hoy: el sueldo neto de un bruto anual (cotización a la Seguridad Social y retención del IRPF con el algoritmo de la Agencia Tributaria del año, según hijos y situación familiar) y por encima de qué parte de los asalariados queda (deciles de salarios del INE), el recibo de impuestos de un sueldo (IRPF y cotización del trabajador y de la empresa, y a qué se dedica cada euro según el gasto por funciones de las administraciones de la IGAE), cuánto ha subido la vida desde un año (IPC), si un sueldo ha subido más o menos que los precios, la cuota de una hipoteca con el euríbor actual (o a tipo fijo) y cuántos años de sueldo cuesta un piso. Úsalo para «¿cuánto me queda limpio de 30.000 € brutos?», «¿gano más que la media?», «¿a dónde van mis impuestos si gano 30.000 €?», «¿cuánto valen hoy 1.000 € de 2010?», «¿he perdido poder de compra?» o «¿cuánto pagaría de hipoteca por 200.000 € a 30 años?».
+Las cinco cuentas de la página de calculadoras de la web, con los datos oficiales de hoy: el sueldo neto de un bruto anual (cotización a la Seguridad Social y retención del IRPF con el algoritmo de la Agencia Tributaria del año, según hijos y situación familiar) y por encima de qué parte de los asalariados queda (deciles de salarios del INE), el recibo de impuestos de un sueldo (IRPF y cotización del trabajador y de la empresa, y a qué se dedica cada euro según el gasto por funciones de las administraciones de la IGAE), cuánto ha subido la vida desde un año (IPC), si un sueldo ha subido más o menos que los precios, la cuota de una hipoteca con el euríbor actual, a tipo fijo o comparando dos meses del euríbor (mes_a y mes_b) y cuántos años de sueldo cuesta un piso. Úsalo para «¿cuánto me queda limpio de 30.000 € brutos?», «¿gano más que la media?», «¿a dónde van mis impuestos si gano 30.000 €?», «¿cuánto valen hoy 1.000 € de 2010?», «¿he perdido poder de compra?» o «¿cuánto pagaría de hipoteca por 200.000 € a 30 años?».
 
 | Parámetro | Tipo | Obligatorio | Qué es |
 |---|---|---|---|
@@ -544,6 +544,8 @@ Las cinco cuentas de la página de calculadoras de la web, con los datos oficial
 | `sueldo_ahora` | número, desde 0 | no | Sueldo de hoy, en euros (en la misma unidad que el de entonces). |
 | `anos` | número entero, de 1 a 40 | no | Hipoteca: plazo en años (25 por defecto). |
 | `diferencial` | número, de 0 a 10 | no | Hipoteca variable: puntos que se suman al euríbor (1 por defecto). |
+| `mes_a` | texto | no | Hipoteca variable. Primer mes del euríbor para comparar, AAAA-MM. Requiere mes_b. |
+| `mes_b` | texto | no | Hipoteca variable. Segundo mes del euríbor para comparar, AAAA-MM. Requiere mes_a. |
 | `tipo_fijo` | número, de 0 a 20 | no | Hipoteca fija: el interés anual en %. Sin él, variable con el euríbor. |
 | `metros` | número, de 10 a 1000 | no | Piso: superficie en m² (90 por defecto). |
 | `precio_m2` | número, desde 0 | no | Piso: precio del metro cuadrado (por defecto, la media de España). |
@@ -679,18 +681,18 @@ El juego diario de la web: cinco preguntas al día, las mismas para todos, con e
 
 | Parámetro | Tipo | Obligatorio | Qué es |
 |---|---|---|---|
-| `fecha` | texto | no | El día del juego, AAAA-MM-DD (por defecto, hoy en España). No vale un día futuro. |
+| `fecha` | texto | no | Día del juego, AAAA-MM-DD. Por defecto, hoy en España. Elige un día anterior para practicar. No vale un día futuro. |
 
 ### `juegos_del_dia`
 
 **Juegos de hoy: Ordena, La provincia misteriosa, La gráfica sin título, Afina y ¿En qué año?**
 
-Los juegos diarios de la web (/juegos/), los mismos para todos y con el último dato publicado: «Ordena» (cinco provincias de más a menos en un dato), «La provincia misteriosa» (adivinarla con pistas de datos, con la distancia y el rumbo de cada intento), «La gráfica sin título» (qué dato de España dibuja una serie de unos treinta años, entre cuatro), «Afina» (acertar una cifra) y «¿En qué año?» (tres datos de un mismo año). Trae cada juego con su solución, periodo y fuente. Úsalo cuando la persona quiera jugar: juega por turnos y no enseñes la solución antes de que conteste. Para las preguntas de «¿Más o menos?», `juego_mas_o_menos`.
+Los juegos diarios de la web (/juegos/), los mismos para todos y con el último dato publicado: «Ordena» (cinco provincias o comunidades de más a menos en un dato), «La provincia misteriosa» (adivinarla con pistas de datos, con la distancia y el rumbo de cada intento), «La gráfica sin título» (qué dato de España dibuja una serie de al menos quince años, entre cuatro), «Afina» (acertar una cifra) y «¿En qué año?» (tres datos de un mismo año). Trae cada juego con su solución, periodo y fuente. Úsalo cuando la persona quiera jugar: juega por turnos y no enseñes la solución antes de que conteste. Para las preguntas de «¿Más o menos?», `juego_mas_o_menos`.
 
 | Parámetro | Tipo | Obligatorio | Qué es |
 |---|---|---|---|
 | `juego` | uno de: `todos`, `ordena`, `provincia`, `grafica`, `afina`, `ano` | no | Un juego («ordena», «provincia», «grafica», «afina», «ano») o «todos» (por defecto). |
-| `fecha` | texto | no | El día del juego, AAAA-MM-DD (por defecto, hoy en España). No vale un día futuro. |
+| `fecha` | texto | no | Día del juego, AAAA-MM-DD. Por defecto, hoy en España. Elige un día anterior para practicar. No vale un día futuro. |
 
 ### `actividades_de_clase`
 
