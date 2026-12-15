@@ -67,7 +67,9 @@ export type Dato = {
   cambio: { v: number; texto: string } | null;
   fotocasa?: boolean;
 };
-export type Entrada = { fecha: string; tipo: 'Elecciones' | 'Gobierno' | 'Ley' | 'Dato' | 'Congreso'; titulo: string; texto?: string; fuente: string; url?: string };
+/** `ref` dice de dónde sale cada entrada, para rehacerla en otra lengua (las páginas en inglés, catalán, gallego y euskera); el MCP no la da. */
+export type RefEntrada = { paso?: string; elecciones?: true; boe?: string; norma?: string; dato?: string; t?: string; v?: number };
+export type Entrada = { fecha: string; tipo: 'Elecciones' | 'Gobierno' | 'Ley' | 'Dato' | 'Congreso'; titulo: string; texto?: string; fuente: string; url?: string; ref?: RefEntrada };
 
 /** Qué es cada paso, en una frase (la página y el MCP). */
 export const EXPLICA: Record<string, string> = {
@@ -145,12 +147,13 @@ export function ministerios(inicio: string | null) {
   const g = loadGobierno();
   if (!g) return [];
   const pres = g.president;
-  const filas: { orden: number; ministerio: string; slug: string | null; quien: string | null; partido: string | null; cargo: string | null; nota?: string }[] = [
-    { orden: -1, ministerio: 'Presidencia del Gobierno', slug: null, quien: pres?.name ?? null, partido: pres?.party_short ?? null, cargo: pres?.role ?? null },
-    ...(g.members ?? []).filter((m: any) => m.ministry).map((m: any) => ({ orden: m.order, ministerio: m.ministry.replace(/^Ministerio (de la |del |de |para la |para el )/, ''), slug: m.ministry_slug, quien: m.name, partido: m.party_short, cargo: m.role })),
+  // `oficial` (el nombre entero) y `vacante` sirven para las páginas en otras lenguas.
+  const filas: { orden: number; ministerio: string; oficial: string | null; slug: string | null; quien: string | null; partido: string | null; cargo: string | null; nota?: string; vacante?: { desde: string; despacha: string | null } }[] = [
+    { orden: -1, ministerio: 'Presidencia del Gobierno', oficial: null, slug: null, quien: pres?.name ?? null, partido: pres?.party_short ?? null, cargo: pres?.role ?? null },
+    ...(g.members ?? []).filter((m: any) => m.ministry).map((m: any) => ({ orden: m.order, ministerio: m.ministry.replace(/^Ministerio (de la |del |de |para la |para el )/, ''), oficial: m.ministry, slug: m.ministry_slug, quien: m.name, partido: m.party_short, cargo: m.role })),
     ...(g.vacancies ?? []).map((v: any, k: number) => {
       const quien = (g.members ?? []).find((m: any) => m.slug === v.covered_by);
-      return { orden: 900 + k, ministerio: v.ministry.replace(/^Ministerio (de la |del |de |para la |para el )/, ''), slug: v.ministry_slug, quien: null, partido: null, cargo: null, nota: `Sin titular desde el ${fechaLarga(v.since)}. ${quien ? `Lo despacha ${quien.name}.` : ''}`.trim() };
+      return { orden: 900 + k, ministerio: v.ministry.replace(/^Ministerio (de la |del |de |para la |para el )/, ''), oficial: v.ministry, slug: v.ministry_slug, quien: null, partido: null, cargo: null, nota: `Sin titular desde el ${fechaLarga(v.since)}. ${quien ? `Lo despacha ${quien.name}.` : ''}`.trim(), vacante: { desde: v.since, despacha: quien?.name ?? null } };
     }),
   ];
   return filas.sort((a, b) => a.orden - b.orden).map((f) => {
@@ -193,19 +196,19 @@ export function seguimiento(hoy = hoyIso()) {
     if (p.estado !== 'hecho' || !p.fecha) continue;
     if (p.id === 'elecciones' && c?.election_date === L.elecciones) {
       const top = (c.seats ?? []).slice(0, 3).map((s: any) => `${s.party} ${s.seats}`).join(', ');
-      diario.push({ fecha: p.fecha, tipo: 'Elecciones', titulo: `Elecciones generales: ${top}`, texto: `Participación del ${fmtNumber(c.turnout_pct, 2)} %. Mayoría absoluta: ${c.majority} escaños. Resultado ${c.status === 'provisional' ? 'provisional' : 'definitivo'}.`, fuente: c.source, url: c.source_url });
+      diario.push({ fecha: p.fecha, tipo: 'Elecciones', titulo: `Elecciones generales: ${top}`, texto: `Participación del ${fmtNumber(c.turnout_pct, 2)} %. Mayoría absoluta: ${c.majority} escaños. Resultado ${c.status === 'provisional' ? 'provisional' : 'definitivo'}.`, fuente: c.source, url: c.source_url, ref: { elecciones: true } });
     } else if (p.id === 'en-funciones') {
-      diario.push({ fecha: p.fecha, tipo: 'Gobierno', titulo: 'El Gobierno pasa a estar en funciones', texto: 'Tras las elecciones, el Gobierno cesa y sigue en funciones hasta que tome posesión el nuevo. Solo despacha asuntos ordinarios y no puede presentar proyectos de ley ni Presupuestos (Ley 50/1997, del Gobierno, artículo 21).', fuente: p.fuente, url: p.url });
+      diario.push({ fecha: p.fecha, tipo: 'Gobierno', titulo: 'El Gobierno pasa a estar en funciones', texto: 'Tras las elecciones, el Gobierno cesa y sigue en funciones hasta que tome posesión el nuevo. Solo despacha asuntos ordinarios y no puede presentar proyectos de ley ni Presupuestos (Ley 50/1997, del Gobierno, artículo 21).', fuente: p.fuente, url: p.url, ref: { paso: p.id } });
     } else if (p.id !== 'elecciones') {
-      diario.push({ fecha: p.fecha, tipo: p.id === 'constitucion' || p.id === 'investidura' ? 'Congreso' : 'Gobierno', titulo: p.nombre, texto: [p.candidato, p.resultado].filter(Boolean).join('. ') || undefined, fuente: p.fuente, url: p.url });
+      diario.push({ fecha: p.fecha, tipo: p.id === 'constitucion' || p.id === 'investidura' ? 'Congreso' : 'Gobierno', titulo: p.nombre, texto: [p.candidato, p.resultado].filter(Boolean).join('. ') || undefined, fuente: p.fuente, url: p.url, ref: { paso: p.id } });
     }
   }
   for (const b of L.boe) {
     if (b.fecha < L.elecciones || b.tipo === 'resultados' || b.tipo === 'presidente') continue;
-    diario.push({ fecha: b.fecha, tipo: 'Gobierno', titulo: b.titulo.replace(/^Real Decreto [\d/]+, de [^,]+, por el que se /, '').replace(/^\w/, (x) => x.toUpperCase()).replace(/\.$/, ''), fuente: `BOE, ${b.titulo.split(',')[0]}`, url: b.url });
+    diario.push({ fecha: b.fecha, tipo: 'Gobierno', titulo: b.titulo.replace(/^Real Decreto [\d/]+, de [^,]+, por el que se /, '').replace(/^\w/, (x) => x.toUpperCase()).replace(/\.$/, ''), fuente: `BOE, ${b.titulo.split(',')[0]}`, url: b.url, ref: { boe: b.tipo } });
   }
   for (const n of normasDesde(L.elecciones)) {
-    diario.push({ fecha: n.published ?? n.date, tipo: 'Ley', titulo: n.title, texto: `${TIPO_NORMA[n.kind] ?? 'Norma'} publicada en el BOE.`, fuente: 'BOE', url: n.url });
+    diario.push({ fecha: n.published ?? n.date, tipo: 'Ley', titulo: n.title, texto: `${TIPO_NORMA[n.kind] ?? 'Norma'} publicada en el BOE.`, fuente: 'BOE', url: n.url, ref: { norma: n.kind } });
   }
   const ids = new Set([...MARCADOR, ...AREAS.flatMap((a) => a.datos)]);
   for (const id of ids) {
@@ -215,7 +218,7 @@ export function seguimiento(hoy = hoyIso()) {
     for (const e of h?.eventos ?? []) {
       if (e.fecha.slice(0, 10) < L.elecciones || e.origen === 'web' || !e.nuevos?.length) continue;
       const [t, v] = ([...e.nuevos] as [string, number][]).sort((x, y) => x[0].localeCompare(y[0])).pop()!;
-      diario.push({ fecha: e.fecha.slice(0, 10), tipo: 'Dato', titulo: `${i!.name}: ${shortValue(v, i!.unit, i!.decimals ?? 1)} (${periodLabel(t)})`, fuente: i!.source, url: `/indicador/${id}/` });
+      diario.push({ fecha: e.fecha.slice(0, 10), tipo: 'Dato', titulo: `${i!.name}: ${shortValue(v, i!.unit, i!.decimals ?? 1)} (${periodLabel(t)})`, fuente: i!.source, url: `/indicador/${id}/`, ref: { dato: id, t, v } });
     }
   }
   diario.sort((a, b) => b.fecha.localeCompare(a.fecha) || a.tipo.localeCompare(b.tipo));
@@ -226,4 +229,37 @@ export function seguimiento(hoy = hoyIso()) {
     proximo: L.pasos.find((p) => p.estado === 'ahora') ?? null,
     siguiente: L.pasos.find((p) => p.estado === 'pendiente' && p.fecha) ?? null,
   };
+}
+
+/**
+ * Línea de tiempo de los pasos (variante A del lienzo, elegida el 3-12-2026): lo que tiene fecha, a su
+ * distancia en días desde las elecciones; lo que no, al final en discontinuo. Posiciones en % del ancho. `corto` da el
+ * rótulo de cada paso (en la lengua de la página).
+ */
+export function lineaTiempo(S: NonNullable<ReturnType<typeof seguimiento>>, corto: (p: Paso) => string) {
+  const L = S.L;
+  const DIA = 86400000;
+  const diaDe = (iso: string) => Math.round((Date.parse(iso) - Date.parse(L.elecciones)) / DIA);
+  const hoyD = diaDe(hoyIso());
+  const sinFecha = L.pasos.filter((p) => p.estado === 'pendiente' && !p.fecha);
+  const finFechas = sinFecha.length ? 60 : 96;
+  const ultimo = Math.max(hoyD, ...L.pasos.filter((p) => p.fecha).map((p) => diaDe(p.fecha!)));
+  const escala = Math.max(ultimo + 2, 10);
+  const xDia = (d: number) => 1 + (Math.min(d, escala) / escala) * (finFechas - 1);
+  let k = 0;
+  const nodos = L.pasos.map((p) => {
+    const x = p.estado === 'ahora' ? xDia(hoyD) : p.fecha ? xDia(diaDe(p.fecha)) : (sinFecha.length === 1 ? 82 : 68 + (k++ * 30) / Math.max(sinFecha.length - 1, 1));
+    return { ...p, corto: corto(p), x };
+  });
+  // Separación mínima entre los pasos con rótulo (los que faltan), para que no se monten.
+  const rot = nodos.filter((n) => n.estado !== 'hecho');
+  for (let i = 1; i < rot.length; i++) rot[i].x = Math.max(rot[i].x, rot[i - 1].x + 11);
+  if (rot.length && rot[rot.length - 1].x > 90) { rot[rot.length - 1].x = 90; for (let i = rot.length - 2; i >= 0; i--) rot[i].x = Math.min(rot[i].x, rot[i + 1].x - 11); }
+  const xHoy = S.inicio ? 100 : (nodos.find((n) => n.estado === 'ahora')?.x ?? xDia(hoyD));
+  const conFecha = nodos.filter((n) => n.fecha || n.estado === 'ahora');
+  const xFinFechas = Math.max(...conFecha.map((n) => n.x));
+  const siguiente = nodos.find((n) => n.estado === 'pendiente' && n.fecha) ?? null;
+  const ahora = nodos.find((n) => n.estado === 'ahora') ?? nodos.find((n) => n.estado === 'pendiente') ?? null;
+  const fuentes = [...new Map(L.pasos.filter((p) => p.url).map((p) => [p.url, p])).values()].map((p) => ({ nombre: p.fuente.split(',').slice(0, 2).join(','), url: p.url! }));
+  return { nodos, xHoy, xFinFechas, hayPorFijar: sinFecha.length > 0, siguiente, ahora, fuentes, hechos: nodos.filter((n) => n.estado === 'hecho') };
 }

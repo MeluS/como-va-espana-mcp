@@ -1468,6 +1468,23 @@ await caso('sobre_los_datos', { ver:'profesionales' }, 'ok', o => {
   assert.ok(o.guias.some(g=>g.enlace.endsWith('/profesionales/chat/') && g.ejemplo.includes('Getafe')));
   assert.ok(o.guias.every(g=>g.plantilla.endsWith('.xlsx') && g.enlace && g.ejemplo));
 });
+await caso('seguimiento_del_gobierno', { ver: 'diario', idioma: 'gl' }, 'ok', (o) => assert.ok(!o.en_ingles && Object.keys(o.otras_lenguas ?? {}).join() === 'gl' && o.otras_lenguas.gl.enlace === 'https://comovaespana.es/gl/lexislatura/#diario' && !o.diario.some((e) => 'ref' in e), `legislatura con idioma gl: ${JSON.stringify(o.otras_lenguas)}`));
+await caso('buscar_votaciones', { consulta:'vivienda', idioma:'ca' }, 'ok', o => {
+  assert.match(o.otras_lenguas?.ca?.enlace ?? '', /\/ca\/govern\/votacions\/$/, 'las votaciones en catalán');
+  assert.equal(o.en_ingles, undefined);
+});
+await caso('gobierno', { ver:'comunidades', idioma:'en' }, 'ok', o => {
+  assert.match(o.en_ingles?.enlace ?? '', /\/en\/government\/regions\/$/, 'los gobiernos autonómicos en inglés');
+  assert.equal(o.otras_lenguas, undefined);
+});
+await caso('gobierno', { ver:'sueldos', idioma:'eu' }, 'ok', o => {
+  assert.match(o.otras_lenguas?.eu?.enlace ?? '', /\/eu\/gobernua\/soldatak\/$/, 'los sueldos en euskera');
+  assert.equal(o.en_ingles, undefined);
+});
+await caso('sobre_los_datos', { ver:'profesionales', idioma:'gl' }, 'ok', o => {
+  assert.match(o.otras_lenguas?.gl?.enlace ?? '', /\/gl\/profesionais\/$/, 'la página de las guías en gallego');
+  assert.equal(o.en_ingles, undefined, 'con idioma gl no van las demás lenguas');
+});
 await caso('cruzar_datos', {}, 'ok', o => {
   assert.equal(o.total + o.sin_datos.length, 50);
   assert.equal(o.fuente, 'Eurostat');

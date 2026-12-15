@@ -14,6 +14,7 @@ export const RUTAS_PAGINA: Record<string, Cuatro> = {
   'condiciones': ['terms', 'condicions', 'condicions', 'baldintzak'],
   'privacidad': ['privacy', 'privadesa', 'privacidade', 'pribatutasuna'],
   'erratas': ['corrections', 'fe-derrades', 'fe-de-erratas', 'zuzenketak'],
+  'profesionales': ['professionals', 'professionals', 'profesionais', 'profesionalak'],
 };
 export const paginaHref = (l: Idioma, slug: string) => (RUTAS_PAGINA[slug] ? `/${l}/${RUTAS_PAGINA[slug][K[l]]}/` : null);
 export const hrefsPagina = (slug: string) => ({ ca: paginaHref('ca', slug)!, gl: paginaHref('gl', slug)!, eu: paginaHref('eu', slug)! });
@@ -28,5 +29,6 @@ export const PIE_PAGINAS: Record<string, Cuatro> = {
   'condiciones': ['Terms of use', 'Condicions d\'ús', 'Condicións de uso', 'Erabilera-baldintzak'],
   'privacidad': ['Privacy', 'Privadesa', 'Privacidade', 'Pribatutasuna'],
   'erratas': ['Corrections', 'Fe d\'errades', 'Fe de erratas', 'Akatsen zuzenketak'],
+  'profesionales': ['For professionals', 'Per a professionals', 'Para profesionais', 'Profesionalentzat'],
 };
 export const piePaginas = (l: Idioma) => Object.keys(RUTAS_PAGINA).map((slug) => ({ href: paginaHref(l, slug)!, name: PIE_PAGINAS[slug][K[l]] }));

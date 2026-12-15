@@ -638,7 +638,7 @@ function legislatura() {
     marcador: S.marcador.map(d), contadores: S.contadores,
     normas: S.normas.slice(0, 40).map((n: any) => ({ titulo: n.title, tipo: n.kind, publicada: n.published ?? n.date, boe: n.url })),
     ministerios: S.ministerios.map((m) => ({ ministerio: m.ministerio, titular: m.quien, partido: m.partido, cargo: m.cargo, en_funciones: m.en_funciones, nota: m.nota ?? null, sin_datos: m.sin_datos, datos: m.datos.map(d) })),
-    diario: S.diario.slice(0, 60),
+    diario: S.diario.slice(0, 60).map(({ ref, ...e }) => e),
   };
 }
 

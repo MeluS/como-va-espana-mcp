@@ -9,10 +9,14 @@ import { cargar, cargarLineas } from './datos.js';
 import { Aviso, abs, VIA, n, pct, eur, fechaLarga, slug, sinVacios, terminos, metaDe, registroDe, buscarLineas, fechas, texto, fecha, limite, enLenguas } from './comun.js';
 import { lugaresDe, tipoDe, cabeceraLugar, otrosLugares, IDIOMA_CONVERSACION } from './herramientas.js';
 import { gobiernoHref } from '../../src/i18n/paginas/gobierno.ts';
+import { sueldosHref } from '../../src/i18n/paginas/sueldos.ts';
+import { comunidadesHref } from '../../src/i18n/paginas/comunidades.ts';
+import { votacionesHref } from '../../src/i18n/paginas/votaciones.ts';
 import { eleccionesHref } from '../../src/i18n/paginas/elecciones.ts';
 import { encuestasHref, cisHref } from '../../src/i18n/paginas/encuestas.ts';
 import { presupuestosHref } from '../../src/i18n/paginas/presupuestos.ts';
 import { leyesHref } from '../../src/i18n/paginas/leyes.ts';
+import { legislaturaHref } from '../../src/i18n/paginas/legislatura.ts';
 
 const leer = async (ctx, ruta, que) => {
   const v = await cargar(ctx, ruta);
@@ -59,11 +63,11 @@ async function gobierno(ctx, args) {
         ultimas_elecciones: r.last_election, proximas_elecciones: r.next_election, pendiente_de_contrastar: r.to_verify ? true : null, web_oficial: r.source_url,
       })),
       ...(args.consulta ? {} : { presidencias_por_partido: c.by_party.map((p) => ({ partido: p.party_short, comunidades: p.regions })) }),
-      comprobado_el: c.checked, fuente: fuente(c.source), enlace: `${SITE}/gobierno/comunidades/`,
+      comprobado_el: c.checked, fuente: fuente(c.source), enlace: `${SITE}/gobierno/comunidades/`, ...enLenguas(args.idioma, comunidadesHref),
       como_citar: `Gobiernos de las comunidades autónomas (comprobado el ${fechaLarga(c.checked)}). ${c.source}, ${VIA} (${SITE}/gobierno/comunidades/).`,
     };
   }
-  if (ver === 'sueldos') return sueldosCargos(G.sueldos);
+  if (ver === 'sueldos') return sueldosCargos(G.sueldos, args.idioma);
   const g = G.gobierno;
   if (!g) throw new Aviso('No se ha podido leer la composición del Gobierno.');
   const fila = (m) => sinVacios({
@@ -95,7 +99,7 @@ async function gobierno(ctx, args) {
 }
 
 /** Lo que cobran los cargos públicos (/gobierno/sueldos/): Hacienda para el Gobierno y los altos cargos, el Congreso para los diputados. */
-function sueldosCargos(S) {
+function sueldosCargos(S, idioma) {
   if (!S) throw new Aviso('No se han podido leer los sueldos de los cargos públicos.');
   const enlace = `${SITE}/gobierno/sueldos/`;
   const sal = S.salario_medio;
@@ -120,7 +124,7 @@ function sueldosCargos(S) {
     salario_medio: sal ? { euros_al_ano: sal.euros, periodo: sal.periodo, fuente: 'INE, salario medio bruto anual' } : null,
     nota: `${E.nota} ${C.nota}`,
     como_seguir: 'Lo que cobró el alcalde de un municipio: `consultar_territorio` con el municipio (dato `sueldo-alcalde`); la clasificación, `comparar_territorios` con `indicador: "sueldo-alcalde"`.',
-    enlace,
+    enlace, ...enLenguas(idioma, sueldosHref),
     como_citar: `Sueldos de los cargos públicos (${E.periodo}). Ministerio de Hacienda, Congreso de los Diputados y cada comunidad autónoma, ${VIA} (${enlace}).`,
   });
 }
@@ -150,6 +154,7 @@ async function seguimientoGobierno(ctx, args) {
     aviso: 'Los datos dicen qué ha pasado, no por qué: los de cada área no dependen solo del Gobierno ni de su ministerio (influyen las comunidades autónomas, la UE, la economía y la época del año). No atribuyas causas.',
     enlace: `${SITE}/legislatura/${ver === 'ministerios' ? '#ministerios' : ver === 'diario' ? '#diario' : ''}`,
     como_citar: `Seguimiento del Gobierno de la ${S.legislatura} legislatura, ${VIA} (${SITE}/legislatura/).`,
+    ...enLenguas(args.idioma, legislaturaHref, ver === 'ministerios' ? '#ministerios' : ver === 'diario' ? '#diario' : ''),
   };
   if (ver === 'ministerios') {
     let mins = S.ministerios;
@@ -280,6 +285,7 @@ async function buscarVotaciones(ctx, args) {
   out.licencia = V.license;
   out.datos_oficiales = V.official_url;
   out.enlace = `${SITE}/gobierno/votaciones/`;
+  Object.assign(out, enLenguas(args.idioma, votacionesHref));
   out.como_citar = `Votaciones del Pleno del Congreso (legislatura ${V.legislatura}). Fuente: ${V.source}, ${VIA} (${SITE}/gobierno/votaciones/).`;
   return out;
 }
@@ -1243,6 +1249,7 @@ export const POLITICA = [
       consulta: texto(80).optional().describe('Con `ver: "ministerios"`: un ministerio o su titular («sanidad», «vivienda», «Robles»).'),
       desde: fecha.describe('Con `ver: "diario"`: desde qué fecha (2026-12 o 2026-12-15).'),
       limite: limite(60, 20),
+      idioma: IDIOMA_CONVERSACION,
     }),
     hacer: seguimientoGobierno,
   },
