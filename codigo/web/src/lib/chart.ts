@@ -3,7 +3,7 @@ import { notaMetodoAEAT } from './rupturas';
 // Geometría y dibujo de las gráficas de líneas. Lo usan el servidor (al generar la web)
 // y el navegador (para ajustar la gráfica al ancho real y responder al cursor).
 import { tNum, fmtNumber, fmtValue, periodOf, type Point } from './format';
-import { flagOf, flagSvg, FLAG_H } from './flags';
+import { flagOf, flagSvg, FLAG_H, type FlagKind } from './flags';
 
 export type LineData = { es: Point[]; eu?: Point[] };
 export type LineOpts = {
@@ -367,7 +367,7 @@ export function renderLine(data: LineData, opts: LineOpts, width = 720): { svg: 
   return { svg: s, meta: { left, right, top, bottom, t0, t1, lo, hi, width, height } };
 }
 
-export type MultiSeries = { label: string; color: string; points: Point[]; main?: boolean; dash?: string };
+export type MultiSeries = { label: string; color: string; points: Point[]; main?: boolean; dash?: string; flag?: FlagKind | null };
 
 /** Varias series en la misma gráfica (el comparador). Cada una con su color y su rótulo al final. */
 export function renderMulti(series: MultiSeries[], opts: LineOpts, width = 720): { svg: string; meta: LineMeta } {
@@ -398,7 +398,8 @@ export function renderMulti(series: MultiSeries[], opts: LineOpts, width = 720):
   const u = opts.unit.startsWith('%') ? '%' : '';
   const fin = (v: number) => (opts.lengua ? (u ? opts.lengua.pct(opts.lengua.num(v, opts.decimals)) : opts.lengua.num(v, opts.decimals)) : fmtValue(v, u, opts.decimals));
   const endText = cut.map((x) => `${x.label} ${fin(x.points[x.points.length - 1].v)}`);
-  const flagged = cut.map((x) => flagOf(x.label));
+  // En otra lengua el rótulo no es «España» ni «Media de la UE»: la serie trae su bandera.
+  const flagged = cut.map((x) => (x.flag !== undefined ? x.flag : flagOf(x.label)));
   const anyFlag = flagged.some(Boolean);
   const rightPad = wide ? Math.max(...endText.map((x) => x.length)) * 7.3 + 16 + (anyFlag ? 21 : 0) : 10;
   const top = 12;
