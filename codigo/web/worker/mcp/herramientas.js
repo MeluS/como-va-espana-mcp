@@ -27,6 +27,7 @@ import { cargar, cargarIndice, cargarTexto } from './datos.js';
 import { ALQUILER, ANUNCIOS, alquilerAnunciado } from './alquiler.js';
 import { Aviso, abs, VIA, palabras, texto, fechaLarga, sinVacios, GRAFICA, IMAGEN, enLenguas } from './comun.js';
 import { calendarioHref } from '../../src/i18n/paginas/calendario.ts';
+import { clasificacionHref } from '../../src/i18n/paginas/clasificaciones.ts';
 import { dirce, tramoDirce, esComercioAEAT, desdeMetodoAEAT } from '../../src/lib/rupturas.ts';
 import { thin } from '../../src/lib/chart.ts';
 import { MAS_RECIENTE } from '../../src/lib/mas-reciente.ts';
@@ -1548,7 +1549,7 @@ async function compararMunicipios(ctx, args) {
     ...(C.nota ? { como_se_mide: C.nota } : {}),
     ...(alquiler ? { aviso_alquiler: 'Es el alquiler de los contratos declarados a Hacienda (dato oficial, SERPAVI), que sale con unos dos años de retraso. La referencia del precio de hoy es el de los anuncios (Índice Inmobiliario Fotocasa e idealista): `consultar_territorio` lo da en `alquiler_anunciado`, y la página de `enlace` pone primero esa lista.' } : {}),
     fuente, mejor_si: x.b === 'up' ? 'sube' : x.b === 'down' ? 'baja' : 'ni una cosa ni otra (indicador neutral)',
-    enlace, como_citar: `${C.titulo} (${C.periodo}). Fuente: ${fuenteCita(x, fuente.nombre)}, ${VIA} (${enlace}).`, licencia: licenciaDato(x),
+    enlace, ...enLenguas(args.idioma, (l) => clasificacionHref(l, C.slug)), como_citar: `${C.titulo} (${C.periodo}). Fuente: ${fuenteCita(x, fuente.nombre)}, ${VIA} (${enlace}).`, licencia: licenciaDato(x),
   };
 }
 
