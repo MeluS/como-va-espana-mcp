@@ -59,10 +59,21 @@ export type Indicator = {
 export type Series = { id: string; updated_at?: string; source_name?: string; points: Point[]; source_url?: string; estado?: Record<string, 'provisional' | 'avance' | 'estimado' | 'previsión' | 'definitivo'>; /** Margen de error al 95 % de cada periodo, en las unidades del dato (series que salen de una encuesta con cálculo propio). */ margen?: Record<string, number> };
 export type Region = { code: string; name: string; points: Point[] };
 
+// Una copia por proceso y por compilación. Solo ficheros de lectura que aparecen en muchas fichas.
+const datosFijos = process.env.CVE_DATOS_ESTATICOS === '1' || process.env.CVE_WEB_PARALELA === '1';
+const lecturasRepetidas = new Map<string, unknown>([
+  'contratos/placsp.json', 'vivienda/zonas-tensionadas.json', 'vivienda/ecv-alquiler.json',
+  'noticias/titulares.json', 'noticias/medios.json', 'calendario/calendario.json', 'calendario/ultimas.json',
+].map(f => [f, undefined]));
+
 function readJson<T>(file: string): T | null {
+  const compartir = datosFijos && lecturasRepetidas.has(file);
+  if (compartir && lecturasRepetidas.get(file) !== undefined) return lecturasRepetidas.get(file) as T;
   const p = path.join(DATA_DIR, file);
   if (!fs.existsSync(p)) return null;
-  return JSON.parse(fs.readFileSync(p, 'utf8')) as T;
+  const valor = JSON.parse(fs.readFileSync(p, 'utf8')) as T;
+  if (compartir) lecturasRepetidas.set(file, valor);
+  return valor;
 }
 
 function clean(points: Point[] | undefined): Point[] {
@@ -88,9 +99,9 @@ function puntosConEdicion(id: string, codigo: string, pts: Point[]) {
   return conBalance(pts, balances, codigo, id === 'criminalidad-tasa');
 }
 
-// Solo durante la generación estática del VPS. Cada hilo lee una vez sus series.
+// Solo durante la generación estática. Cada hilo lee una vez sus series.
 // No conservar ficheros ausentes ni reutilizar resultados entre compilaciones.
-const seriesLeidas = process.env.CVE_WEB_PARALELA === '1' ? new Map<string, Series>() : null;
+const seriesLeidas = datosFijos ? new Map<string, Series>() : null;
 function leerSerie(archivo: string) {
   const guardada = seriesLeidas?.get(archivo);
   if (guardada) return guardada;

@@ -106,8 +106,14 @@ export function periodTagEn(t: string, moment?: string): { text: string; old: bo
 }
 
 const numEnGb = (v: number, dec = 1) => numEn(v, dec);
+const formatosEn = new Map<number, Intl.NumberFormat>();
 export function numEn(v: number, dec = 1): string {
-  return new Intl.NumberFormat('en-GB', { minimumFractionDigits: dec, maximumFractionDigits: dec }).format(v);
+  let formato = formatosEn.get(dec);
+  if (!formato) {
+    formato = new Intl.NumberFormat('en-GB', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+    if (Number.isInteger(dec)) formatosEn.set(dec, formato);
+  }
+  return formato.format(v);
 }
 
 /** Cifra con su unidad: «10.18%», «22,613,129 people», «1,221.00 €/month» → «€1,221 per month» no: se deja la unidad detrás. */

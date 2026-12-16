@@ -49,18 +49,29 @@ export type Grupo<T> = { k: string; name: string; items: T[]; vista: T[]; resto:
 
 /** Reparte los datos en temas, en el orden de TEMAS: primero los principales de cada uno y después el resto por apartados. */
 export function agrupar<T>(items: T[], idOf: (x: T) => string, sectionOf: (x: T) => string): Grupo<T>[] {
-  const temaDe = (x: T) => TEMAS.find((t) => t.ids?.includes(idOf(x))) ?? TEMAS.find((t) => t.sections.includes(sectionOf(x))) ?? OTROS;
+  // Resolver cada indicador una vez, con precedencia del identificador sobre la sección.
+  const grupos = new Map<Tema, T[]>();
+  for (const x of items) {
+    const id = idOf(x), seccion = sectionOf(x);
+    const t = TEMAS.find(t => t.ids?.includes(id)) ?? TEMAS.find(t => t.sections.includes(seccion)) ?? OTROS;
+    if (!grupos.has(t)) grupos.set(t, []);
+    grupos.get(t)!.push(x);
+  }
   const out: Grupo<T>[] = [];
   for (const t of [...TEMAS, OTROS]) {
-    const mine = items.filter((x) => temaDe(x) === t);
-    if (!mine.length) continue;
-    const sub = (x: T) => subtema(idOf(x), sectionOf(x));
-    const orden = [...new Set(mine.map(sub))];
-    const subs = orden.map((s) => ({ sub: s, n: mine.filter((x) => sub(x) === s).length }));
+    const mine = grupos.get(t);
+    if (!mine) continue;
+    const apartados = new Map<string, T[]>();
+    for (const x of mine) {
+      const s = subtema(idOf(x), sectionOf(x));
+      if (!apartados.has(s)) apartados.set(s, []);
+      apartados.get(s)!.push(x);
+    }
+    const subs = Array.from(apartados, ([sub, xs]) => ({ sub, n: xs.length }));
     if (mine.length <= A_LA_VISTA + 1) { out.push({ k: t.k, name: t.name, items: mine, vista: mine, resto: [], subs }); continue; }
     const lead = t.lead.map((id) => mine.find((x) => idOf(x) === id)).filter((x): x is T => !!x);
     const vista = [...lead, ...mine.filter((x) => !lead.includes(x))].slice(0, A_LA_VISTA);
-    const resto = orden.map((s) => ({ sub: subs.length > 1 ? s : '', items: mine.filter((x) => sub(x) === s && !vista.includes(x)) })).filter((g) => g.items.length);
+    const resto = Array.from(apartados, ([s, xs]) => ({ sub: subs.length > 1 ? s : '', items: xs.filter((x) => !vista.includes(x)) })).filter((g) => g.items.length);
     out.push({ k: t.k, name: t.name, items: mine, vista, resto, subs });
   }
   return out;
