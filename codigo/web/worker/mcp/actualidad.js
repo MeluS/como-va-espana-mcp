@@ -1998,7 +1998,7 @@ export const ACTUALIDAD = [
       cruce: texto(80).optional().describe('Identificador de la lista, como infancia o precio-frente-a-ingresos.'),
       pais: texto(12).optional().describe('Código de país, por ejemplo PT. Incluye siempre España y UE-27.'),
       desde: z.coerce.number().int().min(1900).max(2200).optional().describe('Inicio de una ventana disponible para el cruce.'),
-      limite: limite(50, 10),
+      limite: limite(100, 10),
       idioma: IDIOMA_CONVERSACION,
     }),
     hacer: async (ctx, args) => {
@@ -2011,8 +2011,9 @@ export const ACTUALIDAD = [
           const texto = norm([f.id, f.pregunta, f.tema, ...f.fuentes.flatMap(r => [r.id, r.nombre])].join(' '));
           return palabras.every(p => texto.includes(p));
         });
-        return { enlace, ...enLenguasWeb(args.idioma, (l) => detrasHref(l)), fuente: 'Eurostat', metodo: datos.metodo, total: lista.length, sin_datos: datos.sin_datos, destacada: datos.destacada,
+        return { enlace, ...enLenguasWeb(args.idioma, (l) => detrasHref(l)), fuente: 'Eurostat', metodo: datos.metodo, investigacion: datos.investigacion, total: lista.length, sin_datos: datos.sin_datos, destacada: datos.destacada,
           cruces: lista.slice(0, args.limite ?? 10).map(f => ({ cruce: f.id, pregunta: f.pregunta, periodo: f.periodo, conclusion: f.conclusion, fecha: f.fecha,
+            hallazgo: f.archivado ? undefined : f.ventanas[0].hallazgo, archivado: f.archivado, criterio: f.descubrimiento?.criterio,
             fuentes: f.fuentes.map(({ serie, url }) => ({ serie, url })),
             desde: f.ventanas.map(v => v.desde), avisos: f.avisos.length, enlace: SITE + f.href })) };
       }
@@ -2029,7 +2030,7 @@ export const ACTUALIDAD = [
       if (args.desde && args.desde !== f.ventanas[0].desde) {
         const {id, pregunta, operacion, formula, limite, fuentes, unidad, unidad_cambio, fecha} = f;
         return {id, pregunta, operacion, formula, limite, fuentes, unidad, unidad_cambio, fecha, periodo: args.desde + '–' + f.hasta,
-          ventanas, metodo: datos.metodo, paises: datos.paises, enlace: SITE + f.href + '#desde-' + args.desde,
+          ventanas, archivado: f.archivado, metodo: datos.metodo, paises: datos.paises, enlace: SITE + f.href + '#desde-' + args.desde,
           ...enLenguasWeb(args.idioma, (l) => detrasHref(l, f.id), '#desde-' + args.desde)};
       }
       const recursos = Object.fromEntries(['datos.csv','datos.xlsx','grafica.png','grafica.svg'].map(a=>[a,SITE+f.href+a]));

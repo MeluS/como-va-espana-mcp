@@ -1,6 +1,6 @@
 {
   "que_es": "Copia del código del servidor MCP de ¿Cómo va España? (https://comovaespana.es/mcp), hecha sola desde el repositorio de la web.",
-  "ficheros": 292,
+  "ficheros": 293,
   "paquetes_npm": {
     "@modelcontextprotocol/server": "2.4.0",
     "astro": "^7.4.13",
@@ -17,6 +17,7 @@
     "ingest/ruptura-itf.json",
     "ingest/scripts/agente_cruces.py",
     "ingest/scripts/cruces.py",
+    "ingest/scripts/descubrir_cruces.py",
     "ingest/scripts/lecturas.py",
     "ingest/scripts/pares.py",
     "ingest/scripts/verificar_entrega.py",

@@ -16,6 +16,9 @@ export const detrasHref = (l: Idioma, id?: string) => `/${l}/${RUTA_DETRAS[l]}/$
 
 /** Las preguntas de cada informe, por su id (ingest/scripts/pares.py). */
 export const PREGUNTAS: Record<string, Cuatro> = {
+  "cruce-comida-proteinas-no-puede-y-gastos-imprevistos-no-puede": ["What is harder in Spain than in the EU, affording a protein-rich meal or meeting unexpected expenses?", "Què resulta més difícil a Espanya que a la UE, pagar un àpat amb proteïnes o afrontar imprevistos?", "Que resulta máis difícil en España que na UE, pagar unha comida con proteínas ou afrontar imprevistos?", "Zer da zailagoa Espainian EBn baino, proteinadun otordua ordaintzea edo ustekabeko gastuei aurre egitea?"],
+  "cruce-cotizaciones-empresas-pib-y-presion-fiscal": ["How does Spain compare with the EU on tax revenue and compulsory employer contributions?", "Com se situa Espanya respecte a la UE en pressió fiscal i cotitzacions obligatòries de les empreses?", "Como se sitúa España fronte á UE en presión fiscal e cotizacións obrigatorias das empresas?", "Nolakoak dira Espainiako presio fiskala eta enpresen nahitaezko kotizazioak EBkoekin alderatuta?"],
+  "cruce-jovenes-con-sus-padres-y-sobrecarga-vivienda": ["Do living with parents and excessive housing costs go hand in hand?", "Van de bracet la convivència amb els pares i la sobrecàrrega de les despeses d’habitatge?", "Van da man a convivencia cos pais e a sobrecarga do gasto en vivenda?", "Batera doaz gurasoekin bizitzea eta etxebizitza gastuen gehiegizko zama?"],
   exterior: ['Is renewable energy rising while dependence on energy from abroad falls?', 'Augmenten les renovables i baixa la dependència de l\'exterior?', 'Aumentan as renovables e baixa a dependencia do exterior?', 'Energia berriztagarriak gora eta kanpoarekiko mendekotasuna behera?'],
   generaciones: ['How far apart are children and older people in their risk of poverty or social exclusion?', 'Quina distància separa menors i grans en risc de pobresa o exclusió?', 'Que distancia separa menores e maiores en risco de pobreza ou exclusión?', 'Zer alde dago adingabeen eta adinekoen artean pobrezia- edo bazterketa-arriskuan?'],
   infancia: ['Is the risk of poverty or social exclusion also falling among children?', 'Es redueix el risc de pobresa o exclusió també en la infància?', 'Redúcese o risco de pobreza ou exclusión tamén na infancia?', 'Haurren artean ere murrizten ari al da pobrezia- edo bazterketa-arriskua?'],
@@ -70,6 +73,8 @@ export const PREGUNTAS: Record<string, Cuatro> = {
 
 /** Los temas, por su nombre en castellano. */
 export const TEMAS: Record<string, Cuatro> = {
+  "Acceso a la salud": ["Access to healthcare", "Accés a la sanitat", "Acceso á sanidade", "Osasun arretarako sarbidea"],
+  "Gasto por funciones": ["Spending by function", "Despesa per funcions", "Gasto por funcións", "Gastuaren sailkapen funtzionala"],
   'Condiciones de vida': ['Living conditions', 'Condicions de vida', 'Condicións de vida', 'Bizi-baldintzak'],
   'Cuentas públicas': ['Public finances', 'Comptes públics', 'Contas públicas', 'Kontu publikoak'],
   'Economía': ['Economy', 'Economia', 'Economía', 'Ekonomia'],
@@ -84,6 +89,9 @@ export const TEMAS: Record<string, Cuatro> = {
 
 /** Qué ha pasado en cada informe (lecturas.py). */
 export const TIPOS: Record<string, Cuatro> = {
+  "Contraste persistente frente a la UE": ["Persistent contrast with the EU", "Contrast persistent amb la UE", "Contraste persistente coa UE", "EBrekiko alde iraunkorra"],
+  "Tendencias opuestas a tres y cinco años": ["Opposite trends over three and five years", "Tendències oposades a tres i cinc anys", "Tendencias opostas a tres e cinco anos", "Aurkako joerak hiru eta bost urteko epeetan"],
+  "Informe de archivo": ["Archived report", "Informe arxivat", "Informe arquivado", "Artxibatutako txostena"],
   'Comparación europea': ['European comparison', 'Comparació europea', 'Comparación europea', 'Europako konparazioa'],
   'Evoluciones opuestas': ['Opposite trends', 'Evolucions oposades', 'Evolucións opostas', 'Bilakaera kontrajarriak'],
   'Cambio de dirección al acortar el periodo': ['Change of direction over a shorter period', 'Canvi de direcció en escurçar el període', 'Cambio de dirección ao acurtar o período', 'Norabide-aldaketa aldia laburtzean'],
@@ -92,6 +100,7 @@ export const TIPOS: Record<string, Cuatro> = {
 
 /** Cómo se calcula (agente_cruces.py FORMULAS), por su texto en castellano. */
 export const FORMULAS: Record<string, Cuatro> = {
+  "Cambio de cada serie por separado, valor final menos inicial. Cada una conserva su propia base. Por cada 100 euros recaudados se calcula 100 × segunda serie / primera serie. Aproximación con datos redondeados.": ["For each series subtract the initial value from the final value. Each keeps its own base. Per 100 euros collected, calculate 100 × second series / first series using rounded figures.", "Per a cada sèrie es resta el valor inicial del final. Cadascuna conserva la seva base. Per cada 100 euros recaptats es calcula 100 × segona sèrie / primera sèrie amb dades arrodonides.", "En cada serie réstase o valor inicial do final. Cada unha conserva a súa base. Por cada 100 euros recadados calcúlase 100 × segunda serie / primeira serie con datos arredondados.", "Serie bakoitzean, azken balioari hasierakoa kendu. Bakoitzak bere oinarria du. Bildutako 100 euroko, 100 × bigarren seriea / lehen seriea kalkulatzen da, datu biribilduekin."],
   'Cambio de cada serie por separado, valor final menos inicial. Cada una conserva su propia base.': [
     'Change in each series separately, final value minus initial value. Each keeps its own base.',
     'Canvi de cada sèrie per separat, valor final menys inicial. Cadascuna conserva la seva pròpia base.',
@@ -121,6 +130,10 @@ export const FORMULAS: Record<string, Cuatro> = {
 
 /** Qué conviene tener en cuenta (agente_cruces.py LIMITES), por su texto en castellano. */
 export const LIMITES: Record<string, Cuatro> = {
+  "El peso sobre el PIB puede cambiar tanto por la partida como por el propio PIB. La comparación no demuestra causalidad.": ["The share of GDP can change because the item or GDP itself changes. This comparison does not establish causation.", "El pes sobre el PIB pot variar tant per la partida com pel PIB mateix. La comparació no demostra causalitat.", "O peso sobre o PIB pode variar tanto pola partida como polo propio PIB. A comparación non demostra causalidade.", "BPGaren gaineko pisua alda daiteke partidagatik nahiz BPGagatik. Konparazioak ez du kausalitatea frogatzen."],
+  "La recaudación se expresa sobre el PIB. No mide el tipo efectivo en una nómina. La comparación no demuestra causalidad.": ["Revenue is expressed as a share of GDP. It does not measure the effective rate on a payslip. This comparison does not establish causation.", "La recaptació es mesura en relació amb el PIB. No indica el tipus efectiu en una nòmina. La comparació no demostra causalitat.", "A recadación mídese sobre o PIB. Non indica o tipo efectivo nunha nómina. A comparación non demostra causalidade.", "Bilketa BPGaren ehuneko gisa adierazten da. Ez du nomina baten tasa efektiboa neurtzen. Konparazioak ez du kausalitatea frogatzen."],
+  "Cada porcentaje conserva su propia base. Los datos no permiten identificar a las mismas personas en ambas series. La comparación no demuestra causalidad.": ["Each percentage has its own base. The two series cannot identify the same individuals. This comparison does not establish causation.", "Cada percentatge té la seva base. Les dades no permeten identificar les mateixes persones en totes dues sèries. La comparació no demostra causalitat.", "Cada porcentaxe ten a súa base. Os datos non permiten identificar as mesmas persoas nas dúas series. A comparación non demostra causalidade.", "Ehuneko bakoitzak bere oinarria du. Datuek ez dute uzten bi serieetan pertsona berak identifikatzen. Konparazioak ez du kausalitatea frogatzen."],
+  "Quienes viven con sus padres figuran en el hogar familiar. Su gasto actual en vivienda no indica qué parte de sus ingresos necesitarían para vivir por su cuenta. La comparación no demuestra causalidad.": ["Those living with parents are part of the family household. Current housing costs do not show how much of their income they would need to live independently. This comparison does not establish causation.", "Qui viu amb els pares forma part de la llar familiar. La despesa actual en habitatge no indica quina part dels ingressos necessitaria per viure pel seu compte. La comparació no demostra causalitat.", "Quen vive cos pais forma parte do fogar familiar. O gasto actual en vivenda non indica que parte dos ingresos precisaría para vivir pola súa conta. A comparación non demostra causalidade.", "Gurasoekin bizi direnak familiaren etxeko kide dira. Etxebizitzaren egungo gastuak ez du adierazten diru-sarreren zer zati beharko luketen beren kabuz bizitzeko. Konparazioak ez du kausalitatea frogatzen."],
   'La comparación describe cambios y no permite inferir causas.': [
     'The comparison describes changes and does not allow causes to be inferred.',
     'La comparació descriu canvis i no permet inferir-ne causes.',
@@ -195,6 +208,7 @@ export const AGREGADOS: Record<string, Cuatro> = {
 };
 /** Los avisos de cada informe que son frases (no «país · año · marca»). */
 export const AVISOS_FRASE: Record<string, Cuatro> = {
+  "Edición histórica. El cruce ya no está en la selección actual.": ["Archived edition. This comparison is no longer in the current selection.", "Edició històrica. Aquesta comparació ja no forma part de la selecció actual.", "Edición histórica. Esta comparación xa non forma parte da selección actual.", "Artxibatutako edizioa. Konparazio hau jada ez dago uneko hautaketan."],
   'Alguna serie ya dispone de datos posteriores': ['One of the series already has later data', 'Alguna sèrie ja té dades posteriors', 'Algunha serie xa dispón de datos posteriores', 'Serieren batek datu berriagoak ditu jada'],
   'La forma de medir ha cambiado o hay diferencias de definición': ['The way of measuring has changed or there are differences in definition', 'La manera de mesurar ha canviat o hi ha diferències de definició', 'A forma de medir cambiou ou hai diferenzas de definición', 'Neurtzeko modua aldatu da edo definizio-desberdintasunak daude'],
   'Último año común disponible, #': ['Latest common year available, #', 'Darrer any comú disponible, #', 'Último ano común dispoñible, #', 'Eskuragarri dagoen azken urte komuna: #'],

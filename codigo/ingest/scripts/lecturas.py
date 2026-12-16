@@ -283,11 +283,17 @@ def archivo(datos, ruta, guardar=False):
         if not entradas or entradas[-1]["huella"] != f["huella"]:
             version = {k: f[k] for k in ("huella", "periodo", "conclusion", "explicacion", "matiz", "avisos", "formula", "fuentes")}
             version["fecha"] = fecha
+            if "descubrimiento" in f:
+                # Incluye los años intermedios que justifican el hallazgo y permite
+                # reconstruir la página aunque deje de cumplirse el criterio.
+                version["ficha"] = {k:v for k,v in f.items() if k not in ("fecha","ediciones")}
             version["evidencia"] = [{**{k:v[k] for k in ("desde","hasta")},
                                      "filas": {g:v["filas"][g] for g in ("ES","EU27_2020")}} for v in f["ventanas"]]
             entradas.append(version)
         f["fecha"] = entradas[-1]["fecha"]
         f["ediciones"] = len(entradas)
     if guardar:
-        ruta.write_text(json.dumps({"updated_at": fecha, "informes": historial}, ensure_ascii=False, separators=(",", ":")) + "\n")
+        tmp = ruta.with_suffix(".tmp")
+        tmp.write_text(json.dumps({"updated_at": fecha, "informes": historial}, ensure_ascii=False, separators=(",", ":")) + "\n")
+        tmp.replace(ruta)
     return historial

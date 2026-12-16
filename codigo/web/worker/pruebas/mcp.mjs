@@ -1550,7 +1550,9 @@ await caso('sobre_los_datos', { ver:'profesionales', idioma:'gl' }, 'ok', o => {
   assert.equal(o.en_ingles, undefined, 'con idioma gl no van las demás lenguas');
 });
 await caso('cruzar_datos', {}, 'ok', o => {
-  assert.equal(o.total + o.sin_datos.length, 50);
+  assert.ok(o.total + o.sin_datos.length >= 50);
+  assert.ok(o.investigacion.seleccionados.length <= 3);
+  assert.equal(o.investigacion.pares, o.investigacion.seleccionados.length + Object.values(o.investigacion.descartes).reduce((a,b)=>a+b,0));
   assert.equal(o.fuente, 'Eurostat');
   assert.ok(o.cruces.every(x => x.fuentes.length && x.fuentes.every(f => f.serie && new URL(f.url).hostname === 'ec.europa.eu')));
   assert.ok(o.cruces.every(x => x.enlace.includes('/detras-del-dato/')));

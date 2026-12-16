@@ -8,6 +8,9 @@ from urllib.parse import urlparse
 from cruces import UE, PAISES, SERIES, anual, comparar, leer, vivienda
 from lecturas import redactar, archivo
 from pares import DEFINICIONES
+from descubrir_cruces import investigar, redactar_descubrimiento
+
+ARCHIVO = SERIES.parent / "europa/informes-cruces.json"
 
 FORMULAS = {
     "par": "Cambio de cada serie por separado, valor final menos inicial. Cada una conserva su propia base.",
@@ -101,7 +104,7 @@ def avisos(marcas, geo, desde, hasta):
     return sorted(notas)
 
 
-def analizar(definicion, fuentes, hoy, catalogo):
+def analizar(definicion, fuentes, hoy, catalogo, descubrimiento=None):
     tema, id_, pregunta, a, b, op = definicion
     partes = [fuentes[k] for k in (a, b) if k]
     series, marcas, refs = zip(*partes)
@@ -125,7 +128,10 @@ def analizar(definicion, fuentes, hoy, catalogo):
                      for p in PAISES + [UE]}
         ejes.append(calculado)
     ventanas = []
-    for inicio in sorted({2018, fin - 5, fin - 3, fin - 1}):
+    inicios = {fin - 5, fin - 3, fin - 1}
+    if not descubrimiento:
+        inicios.add(2018)
+    for inicio in sorted(inicios):
         if inicio >= fin or inicio not in comun:
             continue
         cuentas = [comparar(s, inicio, fin, op == "indice") for s in ejes]
@@ -185,12 +191,15 @@ def analizar(definicion, fuentes, hoy, catalogo):
                   href=f"/detras-del-dato/{id_}/", operacion=op, formula=FORMULAS[op], fuentes=list(refs),
                   limite=LIMITES.get(id_, "La comparación describe cambios y no permite inferir causas."),
                   avisos=alertas, senales=senales, unidad=u, unidad_cambio=unidad, ventanas=ventanas)
-    salida.update(redactar(salida, catalogo))
+    if descubrimiento:
+        redactar_descubrimiento(salida, descubrimiento, catalogo)
+    else:
+        salida.update(redactar(salida, catalogo))
     salida["huella"] = hashlib.sha256(json.dumps(salida, sort_keys=True).encode()).hexdigest()[:16]
     return salida
 
 
-def ejecutar(hoy=None):
+def ejecutar(hoy=None, ruta=ARCHIVO):
     hoy = hoy or date.today()
     if len(DEFINICIONES) != 50 or len({d[1] for d in DEFINICIONES}) != len(DEFINICIONES):
         raise ValueError("Se necesitan 50 identificadores distintos")
@@ -204,10 +213,22 @@ def ejecutar(hoy=None):
             fichas.append(ficha)
         else:
             sin_datos.append({"id": d[1], "pregunta": d[2]})
+    nuevas, revision = investigar(catalogo, fuentes, DEFINICIONES, hoy, fuente)
+    for d, evidencia in nuevas:
+        fichas.append(analizar(d, fuentes, hoy, catalogo, evidencia))
+    # Una revisión o un cambio de año puede dejar un cruce sin señal.
+    # Se conserva su URL con la última evidencia, fuera de la rotación y la difusión.
+    actuales = {f["id"] for f in fichas}
+    if ruta.exists():
+        for id_, versiones in leer(ruta)["informes"].items():
+            if id_ not in actuales and versiones and "ficha" in versiones[-1]:
+                anterior = versiones[-1]["ficha"]
+                fichas.append(dict(anterior, archivado=True, tipo="Informe de archivo", senales=[],
+                                    avisos=["Edición histórica. El cruce ya no está en la selección actual."]))
     fichas.sort(key=lambda f: (bool(f["avisos"]), -f["hasta"], -len(f["senales"]), f["id"]))
     candidatas = [f for f in fichas if f["senales"] and not f["avisos"]]
     destacada = candidatas[hoy.toordinal() % len(candidatas)]["id"] if candidatas else None
-    return {"destacada": destacada, "fichas": fichas, "sin_datos": sin_datos, "paises": NOMBRES,
+    return {"destacada": destacada, "fichas": fichas, "sin_datos": sin_datos, "paises": NOMBRES, "investigacion": revision,
             "metodo": "Eurostat. El agregado oficial de la UE-27 incluye España. Los cambios son descriptivos. "
                       "Las señales comparan el sentido de los cambios y no prueban causalidad ni significación estadística."}
 
@@ -218,13 +239,25 @@ if __name__ == "__main__":
     cli.add_argument("--archivar", action="store_true")
     args = cli.parse_args()
     datos = ejecutar()
-    datos["historial"] = archivo(datos, SERIES.parent / "europa/informes-cruces.json", args.archivar)
+    datos["historial"] = archivo(datos, ARCHIVO, args.archivar)
     # El archivo persistente conserva la evidencia. La web y el MCP solo cargan resúmenes históricos.
     datos["historial"] = {k: [{c:x[c] for c in ("fecha","periodo","conclusion","explicacion","matiz","avisos")}
                                for x in versiones] for k,versiones in datos["historial"].items()}
     if args.informe:
         print("# Detrás del dato\n\n" + datos["metodo"])
+        revision = datos["investigacion"]
+        print(f'\n## Investigación automática\n\n{revision["indicadores"]} indicadores, {revision["pares"]} pares evaluados.')
+        for motivo, n in revision["descartes"].items():
+            print(f"- {n} descartados por {motivo}")
+        if revision["omitidas"]:
+            print("- Sin serie europea válida para explorar", ", ".join(revision["omitidas"]))
+        if not revision["seleccionados"]:
+            print("Ningún cruce nuevo supera los controles.")
         for f in datos["fichas"]:
+            if f.get("archivado"):
+                continue
+            if f.get("descubrimiento"):
+                print(f'\n**Selección automática** · {f["descubrimiento"]["criterio"]}')
             print(f'\n## [{f["pregunta"]}](https://comovaespana.es{f["href"]})\n\n{f["conclusion"]} {f["explicacion"]} {f["matiz"]}\n')
             for n in f["senales"] + f["avisos"]:
                 print("-", n)
