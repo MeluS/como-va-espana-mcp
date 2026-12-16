@@ -1457,6 +1457,11 @@ await caso('juegos_del_dia', {}, 'ok', (o) => {
 });
 await caso('juegos_del_dia', { juego: 'grafica', fecha: '2026-12-11' }, 'ok', (o) => assert.ok(o.grafica && !o.ordena && o.numero === 1, JSON.stringify(o).slice(0, 200)));
 await caso('juegos_del_dia', { fecha: '2999-01-01' }, 'aviso');
+// Los juegos en otra lengua: solo el enlace (las preguntas van en castellano), y con `idioma` solo el de esa lengua.
+await caso('juegos_del_dia', { juego: 'ano', idioma: 'eu' }, 'ok', (o) => assert.ok(o.otras_lenguas?.eu?.enlace?.endsWith('/eu/jokoak/') && !o.en_ingles && !o.otras_lenguas.ca, `juegos en euskera: ${JSON.stringify(o.otras_lenguas)}`));
+await caso('juegos_del_dia', { juego: 'ano', fecha: '2026-12-12' }, 'ok', (o) => assert.ok(o.en_ingles?.enlace?.endsWith('/en/games/?practica=2026-12-12') && o.otras_lenguas?.gl?.enlace?.includes('/gl/xogos/'), `juegos en otras lenguas: ${JSON.stringify(o.en_ingles)}`));
+await caso('juego_mas_o_menos', { idioma: 'ca' }, 'ok', (o) => assert.ok(o.otras_lenguas?.ca?.enlace?.endsWith('/ca/jocs/mes-o-menys/') && !o.en_ingles, `más o menos en catalán: ${JSON.stringify(o.otras_lenguas)}`));
+await caso('juego_mas_o_menos', { idioma: 'es' }, 'ok', (o) => assert.ok(!o.en_ingles && !o.otras_lenguas, 'en castellano, sin enlaces a otras lenguas'));
 await caso('juegos_del_dia', { fecha: '2026-12-01' }, 'aviso');
 await caso('juego_mas_o_menos', { fecha: '2999-01-01' }, 'aviso');
 await caso('juego_mas_o_menos', { fecha: 'mañana' }, 'aviso');

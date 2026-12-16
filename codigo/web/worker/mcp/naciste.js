@@ -10,6 +10,7 @@ import { cargar } from './datos.js';
 import { Aviso, VIA, sinVacios, enLenguas } from './comun.js';
 import { IDIOMA_CONVERSACION } from './herramientas.js';
 import { nacisteHref } from '../../src/i18n/paginas/naciste.ts';
+import { juegosHref } from '../../src/i18n/paginas/juegos.ts';
 
 async function naciste(ctx, args) {
   const D = await cargar(ctx, '/desde-que-naciste/datos.json');
@@ -51,7 +52,7 @@ async function juego(ctx, args) {
       numero: p.numero, tema: p.tema, contexto: p.contexto, pregunta: p.pregunta, opciones: [p.opciones.mas, p.opciones.menos],
       respuesta: p.opciones[p.respuesta], solucion: p.solucion, periodo: p.periodo, fuente: p.fuente, nota: p.nota ?? null, enlace: p.enlace,
     })),
-    enlace: `${SITE}/juego/${fecha === hoy ? '' : `?practica=${fecha}`}`,
+    enlace: `${SITE}/juego/${fecha === hoy ? '' : `?practica=${fecha}`}`, ...enLenguas(args.idioma, (l) => juegosHref(l, 'mas-o-menos'), fecha === hoy ? '' : `?practica=${fecha}`),
     como_citar: `«¿Más o menos?», el juego diario de ${VIA} (${SITE}/juego/), con los últimos datos de cada organismo.`,
   });
 }
@@ -103,6 +104,7 @@ async function juegos(ctx, args) {
   }
   if (cual === 'todos' || cual === 'mas_o_menos') out.mas_o_menos = 'Las cinco preguntas de «¿Más o menos?» se piden con la herramienta `juego_mas_o_menos`.';
   out.enlace = `${SITE}/juegos/${fecha === hoyEnEspana() ? '' : `?practica=${fecha}`}`;
+  Object.assign(out, enLenguas(args.idioma, (l) => juegosHref(l), fecha === hoyEnEspana() ? '' : `?practica=${fecha}`));
   out.aviso = fecha === hoyEnEspana() ? null : 'Es el juego de otro día: las cifras son las del último dato publicado hoy.';
   out.como_citar = `«Juegos de hoy», ${VIA} (${SITE}/juegos/), con los últimos datos de cada organismo.`;
   return sinVacios(out);
@@ -121,18 +123,20 @@ export const NACISTE = [{
 }, {
   nombre: 'juego_mas_o_menos',
   titulo: '¿Más o menos? El juego diario con datos reales',
-  descripcion: 'El juego diario de la web: cinco preguntas al día, las mismas para todos, con el último dato publicado de cada tema. Unas comparan dos provincias («¿tiene Huelva más o menos paro que A Coruña?»), otras una cifra de España con una redonda («¿más o menos de 1.400 € de salario mínimo?») y otras si un dato ha subido o bajado en un año (más de cien temas). Trae la pregunta, la respuesta, la solución con su periodo y la fuente. Úsalo cuando la persona quiera jugar o un reto con datos: pregunta de una en una y no enseñes la respuesta antes de que conteste.',
+  descripcion: 'El juego diario de la web: cinco preguntas al día, las mismas para todos, con el último dato publicado de cada tema. Unas comparan dos provincias («¿tiene Huelva más o menos paro que A Coruña?»), otras una cifra de España con una redonda («¿más o menos de 1.400 € de salario mínimo?») y otras si un dato ha subido o bajado en un año (más de cien temas). Trae la pregunta, la respuesta, la solución con su periodo y la fuente. Úsalo cuando la persona quiera jugar o un reto con datos: pregunta de una en una y no enseñes la respuesta antes de que conteste. `en_ingles` y `otras_lenguas` enlazan el juego en inglés, catalán, gallego y euskera (las preguntas de aquí van en castellano).',
   entrada: z.object({
     fecha: z.string().max(10).optional().describe('Día del juego, AAAA-MM-DD. Por defecto, hoy en España. Elige un día anterior para practicar. No vale un día futuro.'),
+    idioma: IDIOMA_CONVERSACION,
   }),
   hacer: juego,
 }, {
   nombre: 'juegos_del_dia',
   titulo: 'Juegos de hoy: Ordena, La provincia misteriosa, La gráfica sin título, Afina y ¿En qué año?',
-  descripcion: 'Los juegos diarios de la web (/juegos/), los mismos para todos y con el último dato publicado: «Ordena» (cinco provincias o comunidades de más a menos en un dato), «La provincia misteriosa» (adivinarla con pistas de datos, con la distancia y el rumbo de cada intento), «La gráfica sin título» (qué dato de España dibuja una serie de al menos quince años, entre cuatro), «Afina» (acertar una cifra) y «¿En qué año?» (tres datos de un mismo año). Trae cada juego con su solución, periodo y fuente. Úsalo cuando la persona quiera jugar: juega por turnos y no enseñes la solución antes de que conteste. Para las preguntas de «¿Más o menos?», `juego_mas_o_menos`.',
+  descripcion: 'Los juegos diarios de la web (/juegos/), los mismos para todos y con el último dato publicado: «Ordena» (cinco provincias o comunidades de más a menos en un dato), «La provincia misteriosa» (adivinarla con pistas de datos, con la distancia y el rumbo de cada intento), «La gráfica sin título» (qué dato de España dibuja una serie de al menos quince años, entre cuatro), «Afina» (acertar una cifra) y «¿En qué año?» (tres datos de un mismo año). Trae cada juego con su solución, periodo y fuente. Úsalo cuando la persona quiera jugar: juega por turnos y no enseñes la solución antes de que conteste. Para las preguntas de «¿Más o menos?», `juego_mas_o_menos`. `en_ingles` y `otras_lenguas` enlazan los juegos en inglés, catalán, gallego y euskera.',
   entrada: z.object({
     juego: z.enum(['todos', 'ordena', 'provincia', 'grafica', 'afina', 'ano']).optional().describe('Un juego («ordena», «provincia», «grafica», «afina», «ano») o «todos» (por defecto).'),
     fecha: z.string().max(10).optional().describe('Día del juego, AAAA-MM-DD. Por defecto, hoy en España. Elige un día anterior para practicar. No vale un día futuro.'),
+    idioma: IDIOMA_CONVERSACION,
   }),
   hacer: juegos,
 }];

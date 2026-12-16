@@ -5,6 +5,8 @@
 import { periodOf } from './format';
 import { cifraJuego as cifra, azar, numeroDe, type JuegoDatos, type JuegoDuelo, type JuegoUmbral } from './juego-calculo';
 import { CCAA, CCAA_PROV } from './ccaa-prov';
+import { hueco, cifraT, perT, lugarT, ordinalJuego, localeT, type TrJuegos } from './juegos-tr';
+import { numeroL } from './cifras-lengua';
 
 export type GraficaSerie = {
   id: string; nombre: string; unidad: string; decimales: number; grupo: string; fuente: string; enlace: string; moment?: string;
@@ -64,7 +66,7 @@ function cincoLugares(d: JuegoDuelo, r: () => number): OrdenaLugar[] | null {
   return null;
 }
 
-export function ordenaDelDia(J: JuegoDatos, fecha: string): OrdenaJuego | null {
+export function ordenaDelDia(J: JuegoDatos, fecha: string, T?: TrJuegos): OrdenaJuego | null {
   const numero = numeroDe(J, fecha);
   const r = azar(`ordena:${fecha}`);
   // Un tema es el dato, de provincias o de comunidades (al azar): así no sale el mismo dos días seguidos.
@@ -76,6 +78,17 @@ export function ordenaDelDia(J: JuegoDatos, fecha: string): OrdenaJuego | null {
     if (!sol) continue;
     let ver = baraja(sol, r);
     if (ver.every((x, i) => x === sol[i]) || ver.every((x, i) => x === sol[sol.length - 1 - i])) ver = [ver[1], ver[0], ...ver.slice(2)];
+    if (T) {
+      const D = T.X.datos[`d:${d.id}`], dd = d;
+      const nombre = D?.n ?? d.nombre, unidad = D?.u ?? d.unidad;
+      const tr = (x: OrdenaLugar): OrdenaLugar => ({ c: x.c, n: lugarT(T, dd.nivel, x.c, x.n), v: x.v, texto: cifraT(T, D, x.v, dd.decimales) });
+      const solT = sol.map(tr), verT = ver.map((x) => solT[sol.indexOf(x)]);
+      return {
+        numero, fecha, tema: nombre, unidad, nivel: d.nivel, pregunta: hueco(T.C.ordenaPregunta, { nombre, unidad }), periodo: perT(T, d.moment, d.t), t: d.t,
+        ...(d.moment ? { moment: d.moment } : {}), fuente: D?.f ?? d.fuente, enlace: D?.e ?? d.enlace, ...(d.nota ? { nota: D?.no ?? d.nota } : {}), ...(d.sufijo ? { sufijo: D ? D.s ?? '' : d.sufijo } : {}),
+        lugares: verT, solucion: solT,
+      };
+    }
     return {
       numero, fecha, tema: d.nombre, unidad: d.unidad, nivel: d.nivel, pregunta: `${d.nombre} (${d.unidad}). Ordena de más a menos.`, periodo: periodOf({ moment: d.moment }, d.t), t: d.t,
       ...(d.moment ? { moment: d.moment } : {}), fuente: d.fuente, enlace: d.enlace, ...(d.nota ? { nota: d.nota } : {}), ...(d.sufijo ? { sufijo: d.sufijo } : {}),
@@ -105,7 +118,7 @@ export type ProvinciaJuego = {
 const ccaaDe = (c: string) => { const k = Object.keys(CCAA_PROV).find((x) => CCAA_PROV[x].includes(c)); return k ? { k, n: CCAA[k] } : null; };
 const ordinal = (n: number) => `${n}.ª`;
 
-export function provinciaDelDia(J: JuegoDatos, X: JuegosDatos, fecha: string): ProvinciaJuego | null {
+export function provinciaDelDia(J: JuegoDatos, X: JuegosDatos, fecha: string, T?: TrJuegos): ProvinciaJuego | null {
   const numero = numeroDe(J, fecha);
   const r = azar(`provincia:${fecha}`);
   const duelos = J.duelos.filter((d) => d.nivel === 'provincia' && PISTAS.includes(d.id));
@@ -123,6 +136,12 @@ export function provinciaDelDia(J: JuegoDatos, X: JuegosDatos, fecha: string): P
       const abajo = 1 + xs.filter((x) => x.v < xs[i].v).length;
       // Lo extremo que es: 0 = en mitad de la tabla, 1 = la primera o la última.
       const extremo = Math.abs(i / (xs.length - 1) - 0.5) * 2;
+      if (T) {
+        const C = T.C, n = xs.length;
+        const puestoT = arriba <= abajo ? (arriba === 1 ? hueco(C.masAlta, { t: n }) : hueco(C.nMasAlta, { n: ordinalJuego(T.l, arriba), t: n }))
+          : (abajo === 1 ? hueco(C.masBaja, { t: n }) : hueco(C.nMasBaja, { n: ordinalJuego(T.l, abajo), t: n }));
+        return [{ d, v: xs[i].v, puesto: puestoT, extremo: d.id === 'poblacion' ? 2 : extremo }];
+      }
       const puesto = arriba <= abajo ? (arriba === 1 ? `la más alta de ${xs.length}` : `la ${ordinal(arriba)} más alta de ${xs.length}`) : (abajo === 1 ? `la más baja de ${xs.length}` : `la ${ordinal(abajo)} más baja de ${xs.length}`);
       return [{ d, v: xs[i].v, puesto, extremo: d.id === 'poblacion' ? 2 : extremo }];
     });
@@ -133,6 +152,22 @@ export function provinciaDelDia(J: JuegoDatos, X: JuegosDatos, fecha: string): P
     const cinco = baraja(destacadas, r).slice(0, poblacion ? 4 : 5);
     if (poblacion) cinco.unshift(poblacion);
     const una = CCAA_PROV[cc.k].length === 1;
+    if (T) {
+      const C = T.C, ccn = T.X.ccaa[cc.k] ?? cc.n;
+      return {
+        numero, fecha, provincia: { c: p.c, n: lugarT(T, 'provincia', p.c, p.n) }, comunidad: ccn, enlace: T.X.fichas[p.c] ?? `https://comovaespana.es${X.fichas[p.c] ?? '/territorios/'}`,
+        pistas: cinco.map(({ d, v, puesto }) => {
+          const D = T.X.datos[`d:${d.id}`];
+          return {
+            tema: D?.n ?? d.nombre, texto: `${cifraT(T, D, v, d.decimales)}${D ? D.s ?? '' : d.sufijo ?? ''}`, periodo: perT(T, d.moment, d.t), t: d.t, ...(d.moment ? { moment: d.moment } : {}),
+            puesto, fuente: D?.f ?? d.fuente, enlace: D?.e ?? d.enlace,
+          };
+        }),
+        pista_final: ['51', '52'].includes(p.c) ? C.ciudadAfrica : una ? hueco(C.unaProvincia, { cc: ccn }) : hueco(C.estaEn, { cc: ccn }),
+        intentos: INTENTOS_PROVINCIA,
+        provincias: [...nombres].map(([c, n]) => ({ c, n: lugarT(T, 'provincia', c, n) })).sort((a, b) => a.n.localeCompare(b.n, localeT(T.l))),
+      };
+    }
     return {
       numero, fecha, provincia: { c: p.c, n: p.n }, comunidad: cc.n, enlace: `https://comovaespana.es${X.fichas[p.c] ?? '/territorios/'}`,
       pistas: cinco.map(({ d, v, puesto }) => ({
@@ -164,8 +199,15 @@ export function rumbo(a: [number, number], b: [number, number]): { grados: numbe
 }
 
 /** Lo que se dice tras un intento: acierto o la distancia y el rumbo. */
-export function provinciaIntento(G: ProvinciaJuego, X: JuegosDatos, c: string) {
+export function provinciaIntento(G: ProvinciaJuego, X: JuegosDatos, c: string, T?: Pick<TrJuegos, 'l' | 'C'>) {
   const n = G.provincias.find((p) => p.c === c)?.n ?? c;
+  if (T) {
+    if (c === G.provincia.c) return { c, n, acierto: true, km: 0, grados: 0, hacia: '', texto: hueco(T.C.es, { n }) };
+    const a = X.centros[c], b = X.centros[G.provincia.c];
+    if (!a || !b) return { c, n, acierto: false, km: null, grados: 0, hacia: '', texto: hueco(T.C.noEs, { n }) };
+    const km = distanciaKm(a, b), rb = rumbo(a, b), hacia = T.C.rumbos[Math.round(rb.grados / 45) % 8];
+    return { c, n, acierto: false, km, grados: rb.grados, hacia, texto: hueco(T.C.noEsKm, { n, km: numeroL(T.l, km), hacia }) };
+  }
   if (c === G.provincia.c) return { c, n, acierto: true, km: 0, grados: 0, hacia: '', texto: `¡Es ${n}!` };
   const a = X.centros[c], b = X.centros[G.provincia.c];
   if (!a || !b) return { c, n, acierto: false, km: null, grados: 0, hacia: '', texto: `No es ${n}.` };
@@ -191,7 +233,7 @@ export function parecidos(a: string, b: string): boolean {
   return [...raices(b)].some((w) => A.has(w));
 }
 
-export function graficaDelDia(X: JuegosDatos, fecha: string): GraficaJuego | null {
+export function graficaDelDia(X: JuegosDatos, fecha: string, T?: TrJuegos): GraficaJuego | null {
   const numero = numeroDe(X, fecha);
   const r = azar(`grafica:${fecha}`);
   const [s] = rueda(X.graficas.filter((g) => g.puntos.some((p) => p.v !== g.puntos[0].v)), 'grafica', numero);
@@ -213,6 +255,23 @@ export function graficaDelDia(X: JuegosDatos, fecha: string): GraficaJuego | nul
   const max = s.puntos.reduce((a, b) => (b.v > a.v ? b : a));
   const u = s.puntos.at(-1)!;
   const per = periodOf({ moment: s.moment }, u.t);
+  if (T) {
+    const C = T.C, D = T.X.datos[`g:${s.id}`], nombre = D?.n ?? s.nombre, u2 = D?.u ?? s.unidad, pl = perT(T, s.moment, u.t);
+    const medida = s.unidad.startsWith('%') ? C.midePct : s.unidad.startsWith('€') ? C.mideEur : s.unidad === 'UE = 100' ? C.mideUe : /^por/.test(s.unidad) ? u2 : s.unidad ? hueco(C.mideEn, { u: u2 }) : C.mideIndice;
+    const texto = cifraT(T, D, u.v, s.decimales);
+    return {
+      numero, fecha, serie: { id: s.id, nombre, unidad: u2, decimales: s.decimales, ...(s.moment ? { moment: s.moment } : {}), fuente: D?.f ?? s.fuente, enlace: D?.e ?? s.enlace },
+      puntos: s.puntos, opciones: baraja([s, ...elegidas], r).map((g) => ({ id: g.id, nombre: T.X.datos[`g:${g.id}`]?.n ?? g.nombre })),
+      pistas: [
+        hueco(C.pistaAnos, { a0: ano(s.puntos[0].t), a1: ano(u.t), n: s.puntos.length }),
+        hueco(C.pistaMide, { medida }),
+        hueco(C.pistaMax, { y: ano(max.t), cifra: cifraT(T, D, max.v, s.decimales) }),
+        hueco(C.pistaGrupo, { grupo: D?.g ?? s.grupo }),
+      ],
+      solucion: hueco(C.solucionGrafica, { nombre, cifra: texto, per: pl, fuente: (D?.f ?? s.fuente).split(/[;(]/)[0].trim() }),
+      ultimo: { t: u.t, v: u.v, texto, periodo: pl },
+    };
+  }
   const unidad = s.unidad.startsWith('%') ? 'en porcentaje' : s.unidad.startsWith('€') ? 'en euros' : /^(por|UE)/.test(s.unidad) ? s.unidad.replace(/^UE = 100$/, 'como índice, con la UE = 100') : s.unidad ? `en ${s.unidad}` : 'como índice';
   return {
     numero, fecha, serie: { id: s.id, nombre: s.nombre, unidad: s.unidad, decimales: s.decimales, ...(s.moment ? { moment: s.moment } : {}), fuente: s.fuente, enlace: s.enlace },
@@ -238,7 +297,7 @@ export type AfinaJuego = {
 
 const redondoPaso = (x: number) => { const m = 10 ** Math.floor(Math.log10(x)); for (const k of [1, 2, 2.5, 5, 10]) if (k * m >= x) return k * m; return 10 * m; };
 
-export function afinaDelDia(J: JuegoDatos, fecha: string, X?: JuegosDatos): AfinaJuego | null {
+export function afinaDelDia(J: JuegoDatos, fecha: string, X?: JuegosDatos, T?: TrJuegos): AfinaJuego | null {
   const numero = numeroDe(J, fecha);
   const r = azar(`afina:${fecha}`);
   // Un día un dato de España y otro el de una provincia o comunidad: decenas de temas y cientos de lugares.
@@ -292,6 +351,25 @@ export function afinaDelDia(J: JuegoDatos, fecha: string, X?: JuegosDatos): Afin
     const centro = red((min + max) / 2);
     const inicio = centro === v ? red(min + (max - min) / 3) : centro;
     const per = periodOf({ moment }, t);
+    if (T) {
+      // Lo mismo, dicho en la lengua.
+      const C = T.C, D = T.X.datos[o.g ? `g:${o.g.id}` : o.u ? `u:${o.u.id}` : `d:${o.d!.id}`];
+      const temaT = D?.n ?? tema, s = sufijo ? D ? D.s ?? '' : sufijo : '', pl = perT(T, moment, t);
+      let pistaT: string | null = null, dondeT = donde === 'España' ? C.espana : donde;
+      if (o.g) { const u = o.g.puntos.at(-1)!; pistaT = hueco(C.ultimoDato, { per: perT(T, o.g.moment, u.t), cifra: cifraT(T, D, u.v, o.g.decimales) }); }
+      else if (o.u) pistaT = o.u.antes ? hueco(C.datoAnterior, { per: perT(T, o.u.moment, o.u.antes.t), cifra: `${cifraT(T, D, o.u.antes.v, o.u.decimales)}${s}` }) : null;
+      else {
+        const d = o.d!, xs = [...d.lugares].sort((a, b) => b.v - a.v), med = xs[Math.floor(xs.length / 2)];
+        const l = xs.find((x) => x.n === donde)!, otro = med.c === l.c ? xs[0] : med;
+        dondeT = lugarT(T, d.nivel, l.c, l.n);
+        pistaT = hueco(C.enLugar, { lugar: lugarT(T, d.nivel, otro.c, otro.n), cifra: `${cifraT(T, D, otro.v, d.decimales)}${s}` });
+      }
+      return {
+        numero, fecha, tema: temaT, pregunta: [temaT, donde === 'España' && tema.includes('España') ? '' : dondeT, pl].filter(Boolean).join(' · '), pista: pistaT,
+        min, max, paso, inicio, unidad: D?.u ?? unidad, decimales: dec,
+        valor: v, texto: `${cifraT(T, D, v, dec)}${s}`, periodo: pl, t, ...(moment ? { moment } : {}), fuente: D?.f ?? fuente, enlace: D?.e ?? enlace, ...(nota ? { nota: D?.no ?? nota } : {}),
+      };
+    }
     return {
       numero, fecha, tema, pregunta: pregunta || [tema, donde === 'España' && tema.includes('España') ? '' : donde, per].filter(Boolean).join(' · '), pista,
       min, max, paso, inicio, unidad, decimales: dec,
@@ -311,7 +389,7 @@ export type AnoJuego = {
   datos: { id: string; tema: string; texto: string; periodo: string; enlace: string; fuente: string }[];
 };
 
-export function anoDelDia(X: JuegosDatos, fecha: string): AnoJuego | null {
+export function anoDelDia(X: JuegosDatos, fecha: string, T?: TrJuegos): AnoJuego | null {
   const numero = numeroDe(X, fecha);
   const r = azar(`ano:${fecha}`);
   const todos = X.graficas.filter((g) => g.conocida).flatMap((g) => g.puntos.map((p) => Number(ano(p.t))));
@@ -330,7 +408,10 @@ export function anoDelDia(X: JuegosDatos, fecha: string): AnoJuego | null {
     if (tres.length < 3) continue;
     return {
       numero, fecha, ano: y, desde, hasta,
-      datos: tres.map((g) => { const p = g.puntos.find((q) => ano(q.t) === a.id)!; return { id: g.id, tema: g.nombre, texto: cifra(p.v, g.unidad, g.decimales), periodo: periodOf({ moment: g.moment }, p.t), enlace: g.enlace, fuente: g.fuente }; }),
+      datos: tres.map((g) => {
+        const p = g.puntos.find((q) => ano(q.t) === a.id)!;
+        if (T) { const D = T.X.datos[`g:${g.id}`]; return { id: g.id, tema: D?.n ?? g.nombre, texto: cifraT(T, D, p.v, g.decimales), periodo: perT(T, g.moment, p.t), enlace: D?.e ?? g.enlace, fuente: D?.f ?? g.fuente }; }
+        return { id: g.id, tema: g.nombre, texto: cifra(p.v, g.unidad, g.decimales), periodo: periodOf({ moment: g.moment }, p.t), enlace: g.enlace, fuente: g.fuente }; }),
     };
   }
   return null;
@@ -343,9 +424,10 @@ export const anoPuntos = (G: Pick<AnoJuego, 'ano'>, y: number) => Math.max(0, 10
 
 export type Cuadro = 'ok' | 'ko' | 'medio';
 /** Texto para compartir todos los juegos de un día. */
-export function textoJuegos(numero: number, filas: { nombre: string; cuadros: Cuadro[]; puntos: number }[], url: string): string {
+export function textoJuegos(numero: number, filas: { nombre: string; cuadros: Cuadro[]; puntos: number }[], url: string, T?: Pick<TrJuegos, 'C'>): string {
   const c = { ok: '🟩', ko: '🟥', medio: '🟨' };
-  return [`¿Cómo va España? · Juegos n.º ${numero} · ${filas.reduce((s, f) => s + f.puntos, 0)} puntos`, ...filas.map((f) => `${f.nombre} · ${f.puntos} ${f.cuadros.map((x) => c[x]).join('')}`), url].join('\n');
+  const total = filas.reduce((s, f) => s + f.puntos, 0);
+  return [T ? hueco(T.C.compartirJuegos, { n: numero, p: total }) : `¿Cómo va España? · Juegos n.º ${numero} · ${total} puntos`, ...filas.map((f) => `${f.nombre} · ${f.puntos} ${f.cuadros.map((x) => c[x]).join('')}`), url].join('\n');
 }
 /** Cinco cuadros para un juego de puntos (Afina, ¿En qué año?): uno por cada 20 puntos. */
 export const cuadrosPuntos = (p: number): Cuadro[] => [0, 1, 2, 3, 4].map((k) => (p >= (k + 1) * 20 ? 'ok' : p > k * 20 ? 'medio' : 'ko'));

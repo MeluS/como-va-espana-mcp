@@ -2,6 +2,7 @@
 // para que la página (en el navegador) y el servidor MCP (`juego_mas_o_menos`) den las mismas. Las cifras salen de
 // /juego/datos.json (lib/juego.ts), que se rehace con cada dato nuevo: siempre el último dato publicado, con su periodo.
 import { periodOf, fmtNumber } from './format';
+import { hueco, cifraT, redondaT, perT, lugarT, type TrJuegos } from './juegos-tr';
 // Los juegos comparan el dato con la precisión de cada serie. Redondear
 // a millones o quitar los decimales de «personas por hogar» oculta diferencias.
 export function cifraJuego(v: number, unidad: string, dec: number) {
@@ -88,7 +89,7 @@ function redondo(v: number, r: () => number): number {
   return Math.round(objetivo);
 }
 
-function duelo(d: JuegoDuelo, r: () => number, numero: number): JuegoPregunta | null {
+function duelo(d: JuegoDuelo, r: () => number, numero: number, T?: TrJuegos): JuegoPregunta | null {
   const xs = d.lugares;
   // La diferencia tiene que ser clara dentro de lo que varía el dato: en la esperanza de vida (81 a 86 años) un año ya es mucho.
   const vs = xs.map((x) => x.v), rango = Math.max(...vs) - Math.min(...vs);
@@ -102,6 +103,21 @@ function duelo(d: JuegoDuelo, r: () => number, numero: number): JuegoPregunta | 
     const per = periodOf({ moment: d.moment }, d.t);
     const ta = cifraJuego(a.v, d.unidad, d.decimales), tb = cifraJuego(b.v, d.unidad, d.decimales);
     const respuesta = b.v > a.v ? 'mas' : 'menos';
+    if (T) {
+      // Las mismas preguntas, dichas en la lengua.
+      const D = T.X.datos[`d:${d.id}`], C = T.C;
+      const nombre = D?.n ?? d.nombre, an = lugarT(T, d.nivel, a.c, a.n), bn = lugarT(T, d.nivel, b.c, b.n), s = D ? D.s ?? '' : d.sufijo ?? '';
+      const pl = perT(T, d.moment, d.t), la = cifraT(T, D, a.v, d.decimales), lb = cifraT(T, D, b.v, d.decimales);
+      return {
+        numero, tipo: 'duelo', tema: nombre,
+        contexto: hueco(C.contextoDuelo, { nombre, lugar: an, cifra: `${la}${s}`, per: pl }),
+        pregunta: (D?.p ?? d.pregunta).replace('{b}', bn).replace('{a}', an),
+        opciones: { mas: C.mas, menos: C.menos }, respuesta,
+        solucion: hueco(C.solucionDuelo, { r: respuesta === 'mas' ? C.mas : C.menos, b: bn, tb: lb, ta: la, a: an, s, per: pl }),
+        periodo: pl, t: d.t, ...(d.moment ? { moment: d.moment } : {}), fuente: D?.f ?? d.fuente, enlace: D?.e ?? d.enlace, ...(d.nota ? { nota: D?.no ?? d.nota } : {}),
+        conocido: { lugar: an, valor: a.v, texto: la }, oculto: { lugar: bn, valor: b.v, texto: lb },
+      };
+    }
     return {
       numero, tipo: 'duelo', tema: d.nombre,
       contexto: `${d.nombre} en ${a.n}: ${ta}${d.sufijo ?? ''} (${per}).`,
@@ -115,13 +131,28 @@ function duelo(d: JuegoDuelo, r: () => number, numero: number): JuegoPregunta | 
   return null;
 }
 
-function umbral(u: JuegoUmbral, r: () => number, numero: number): JuegoPregunta | null {
+function umbral(u: JuegoUmbral, r: () => number, numero: number, T?: TrJuegos): JuegoPregunta | null {
   const per = periodOf({ moment: u.moment }, u.ultimo.t);
   const c = Number(redondo(u.ultimo.v, r).toFixed(u.decimales));
   if (u.unidad.startsWith('%') && !u.unidad.includes('PIB') && c > 100) return null;
   const tc = cifraJuego(c, u.unidad, u.decimales).replace(/,0+(?=\D|$)/, ''), tv = cifraJuego(u.ultimo.v, u.unidad, u.decimales);
   if (cifraJuego(c, u.unidad, u.decimales) === tv) return null;
   const respuesta = u.ultimo.v > c ? 'mas' : 'menos';
+  if (T) {
+    const D = T.X.datos[`u:${u.id}`], C = T.C;
+    const nombre = D?.n ?? u.nombre, s = D ? D.s ?? '' : u.sufijo ?? '', pl = perT(T, u.moment, u.ultimo.t);
+    const lc = redondaT(T, D, c, u.decimales), lv = cifraT(T, D, u.ultimo.v, u.decimales);
+    return {
+      numero, tipo: 'umbral', tema: nombre,
+      contexto: u.antes ? hueco(C.contextoAntes, { nombre, per: perT(T, u.moment, u.antes.t), cifra: `${cifraT(T, D, u.antes.v, u.decimales)}${s}` })
+        : u.nombre.includes('España') ? fin(nombre) : hueco(C.enEspana, { nombre }),
+      pregunta: hueco(C.preguntaUmbral, { per: pl, c: lc }),
+      opciones: { mas: hueco(C.masDe, { c: lc }), menos: hueco(C.menosDe, { c: lc }) }, respuesta,
+      solucion: hueco(C.solucionUmbral, { r: respuesta === 'mas' ? C.mas : C.menos, cifra: `${lv}${s}`, per: pl }),
+      periodo: pl, t: u.ultimo.t, ...(u.moment ? { moment: u.moment } : {}), fuente: D?.f ?? u.fuente, enlace: D?.e ?? u.enlace, ...(u.nota ? { nota: D?.no ?? u.nota } : {}),
+      umbral: { valor: c, texto: lc }, dato: { valor: u.ultimo.v, texto: lv },
+    };
+  }
   const contexto = u.antes ? fin(`${u.nombre} ${enPer(periodOf({ moment: u.moment }, u.antes.t))}: ${cifraJuego(u.antes.v, u.unidad, u.decimales)}${u.sufijo ?? ''}`) : fin(u.nombre.includes('España') ? u.nombre : `${u.nombre} en España`);
   return {
     numero, tipo: 'umbral', tema: u.nombre,
@@ -137,7 +168,7 @@ const EN_ANOS: Record<number, string> = { 1: 'en un año', 5: 'en cinco años', 
 const HACE: Record<number, string> = { 1: 'un año antes', 5: 'cinco años antes', 10: 'diez años antes' };
 
 /** «¿Ha subido o bajado en uno, cinco o diez años?»: solo si el cambio es claro, para no preguntar por un redondeo. */
-function tendencia(u: JuegoUmbral, r: () => number, numero: number): JuegoPregunta | null {
+function tendencia(u: JuegoUmbral, r: () => number, numero: number, T?: TrJuegos): JuegoPregunta | null {
   const hs = (u.hace ?? []).filter((h) => h.v > 0 && Math.abs(u.ultimo.v - h.v) / h.v >= (h.anos === 1 ? 0.01 : 0.03)
     && cifraJuego(u.ultimo.v, u.unidad, u.decimales) !== cifraJuego(h.v, u.unidad, u.decimales));
   if (!hs.length) return null;
@@ -145,6 +176,20 @@ function tendencia(u: JuegoUmbral, r: () => number, numero: number): JuegoPregun
   const per = periodOf({ moment: u.moment }, u.ultimo.t), perH = periodOf({ moment: u.moment }, h.t);
   const tv = cifraJuego(u.ultimo.v, u.unidad, u.decimales), th = cifraJuego(h.v, u.unidad, u.decimales);
   const respuesta = u.ultimo.v > h.v ? 'mas' : 'menos';
+  if (T) {
+    const D = T.X.datos[`u:${u.id}`], C = T.C, k = h.anos === 1 ? 0 : h.anos === 5 ? 1 : 2;
+    const nombre = D?.n ?? u.nombre, s = D ? D.s ?? '' : u.sufijo ?? '', pl = perT(T, u.moment, u.ultimo.t);
+    const lv = cifraT(T, D, u.ultimo.v, u.decimales), lh = cifraT(T, D, h.v, u.decimales);
+    return {
+      numero, tipo: 'tendencia', tema: nombre,
+      contexto: hueco(C.contextoAntes, { nombre, per: perT(T, u.moment, h.t), cifra: `${lh}${s}` }),
+      pregunta: hueco(C.preguntaTendencia, { plazo: C.enAnos[k], per: pl }),
+      opciones: { mas: C.subido, menos: C.bajado }, respuesta,
+      solucion: hueco(C.solucionTendencia, { r: respuesta === 'mas' ? C.subido : C.bajado, cifra: `${lv}${s}`, per: pl, antes: lh, hace: C.antes[k] }),
+      periodo: pl, t: u.ultimo.t, ...(u.moment ? { moment: u.moment } : {}), fuente: D?.f ?? u.fuente, enlace: D?.e ?? u.enlace, ...(u.nota ? { nota: D?.no ?? u.nota } : {}),
+      umbral: { valor: h.v, texto: lh }, dato: { valor: u.ultimo.v, texto: lv },
+    };
+  }
   return {
     numero, tipo: 'tendencia', tema: u.nombre,
     contexto: fin(`${u.nombre} ${enPer(perH)}: ${th}${u.sufijo ?? ''}`),
@@ -161,7 +206,7 @@ function tendencia(u: JuegoUmbral, r: () => number, numero: number): JuegoPregun
  * tipo, de cinco temas distintos, en orden repetible. Los temas van en una rueda fija que avanza cada día, para que
  * no se repitan hasta haber pasado por todos; lo que cambia al azar del día es el lugar, la cifra y el plazo.
  */
-export function juegoDelDia(D: JuegoDatos, fecha: string) {
+export function juegoDelDia(D: JuegoDatos, fecha: string, T?: TrJuegos) {
   const numero = numeroDe(D, fecha);
   const r = azar(`mas-o-menos:${fecha}`);
   const baraja = <T>(xs: T[], rr: () => number) => { const a = [...xs]; for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(rr() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; };
@@ -182,7 +227,7 @@ export function juegoDelDia(D: JuegoDatos, fecha: string) {
     const n = preguntas.length + 1;
     for (const x of ruedas[tipo] as (JuegoDuelo | JuegoUmbral)[]) {
       if (temas.has(tema(x.id))) continue;
-      const p = tipo === 'duelo' ? duelo(x as JuegoDuelo, r, n) : tipo === 'umbral' ? umbral(x as JuegoUmbral, r, n) : tendencia(x as JuegoUmbral, r, n);
+      const p = tipo === 'duelo' ? duelo(x as JuegoDuelo, r, n, T) : tipo === 'umbral' ? umbral(x as JuegoUmbral, r, n, T) : tendencia(x as JuegoUmbral, r, n, T);
       if (p) { temas.add(tema(x.id)); preguntas.push(p); break; }
     }
   }
@@ -191,6 +236,7 @@ export function juegoDelDia(D: JuegoDatos, fecha: string) {
 
 
 /** Texto para compartir el resultado: «¿Más o menos? n.º 3 · 4/5» y una fila de cuadros. */
-export function textoCompartir(numero: number, aciertos: boolean[], url: string): string {
+export function textoCompartir(numero: number, aciertos: boolean[], url: string, T?: Pick<TrJuegos, 'C'>): string {
+  if (T) return `${hueco(T.C.compartirMasMenos, { n: numero, a: aciertos.filter(Boolean).length, t: aciertos.length })}\n${aciertos.map((a) => (a ? '🟩' : '🟥')).join('')}\n${url}`;
   return `¿Más o menos? n.º ${numero} · ${aciertos.filter(Boolean).length}/${aciertos.length}\n${aciertos.map((a) => (a ? '🟩' : '🟥')).join('')}\n${url}`;
 }
