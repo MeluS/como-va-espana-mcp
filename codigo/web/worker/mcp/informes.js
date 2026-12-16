@@ -4,9 +4,10 @@
 // comunidades, las notas para la prensa local.
 import { z } from 'zod';
 import { cargar } from './datos.js';
-import { Aviso, texto } from './comun.js';
+import { Aviso, texto, enLenguas } from './comun.js';
 import { placeKey } from '../../src/lib/preguntas.ts';
 import { SITE, SITE_NAME } from '../../src/lib/reuse.ts';
+import { comoVaHref } from '../../src/i18n/paginas/como-va.ts';
 
 const NIVEL = { municipio: 'muni', provincia: 'prov', comunidad: 'ccaa' };
 // Nombres de provincia en otra lengua o en su forma antigua.
@@ -87,6 +88,8 @@ async function informeDeLugar(ctx, args) {
     otros_lugares_con_ese_nombre: c.length > 1 ? c.slice(1, 6).map((x) => `${x.nombre}${x.provincia ? ` (${x.provincia})` : ''}, ${TIPO[x.nivel]}`) : undefined,
     ficha_completa: `${SITE}${inf.ficha}`,
     enlace,
+    // El informe en otra lengua: solo el enlace (las cifras van una vez, arriba); con `idioma`, solo esa lengua.
+    ...enLenguas(args.idioma, (l) => comoVaHref(l, inf.slug)),
     como_citar: `${inf.titulo}, ${SITE_NAME} (${enlace}). Cada cifra con su periodo y su fuente oficial.`,
   };
   return JSON.parse(JSON.stringify(out));
@@ -99,6 +102,7 @@ export const INFORMES = [{
   entrada: z.object({
     lugar: texto(120).describe('Nombre del lugar: «Palencia», «provincia de Palencia», «Castilla y León». Si hay varios municipios con el mismo nombre, añade la provincia: «Villanueva, Córdoba».'),
     tipo: z.enum(['municipio', 'provincia', 'comunidad']).optional().describe('Si el nombre es a la vez municipio y provincia (Palencia, Soria…), cuál quieres. Sin él, el municipio.'),
+    idioma: z.enum(['es', 'en', 'ca', 'gl', 'eu']).optional().describe('Lengua en la que habla la persona (`es`, `en`, `ca`, `gl` o `eu`). Con ella, el informe en otra lengua (`en_ingles`, `otras_lenguas`) va solo en esa lengua, o no va si es `es`; sin ella, van las cuatro.'),
   }),
   salida: z.object({
     lugar: z.string(), tipo: z.string(), titulo: z.string(), enlace: z.string(), como_citar: z.string(),

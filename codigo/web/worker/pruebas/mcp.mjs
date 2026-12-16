@@ -518,6 +518,9 @@ await caso('informe_de_lugar', { lugar: 'Palencia' }, 'ok', (o) => assert.ok(o.t
 await caso('informe_de_lugar', { lugar: 'Palencia', tipo: 'provincia' }, 'ok', (o) => assert.ok(o.tipo === 'provincia' && o.enlace.endsWith('/como-va/provincia-de-palencia/') && o.notas_de_prensa?.length && !o.cuentas_del_ayuntamiento, `informe de la provincia de Palencia: ${JSON.stringify(o).slice(0, 400)}`));
 await caso('informe_de_lugar', { lugar: 'Comunidad de Madrid' }, 'ok', (o) => assert.ok(o.tipo === 'comunidad' && o.cifras.length >= 10, `informe de Madrid: ${JSON.stringify(o).slice(0, 300)}`));
 await caso('informe_de_lugar', { lugar: 'Villaninguna del Monte' }, 'aviso');
+await caso('informe_de_lugar', { lugar: 'Palencia', tipo: 'provincia', idioma: 'gl' }, 'ok', (o) => assert.ok(o.otras_lenguas?.gl?.enlace === 'https://comovaespana.es/gl/como-vai/provincia-de-palencia/' && !o.en_ingles && !o.otras_lenguas.ca, `informe en gallego: ${JSON.stringify(o.otras_lenguas)}`));
+await caso('informe_de_lugar', { lugar: 'Palencia', idioma: 'es' }, 'ok', (o) => assert.ok(!o.en_ingles && !o.otras_lenguas, 'en castellano, sin enlaces a otras lenguas'));
+await caso('informe_de_lugar', { lugar: 'Palencia' }, 'ok', (o) => assert.ok(o.en_ingles?.enlace === 'https://comovaespana.es/en/how-is/palencia/' && o.otras_lenguas?.eu?.enlace === 'https://comovaespana.es/eu/nola-doa/palencia/', `informe en las cuatro lenguas: ${JSON.stringify([o.en_ingles, o.otras_lenguas])}`));
 // Asilo (Eurostat): el buscador lo encuentra y la ficha avisa del cambio de definición de julio de 2026.
 await caso('buscar_indicadores', { consulta: 'solicitudes de asilo' }, 'ok', (o) => assert.ok(o.indicadores?.slice(0, 2).some((x) => x.id === 'solicitudes-asilo'), 'el buscador no encuentra el asilo'));
 await caso('consultar_indicador', { indicador: 'asilo-reconocimiento-pct' }, 'ok', (o) => assert.ok(o.ultimo_dato?.valor > 0 && o.ultimo_dato?.valor < 100 && /^\d{4}-Q\d|trimestre/.test(JSON.stringify(o.ultimo_dato)), `asilo aceptado: ${JSON.stringify(o).slice(0, 300)}`));
@@ -1850,8 +1853,8 @@ if (hayDist) {
     // El widget de un lugar lo genera el Worker (worker/widget-lugar.js): lo prueban widget-lugar.mjs y el bloque de arriba.
     if (sinQ.startsWith('/insertar/lugar/')) continue;
     // Las fichas de los municipios de menos de 1.000 habitantes no son ficheros: las sirve el Worker (worker/municipios-pequenos.js).
-    // Y las de los municipios en inglés, catalán, gallego y euskera (worker/municipios-lenguas.js).
-    if ((sinQ.startsWith('/municipio/') || sinQ.startsWith('/como-va/') || /^\/(en\/municipality|ca\/municipi|gl\/concello|eu\/udalerria)\//.test(sinQ)) && !fs.existsSync(f)) {
+    // Y las de los municipios y los informes «Cómo va» en inglés, catalán, gallego y euskera (worker/municipios-lenguas.js, worker/como-va.js).
+    if ((sinQ.startsWith('/municipio/') || sinQ.startsWith('/como-va/') || /^\/(en\/municipality|ca\/municipi|gl\/concello|eu\/udalerria|en\/how-is|ca\/com-va|gl\/como-vai|eu\/nola-doa)\//.test(sinQ)) && !fs.existsSync(f)) {
       if (!html.has(sinQ)) { const r = await fetch(new URL(sinQ, URL_MCP)); html.set(sinQ, r.ok ? await r.text() : null); }
       const pag = html.get(sinQ);
       if (pag == null) { rotos++; fallos.push(`Enlace que no existe: ${u}\n    en ${de}`); }
