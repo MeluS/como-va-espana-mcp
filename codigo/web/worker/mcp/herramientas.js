@@ -42,6 +42,7 @@ import { CCAA_EN, provinciaL, territorioHrefL, municipioHrefL } from '../../src/
 import { europaHref } from '../../src/i18n/paginas/europa.ts';
 import { compararTerritoriosHref } from '../../src/i18n/paginas/comparar-territorios.ts';
 import { graficaMedidaHref } from '../../src/i18n/paginas/grafica-medida.ts';
+import { mapaHref } from '../../src/i18n/paginas/mapa.ts';
 import { zonaDeMunicipio } from '../../src/lib/zonas-tensionadas.ts';
 import { agrupar, ESENCIALES } from '../../src/lib/temas.ts';
 
@@ -1673,7 +1674,8 @@ async function compararTerritorios(ctx, args) {
     const q = `?${k === 'prov' ? 'n=prov&' : ''}i=${encodeURIComponent(x.id)}`;
     out.comparador = `${SITE}/comparar/${q}`;
     if (args.idioma !== 'es') {
-      const de = (l) => ({ comparador: `${SITE}${compararTerritoriosHref(l)}${q}` });
+      // Y el mapa interactivo en esa lengua, con el mismo dato, nivel y periodo.
+      const de = (l) => ({ comparador: `${SITE}${compararTerritoriosHref(l)}${q}`, ...(out.mapa ? { mapa: out.mapa.replace(`${SITE}/mapa/`, `${SITE}${mapaHref(l)}`) } : {}) });
       if (!args.idioma || args.idioma === 'en') out.en_ingles = de('en');
       const otras = LENGUAS.filter((l) => !args.idioma || args.idioma === l);
       if (otras.length) out.otras_lenguas = Object.fromEntries(otras.map((l) => [l, de(l)]));
@@ -2060,7 +2062,7 @@ export const INDICADORES = [
   {
     nombre: 'comparar_territorios',
     titulo: 'Clasificación por comunidades, provincias, municipios o países de la UE',
-    descripcion: 'Ordena las comunidades autónomas, las provincias, los municipios o los 27 países de la UE según un indicador, con su último dato. Con comunidades o provincias, `mapa` enlaza ese mismo dato pintado en el mapa interactivo de la web, para que el usuario lo vea y se mueva por él. Con `municipios`, la lista es la de los de más de 20.000 habitantes (población, renta, paro, vivienda, criminalidad, cuentas del ayuntamiento y otras 25 cifras) y `entre_todos_los_municipios` da los primeros y los últimos de los 8.100. Con `dentro_de`, los municipios de una provincia o comunidad, también los pequeños. Con `medida: "personas"` y el paro registrado, el número de parados de cada municipio. Úsalo para «¿qué comunidad tiene más paro?», «provincias con la vivienda más cara», «municipios más ricos», «pueblo de Teruel con menos habitantes» o «¿qué puesto ocupa España en la UE en deuda pública?».',
+    descripcion: 'Ordena las comunidades autónomas, las provincias, los municipios o los 27 países de la UE según un indicador, con su último dato. Con comunidades o provincias, `mapa` enlaza ese mismo dato pintado en el mapa interactivo de la web, para que el usuario lo vea y se mueva por él. Con `municipios`, la lista es la de los de más de 20.000 habitantes (población, renta, paro, vivienda, criminalidad, cuentas del ayuntamiento y otras 25 cifras) y `entre_todos_los_municipios` da los primeros y los últimos de los 8.100. Con `dentro_de`, los municipios de una provincia o comunidad, también los pequeños. Con `medida: "personas"` y el paro registrado, el número de parados de cada municipio. Úsalo para «¿qué comunidad tiene más paro?», «provincias con la vivienda más cara», «municipios más ricos», «pueblo de Teruel con menos habitantes» o «¿qué puesto ocupa España en la UE en deuda pública?». En comunidades y provincias trae `comparador` y `mapa` (el comparador y el mapa interactivo de la web con ese dato), y en `en_ingles` y `otras_lenguas` los mismos en inglés, catalán, gallego y euskera (con `idioma`, solo esa lengua).',
     entrada: z.object({
       indicador: texto().describe(INDICADOR),
       periodo: texto(10).optional().describe('Corte exacto de la clasificación, por ejemplo 2026-11, 2025-Q2 o 2024. Si falta, se indica sin sustituir el periodo.'),
