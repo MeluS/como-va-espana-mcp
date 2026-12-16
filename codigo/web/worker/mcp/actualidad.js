@@ -22,6 +22,7 @@ import { Aviso, VIA, n, pct, eur, fechaLarga, fechaHora, slug, sinVacios, termin
 import { calculadorasHref } from '../../src/i18n/paginas/calculadoras.ts';
 import { reciboHref } from '../../src/i18n/paginas/recibo.ts';
 import { preciosDiaHref } from '../../src/i18n/paginas/precios-dia.ts';
+import { contratosHref } from '../../src/i18n/paginas/contratos.ts';
 import { inflacionHref } from '../../src/i18n/paginas/inflacion.ts';
 import { previsionesHref } from '../../src/i18n/paginas/previsiones.ts';
 import { impuestosHref } from '../../src/i18n/paginas/impuestos.ts';
@@ -289,7 +290,10 @@ async function medios(ctx, args) {
 
 const NIVEL_SUBV = { estatal: 'estatal', autonomica: 'autonómica', local: 'local' };
 
-async function contratos(ctx, args) {
+// Con el enlace a la página en inglés, catalán, gallego o euskera (`idioma`: solo el de la conversación).
+const contratos = async (ctx, args) => ({ ...(await contratosDatos(ctx, args)), ...enLenguas(args.idioma, contratosHref) });
+
+async function contratosDatos(ctx, args) {
   const K = await leer(ctx, '/mcp-datos/contratos.json', 'los contratos y las subvenciones');
   const C = K.contratos;
   const S = K.subvenciones;
@@ -1948,6 +1952,7 @@ export const ACTUALIDAD = [
       adjudicadas: z.boolean().optional().describe('En `licitaciones`: solo las ya adjudicadas.'),
       ano: z.coerce.number().int().min(2000).max(2100).optional().describe('En `beneficiarios`: el año (por defecto, el último).'),
       limite: limite(50, 12),
+      idioma: IDIOMA_CONVERSACION,
     }),
     hacer: contratos,
   },

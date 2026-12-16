@@ -1332,6 +1332,7 @@ await caso('contratos_y_subvenciones', { ver: 'doce_meses' }, 'ok', (o) => {
   assert.ok(o.por_procedimiento.some((p) => p.nombre === 'Abierto') && o.por_tipo_de_organo.length >= 4 && /#doce-meses$/.test(o.enlace), 'faltan los repartos o el enlace');
 });
 await caso('contratos_y_subvenciones', { ver: 'organos', consulta: 'ayuntamiento', limite: 5 }, 'ok', (o) => assert.ok(o.organos.length === 5 && o.organos.every((x) => /ayuntamiento/i.test(`${x.organo} ${x.tipo}`)), `órganos: ${JSON.stringify(o.organos).slice(0, 300)}`));
+await caso('contratos_y_subvenciones', { ver: 'doce_meses', idioma: 'gl' }, 'ok', (o) => assert.ok(!o.en_ingles && Object.keys(o.otras_lenguas ?? {}).join() === 'gl' && o.otras_lenguas.gl.enlace === 'https://comovaespana.es/gl/contratos-e-subvencions/', `contratos en gallego: ${JSON.stringify([o.en_ingles, o.otras_lenguas])}`));
 await caso('contratos_y_subvenciones', { ver: 'adjudicatarios' }, 'ok', (o) => assert.ok(JSON.stringify(o).includes(' a '), 'los adjudicatarios deben decir su periodo'));
 await caso('contratos_y_subvenciones', {}, 'ok', (o) => assert.ok(o.contratacion_doce_meses?.adjudicado?.importe > 1e10, 'el resumen debe traer el año de contratos'));
 await caso('contratos_y_subvenciones', { ver: 'licitaciones', consulta: 'limpieza', limite: 5 });
