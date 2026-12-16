@@ -867,6 +867,9 @@ async function lugaresDe(ctx, texto, tipo, indicador) {
     });
   }
   if (!raw) throw new Aviso('Falta `lugar`: el nombre de un municipio, una provincia o una comunidad autónoma.');
+  if (/^(espana|spain|conjunto de espana|total nacional|nacional)$/.test(norm(raw))) {
+    throw new Aviso('Esta herramienta da municipios, provincias y comunidades. Para el conjunto de España usa `consultar_indicador` (un dato y su serie) o `resumen_de_espana` (los principales).', { lugar_solicitado: raw });
+  }
   if (/^\d{5}$/.test(raw)) {
     const f = await cargar(ctx, `/mcp-datos/municipios/${raw.slice(0, 2)}.json`);
     const k = f?.rows.findIndex((r) => r[0] === raw) ?? -1;
@@ -1184,6 +1187,16 @@ async function consultarTerritorio(ctx, args) {
           const [codigo, p] = propias[0];
           lista = [{ nivel, codigo, nombre: p.n, href: p.h, padre: comunidad.nombre }];
         }
+      }
+    }
+    // «Valencia» como comunidad es la Comunidad Valenciana: la de su provincia, si el nombre es de una provincia.
+    if (!lista.length && nivel === 'ccaa') {
+      const prov = candidatos.find(l => l.nivel === 'prov');
+      if (prov) {
+        const [provincias, comunidades] = await Promise.all([cargar(ctx, '/mcp-datos/territorios/prov.json'), cargar(ctx, '/mcp-datos/territorios/ccaa.json')]);
+        const codigo = provincias?.regions?.[prov.codigo]?.c;
+        const c = codigo && comunidades?.regions?.[codigo];
+        if (c) lista = [{ nivel, codigo, nombre: c.n, href: c.h, padre: '' }];
       }
     }
     if (!lista.length) throw new Aviso(`No se encontró «${args.lugar}» como ${args.tipo}.`, { parecidos: candidatos.map(enListaDe) });

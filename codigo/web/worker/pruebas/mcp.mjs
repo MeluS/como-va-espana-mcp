@@ -279,6 +279,9 @@ await caso('consultar_indicador', { indicador: 'llegadas-irregulares-canarias' }
 // Ingresos de los autónomos (Agencia Tributaria, autonomos_irpf.py): la búsqueda lo encuentra y trae comunidades.
 await caso('buscar_indicadores', { consulta: 'cuánto ganan los autónomos' }, 'ok', (o) => assert.ok(o.indicadores?.some((i) => i.id === 'rendimiento-medio-autonomos'), `sin rendimiento-medio-autonomos: ${JSON.stringify(o).slice(0, 300)}`));
 await caso('consultar_territorio', { lugar: 'Madrid', tipo: 'comunidad', indicador: 'rendimiento-medio-autonomos' }, 'ok', (o) => assert.ok(/Agencia Tributaria/.test(JSON.stringify(o)) && /\d{4}/.test(JSON.stringify(o)), `autónomos en Madrid: ${JSON.stringify(o).slice(0, 300)}`));
+// «Valencia» como comunidad es la Comunidad Valenciana, y «España» remite a las herramientas nacionales (errores vistos en ChatGPT).
+await caso('consultar_territorio', { lugar: 'Valencia', tipo: 'comunidad', indicador: 'tasa-paro' }, 'ok', (o) => assert.ok(/Comunidad Valenciana/.test(JSON.stringify(o.lugar ?? o)), `Valencia como comunidad: ${JSON.stringify(o).slice(0, 300)}`));
+await caso('consultar_territorio', { lugar: 'España' }, 'aviso', (o) => assert.ok(/consultar_indicador/.test(o.error), `España en consultar_territorio: ${JSON.stringify(o).slice(0, 300)}`), true);
 // Hoteles (Coyuntura Turística Hotelera del INE): el indicador y su provincia.
 // Una sección con más indicadores de los que caben en una página se recorre entera con `saltar`.
 await caso('buscar_indicadores', { seccion: 'servicios-publicos', limite: 100, saltar: 100 }, 'ok', (o) => {
