@@ -1358,6 +1358,7 @@ await caso('datos_a_fondo', { tema: 'espana_en_el_mundo', consulta: 'esperanza d
 // Cuña fiscal y pensión frente al último sueldo (OCDE).
 await caso('datos_a_fondo', { tema: 'espana_en_el_mundo', consulta: 'cuña fiscal' }, 'ok', (o) => assert.ok(o.id === 'cuna-fiscal' && /coste laboral/.test(o.unidad ?? '') && o.puesto_de_mayor_a_menor, `cuña fiscal: ${JSON.stringify(o).slice(0, 300)}`));
 // Precios y mercados del día (/mercados/del-dia/): cada precio con su fecha, su cambio y si es mejor o peor para el bolsillo.
+await caso('datos_a_fondo', { tema: 'precios_del_dia', idioma: 'ca' }, 'ok', (o) => assert.ok(o.otras_lenguas?.ca?.enlace?.endsWith('/ca/mercats/del-dia/') && !o.en_ingles, JSON.stringify(o.otras_lenguas)));
 await caso('datos_a_fondo', { tema: 'precios_del_dia' }, 'ok', (o) => {
   const todos = o.grupos.flatMap((g) => g.precios);
   for (const id of ['gasolina-95-estaciones', 'gasoleo-a-estaciones', 'euribor-12m-diario', 'brent', 'oro', 'ibex-35', 'bono-10-anos-diario']) assert.ok(todos.some((p) => p.indicador === id), `falta ${id}`);

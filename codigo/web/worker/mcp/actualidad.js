@@ -21,6 +21,7 @@ import { recogida } from './recogida.js';
 import { Aviso, VIA, n, pct, eur, fechaLarga, fechaHora, slug, sinVacios, terminos, registroDe, buscarLineas, texto, limite, enLenguas, enLenguas as enLenguasWeb } from './comun.js';
 import { calculadorasHref } from '../../src/i18n/paginas/calculadoras.ts';
 import { reciboHref } from '../../src/i18n/paginas/recibo.ts';
+import { preciosDiaHref } from '../../src/i18n/paginas/precios-dia.ts';
 import { inflacionHref } from '../../src/i18n/paginas/inflacion.ts';
 import { previsionesHref } from '../../src/i18n/paginas/previsiones.ts';
 import { impuestosHref } from '../../src/i18n/paginas/impuestos.ts';
@@ -523,7 +524,7 @@ async function aFondo(ctx, args) {
       como_leer: '`sentido` dice si sube o baja; `para_el_bolsillo`, si el cambio es bueno o malo para quien paga o ahorra (sube la gasolina: peor; sube la bolsa: mejor). El euro-dólar, el oro y el tipo del BCE no son ni mejor ni peor. Cada cifra lleva su propia fecha: no todas son del mismo día.',
       grupos,
       como_seguir: '`consultar_indicador` con el `indicador` da la serie entera, la cita y la gráfica; `parametros_oficiales` da el euríbor oficial del BOE; `calculadoras` con `cuota_hipoteca` calcula una hipoteca.',
-      enlace, como_citar: `Precios y mercados del día, ${VIA} (${enlace}), con la fuente de cada cifra.`,
+      enlace, ...enLenguasWeb(args.idioma, preciosDiaHref), como_citar: `Precios y mercados del día, ${VIA} (${enlace}), con la fuente de cada cifra.`,
     };
   }
   if (tema === 'presion_y_esfuerzo_fiscal') {

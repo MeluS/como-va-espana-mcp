@@ -45,7 +45,8 @@ export const SIN_DIARIO: Record<string, string> = {
 /** Precios que no son de España: la gráfica no los etiqueta como «España». */
 export const INTERNACIONAL = new Set(['brent', 'oro', 'euro-dolar', 'tipo-bce', 'euribor-12m-diario']);
 
-export type Cambio = { etiqueta: string; desde: string; texto: string; dir: 'up' | 'down' | 'flat'; tono: 'good' | 'bad' | 'neutral' };
+/** `n`, `modo` y `dec`: la cifra del cambio sin signo y cómo se lee (céntimos, puntos o %), para escribirla en otra lengua. */
+export type Cambio = { etiqueta: string; desde: string; texto: string; dir: 'up' | 'down' | 'flat'; tono: 'good' | 'bad' | 'neutral'; n: number; modo: 'cent' | 'pp' | 'pct'; dec: number };
 export type Ficha = {
   id: string; nombre: string; nombre_largo: string; nota: string | null; unidad: string; decimales: number; diaria: boolean;
   fuente: string; url: string | null; better: string;
@@ -70,18 +71,18 @@ export function haceDias(pts: Point[], dias: number): Point | null {
 /** Cambio entre dos datos con la unidad que se entiende: céntimos en €/litro, puntos en tipos, % en el resto. */
 export function cambio(ind: Pick<Indicator, 'unit' | 'decimals' | 'better' | 'delta'>, a: Point, b: Point, etiqueta: string): Cambio {
   const d = b.v - a.v;
-  let texto: string; let cero: boolean;
+  let texto: string; let cero: boolean; let n: number; let modo: Cambio['modo']; let dec = 1;
   if (ind.unit === '€/litro') {
-    const c = d * 100; cero = Math.abs(c) < 0.05; texto = `${fmtNumber(Math.abs(c), 1)} cént.`;
+    const c = d * 100; cero = Math.abs(c) < 0.05; texto = `${fmtNumber(Math.abs(c), 1)} cént.`; n = Math.abs(c); modo = 'cent';
   } else if ((ind.delta ?? (ind.unit === '%' ? 'pp' : 'pct')) === 'pp') {
-    const dec = Math.min(ind.decimals ?? 2, 2); cero = Math.abs(d) < 0.5 * 10 ** -dec; texto = `${fmtNumber(Math.abs(d), dec)} puntos`;
+    dec = Math.min(ind.decimals ?? 2, 2); cero = Math.abs(d) < 0.5 * 10 ** -dec; texto = `${fmtNumber(Math.abs(d), dec)} puntos`; n = Math.abs(d); modo = 'pp';
   } else {
-    const p = a.v ? (d / Math.abs(a.v)) * 100 : 0; cero = Math.abs(p) < 0.05; texto = `${fmtNumber(Math.abs(p), 1)} %`;
+    const p = a.v ? (d / Math.abs(a.v)) * 100 : 0; cero = Math.abs(p) < 0.05; texto = `${fmtNumber(Math.abs(p), 1)} %`; n = Math.abs(p); modo = 'pct';
   }
   const dir = cero ? 'flat' : d > 0 ? 'up' : 'down';
   const b2 = ind.better ?? 'neutral';
   const tono = dir === 'flat' || b2 === 'neutral' ? 'neutral' : dir === b2 ? 'good' : 'bad';
-  return { etiqueta, desde: a.t, texto: dir === 'flat' ? 'sin cambio' : `${dir === 'up' ? '+' : '−'}${texto}`, dir, tono };
+  return { etiqueta, desde: a.t, texto: dir === 'flat' ? 'sin cambio' : `${dir === 'up' ? '+' : '−'}${texto}`, dir, tono, n, modo, dec };
 }
 
 function ficha(ind: Indicator): Ficha | null {
