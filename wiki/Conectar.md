@@ -4,6 +4,14 @@ En todos los programas es lo mismo: dirección `https://comovaespana.es/mcp`, tr
 
 ## Claude (web, escritorio y móvil)
 
+¿Cómo va España? está en el directorio de conectores de Claude desde el 16 de diciembre de 2026.
+
+1. Abre [¿Cómo va España? en Claude](https://claude.ai/directory/connectors/como-va-espana), o búscalo en [el directorio de Claude](https://claude.ai/directory).
+2. Pulsa **Conectar**. No pide cuenta ni contraseña.
+3. En una conversación nueva, pregúntale por un dato de España.
+
+Si tu cuenta no lo encuentra en el directorio, añádelo a mano:
+
 1. Abre [Personalizar → Conectores](https://claude.ai/customize/connectors).
 2. Pulsa «Añadir» → «Añadir conector personalizado».
 3. Nombre: «Cómo va España». URL: `https://comovaespana.es/mcp`.
