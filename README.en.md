@@ -37,7 +37,7 @@ It is in [Claude's connector directory](https://claude.ai/directory/connectors/c
 
 > This repository is the server's public guide and, for transparency, its [source code](codigo/LEEME.en.md). The server is already running at `comovaespana.es/mcp`; you don't need to download or run anything from here.
 
-> **Language:** the server answers in Spanish, and indicator and source names are in Spanish. Ask your assistant in any language and it will translate.
+> **Language:** the server answers in Spanish, and indicator and source names are in Spanish. Ask your assistant in any language and it will translate. The website is in Spanish, English, Catalan, Galician and Basque: tools that support it take `idioma` (`es`, `en`, `ca`, `gl`, `eu`) and add the link to the same page in that language.
 
 ---
 
@@ -862,7 +862,7 @@ INE, Eurostat, Bank of Spain, ECB, Social Security, SEPE, Ministry of Labour, Mi
 
 ## How to connect
 
-In every case: address `https://comovaespana.es/mcp`, HTTP transport (Streamable HTTP) and **no authentication**. Each app's menus change often; up-to-date steps (in Spanish) are at [comovaespana.es/mcp](https://comovaespana.es/mcp/#conectar).
+In every case: address `https://comovaespana.es/mcp`, HTTP transport (Streamable HTTP) and **no authentication**. Each app's menus change often; up-to-date steps are at [comovaespana.es/en/mcp](https://comovaespana.es/en/mcp/).
 
 ### Claude (web, desktop and mobile)
 
