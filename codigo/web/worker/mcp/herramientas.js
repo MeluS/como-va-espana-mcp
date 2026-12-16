@@ -237,7 +237,7 @@ function cambioEnIntervalo(x, puntos, args) {
   const verbo = dif > 0 ? 'Sube' : dif < 0 ? 'Baja' : 'Sin cambios';
   // «Del tercer trimestre de 2019 al…», «del 1 de enero de 2019 al…»; «de noviembre de 2019 a…», «de 2019 a…».
   const a = periodOf(x.ind, ini.t), conArticulo = /^(?:\d+ de |primer|segundo|tercer|cuarto)/.test(a);
-  const cuanto = pp ? `${fmtNumber(Math.abs(dif), Math.min(dec, 2))} ${Math.abs(dif) === 1 ? 'punto' : 'puntos'}` : `${valueText(x.ind, Math.abs(dif))}${pc !== null ? ` (${fmtNumber(Math.abs(pc), 1)} %)` : ''}`;
+  const cuanto = pp ? `${fmtNumber(Math.abs(dif), Math.min(dec, 2))} ${x.ind.unit === '°C' ? '°C' : Math.abs(dif) === 1 ? 'punto' : 'puntos'}` : `${valueText(x.ind, Math.abs(dif))}${pc !== null ? ` (${fmtNumber(Math.abs(pc), 1)} %)` : ''}`;
   return {
     desde: dato(x, ini.t, ini.v), hasta: dato(x, fin.t, fin.v),
     diferencia: Math.round(dif * 100) / 100, ...(pc !== null ? { diferencia_pct: Math.round(pc * 10) / 10 } : {}),

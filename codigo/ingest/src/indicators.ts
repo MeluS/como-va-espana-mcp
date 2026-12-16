@@ -2665,6 +2665,32 @@ export const INDICATORS: IndicatorDef[] = [
   conAdelanto(soloEs(eu2("emisiones-gei", "energia-clima", "Emisiones de gases de efecto invernadero", "toneladas por habitante", 1, "anual", "down",
     "Emisiones netas de gases de efecto invernadero dentro del país, en toneladas de CO₂ equivalente por persona.",
     "sdg_13_10", { src_crf: "TOTXMEMO", unit: "T_HAB" }, "pct")), "Eurostat; el último año, avance del inventario del MITECO y población del INE"),
+  // Temperatura (2026-12-16: «¿cuál es la temperatura media de España este año?» se quedó sin respuesta en el chat).
+  // AEMET publica cada mes y cada año un resumen climatológico con la media de la España peninsular
+  // (`ingest/scripts/temperatura_aemet.py`); el INE recoge la anomalía de cada año, por comunidad y provincia, un año después.
+  {
+    id: "temperatura-media-mes", section: "energia-clima", name: "Temperatura media del mes", unit: "°C", decimals: 1,
+    frequency: "mensual", better: "neutral", delta: "pp",
+    source: "AEMET, Resumen mensual climatológico", source_url: "https://www.aemet.es/es/serviciosclimaticos/vigilancia_clima/resumenes?w=0&datos=0",
+    description: "Temperatura media del aire en la España peninsular durante el mes, en grados centígrados, según el resumen climatológico que AEMET publica unas semanas después de acabar cada mes. Cambia mucho con la estación: se compara con el mismo mes del año anterior. Cada punto trae también su anomalía, lo que se apartó de la media de ese mes en 1991-2020 (desde 2023, cuando AEMET pasó a ese periodo de referencia). No incluye Baleares ni Canarias.",
+    fetch: { kind: "static", script: "scripts/temperatura_aemet.py" },
+  },
+  {
+    id: "temperatura-media-anual", section: "energia-clima", name: "Temperatura media del año", unit: "°C", decimals: 1,
+    frequency: "anual", better: "neutral", delta: "pp",
+    source: "AEMET, Resumen anual climatológico", source_url: "https://www.aemet.es/es/serviciosclimaticos/vigilancia_clima/resumenes?w=0&datos=2",
+    description: "Temperatura media del aire en la España peninsular a lo largo del año, en grados centígrados, según el resumen climatológico anual que AEMET publica a mediados de enero. Para el año en curso está la temperatura de cada mes. No incluye Baleares ni Canarias.",
+    fetch: { kind: "static", script: "scripts/temperatura_aemet.py" },
+  },
+  {
+    id: "temperatura-anomalia", section: "energia-clima", name: "Temperatura del año frente a lo normal (anomalía)", unit: "°C", decimals: 1,
+    frequency: "anual", better: "down", delta: "pp",
+    source: "INE, Indicadores medioambientales (datos de AEMET); el último año, AEMET (Resumen anual climatológico)", source_url: "https://www.ine.es/jaxiT3/Tabla.htm?t=79656",
+    description: "Cuántos grados por encima (o por debajo) de lo normal estuvo la temperatura media del año, frente a la media de 1991-2020. En España, la de la España peninsular. El INE la publica por comunidad y provincia con los datos de AEMET, un año después; el último año sale antes del resumen anual de AEMET.",
+    fetch: { kind: "con-adelanto", file: "adelantos/temperatura-anomalia.json", organismo: "AEMET", of: { kind: "ine-serie", code: "IMA634" } },
+    ccaa: { kind: "ine-tabla", table: 79656, match: ["Dato base", "Anomalía de la temperatura media anual del aire respecto al valor normal"] },
+    prov: { kind: "ine-tabla", table: 79656, match: ["Dato base", "Anomalía de la temperatura media anual del aire respecto al valor normal"] },
+  },
   // Cuenta trimestral de emisiones a la atmósfera del INE (operación 476, tabla 71109): las emisiones de cada trimestre de
   // la economía y los hogares, que llegan un año antes que las anuales. No se suman ni se restan de las de arriba.
   {

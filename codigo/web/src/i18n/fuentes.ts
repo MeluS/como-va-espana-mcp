@@ -280,6 +280,9 @@ export const FUENTES: Record<string, Cuatro> = {
   'Tesoro Público, estadísticas mensuales de la deuda del Estado': ['Spanish Treasury, monthly government debt statistics', 'Tresor Públic, estadístiques mensuals del deute de l\'Estat', 'Tesouro Público, estatísticas mensuais da débeda do Estado', 'Ogasun Publikoa, Estatuaren zorraren hileko estatistikak'],
   'idealista, informe de precios del alquiler': ['idealista, rental price report', 'idealista, informe de preus del lloguer', 'idealista, informe de prezos do aluguer', 'idealista, alokairu-prezioen txostena'],
   'Índice Inmobiliario Fotocasa': ['Fotocasa Real Estate Index', 'Índex Immobiliari Fotocasa', 'Índice Inmobiliario Fotocasa', 'Fotocasa Higiezinen Indizea'],
+  'AEMET, Resumen mensual climatológico': ['AEMET, monthly climate summary', 'AEMET, resum mensual climatològic', 'AEMET, resumo mensual climatolóxico', 'AEMET, hileko laburpen klimatologikoa'],
+  'AEMET, Resumen anual climatológico': ['AEMET, annual climate summary', 'AEMET, resum anual climatològic', 'AEMET, resumo anual climatolóxico', 'AEMET, urteko laburpen klimatologikoa'],
+  'INE, Indicadores medioambientales (datos de AEMET); el último año, AEMET (Resumen anual climatológico)': ['INE, environmental indicators (AEMET data); the latest year, AEMET (annual climate summary)', 'INE, indicadors mediambientals (dades d\'AEMET); l\'últim any, AEMET (resum anual climatològic)', 'INE, indicadores ambientais (datos de AEMET); o último ano, AEMET (resumo anual climatolóxico)', 'INE, ingurumen-adierazleak (AEMETen datuak); azken urtea, AEMET (urteko laburpen klimatologikoa)'],
 };
 
 /** La fuente de un indicador en otra lengua, por su texto en castellano (o la original, si faltara: la prueba lo impide). */

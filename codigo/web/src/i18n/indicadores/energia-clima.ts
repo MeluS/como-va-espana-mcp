@@ -439,4 +439,29 @@ export default {
       gl: `Trigo, cebada, millo, avea, centeo, arroz e demais cereais colleitados en España nun ano, en miles de toneladas coa humidade de referencia da UE. Varía moito coa choiva: as secas afunden a colleita. Eurostat publícaa coas estatísticas de superficies e producións que lle envía ${MAPA.gl}.`,
       eu: `Espainian urtebetean bildutako garia, garagarra, artoa, oloa, zekalea, arroza eta gainerako zerealak, milaka tonatan EBren erreferentziako hezetasunarekin. Asko aldatzen da euriarekin: lehorteek uzta hondoratzen dute. Eurostatek ${MAPA.eu} bidaltzen dizkion azalera- eta ekoizpen-estatistikekin argitaratzen du.`,
     }),
+  // Temperatura de AEMET y anomalía del INE (16-12-2026).
+  'temperatura-media-mes': f(
+    { en: 'Average temperature of the month', ca: 'Temperatura mitjana del mes', gl: 'Temperatura media do mes', eu: 'Hilabeteko batez besteko tenperatura' },
+    {
+      en: 'Average air temperature in mainland Spain during the month, in degrees Celsius, according to the climate summary that AEMET publishes a few weeks after each month ends. It changes a lot with the season: it is compared with the same month a year earlier. Each point also carries its anomaly, how far it was from that month\'s 1991-2020 average (since 2023, when AEMET moved to that reference period). It does not include the Balearic or Canary Islands.',
+      ca: 'Temperatura mitjana de l\'aire a l\'Espanya peninsular durant el mes, en graus centígrads, segons el resum climatològic que AEMET publica unes setmanes després d\'acabar cada mes. Canvia molt amb l\'estació: es compara amb el mateix mes de l\'any anterior. Cada punt porta també la seva anomalia, el que es va apartar de la mitjana d\'aquell mes en 1991-2020 (des del 2023, quan AEMET va passar a aquest període de referència). No inclou les Balears ni les Canàries.',
+      gl: 'Temperatura media do aire na España peninsular durante o mes, en graos centígrados, segundo o resumo climatolóxico que AEMET publica unhas semanas despois de acabar cada mes. Cambia moito coa estación: compárase co mesmo mes do ano anterior. Cada punto trae tamén a súa anomalía, o que se apartou da media dese mes en 1991-2020 (desde 2023, cando AEMET pasou a ese período de referencia). Non inclúe Baleares nin Canarias.',
+      eu: 'Espainia penintsularreko airearen batez besteko tenperatura hilabetean, gradu zentigradutan, AEMETek hilabete bakoitza amaitu eta aste batzuetara argitaratzen duen laburpen klimatologikoaren arabera. Asko aldatzen da urtaroarekin: aurreko urteko hilabete berarekin alderatzen da. Puntu bakoitzak bere anomalia ere badakar, hilabete horren 1991-2020ko batez bestekotik zenbat aldendu zen (2023tik, AEMET erreferentziazko aldi horretara pasatu zenetik). Ez ditu Balearrak eta Kanariak barne hartzen.',
+    }),
+  'temperatura-media-anual': f(
+    { en: 'Average temperature of the year', ca: 'Temperatura mitjana de l\'any', gl: 'Temperatura media do ano', eu: 'Urteko batez besteko tenperatura' },
+    {
+      en: 'Average air temperature in mainland Spain over the year, in degrees Celsius, according to the annual climate summary that AEMET publishes in mid-January. For the current year, there is the temperature of each month. It does not include the Balearic or Canary Islands.',
+      ca: 'Temperatura mitjana de l\'aire a l\'Espanya peninsular al llarg de l\'any, en graus centígrads, segons el resum climatològic anual que AEMET publica a mitjan gener. Per a l\'any en curs hi ha la temperatura de cada mes. No inclou les Balears ni les Canàries.',
+      gl: 'Temperatura media do aire na España peninsular ao longo do ano, en graos centígrados, segundo o resumo climatolóxico anual que AEMET publica a mediados de xaneiro. Para o ano en curso está a temperatura de cada mes. Non inclúe Baleares nin Canarias.',
+      eu: 'Espainia penintsularreko airearen batez besteko tenperatura urtean zehar, gradu zentigradutan, AEMETek urtarrilaren erdialdean argitaratzen duen urteko laburpen klimatologikoaren arabera. Aurtengo urterako, hilabete bakoitzeko tenperatura dago. Ez ditu Balearrak eta Kanariak barne hartzen.',
+    }),
+  'temperatura-anomalia': f(
+    { en: 'Temperature of the year compared with normal (anomaly)', ca: 'Temperatura de l\'any davant del normal (anomalia)', gl: 'Temperatura do ano fronte ao normal (anomalía)', eu: 'Urteko tenperatura normalarekin alderatuta (anomalia)' },
+    {
+      en: 'How many degrees above (or below) normal the year\'s average temperature was, compared with the 1991-2020 average. For Spain, that of mainland Spain. The INE publishes it by region and province with AEMET data, a year later; the latest year comes earlier from AEMET\'s annual climate summary.',
+      ca: 'Quants graus per sobre (o per sota) del normal va estar la temperatura mitjana de l\'any, davant de la mitjana de 1991-2020. A Espanya, la de l\'Espanya peninsular. L\'INE la publica per comunitat i província amb les dades d\'AEMET, un any després; l\'últim any surt abans del resum anual d\'AEMET.',
+      gl: 'Cantos graos por riba (ou por debaixo) do normal estivo a temperatura media do ano, fronte á media de 1991-2020. En España, a da España peninsular. O INE publícaa por comunidade e provincia cos datos de AEMET, un ano despois; o último ano sae antes do resumo anual de AEMET.',
+      eu: 'Urteko batez besteko tenperatura normaletik zenbat gradu gorago (edo beherago) egon zen, 1991-2020ko batez bestekoarekin alderatuta. Espainian, Espainia penintsularrekoa. INEk erkidegoka eta probintziaka argitaratzen du AEMETen datuekin, urtebete geroago; azken urtea lehenago ateratzen da AEMETen urteko laburpenetik.',
+    }),
 } satisfies Record<string, Fila>;

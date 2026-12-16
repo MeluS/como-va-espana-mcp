@@ -100,7 +100,7 @@ export type Fetch =
   /** Serie actual con sus años anteriores delante: los de `file` (en `data/`, escrito una vez por un script) hasta donde empieza `of`. */
   | { kind: "con-historia"; file: string; of: Fetch }
   /** Serie de `of` más los periodos recientes que `file` (en `data/`, escrito por un script) lleve por delante: la fuente directa publica antes que la intermedia. */
-  | { kind: "con-adelanto"; file: string; organismo?: "IGAE"; of: Fetch }
+  | { kind: "con-adelanto"; file: string; organismo?: "IGAE" | "AEMET"; of: Fetch }
   /** La serie `of` y, detrás, los periodos más recientes que otra fuente ya ha publicado (p. ej. el INE antes que Eurostat). */
   | { kind: "y-despues"; of: Fetch; then: Fetch }
   /** Afiliación media mensual de toda España, de la serie histórica de la Seguridad Social (desde 2001). */

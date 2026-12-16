@@ -186,7 +186,8 @@ export function computeDelta(
   if (mode === 'pp') {
     diff = last.v - prev.v;
     const abs = fmtNumber(Math.abs(diff), Math.min(dec, 2));
-    text = `${abs} ${Math.abs(diff) === 1 ? 'punto' : 'puntos'}`;
+    // En grados, la diferencia va en grados («1,2 °C»), no en puntos.
+    text = opts.unit === '°C' ? `${abs} °C` : `${abs} ${Math.abs(diff) === 1 ? 'punto' : 'puntos'}`;
     if (Math.abs(diff) < 0.5 * 10 ** -dec) diff = 0;
   } else {
     if (prev.v === 0) return null;
