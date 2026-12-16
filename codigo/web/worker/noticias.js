@@ -24,9 +24,13 @@ export const AUDIENCIA = 'comovaespana-noticias';
 const REPO = 'melus/como-va-espana';
 const FLUJOS = ['noticias.yml', 'datos.yml'];
 
+import { rutaTitulares, titularesHref, RUTA_TITULARES, RUTA_PAGINA_TITULARES } from '../src/i18n/paginas/noticias.ts';
+
 export const esRutaNoticias = (p) => p.startsWith('/api/noticias/');
-/** Páginas cuyas noticias puede poner al día el Worker. */
-export const paginaConNoticias = (p) => p === '/' || p === '/noticias/' || /^\/noticias\/pagina\/\d{1,3}\/$/.test(p);
+/** Páginas cuyas noticias puede poner al día el Worker: también las de otras lenguas (/en/headlines/…). */
+export const paginaConNoticias = (p) => p === '/' || p === '/noticias/' || /^\/noticias\/pagina\/\d{1,3}\/$/.test(p) || rutaTitulares(p) !== null;
+/** «página 3» en el título y la descripción, en cada lengua (src/i18n/paginas/noticias.ts, titleN y descriptionN). */
+const PAGINA_EN = { es: /(página) \d+/gi, en: /(page) \d+/gi, ca: /(pàgina) \d+/gi, gl: /(páxina) \d+/gi, eu: /\d+(\. orria)/gi };
 
 const json = (v, status = 200, extra = {}) => new Response(JSON.stringify(v), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...extra } });
 
@@ -147,15 +151,18 @@ export async function noticiasMcp(env, ruta, alCompilacion) {
 export async function servirConNoticias(request, env, url) {
   const original = () => env.ASSETS.fetch(request);
   if (request.method !== 'GET' && request.method !== 'HEAD') return original();
-  let est, partes, n = 0;
+  let est, partes, n = 0, lengua = 'es';
   try {
     est = await estadoNoticias(env);
     if (!est) return original();
     const m = /^\/noticias\/pagina\/(\d+)\/$/.exec(url.pathname);
-    n = url.pathname === '/' ? 0 : m ? Number(m[1]) : 1;
+    const rl = rutaTitulares(url.pathname);
+    if (rl) ({ l: lengua, n } = rl);
+    else n = url.pathname === '/' ? 0 : m ? Number(m[1]) : 1;
     // Una página que ya no existe con las noticias de ahora lleva a la última.
-    if (n > (est.paginas ?? 0) && n > 1) return Response.redirect(new URL(est.paginas > 1 ? `/noticias/pagina/${est.paginas}/` : '/noticias/', url), 302);
-    const t = await fichero(env, est, n === 0 ? 'portada.json' : `pagina-${n}.json`);
+    if (n > (est.paginas ?? 0) && n > 1) return Response.redirect(new URL(titularesHref(lengua, Math.max(1, est.paginas ?? 1)), url), 302);
+    // En otra lengua, sus partes (pagina-<n>-<lengua>.json); si la versión de R2 aún no las tiene, la página compilada.
+    const t = await fichero(env, est, n === 0 ? 'portada.json' : lengua === 'es' ? `pagina-${n}.json` : `pagina-${n}-${lengua}.json`);
     partes = t ? JSON.parse(t) : null;
   } catch (e) { console.error('noticias: página', e?.message); return original(); }
   if (!partes) return original();
@@ -164,7 +171,7 @@ export async function servirConNoticias(request, env, url) {
   let titulo = null;
   // Una página nueva (hay más noticias que al compilar) se sirve sobre la página 2, con su número.
   if (r.status === 404 && n > 1) {
-    const base = await env.ASSETS.fetch(new Request(new URL('/noticias/pagina/2/', url), request));
+    const base = await env.ASSETS.fetch(new Request(new URL(titularesHref(lengua, 2), url), request));
     if (base.status !== 200) return r;
     r = base;
     titulo = n;
@@ -179,9 +186,12 @@ export async function servirConNoticias(request, env, url) {
     },
   });
   if (titulo) {
-    const cambiar = (s) => s.replace(/página \d+/g, `página ${titulo}`).replace(/\/noticias\/pagina\/\d+\//g, `/noticias/pagina/${titulo}/`);
+    // El número de página en el texto (en la lengua de la página) y en las direcciones de todas las lenguas.
+    const urls = [/\/noticias\/pagina\/\d+\//g, ...['en', 'ca', 'gl', 'eu'].map((l, k) => new RegExp(`/${l}/${RUTA_TITULARES[k]}/${RUTA_PAGINA_TITULARES[k]}/\\d+/`, 'g'))];
+    const cambiar = (s) => urls.reduce((x, re, k) => x.replace(re, k === 0 ? `/noticias/pagina/${titulo}/` : titularesHref(['en', 'ca', 'gl', 'eu'][k - 1], titulo)),
+      s.replace(PAGINA_EN[lengua], (y, pal) => (lengua === 'eu' ? `${titulo}${pal}` : `${pal} ${titulo}`)));
     rw = rw.on('title', { text(t) { if (t.text) t.replace(cambiar(t.text)); } })
-      .on('meta[name="description"], meta[property="og:description"], meta[property="og:url"], meta[property="og:title"], link[rel="canonical"]', {
+      .on('meta[name="description"], meta[property="og:description"], meta[property="og:url"], meta[property="og:title"], link[rel="canonical"], link[rel="alternate"]', {
         element(el) { for (const a of ['content', 'href']) { const v = el.getAttribute(a); if (v) el.setAttribute(a, cambiar(v)); } },
       });
   }

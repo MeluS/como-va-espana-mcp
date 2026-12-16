@@ -30,6 +30,7 @@ import { parametrosHref } from '../../src/i18n/paginas/parametros.ts';
 import { calendarioHref } from '../../src/i18n/paginas/calendario.ts';
 import { informesHref } from '../../src/i18n/paginas/articulos.ts';
 import { detrasHref } from '../../src/i18n/paginas/detras.ts';
+import { titularesHref } from '../../src/i18n/paginas/noticias.ts';
 import { podcastHref } from '../../src/i18n/paginas/podcast.ts';
 import { prensaHref, prensaLocalHref } from '../../src/i18n/paginas/prensa.ts';
 import { historiasHref } from '../../src/i18n/paginas/historias.ts';
@@ -171,6 +172,7 @@ async function titulares(ctx, args) {
   const pie = {
     como_leer_la_orientacion: ESCALA, aviso: SOLO_TITULARES, hora: 'Hora peninsular española.', recogido_el: fechaHora(N.updated_at),
     fuente: fuente(`Titulares de cada medio (RSS). Orientación: ${N.metodo.source}`, N.metodo.source_url), enlace,
+    ...enLenguas(args.idioma, (l) => titularesHref(l)),
     como_citar: `Titulares recogidos de cada medio, con su enlace; orientación de los medios según el ${N.metodo.source}, ${VIA} (${enlace}).`,
   };
   const max = args.limite ?? 6;
@@ -1924,7 +1926,7 @@ export const ACTUALIDAD = [
   {
     nombre: 'titulares_de_prensa',
     titulo: 'Titulares: la misma noticia en cada medio',
-    descripcion: 'Herramienta aparte, solo de prensa: los datos oficiales nunca llevan titulares mezclados. Los titulares de las últimas horas de 49 medios españoles, agrupados por noticia: cómo titula cada medio el mismo asunto, con el enlace a cada uno y la orientación del medio según el CIS (de 1, izquierda, a 10, derecha). Solo titulares y enlaces, sin resúmenes. Cuando hay una relación concreta añade contexto_estadistico con fuente, periodo y enlace al indicador nacional; no verifica los titulares. Cada noticia lleva `por_lados`: cuántos de sus medios están a la izquierda (menos de 4,6), en el centro y a la derecha (más de 6,4). Sin argumentos, las noticias que cuentan más medios a la vez y los `puntos_ciegos`: noticias que no cuenta ningún medio de un lado. Úsalo para «¿de qué habla hoy la prensa?», «¿cómo titulan los medios lo de X?», «titulares de El País» o «¿qué noticias no cuenta la izquierda?».',
+    descripcion: 'Herramienta aparte, solo de prensa: los datos oficiales nunca llevan titulares mezclados. Los titulares de las últimas horas de 49 medios españoles, agrupados por noticia: cómo titula cada medio el mismo asunto, con el enlace a cada uno y la orientación del medio según el CIS (de 1, izquierda, a 10, derecha). Solo titulares y enlaces, sin resúmenes. Cuando hay una relación concreta añade contexto_estadistico con fuente, periodo y enlace al indicador nacional; no verifica los titulares. Cada noticia lleva `por_lados`: cuántos de sus medios están a la izquierda (menos de 4,6), en el centro y a la derecha (más de 6,4). Sin argumentos, las noticias que cuentan más medios a la vez y los `puntos_ciegos`: noticias que no cuenta ningún medio de un lado. Úsalo para «¿de qué habla hoy la prensa?», «¿cómo titulan los medios lo de X?», «titulares de El País» o «¿qué noticias no cuenta la izquierda?». `en_ingles` y `otras_lenguas` enlazan la página en inglés, catalán, gallego y euskera (los titulares, en castellano).',
     entrada: z.object({
       consulta: texto().optional().describe('Un asunto para buscar en los titulares: «vivienda», «presupuestos», un nombre propio.'),
       tema: z.enum(['actualidad', 'politica', 'economia', 'internacional', 'sociedad', 'justicia']).optional().describe('Solo las noticias de un tema.'),
@@ -1932,6 +1934,7 @@ export const ACTUALIDAD = [
       limite: limite(25, 6),
       titulares_por_noticia: z.coerce.number().int().min(1).max(30).optional().describe('Cuántos titulares de cada noticia como mucho, repartidos por orientación (8 por defecto).'),
       lados: z.enum(['dos_lados', 'un_lado']).optional().describe('`dos_lados`: solo las noticias que cuentan medios de la izquierda y de la derecha; `un_lado`: las que, con tres medios con nota o más, no cuenta ningún medio de uno de los dos.'),
+      idioma: IDIOMA_CONVERSACION,
     }),
     hacer: titulares,
   },

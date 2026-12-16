@@ -1314,6 +1314,8 @@ await caso('presupuestos_del_estado', { ano: 2023, partida: 'unicornios' }, 'avi
 await caso('titulares_de_prensa', {});
 await caso('titulares_de_prensa', {consulta:'inflación'}, 'ok', o => {for(const n of o.noticias??[])for(const d of n.contexto_estadistico??[]){assert.ok(d.fuente&&d.periodo&&d.enlace.startsWith('https://comovaespana.es/indicador/'));assert.ok(Number.isFinite(d.valor));}});
 await caso('titulares_de_prensa', { limite: 3, titulares_por_noticia: 20 });
+await caso('titulares_de_prensa', { limite: 2 }, 'ok', (o) => assert.ok(o.en_ingles?.enlace === 'https://comovaespana.es/en/headlines/' && o.otras_lenguas?.eu?.enlace === 'https://comovaespana.es/eu/izenburuak/', `titulares en otras lenguas: ${JSON.stringify([o.en_ingles, o.otras_lenguas])}`));
+await caso('titulares_de_prensa', { limite: 2, idioma: 'ca' }, 'ok', (o) => assert.ok(o.otras_lenguas?.ca?.enlace === 'https://comovaespana.es/ca/titulars/' && !o.en_ingles && !o.otras_lenguas.gl, `titulares en catalán: ${JSON.stringify(o.otras_lenguas)}`));
 await caso('titulares_de_prensa', {}, 'ok', (o) => {
   assert.ok(o.puntos_ciegos && Array.isArray(o.puntos_ciegos.sin_medios_de_la_izquierda) && o.puntos_ciegos.que_son, 'puntos_ciegos');
   assert.ok(/Izquierda: menos de 4,6/.test(o.lados_de_la_escala));
