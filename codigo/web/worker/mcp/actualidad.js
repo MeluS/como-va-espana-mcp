@@ -35,6 +35,7 @@ import { podcastHref } from '../../src/i18n/paginas/podcast.ts';
 import { prensaHref, prensaLocalHref } from '../../src/i18n/paginas/prensa.ts';
 import { historiasHref } from '../../src/i18n/paginas/historias.ts';
 import { docentesHref, actividadHref, guiaHref, iaHref } from '../../src/i18n/docentes/textos.ts';
+import { retoHref } from '../../src/i18n/paginas/reto.ts';
 import { datoCorto, buscar, ultimoDato, IDIOMA_CONVERSACION } from './herramientas.js';
 import { SALIDA_RESUMEN } from './contratos.js';
 import { aportacionesDelMes } from '../apoyo.js';
@@ -1142,6 +1143,8 @@ async function actividadesDeClase(ctx, args) {
     if (!r) throw new Aviso(`No encuentro el municipio «${args.municipio}» o no tiene datos para el reto. Prueba con su nombre exacto o su código INE de cinco cifras.`);
     return sinVacios({
       ...r, enlace: `${SITE}/docentes/reto/?municipio=${r.codigo_ine}`,
+      // Las preguntas van una vez, en castellano; en otra lengua, solo el enlace al mismo reto escrito en ella.
+      ...enLenguas(args.idioma, retoHref, `?municipio=${r.codigo_ine}`),
       como_citar: `Reto con ${r.municipio}, actividad de clase de ${SITE_NAME} con datos oficiales (${SITE}/docentes/reto/), licencia ${LICENSE.name}.`,
       actividades_relacionadas: D.actividades.filter((a) => ['tu-municipio', 'despoblacion', 'paro'].includes(a.id)).map(ficha),
     });
@@ -1201,7 +1204,7 @@ async function actividadesDeClase(ctx, args) {
     actividades: lista.map(ficha),
     guias: args.curso || args.materia || t.length ? undefined : guias.map(fichaGuia),
     ia_en_clase: args.curso || args.materia || t.length || !ia ? undefined : { titulo: ia.titulo, regla_de_oro: ia.regla, enlace: enlaceIa, como_seguir: 'Con `guia: "ia en clase"`, la guía entera: cómo usar un asistente en el aula, preguntas que funcionan y actividades para trabajarlo.' },
-    reto_con_tu_municipio: args.curso || args.materia || t.length ? undefined : { enlace: `${SITE}/docentes/reto/`, como_seguir: 'Con `municipio`, las preguntas del reto con las cifras de ese municipio.' },
+    reto_con_tu_municipio: args.curso || args.materia || t.length ? undefined : { enlace: `${SITE}/docentes/reto/`, ...enLenguas(args.idioma, retoHref), como_seguir: 'Con `municipio`, las preguntas del reto con las cifras de ese municipio.' },
     cursos: NIVELES_DOCENTES,
     packs_por_curso: Object.fromEntries(['eso12', 'eso34', 'bach', 'fp'].filter((g) => !args.curso || g === args.curso).map((g) => [g, { curso: NIVELES_DOCENTES[g], word_alumnado: `${SITE}/docentes/pack/${g}-alumnado.docx`, word_con_soluciones: `${SITE}/docentes/pack/${g}-docente.docx` }])),
     como_citar: `Actividades de clase de ${SITE_NAME} con datos oficiales, licencia ${LICENSE.name}.`,
@@ -1974,7 +1977,7 @@ export const ACTUALIDAD = [
   {
     nombre: 'actividades_de_clase',
     titulo: 'Actividades de clase con datos reales (para docentes)',
-    descripcion: 'Las actividades de clase de la página para docentes, para ESO, Bachillerato y FP (Matemáticas, Geografía e Historia, Economía, Economía y Emprendimiento, Educación en Valores Cívicos y Éticos, Digitalización, Ciencias Aplicadas e Itinerario personal para la empleabilidad): cada una con el saber básico del currículo (LOMLOE, con su real decreto en el BOE), el objetivo, los pasos con sus minutos, las preguntas con una respuesta modelo, la solución con las cifras oficiales de hoy y su periodo, los errores habituales, una variante más fácil y otra más difícil y la rúbrica, con sus descargas (ficha en Word, datos en Excel y diapositivas de PowerPoint). Sin `actividad` da la lista, que se filtra por `curso`, `materia` o palabras. Úsalo para «una actividad de estadística para 2.º de ESO», «¿cómo explico la inflación en Bachillerato con datos?», «una práctica de correlación con datos reales», «leer una nómina en FP» o «material para Geografía sobre despoblación». Con `guia`, las guías «Cómo leer…» (una gráfica de líneas, un mapa de colores, un porcentaje y un punto porcentual, una tasa interanual, un dato en % del PIB, una encuesta y su margen de error, un índice base 100 y por qué el periodo va junto a la cifra), para «¿cómo explico la diferencia entre punto y porcentaje?»; con `guia: "ia en clase"`, cómo usar un asistente de IA en el aula comprobando cada cifra. Con `municipio`, el reto con las cifras de ese municipio, para «una actividad de clase con los datos de Teruel». `en_ingles` y `otras_lenguas` enlazan la misma actividad, guía o lista en inglés, catalán, gallego y euskera (la solución y las respuestas modelo, en castellano).',
+    descripcion: 'Las actividades de clase de la página para docentes, para ESO, Bachillerato y FP (Matemáticas, Geografía e Historia, Economía, Economía y Emprendimiento, Educación en Valores Cívicos y Éticos, Digitalización, Ciencias Aplicadas e Itinerario personal para la empleabilidad): cada una con el saber básico del currículo (LOMLOE, con su real decreto en el BOE), el objetivo, los pasos con sus minutos, las preguntas con una respuesta modelo, la solución con las cifras oficiales de hoy y su periodo, los errores habituales, una variante más fácil y otra más difícil y la rúbrica, con sus descargas (ficha en Word, datos en Excel y diapositivas de PowerPoint). Sin `actividad` da la lista, que se filtra por `curso`, `materia` o palabras. Úsalo para «una actividad de estadística para 2.º de ESO», «¿cómo explico la inflación en Bachillerato con datos?», «una práctica de correlación con datos reales», «leer una nómina en FP» o «material para Geografía sobre despoblación». Con `guia`, las guías «Cómo leer…» (una gráfica de líneas, un mapa de colores, un porcentaje y un punto porcentual, una tasa interanual, un dato en % del PIB, una encuesta y su margen de error, un índice base 100 y por qué el periodo va junto a la cifra), para «¿cómo explico la diferencia entre punto y porcentaje?»; con `guia: "ia en clase"`, cómo usar un asistente de IA en el aula comprobando cada cifra. Con `municipio`, el reto con las cifras de ese municipio, para «una actividad de clase con los datos de Teruel». `en_ingles` y `otras_lenguas` enlazan la misma actividad, guía, reto o lista en inglés, catalán, gallego y euskera (la solución y las respuestas modelo, en castellano; el reto, entero en cada lengua).',
     entrada: z.object({
       actividad: texto(80).optional().describe('Una actividad: su identificador (campo `actividad` de la lista), su número o su título.'),
       municipio: texto(80).optional().describe('Un municipio (nombre o código INE de cinco cifras) para el «reto con tu municipio»: preguntas de clase con sus cifras reales, cada una con su periodo y la comparación con España (y la población con su provincia).'),

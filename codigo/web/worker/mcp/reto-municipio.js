@@ -5,6 +5,7 @@
 // (nunca un cero). Cada cifra lleva su periodo, y las respuestas comparan con España en el periodo que da la ficha.
 
 import { consultarTerritorio } from './herramientas.js';
+import { retoLengua } from '../../src/lib/reto-lengua.ts';
 
 /** El primer número de un texto en formato español («-1.234,5 € al año» → -1234.5). */
 const num = (s) => { const m = /-?[\d.]+(?:,\d+)?/.exec(String(s ?? '')); return m ? Number(m[0].replace(/\./g, '').replace(',', '.')) : NaN; };
@@ -20,22 +21,30 @@ function frente(a, b, { mas = 'más', menos = 'menos', igual = 'lo mismo que', m
   if (Math.abs(a - b) <= margen) return igual;
   return a > b ? mas : menos;
 }
+/** Lo mismo que `frente`, como clave ('mas', 'menos' o 'igual') para escribirlo en otra lengua. */
+const cmp = (a, b, margen = 0) => frente(a, b, { mas: 'mas', menos: 'menos', igual: 'igual', margen });
 
-export async function retoMunicipio(ctx, lugar) {
+/** El reto de un municipio. Con `l` (en, ca, gl o eu), escrito en esa lengua (src/lib/reto-lengua.ts) con las mismas
+ *  preguntas y comparaciones que el de castellano. */
+export async function retoMunicipio(ctx, lugar, l = 'es') {
   const f = await consultarTerritorio(ctx, { lugar: String(lugar), tipo: 'municipio' });
   if (f?.lugar?.tipo !== 'municipio') return null;
   const nombre = f.lugar.nombre, prov = f.lugar.provincia;
   const fila = (k) => f.datos?.find((d) => d.indicador === k);
   const retos = [];
   const tabla = {};
-  const pon = (clave, d, extra = {}) => { if (d) tabla[clave] = { texto: d.texto, periodo: periodoDe(d.texto), ...extra }; };
+  // Lo que se decide aquí, para escribirlo después en otra lengua.
+  const v = { nombre, codigo: f.lugar.codigo_ine ?? f.lugar.codigo, provincia: prov, enlace: f.lugar.enlace, retos: [], tabla: {} };
+  const pon = (clave, d, extra = {}) => { if (d) { tabla[clave] = { texto: d.texto, periodo: periodoDe(d.texto), ...extra }; v.tabla[clave] = { texto: d.texto, periodo: periodoDe(d.texto), ...extra }; } };
 
   // 1. Población y cambio en diez años, frente a su provincia en los mismos años.
   const pob = fila('poblacion');
   if (pob) {
     pon('poblacion', pob);
     const m = /([+\-−]?[\d.,]+)\s*%\s*desde\s*(\d{4})/.exec(pob.cambio ?? '');
-    let respuesta = pob.cambio ? `Ha ${num(m?.[1]?.replace('−', '-')) >= 0 ? 'ganado' : 'perdido'} habitantes: ${pob.cambio}.` : 'La ficha no da el cambio en diez años: buscad la población de hace diez años en la ficha del municipio.';
+    const gana = num(m?.[1]?.replace('−', '-')) >= 0;
+    const vp = { k: 'pob', dato: pob.texto, ...(pob.cambio ? { cambio: pob.cambio } : {}), gana, fuente: pob.fuente };
+    let respuesta = pob.cambio ? `Ha ${gana ? 'ganado' : 'perdido'} habitantes: ${pob.cambio}.` : 'La ficha no da el cambio en diez años: buscad la población de hace diez años en la ficha del municipio.';
     if (m && prov) {
       try {
         const p = await consultarTerritorio(ctx, { lugar: prov, tipo: 'provincia', indicador: 'poblacion', desde: m[2], max_puntos: 2 });
@@ -43,23 +52,27 @@ export async function retoMunicipio(ctx, lugar) {
         if (c?.diferencia_pct != null) {
           const muni = num(m[1].replace('−', '-')), pv = c.diferencia_pct;
           respuesta += ` La provincia de ${prov}: ${pv >= 0 ? '+' : '−'}${f1(Math.abs(pv))} % del ${c.desde.periodo_texto} al ${c.hasta.periodo_texto}. El cambio de ${nombre} es ${frente(muni, pv, { mas: 'mayor que', menos: 'menor que', igual: 'igual que', margen: 0.1 })} el de su provincia.`;
+          vp.prov = { pv, a: c.desde.periodo_texto, b: c.hasta.periodo_texto, cmp: cmp(muni, pv, 0.1) };
         }
       } catch { /* sin la provincia, la pregunta sale solo con el municipio */ }
     }
+    v.retos.push(vp);
     retos.push({ pregunta: `¿Cuántos habitantes tiene ${nombre}? ¿Ha crecido en los últimos diez años? ¿Más o menos que su provincia?`, dato: pob.texto, respuesta, fuente: pob.fuente });
   }
 
   // 2-7. Cada dato frente a España, si la ficha lo tiene.
-  const COMPARA = [
-    ['edad-media', 'edad_media', (n) => `¿Es ${n} más joven o más mayor que España? Mirad la edad media.`, (a, b) => `La edad media es ${frente(a, b, { mas: 'más alta', menos: 'más baja', igual: 'igual', margen: 0.05 })} que la de España: la población es ${frente(a, b, { mas: 'más mayor', menos: 'más joven', igual: 'igual de mayor', margen: 0.05 })}.`],
-    ['mayores-65-pct', 'mayores_65', (n) => `¿Qué parte de los vecinos de ${n} tiene 65 años o más? ¿Más que en España?`, (a, b) => `Hay ${frente(a, b, { margen: 0.05 })} mayores de 65, en proporción, que en España.`],
-    ['renta-media', 'renta', (n) => `¿La renta media por persona de ${n} está por encima o por debajo de la de España?`, (a, b) => `Está por ${a >= b ? 'encima' : 'debajo'} de la de España. Recordad que es una media: no dice cuánto tiene cada hogar.`],
-    ['viviendas-turisticas-pct', 'viviendas_turisticas', (n) => `¿Qué porcentaje de las viviendas de ${n} son turísticas? ¿Más que en España?`, (a, b) => `Hay ${frente(a, b, { margen: 0.005 })} viviendas turísticas, en proporción, que en España.`],
+  const COMPARA = [ // [indicador, clave de la tabla, pregunta, respuesta, margen de la comparación]
+    ['edad-media', 'edad_media', (n) => `¿Es ${n} más joven o más mayor que España? Mirad la edad media.`, (a, b) => `La edad media es ${frente(a, b, { mas: 'más alta', menos: 'más baja', igual: 'igual', margen: 0.05 })} que la de España: la población es ${frente(a, b, { mas: 'más mayor', menos: 'más joven', igual: 'igual de mayor', margen: 0.05 })}.`, 0.05],
+    ['mayores-65-pct', 'mayores_65', (n) => `¿Qué parte de los vecinos de ${n} tiene 65 años o más? ¿Más que en España?`, (a, b) => `Hay ${frente(a, b, { margen: 0.05 })} mayores de 65, en proporción, que en España.`, 0.05],
+    ['renta-media', 'renta', (n) => `¿La renta media por persona de ${n} está por encima o por debajo de la de España?`, (a, b) => `Está por ${a >= b ? 'encima' : 'debajo'} de la de España. Recordad que es una media: no dice cuánto tiene cada hogar.`, null],
+    ['viviendas-turisticas-pct', 'viviendas_turisticas', (n) => `¿Qué porcentaje de las viviendas de ${n} son turísticas? ¿Más que en España?`, (a, b) => `Hay ${frente(a, b, { margen: 0.005 })} viviendas turísticas, en proporción, que en España.`, 0.005],
   ];
-  for (const [ind, clave, pregunta, respuesta] of COMPARA) {
+  for (const [ind, clave, pregunta, respuesta, margen] of COMPARA) {
     const d = fila(ind);
     if (!d) continue;
     pon(clave, d);
+    const a = num(d.texto), b = num(d.espana);
+    v.retos.push({ k: ind, dato: d.texto, ...(d.espana ? { espana: d.espana } : {}), cmp: !d.espana ? null : margen == null ? (a >= b ? 'mas' : 'menos') : cmp(a, b, margen), ...(d.en_espana ? { en_espana: d.en_espana } : {}), antiguedad: !!d.antiguedad, fuente: d.fuente });
     const r = d.espana ? respuesta(num(d.texto), num(d.espana)) : null;
     retos.push({ pregunta: pregunta(nombre), dato: d.texto, ...(d.espana ? { espana: d.espana } : {}), respuesta: [r, d.en_espana ? `${d.en_espana}.` : ''].filter(Boolean).join(' ') || 'Comparadlo con el dato de España en su ficha.', ...(d.antiguedad ? { antiguedad: d.antiguedad } : {}), fuente: d.fuente });
   }
@@ -69,6 +82,7 @@ export async function retoMunicipio(ctx, lugar) {
   if (paro) {
     pon('paro', paro, paro.por_cada_100_habitantes ? { por_cada_100_habitantes: paro.por_cada_100_habitantes } : {});
     const ph = paro.por_cada_100_habitantes, a = num(ph), b = num(/España:\s*([\d.,]+)/.exec(ph ?? '')?.[1]);
+    v.retos.push({ k: 'paro', dato: paro.texto, ...(ph ? { ph } : {}), ...(paro.cambio ? { cambio: paro.cambio } : {}), a, b, cmp: cmp(a, b, 0.05), fuente: paro.fuente });
     retos.push({
       pregunta: `¿Cuántas personas hay en el paro registrado en ${nombre}? Para compararlo con España, ¿por qué hay que dividir entre los habitantes?`,
       dato: paro.texto, ...(ph ? { por_cada_100_habitantes: ph } : {}),
@@ -82,6 +96,8 @@ export async function retoMunicipio(ctx, lugar) {
   if (fc?.piso_de_80_m2) {
     const es = num(fc.espana) * 80;
     tabla.alquiler = { texto: `${fc.piso_de_80_m2} (${fc.periodo}), según el Índice Inmobiliario Fotocasa`, periodo: fc.periodo, ...(fc.aviso ? { dato_de: fc.lugar } : {}) };
+    v.tabla.alquiler = { ...tabla.alquiler, alquiler: { piso: fc.piso_de_80_m2, periodo: fc.periodo } };
+    v.retos.push({ k: 'alquiler', piso: fc.piso_de_80_m2, periodo: fc.periodo, lugar: fc.lugar, espana: es, mas: num(fc.piso_de_80_m2) >= es });
     retos.push({
       pregunta: `¿Cuánto se pide por alquilar un piso de 80 m² en ${fc.lugar}? ¿Y en España?`,
       dato: `${fc.piso_de_80_m2} (${fc.periodo}), según el Índice Inmobiliario Fotocasa${fc.lugar !== nombre ? ` (dato de ${fc.lugar})` : ''}`,
@@ -92,6 +108,7 @@ export async function retoMunicipio(ctx, lugar) {
   }
 
   if (!retos.length) return null;
+  if (l && l !== 'es') return retoLengua(l, v);
   return {
     municipio: nombre, codigo_ine: f.lugar.codigo_ine ?? f.lugar.codigo, provincia: prov, enlace_ficha: f.lugar.enlace,
     retos, tabla,

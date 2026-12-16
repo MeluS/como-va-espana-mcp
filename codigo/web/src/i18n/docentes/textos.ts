@@ -2,7 +2,7 @@
 // de las páginas, cursos, materias, grupos, rúbrica y «La IA en clase». Lleva también los textos en castellano (`es`),
 // que son los que pintan las páginas de /docentes/, para que las dos versiones salgan del mismo componente.
 // Las soluciones (las líneas con el dato de hoy y las respuestas modelo), los ejemplos de las guías y los ficheros
-// de Word, Excel y PowerPoint se quedan en castellano. El reto con tu municipio, también (lo escribe el Worker).
+// de Word, Excel y PowerPoint se quedan en castellano. El reto con tu municipio va en cada lengua (src/i18n/paginas/reto.ts).
 // En los textos, «[texto](clave)» es un enlace (la clave se resuelve en ENLACES_DOCENTES) y «`x`», código.
 import type { Idioma } from '../unidades';
 import type { Grupo } from '../../lib/docentes';
@@ -211,7 +211,7 @@ export const DOCENTES_UI: Record<IdiomaDoc, UiDocentes> = {
     paraAlumnado: 'For students', conSoluciones: 'With solutions', word: 'Word, in Spanish',
     avisameB: 'Want to know when the figures change?', avisameT: 'An email on Sundays with the activities whose solution has a new figure that week, only if there is one (in Spanish).', avisameA: 'Notify me every Sunday',
     datosK: 'Data', datosH: 'To work with a spreadsheet', datosP: 'Each indicator page has its series in CSV and JSON, and each figure a “Cite” button with its source and period.', datosA: 'Open data →',
-    retoK: 'Challenge', retoH: 'Challenge with your municipality', retoP: 'Each student types in their municipality and answers with its real figures, compared with Spain. The class puts all the municipalities together in a shared table. In Spanish.', retoA: 'Take the challenge →',
+    retoK: 'Challenge', retoH: 'Challenge with your municipality', retoP: 'Each student types in their municipality and answers with its real figures, compared with Spain. The class puts all the municipalities together in a shared table.', retoA: 'Take the challenge →',
     iaK: 'AI in class', iaH: 'AI, with figures you can check', iaP: 'The site\'s chat with nothing to install, or Claude, ChatGPT and Gemini connected to the MCP server: what to ask and how to check each figure.', iaA: 'Guide for teachers →',
     pPie: 'Licence CC BY 4.0: copy, adapt and share, crediting ¿Cómo va España? Have you used an activity, or would you like to suggest another? Write to us at [contacto@comovaespana.es](contacto).',
     aTitle: '{titulo} · Activity for {nivel}',
@@ -248,7 +248,7 @@ export const DOCENTES_UI: Record<IdiomaDoc, UiDocentes> = {
     i2H: '2. With a connected assistant: the MCP server',
     i2P: 'Claude, ChatGPT or Gemini can be connected to the [site\'s MCP server](mcp) in a few minutes ([how to connect it](conectar)). They then answer with the official figure and its source, and give these activities with the `actividades_de_clase` tool.',
     iAula: 'In the classroom', iPreguntas: 'Questions that work well', iPeor: 'What works less well:',
-    iActs: 'Activities to practise it', iReto: 'And the [challenge with your municipality](reto) (in Spanish), which you can also ask a connected assistant for.',
+    iActs: 'Activities to practise it', iReto: 'And the [challenge with your municipality](reto), which you can also ask a connected assistant for.',
     iSaber: 'Further reading',
     iSaberP: 'INTEF, the Spanish Ministry of Education\'s teacher-training institute, has a [Guide to the use of artificial intelligence in education](intef) (version 2.0, September 2026, in Spanish), with sections for students, teachers and schools, and a template for declaring the use of AI.',
   },
@@ -277,7 +277,7 @@ export const DOCENTES_UI: Record<IdiomaDoc, UiDocentes> = {
     paraAlumnado: 'Per a l\'alumnat', conSoluciones: 'Amb solucions', word: 'Word, en castellà',
     avisameB: 'Vols saber quan canvien les xifres?', avisameT: 'Un correu els diumenges amb les activitats la solució de les quals té una dada nova aquella setmana, només si n\'hi ha (en castellà).', avisameA: 'Avisa\'m cada diumenge',
     datosK: 'Dades', datosH: 'Per treballar amb full de càlcul', datosP: 'Cada fitxa té la seva sèrie en CSV i JSON, i cada dada el botó «Citar» amb la seva font i període.', datosA: 'Dades obertes →',
-    retoK: 'Repte', retoH: 'Repte amb el teu municipi', retoP: 'Cada alumne escriu el seu municipi i respon amb les seves xifres reals, davant d\'Espanya. La classe ajunta tots els municipis en una taula comuna. En castellà.', retoA: 'Fer el repte →',
+    retoK: 'Repte', retoH: 'Repte amb el teu municipi', retoP: 'Cada alumne escriu el seu municipi i respon amb les seves xifres reals, davant d\'Espanya. La classe ajunta tots els municipis en una taula comuna.', retoA: 'Fer el repte →',
     iaK: 'IA a classe', iaH: 'La IA, amb dades que es comproven', iaP: 'El xat del web sense instal·lar res, o Claude, ChatGPT i Gemini connectats al servidor MCP: què preguntar i com comprovar cada xifra.', iaA: 'Guia per al docent →',
     pPie: 'Llicència CC BY 4.0: copia, adapta i reparteix citant ¿Cómo va España? Has fet servir alguna activitat o en vols proposar una altra? Escriu-nos a [contacto@comovaespana.es](contacto).',
     aTitle: '{titulo} · Activitat per a {nivel}',
@@ -314,7 +314,7 @@ export const DOCENTES_UI: Record<IdiomaDoc, UiDocentes> = {
     i2H: '2. Amb un assistent connectat: el servidor MCP',
     i2P: 'Claude, ChatGPT o Gemini es poden connectar al [servidor MCP del web](mcp) en uns minuts ([com es connecta](conectar)). Així responen amb la xifra oficial i la seva font, i donen aquestes activitats amb l\'eina `actividades_de_clase`.',
     iAula: 'A l\'aula', iPreguntas: 'Preguntes que funcionen bé', iPeor: 'Funcionen pitjor',
-    iActs: 'Activitats per treballar-ho', iReto: 'I el [repte amb el teu municipi](reto) (en castellà), que també es pot demanar a un assistent connectat.',
+    iActs: 'Activitats per treballar-ho', iReto: 'I el [repte amb el teu municipi](reto), que també es pot demanar a un assistent connectat.',
     iSaber: 'Per saber-ne més',
     iSaberP: 'L\'INTEF té una [Guia sobre l\'ús de la intel·ligència artificial en l\'àmbit educatiu](intef) (versió 2.0, setembre del 2026, en castellà), amb apartats per a l\'alumnat, el professorat i els centres, i un model de declaració d\'ús de la IA.',
   },
@@ -343,7 +343,7 @@ export const DOCENTES_UI: Record<IdiomaDoc, UiDocentes> = {
     paraAlumnado: 'Para o alumnado', conSoluciones: 'Con solucións', word: 'Word, en castelán',
     avisameB: 'Queres saber cando cambian as cifras?', avisameT: 'Un correo os domingos coas actividades cuxa solución ten un dato novo esa semana, só se o hai (en castelán).', avisameA: 'Avísame cada domingo',
     datosK: 'Datos', datosH: 'Para traballar con folla de cálculo', datosP: 'Cada ficha ten a súa serie en CSV e JSON, e cada dato o botón «Citar» coa súa fonte e período.', datosA: 'Datos abertos →',
-    retoK: 'Reto', retoH: 'Reto co teu concello', retoP: 'Cada alumno escribe o seu concello e responde coas súas cifras reais, fronte a España. A clase xunta todos os concellos nunha táboa común. En castelán.', retoA: 'Facer o reto →',
+    retoK: 'Reto', retoH: 'Reto co teu concello', retoP: 'Cada alumno escribe o seu concello e responde coas súas cifras reais, fronte a España. A clase xunta todos os concellos nunha táboa común.', retoA: 'Facer o reto →',
     iaK: 'IA na aula', iaH: 'A IA, con datos que se comproban', iaP: 'O chat da web sen instalar nada, ou Claude, ChatGPT e Gemini conectados ao servidor MCP: que preguntar e como comprobar cada cifra.', iaA: 'Guía para o docente →',
     pPie: 'Licenza CC BY 4.0: copia, adapta e reparte citando ¿Cómo va España? Usaches algunha actividade ou queres propoñer outra? Escríbenos a [contacto@comovaespana.es](contacto).',
     aTitle: '{titulo} · Actividade para {nivel}',
@@ -380,7 +380,7 @@ export const DOCENTES_UI: Record<IdiomaDoc, UiDocentes> = {
     i2H: '2. Cun asistente conectado: o servidor MCP',
     i2P: 'Claude, ChatGPT ou Gemini pódense conectar ao [servidor MCP da web](mcp) nuns minutos ([como se conecta](conectar)). Así responden coa cifra oficial e a súa fonte, e dan estas actividades coa ferramenta `actividades_de_clase`.',
     iAula: 'Na aula', iPreguntas: 'Preguntas que funcionan ben', iPeor: 'Funcionan peor',
-    iActs: 'Actividades para traballalo', iReto: 'E o [reto co teu concello](reto) (en castelán), que tamén se lle pode pedir a un asistente conectado.',
+    iActs: 'Actividades para traballalo', iReto: 'E o [reto co teu concello](reto), que tamén se lle pode pedir a un asistente conectado.',
     iSaber: 'Para saber máis',
     iSaberP: 'O INTEF ten unha [Guía sobre o uso da intelixencia artificial no ámbito educativo](intef) (versión 2.0, setembro de 2026, en castelán), con apartados para o alumnado, o profesorado e os centros, e un modelo de declaración de uso da IA.',
   },
@@ -409,7 +409,7 @@ export const DOCENTES_UI: Record<IdiomaDoc, UiDocentes> = {
     paraAlumnado: 'Ikasleentzat', conSoluciones: 'Soluzioekin', word: 'Word, gaztelaniaz',
     avisameB: 'Zifrak noiz aldatzen diren jakin nahi duzu?', avisameT: 'Mezu bat igandeetan, aste horretan soluzioan datu berri bat duten jarduerekin, baldin badago (gaztelaniaz).', avisameA: 'Abisatu igandero',
     datosK: 'Datuak', datosH: 'Kalkulu-orriarekin lan egiteko', datosP: 'Fitxa bakoitzak bere seriea du CSV eta JSON formatuetan, eta datu bakoitzak «Aipatu» botoia, bere iturri eta aldiarekin.', datosA: 'Datu irekiak →',
-    retoK: 'Erronka', retoH: 'Erronka zure udalerriarekin', retoP: 'Ikasle bakoitzak bere udalerria idazten du eta bere benetako zifrekin erantzuten du, Espainiarekin alderatuta. Klaseak udalerri guztiak taula komun batean biltzen ditu. Gaztelaniaz.', retoA: 'Egin erronka →',
+    retoK: 'Erronka', retoH: 'Erronka zure udalerriarekin', retoP: 'Ikasle bakoitzak bere udalerria idazten du eta bere benetako zifrekin erantzuten du, Espainiarekin alderatuta. Klaseak udalerri guztiak taula komun batean biltzen ditu.', retoA: 'Egin erronka →',
     iaK: 'AA ikasgelan', iaH: 'AA, egiaztatzen diren datuekin', iaP: 'Webguneko txata ezer instalatu gabe, edo Claude, ChatGPT eta Gemini MCP zerbitzarira konektatuta: zer galdetu eta nola egiaztatu zifra bakoitza.', iaA: 'Irakaslearentzako gida →',
     pPie: 'CC BY 4.0 lizentzia: kopiatu, egokitu eta banatu, ¿Cómo va España? aipatuta. Jardueraren bat erabili duzu edo beste bat proposatu nahi duzu? Idatzi iezaguzu helbide honetara: [contacto@comovaespana.es](contacto).',
     aTitle: '{titulo} · Jarduera, maila honetarako: {nivel}',
@@ -446,7 +446,7 @@ export const DOCENTES_UI: Record<IdiomaDoc, UiDocentes> = {
     i2H: '2. Laguntzaile konektatu batekin: MCP zerbitzaria',
     i2P: 'Claude, ChatGPT edo Gemini [webguneko MCP zerbitzarira](mcp) konekta daitezke minutu gutxitan ([nola konektatu](conectar)). Horrela, zifra ofizialarekin eta haren iturriarekin erantzuten dute, eta jarduera hauek ematen dituzte `actividades_de_clase` tresnarekin.',
     iAula: 'Ikasgelan', iPreguntas: 'Ondo funtzionatzen duten galderak', iPeor: 'Okerrago funtzionatzen dute',
-    iActs: 'Lantzeko jarduerak', iReto: 'Eta [erronka zure udalerriarekin](reto) (gaztelaniaz), laguntzaile konektatu bati ere eska dakiokeena.',
+    iActs: 'Lantzeko jarduerak', iReto: 'Eta [erronka zure udalerriarekin](reto), laguntzaile konektatu bati ere eska dakiokeena.',
     iSaber: 'Gehiago jakiteko',
     iSaberP: 'INTEFek [Adimen artifizialaren erabilerari buruzko gida hezkuntzaren esparruan](intef) du (2.0 bertsioa, 2026ko iraila, gaztelaniaz), ikasleentzako, irakasleentzako eta ikastetxeentzako atalekin, eta AAren erabilera adierazteko eredu batekin.',
   },

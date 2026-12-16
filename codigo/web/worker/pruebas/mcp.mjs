@@ -1529,6 +1529,9 @@ await caso('seguimiento_del_gobierno', { ver: 'diario', idioma: 'gl' }, 'ok', (o
 await caso('actividades_de_clase', { actividad: 'paro', idioma: 'eu' }, 'ok', (o) => assert.ok(!o.en_ingles && Object.keys(o.otras_lenguas ?? {}).join() === 'eu' && o.otras_lenguas.eu.enlace === 'https://comovaespana.es/eu/irakasleak/paro/' && o.solucion_con_los_datos_de_hoy?.length, `actividad en euskera: ${JSON.stringify(o.otras_lenguas)}`));
 await caso('actividades_de_clase', { guia: 'porcentaje-y-punto', idioma: 'en' }, 'ok', (o) => assert.ok(o.en_ingles?.enlace === 'https://comovaespana.es/en/teachers/guides/porcentaje-y-punto/' && !o.otras_lenguas, `guía en inglés: ${JSON.stringify(o.en_ingles)}`));
 await caso('actividades_de_clase', { guia: 'ia en clase', idioma: 'ca' }, 'ok', (o) => assert.ok(o.otras_lenguas?.ca?.enlace === 'https://comovaespana.es/ca/docents/ia-a-classe/' && !o.en_ingles, `IA en clase en catalán: ${JSON.stringify(o.otras_lenguas)}`));
+await caso('actividades_de_clase', { municipio: 'Teruel', idioma: 'gl' }, 'ok', (o) => assert.ok(!o.en_ingles && o.otras_lenguas?.gl?.enlace === 'https://comovaespana.es/gl/docentes/reto/?municipio=44216' && o.retos?.[0]?.pregunta?.startsWith('¿'), `reto en gallego: un enlace, las preguntas una vez: ${JSON.stringify(o.otras_lenguas)}`));
+await caso('actividades_de_clase', { municipio: '44216' }, 'ok', (o) => assert.ok(o.en_ingles?.enlace === 'https://comovaespana.es/en/teachers/challenge/?municipio=44216' && o.otras_lenguas?.eu?.enlace === 'https://comovaespana.es/eu/irakasleak/erronka/?municipio=44216', `reto en las cuatro lenguas: ${JSON.stringify([o.en_ingles, o.otras_lenguas])}`));
+await caso('actividades_de_clase', {}, 'ok', (o) => assert.ok(o.reto_con_tu_municipio?.otras_lenguas?.ca?.enlace === 'https://comovaespana.es/ca/docents/repte/', `reto en la lista: ${JSON.stringify(o.reto_con_tu_municipio)}`));
 await caso('actividades_de_clase', { idioma: 'es' }, 'ok', (o) => assert.ok(!o.en_ingles && !o.otras_lenguas && o.actividades.length >= 40, 'en castellano no repite enlaces en otras lenguas'));
 await caso('buscar_votaciones', { consulta:'vivienda', idioma:'ca' }, 'ok', o => {
   assert.match(o.otras_lenguas?.ca?.enlace ?? '', /\/ca\/govern\/votacions\/$/, 'las votaciones en catalán');
@@ -1710,6 +1713,13 @@ await caso('actividades_de_clase', { municipio: 'Soria' }, 'ok', async (o) => {
   assert.ok(!o.retos.some((r) => /\b0 (habitantes|personas)\b/.test(r.dato)), 'reto con un cero inventado');
   const web = await (await fetch(new URL('/api/docentes/reto/42173.json', URL_MCP))).json();
   assert.deepEqual(web.retos.map((r) => r.dato), o.retos.map((r) => r.dato), 'el reto de la web y el del MCP no dicen lo mismo');
+  // En otra lengua (/en/teachers/challenge/…), las mismas preguntas con las mismas cifras, escritas en esa lengua.
+  for (const [l, ficha] of [['en', '/en/municipality/soria/'], ['ca', '/ca/municipi/soria/'], ['gl', '/gl/concello/soria/'], ['eu', '/eu/udalerria/soria/']]) {
+    const x = await (await fetch(new URL(`/api/docentes/reto/42173.json?l=${l}`, URL_MCP))).json();
+    assert.equal(x.retos?.length, o.retos.length, `reto en ${l}: ${JSON.stringify(x).slice(0, 300)}`);
+    x.retos.forEach((r, i) => assert.equal(r.dato.replace(/\D/g, ''), o.retos[i].dato.replace(/\D/g, ''), `reto en ${l}: «${r.dato}» no tiene las cifras de «${o.retos[i].dato}»`));
+    assert.ok(x.enlace_ficha.endsWith(ficha) && !/undefined|NaN|null|habitantes \(|según el|Por (encima|debajo) del/.test(JSON.stringify(x).replace(l === 'gl' ? /habitantes \(/g : /^$/, '')), `reto en ${l} con restos en castellano: ${JSON.stringify(x).slice(0, 600)}`);
+  }
 });
 await caso('actividades_de_clase', { municipio: 'Villanoexiste del Ejemplo' }, 'aviso');
 // Generación eléctrica por tecnología (Red Eléctrica).
