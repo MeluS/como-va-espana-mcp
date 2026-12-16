@@ -18,6 +18,8 @@ import { simuladorHref } from '../../src/i18n/paginas/simulador.ts';
 import { encuestasHref, cisHref } from '../../src/i18n/paginas/encuestas.ts';
 import { presupuestosHref } from '../../src/i18n/paginas/presupuestos.ts';
 import { leyesHref } from '../../src/i18n/paginas/leyes.ts';
+import { tramitacionHref } from '../../src/i18n/paginas/tramitacion.ts';
+import { parlamentoHref } from '../../src/i18n/paginas/parlamento-europeo.ts';
 import { legislaturaHref } from '../../src/i18n/paginas/legislatura.ts';
 
 const leer = async (ctx, ruta, que) => {
@@ -325,7 +327,7 @@ async function parlamentoEuropeo(ctx, args) {
       votaciones_finales: P.votaciones_finales, aprobadas: P.aprobadas, rechazadas: P.rechazadas,
       como_leer_el_voto: VOTO_PE,
       como_seguir: '`ver: "votaciones"` (o una `consulta`) busca entre las votaciones con lo que votó cada partido español; `partido` y `voto` filtran por el voto de uno.',
-      fuente: fuente(P.fuente, P.fuente_url), licencia: P.licencia, enlace, como_citar: cita,
+      fuente: fuente(P.fuente, P.fuente_url), licencia: P.licencia, enlace, ...enLenguas(args.idioma, parlamentoHref), como_citar: cita,
     });
   }
   const letra = args.voto ? { si: 'S', no: 'N', abstencion: 'A' }[args.voto] : null;
@@ -357,6 +359,7 @@ async function parlamentoEuropeo(ctx, args) {
   out.fuente = fuente(P.fuente, P.fuente_url);
   out.licencia = P.licencia;
   out.enlace = enlace;
+  Object.assign(out, enLenguas(args.idioma, parlamentoHref));
   out.como_citar = cita;
   return out;
 }
@@ -1046,7 +1049,7 @@ async function iniciativas(ctx, args) {
   if (lineas.length > max) out.nota = `Hay ${lineas.length}: se muestran ${max}, de la más reciente a la más antigua.`;
   if (!lineas.length) out.nota = 'Ninguna iniciativa coincide. Prueba con menos palabras.';
   else if (!exacto) out.nota = 'Ninguna iniciativa tiene todas las palabras de la consulta: estas son las más parecidas.';
-  return { ...out, fuente: fuente(R.source, R.source_url), enlace, como_citar: `Iniciativas legislativas del Congreso (legislatura ${R.legislatura}). Fuente: ${R.source}, ${VIA} (${enlace}).` };
+  return { ...out, fuente: fuente(R.source, R.source_url), enlace, ...enLenguas(args.idioma, tramitacionHref), como_citar: `Iniciativas legislativas del Congreso (legislatura ${R.legislatura}). Fuente: ${R.source}, ${VIA} (${enlace}).` };
 }
 
 // --- Presupuestos Generales del Estado ------------------------------------------------------------------------
@@ -1283,7 +1286,7 @@ export const POLITICA = [
   {
     nombre: 'parlamento_europeo',
     titulo: 'Parlamento Europeo: eurodiputados españoles y votaciones',
-    descripcion: 'Los 61 eurodiputados elegidos en España en el Parlamento Europeo (partido, grupo del Parlamento y en qué parte de las votaciones votó cada uno) y lo que votó cada partido español en las votaciones finales del Pleno desde julio de 2024 (sí, no, abstención o dividido), con el resultado, el recuento de todo el Parlamento y el enlace a las votaciones nominales oficiales. Sin argumentos, el resumen por partido: escaños, cómo vota y con quién coincide. Con `consulta`, fechas o `ver: "votaciones"`, busca votaciones. Úsalo para «¿qué votó el PP en el Parlamento Europeo sobre Ucrania?», «¿quiénes son los eurodiputados de Vox?» o «¿cuánto coinciden PSOE y PP en Europa?».',
+    descripcion: 'Los 61 eurodiputados elegidos en España en el Parlamento Europeo (partido, grupo del Parlamento y en qué parte de las votaciones votó cada uno) y lo que votó cada partido español en las votaciones finales del Pleno desde julio de 2024 (sí, no, abstención o dividido), con el resultado, el recuento de todo el Parlamento y el enlace a las votaciones nominales oficiales. Sin argumentos, el resumen por partido: escaños, cómo vota y con quién coincide. Con `consulta`, fechas o `ver: "votaciones"`, busca votaciones. Úsalo para «¿qué votó el PP en el Parlamento Europeo sobre Ucrania?», «¿quiénes son los eurodiputados de Vox?» o «¿cuánto coinciden PSOE y PP en Europa?». `en_ingles` y `otras_lenguas` enlazan la misma página en inglés, catalán, gallego y euskera.',
     entrada: z.object({
       ver: z.enum(['resumen', 'votaciones']).optional().describe('`resumen` (por defecto): partidos y eurodiputados; `votaciones`: la lista de votaciones, de la más reciente a la más antigua.'),
       consulta: texto().optional().describe('Palabras del asunto votado, como las escribe el Parlamento: «Ucrania», «migración», «presupuesto», «Mercosur».'),
@@ -1385,7 +1388,7 @@ export const POLITICA = [
   {
     nombre: 'iniciativas_legislativas',
     titulo: 'Leyes en tramitación en el Congreso',
-    descripcion: 'Los proyectos de ley del Gobierno y las proposiciones de ley de los grupos en el Congreso: quién los presentó, cuándo, en qué estado están (aprobada, rechazada, retirada, caducada...) y su último trámite. Sin argumentos, el resumen de la legislatura. Úsalo para «¿qué leyes presentó Sumar?» o «¿qué pasó con la ley de vivienda turística?».',
+    descripcion: 'Los proyectos de ley del Gobierno y las proposiciones de ley de los grupos en el Congreso: quién los presentó, cuándo, en qué estado están (aprobada, rechazada, retirada, caducada...) y su último trámite. Sin argumentos, el resumen de la legislatura. Úsalo para «¿qué leyes presentó Sumar?» o «¿qué pasó con la ley de vivienda turística?». `en_ingles` y `otras_lenguas` enlazan la misma página en inglés, catalán, gallego y euskera.',
     entrada: z.object({
       consulta: texto().optional().describe('Palabras del título: «vivienda», «familias», «función pública».'),
       autor: texto(80).optional().describe('Quién la presentó: «Gobierno», «Popular», «Socialista», «Sumar», «Vox», «Junts»...'),
@@ -1394,6 +1397,7 @@ export const POLITICA = [
       desde: fecha.describe('Presentadas desde esa fecha (2025, 2025-03).'),
       hasta: fecha.describe('Presentadas hasta esa fecha.'),
       limite: limite(50, 12),
+      idioma: IDIOMA_CONVERSACION,
     }),
     hacer: iniciativas,
   },

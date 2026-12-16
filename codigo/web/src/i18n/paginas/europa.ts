@@ -33,7 +33,7 @@ export const EUROPA_UI: Record<Idioma, TextoEuropa> = {
   en: {
     title: 'Spain in the European Union: compared with the other countries', description: 'Spain compared with the European Union average, indicator by indicator: unemployment, GDP, debt, inflation, housing, poverty, life expectancy and more.',
     kicker: 'Spain in Europe · {n} comparisons', h1: 'Spain compared with the', h1Hl: 'European Union', lead: 'The same indicator and the same period, with the average of the twenty-seven alongside.',
-    pPuestos: 'Position among the 27', pPaises: 'Country by country', pMedia: 'Compared with the average', pParlamento: 'How Spanish parties vote in the European Parliament (in Spanish)',
+    pPuestos: 'Position among the 27', pPaises: 'Country by country', pMedia: 'Compared with the average', pParlamento: 'How Spanish parties vote in the European Parliament',
     porEncima: 'Above the average', deN: 'of {n} indicators', porDebajo: 'Below or equal', noSiempre: 'Being above is not always better: it depends on the indicator',
     paisAPais: 'Country by country', dondeEsta: 'Where Spain stands among the 27', dondeLead: 'Spain\'s position in {n} indicators with a clear direction, counting from the country with the best figure.',
     dondeNota: '«Better» is higher or lower depending on the indicator: less unemployment, longer life expectancy. Those without a clear direction, such as public spending, are not included here. In {medio} of the {n}, Spain is in the middle.', fuenteEurostat: 'Source: Eurostat.',
@@ -56,7 +56,7 @@ export const EUROPA_UI: Record<Idioma, TextoEuropa> = {
   ca: {
     title: 'Espanya a la Unió Europea: comparació amb els altres països', description: 'Espanya davant de la mitjana de la Unió Europea, indicador per indicador: atur, PIB, deute, inflació, habitatge, pobresa, esperança de vida i més.',
     kicker: 'Espanya a Europa · {n} comparacions', h1: 'Espanya davant de la', h1Hl: 'Unió Europea', lead: 'El mateix indicador i el mateix període, amb la mitjana dels vint-i-set al costat.',
-    pPuestos: 'Posició entre els 27', pPaises: 'País per país', pMedia: 'Davant de la mitjana', pParlamento: 'Què voten els partits espanyols al Parlament Europeu (en castellà)',
+    pPuestos: 'Posició entre els 27', pPaises: 'País per país', pMedia: 'Davant de la mitjana', pParlamento: 'Què voten els partits espanyols al Parlament Europeu',
     porEncima: 'Per sobre de la mitjana', deN: 'de {n} indicadors', porDebajo: 'Per sota o igual', noSiempre: 'Estar per sobre no sempre és millor: depèn de l\'indicador',
     paisAPais: 'País per país', dondeEsta: 'On és Espanya entre els 27', dondeLead: 'La posició d\'Espanya en {n} indicadors que tenen un sentit clar, comptant des del país amb millor dada.',
     dondeNota: '«Millor» és més alt o més baix segons l\'indicador: menys atur, més esperança de vida. Els que no tenen un sentit clar, com la despesa pública, no hi entren. En {medio} dels {n}, Espanya és a la zona mitjana.', fuenteEurostat: 'Font: Eurostat.',
@@ -79,7 +79,7 @@ export const EUROPA_UI: Record<Idioma, TextoEuropa> = {
   gl: {
     title: 'España na Unión Europea: comparación cos demais países', description: 'España fronte á media da Unión Europea, indicador a indicador: paro, PIB, débeda, inflación, vivenda, pobreza, esperanza de vida e máis.',
     kicker: 'España en Europa · {n} comparacións', h1: 'España fronte á', h1Hl: 'Unión Europea', lead: 'O mesmo indicador e o mesmo período, coa media dos vinte e sete ao lado.',
-    pPuestos: 'Posto entre os 27', pPaises: 'País a país', pMedia: 'Fronte á media', pParlamento: 'Que votan os partidos españois no Parlamento Europeo (en castelán)',
+    pPuestos: 'Posto entre os 27', pPaises: 'País a país', pMedia: 'Fronte á media', pParlamento: 'Que votan os partidos españois no Parlamento Europeo',
     porEncima: 'Por riba da media', deN: 'de {n} indicadores', porDebajo: 'Por debaixo ou igual', noSiempre: 'Estar por riba non sempre é mellor: depende do indicador',
     paisAPais: 'País a país', dondeEsta: 'Onde está España entre os 27', dondeLead: 'O posto de España en {n} indicadores que teñen un sentido claro, contando desde o país co mellor dato.',
     dondeNota: '«Mellor» é máis alto ou máis baixo segundo o indicador: menos paro, máis esperanza de vida. Os que non teñen un sentido claro, como o gasto público, non entran aquí. En {medio} dos {n}, España está na zona media.', fuenteEurostat: 'Fonte: Eurostat.',
@@ -102,7 +102,7 @@ export const EUROPA_UI: Record<Idioma, TextoEuropa> = {
   eu: {
     title: 'Espainia Europar Batasunean: beste herrialdeekin alderatuta', description: 'Espainia eta Europar Batasuneko batez bestekoa, adierazlez adierazle: langabezia, BPGa, zorra, inflazioa, etxebizitza, pobrezia, bizi-itxaropena eta gehiago.',
     kicker: 'Espainia Europan · {n} alderaketa', h1: 'Espainia eta', h1Hl: 'Europar Batasuna', lead: 'Adierazle bera eta aldi bera, hogeita zazpien batez bestekoarekin batera.',
-    pPuestos: 'Postua 27en artean', pPaises: 'Herrialdez herrialde', pMedia: 'Batez bestekoarekin alderatuta', pParlamento: 'Zer bozkatzen duten alderdi espainiarrek Europako Parlamentuan (gaztelaniaz)',
+    pPuestos: 'Postua 27en artean', pPaises: 'Herrialdez herrialde', pMedia: 'Batez bestekoarekin alderatuta', pParlamento: 'Zer bozkatzen duten alderdi espainiarrek Europako Parlamentuan',
     porEncima: 'Batez bestekoaren gainetik', deN: '{n} adierazletatik', porDebajo: 'Azpitik edo berdin', noSiempre: 'Gainetik egotea ez da beti hobea: adierazlearen araberakoa da',
     paisAPais: 'Herrialdez herrialde', dondeEsta: 'Non dago Espainia 27en artean', dondeLead: 'Espainiaren postua norabide argia duten {n} adierazletan, datu onena duen herrialdetik hasita.',
     dondeNota: '«Hobea» handiagoa edo txikiagoa da adierazlearen arabera: langabezia gutxiago, bizi-itxaropen handiagoa. Norabide argirik ez dutenak, gastu publikoa adibidez, ez daude hemen. Espainia erdialdean dago {medio} adierazletan (guztira {n}).', fuenteEurostat: 'Iturria: Eurostat.',

@@ -1156,6 +1156,8 @@ await caso('parlamento_europeo', { ver: 'votaciones', partido: 'PP', voto: 'no',
 await caso('parlamento_europeo', { partido: 'Junts' }, 'ok', (o) => assert.ok(o.partidos[0].votaciones_con_escano < o.votaciones_finales && o.partidos[0].votaciones <= o.partidos[0].votaciones_con_escano, `Junts solo cuenta desde que tiene escaño: ${JSON.stringify(o.partidos).slice(0, 300)}`));
 await caso('parlamento_europeo', { partido: 'Partido Inventado' }, 'aviso');
 await caso('parlamento_europeo', { voto: 'si' }, 'aviso');
+await caso('parlamento_europeo', { idioma: 'gl' }, 'ok', (o) => assert.ok(o.otras_lenguas?.gl?.enlace?.endsWith('/gl/europa/parlamento/') && !o.en_ingles, JSON.stringify(o.otras_lenguas)));
+await caso('parlamento_europeo', { ver: 'votaciones', consulta: 'Ucrania', idioma: 'en' }, 'ok', (o) => assert.ok(o.en_ingles?.enlace?.endsWith('/en/europe/parliament/') && !o.otras_lenguas, JSON.stringify(o.en_ingles)));
 await caso('resultados_elecciones', {});
 await caso('resultados_elecciones', { todas: true });
 for (const f of ['2026', '2023', '2019-11-10', '2019-04', '2016', '1977', '2011-11-20']) await caso('resultados_elecciones', { fecha: f });
@@ -1293,6 +1295,7 @@ await caso('consultar_ley', { ley: 'Ley 999/2023' }, 'aviso');
 await caso('iniciativas_legislativas', {});
 for (const q of ['vivienda', 'familias', 'sanidad', 'suelo']) await caso('iniciativas_legislativas', { consulta: q });
 await caso('iniciativas_legislativas', { tipo: 'proyecto', estado: 'aprobada', limite: 5 });
+await caso('iniciativas_legislativas', { idioma: 'eu' }, 'ok', (o) => assert.ok(o.otras_lenguas?.eu?.enlace?.endsWith('/eu/legeak/izapidetzea/') && !o.en_ingles, JSON.stringify(o.otras_lenguas)));
 await caso('iniciativas_legislativas', { autor: 'PP', limite: 5 });
 await caso('iniciativas_legislativas', { autor: 'Gobierno', estado: 'caducada' });
 await caso('presupuestos_del_estado', {});
