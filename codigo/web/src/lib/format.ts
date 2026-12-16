@@ -107,13 +107,25 @@ export function signOf(v: number, decimals = 1): '+' | '−' | '' {
   return v > 0 ? '+' : '−';
 }
 
+// Las fichas municipales repiten los mismos formatos cientos de miles de veces.
+// Reutilizar el formateador, nunca el valor de una cifra.
+const formatos = new Map<number, Intl.NumberFormat>();
+export function cifraAgrupada(v: number, decimals = 0): string {
+  let formato = formatos.get(decimals);
+  if (!formato) {
+    formato = new Intl.NumberFormat('es-ES', {
+      minimumFractionDigits: decimals,
+      maximumFractionDigits: decimals,
+      useGrouping: 'always',
+    } as Intl.NumberFormatOptions);
+    if (Number.isInteger(decimals)) formatos.set(decimals, formato);
+  }
+  return formato.format(v);
+}
+
 export function fmtNumber(v: number, decimals = 1): string {
-  return new Intl.NumberFormat('es-ES', {
-    minimumFractionDigits: decimals,
-    maximumFractionDigits: decimals,
-    useGrouping: 'always',
-    // Un valor que se redondea a cero sale como «0,0», no como «−0,0».
-  } as Intl.NumberFormatOptions).format(Math.abs(v) < 0.5 / 10 ** decimals ? 0 : v);
+  // Un valor que se redondea a cero sale como «0,0», no como «−0,0».
+  return cifraAgrupada(Math.abs(v) < 0.5 / 10 ** decimals ? 0 : v, decimals);
 }
 
 /** Valor con su unidad. Los números de millones se abrevian: 49,3 M. */

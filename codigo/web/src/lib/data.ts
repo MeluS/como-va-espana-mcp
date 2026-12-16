@@ -88,8 +88,18 @@ function puntosConEdicion(id: string, codigo: string, pts: Point[]) {
   return conBalance(pts, balances, codigo, id === 'criminalidad-tasa');
 }
 
+// Solo durante la generación estática del VPS. Cada hilo lee una vez sus series.
+// No conservar ficheros ausentes ni reutilizar resultados entre compilaciones.
+const seriesLeidas = process.env.CVE_WEB_PARALELA === '1' ? new Map<string, Series>() : null;
+function leerSerie(archivo: string) {
+  const guardada = seriesLeidas?.get(archivo);
+  if (guardada) return guardada;
+  const serie = readJson<Series>(archivo);
+  if (serie) seriesLeidas?.set(archivo, serie);
+  return serie;
+}
 export function loadSeries(id: string): Series {
-  const s = readJson<Series>(`series/${id}.json`);
+  const s = leerSerie(`series/${id}.json`);
   const points = puntosConEdicion(id,'00',clean(s?.points));
   const estado = id === 'criminalidad-infracciones'
     ? { ...s?.estado, ...Object.fromEntries(points.filter(p => p.s).map(p => [p.t,p.s!])) } : s?.estado;
@@ -97,7 +107,7 @@ export function loadSeries(id: string): Series {
 }
 
 export function loadEu(id: string): Point[] {
-  const serie = readJson<Series>(`series/${id}.eu.json`);
+  const serie = leerSerie(`series/${id}.eu.json`);
   const puntos = clean(serie?.points);
   if (id !== 'gasto-pensiones-pib') return puntos;
   return puntos.map(p => {

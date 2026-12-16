@@ -1,6 +1,6 @@
 // Ficha de un municipio: columnas, textos y plantilla. Lo usan la página (al construirla) y el buscador (en el navegador).
 
-import { signOf } from './format';
+import { signOf, cifraAgrupada as n } from './format';
 
 /** Un municipio en corto: [código INE, nombre, población, población diez años antes, paro, paro un año antes, renta por persona, renta por hogar, alquiler al mes, alquiler por m², criminalidad, viviendas turísticas, edad media, % de 65 años o más, % de menores de 16, % de nacidos en el extranjero, índice de Gini, relación P80/P20, saldo con el extranjero por 1.000 habitantes, el mismo saldo en personas, españoles en el extranjero inscritos aquí por 1.000 habitantes, los mismos en personas, esperanza de vida al nacer, % de viviendas vacías, % de viviendas que no son residencia habitual, afiliados a la Seguridad Social por cada 100 habitantes, los mismos afiliados, y de las cuentas del ayuntamiento por habitante: gasto, impuestos y tasas, superávit o déficit y gasto social, tipo del IBI urbano y cuota del impuesto de circulación de un turismo de 12 a 16 CV, valor tasado por m², compraventas por 1.000 habitantes y en viviendas, precio medio de compraventa de una vivienda escriturado ante notario y lo que cobró el alcalde en el año, la tasa de paro del INE y la deuda del ayuntamiento por habitante a 31 de diciembre]. */
 export type MuniRow = [string, string, ...(number | null)[]];
@@ -85,7 +85,6 @@ export function muniHref(r: MuniRow, meta: Pick<MuniMeta, 'prov' | 'dup'>): stri
 
 export const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
-const n = (v: number, d = 0) => v.toLocaleString('es-ES', { minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: 'always' } as Intl.NumberFormatOptions);
 
 /** Parados por cada 100 habitantes: la forma de comparar el paro registrado entre municipios de distinto tamaño. */
 export const paroRate = (r: MuniRow) => (r[4] != null && r[2] ? (r[4] / r[2]) * 100 : null);
