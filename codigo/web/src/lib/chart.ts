@@ -4,6 +4,7 @@ import { notaMetodoAEAT } from './rupturas';
 // y el navegador (para ajustar la gráfica al ancho real y responder al cursor).
 import { tNum, fmtNumber, fmtValue, periodOf, type Point } from './format';
 import { flagOf, flagSvg, FLAG_H, type FlagKind } from './flags';
+import { valorG, cortoG, periodoG, lenguaEje, txG, type FmtGrafica } from './grafica-lengua';
 
 export type LineData = { es: Point[]; eu?: Point[] };
 export type LineOpts = {
@@ -41,6 +42,8 @@ export type LineOpts = {
   comun?: boolean;
   /** Cifras y meses en otra lengua (el comparador en inglés, catalán, gallego o euskera). Sin él, en castellano. */
   lengua?: LenguaGrafica;
+  /** La gráfica de líneas en inglés, catalán, gallego o euskera (lib/grafica-lengua.ts). Sin él, en castellano. */
+  fmt?: FmtGrafica;
 };
 /** Cómo escribir las cifras y los meses en otra lengua: número con decimales, «%» delante o detrás y meses cortos. */
 export type LenguaGrafica = { num: (v: number, dec: number) => string; pct: (n: string) => string; mes: string[]; vacio: string };
@@ -111,6 +114,15 @@ function tickLabel(v: number, step: number, unit: string, lengua?: LenguaGrafica
 }
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+// La cifra y el periodo en la lengua de la gráfica: sin `fmt`, exactamente lo de siempre (fmtValue y periodOf).
+const valT = (o: { fmt?: FmtGrafica }, v: number, unit: string, dec = 1, compact = true) => (o.fmt ? valorG(o.fmt, v, unit, dec, compact) : fmtValue(v, unit, dec, compact));
+export const perT = (o: { fmt?: FmtGrafica; moment?: string }, t: string, short = false) => (o.fmt ? periodoG(o.fmt, t, o.moment, short) : periodOf(o, t, short));
+/** La bandera de una serie por su rótulo; en otra lengua, «Spain», «Espanya»… también la llevan. */
+export function flagOfT(o: { fmt?: FmtGrafica }, label: string): FlagKind | null {
+  if (o.fmt && label === txG(o.fmt, 'España')) return 'es';
+  if (o.fmt && label === txG(o.fmt, 'UE')) return 'eu';
+  return flagOf(label);
+}
 
 function yearStep(span: number, room: number): number {
   for (const s of [1, 2, 5, 10, 20, 25, 50]) if (span / s <= room) return s;
@@ -184,9 +196,10 @@ export function pointNear(points: Point[], t: string, tolerance = .6): Point | u
   return nearest && Math.abs(tNum(nearest.t) - tNum(t)) < tolerance ? nearest : undefined;
 }
 
-export function pointText(point: Point, opts: Pick<LineOpts, 'unit' | 'decimals' | 'moment'>): string {
-  const marks = [point.s, point.marca_eurostat?.includes('b') ? 'ruptura de serie' : '', point.marca_eurostat?.includes('d') ? 'definición distinta' : ''].filter(Boolean);
-  return `${fmtValue(point.v, opts.unit, opts.decimals, false)} (${periodOf(opts, point.t)}${marks.length ? `; ${marks.join(', ')}` : ''})`;
+export function pointText(point: Point, opts: Pick<LineOpts, 'unit' | 'decimals' | 'moment' | 'fmt'>): string {
+  const f = opts.fmt;
+  const marks = [f ? '' : point.s, point.marca_eurostat?.includes('b') ? txG(f, 'ruptura de serie') : '', point.marca_eurostat?.includes('d') ? txG(f, 'definición distinta') : ''].filter(Boolean);
+  return `${valT(opts, point.v, opts.unit, opts.decimals, false)} (${perT(opts, point.t)}${marks.length ? `; ${marks.join(', ')}` : ''})`;
 }
 
 /** Tabla del dibujo: unión de fechas exactas, sin atribuir una observación al periodo de otra serie. */
@@ -196,10 +209,11 @@ export function lineRows(view: LineData) {
   return [...new Set([...es.keys(), ...eu.keys()])].sort((a, b) => tNum(a) - tNum(b)).map(t => ({ t, es: es.get(t), eu: eu.get(t) }));
 }
 
-export function lineCsv(view: LineData, opts: Pick<LineOpts, 'unit' | 'esLabel' | 'euLabel'>, includeEu: boolean): string {
+export function lineCsv(view: LineData, opts: Pick<LineOpts, 'unit' | 'esLabel' | 'euLabel' | 'fmt'>, includeEu: boolean): string {
+  const f = opts.fmt;
   const labels = [opts.esLabel ?? 'España', ...(includeEu ? [opts.euLabel ?? 'UE'] : [])];
   const cell = (s: string | number) => `"${String(s).replace(/"/g, '""')}"`;
-  const header = ['Periodo', ...labels.flatMap(label => [`${label} (${opts.unit})`, `${label}: estado`, `${label}: marca Eurostat`])];
+  const header = [txG(f, 'Periodo'), ...labels.flatMap(label => [`${label} (${f?.u || opts.unit})`, `${label}${txG(f, ': estado')}`, `${label}${txG(f, ': marca Eurostat')}`])];
   const rows = lineRows(view).map(row => [row.t, ...[row.es, ...(includeEu ? [row.eu] : [])].flatMap(p => [p?.v ?? '', p?.s ?? '', p?.marca_eurostat ?? ''])]);
   return '\ufeff' + [header, ...rows].map(row => row.map(cell).join(',')).join('\r\n');
 }
@@ -219,12 +233,13 @@ export function barScale(values: number[], maximum?: number) {
 /** Dibuja una serie de España y, si la hay, la de la UE. Devuelve el SVG y las medidas para el cursor. */
 function sinPuntos(opts: LineOpts, width: number) {
   const height = opts.height ?? 240;
-  const mensaje = opts.lengua?.vacio ?? 'Sin datos en el periodo seleccionado.';
+  const mensaje = opts.lengua?.vacio ?? (opts.fmt ? lenguaEje(opts.fmt).vacio : 'Sin datos en el periodo seleccionado.');
   return {svg: `<svg class="chart" role="img" aria-label="${esc(mensaje)}" viewBox="0 0 ${width} ${height}"><text x="12" y="36">${mensaje}</text></svg>`,
     meta: {left:0,right:width,top:0,bottom:height,width,height,t0:opts.from ?? 0,t1:opts.to ?? 1,lo:0,hi:1}};
 }
 
 function descripcionVisible(nombre: string, puntos: Point[], opts: LineOpts, union = false) {
+  if (opts.fmt) return descripcionVisibleL(nombre, puntos, opts, opts.fmt);
   const punto = (p: Point) => `${periodOf(opts,p.t)}: ${fmtValue(p.v,opts.unit,opts.decimals)}`;
   const ruptura = opts.events?.find(e => (e.label === notaMetodoAEAT || (opts.corte && e.t === tNum(opts.corte))) && tNum(puntos[0].t) < e.t && e.t <= tNum(puntos[puntos.length-1].t));
   if (ruptura) return `${nombre}. Periodo visible de ${punto(puntos[0])} a ${punto(puntos[puntos.length-1])}. ${ruptura.label}`;
@@ -237,6 +252,17 @@ function descripcionVisible(nombre: string, puntos: Point[], opts: LineOpts, uni
   }
   const aviso = union ? avisoEurostat([], puntos) : avisoEurostat(puntos);
   return `${nombre}. Periodo visible de ${punto(puntos[0])} a ${punto(puntos[puntos.length-1])}. ${aviso || `Mínimo: ${punto(min)}. Máximo: ${punto(max)}.`}`;
+}
+/** La misma descripción en otra lengua (sin los avisos de método, que solo están en castellano). */
+function descripcionVisibleL(nombre: string, puntos: Point[], opts: LineOpts, f: FmtGrafica) {
+  const punto = (p: Point) => `${perT(opts, p.t)}: ${valT(opts, p.v, opts.unit, opts.decimals)}`;
+  if (puntos.length === 1) return `${nombre}. ${txG(f, 'Único dato: {a}.', { a: punto(puntos[0]) })}`;
+  const visible = txG(f, 'Periodo visible de {a} a {b}.', { a: punto(puntos[0]), b: punto(puntos[puntos.length - 1]) });
+  const corte = puntos.find(p => p.obs_status_ocde === 'B');
+  if (corte && puntos[0].t < corte.t) return `${nombre}. ${visible} ${txG(f, 'La OCDE marca una ruptura en {a}.', { a: corte.t })}`;
+  const min = puntos.reduce((a,b) => a.v <= b.v ? a : b);
+  const max = puntos.reduce((a,b) => a.v >= b.v ? a : b);
+  return `${nombre}. ${visible} ${txG(f, 'Mínimo: {a}. Máximo: {b}.', { a: punto(min), b: punto(max) })}`;
 }
 
 export function renderLine(data: LineData, opts: LineOpts, width = 720): { svg: string; meta: LineMeta } {
@@ -266,16 +292,18 @@ export function renderLine(data: LineData, opts: LineOpts, width = 720): { svg: 
   lo = ticks[0];
   hi = ticks[ticks.length - 1];
 
-  const labels = ticks.map((v) => tickLabel(v, step, opts.unit));
+  const eje = opts.fmt ? lenguaEje(opts.fmt) : undefined;
+  const labels = ticks.map((v) => tickLabel(v, step, opts.unit, eje));
   const left = Math.max(...labels.map((l) => l.length)) * 6.7 + 10;
   const last = es[es.length - 1];
-  const esEnd = `${opts.esLabel ?? 'España'} ${fmtValue(last.v, opts.unit.startsWith('%') ? '%' : '', opts.decimals)}`;
+  const fin = (v: number) => (opts.fmt ? cortoG(opts.fmt, v, opts.unit, opts.decimals) : fmtValue(v, opts.unit.startsWith('%') ? '%' : '', opts.decimals));
+  const esEnd = `${opts.esLabel ?? 'España'} ${fin(last.v)}`;
   const euLast = eu[eu.length - 1];
-  const euEnd = euLast ? `${opts.euLabel ?? 'UE'} ${fmtValue(euLast.v, opts.unit.startsWith('%') ? '%' : '', opts.decimals)}` : '';
+  const euEnd = euLast ? `${opts.euLabel ?? 'UE'} ${fin(euLast.v)}` : '';
   // Banderita junto al final de cada línea: con el rótulo en pantallas anchas y sola, pegada al punto, en las estrechas
   // (ahí solo cuando hay dos líneas que distinguir).
-  const esFlag = flagOf(opts.esLabel ?? 'España');
-  const euFlag = euLast ? flagOf(opts.euLabel ?? 'UE') : null;
+  const esFlag = flagOfT(opts, opts.esLabel ?? 'España');
+  const euFlag = euLast ? flagOfT(opts, opts.euLabel ?? 'UE') : null;
   const flags = !!(esFlag || euFlag) && (wide || !!euLast);
   const rightPad = wide ? Math.max(esEnd.length, euEnd.length) * 7.3 + 16 + (flags ? 21 : 0) : flags ? 34 : 10;
   const top = 12 + band;
@@ -302,7 +330,7 @@ export function renderLine(data: LineData, opts: LineOpts, width = 720): { svg: 
     s += `<line class="${v === 0 && lo < 0 ? 'zero' : 'grid'}" x1="${left}" x2="${right.toFixed(1)}" y1="${y}" y2="${y}"/>`;
     s += `<text x="${(left - 8).toFixed(1)}" y="${(Y(v) + 4).toFixed(1)}" text-anchor="end">${labels[i]}</text>`;
   });
-  for (const tk of timeTicks(t0, t1, Math.max(2, Math.floor((right - left) / 64)), data.es[0]?.t.length === 4)) {
+  for (const tk of timeTicks(t0, t1, Math.max(2, Math.floor((right - left) / 64)), data.es[0]?.t.length === 4, eje?.mes)) {
     const x = X(tk.t);
     s += `<text x="${x.toFixed(1)}" y="${height - 6}" text-anchor="${x - left < 16 ? 'start' : right - x < 16 ? 'end' : 'middle'}">${tk.label}</text>`;
   }
@@ -344,7 +372,7 @@ export function renderLine(data: LineData, opts: LineOpts, width = 720): { svg: 
       const ty = Math.min(bottom - 6, Math.max(top + 14, up ? y - 12 : y + 22));
       const anchor = x - left < 140 ? 'start' : right - x < 140 ? 'end' : 'middle';
       s += `<circle class="note-dot" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5"/>`;
-      s += `<text class="note-es" x="${x.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="${anchor}">${esc(`${n}: ${fmtValue(p.v, u, opts.decimals)} · ${periodOf(opts, p.t, true)}`)}</text>`;
+      s += `<text class="note-es" x="${x.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="${anchor}">${esc(`${txG(opts.fmt, n)}: ${valT(opts, p.v, u, opts.decimals)} · ${perT(opts, p.t, true)}`)}</text>`;
     }
   }
   const ex = X(tNum(last.t));

@@ -27,8 +27,10 @@ const FLUJOS = ['noticias.yml', 'datos.yml'];
 import { rutaTitulares, titularesHref, RUTA_TITULARES, RUTA_PAGINA_TITULARES } from '../src/i18n/paginas/noticias.ts';
 
 export const esRutaNoticias = (p) => p.startsWith('/api/noticias/');
-/** Páginas cuyas noticias puede poner al día el Worker: también las de otras lenguas (/en/headlines/…). */
-export const paginaConNoticias = (p) => p === '/' || p === '/noticias/' || /^\/noticias\/pagina\/\d{1,3}\/$/.test(p) || rutaTitulares(p) !== null;
+/** La portada en otra lengua (/en/, /ca/, /gl/, /eu/): su lengua, o null. */
+const portadaLengua = (p) => /^\/(en|ca|gl|eu)\/$/.exec(p)?.[1] ?? null;
+/** Páginas cuyas noticias puede poner al día el Worker: también las de otras lenguas (/en/headlines/…, /en/). */
+export const paginaConNoticias = (p) => p === '/' || p === '/noticias/' || /^\/noticias\/pagina\/\d{1,3}\/$/.test(p) || rutaTitulares(p) !== null || portadaLengua(p) !== null;
 /** «página 3» en el título y la descripción, en cada lengua (src/i18n/paginas/noticias.ts, titleN y descriptionN). */
 const PAGINA_EN = { es: /(página) \d+/gi, en: /(page) \d+/gi, ca: /(pàgina) \d+/gi, gl: /(páxina) \d+/gi, eu: /\d+(\. orria)/gi };
 
@@ -157,12 +159,15 @@ export async function servirConNoticias(request, env, url) {
     if (!est) return original();
     const m = /^\/noticias\/pagina\/(\d+)\/$/.exec(url.pathname);
     const rl = rutaTitulares(url.pathname);
+    const pl = portadaLengua(url.pathname);
     if (rl) ({ l: lengua, n } = rl);
+    else if (pl) { lengua = pl; n = 0; }
     else n = url.pathname === '/' ? 0 : m ? Number(m[1]) : 1;
     // Una página que ya no existe con las noticias de ahora lleva a la última.
     if (n > (est.paginas ?? 0) && n > 1) return Response.redirect(new URL(titularesHref(lengua, Math.max(1, est.paginas ?? 1)), url), 302);
     // En otra lengua, sus partes (pagina-<n>-<lengua>.json); si la versión de R2 aún no las tiene, la página compilada.
-    const t = await fichero(env, est, n === 0 ? 'portada.json' : lengua === 'es' ? `pagina-${n}.json` : `pagina-${n}-${lengua}.json`);
+    // La portada en otra lengua, con portada-<lengua>.json; si la versión de R2 aún no lo tiene, la compilada.
+    const t = await fichero(env, est, n === 0 ? (lengua === 'es' ? 'portada.json' : `portada-${lengua}.json`) : lengua === 'es' ? `pagina-${n}.json` : `pagina-${n}-${lengua}.json`);
     partes = t ? JSON.parse(t) : null;
   } catch (e) { console.error('noticias: página', e?.message); return original(); }
   if (!partes) return original();

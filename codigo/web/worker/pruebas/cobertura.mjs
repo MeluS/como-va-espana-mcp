@@ -615,6 +615,16 @@ const campo = (o, ruta) => ruta.split('.').reduce((x, k) => (x == null ? undefin
 const vacio = (v) => v === undefined || v === null || v === '' || (Array.isArray(v) && !v.length) || (typeof v === 'object' && !Array.isArray(v) && !Object.keys(v).length);
 
 /** Una página de la web, en HTML: de dist/ en local y de la web publicada en producción. */
+// Un GET a la web local. Si el servidor cierra una conexión reutilizada justo al pedir («other side closed», pasó en
+// el PR 952 al empezar los territorios), se repite una vez con una conexión nueva: la respuesta se comprueba igual.
+async function traer(url, opts) {
+  try { return await fetch(url, opts); } catch (e) {
+    if (e?.cause?.code !== 'UND_ERR_SOCKET') throw e;
+    await espera(500);
+    return fetch(url, opts);
+  }
+}
+
 async function pagina(ruta) {
   if (LOCAL) {
     const f = path.join(DIST, ruta.replace(/^\//, ''), ruta.endsWith('/') ? 'index.html' : '');
@@ -623,7 +633,7 @@ async function pagina(ruta) {
     if (!ruta.startsWith('/municipio/')) return null;
   }
   if (PAUSA) await espera(100);
-  const r = await fetch(`${WEB}${ruta}`, { headers: { 'user-agent': 'comovaespana-pruebas' } });
+  const r = await traer(`${WEB}${ruta}`, { headers: { 'user-agent': 'comovaespana-pruebas' } });
   return r.ok ? r.text() : null;
 }
 
@@ -732,11 +742,11 @@ const igual = (a, b) => a.replace(/\s+/g, ' ').toLowerCase() === b.replace(/\s+/
 const periodoMcp = new Map();
 
 async function indicadores() {
-  const lista = await (await fetch(`${WEB}/datos/indicadores.json`)).json();
+  const lista = await (await traer(`${WEB}/datos/indicadores.json`)).json();
   let n = 0;
   let records = 0;
-  const revision = await (await fetch(`${WEB}/revision.json`)).json();
-  const bytes = Buffer.from(await (await fetch(WEB + '/datos/integridad.json')).arrayBuffer());
+  const revision = await (await traer(`${WEB}/revision.json`)).json();
+  const bytes = Buffer.from(await (await traer(WEB + '/datos/integridad.json')).arrayBuffer());
   const manifiesto = JSON.parse(bytes.toString('utf8'));
   if (createHash('sha256').update(bytes).digest('hex') !== revision.integridad ||
       manifiesto.catalogo !== revision.catalogo) falla('La huella de las descargas no corresponde a la revisión.');
@@ -821,7 +831,7 @@ async function territorios() {
   let n = 0;
   const vistas = new Set();
   for (const [nivel, tipo] of [['ccaa', 'comunidad'], ['prov', 'provincia']]) {
-    const T = await (await fetch(`${WEB}/mcp-datos/territorios/${nivel}.json`)).json();
+    const T = await (await traer(`${WEB}/mcp-datos/territorios/${nivel}.json`)).json();
     for (const reg of Object.values(T.regions)) {
       // Las comunidades de una sola provincia (Madrid, Murcia…) tienen una sola página: ya se ha mirado.
       if (!reg.h.startsWith('/territorios/') || reg.h === '/territorios/' || vistas.has(reg.h)) continue;
@@ -855,7 +865,7 @@ async function municipios() {
   const dia = Number(new Date().toISOString().slice(8, 10));
   for (const p of pv) {
     if (k >= MUESTRA_MUNICIPIOS) break;
-    const M = await (await fetch(`${WEB}/mcp-datos/municipios/${p}.json`)).json();
+    const M = await (await traer(`${WEB}/mcp-datos/municipios/${p}.json`)).json();
     const conPagina = M.rows.map((r, i) => [r, M.href[i]]).filter(([, h]) => h.startsWith('/municipio/'));
     const cuantos = Math.max(1, Math.ceil(MUESTRA_MUNICIPIOS / pv.length));
     for (let j = 0; j < cuantos && conPagina.length; j++) {

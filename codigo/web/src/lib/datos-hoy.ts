@@ -57,24 +57,38 @@ export function estadoBanda(llegadas: readonly string[], ahora: number = Date.no
   return { modo: 'ultimo-dia', visibles: dias.map((d) => d === dia), dia };
 }
 
-/** «Hoy, 9:56», «Ayer, 13:11» o, más atrás, «Vie, 9:00»; hora peninsular. */
-export function etiquetaLlegada(iso: string, ahora: number = Date.now()): string {
+/** «Hoy, 9:56», «Ayer, 13:11» o, más atrás, «Vie, 9:00»; hora peninsular. `l`: en otra lengua («Today, 9:56»). */
+export function etiquetaLlegada(iso: string, ahora: number = Date.now(), l?: LenguaBanda): string {
   const t = new Date(iso);
   if (!Number.isFinite(t.getTime())) return '';
   const hora = horaMadrid.format(t);
   const dia = fechaMadrid.format(t);
-  if (dia === fechaMadrid.format(new Date(ahora))) return `Hoy, ${hora}`;
-  if (dia === fechaMadrid.format(new Date(ahora - 86400_000))) return `Ayer, ${hora}`;
+  const B = l ? BANDA_L[l] : null;
+  if (dia === fechaMadrid.format(new Date(ahora))) return B ? `${B.hoy}, ${hora}` : `Hoy, ${hora}`;
+  if (dia === fechaMadrid.format(new Date(ahora - 86400_000))) return B ? `${B.ayer}, ${hora}` : `Ayer, ${hora}`;
+  if (B) return `${B.dias[diaSemana(t)]}, ${hora}`;
   const s = semanaMadrid.format(t).slice(0, 3);
   return `${s[0].toUpperCase()}${s.slice(1)}, ${hora}`;
 }
 
 /** Rótulo de la banda: «Lo último publicado» o, sin nada en 24 horas, «Publicado ayer» / «Publicado el viernes». */
-export function rotuloBanda(modo: ModoBanda, dia: string | null, ahora: number = Date.now()): string {
-  if (modo !== 'ultimo-dia' || !dia) return 'Lo último publicado';
-  if (dia === fechaMadrid.format(new Date(ahora - 86400_000))) return 'Publicado ayer';
+export function rotuloBanda(modo: ModoBanda, dia: string | null, ahora: number = Date.now(), l?: LenguaBanda): string {
+  const B = l ? BANDA_L[l] : null;
+  if (modo !== 'ultimo-dia' || !dia) return B ? B.ultimo : 'Lo último publicado';
+  if (dia === fechaMadrid.format(new Date(ahora - 86400_000))) return B ? B.publicadoAyer : 'Publicado ayer';
+  if (B) return B.publicadoEl(B.diasLargos[diaSemana(new Date(`${dia}T12:00:00Z`))]);
   return `Publicado el ${semanaMadrid.format(new Date(`${dia}T12:00:00Z`))}`;
 }
+
+/** Los textos de la banda en otra lengua (los usa también el navegador: scripts/datos-hoy.ts, por <html lang>). */
+export type LenguaBanda = 'en' | 'ca' | 'gl' | 'eu';
+const diaSemana = (t: Date) => ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Madrid', weekday: 'short' }).format(t));
+export const BANDA_L: Record<LenguaBanda, { hoy: string; ayer: string; dias: string[]; diasLargos: string[]; ultimo: string; publicadoAyer: string; publicadoEl: (d: string) => string; subUltimo: string; subRecientes: string }> = {
+  en: { hoy: 'Today', ayer: 'Yesterday', dias: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], diasLargos: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], ultimo: 'Latest releases', publicadoAyer: 'Published yesterday', publicadoEl: (d) => `Published on ${d}`, subUltimo: 'The latest to arrive', subRecientes: 'Data and reports, 24 hours' },
+  ca: { hoy: 'Avui', ayer: 'Ahir', dias: ['Dg', 'Dl', 'Dt', 'Dc', 'Dj', 'Dv', 'Ds'], diasLargos: ['diumenge', 'dilluns', 'dimarts', 'dimecres', 'dijous', 'divendres', 'dissabte'], ultimo: 'El darrer publicat', publicadoAyer: 'Publicat ahir', publicadoEl: (d) => `Publicat el ${d}`, subUltimo: "L'últim que va arribar", subRecientes: 'Dades i informes, 24 hores' },
+  gl: { hoy: 'Hoxe', ayer: 'Onte', dias: ['Dom', 'Lun', 'Mar', 'Mér', 'Xov', 'Ven', 'Sáb'], diasLargos: ['domingo', 'luns', 'martes', 'mércores', 'xoves', 'venres', 'sábado'], ultimo: 'O último publicado', publicadoAyer: 'Publicado onte', publicadoEl: (d) => `Publicado o ${d}`, subUltimo: 'O último que chegou', subRecientes: 'Datos e informes, 24 horas' },
+  eu: { hoy: 'Gaur', ayer: 'Atzo', dias: ['Ig', 'Al', 'Ar', 'Az', 'Og', 'Or', 'Lr'], diasLargos: ['igandea', 'astelehena', 'asteartea', 'asteazkena', 'osteguna', 'ostirala', 'larunbata'], ultimo: 'Argitaratutako azkena', publicadoAyer: 'Atzo argitaratua', publicadoEl: (d) => `Argitaratua: ${d}`, subUltimo: 'Iritsitako azkena', subRecientes: 'Datuak eta txostenak, 24 ordu' },
+};
 
 /** Si la banda enseña algo que llegó en `iso`, dado su estado. */
 export function muestraLlegada(iso: string, estado: { modo: ModoBanda; dia: string | null }, ahora: number = Date.now()): boolean {

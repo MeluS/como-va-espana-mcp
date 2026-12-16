@@ -41,6 +41,21 @@ export const FAMILIES: { name: string; slugs: string[] }[] = [
   { name: 'Territorios, Europa y mundo', slugs: ['territorios', 'europa', 'mundo'] },
 ];
 
+/** La frase de cada familia en el menú. */
+export const FAMILY_LEAD: Record<string, string> = {
+  'Economía': 'El trabajo, los ingresos y lo que cuesta vivir.',
+  'Dinero público': 'De dónde viene el dinero público y en qué se emplea.',
+  'Política': 'Quién decide, qué se aprueba y cómo se cuenta.',
+  'Sociedad': 'La población, el bienestar y los servicios que compartimos.',
+  'Territorios, Europa y mundo': 'Los datos de tu territorio y la comparación con otros países.',
+};
+/** Las tres familias del menú que no son secciones, con su frase. */
+export const MENU_FAMILIAS_EXTRA = {
+  herramientas: { name: 'Herramientas', lead: 'Pregunta, compara y calcula con los datos.' },
+  paraTi: { name: 'Para ti', lead: 'Para curiosear, jugar y seguir lo tuyo.' },
+  recursos: { name: 'Recursos', lead: 'Sigue las publicaciones, usa los datos en tu trabajo y mira cómo se hace la web.' },
+};
+
 /** Reparte las secciones visibles en sus familias. Una sección sin familia rompe la compilación: no puede quedarse fuera del menú. */
 export function families(sections: Section[], featured: string): { name: string; sections: Section[] }[] {
   const out = FAMILIES.map((f) => ({ name: f.name, sections: f.slugs.map((slug) => sections.find((s) => s.slug === slug)).filter((s): s is Section => !!s) })).filter((f) => f.sections.length > 0);
@@ -128,6 +143,33 @@ export const RECURSOS_GRUPOS: { name: string; items: { href: string; name: strin
     { href: '/socios/', name: 'Hazte socio', lead: '3 € al mes, la misma cuota para todos.' },
     { href: '/contacto/', name: 'Contacto y colabora', lead: 'Prensa, propuestas o colaborar.' },
   ] },
+];
+
+/** La frase de Docentes en el menú lleva el número de actividades. */
+export const LEAD_DOCENTES = '{n} actividades de clase con datos reales para ESO, Bachillerato y FP, listas para imprimir.';
+
+/** «Sobre los datos», en el pie de todas las páginas. */
+export const PIE_DATOS: { href: string; name: string }[] = [
+  { href: '/buscar/', name: 'Preguntar por un dato' },
+  { href: '/donde-vivir/', name: '¿Dónde vivirías mejor?' },
+  { href: '/comparar/', name: 'Comparar comunidades y provincias' },
+  { href: '/calculadoras/', name: 'Calculadoras' },
+  { href: '/parametros/', name: 'Parámetros oficiales (IPREM, IRPH…)' },
+  { href: '/inflacion/', name: 'El mapa de la inflación' },
+  { href: '/metodologia/', name: 'Metodología y fuentes' },
+  { href: '/metodologia/#neutralidad', name: 'Las mismas reglas para todos' },
+  { href: '/erratas/', name: 'Fe de erratas' },
+  { href: '/cambios/', name: 'Registro de cambios' },
+  { href: '/estado/', name: 'Estado de los datos' },
+  { href: '/glosario/', name: 'Glosario' },
+  { href: '/metodologia/#noticias', name: 'Cómo se clasifican los medios' },
+  { href: '/privacidad/', name: 'Privacidad y cookies' },
+  { href: '/condiciones/', name: 'Condiciones de uso' },
+  { href: '/accesibilidad/', name: 'Accesibilidad' },
+  { href: '/apoya/', name: 'Apoya esta web' },
+  { href: '/cuentas/', name: 'Las cuentas de la web' },
+  { href: '/contacto/', name: 'Contacto y colabora' },
+  { href: '/docentes/', name: 'Para docentes: actividades con datos' },
 ];
 
 /**
