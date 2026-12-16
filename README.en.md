@@ -26,13 +26,14 @@ https://comovaespana.es/mcp
 <p align="center">
   <a href="https://cursor.com/install-mcp?name=como-va-espana&config=eyJ1cmwiOiJodHRwczovL2NvbW92YWVzcGFuYS5lcy9tY3AifQ%3D%3D"><img src="https://img.shields.io/badge/Cursor-Add_in_one_click-111111?style=for-the-badge" alt="Add to Cursor"></a>
   <a href="https://vscode.dev/redirect/mcp/install?name=como-va-espana&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fcomovaespana.es%2Fmcp%22%7D"><img src="https://img.shields.io/badge/VS_Code-Add_in_one_click-0098FF?style=for-the-badge" alt="Add to VS Code"></a>
+  <a href="https://claude.ai/directory/connectors/como-va-espana"><img src="https://img.shields.io/badge/Claude-Add_connector-D97757?style=for-the-badge&logo=claude&logoColor=white" alt="Add to Claude"></a>
   <a href="https://chatgpt.com/plugins/plugin_asdk_app_6b1acd0a3a888191ba2ee658f53356ae"><img src="https://img.shields.io/badge/ChatGPT-Install_plugin-10A37F?style=for-the-badge&logo=openai&logoColor=white" alt="Install in ChatGPT"></a>
   <a href="https://glama.ai/mcp/connectors/es.comovaespana/como-va-espana"><img src="https://img.shields.io/badge/Glama-verified_listing-FFD60A?style=for-the-badge" alt="Listing on Glama"></a>
 </p>
 
 **Free, no sign-up and no API key.** It is a remote server (Streamable HTTP): there is nothing to install, you just add the address to your assistant. It works with Claude, ChatGPT, Gemini, Claude Code, Cursor, VS Code and any client that supports remote MCP servers.
 
-It is in [ChatGPT's official plugin directory](https://chatgpt.com/plugins/plugin_asdk_app_6b1acd0a3a888191ba2ee658f53356ae) (approved by OpenAI on 11 December 2026) and published in the [official MCP registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=es.comovaespana) as `es.comovaespana/como-va-espana`.
+It is in [Claude's connector directory](https://claude.ai/directory/connectors/como-va-espana) (approved by Anthropic on 16 December 2026), in [ChatGPT's official plugin directory](https://chatgpt.com/plugins/plugin_asdk_app_6b1acd0a3a888191ba2ee658f53356ae) (approved by OpenAI on 11 December 2026) and published in the [official MCP registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=es.comovaespana) as `es.comovaespana/como-va-espana`.
 
 > This repository is the server's public guide and, for transparency, its [source code](codigo/LEEME.en.md). The server is already running at `comovaespana.es/mcp`; you don't need to download or run anything from here.
 
@@ -861,6 +862,14 @@ INE, Eurostat, Bank of Spain, ECB, Social Security, SEPE, Ministry of Labour, Mi
 In every case: address `https://comovaespana.es/mcp`, HTTP transport (Streamable HTTP) and **no authentication**. Each app's menus change often; up-to-date steps (in Spanish) are at [comovaespana.es/mcp](https://comovaespana.es/mcp/#conectar).
 
 ### Claude (web, desktop and mobile)
+
+¿Cómo va España? has been in Claude's connector directory since 16 December 2026.
+
+1. Open [¿Cómo va España? in Claude](https://claude.ai/directory/connectors/como-va-espana), or search for it in [Claude's directory](https://claude.ai/directory).
+2. Click **Connect**. No account or password needed.
+3. Ask it about Spain in a new chat.
+
+If your account cannot find it in the directory, add it by hand:
 
 1. Open [Customize → Connectors](https://claude.ai/customize/connectors).
 2. Click "Add" → "Add custom connector".
