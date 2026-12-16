@@ -67,7 +67,7 @@ El servidor MCP da todo eso a tu asistente. En lugar de contestar de memoria, co
 La lista se rehace sola cada día a partir del propio servidor, así que siempre coincide con lo que da.
 
 <!-- inicio:datos -->
-**683 indicadores** en 14 secciones. Pulsa en una sección para ver sus indicadores, su fuente oficial, cada cuánto se publican, desde cuándo hay serie y a qué niveles se dan. Cada nombre enlaza a su ficha en la web, con el último dato y su periodo.
+**686 indicadores** en 14 secciones. Pulsa en una sección para ver sus indicadores, su fuente oficial, cada cuánto se publican, desde cuándo hay serie y a qué niveles se dan. Cada nombre enlaza a su ficha en la web, con el último dato y su periodo.
 
 <details><summary><b>Empleo</b> (71)</summary>
 
@@ -763,7 +763,7 @@ La lista se rehace sola cada día a partir del propio servidor, así que siempre
 
 </details>
 
-<details><summary><b>Energía y clima</b> (54)</summary>
+<details><summary><b>Energía y clima</b> (57)</summary>
 
 | Indicador | Fuente | Frecuencia | Desde | También por |
 |---|---|---|---|---|
@@ -775,6 +775,9 @@ La lista se rehace sola cada día a partir del propio servidor, así que siempre
 | [Precio del gas en el mercado mayorista (MIBGAS)](https://comovaespana.es/indicador/precio-gas-mibgas/) | MIBGAS, mercado ibérico del gas: índice MIBGAS de España (MIBGAS_Data_&lt;año&gt;.xlsx, hoja de índices) | mensual | 2016-01 | España |
 | [Precio del gas natural para los hogares](https://comovaespana.es/indicador/precio-gas-hogares/) | Eurostat | semestral | 2007-S2 | media UE, países UE |
 | [Emisiones de gases de efecto invernadero](https://comovaespana.es/indicador/emisiones-gei/) | Eurostat; el último año, avance del inventario del MITECO y población del INE | anual | 1990 | España |
+| [Temperatura media del mes](https://comovaespana.es/indicador/temperatura-media-mes/) | AEMET, Resumen mensual climatológico | mensual | 2021-01 | España |
+| [Temperatura media del año](https://comovaespana.es/indicador/temperatura-media-anual/) | AEMET, Resumen anual climatológico | anual | 2020 | España |
+| [Temperatura del año frente a lo normal (anomalía)](https://comovaespana.es/indicador/temperatura-anomalia/) | INE, Indicadores medioambientales (datos de AEMET); el último año, AEMET (Resumen anual climatológico) | anual | 2019 | comunidad, provincia |
 | [Emisiones de gases de efecto invernadero en el trimestre](https://comovaespana.es/indicador/emisiones-gei-trimestre/) | INE, Cuentas de emisiones a la atmósfera trimestrales | trimestral | 2010-Q1 | España |
 | [Dependencia energética del exterior](https://comovaespana.es/indicador/dependencia-energetica/) | Eurostat | anual | 2000 | media UE, países UE |
 | [Consumo de agua de los hogares](https://comovaespana.es/indicador/consumo-agua-hogares/) | INE, Estadística sobre el suministro y saneamiento del agua | anual | 2000 | comunidad |

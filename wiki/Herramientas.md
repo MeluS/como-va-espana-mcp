@@ -144,6 +144,7 @@ El informe «Cómo va &lt;lugar&gt; en &lt;año&gt;»: doce cifras clave de un m
 |---|---|---|---|
 | `lugar` | texto | sí | Nombre del lugar: «Palencia», «provincia de Palencia», «Castilla y León». Si hay varios municipios con el mismo nombre, añade la provincia: «Villanueva, Córdoba». |
 | `tipo` | uno de: `municipio`, `provincia`, `comunidad` | no | Si el nombre es a la vez municipio y provincia (Palencia, Soria…), cuál quieres. Sin él, el municipio. |
+| `idioma` | uno de: `es`, `en`, `ca`, `gl`, `eu` | no | Lengua en la que habla la persona (`es`, `en`, `ca`, `gl` o `eu`). Con ella, el informe en otra lengua (`en_ingles`, `otras_lenguas`) va solo en esa lengua, o no va si es `es`; sin ella, van las cuatro. |
 
 ### `previsiones_economicas`
 
@@ -502,7 +503,7 @@ Los Presupuestos Generales del Estado partida a partida: el total, si están apr
 
 **Titulares: la misma noticia en cada medio**
 
-Herramienta aparte, solo de prensa: los datos oficiales nunca llevan titulares mezclados. Los titulares de las últimas horas de 49 medios españoles, agrupados por noticia: cómo titula cada medio el mismo asunto, con el enlace a cada uno y la orientación del medio según el CIS (de 1, izquierda, a 10, derecha). Solo titulares y enlaces, sin resúmenes. Cuando hay una relación concreta añade contexto_estadistico con fuente, periodo y enlace al indicador nacional; no verifica los titulares. Cada noticia lleva `por_lados`: cuántos de sus medios están a la izquierda (menos de 4,6), en el centro y a la derecha (más de 6,4). Sin argumentos, las noticias que cuentan más medios a la vez y los `puntos_ciegos`: noticias que no cuenta ningún medio de un lado. Úsalo para «¿de qué habla hoy la prensa?», «¿cómo titulan los medios lo de X?», «titulares de El País» o «¿qué noticias no cuenta la izquierda?».
+Herramienta aparte, solo de prensa: los datos oficiales nunca llevan titulares mezclados. Los titulares de las últimas horas de 49 medios españoles, agrupados por noticia: cómo titula cada medio el mismo asunto, con el enlace a cada uno y la orientación del medio según el CIS (de 1, izquierda, a 10, derecha). Solo titulares y enlaces, sin resúmenes. Cuando hay una relación concreta añade contexto_estadistico con fuente, periodo y enlace al indicador nacional; no verifica los titulares. Cada noticia lleva `por_lados`: cuántos de sus medios están a la izquierda (menos de 4,6), en el centro y a la derecha (más de 6,4). Sin argumentos, las noticias que cuentan más medios a la vez y los `puntos_ciegos`: noticias que no cuenta ningún medio de un lado. Úsalo para «¿de qué habla hoy la prensa?», «¿cómo titulan los medios lo de X?», «titulares de El País» o «¿qué noticias no cuenta la izquierda?». `en_ingles` y `otras_lenguas` enlazan la página en inglés, catalán, gallego y euskera (los titulares, en castellano).
 
 | Parámetro | Tipo | Obligatorio | Qué es |
 |---|---|---|---|
@@ -512,6 +513,7 @@ Herramienta aparte, solo de prensa: los datos oficiales nunca llevan titulares m
 | `limite` | número entero, de 1 a 25 | no | Cuántos resultados como mucho (6 por defecto). |
 | `titulares_por_noticia` | número entero, de 1 a 30 | no | Cuántos titulares de cada noticia como mucho, repartidos por orientación (8 por defecto). |
 | `lados` | uno de: `dos_lados`, `un_lado` | no | `dos_lados`: solo las noticias que cuentan medios de la izquierda y de la derecha; `un_lado`: las que, con tres medios con nota o más, no cuenta ningún medio de uno de los dos. |
+| `idioma` | uno de: `es`, `en`, `ca`, `gl`, `eu` | no | Lengua en la que habla la persona (`es`, `en`, `ca`, `gl` o `eu`). Con ella, el nombre y la página en otra lengua (`en_ingles`, `otras_lenguas`) van solo en esa lengua, o no van si es `es`; sin ella, van las cuatro. |
 
 ### `medios_de_comunicacion`
 
@@ -536,6 +538,7 @@ A quién contrata y a quién subvenciona el sector público: todo lo adjudicado 
 | `adjudicadas` | sí o no (`true`/`false`) | no | En `licitaciones`: solo las ya adjudicadas. |
 | `ano` | número entero, de 2000 a 2100 | no | En `beneficiarios`: el año (por defecto, el último). |
 | `limite` | número entero, de 1 a 50 | no | Cuántos resultados como mucho (12 por defecto). |
+| `idioma` | uno de: `es`, `en`, `ca`, `gl`, `eu` | no | Lengua en la que habla la persona (`es`, `en`, `ca`, `gl` o `eu`). Con ella, el nombre y la página en otra lengua (`en_ingles`, `otras_lenguas`) van solo en esa lengua, o no van si es `es`; sin ella, van las cuatro. |
 
 ### `datos_a_fondo`
 
@@ -706,28 +709,30 @@ Lo mismo que «España desde que naciste» de la web: cómo era España en un a�
 
 **¿Más o menos? El juego diario con datos reales**
 
-El juego diario de la web: cinco preguntas al día, las mismas para todos, con el último dato publicado de cada tema. Unas comparan dos provincias («¿tiene Huelva más o menos paro que A Coruña?»), otras una cifra de España con una redonda («¿más o menos de 1.400 € de salario mínimo?») y otras si un dato ha subido o bajado en un año (más de cien temas). Trae la pregunta, la respuesta, la solución con su periodo y la fuente. Úsalo cuando la persona quiera jugar o un reto con datos: pregunta de una en una y no enseñes la respuesta antes de que conteste.
+El juego diario de la web: cinco preguntas al día, las mismas para todos, con el último dato publicado de cada tema. Unas comparan dos provincias («¿tiene Huelva más o menos paro que A Coruña?»), otras una cifra de España con una redonda («¿más o menos de 1.400 € de salario mínimo?») y otras si un dato ha subido o bajado en un año (más de cien temas). Trae la pregunta, la respuesta, la solución con su periodo y la fuente. Úsalo cuando la persona quiera jugar o un reto con datos: pregunta de una en una y no enseñes la respuesta antes de que conteste. `en_ingles` y `otras_lenguas` enlazan el juego en inglés, catalán, gallego y euskera (las preguntas de aquí van en castellano).
 
 | Parámetro | Tipo | Obligatorio | Qué es |
 |---|---|---|---|
 | `fecha` | texto | no | Día del juego, AAAA-MM-DD. Por defecto, hoy en España. Elige un día anterior para practicar. No vale un día futuro. |
+| `idioma` | uno de: `es`, `en`, `ca`, `gl`, `eu` | no | Lengua en la que habla la persona (`es`, `en`, `ca`, `gl` o `eu`). Con ella, el nombre y la página en otra lengua (`en_ingles`, `otras_lenguas`) van solo en esa lengua, o no van si es `es`; sin ella, van las cuatro. |
 
 ### `juegos_del_dia`
 
 **Juegos de hoy: Ordena, La provincia misteriosa, La gráfica sin título, Afina y ¿En qué año?**
 
-Los juegos diarios de la web (/juegos/), los mismos para todos y con el último dato publicado: «Ordena» (cinco provincias o comunidades de más a menos en un dato), «La provincia misteriosa» (adivinarla con pistas de datos, con la distancia y el rumbo de cada intento), «La gráfica sin título» (qué dato de España dibuja una serie de al menos quince años, entre cuatro), «Afina» (acertar una cifra) y «¿En qué año?» (tres datos de un mismo año). Trae cada juego con su solución, periodo y fuente. Úsalo cuando la persona quiera jugar: juega por turnos y no enseñes la solución antes de que conteste. Para las preguntas de «¿Más o menos?», `juego_mas_o_menos`.
+Los juegos diarios de la web (/juegos/), los mismos para todos y con el último dato publicado: «Ordena» (cinco provincias o comunidades de más a menos en un dato), «La provincia misteriosa» (adivinarla con pistas de datos, con la distancia y el rumbo de cada intento), «La gráfica sin título» (qué dato de España dibuja una serie de al menos quince años, entre cuatro), «Afina» (acertar una cifra) y «¿En qué año?» (tres datos de un mismo año). Trae cada juego con su solución, periodo y fuente. Úsalo cuando la persona quiera jugar: juega por turnos y no enseñes la solución antes de que conteste. Para las preguntas de «¿Más o menos?», `juego_mas_o_menos`. `en_ingles` y `otras_lenguas` enlazan los juegos en inglés, catalán, gallego y euskera.
 
 | Parámetro | Tipo | Obligatorio | Qué es |
 |---|---|---|---|
 | `juego` | uno de: `todos`, `ordena`, `provincia`, `grafica`, `afina`, `ano` | no | Un juego («ordena», «provincia», «grafica», «afina», «ano») o «todos» (por defecto). |
 | `fecha` | texto | no | Día del juego, AAAA-MM-DD. Por defecto, hoy en España. Elige un día anterior para practicar. No vale un día futuro. |
+| `idioma` | uno de: `es`, `en`, `ca`, `gl`, `eu` | no | Lengua en la que habla la persona (`es`, `en`, `ca`, `gl` o `eu`). Con ella, el nombre y la página en otra lengua (`en_ingles`, `otras_lenguas`) van solo en esa lengua, o no van si es `es`; sin ella, van las cuatro. |
 
 ### `actividades_de_clase`
 
 **Actividades de clase con datos reales (para docentes)**
 
-Las actividades de clase de la página para docentes, para ESO, Bachillerato y FP (Matemáticas, Geografía e Historia, Economía, Economía y Emprendimiento, Educación en Valores Cívicos y Éticos, Digitalización, Ciencias Aplicadas e Itinerario personal para la empleabilidad): cada una con el saber básico del currículo (LOMLOE, con su real decreto en el BOE), el objetivo, los pasos con sus minutos, las preguntas con una respuesta modelo, la solución con las cifras oficiales de hoy y su periodo, los errores habituales, una variante más fácil y otra más difícil y la rúbrica, con sus descargas (ficha en Word, datos en Excel y diapositivas de PowerPoint). Sin `actividad` da la lista, que se filtra por `curso`, `materia` o palabras. Úsalo para «una actividad de estadística para 2.º de ESO», «¿cómo explico la inflación en Bachillerato con datos?», «una práctica de correlación con datos reales», «leer una nómina en FP» o «material para Geografía sobre despoblación». Con `guia`, las guías «Cómo leer…» (una gráfica de líneas, un mapa de colores, un porcentaje y un punto porcentual, una tasa interanual, un dato en % del PIB, una encuesta y su margen de error, un índice base 100 y por qué el periodo va junto a la cifra), para «¿cómo explico la diferencia entre punto y porcentaje?»; con `guia: "ia en clase"`, cómo usar un asistente de IA en el aula comprobando cada cifra. Con `municipio`, el reto con las cifras de ese municipio, para «una actividad de clase con los datos de Teruel». `en_ingles` y `otras_lenguas` enlazan la misma actividad, guía o lista en inglés, catalán, gallego y euskera (la solución y las respuestas modelo, en castellano).
+Las actividades de clase de la página para docentes, para ESO, Bachillerato y FP (Matemáticas, Geografía e Historia, Economía, Economía y Emprendimiento, Educación en Valores Cívicos y Éticos, Digitalización, Ciencias Aplicadas e Itinerario personal para la empleabilidad): cada una con el saber básico del currículo (LOMLOE, con su real decreto en el BOE), el objetivo, los pasos con sus minutos, las preguntas con una respuesta modelo, la solución con las cifras oficiales de hoy y su periodo, los errores habituales, una variante más fácil y otra más difícil y la rúbrica, con sus descargas (ficha en Word, datos en Excel y diapositivas de PowerPoint). Sin `actividad` da la lista, que se filtra por `curso`, `materia` o palabras. Úsalo para «una actividad de estadística para 2.º de ESO», «¿cómo explico la inflación en Bachillerato con datos?», «una práctica de correlación con datos reales», «leer una nómina en FP» o «material para Geografía sobre despoblación». Con `guia`, las guías «Cómo leer…» (una gráfica de líneas, un mapa de colores, un porcentaje y un punto porcentual, una tasa interanual, un dato en % del PIB, una encuesta y su margen de error, un índice base 100 y por qué el periodo va junto a la cifra), para «¿cómo explico la diferencia entre punto y porcentaje?»; con `guia: "ia en clase"`, cómo usar un asistente de IA en el aula comprobando cada cifra. Con `municipio`, el reto con las cifras de ese municipio, para «una actividad de clase con los datos de Teruel». `en_ingles` y `otras_lenguas` enlazan la misma actividad, guía, reto o lista en inglés, catalán, gallego y euskera (la solución y las respuestas modelo, en castellano; el reto, entero en cada lengua).
 
 | Parámetro | Tipo | Obligatorio | Qué es |
 |---|---|---|---|
@@ -798,7 +803,7 @@ Descubre cruces de Eurostat por tema o indicador. Con cruce devuelve las series 
 | `cruce` | texto | no | Identificador de la lista, como infancia o precio-frente-a-ingresos. |
 | `pais` | texto | no | Código de país, por ejemplo PT. Incluye siempre España y UE-27. |
 | `desde` | número entero, de 1900 a 2200 | no | Inicio de una ventana disponible para el cruce. |
-| `limite` | número entero, de 1 a 50 | no | Cuántos resultados como mucho (10 por defecto). |
+| `limite` | número entero, de 1 a 100 | no | Cuántos resultados como mucho (10 por defecto). |
 | `idioma` | uno de: `es`, `en`, `ca`, `gl`, `eu` | no | Lengua en la que habla la persona (`es`, `en`, `ca`, `gl` o `eu`). Con ella, el nombre y la página en otra lengua (`en_ingles`, `otras_lenguas`) van solo en esa lengua, o no van si es `es`; sin ella, van las cuatro. |
 
 ## Guiones (*prompts*)
