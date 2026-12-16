@@ -1078,7 +1078,7 @@ curl https://comovaespana.es/mcp \
 - **Dirección:** `https://comovaespana.es/mcp`
 - **Transporte:** Streamable HTTP, sin sesión. Un mensaje por petición. La revisión se negocia al conectar.
 - **Autenticación:** ninguna. Las consultas desde un navegador requieren un origen admitido.
-- **Respuestas:** JSON en español con `fuente`, `enlace`, `como_citar`, `ultimo_dato.estado` y `fuente.codigo_serie`.
+- **Respuestas:** JSON en español con `fuente`, `enlace`, `como_citar`, `ultimo_dato.estado` y `fuente.codigo_serie`. La web está en español, inglés, catalán, gallego y euskera: las herramientas que lo admiten aceptan `idioma` (`es`, `en`, `ca`, `gl`, `eu`) y añaden el enlace a la misma página en esa lengua.
 - **Gráficas:** extensión MCP Apps (`ui://como-va-espana/grafica.html`) e imagen PNG en `/grafica/<indicador>.png`.
 - **Uso razonable:** cada conexión dispone de 450 unidades por minuto. Una consulta sencilla consume 1 y una consulta a una fuente externa consume 6. El máximo es de 450 sencillas o 75 externas, y puedes combinar ambas dentro del mismo saldo. Para descargas masivas, usa la [API abierta](https://comovaespana.es/datos-abiertos/#api).
 - **Registro oficial:** [`server.json`](server.json), publicado como `es.comovaespana/como-va-espana`.
@@ -1113,7 +1113,7 @@ Full English version: **[README.en.md](README.en.md)**.
 - **Every answer** carries `fuente` (official source), `enlace` (link to the page), `como_citar` (ready-made citation), the exact source series code and whether the figure is provisional.
 - **<!-- inicio:h_en -->54<!-- fin:h_en --> tools**, including `search` and `fetch` for ChatGPT research connectors, and charts rendered in-chat via MCP Apps.
 - **Source code:** the server's code is in [`codigo/`](codigo/LEEME.en.md) (MIT), mirrored automatically from the website's repository.
-- **Language:** responses are in Spanish; ask your assistant in any language and it will translate.
+- **Language:** responses are in Spanish; ask your assistant in any language and it will translate. The website is also in English, Catalan, Galician and Basque, and tools that support it take `idioma` (`en`, `ca`, `gl`, `eu`) to add the link to the same page in that language ([English guide](https://comovaespana.es/en/mcp/guide/)).
 
 Quick setup:
 
