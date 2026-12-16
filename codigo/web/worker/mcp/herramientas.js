@@ -43,6 +43,7 @@ import { europaHref } from '../../src/i18n/paginas/europa.ts';
 import { compararTerritoriosHref } from '../../src/i18n/paginas/comparar-territorios.ts';
 import { graficaMedidaHref } from '../../src/i18n/paginas/grafica-medida.ts';
 import { mapaHref } from '../../src/i18n/paginas/mapa.ts';
+import { municipiosHref } from '../../src/i18n/paginas/municipios.ts';
 import { zonaDeMunicipio } from '../../src/lib/zonas-tensionadas.ts';
 import { agrupar, ESENCIALES } from '../../src/lib/temas.ts';
 
@@ -1556,8 +1557,15 @@ async function compararMunicipios(ctx, args) {
     ...(C.nota ? { como_se_mide: C.nota } : {}),
     ...(alquiler ? { aviso_alquiler: 'Es el alquiler de los contratos declarados a Hacienda (dato oficial, SERPAVI), que sale con unos dos años de retraso. La referencia del precio de hoy es el de los anuncios (Índice Inmobiliario Fotocasa e idealista): `consultar_territorio` lo da en `alquiler_anunciado`, y la página de `enlace` pone primero esa lista.' } : {}),
     fuente, mejor_si: x.b === 'up' ? 'sube' : x.b === 'down' ? 'baja' : 'ni una cosa ni otra (indicador neutral)',
-    enlace, ...enLenguas(args.idioma, (l) => clasificacionHref(l, C.slug)), como_citar: `${C.titulo} (${C.periodo}). Fuente: ${fuenteCita(x, fuente.nombre)}, ${VIA} (${enlace}).`, licencia: licenciaDato(x),
+    // En otras lenguas, la clasificación y el buscador de municipios («Busca tu municipio») en esa lengua.
+    enlace, ...conBuscador(enLenguas(args.idioma, (l) => clasificacionHref(l, C.slug))), como_citar: `${C.titulo} (${C.periodo}). Fuente: ${fuenteCita(x, fuente.nombre)}, ${VIA} (${enlace}).`, licencia: licenciaDato(x),
   };
+}
+
+function conBuscador(o) {
+  if (o.en_ingles) o.en_ingles.buscador_de_municipios = `${SITE}${municipiosHref('en')}`;
+  for (const [l, v] of Object.entries(o.otras_lenguas ?? {})) v.buscador_de_municipios = `${SITE}${municipiosHref(l)}`;
+  return o;
 }
 
 async function compararTerritorios(ctx, args) {

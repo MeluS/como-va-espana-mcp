@@ -20,6 +20,7 @@ import { buscarSocios } from '../../src/lib/comercio.ts';
 import { recogida } from './recogida.js';
 import { Aviso, VIA, n, pct, eur, fechaLarga, fechaHora, slug, sinVacios, terminos, registroDe, buscarLineas, texto, limite, enLenguas, enLenguas as enLenguasWeb } from './comun.js';
 import { calculadorasHref } from '../../src/i18n/paginas/calculadoras.ts';
+import { reciboHref } from '../../src/i18n/paginas/recibo.ts';
 import { inflacionHref } from '../../src/i18n/paginas/inflacion.ts';
 import { previsionesHref } from '../../src/i18n/paginas/previsiones.ts';
 import { impuestosHref } from '../../src/i18n/paginas/impuestos.ts';
@@ -1381,7 +1382,7 @@ async function calculadoras(ctx, args) {
       ],
       fuente: { nombre: `${R.fuente} (${R.periodo}${prov}); Agencia Tributaria, algoritmo de retenciones de ${K.nomina.ejercicio}; Seguridad Social, bases y tipos de cotización de ${K.nomina.ejercicio}`, url: R.source_url },
       como_se_calcula: `IRPF y cotización del trabajador, como en sueldo_neto. Empresa: ${n(E.comunes, 2)} % de contingencias comunes, ${n(E.desempleo.indefinido, 2)} % de desempleo (${n(E.desempleo.temporal, 2)} % si es temporal), ${n(E.fogasa, 2)} % de Fogasa, ${n(E.formacion, 2)} % de formación, ${n(E.mei, 2)} % de equidad intergeneracional y ${n(E.accidentes, 2)} % de accidentes, sobre la misma base, más la cuota de solidaridad. El total se reparte en proporción a 16 funciones que suman grupos COFOG del gasto de las administraciones (IGAE).`,
-      enlace: enlaceR, como_citar: `Tu recibo de impuestos (reglas de ${K.nomina.ejercicio}, gasto de ${R.periodo}${prov}), ${VIA} (${enlaceR}).`,
+      enlace: enlaceR, ...enLenguasWeb(args.idioma, reciboHref), como_citar: `Tu recibo de impuestos (reglas de ${K.nomina.ejercicio}, gasto de ${R.periodo}${prov}), ${VIA} (${enlaceR}).`,
     });
   }
   // Años de sueldo para pagar un piso.
