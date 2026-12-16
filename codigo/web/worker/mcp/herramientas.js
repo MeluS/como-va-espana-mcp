@@ -27,6 +27,7 @@ import { cargar, cargarIndice, cargarTexto } from './datos.js';
 import { ALQUILER, ANUNCIOS, alquilerAnunciado } from './alquiler.js';
 import { Aviso, abs, VIA, palabras, texto, fechaLarga, sinVacios, GRAFICA, IMAGEN, enLenguas } from './comun.js';
 import { calendarioHref } from '../../src/i18n/paginas/calendario.ts';
+import { avisosHref } from '../../src/i18n/paginas/avisos.ts';
 import { clasificacionHref } from '../../src/i18n/paginas/clasificaciones.ts';
 import { balanceHref, compararHref } from '../../src/i18n/balance/formato.ts';
 import { noticiasDatosHref } from '../../src/i18n/paginas/articulos.ts';
@@ -1875,6 +1876,8 @@ async function proximasPublicaciones(ctx, args) {
     hora: 'Hora peninsular española.',
     calendarios_oficiales: K.calendarios.map((c) => ({ organismo: c.nombre, url: c.url })),
     enlace: `${SITE}/calendario/`, ...enLenguas(args.idioma, calendarioHref),
+    // La página de avisos en la lengua de la conversación (los avisos se envían en castellano). Sus enlaces aceptan ?tema= como `avisame`.
+    ...(['en', 'ca', 'gl', 'eu'].includes(args.idioma) ? { avisos_en_tu_lengua: { enlace: `${SITE}${avisosHref(args.idioma)}`, nota: 'La página está en esa lengua; los correos, notificaciones, calendarios y RSS de los avisos llegan en castellano.' } } : {}),
     como_citar: `Calendario de publicaciones de los organismos oficiales, ${VIA} (${SITE}/calendario/).`,
   };
   if (!lista.length) out.nota = filtro ? 'No hay ninguna publicación próxima de este indicador en el calendario: no todos los organismos publican sus fechas con antelación.' : `No hay ninguna publicación prevista en ${dias} días con ese filtro. Prueba con más días.`;
