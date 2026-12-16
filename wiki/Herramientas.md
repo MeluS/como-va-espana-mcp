@@ -55,6 +55,7 @@ Da un indicador para el conjunto de España: el último dato con su periodo, el 
 | `hasta` | texto | no | Último periodo de la serie, con el mismo formato que `desde`. Un semestre incluye hasta junio (S1) o diciembre (S2). Con cualquiera de los dos límites, cita dato_del_intervalo y como_citar. ultimo_dato conserva el último de toda la edición. |
 | `max_puntos` | número entero, de 1 a 500 | no | Cuántos puntos de la serie como mucho (60 por defecto). Sin fechas se dan los más recientes; con fechas, repartidos por el rango. |
 | `publicado_el` | texto | no | Un día (AAAA-MM-DD) para ver la serie tal como estaba publicada ese día, antes de las revisiones posteriores de la fuente. Reconstruye los valores españoles; omite UE, estados e imágenes no historizados y etiqueta los metadatos como actuales. Sirve para comprobar una cita antigua. |
+| `idioma` | uno de: `es`, `en`, `ca`, `gl`, `eu` | no | Lengua en la que habla la persona (`es`, `en`, `ca`, `gl` o `eu`). Con ella, el nombre y la página en otra lengua (`en_ingles`, `otras_lenguas`) van solo en esa lengua, o no van si es `es`; sin ella, van las cuatro. |
 | `imagen` | sí o no (`true`/`false`) | no | `true` para adjuntar la imagen PNG de la gráfica (unos 30 KB) dentro de la respuesta. Por defecto no va: la respuesta queda en unos 13 KB y la dirección de la imagen sigue en `grafica.imagen`. |
 
 ### `consultar_territorio`
@@ -74,12 +75,13 @@ Da los datos de un lugar de España: un municipio (los 8.100 que hay), una provi
 | `desde` | texto | no | Con `indicador`: primer periodo de la serie (2015, 2015-S2, 2015-T1, 2015-01). `cambio_en_el_intervalo` dice cuánto ha cambiado desde el mismo periodo de ese año, con las dos cifras. |
 | `hasta` | texto | no | Con indicador: último periodo de la serie, incluidos semestres (2015-S1 o 2015-S2). Con un intervalo, cita dato_del_intervalo y como_citar. ultimo_dato conserva el último de toda la edición. |
 | `max_puntos` | número entero, de 1 a 500 | no | Con `indicador`: cuántos puntos de la serie como mucho (40 por defecto). |
+| `idioma` | uno de: `es`, `en`, `ca`, `gl`, `eu` | no | Lengua en la que habla la persona (`es`, `en`, `ca`, `gl` o `eu`). Con ella, el nombre y la página en otra lengua (`en_ingles`, `otras_lenguas`) van solo en esa lengua, o no van si es `es`; sin ella, van las cuatro. |
 
 ### `comparar_territorios`
 
 **Clasificación por comunidades, provincias, municipios o países de la UE**
 
-Ordena las comunidades autónomas, las provincias, los municipios o los 27 países de la UE según un indicador, con su último dato. Con comunidades o provincias, `mapa` enlaza ese mismo dato pintado en el mapa interactivo de la web, para que el usuario lo vea y se mueva por él. Con `municipios`, la lista es la de los de más de 20.000 habitantes (población, renta, paro, vivienda, criminalidad, cuentas del ayuntamiento y otras 25 cifras) y `entre_todos_los_municipios` da los primeros y los últimos de los 8.100. Con `dentro_de`, los municipios de una provincia o comunidad, también los pequeños. Con `medida: "personas"` y el paro registrado, el número de parados de cada municipio. Úsalo para «¿qué comunidad tiene más paro?», «provincias con la vivienda más cara», «municipios más ricos», «pueblo de Teruel con menos habitantes» o «¿qué puesto ocupa España en la UE en deuda pública?».
+Ordena las comunidades autónomas, las provincias, los municipios o los 27 países de la UE según un indicador, con su último dato. Con comunidades o provincias, `mapa` enlaza ese mismo dato pintado en el mapa interactivo de la web, para que el usuario lo vea y se mueva por él. Con `municipios`, la lista es la de los de más de 20.000 habitantes (población, renta, paro, vivienda, criminalidad, cuentas del ayuntamiento y otras 25 cifras) y `entre_todos_los_municipios` da los primeros y los últimos de los 8.100. Con `dentro_de`, los municipios de una provincia o comunidad, también los pequeños. Con `medida: "personas"` y el paro registrado, el número de parados de cada municipio. Úsalo para «¿qué comunidad tiene más paro?», «provincias con la vivienda más cara», «municipios más ricos», «pueblo de Teruel con menos habitantes» o «¿qué puesto ocupa España en la UE en deuda pública?». En comunidades y provincias trae `comparador` y `mapa` (el comparador y el mapa interactivo de la web con ese dato), y en `en_ingles` y `otras_lenguas` los mismos en inglés, catalán, gallego y euskera (con `idioma`, solo esa lengua).
 
 | Parámetro | Tipo | Obligatorio | Qué es |
 |---|---|---|---|
@@ -90,6 +92,7 @@ Ordena las comunidades autónomas, las provincias, los municipios o los 27 país
 | `limite` | número entero, de 1 a 60 | no | Cuántos territorios mostrar como máximo (todos por defecto; 20 en los municipios). Al poner un límite, la referencia nacional se da aparte. |
 | `medida` | uno de: `por_habitante`, `personas` | no | Solo con «paro-registrado» y `municipios`: `personas` ordena por el número de parados (para «¿qué municipio tiene más parados?»), en toda España o con `dentro_de`. Por defecto, parados por cada 100 habitantes. |
 | `dentro_de` | texto | no | Con `municipios`: solo los de esa provincia o comunidad autónoma, todos, también los pequeños. Para «¿qué pueblo de Teruel tiene menos habitantes?» o «municipio más rico de Galicia». Con `provincias`: solo las de esa comunidad, para «¿qué provincia andaluza tiene más paro?». |
+| `idioma` | uno de: `es`, `en`, `ca`, `gl`, `eu` | no | Lengua en la que habla la persona (`es`, `en`, `ca`, `gl` o `eu`). Con ella, el nombre y la página en otra lengua (`en_ingles`, `otras_lenguas`) van solo en esa lengua, o no van si es `es`; sin ella, van las cuatro. |
 
 ### `proximas_publicaciones`
 
@@ -102,6 +105,7 @@ Qué datos oficiales se publican en los próximos días y a qué hora: paro regi
 | `dias` | número entero, de 1 a 120 | no | Cuántos días hacia delante (14 por defecto). |
 | `indicador` | texto | no | Solo las próximas publicaciones de un indicador (identificador o nombre). |
 | `fuente` | texto | no | Solo un organismo: INE, Banco de España, SEPE o Seguridad Social. |
+| `idioma` | uno de: `es`, `en`, `ca`, `gl`, `eu` | no | Lengua en la que habla la persona (`es`, `en`, `ca`, `gl` o `eu`). Con ella, el nombre y la página en otra lengua (`en_ingles`, `otras_lenguas`) van solo en esa lengua, o no van si es `es`; sin ella, van las cuatro. |
 
 ### `ultimos_datos`
 
@@ -115,6 +119,7 @@ Qué datos oficiales se han publicado en los últimos días y cómo han quedado 
 | `limite` | número entero, de 1 a 40 | no | Cuántas publicaciones (o datos del lugar) como mucho (15 por defecto). |
 | `territorio` | texto | no | Solo los datos nuevos de un lugar: nombre del municipio, la provincia o la comunidad autónoma («Palencia», «Getafe», «Castilla y León»), o el código INE de cinco cifras de un municipio. |
 | `tipo` | uno de: `municipio`, `provincia`, `comunidad`, `isla` | no | Con `territorio`, para elegir cuando el nombre vale para varios (Palencia es municipio y provincia). Sin él, el más pequeño. |
+| `idioma` | uno de: `es`, `en`, `ca`, `gl`, `eu` | no | Lengua en la que habla la persona (`es`, `en`, `ca`, `gl` o `eu`). Con ella, el nombre y la página en otra lengua (`en_ingles`, `otras_lenguas`) van solo en esa lengua, o no van si es `es`; sin ella, van las cuatro. |
 
 ### `informes_de_organismos`
 
@@ -127,6 +132,7 @@ Cuándo publican sus informes el Banco de España (estabilidad financiera, proye
 | `organismo` | texto | no | Solo una fuente: Banco de España, BCE, OCDE, FMI, Comisión Europea, Funcas, AIReF, CNMC u OCU (estudios de consumo, fuente no oficial). |
 | `dias` | número entero, de 1 a 400 | no | Cuántos días hacia delante (90 por defecto). |
 | `articulo` | texto | no | El artículo de un informe: su identificador (campo `articulo` de la lista `articulos`), su dirección en la web o unas palabras de su título. |
+| `idioma` | uno de: `es`, `en`, `ca`, `gl`, `eu` | no | Lengua en la que habla la persona (`es`, `en`, `ca`, `gl` o `eu`). Con ella, el nombre y la página en otra lengua (`en_ingles`, `otras_lenguas`) van solo en esa lengua, o no van si es `es`; sin ella, van las cuatro. |
 
 ### `informe_de_lugar`
 
@@ -150,6 +156,7 @@ Lo que prevén el FMI, la Comisión Europea, la OCDE y el Banco de España para 
 | `variable` | uno de: `pib`, `inflacion`, `paro`, `saldo`, `deuda` | no | Solo una: `pib`, `inflacion`, `paro`, `saldo` (déficit) o `deuda`. |
 | `organismo` | uno de: `fmi`, `comision`, `ocde`, `bde` | no | Solo uno: `fmi`, `comision`, `ocde` o `bde` (Banco de España). |
 | `anio` | número entero, de 2000 a 2035 | no | Un año: lo que previó cada edición para ese año y, si ya se conoce, el dato real y la diferencia. |
+| `idioma` | uno de: `es`, `en`, `ca`, `gl`, `eu` | no | Lengua en la que habla la persona (`es`, `en`, `ca`, `gl` o `eu`). Con ella, el nombre y la página en otra lengua (`en_ingles`, `otras_lenguas`) van solo en esa lengua, o no van si es `es`; sin ella, van las cuatro. |
 
 ## Todo el INE y Eurostat, en directo
 
@@ -275,6 +282,7 @@ Compara cómo se movió un indicador con cada presidente del Gobierno (Aznar, Za
 | Parámetro | Tipo | Obligatorio | Qué es |
 |---|---|---|---|
 | `indicador` | texto | no | Identificador del indicador (por ejemplo «tasa-paro»), tal como lo devuelve `buscar_indicadores`. También vale su nombre. Opcional: sin él se devuelve la tabla resumen. |
+| `idioma` | uno de: `es`, `en`, `ca`, `gl`, `eu` | no | Lengua en la que habla la persona (`es`, `en`, `ca`, `gl` o `eu`). Con ella, el nombre y la página en otra lengua (`en_ingles`, `otras_lenguas`) van solo en esa lengua, o no van si es `es`; sin ella, van las cuatro. |
 
 ### `balance_presidente`
 
@@ -289,6 +297,7 @@ El balance de mandato de un presidente del Gobierno (Aznar, Zapatero, Rajoy o S�
 | `valoracion` | uno de: `mejor`, `peor`, `sin_cambio`, `sin_valorar` | no | Solo los indicadores con esa valoración. |
 | `todos` | sí o no (`true`/`false`) | no | Todos los indicadores del balance (más de 200 en los mandatos recientes) en vez de los principales. |
 | `desde_gobierno` | texto | no | Año en que empezó uno de sus gobiernos (por ejemplo 2020 o 2023 para Sánchez), para contar el balance desde ahí y no desde el principio. |
+| `idioma` | uno de: `es`, `en`, `ca`, `gl`, `eu` | no | Lengua en la que habla la persona (`es`, `en`, `ca`, `gl` o `eu`). Con ella, el nombre y la página en otra lengua (`en_ingles`, `otras_lenguas`) van solo en esa lengua, o no van si es `es`; sin ella, van las cuatro. |
 
 ## Gobierno, Congreso y elecciones
 
@@ -302,6 +311,7 @@ Quién gobierna: el presidente, los vicepresidentes y los ministros del Gobierno
 |---|---|---|---|
 | `ver` | uno de: `actual`, `historico`, `comunidades`, `sueldos` | no | `actual` (por defecto): el Gobierno de hoy. `historico`: los gobiernos desde 1977. `comunidades`: los gobiernos autonómicos. `sueldos`: lo que cobran el presidente, los ministros, los altos cargos, los diputados, los presidentes autonómicos y los alcaldes. |
 | `consulta` | texto | no | Para filtrar: un ministerio o una persona («sanidad», «Robles») en `actual`; una comunidad, un presidente o un partido en `comunidades`. |
+| `idioma` | uno de: `es`, `en`, `ca`, `gl`, `eu` | no | Lengua en la que habla la persona (`es`, `en`, `ca`, `gl` o `eu`). Con ella, el nombre y la página en otra lengua (`en_ingles`, `otras_lenguas`) van solo en esa lengua, o no van si es `es`; sin ella, van las cuatro. |
 
 ### `seguimiento_del_gobierno`
 
@@ -315,6 +325,7 @@ El seguimiento del Gobierno de la nueva legislatura: los pasos hasta tenerlo (re
 | `consulta` | texto | no | Con `ver: "ministerios"`: un ministerio o su titular («sanidad», «vivienda», «Robles»). |
 | `desde` | texto | no | Con `ver: "diario"`: desde qué fecha (2026-12 o 2026-12-15). |
 | `limite` | número entero, de 1 a 60 | no | Cuántos resultados como mucho (20 por defecto). |
+| `idioma` | uno de: `es`, `en`, `ca`, `gl`, `eu` | no | Lengua en la que habla la persona (`es`, `en`, `ca`, `gl` o `eu`). Con ella, el nombre y la página en otra lengua (`en_ingles`, `otras_lenguas`) van solo en esa lengua, o no van si es `es`; sin ella, van las cuatro. |
 
 ### `congreso_de_los_diputados`
 
@@ -341,6 +352,7 @@ Busca entre las votaciones del Pleno del Congreso y dice qué votó cada grupo p
 | `voto` | uno de: `si`, `no`, `abstencion` | no | Con `grupo`: solo las votaciones en las que ese grupo votó así. |
 | `ajustadas` | sí o no (`true`/`false`) | no | Solo las que se decidieron por cinco votos o menos. |
 | `limite` | número entero, de 1 a 50 | no | Cuántos resultados como mucho (15 por defecto). |
+| `idioma` | uno de: `es`, `en`, `ca`, `gl`, `eu` | no | Lengua en la que habla la persona (`es`, `en`, `ca`, `gl` o `eu`). Con ella, el nombre y la página en otra lengua (`en_ingles`, `otras_lenguas`) van solo en esa lengua, o no van si es `es`; sin ella, van las cuatro. |
 
 ### `resultados_elecciones`
 
@@ -356,6 +368,7 @@ Resultados de las elecciones generales al Congreso desde 1977: votos, porcentaje
 | `tipo` | uno de: `municipio`, `provincia`, `comunidad` | no | Para elegir cuando el nombre vale para varios (Málaga es municipio y provincia). |
 | `todas` | sí o no (`true`/`false`) | no | `true` para la lista de todas las elecciones generales desde 1977 (o de las europeas o municipales, con `convocatoria`) con su ganador y su participación. |
 | `limite` | número entero, de 1 a 40 | no | Cuántos resultados como mucho (20 por defecto). |
+| `idioma` | uno de: `es`, `en`, `ca`, `gl`, `eu` | no | Lengua en la que habla la persona (`es`, `en`, `ca`, `gl` o `eu`). Con ella, el nombre y la página en otra lengua (`en_ingles`, `otras_lenguas`) van solo en esa lengua, o no van si es `es`; sin ella, van las cuatro. |
 
 ### `encuestas_electorales`
 
@@ -372,6 +385,7 @@ Las encuestas de intención de voto para las elecciones generales: las últimas 
 | `hasta` | texto | no | Hasta esa fecha. |
 | `hipotesis` | sí o no (`true`/`false`) | no | Incluir también las hipótesis alternativas de una misma encuesta (por defecto, solo la principal). |
 | `limite` | número entero, de 1 a 40 | no | Cuántos resultados como mucho (8 por defecto). |
+| `idioma` | uno de: `es`, `en`, `ca`, `gl`, `eu` | no | Lengua en la que habla la persona (`es`, `en`, `ca`, `gl` o `eu`). Con ella, el nombre y la página en otra lengua (`en_ingles`, `otras_lenguas`) van solo en esa lengua, o no van si es `es`; sin ella, van las cuatro. |
 
 ### `barometro_cis`
 
@@ -385,12 +399,13 @@ Principales problemas de España, valoración de la economía, estimación de vo
 | `problema` | texto | no | Un problema para ver su evolución: «vivienda», «paro», «inmigración», «corrupción». |
 | `estudio` | texto | no | Número de estudio del CIS (por ejemplo 3587) para ver ese barómetro. |
 | `fecha` | texto | no | Año y mes del barómetro (2025-06) en vez del número de estudio. |
+| `idioma` | uno de: `es`, `en`, `ca`, `gl`, `eu` | no | Lengua en la que habla la persona (`es`, `en`, `ca`, `gl` o `eu`). Con ella, el nombre y la página en otra lengua (`en_ingles`, `otras_lenguas`) van solo en esa lengua, o no van si es `es`; sin ella, van las cuatro. |
 
 ### `parlamento_europeo`
 
 **Parlamento Europeo: eurodiputados españoles y votaciones**
 
-Los 61 eurodiputados elegidos en España en el Parlamento Europeo (partido, grupo del Parlamento y en qué parte de las votaciones votó cada uno) y lo que votó cada partido español en las votaciones finales del Pleno desde julio de 2024 (sí, no, abstención o dividido), con el resultado, el recuento de todo el Parlamento y el enlace a las votaciones nominales oficiales. Sin argumentos, el resumen por partido: escaños, cómo vota y con quién coincide. Con `consulta`, fechas o `ver: "votaciones"`, busca votaciones. Úsalo para «¿qué votó el PP en el Parlamento Europeo sobre Ucrania?», «¿quiénes son los eurodiputados de Vox?» o «¿cuánto coinciden PSOE y PP en Europa?».
+Los 61 eurodiputados elegidos en España en el Parlamento Europeo (partido, grupo del Parlamento y en qué parte de las votaciones votó cada uno) y lo que votó cada partido español en las votaciones finales del Pleno desde julio de 2024 (sí, no, abstención o dividido), con el resultado, el recuento de todo el Parlamento y el enlace a las votaciones nominales oficiales. Sin argumentos, el resumen por partido: escaños, cómo vota y con quién coincide. Con `consulta`, fechas o `ver: "votaciones"`, busca votaciones. Úsalo para «¿qué votó el PP en el Parlamento Europeo sobre Ucrania?», «¿quiénes son los eurodiputados de Vox?» o «¿cuánto coinciden PSOE y PP en Europa?». `en_ingles` y `otras_lenguas` enlazan la misma página en inglés, catalán, gallego y euskera.
 
 | Parámetro | Tipo | Obligatorio | Qué es |
 |---|---|---|---|
@@ -402,6 +417,7 @@ Los 61 eurodiputados elegidos en España en el Parlamento Europeo (partido, grup
 | `voto` | uno de: `si`, `no`, `abstencion` | no | Con `partido`: solo las votaciones en las que ese partido votó así. |
 | `resultado` | uno de: `aprobada`, `rechazada` | no | Solo las aprobadas o solo las rechazadas. |
 | `limite` | número entero, de 1 a 50 | no | Cuántos resultados como mucho (15 por defecto). |
+| `idioma` | uno de: `es`, `en`, `ca`, `gl`, `eu` | no | Lengua en la que habla la persona (`es`, `en`, `ca`, `gl` o `eu`). Con ella, el nombre y la página en otra lengua (`en_ingles`, `otras_lenguas`) van solo en esa lengua, o no van si es `es`; sin ella, van las cuatro. |
 
 ### `simular_escanos`
 
@@ -415,6 +431,7 @@ El simulador de escaños de la web: cuántos diputados tendría cada candidatura
 | `suman` | lista de texto (hasta 10) | no | Candidaturas cuya suma de escaños quieres comparar con la mayoría absoluta: \["PP", "Vox"\]. |
 | `provincia` | texto | no | Una circunscripción (provincia, Ceuta o Melilla; nombre o código INE de dos cifras) para ver su reparto, candidatura a candidatura. |
 | `limite` | número entero, de 1 a 52 | no | Cuántos resultados como mucho (10 por defecto). |
+| `idioma` | uno de: `es`, `en`, `ca`, `gl`, `eu` | no | Lengua en la que habla la persona (`es`, `en`, `ca`, `gl` o `eu`). Con ella, el nombre y la página en otra lengua (`en_ingles`, `otras_lenguas`) van solo en esa lengua, o no van si es `es`; sin ella, van las cuatro. |
 
 ## Leyes y Presupuestos
 
@@ -435,6 +452,7 @@ Busca entre las leyes estatales del BOE (leyes, leyes orgánicas, reales decreto
 | `gobierno` | texto | no | El Gobierno que la aprobó: un presidente («Rajoy», «Sánchez») o un Gobierno concreto («sanchez-2», «aznar-1»). |
 | `estado` | uno de: `vigente`, `derogada`, `anulada`, `vigencia-agotada` | no | Solo las que están en ese estado. |
 | `limite` | número entero, de 1 a 50 | no | Cuántos resultados como mucho (15 por defecto). |
+| `idioma` | uno de: `es`, `en`, `ca`, `gl`, `eu` | no | Lengua en la que habla la persona (`es`, `en`, `ca`, `gl` o `eu`). Con ella, el nombre y la página en otra lengua (`en_ingles`, `otras_lenguas`) van solo en esa lengua, o no van si es `es`; sin ella, van las cuatro. |
 
 ### `consultar_ley`
 
@@ -451,7 +469,7 @@ La ficha de una ley estatal: título, rango, fechas de aprobación y de entrada 
 
 **Leyes en tramitación en el Congreso**
 
-Los proyectos de ley del Gobierno y las proposiciones de ley de los grupos en el Congreso: quién los presentó, cuándo, en qué estado están (aprobada, rechazada, retirada, caducada...) y su último trámite. Sin argumentos, el resumen de la legislatura. Úsalo para «¿qué leyes presentó Sumar?» o «¿qué pasó con la ley de vivienda turística?».
+Los proyectos de ley del Gobierno y las proposiciones de ley de los grupos en el Congreso: quién los presentó, cuándo, en qué estado están (aprobada, rechazada, retirada, caducada...) y su último trámite. Sin argumentos, el resumen de la legislatura. Úsalo para «¿qué leyes presentó Sumar?» o «¿qué pasó con la ley de vivienda turística?». `en_ingles` y `otras_lenguas` enlazan la misma página en inglés, catalán, gallego y euskera.
 
 | Parámetro | Tipo | Obligatorio | Qué es |
 |---|---|---|---|
@@ -462,6 +480,7 @@ Los proyectos de ley del Gobierno y las proposiciones de ley de los grupos en el
 | `desde` | texto | no | Presentadas desde esa fecha (2025, 2025-03). |
 | `hasta` | texto | no | Presentadas hasta esa fecha. |
 | `limite` | número entero, de 1 a 50 | no | Cuántos resultados como mucho (12 por defecto). |
+| `idioma` | uno de: `es`, `en`, `ca`, `gl`, `eu` | no | Lengua en la que habla la persona (`es`, `en`, `ca`, `gl` o `eu`). Con ella, el nombre y la página en otra lengua (`en_ingles`, `otras_lenguas`) van solo en esa lengua, o no van si es `es`; sin ella, van las cuatro. |
 
 ### `presupuestos_del_estado`
 
@@ -475,6 +494,7 @@ Los Presupuestos Generales del Estado partida a partida: el total, si están apr
 | `ver` | uno de: `politicas`, `ministerios` | no | `politicas` (por defecto): por políticas de gasto. `ministerios`: por ministerios y secciones. |
 | `partida` | texto | no | Nombre de una política, un ministerio o un programa («pensiones», «defensa», «vivienda»), o el código de un programa («941M»). |
 | `limite` | número entero, de 1 a 20 | no | Cuántos resultados como mucho (8 por defecto). |
+| `idioma` | uno de: `es`, `en`, `ca`, `gl`, `eu` | no | Lengua en la que habla la persona (`es`, `en`, `ca`, `gl` o `eu`). Con ella, el nombre y la página en otra lengua (`en_ingles`, `otras_lenguas`) van solo en esa lengua, o no van si es `es`; sin ella, van las cuatro. |
 
 ## Actualidad y dinero público
 
@@ -528,12 +548,13 @@ Apartados que no son una serie simple y que la web trata a fondo; se elige con `
 | `tema` | uno de: `piramide_de_poblacion`, `nacidos_en_el_extranjero`, `ejecucion_de_la_inversion`, `propiedad_del_alquiler`, `viviendas_sin_residentes`, `inquilinos_por_nacionalidad`, `espana_en_el_mundo`, `previsiones_del_fmi`, `generacion_electrica`, `inflacion_por_hogar`, `mapa_de_la_inflacion`, `lo_que_se_lleva_el_alquiler`, `coste_de_vida`, `embalses`, `precios_de_los_alimentos`, `consumo_de_alimentos`, `zonas_tensionadas`, `comercio_exterior`, `telecomunicaciones`, `presion_y_esfuerzo_fiscal`, `precios_del_dia`, `clima` | sí | Qué apartado. |
 | `consulta` | texto | no | Acota dentro del apartado, según el tema: un lugar (comunidad, provincia o municipio: «Aragón», «Huelva», «Gijón»), un producto («aceite de oliva»), un embalse o una cuenca («Almendra»), un indicador («salario medio»), un grupo del IPC («alimentos») o un tipo de hogar («alquiler»). Sin ella, el resumen del apartado, que dice en `como_seguir` qué admite. |
 | `limite` | número entero, de 1 a 60 | no | Cuántas filas como mucho en los apartados con lista (años o provincias). |
+| `idioma` | uno de: `es`, `en`, `ca`, `gl`, `eu` | no | Lengua en la que habla la persona (`es`, `en`, `ca`, `gl` o `eu`). Con ella, el nombre y la página en otra lengua (`en_ingles`, `otras_lenguas`) van solo en esa lengua, o no van si es `es`; sin ella, van las cuatro. |
 
 ### `calculadoras`
 
 **Calculadoras: sueldo neto, recibo de impuestos, subida de precios, hipoteca y piso**
 
-Las cinco cuentas de la página de calculadoras de la web, con los datos oficiales de hoy: el sueldo neto de un bruto anual (cotización a la Seguridad Social y retención del IRPF con el algoritmo de la Agencia Tributaria del año, según hijos y situación familiar) y por encima de qué parte de los asalariados queda (deciles de salarios del INE), el recibo de impuestos de un sueldo (IRPF y cotización del trabajador y de la empresa, y a qué se dedica cada euro según el gasto por funciones de las administraciones de la IGAE), cuánto ha subido la vida desde un año (IPC), si un sueldo ha subido más o menos que los precios, la cuota de una hipoteca con el euríbor actual, a tipo fijo o comparando dos meses del euríbor (mes_a y mes_b) y cuántos años de sueldo cuesta un piso. Úsalo para «¿cuánto me queda limpio de 30.000 € brutos?», «¿gano más que la media?», «¿a dónde van mis impuestos si gano 30.000 €?», «¿cuánto valen hoy 1.000 € de 2010?», «¿he perdido poder de compra?» o «¿cuánto pagaría de hipoteca por 200.000 € a 30 años?».
+Las cinco cuentas de la página de calculadoras de la web, con los datos oficiales de hoy: el sueldo neto de un bruto anual (cotización a la Seguridad Social y retención del IRPF con el algoritmo de la Agencia Tributaria del año, según hijos y situación familiar) y por encima de qué parte de los asalariados queda (deciles de salarios del INE), el recibo de impuestos de un sueldo (IRPF y cotización del trabajador y de la empresa, y a qué se dedica cada euro según el gasto por funciones de las administraciones de la IGAE), cuánto ha subido la vida desde un año (IPC), si un sueldo ha subido más o menos que los precios, la cuota de una hipoteca con el euríbor actual, a tipo fijo o comparando dos meses del euríbor (mes_a y mes_b) y cuántos años de sueldo cuesta un piso. Úsalo para «¿cuánto me queda limpio de 30.000 € brutos?», «¿gano más que la media?», «¿a dónde van mis impuestos si gano 30.000 €?», «¿cuánto valen hoy 1.000 € de 2010?», «¿he perdido poder de compra?» o «¿cuánto pagaría de hipoteca por 200.000 € a 30 años?». `en_ingles` y `otras_lenguas` enlazan la misma calculadora en inglés, catalán, gallego y euskera.
 
 | Parámetro | Tipo | Obligatorio | Qué es |
 |---|---|---|---|
@@ -555,6 +576,7 @@ Las cinco cuentas de la página de calculadoras de la web, con los datos oficial
 | `hijos_menores_de_3` | número entero, de 0 a 16 | no | Sueldo neto: cuántos de esos hijos tienen menos de 3 años. |
 | `situacion_familiar` | uno de: `general`, `conyuge-sin-ingresos`, `monoparental` | no | Sueldo neto: `general` (por defecto: sin pareja, o con pareja que gana más de 1.500 € al año), `conyuge-sin-ingresos` (casado y el cónyuge no gana más de 1.500 € al año) o `monoparental` (vive solo con sus hijos). |
 | `contrato` | uno de: `indefinido`, `temporal` | no | Sueldo neto: `temporal` si el contrato dura menos de un año (retención mínima del 2 %). |
+| `idioma` | uno de: `es`, `en`, `ca`, `gl`, `eu` | no | Lengua en la que habla la persona (`es`, `en`, `ca`, `gl` o `eu`). Con ella, el nombre y la página en otra lengua (`en_ingles`, `otras_lenguas`) van solo en esa lengua, o no van si es `es`; sin ella, van las cuatro. |
 
 ### `calcular_tu_inflacion`
 
@@ -579,6 +601,7 @@ La misma cuenta que la calculadora «Tu inflación» de la web: cuánto ha subid
 | `bares_y_hoteles` | número, de 0 a 100000 | no | Euros al mes en bares y hoteles. |
 | `seguros_y_bancos` | número, de 0 a 100000 | no | Euros al mes en seguros y bancos. |
 | `cuidado_personal` | número, de 0 a 100000 | no | Euros al mes en cuidado personal. |
+| `idioma` | uno de: `es`, `en`, `ca`, `gl`, `eu` | no | Lengua en la que habla la persona (`es`, `en`, `ca`, `gl` o `eu`). Con ella, el nombre y la página en otra lengua (`en_ingles`, `otras_lenguas`) van solo en esa lengua, o no van si es `es`; sin ella, van las cuatro. |
 
 ### `parametros_oficiales`
 
@@ -590,12 +613,13 @@ Las cifras que fija una norma y que hacen falta para calcular cosas de la vida d
 |---|---|---|---|
 | `parametro` | texto | no | El parámetro: «IPREM», «IRPH», «IRAV», «interés legal», «salario mínimo», «butano». |
 | `grupo` | uno de: `salario-y-alquiler`, `rentas-y-prestaciones`, `pensiones`, `cotizacion`, `intereses`, `hipotecas`, `impuestos`, `energia` | no | Solo un grupo, sin `parametro`. |
+| `idioma` | uno de: `es`, `en`, `ca`, `gl`, `eu` | no | Lengua en la que habla la persona (`es`, `en`, `ca`, `gl` o `eu`). Con ella, el nombre y la página en otra lengua (`en_ingles`, `otras_lenguas`) van solo en esa lengua, o no van si es `es`; sin ella, van las cuatro. |
 
 ### `historias`
 
 **Historias con datos cruzados**
 
-Las historias con datos cruzados de la web: dos datos, uno frente al otro, en las ciudades de más de 50.000 habitantes, con lo que se ve y sin decir por qué pasa. Sale una nueva cada lunes: sin `historia` da la más reciente y la lista de las demás en `otras_historias` (renta y edad, paro y renta, vivienda y renta, criminalidad y renta…), cada una con su fecha en `publicada`. Da el titular, la correlación, las ciudades de los extremos, la fuente y el periodo de cada dato y, con `ciudad`, dónde cae una ciudad. No atribuyas causas. Úsalo para «¿las ciudades más envejecidas son más pobres?», «¿hay menos paro en las ciudades ricas?», «¿se vive más años donde hay más renta?», «¿hay más delitos en las ciudades pobres?» o «¿dónde está Getafe en renta y edad?».
+Las historias con datos cruzados de la web: dos datos, uno frente al otro, en las ciudades de más de 50.000 habitantes, con lo que se ve y sin decir por qué pasa. Sale una nueva cada lunes: sin `historia` da la más reciente y la lista de las demás en `otras_historias` (renta y edad, paro y renta, vivienda y renta, criminalidad y renta…), cada una con su fecha en `publicada`. Da el titular, la correlación, las ciudades de los extremos, la fuente y el periodo de cada dato y, con `ciudad`, dónde cae una ciudad. `en_ingles` y `otras_lenguas` enlazan la misma historia en inglés, catalán, gallego y euskera. No atribuyas causas. Úsalo para «¿las ciudades más envejecidas son más pobres?», «¿hay menos paro en las ciudades ricas?», «¿se vive más años donde hay más renta?», «¿hay más delitos en las ciudades pobres?» o «¿dónde está Getafe en renta y edad?».
 
 | Parámetro | Tipo | Obligatorio | Qué es |
 |---|---|---|---|
@@ -603,12 +627,13 @@ Las historias con datos cruzados de la web: dos datos, uno frente al otro, en la
 | `ciudad` | texto | no | Una ciudad de más de 50.000 habitantes (nombre o código INE) para ver sus dos datos y su puesto. |
 | `orden` | uno de: `y`, `x` | no | Por qué dato se ordena la lista de ciudades: `y`, el vertical (el primero del nombre de la historia; por defecto) o `x`, el horizontal. |
 | `limite` | número entero, de 1 a 160 | no | Cuántos resultados como mucho (10 por defecto). |
+| `idioma` | uno de: `es`, `en`, `ca`, `gl`, `eu` | no | Lengua en la que habla la persona (`es`, `en`, `ca`, `gl` o `eu`). Con ella, el nombre y la página en otra lengua (`en_ingles`, `otras_lenguas`) van solo en esa lengua, o no van si es `es`; sin ella, van las cuatro. |
 
 ### `estudios_consumo`
 
 **Estudios de consumo de OCU**
 
-Catálogo y resultados publicados de los estudios de consumo de OCU: supermercados, cesta de la compra, solvencia familiar, alimentos navideños y satisfacción. Son estudios y encuestas de una organización de consumidores, no estadísticas oficiales. Sin estudio devuelve las fichas; con estudio o edicion, observaciones con periodo, unidad, muestra, método y fuente. Las ediciones sin autorización y validación para este canal conservan la ficha y el enlace, sin cifras. No supone representatividad nacional, no completa territorios sin muestra ni une cestas o métodos diferentes. Úsalo para «datos de OCU», «supermercados baratos» o «solvencia familiar».
+Catálogo y resultados publicados de los estudios de consumo de OCU: supermercados, cesta de la compra, solvencia familiar, alimentos navideños y satisfacción. Son estudios y encuestas de una organización de consumidores, no estadísticas oficiales. Sin estudio devuelve las fichas; con estudio o edicion, observaciones con periodo, unidad, muestra, método y fuente. Las ediciones sin autorización y validación para este canal conservan la ficha y el enlace, sin cifras. No supone representatividad nacional, no completa territorios sin muestra ni une cestas o métodos diferentes. Úsalo para «datos de OCU», «supermercados baratos» o «solvencia familiar». `en_ingles` y `otras_lenguas` enlazan la ficha de cada estudio en inglés, catalán, gallego y euskera (las tablas de OCU, en castellano).
 
 | Parámetro | Tipo | Obligatorio | Qué es |
 |---|---|---|---|
@@ -621,12 +646,13 @@ Catálogo y resultados publicados de los estudios de consumo de OCU: supermercad
 | `desde` | texto | no | Inicio del periodo observado: AAAA, AAAA-MM o AAAA-MM-DD. |
 | `hasta` | texto | no | Final inclusivo del periodo observado, con el mismo formato. |
 | `limite` | número entero, de 1 a 100 | no | Cuántos resultados como mucho (24 por defecto). |
+| `idioma` | uno de: `es`, `en`, `ca`, `gl`, `eu` | no | Lengua en la que habla la persona (`es`, `en`, `ca`, `gl` o `eu`). Con ella, el nombre y la página en otra lengua (`en_ingles`, `otras_lenguas`) van solo en esa lengua, o no van si es `es`; sin ella, van las cuatro. |
 
 ### `fuentes_lgtbi`
 
 **Fuentes y datos LGTBI+**
 
-Busca registros oficiales, encuestas, estudios, índices y directorios LGTBI+. Sin id devuelve fichas breves; con id, detalle completo y procedencia; pregunta permite elegir un bloque del CIS (P4, P6–P11, P10a, P10b). Conserva base, método, verificación, alcance, límites y cita; las referencias sin base suficiente no ofrecen cifras.
+Busca registros oficiales, encuestas, estudios, índices y directorios LGTBI+. Sin id devuelve fichas breves; con id, detalle completo y procedencia; pregunta permite elegir un bloque del CIS (P4, P6–P11, P10a, P10b). Conserva base, método, verificación, alcance, límites y cita; las referencias sin base suficiente no ofrecen cifras. `en_ingles` y `otras_lenguas` enlazan la página LGTBI+ (y, con id, la ficha) en inglés, catalán, gallego y euskera.
 
 | Parámetro | Tipo | Obligatorio | Qué es |
 |---|---|---|---|
@@ -636,12 +662,13 @@ Busca registros oficiales, encuestas, estudios, índices y directorios LGTBI+. S
 | `id` | texto | no |  |
 | `pregunta` | texto | no | Código del bloque de encuesta, por ejemplo P9 del CIS 3568. Conserva su base y todas las categorías. |
 | `periodo` | texto | no |  |
+| `idioma` | uno de: `es`, `en`, `ca`, `gl`, `eu` | no | Lengua en la que habla la persona (`es`, `en`, `ca`, `gl` o `eu`). Con ella, el nombre y la página en otra lengua (`en_ingles`, `otras_lenguas`) van solo en esa lengua, o no van si es `es`; sin ella, van las cuatro. |
 
 ### `donde_vivir`
 
 **¿Dónde vivirías mejor? Ordenar lugares con tus prioridades**
 
-Lo mismo que la herramienta «¿Dónde vivirías mejor?» de la web: ordena las 52 provincias o los municipios de 20.000 habitantes o más con los pesos que se le dan (0 a 4) a alquiler (según el Índice Inmobiliario Fotocasa), precio de compra, paro, renta, sueldo, delitos, espera para operarse, fibra, aire, horas de sol, inviernos suaves y veranos frescos. Solo entran en el orden los lugares con dato de todo lo pesado (los demás se dicen aparte; un municipio no toma el dato de su provincia, así que sueldo y espera solo valen entre provincias). Cada lugar trae su encaje (0 a 100) y el porqué: el valor, el periodo, la fuente y el puesto en cada cosa. Sin pesos no hay clasificación (la web no la hace por su cuenta): da la lista de cosas. Úsalo para «¿dónde me conviene vivir si quiero alquiler barato y sol?» o «¿qué tal queda Valladolid si me importa la sanidad?». Presenta el resultado como el orden según lo pedido, nunca como «el mejor sitio para vivir».
+Lo mismo que la herramienta «¿Dónde vivirías mejor?» de la web: ordena las 52 provincias o los municipios de 20.000 habitantes o más con los pesos que se le dan (0 a 4) a alquiler (según el Índice Inmobiliario Fotocasa), precio de compra, paro, renta, sueldo, delitos, espera para operarse, fibra, aire, horas de sol, inviernos suaves y veranos frescos. Solo entran en el orden los lugares con dato de todo lo pesado (los demás se dicen aparte; un municipio no toma el dato de su provincia, así que sueldo y espera solo valen entre provincias). Cada lugar trae su encaje (0 a 100) y el porqué: el valor, el periodo, la fuente y el puesto en cada cosa. Sin pesos no hay clasificación (la web no la hace por su cuenta): da la lista de cosas. Úsalo para «¿dónde me conviene vivir si quiero alquiler barato y sol?» o «¿qué tal queda Valladolid si me importa la sanidad?». Presenta el resultado como el orden según lo pedido, nunca como «el mejor sitio para vivir». `en_ingles` y `otras_lenguas` enlazan la misma herramienta con los mismos pesos en inglés, catalán, gallego y euskera.
 
 | Parámetro | Tipo | Obligatorio | Qué es |
 |---|---|---|---|
@@ -661,17 +688,19 @@ Lo mismo que la herramienta «¿Dónde vivirías mejor?» de la web: ordena las 
 | `comunidad` | texto | no | Solo los lugares de una comunidad autónoma («Andalucía», «Galicia»). |
 | `lugar` | texto | no | Un lugar del que se quiere el puesto y el porqué con esos pesos («Valladolid», «Getafe»). |
 | `limite` | número entero, de 1 a 30 | no | Cuántos lugares como mucho en `primeros` (10 por defecto). |
+| `idioma` | uno de: `es`, `en`, `ca`, `gl`, `eu` | no | Lengua en la que habla la persona (`es`, `en`, `ca`, `gl` o `eu`). Con ella, el nombre y la página en otra lengua (`en_ingles`, `otras_lenguas`) van solo en esa lengua, o no van si es `es`; sin ella, van las cuatro. |
 
 ### `desde_que_naciste`
 
 **España desde que naciste: cuánto ha cambiado todo desde un año**
 
-Lo mismo que «España desde que naciste» de la web: cómo era España en un año (el de nacimiento de la persona, por ejemplo) frente al último dato publicado, en 27 datos de población, trabajo y dinero, vivienda, educación y salud y el país (habitantes, esperanza de vida, edad al casarse, paro, afiliados, salario mínimo, pensión media, precio de la vivienda, años de renta para comprar una casa, euríbor, abandono escolar, médicos, autovías, oficinas bancarias...). Cada dato trae la cifra de entonces y la de ahora con sus periodos, el cambio, una frase lista para leer, los euros de entonces en euros de hoy (IPC) y en pesetas si son de antes de 2002, y avisa si la serie empieza más tarde o cambió de definición. Úsalo para «nací en 1985, ¿cómo ha cambiado España?» o «¿cuánto valía el salario mínimo cuando nací en 1990?».
+Lo mismo que «España desde que naciste» de la web: cómo era España en un año (el de nacimiento de la persona, por ejemplo) frente al último dato publicado, en 27 datos de población, trabajo y dinero, vivienda, educación y salud y el país (habitantes, esperanza de vida, edad al casarse, paro, afiliados, salario mínimo, pensión media, precio de la vivienda, años de renta para comprar una casa, euríbor, abandono escolar, médicos, autovías, oficinas bancarias...). Cada dato trae la cifra de entonces y la de ahora con sus periodos, el cambio, una frase lista para leer, los euros de entonces en euros de hoy (IPC) y en pesetas si son de antes de 2002, y avisa si la serie empieza más tarde o cambió de definición. `en_ingles` y `otras_lenguas` enlazan la misma página en inglés, catalán, gallego y euskera. Úsalo para «nací en 1985, ¿cómo ha cambiado España?» o «¿cuánto valía el salario mínimo cuando nací en 1990?».
 
 | Parámetro | Tipo | Obligatorio | Qué es |
 |---|---|---|---|
 | `ano` | número entero, de 1900 a 2100 | sí | El año de partida («1990»). |
 | `tema` | texto | no | Solo un tema: «Población», «Trabajo y dinero», «Vivienda», «Educación y salud» o «El país» (o una palabra del dato, como «paro»). |
+| `idioma` | uno de: `es`, `en`, `ca`, `gl`, `eu` | no | Lengua en la que habla la persona (`es`, `en`, `ca`, `gl` o `eu`). Con ella, el nombre y la página en otra lengua (`en_ingles`, `otras_lenguas`) van solo en esa lengua, o no van si es `es`; sin ella, van las cuatro. |
 
 ### `juego_mas_o_menos`
 
@@ -698,7 +727,7 @@ Los juegos diarios de la web (/juegos/), los mismos para todos y con el último 
 
 **Actividades de clase con datos reales (para docentes)**
 
-Las actividades de clase de la página para docentes, para ESO, Bachillerato y FP (Matemáticas, Geografía e Historia, Economía, Economía y Emprendimiento, Educación en Valores Cívicos y Éticos, Digitalización, Ciencias Aplicadas e Itinerario personal para la empleabilidad): cada una con el saber básico del currículo (LOMLOE, con su real decreto en el BOE), el objetivo, los pasos con sus minutos, las preguntas con una respuesta modelo, la solución con las cifras oficiales de hoy y su periodo, los errores habituales, una variante más fácil y otra más difícil y la rúbrica, con sus descargas (ficha en Word, datos en Excel y diapositivas de PowerPoint). Sin `actividad` da la lista, que se filtra por `curso`, `materia` o palabras. Úsalo para «una actividad de estadística para 2.º de ESO», «¿cómo explico la inflación en Bachillerato con datos?», «una práctica de correlación con datos reales», «leer una nómina en FP» o «material para Geografía sobre despoblación». Con `guia`, las guías «Cómo leer…» (una gráfica de líneas, un mapa de colores, un porcentaje y un punto porcentual, una tasa interanual, un dato en % del PIB, una encuesta y su margen de error, un índice base 100 y por qué el periodo va junto a la cifra), para «¿cómo explico la diferencia entre punto y porcentaje?»; con `guia: "ia en clase"`, cómo usar un asistente de IA en el aula comprobando cada cifra. Con `municipio`, el reto con las cifras de ese municipio, para «una actividad de clase con los datos de Teruel».
+Las actividades de clase de la página para docentes, para ESO, Bachillerato y FP (Matemáticas, Geografía e Historia, Economía, Economía y Emprendimiento, Educación en Valores Cívicos y Éticos, Digitalización, Ciencias Aplicadas e Itinerario personal para la empleabilidad): cada una con el saber básico del currículo (LOMLOE, con su real decreto en el BOE), el objetivo, los pasos con sus minutos, las preguntas con una respuesta modelo, la solución con las cifras oficiales de hoy y su periodo, los errores habituales, una variante más fácil y otra más difícil y la rúbrica, con sus descargas (ficha en Word, datos en Excel y diapositivas de PowerPoint). Sin `actividad` da la lista, que se filtra por `curso`, `materia` o palabras. Úsalo para «una actividad de estadística para 2.º de ESO», «¿cómo explico la inflación en Bachillerato con datos?», «una práctica de correlación con datos reales», «leer una nómina en FP» o «material para Geografía sobre despoblación». Con `guia`, las guías «Cómo leer…» (una gráfica de líneas, un mapa de colores, un porcentaje y un punto porcentual, una tasa interanual, un dato en % del PIB, una encuesta y su margen de error, un índice base 100 y por qué el periodo va junto a la cifra), para «¿cómo explico la diferencia entre punto y porcentaje?»; con `guia: "ia en clase"`, cómo usar un asistente de IA en el aula comprobando cada cifra. Con `municipio`, el reto con las cifras de ese municipio, para «una actividad de clase con los datos de Teruel». `en_ingles` y `otras_lenguas` enlazan la misma actividad, guía o lista en inglés, catalán, gallego y euskera (la solución y las respuestas modelo, en castellano).
 
 | Parámetro | Tipo | Obligatorio | Qué es |
 |---|---|---|---|
@@ -708,6 +737,7 @@ Las actividades de clase de la página para docentes, para ESO, Bachillerato y F
 | `curso` | uno de: `eso12`, `eso34`, `bach`, `fp` | no | Solo las de un curso: `eso12` (1.º y 2.º de ESO), `eso34` (3.º y 4.º de ESO), `bach` (Bachillerato) o `fp`. |
 | `materia` | texto | no | Solo las de una materia, por ejemplo «Matemáticas», «Geografía» o «Economía». |
 | `buscar` | texto | no | Palabras del tema, por ejemplo «media», «paro» o «despoblación». |
+| `idioma` | uno de: `es`, `en`, `ca`, `gl`, `eu` | no | Lengua en la que habla la persona (`es`, `en`, `ca`, `gl` o `eu`). Con ella, el nombre y la página en otra lengua (`en_ingles`, `otras_lenguas`) van solo en esa lengua, o no van si es `es`; sin ella, van las cuatro. |
 
 ## Para entender y citar
 
@@ -731,6 +761,7 @@ De dónde salen los datos de ¿Cómo va España? y cómo usarlos: las reglas de 
 | Parámetro | Tipo | Obligatorio | Qué es |
 |---|---|---|---|
 | `ver` | uno de: `general`, `fuentes`, `erratas`, `revisiones`, `cambios`, `prensa`, `profesionales` | no | `general` (por defecto), `fuentes` (organismos), `erratas` (correcciones de la web), `revisiones` (cambios de las fuentes), `cambios` (lo que se ha ido añadiendo a la web, con su fecha), `profesionales` (guías y plantillas de Excel) o `prensa` (para periodistas: los diez errores frecuentes al contar un dato, con un ejemplo con el último dato, logos, textos para presentar la web y cómo se financia). |
+| `idioma` | uno de: `es`, `en`, `ca`, `gl`, `eu` | no | Lengua en la que habla la persona (`es`, `en`, `ca`, `gl` o `eu`). Con ella, el nombre y la página en otra lengua (`en_ingles`, `otras_lenguas`) van solo en esa lengua, o no van si es `es`; sin ella, van las cuatro. |
 | `limite` | número entero, de 1 a 50 | no | Cuántos resultados como mucho (20 por defecto). |
 
 ### `search`
@@ -768,6 +799,7 @@ Descubre cruces de Eurostat por tema o indicador. Con cruce devuelve las series 
 | `pais` | texto | no | Código de país, por ejemplo PT. Incluye siempre España y UE-27. |
 | `desde` | número entero, de 1900 a 2200 | no | Inicio de una ventana disponible para el cruce. |
 | `limite` | número entero, de 1 a 50 | no | Cuántos resultados como mucho (10 por defecto). |
+| `idioma` | uno de: `es`, `en`, `ca`, `gl`, `eu` | no | Lengua en la que habla la persona (`es`, `en`, `ca`, `gl` o `eu`). Con ella, el nombre y la página en otra lengua (`en_ingles`, `otras_lenguas`) van solo en esa lengua, o no van si es `es`; sin ella, van las cuatro. |
 
 ## Guiones (*prompts*)
 
