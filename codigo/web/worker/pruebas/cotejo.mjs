@@ -271,7 +271,6 @@ try {
   await caso('ECV distingue AROPE, umbral monetario, edad, ingresos y carencias', async () => {
     const cotejar = (dato,cita,valor,periodo='2025') => una({dato,cita,valor,periodo,unidad:'%',lugar:'España'});
     for (const [dato,cita,valor,tabla] of [
-      ['riesgo de pobreza monetaria','En riesgo de pobreza monetaria, sin contar exclusión social',25.7,'ilc_li02'],
       ['riesgo-pobreza','Pobreza monetaria de toda la población',19.5,'ilc_li02'],
       ['pobreza-infantil','Pobreza monetaria de menores de 18 años',33.8,'ilc_li02'],
       ['pobreza-infantil','Pobreza monetaria de menores de 18 años',28.4,'ilc_li02'],
@@ -280,12 +279,23 @@ try {
       ['riesgo-pobreza','Tasa AROPE de 16 a 64 años',25.7,'ilc_peps01n'],
       ['pobreza-infantil','Tasa AROPE de adultos',33.8,'ilc_peps01n'],
       ['comida-proteinas-no-puede','Carencia material y social severa',5.4,'ilc_mdsd11'],
-      ['carencia material y social severa','Población en carencia material y social severa',8.1,'ilc_mdsd11'],
       ['riesgo-pobreza','Hogares con muy baja intensidad en el empleo',8.0,'ilc_lvhl11n'],
     ]) {
       const r=await cotejar(dato,cita,valor);
       assert.equal(r.veredicto,'no_comparable',cita);
       assert.ok(r.enlace.includes(tabla) && !r.nuestro_dato && !r.como_citar);
+    }
+    // Los tres componentes de la tasa AROPE para toda la población tienen ficha propia desde el 17-12-2026: se cotejan
+    // con ella, y una cifra de la AROPE presentada como pobreza monetaria ya no es «no comparable», sino que no coincide.
+    for (const [dato,cita,valor,veredicto,id] of [
+      ['riesgo de pobreza monetaria','En riesgo de pobreza monetaria, sin contar exclusión social',19.5,'coincide','riesgo-pobreza-monetaria'],
+      ['riesgo de pobreza monetaria','En riesgo de pobreza monetaria, sin contar exclusión social',25.7,'no_coincide','riesgo-pobreza-monetaria'],
+      ['carencia material y social severa','Población en carencia material y social severa',8.1,'coincide','carencia-material-severa'],
+      ['baja intensidad en el empleo','Hogares con muy baja intensidad en el empleo',8.0,'coincide','baja-intensidad-trabajo'],
+    ]) {
+      const r=await cotejar(dato,cita,valor);
+      assert.equal(r.veredicto,veredicto,`${cita} (${valor})`);
+      assert.ok(r.enlace.endsWith(`/indicador/${id}/`) && r.nuestro_dato?.periodo === '2025', `${cita}: ${r.enlace}`);
     }
     const otro = await cotejar('pobreza-infantil','Menores de 18 años con ingresos inferiores al 50 % de la mediana nacional',28.4);
     assert.equal(otro.operacion.seleccion.umbral_solicitado_pct,50);

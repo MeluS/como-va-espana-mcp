@@ -11,6 +11,15 @@ const fuentes = {
 type Concepto = keyof typeof fuentes;
 type Medida = { concepto: Concepto; edad?: 'total'|'menores'|'adultos'|'mayores'|'otra'; umbral?: number; alquiler: boolean };
 const aropePorEdad = { total:'riesgo-pobreza', menores:'pobreza-infantil', mayores:'pobreza-mayores' };
+// Los tres componentes del AROPE tienen ficha propia desde el 17-12-2026, para toda la población y con el umbral del 60 %
+// (la baja intensidad en el empleo, en su universo de 0 a 64 años). Otra edad, otro umbral o solo inquilinos: no.
+const componentes = { monetaria:'riesgo-pobreza-monetaria', severa:'carencia-material-severa', empleo:'baja-intensidad-trabajo' };
+function componenteDe(m: Medida): string | null {
+  if (m.concepto !== 'monetaria' && m.concepto !== 'severa' && m.concepto !== 'empleo') return null;
+  if (m.alquiler || (m.umbral && m.umbral !== 60)) return null;
+  if (m.concepto === 'empleo' ? m.edad : m.edad && m.edad !== 'total') return null;
+  return componentes[m.concepto];
+}
 const normalizar = (s: string) => s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'');
 const arope = /\barope\b|\bpobreza (?:o|y) exclusion(?: social)?\b/;
 const monetaria = /\bpobreza (?:estrictamente )?monetaria\b|\briesgo de pobreza\b.{0,45}\bsin (?:contar|incluir) (?:la )?exclusion/;
@@ -46,7 +55,7 @@ export function indicadorEcv(consulta: string) {
   if (!medida) return null;
   if (medida.concepto === 'arope' && medida.edad !== 'adultos' && medida.edad !== 'otra') return aropePorEdad[medida.edad ?? 'total'];
   if (medida.concepto === 'monetaria' && !medida.edad && medida.alquiler && /precio de mercado/i.test(consulta) && (!medida.umbral || medida.umbral === 60)) return 'alquiler-riesgo-pobreza';
-  return null;
+  return componenteDe(medida);
 }
 
 export function coberturaEcv(consulta: string, cita = '', id = '', periodo?: string) {
@@ -79,5 +88,7 @@ export function coberturaEcv(consulta: string, cita = '', id = '', periodo?: str
   }
   if (medida.concepto==='monetaria' && !edad && (!medida.umbral || medida.umbral===60) &&
       medida.alquiler && id==='alquiler-riesgo-pobreza' && (/precio de mercado/i.test(cita+' '+consulta) || consulta==='alquiler-riesgo-pobreza')) return null;
+  const propio = componenteDe({ ...medida, edad });
+  if (propio) return !id || id === propio ? null : externa('La serie seleccionada mide otra cosa.');
   return externa('El catálogo preparado no contiene una serie para esta definición y este universo.');
 }

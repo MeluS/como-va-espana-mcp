@@ -93,6 +93,37 @@ const AMBIG = new Set(('alameda alamo aldea antigua ares barrios blanca camas ca
 type Topic = { k: string[]; ids: string[]; weak?: boolean };
 /** Temas: cómo lo dice la gente y a qué indicadores lleva, del más general al más concreto. */
 const TOPICS: Topic[] = [
+  // Ampliación del 17-12-2026 (30 indicadores de empleo, salarios, vivienda, población, turismo, hogares y pobreza).
+  { k: ['temporalidad sector privado', 'temporalidad en el sector privado', 'temporalidad del sector privado', 'empleo temporal en el sector privado', 'temporales en el sector privado', 'temporalidad privada', 'temporalidad en la empresa privada'], ids: ['temporalidad-sector-privado'] },
+  { k: ['temporalidad sector publico', 'temporalidad en el sector publico', 'temporalidad del sector publico', 'empleo temporal en el sector publico', 'temporales en el sector publico', 'temporalidad publica', 'interinos', 'temporalidad en la administracion', 'temporalidad en las administraciones'], ids: ['temporalidad-sector-publico'] },
+  { k: ['vida laboral', 'duracion de la vida laboral', 'anos de vida laboral', 'cuantos anos se trabaja', 'cuantos anos trabajamos', 'anos trabajando'], ids: ['vida-laboral-duracion'] },
+  { k: ['horas semanales', 'horas a la semana', 'horas de trabajo a la semana', 'horas de trabajo semanales', 'jornada semanal', 'horas trabajadas a la semana', 'cuantas horas se trabaja a la semana', 'horas se trabajan a la semana', 'horas se trabaja a la semana'], ids: ['horas-semanales-trabajo'] },
+  { k: ['sobrecualificacion', 'sobrecualificados', 'sobrecualificado', 'titulados sobrecualificados', 'universitarios sobrecualificados', 'sobrecualificacion laboral', 'trabajan por debajo de su titulacion'], ids: ['sobrecualificacion'] },
+  { k: ['formacion de adultos', 'formacion permanente', 'aprendizaje permanente', 'adultos que estudian', 'adultos que se forman', 'adultos que siguen formandose', 'aprendizaje a lo largo de la vida', 'formacion continua', 'adultos en formacion'], ids: ['formacion-adultos'] },
+  { k: ['salario mediano', 'sueldo mediano', 'mediana salarial', 'mediana del salario', 'mediana de los salarios', 'salario mediana'], ids: ['salario-mediano'] },
+  { k: ['percentil 10 salarial', 'salario percentil 10', 'percentil 10 de los salarios', 'salarios mas bajos', 'sueldos mas bajos', 'ganan los que menos ganan', 'cobran los que menos cobran', '10 % que menos gana'], ids: ['salario-percentil-10'] },
+  { k: ['percentil 90 salarial', 'salario percentil 90', 'percentil 90 de los salarios', 'salarios mas altos', 'sueldos mas altos', 'ganan los que mas ganan', 'cobran los que mas cobran', '10 % que mas gana'], ids: ['salario-percentil-90'] },
+  { k: ['precio de la vivienda nueva', 'precio vivienda nueva', 'vivienda nueva', 'obra nueva', 'precio de la obra nueva', 'pisos nuevos'], ids: ['precio-vivienda-nueva', 'compraventas-vivienda-nueva'] },
+  { k: ['precio de la vivienda de segunda mano', 'precio vivienda segunda mano', 'vivienda de segunda mano', 'vivienda usada', 'precio de la vivienda usada', 'pisos de segunda mano'], ids: ['precio-vivienda-segunda-mano', 'compraventas-vivienda-usada'] },
+  { k: ['compraventas de vivienda nueva', 'compraventas vivienda nueva', 'compraventas de viviendas nuevas', 'ventas de vivienda nueva', 'viviendas nuevas vendidas', 'se venden viviendas nuevas', 'ventas de obra nueva', 'viviendas nuevas se venden', 'viviendas nuevas se vendieron'], ids: ['compraventas-vivienda-nueva'] },
+  { k: ['compraventas de vivienda de segunda mano', 'compraventas vivienda segunda mano', 'compraventas de vivienda usada', 'compraventas de viviendas de segunda mano', 'ventas de vivienda usada', 'ventas de vivienda de segunda mano', 'viviendas usadas vendidas', 'viviendas de segunda mano se venden', 'viviendas de segunda mano se vendieron'], ids: ['compraventas-vivienda-usada'] },
+  { k: ['herencias', 'herencia', 'viviendas heredadas', 'herencias de viviendas', 'casas heredadas', 'pisos heredados', 'viviendas se heredan', 'viviendas se heredaron'], ids: ['herencias-viviendas'] },
+  { k: ['donaciones de viviendas', 'viviendas donadas', 'donaciones de pisos', 'donacion de vivienda', 'donaciones de vivienda', 'casas donadas', 'viviendas se donan', 'viviendas se donaron'], ids: ['donaciones-viviendas'] },
+  { k: ['hacinamiento', 'hacinados', 'viviendas hacinadas', 'falta de espacio en la vivienda', 'casas con falta de espacio', 'sobreocupacion de la vivienda'], ids: ['hacinamiento'] },
+  { k: ['esperanza de vida de los hombres', 'esperanza vida hombres', 'esperanza de vida hombres', 'esperanza de vida masculina', 'cuanto viven los hombres', 'esperanza de vida de un hombre', 'esperanza de vida en hombres'], ids: ['esperanza-vida-hombres'] },
+  { k: ['esperanza de vida de las mujeres', 'esperanza vida mujeres', 'esperanza de vida mujeres', 'esperanza de vida femenina', 'cuanto viven las mujeres', 'esperanza de vida de una mujer', 'esperanza de vida en mujeres'], ids: ['esperanza-vida-mujeres'] },
+  { k: ['madre no casada', 'madres no casadas', 'nacidos de madre no casada', 'hijos fuera del matrimonio', 'nacimientos fuera del matrimonio', 'nacidos fuera del matrimonio', 'nacen fuera del matrimonio'], ids: ['nacidos-madre-no-casada-pct'] },
+  { k: ['edad primer hijo', 'edad al primer hijo', 'edad al tener el primer hijo', 'madre primeriza', 'madres primerizas', 'edad del primer hijo', 'a que edad se tiene el primer hijo', 'primer hijo'], ids: ['edad-primer-hijo', 'edad-media-maternidad'] },
+  { k: ['gasto diario por turista', 'gasto diario de los turistas', 'gasto medio diario por turista', 'gasto medio diario de los turistas', 'gasta al dia un turista', 'gastan al dia los turistas', 'gasto turistico diario'], ids: ['gasto-turista-diario'] },
+  { k: ['duracion del viaje de los turistas', 'duracion media del viaje de los turistas', 'estancia media de los turistas', 'cuantos dias se quedan los turistas', 'dias se quedan los turistas', 'duracion media de los viajes de los turistas'], ids: ['estancia-media-turistas'] },
+  { k: ['estancia media en hoteles', 'estancia media en los hoteles', 'estancia media hotelera', 'estancia media hoteles', 'noches por viajero en hoteles', 'noches se quedan en los hoteles'], ids: ['estancia-media-hoteles'] },
+  { k: ['gasto medio por hogar', 'gasto de los hogares', 'gasto medio de los hogares', 'cuanto gasta un hogar', 'cuanto gasta una familia', 'gasto de las familias', 'presupuestos familiares', 'gasto anual de un hogar', 'gasta una familia al ano', 'gasta un hogar al ano'], ids: ['gasto-medio-hogar', 'gasto-medio-persona'] },
+  { k: ['gasto medio por persona', 'gasto de los hogares por persona', 'cuanto gasta una persona', 'gasto anual por persona', 'gasta cada persona al ano'], ids: ['gasto-medio-persona'] },
+  { k: ['pobreza monetaria', 'pobreza relativa', 'umbral de pobreza', 'bajo el umbral de pobreza', 'por debajo del umbral de pobreza', 'pobreza de ingresos', 'riesgo de pobreza monetaria', 'tasa de riesgo de pobreza monetaria'], ids: ['riesgo-pobreza-monetaria'] },
+  { k: ['carencia material', 'carencia material severa', 'carencia material y social severa', 'privacion material', 'privacion material severa', 'carencia severa'], ids: ['carencia-material-severa'] },
+  { k: ['baja intensidad en el trabajo', 'baja intensidad laboral', 'baja intensidad de empleo', 'hogares con baja intensidad', 'hogares con muy poco empleo', 'hogares con poco empleo', 'hogares sin apenas empleo'], ids: ['baja-intensidad-trabajo'] },
+  { k: ['trabajadores pobres', 'pobreza laboral', 'trabajadores en riesgo de pobreza', 'ocupados en riesgo de pobreza', 'pobres con trabajo', 'pobreza de los trabajadores', 'trabajan y son pobres', 'trabajadores en pobreza'], ids: ['trabajadores-pobres'] },
+  { k: ['competencias digitales', 'habilidades digitales', 'competencias digitales basicas', 'habilidades digitales basicas', 'capacidades digitales', 'alfabetizacion digital'], ids: ['competencias-digitales-basicas'] },
   { k: ['juego online', 'juego en linea', 'apuestas online', 'apuestas en linea', 'dgoj'], ids: ['dgoj-importe', 'dgoj-margen', 'dgoj-activas', 'dgoj-nuevas', 'dgoj-depositos', 'dgoj-retiradas', 'dgoj-marketing'], weak: true },
   { k: ['importe jugado', 'dinero se apuesta online', 'dinero se aposto online', 'se aposto en linea', 'dinero se juega online'], ids: ['dgoj-importe'] },
   { k: ['margen bruto del juego', 'ggr'], ids: ['dgoj-margen'] },
@@ -323,7 +354,7 @@ const TOPICS: Topic[] = [
   { k: ['cuanta gente vive sola', 'cuantas personas viven solas', 'cuantos viven solos', 'personas viven solas', 'gente vive sola', 'personas que viven solas'], ids: ['personas-viven-solas', 'hogares-unipersonales-pct'] },
   { k: ['bodas', 'matrimonios', 'cuanta gente se casa', 'edad para casarse', 'a que edad se casan'], ids: ['nupcialidad', 'divorcios-tasa', 'edad-primer-matrimonio'] },
   { k: ['divorcios', 'cuantos divorcios', 'divorcio', 'se divorcian'], ids: ['divorcios-tasa', 'nupcialidad'] },
-  { k: ['edad madre', 'edad maternidad', 'edad primer hijo', 'madre primeriza', 'a que edad se tienen hijos'], ids: ['edad-media-maternidad', 'fecundidad'] },
+  { k: ['edad madre', 'edad maternidad', 'a que edad se tienen hijos'], ids: ['edad-media-maternidad', 'fecundidad'] },
   { k: ['nacimiento', 'nace', 'nacen', 'nacieron', 'bebe', 'nino nace', 'ninos nacen', 'ninos nacieron', 'bebes nacieron'], ids: ['nacimientos', 'natalidad'] },
   { k: ['natalidad'], ids: ['natalidad', 'nacimientos'] },
   { k: ['aborto', 'abortos', 'interrupcion voluntaria del embarazo', 'interrupciones voluntarias del embarazo', 'interrupcion del embarazo', 'ive'], ids: ['ive-tasa'] },
@@ -814,6 +845,14 @@ export function parse(q: string, ix: AskIndex): Parsed {
     const texto = all.join(' ');
     // El verbo y el organismo pueden separar la medida del tema.
     const tema = out.ids[0] ?? '';
+    // «¿Cuánta temporalidad hay en el sector público?»: el verbo separa el dato del sector.
+    if (tema === 'temporalidad') {
+      const sector = /\bsector publico\b|\badministracion(?:es)? publicas?\b/.test(texto) ? 'publico' : /\bsector privado\b|\bempresas? privadas?\b/.test(texto) ? 'privado' : null;
+      if (sector && ix.ind['temporalidad-sector-' + sector]) {
+        out.ids = ['temporalidad-sector-' + sector];
+        all.forEach((w, k) => { if (/^(?:sector|publico|privado|administracion|administraciones|publicas?|empresas?|privadas?)$/.test(w)) used[k] = true; });
+      }
+    }
     if (tema.startsWith('dgoj-')) {
       const medidas = [
         ['activas', 'activas'], ['nuevas', 'nuevas'], ['margen', 'margen'], ['marketing', 'marketing'],

@@ -844,6 +844,13 @@ async function territorios() {
       if (r.error) { falla(`${reg.n}: consultar_territorio da error: ${r.error}`); continue; }
       if (!String(r.o?.lugar?.tipo ?? '').startsWith(tipo === 'comunidad' ? (reg.n === 'Ceuta' || reg.n === 'Melilla' ? 'ciudad' : 'comunidad') : 'provincia')) { falla(`${reg.n}: consultar_territorio con tipo «${tipo}» devuelve un ${r.o?.lugar?.tipo}.`); continue; }
       const mcp = new Map((r.o.datos ?? []).map((d) => [d.indicador, periodoFila(d)]));
+      // Una comunidad con más de 370 datos no cabe entera en una respuesta: lo que deja fuera lo anuncia en
+      // `faltan_por_seccion` y se pide con `seccion`, como haría un asistente.
+      for (const f of r.o.faltan_por_seccion ?? []) {
+        const s = await llamar('consultar_territorio', { lugar: reg.n, tipo, seccion: f.seccion });
+        if (s.error) { falla(`${reg.n}: consultar_territorio con seccion «${f.seccion}» da error: ${s.error}`); continue; }
+        for (const d of s.o.datos ?? []) if (!mcp.has(d.indicador)) mcp.set(d.indicador, periodoFila(d));
+      }
       for (const [idInd, w] of web) {
         if (!mcp.has(idInd)) falla(`${reg.h}: la web enseña ${idInd} y consultar_territorio no lo da.`);
         else if (!igual(w, mcp.get(idInd))) falla(`${reg.h}: ${idInd} es de ${w} en la web y de ${mcp.get(idInd)} en el MCP.`);

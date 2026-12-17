@@ -293,4 +293,28 @@ export default {
     gl: ["Poboación menor de 16 anos", "De cada 100 persoas que viven en España, cantas teñen menos de 16 anos, a 1 de xaneiro de cada ano."],
     eu: ["16 urtetik beherako biztanleria", "Espainian bizi diren 100 pertsonatik zenbatek dituzten 16 urte baino gutxiago, urte bakoitzeko urtarrilaren 1ean."],
   },
+  "esperanza-vida-hombres": {
+    en: ["Life expectancy of men", "Years a boy born today would live on average if men's current mortality rates held."],
+    ca: ["Esperança de vida dels homes", "Anys que viuria de mitjana un nen nascut avui si es mantinguessin les taxes de mortalitat actuals dels homes."],
+    gl: ["Esperanza de vida dos homes", "Anos que viviría de media un neno nado hoxe se se mantivesen as taxas de mortalidade actuais dos homes."],
+    eu: ["Gizonen bizi-itxaropena", "Gaur jaiotako mutiko bat batez beste biziko litzatekeen urteak, gizonen egungo heriotza-tasek bere horretan jarraituko balute."],
+  },
+  "esperanza-vida-mujeres": {
+    en: ["Life expectancy of women", "Years a girl born today would live on average if women's current mortality rates held."],
+    ca: ["Esperança de vida de les dones", "Anys que viuria de mitjana una nena nascuda avui si es mantinguessin les taxes de mortalitat actuals de les dones."],
+    gl: ["Esperanza de vida das mulleres", "Anos que viviría de media unha nena nada hoxe se se mantivesen as taxas de mortalidade actuais das mulleres."],
+    eu: ["Emakumeen bizi-itxaropena", "Gaur jaiotako neskato bat batez beste biziko litzatekeen urteak, emakumeen egungo heriotza-tasek bere horretan jarraituko balute."],
+  },
+  "nacidos-madre-no-casada-pct": {
+    en: ["Births to unmarried mothers", "Share of children born in the year whose mother was not married."],
+    ca: ["Nascuts de mare no casada", "Percentatge dels infants nascuts durant l'any la mare dels quals no estava casada."],
+    gl: ["Nados de nai non casada", "Porcentaxe dos nenos nados no ano cuxa nai non estaba casada."],
+    eu: ["Ezkondu gabeko amen seme-alabak", "Urtean jaiotako haurren artean, ama ezkondu gabe zutenen ehunekoa."],
+  },
+  "edad-primer-hijo": {
+    en: ["Average age of mothers at first birth", "Average age of mothers when their first child is born."],
+    ca: ["Edat mitjana de les mares en tenir el primer fill", "Edat mitjana de les mares en néixer el seu primer fill."],
+    gl: ["Idade media das nais ao teren o primeiro fillo", "Idade media das nais ao nacer o seu primeiro fillo."],
+    eu: ["Amen batez besteko adina lehen seme-alaba izatean", "Amen batez besteko adina beren lehen seme-alaba jaiotzean."],
+  },
 } satisfies Record<string, Fila>;

@@ -946,27 +946,37 @@ await caso('consultar_territorio', { lugar: 'Aragón', seccion: 'empleo' }, 'ok'
   for (const [lugar, tipo, tope] of [['Andalucía', 'comunidad', 25_000], ['Zaragoza', 'provincia', 22_000], ['Zaragoza', 'municipio', 18_000], ['Villanueva de la Serena', 'municipio', 18_000]]) {
     const corta = await llamar('consultar_territorio', { lugar, tipo });
     const entera = await llamar('consultar_territorio', { lugar, tipo, detalle: 'todo' });
+    // Una comunidad con más de 370 datos no cabe entera en una respuesta: las últimas filas se quedan fuera y
+    // `faltan_por_seccion` dice de qué secciones son, para pedirlas con `seccion`.
+    const faltan = entera.o.faltan_por_seccion ?? [];
+    assert.ok(entera.texto.length <= 70_000, `${lugar}: la ficha entera pesa ${entera.texto.length} caracteres`);
+    assert.ok(faltan.every((x) => x.datos > 0 && entera.o.aviso_de_tamano.includes(`${x.datos} de \`${x.seccion}\``)), `${lugar}: el aviso de tamaño no nombra las secciones de lo que falta: ${entera.o.aviso_de_tamano}`);
     await caso('consultar_territorio', { lugar, tipo }, 'ok', (o, r) => {
       const m = o.mas_datos;
       assert.ok(m && /`seccion`/.test(m.texto) && /`detalle: "todo"`/.test(m.texto), `${lugar}: la ficha por defecto no dice cómo pedir el resto`);
       assert.ok(r.texto.length < tope, `${lugar}: la ficha por defecto pesa ${r.texto.length} caracteres (tope ${tope})`);
-      assert.equal(m.por_seccion.reduce((a, x) => a + x.datos, 0), entera.o.datos.length, `${lugar}: las secciones no suman la ficha entera`);
+      assert.equal(m.por_seccion.reduce((a, x) => a + x.datos, 0), entera.o.datos.length + faltan.reduce((a, x) => a + x.datos, 0), `${lugar}: las secciones no suman la ficha entera más lo que dice que falta`);
       assert.equal(m.por_seccion.reduce((a, x) => a + x.aqui, 0), o.datos.length, `${lugar}: los datos a la vista no cuadran con su recuento`);
-      assert.ok(o.datos.length < entera.o.datos.length && o.datos.every((d) => entera.o.datos.some((e) => e.indicador === d.indicador && e.texto === d.texto)), `${lugar}: un dato principal no coincide con el de la ficha entera`);
+      assert.ok(o.datos.length < entera.o.datos.length && o.datos.every((d) => { const e = entera.o.datos.find((x) => x.indicador === d.indicador); return e ? e.texto === d.texto : faltan.length > 0; }), `${lugar}: un dato principal no coincide con el de la ficha entera`);
       assert.ok(o.datos.every((d) => d.valor === undefined && !d.codigo_serie && /\)$/.test(d.texto) && d.fuente), `${lugar}: las filas principales van cortas, con el periodo en el texto y su fuente`);
     }, false, corta);
     assert.ok(!entera.o.mas_datos && entera.texto.length > corta.texto.length * 1.8, `${lugar}: la ficha entera no pesa más que la principal`);
     // Cada sección da todos sus datos, con la cifra exacta y el código de la serie: ninguno se queda sin forma de pedirlo.
-    const vistos = new Set();
+    const vistos = new Map();
     for (const sec of corta.o.mas_datos.por_seccion) {
       await caso('consultar_territorio', { lugar, tipo, seccion: sec.seccion }, 'ok', (o) => {
         assert.equal(o.datos.length, sec.datos, `${lugar}, ${sec.seccion}: ${o.datos.length} datos y la ficha anuncia ${sec.datos}`);
         assert.ok(o.datos.every((d) => typeof d.valor === 'number' && d.periodo), `${lugar}, ${sec.seccion}: con sección, cada dato lleva su cifra exacta y su periodo`);
         assert.ok(!o.mas_datos, 'con sección no hay más datos que anunciar');
-        for (const d of o.datos) vistos.add(d.indicador);
+        for (const d of o.datos) vistos.set(d.indicador, sec.seccion);
       });
     }
-    assert.deepEqual([...vistos].sort(), entera.o.datos.map((d) => d.indicador).sort(), `${lugar}: las secciones juntas no dan la ficha entera`);
+    // Las secciones juntas dan la ficha entera y, además, justo las filas que la ficha entera dice que le faltan.
+    const enEntera = new Set(entera.o.datos.map((d) => d.indicador));
+    assert.ok([...enEntera].every((id) => vistos.has(id)), `${lugar}: las secciones juntas no dan la ficha entera`);
+    const fuera = {};
+    for (const [id, sec] of vistos) if (!enEntera.has(id)) fuera[sec] = (fuera[sec] ?? 0) + 1;
+    assert.deepEqual(fuera, Object.fromEntries(faltan.map((x) => [x.seccion, x.datos])), `${lugar}: lo que falta en la ficha entera no es lo que anuncia \`faltan_por_seccion\``);
   }
   // En un municipio, la sección filtra también los apartados propios, y la ficha principal da de cada uno la cifra y dice dónde está el desglose.
   await caso('consultar_territorio', { lugar: 'Zaragoza', tipo: 'municipio' }, 'ok', (o) => {

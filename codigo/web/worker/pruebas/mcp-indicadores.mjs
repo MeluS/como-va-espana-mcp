@@ -4,6 +4,35 @@ import { leerInversionOCDE } from '../../../ingest/src/sources/oecd.ts';
 import { mediaDiariaOmie } from '../../../ingest/src/sources/omie.ts';
 
 export async function probarIndicadores({ caso, llamar, leer }) {
+  await caso('Los 30 indicadores de la ampliación del 17-12-2026 dan en el MCP el dato, el periodo y la fuente de su serie', async () => {
+    const NUEVOS = {
+      'temporalidad-sector-privado': 'ccaa', 'temporalidad-sector-publico': 'ccaa', 'vida-laboral-duracion': 'ue', 'horas-semanales-trabajo': 'ue',
+      'sobrecualificacion': 'ue', 'formacion-adultos': 'ccaa', 'salario-mediano': 'ccaa', 'salario-percentil-10': 'ccaa', 'salario-percentil-90': 'ccaa',
+      'precio-vivienda-nueva': 'ccaa', 'precio-vivienda-segunda-mano': 'ccaa', 'compraventas-vivienda-nueva': 'prov', 'compraventas-vivienda-usada': 'prov',
+      'herencias-viviendas': 'prov', 'donaciones-viviendas': 'prov', 'hacinamiento': 'ue', 'esperanza-vida-hombres': 'prov', 'esperanza-vida-mujeres': 'prov',
+      'nacidos-madre-no-casada-pct': 'prov', 'edad-primer-hijo': 'prov', 'gasto-turista-diario': '', 'estancia-media-turistas': '', 'estancia-media-hoteles': 'prov',
+      'gasto-medio-hogar': 'ccaa', 'gasto-medio-persona': 'ccaa', 'riesgo-pobreza-monetaria': 'ccaa', 'carencia-material-severa': 'ccaa',
+      'baja-intensidad-trabajo': 'ccaa', 'trabajadores-pobres': 'ue', 'competencias-digitales-basicas': 'ue',
+    };
+    for (const [indicador, desglose] of Object.entries(NUEVOS)) {
+      const { o: hallados } = await llamar('buscar_indicadores', { consulta: indicador });
+      assert.ok(hallados.indicadores.some(i => i.id === indicador), indicador);
+      const serie = await leer('data/series/' + indicador + '.json'), ultimo = serie.points.at(-1);
+      const { o: dato } = await llamar('consultar_indicador', { indicador });
+      assert.equal(dato.ultimo_dato.periodo, ultimo.t, indicador);
+      assert.equal(dato.ultimo_dato.valor, ultimo.v, indicador);
+      assert.ok(dato.fuente && dato.como_citar && dato.enlace.endsWith('/indicador/' + indicador + '/'), indicador + ': sin fuente, cita o enlace');
+      if (desglose === 'ue') assert.ok(Number.isFinite(dato.media_ue?.valor), indicador + ': sin media de la UE');
+      if (desglose === 'ccaa' || desglose === 'prov') {
+        const nivel = desglose === 'ccaa' ? 'comunidades' : 'provincias';
+        const { o: mapa } = await llamar('comparar_territorios', { indicador, nivel });
+        const regiones = (await leer('data/series/' + indicador + '.' + desglose + '.json')).regions;
+        assert.ok(mapa.clasificacion.length >= 15, indicador + ': pocas ' + nivel);
+        const una = mapa.clasificacion.find(x => !x.es_espana), origen = regiones.find(r => r.name === una.nombre || r.code === una.codigo);
+        if (origen) assert.equal(una.valor, origen.points.find(p => p.t === mapa.periodo)?.v, indicador + ': ' + una.nombre);
+      }
+    }
+  });
   await caso('Juego, seguros, telecomunicaciones, alimentación, cultura y deporte conservan sus fuentes y cifras', async () => {
     for (const [org, periodo, claves] of [
       ['dgoj', '2026-09', ['importe', 'margen', 'activas', 'nuevas', 'depositos', 'retiradas', 'marketing']],

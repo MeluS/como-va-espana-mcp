@@ -436,4 +436,52 @@ export default {
     gl: ["Demandas por despedimento", "Demandas por despedimento presentadas cada trimestre nos xulgados do social."],
     eu: ["Kaleratzeagatiko demandak", "Hiruhilekoero lan-arloko epaitegietan aurkeztutako kaleratzeagatiko demandak."],
   },
+  "temporalidad-sector-privado": {
+    en: ["Temporary employment in the private sector", "Share of private-sector employees who have a temporary contract."],
+    ca: ["Ocupació temporal al sector privat", "Percentatge dels assalariats del sector privat que tenen contracte temporal."],
+    gl: ["Emprego temporal no sector privado", "Porcentaxe dos asalariados do sector privado que teñen contrato temporal."],
+    eu: ["Aldi baterako enplegua sektore pribatuan", "Aldi baterako kontratua duten sektore pribatuko soldatapekoen ehunekoa."],
+  },
+  "temporalidad-sector-publico": {
+    en: ["Temporary employment in the public sector", "Share of employees of public administrations and public companies who have a temporary contract (interim staff included)."],
+    ca: ["Ocupació temporal al sector públic", "Percentatge dels assalariats de les administracions i empreses públiques que tenen contracte temporal (interins inclosos)."],
+    gl: ["Emprego temporal no sector público", "Porcentaxe dos asalariados das administracións e empresas públicas que teñen contrato temporal (interinos incluídos)."],
+    eu: ["Aldi baterako enplegua sektore publikoan", "Aldi baterako kontratua duten administrazio eta enpresa publikoetako soldatapekoen ehunekoa (bitartekoak barne)."],
+  },
+  "vida-laboral-duracion": {
+    en: ["Duration of working life", "Years a 15-year-old is expected to be active in the labour market (in work or looking for it) over their life, with the year's activity rates."],
+    ca: ["Durada de la vida laboral", "Anys que s'espera que una persona de 15 anys estigui activa en el mercat de treball (amb feina o buscant-ne) al llarg de la vida, amb les taxes d'activitat de l'any."],
+    gl: ["Duración da vida laboral", "Anos que se espera que unha persoa de 15 anos estea activa no mercado de traballo (con emprego ou buscándoo) ao longo da súa vida, coas taxas de actividade do ano."],
+    eu: ["Lan-bizitzaren iraupena", "15 urteko pertsona batek bizitzan zehar lan-merkatuan aktibo (lanean edo lan bila) egotea espero den urteak, urteko jarduera-tasekin."],
+  },
+  "horas-semanales-trabajo": {
+    en: ["Weekly working hours", "Hours usually worked per week in their main job by employed people aged 20 to 64, full-time or part-time."],
+    ca: ["Hores de treball a la setmana", "Hores que treballen habitualment a la setmana en la seva feina principal els ocupats de 20 a 64 anys, a temps complet o parcial."],
+    gl: ["Horas de traballo á semana", "Horas que traballan habitualmente á semana no seu emprego principal os ocupados de 20 a 64 anos, a tempo completo ou parcial."],
+    eu: ["Asteko lan-orduak", "20 eta 64 urte bitarteko landunek beren lan nagusian astean normalean lan egiten dituzten orduak, lanaldi osoan edo partzialean."],
+  },
+  "sobrecualificacion": {
+    en: ["Graduates in jobs that do not require that level", "Share of employed people aged 20 to 64 with tertiary education (university or higher vocational training) who work in occupations that do not require that level (over-qualification rate)."],
+    ca: ["Titulats superiors en feines que no demanen aquest nivell", "Percentatge dels ocupats de 20 a 64 anys amb estudis superiors (universitat o FP de grau superior) que treballen en ocupacions que no requereixen aquest nivell (taxa de sobrequalificació)."],
+    gl: ["Titulados superiores en empregos que non piden ese nivel", "Porcentaxe dos ocupados de 20 a 64 anos con estudos superiores (universidade ou FP de grao superior) que traballan en ocupacións que non requiren ese nivel (taxa de sobrecualificación)."],
+    eu: ["Maila hori eskatzen ez duten lanetan ari diren goi-mailako tituludunak", "Goi-mailako ikasketak (unibertsitatea edo goi-mailako LH) dituzten 20 eta 64 urte bitarteko landunen artean, maila hori eskatzen ez duten lanbideetan ari direnen ehunekoa (gainkualifikazio-tasa)."],
+  },
+  "salario-mediano": {
+    en: ["Median annual wage", "Gross annual wage that leaves half of employees below and the other half above. It is lower than the average wage because a few very high salaries push the average up."],
+    ca: ["Salari medià anual", "Salari brut anual que deixa la meitat dels assalariats per sota i l'altra meitat per sobre. És més baix que el salari mitjà perquè uns pocs sous molt alts fan pujar la mitjana."],
+    gl: ["Salario mediano anual", "Salario bruto anual que deixa a metade dos asalariados por debaixo e a outra metade por riba. É máis baixo ca o salario medio porque uns poucos soldos moi altos soben a media."],
+    eu: ["Urteko soldata mediana", "Soldatapekoen erdia azpitik eta beste erdia gainetik uzten duen urteko soldata gordina. Batez besteko soldata baino txikiagoa da, soldata oso altu gutxi batzuek batezbestekoa igotzen dutelako."],
+  },
+  "salario-percentil-10": {
+    en: ["Wage of the lowest-paid 10 %", "Gross annual wage below which the lowest-paid 10 % of employees fall (10th percentile). It includes people who work part-time or only part of the year."],
+    ca: ["Salari del 10 % que menys guanya", "Salari brut anual per sota del qual hi ha el 10 % dels assalariats que menys guanya (percentil 10). Inclou els qui treballen a temps parcial o només una part de l'any."],
+    gl: ["Salario do 10 % que menos gaña", "Salario bruto anual por debaixo do cal está o 10 % dos asalariados que menos gaña (percentil 10). Inclúe os que traballan a tempo parcial ou só parte do ano."],
+    eu: ["Gutxien irabazten duen % 10aren soldata", "Gutxien irabazten duten soldatapekoen % 10 azpitik uzten duen urteko soldata gordina (10. pertzentila). Lanaldi partzialean edo urtearen zati batean bakarrik lan egiten dutenak barne."],
+  },
+  "salario-percentil-90": {
+    en: ["Wage from which you are in the best-paid 10 %", "Gross annual wage above which the best-paid 10 % of employees stand (90th percentile)."],
+    ca: ["Salari a partir del qual s'és al 10 % que més guanya", "Salari brut anual per sobre del qual hi ha el 10 % dels assalariats que més guanya (percentil 90)."],
+    gl: ["Salario a partir do cal se está no 10 % que máis gaña", "Salario bruto anual por riba do cal está o 10 % dos asalariados que máis gaña (percentil 90)."],
+    eu: ["Gehien irabazten duen % 10ean egoteko soldata", "Gehien irabazten duten soldatapekoen % 10 gainetik uzten duen urteko soldata gordina (90. pertzentila)."],
+  },
 } satisfies Record<string, Fila>;

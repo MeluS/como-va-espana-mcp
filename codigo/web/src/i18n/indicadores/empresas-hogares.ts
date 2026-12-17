@@ -438,4 +438,34 @@ export default {
     gl: ["Licenzas deportivas federadas por cada 1.000 habitantes", "Licenzas das federacións deportivas por cada 1.000 habitantes, coa poboación a 1 de xullo do INE. Conta licenzas, non persoas: quen está federado en dous deportes conta dúas veces."],
     eu: ["Federatutako kirol-lizentziak 1.000 biztanleko", "Kirol-federazioen lizentziak 1.000 biztanleko, INEren uztailaren 1eko biztanleriarekin. Lizentziak zenbatzen ditu, ez pertsonak: bi kiroletan federatuta dagoena bi aldiz zenbatzen da."],
   },
+  "gasto-turista-diario": {
+    en: ["Daily spending per tourist", "What each international tourist spends on average per day of their trip to Spain."],
+    ca: ["Despesa diària per turista", "El que gasta de mitjana cada turista internacional per cada dia del seu viatge a Espanya."],
+    gl: ["Gasto diario por turista", "O que gasta de media cada turista internacional por cada día da súa viaxe a España."],
+    eu: ["Turista bakoitzeko eguneko gastua", "Nazioarteko turista bakoitzak Espainiara egindako bidaiaren egun bakoitzeko batez beste gastatzen duena."],
+  },
+  "estancia-media-turistas": {
+    en: ["Average length of tourists' trips", "Days that international tourists' trips to Spain last on average."],
+    ca: ["Durada mitjana del viatge dels turistes", "Dies que dura de mitjana el viatge a Espanya dels turistes internacionals."],
+    gl: ["Duración media da viaxe dos turistas", "Días que dura de media a viaxe a España dos turistas internacionais."],
+    eu: ["Turisten bidaiaren batez besteko iraupena", "Nazioarteko turisten Espainiarako bidaiak batez beste irauten duen egun kopurua."],
+  },
+  "estancia-media-hoteles": {
+    en: ["Average stay in hotels", "Nights each traveller spends on average in hotels (overnight stays divided by travellers)."],
+    ca: ["Estada mitjana als hotels", "Nits que passa de mitjana cada viatger als hotels (pernoctacions entre viatgers)."],
+    gl: ["Estadía media nos hoteis", "Noites que pasa de media cada viaxeiro nos hoteis (pernoctacións entre viaxeiros)."],
+    eu: ["Batez besteko egonaldia hoteletan", "Bidaiari bakoitzak hoteletan batez beste igarotzen dituen gauak (gaualdiak zati bidaiariak)."],
+  },
+  "gasto-medio-hogar": {
+    en: ["Average spending per household", "What a household spends on average per year on consumption: housing, food, transport, leisure and everything else. It includes the rent that owners would pay for their home if they were tenants (imputed rent)."],
+    ca: ["Despesa mitjana per llar", "El que gasta de mitjana una llar a l'any en consum: habitatge, menjar, transport, lleure i tota la resta. Inclou el lloguer que pagarien els propietaris per casa seva si fossin llogaters (lloguer imputat)."],
+    gl: ["Gasto medio por fogar", "O que gasta de media un fogar ao ano en consumo: vivenda, comida, transporte, lecer e todo o demais. Inclúe o alugueiro que pagarían os propietarios pola súa casa se fosen inquilinos (alugueiro imputado)."],
+    eu: ["Etxe bakoitzeko batez besteko gastua", "Etxe batek urtean batez beste kontsumoan gastatzen duena: etxebizitza, janaria, garraioa, aisia eta gainerako guztia. Jabeek maizter balira beren etxeagatik ordainduko luketen alokairua barne (alokairu egotzia)."],
+  },
+  "gasto-medio-persona": {
+    en: ["Average spending per person", "What households spend per year on consumption, shared among all the people who live in them. It includes the rent imputed to owners."],
+    ca: ["Despesa mitjana per persona", "El que gasten les llars a l'any en consum, repartit entre totes les persones que hi viuen. Inclou el lloguer imputat als propietaris."],
+    gl: ["Gasto medio por persoa", "O que gastan os fogares ao ano en consumo, repartido entre todas as persoas que viven neles. Inclúe o alugueiro imputado aos propietarios."],
+    eu: ["Pertsona bakoitzeko batez besteko gastua", "Etxeek urtean kontsumoan gastatzen dutena, bertan bizi diren pertsona guztien artean banatuta. Jabeei egotzitako alokairua barne."],
+  },
 } satisfies Record<string, Fila>;

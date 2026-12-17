@@ -252,4 +252,10 @@ export default {
   'alumnos-por-profesor-eso': f(
     { en: 'Pupils per teacher in lower secondary (ESO)', ca: 'Alumnes per professor a l\'ESO', gl: 'Alumnos por profesor na ESO', eu: 'Ikasleak irakasleko DBHn' },
     { en: 'Pupils in the first stage of secondary education (ESO) per full-time teacher.', ca: 'Alumnes de la primera etapa de secundària (l\'ESO) per cada professor a temps complet.', gl: 'Alumnos da primeira etapa de secundaria (a ESO) por cada profesor a tempo completo.', eu: 'Bigarren hezkuntzako lehen etapako (DBH) ikasleak lanaldi osoko irakasle bakoitzeko.' }),
+  "formacion-adultos": {
+    en: ["Adults who keep learning", "People aged 25 to 64 who took some course or study, formal or not, in the four weeks before the survey (lifelong learning). The Ministry of Education gives the latest year earlier with the INE's Labour Force Survey, like the figure for each region."],
+    ca: ["Adults que continuen formant-se", "Persones de 25 a 64 anys que han seguit algun curs o estudi, reglat o no, en les quatre setmanes anteriors a l'enquesta (formació permanent). L'últim any el dona abans el Ministeri d'Educació amb l'EPA de l'INE, igual que la dada de cada comunitat."],
+    gl: ["Adultos que seguen formándose", "Persoas de 25 a 64 anos que seguiron algún curso ou estudo, regrado ou non, nas catro semanas anteriores á enquisa (formación permanente). O último ano dáo antes o Ministerio de Educación coa EPA do INE, igual ca o dato de cada comunidade."],
+    eu: ["Prestatzen jarraitzen duten helduak", "Inkestaren aurreko lau asteetan ikastaro edo ikasketaren bat, arautua edo ez, egin duten 25 eta 64 urte bitarteko pertsonak (etengabeko prestakuntza). Azken urtea Hezkuntza Ministerioak lehenago ematen du INEren BAIrekin, erkidego bakoitzeko datua bezala."],
+  },
 } satisfies Record<string, Fila>;

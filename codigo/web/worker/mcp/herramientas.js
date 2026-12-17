@@ -1236,7 +1236,7 @@ async function consultarTerritorio(ctx, args) {
     // FICHA_ENTERA_MAX, las filas se aligeran por pasos hasta que quepa: sin el dato de hace un año, sin lo que se repite
     // en `texto` (unidad y periodo) ni el código de la serie, con solo el organismo de la fuente, sin la cifra sin
     // redondear y, en último caso, sin la cifra de España al lado. Todo sigue saliendo completo con `seccion` o con
-    // `indicador`, y `aviso_de_tamano` dice lo que falta.
+    // `indicador`, y `aviso_de_tamano` dice lo que falta (con `faltan_por_seccion` si se han tenido que dejar filas fuera).
     if (args.detalle === 'todo' && !seccion && JSON.stringify(out).length > FICHA_ENTERA_MAX) {
       const pasos = [
         ['`hace_un_anio`', ({ hace_un_anio: _h, ...f }) => f],
@@ -1251,10 +1251,21 @@ async function consultarTerritorio(ctx, args) {
         out.datos = out.datos.map(quitar);
         quitados.push(que);
       }
-      // Si ni así cabe, se dejan fuera las últimas filas y se dice cuántas: siguen saliendo con `seccion`.
-      let fuera = 0;
-      while (JSON.stringify(out).length + 500 > FICHA_ENTERA_MAX && out.datos.length) { out.datos.pop(); fuera++; }
-      out.aviso_de_tamano = `Para que la ficha entera quepa en una respuesta, las filas van sin ${quitados.join('; ')}${fuera ? `, y faltan los ${fuera} últimos datos` : ''}. Pide una \`seccion\` para verlo todo.`;
+      // Si ni así cabe (una comunidad pasa de 370 datos), se dejan fuera las últimas filas y se dice de qué secciones
+      // son y cuántas hay en cada una, para pedirlas con `seccion`: ningún dato se queda sin forma de llegar a él.
+      const faltan = new Map();
+      const avisar = () => {
+        const fuera = [...faltan.values()].reduce((a, b) => a + b, 0);
+        const donde = [...faltan].map(([id, k]) => `${k} de \`${id}\``).join(', ');
+        if (fuera) out.faltan_por_seccion = [...faltan].map(([id, k]) => ({ seccion: id, nombre: ix.secciones.get(id) ?? id, datos: k }));
+        out.aviso_de_tamano = `Para que la ficha entera quepa en una respuesta, las filas van sin ${quitados.join('; ')}${fuera ? `, y faltan ${fuera} datos (${donde}): pídelos con esas \`seccion\`, que los dan todos` : ''}. Con \`seccion\` cada dato sale completo.`;
+      };
+      avisar();
+      while (JSON.stringify(out).length > FICHA_ENTERA_MAX && out.datos.length) {
+        const s = ix.porId.get(out.datos.pop().indicador)?.s ?? 'demografia';
+        faltan.set(s, (faltan.get(s) ?? 0) + 1);
+        avisar();
+      }
     }
     return out;
   }
@@ -2072,7 +2083,7 @@ export const INDICADORES = [
       tipo: z.enum(['municipio', 'provincia', 'comunidad', 'isla']).optional().describe('Para elegir cuando el nombre vale para varios (Málaga es municipio y provincia; Madrid, municipio y comunidad). Sin él se elige el más pequeño que tenga el dato.'),
       indicador: texto().optional().describe(`${INDICADOR} Opcional: sin él se devuelve la ficha del lugar.`),
       seccion: texto(60).optional().describe('En la ficha, solo los datos de una sección (empleo, vivienda, demografia...), todos y con la cifra exacta, la fuente completa y el código de cada serie (`codigo_serie`). Las secciones de cada lugar, en `mas_datos.por_seccion`.'),
-      detalle: z.enum(['principales', 'todo']).optional().describe('En la ficha: `principales` (por defecto), los datos principales de cada sección; `todo`, la ficha entera (más de 300 datos en una comunidad, con las filas abreviadas: mejor una `seccion`).'),
+      detalle: z.enum(['principales', 'todo']).optional().describe('En la ficha: `principales` (por defecto), los datos principales de cada sección; `todo`, la ficha entera (más de 300 datos en una comunidad, con las filas abreviadas; si no caben todos, `faltan_por_seccion` dice cuáles pedir con `seccion`).'),
       desde: fecha.describe('Con `indicador`: primer periodo de la serie (2015, 2015-S2, 2015-T1, 2015-01). `cambio_en_el_intervalo` dice cuánto ha cambiado desde el mismo periodo de ese año, con las dos cifras.'),
       hasta: fecha.describe('Con indicador: último periodo de la serie, incluidos semestres (2015-S1 o 2015-S2). Con un intervalo, cita dato_del_intervalo y como_citar. ultimo_dato conserva el último de toda la edición.'),
       max_puntos: z.coerce.number().int().min(1).max(500).optional().describe('Con `indicador`: cuántos puntos de la serie como mucho (40 por defecto).'),

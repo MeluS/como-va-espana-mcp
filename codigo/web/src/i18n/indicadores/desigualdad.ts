@@ -124,4 +124,28 @@ export default {
     gl: ["Riqueza financeira neta dos fogares", "Activos financeiros dos fogares (depósitos, accións, fondos, seguros e plans de pensións) menos o que deben (préstamos, sobre todo hipotecas), ao remate do trimestre, en miles de millóns de euros. Non inclúe o valor das vivendas. Código da serie: DMZ10N0000H.Q."],
     eu: ["Etxeen finantza-aberastasun garbia", "Etxeen finantza-aktiboak (gordailuak, akzioak, funtsak, aseguruak eta pentsio-planak) ken zor dutena (maileguak, batez ere hipotekak), hiruhilekoaren amaieran, mila milioi eurotan. Ez du etxebizitzen balioa barne hartzen. Seriearen kodea: DMZ10N0000H.Q."],
   },
+  "riesgo-pobreza-monetaria": {
+    en: ["Monetary poverty risk", "Share of the population living in a household with income below the poverty threshold (60 % of the median income per consumption unit), with the income of the year before the survey. It is the at-risk-of-poverty rate in the strict sense, without material deprivation or household employment, and one of the three components of the AROPE rate."],
+    ca: ["Risc de pobresa monetària", "Percentatge de la població que viu en una llar amb ingressos per sota del llindar de pobresa (el 60 % de la mediana dels ingressos per unitat de consum), amb la renda de l'any anterior a l'enquesta. És la taxa de risc de pobresa en sentit estricte, sense la carència material ni l'ocupació de la llar, i un dels tres components de la taxa AROPE."],
+    gl: ["Risco de pobreza monetaria", "Porcentaxe da poboación que vive nun fogar con ingresos por debaixo do limiar de pobreza (o 60 % da mediana dos ingresos por unidade de consumo), coa renda do ano anterior á enquisa. É a taxa de risco de pobreza en sentido estrito, sen a carencia material nin o emprego do fogar, e un dos tres compoñentes da taxa AROPE."],
+    eu: ["Pobrezia monetarioaren arriskua", "Pobrezia-atalasearen (kontsumo-unitateko diru-sarreren medianaren % 60) azpiko diru-sarrerak dituen etxe batean bizi den biztanleriaren ehunekoa, inkestaren aurreko urteko errentarekin. Pobrezia-arriskuaren tasa da zentzu hertsian, gabezia materialik eta etxeko enplegurik gabe, eta AROPE tasaren hiru osagaietako bat."],
+  },
+  "carencia-material-severa": {
+    en: ["Severe material and social deprivation", "Share of the population that cannot afford at least 7 of 13 basic items (keeping the home warm, facing unexpected expenses, a week's holiday, replacing worn-out clothes or furniture, an internet connection…). It is one of the three components of the AROPE rate."],
+    ca: ["Carència material i social severa", "Percentatge de la població que no es pot permetre almenys 7 de 13 coses bàsiques (mantenir la casa calenta, afrontar imprevistos, una setmana de vacances, substituir roba o mobles vells, connexió a internet…). És un dels tres components de la taxa AROPE."],
+    gl: ["Carencia material e social severa", "Porcentaxe da poboación que non pode permitirse polo menos 7 de 13 cousas básicas (manter a casa quente, afrontar imprevistos, unha semana de vacacións, substituír roupa ou mobles vellos, conexión a internet…). É un dos tres compoñentes da taxa AROPE."],
+    eu: ["Gabezia material eta sozial larria", "Oinarrizko 13 gauzatik gutxienez 7 ordaindu ezin dituen biztanleriaren ehunekoa (etxea bero mantentzea, ustekabeko gastuei aurre egitea, astebeteko oporrak, arropa edo altzari zaharrak ordeztea, interneteko konexioa…). AROPE tasaren hiru osagaietako bat da."],
+  },
+  "baja-intensidad-trabajo": {
+    en: ["People in households with very little work", "Share of people aged 0 to 64 living in households whose working-age members worked less than 20 % of what they could during the previous year. It is one of the three components of the AROPE rate."],
+    ca: ["Persones en llars amb molt poca feina", "Percentatge de les persones de 0 a 64 anys que viuen en llars els membres en edat de treballar de les quals van treballar menys del 20 % del que podien durant l'any anterior. És un dels tres components de la taxa AROPE."],
+    gl: ["Persoas en fogares con moi pouco emprego", "Porcentaxe das persoas de 0 a 64 anos que viven en fogares cuxos membros en idade de traballar o fixeron menos do 20 % do que podían durante o ano anterior. É un dos tres compoñentes da taxa AROPE."],
+    eu: ["Oso enplegu gutxiko etxeetan bizi diren pertsonak", "Lan egiteko adinean dauden kideek aurreko urtean ahal zutenaren % 20 baino gutxiago lan egin zuten etxeetan bizi diren 0 eta 64 urte bitarteko pertsonen ehunekoa. AROPE tasaren hiru osagaietako bat da."],
+  },
+  "trabajadores-pobres": {
+    en: ["Workers at risk of poverty", "Share of people aged 18 or over in employment who live in a household with income below the poverty threshold."],
+    ca: ["Treballadors en risc de pobresa", "Percentatge de les persones de 18 anys o més amb feina que viuen en una llar amb ingressos per sota del llindar de pobresa."],
+    gl: ["Traballadores en risco de pobreza", "Porcentaxe das persoas de 18 anos ou máis con emprego que viven nun fogar con ingresos por debaixo do limiar de pobreza."],
+    eu: ["Pobrezia-arriskuan dauden langileak", "Pobrezia-atalasearen azpiko diru-sarrerak dituen etxe batean bizi diren 18 urte edo gehiagoko landunen ehunekoa."],
+  },
 } satisfies Record<string, Fila>;

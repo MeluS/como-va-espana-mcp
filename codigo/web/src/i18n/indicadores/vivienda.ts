@@ -288,4 +288,46 @@ export default {
     gl: ["Rendibilidade bruta do alugueiro declarado no IRPF", `O que rende ao ano alugar unha vivenda como residencia habitual, antes de gastos e impostos: o alugueiro dun ano entre o valor de referencia do Catastro da vivenda, segundo o declarado na renda, por provincia. A evolución trimestral de España, con outro método, é a do Banco de España (alquiler-rentabilidad-bruta). ${IRPF.gl}`],
     eu: ["PFEZean aitortutako alokairuaren errentagarritasun gordina", `Etxebizitza bat ohiko bizileku gisa alokatzeak urtean ematen duena, gastuen eta zergen aurretik: urtebeteko alokairua etxebizitzaren Katastroko erreferentzia-balioaren artean, errentan aitortutakoaren arabera, probintziaka. Espainiako hiruhileko bilakaera, beste metodo batekin, Espainiako Bankuarena da (alquiler-rentabilidad-bruta). ${IRPF.eu}`],
   },
+  "precio-vivienda-nueva": {
+    en: ["Price of new homes", "Change over one year in the purchase price of new homes."],
+    ca: ["Preu de l'habitatge nou", "Variació en un any del preu de compra dels habitatges nous."],
+    gl: ["Prezo da vivenda nova", "Variación nun ano do prezo de compra das vivendas novas."],
+    eu: ["Etxebizitza berrien prezioa", "Etxebizitza berrien erosketa-prezioaren urtebeteko aldakuntza."],
+  },
+  "precio-vivienda-segunda-mano": {
+    en: ["Price of second-hand homes", "Change over one year in the purchase price of second-hand homes."],
+    ca: ["Preu de l'habitatge de segona mà", "Variació en un any del preu de compra dels habitatges de segona mà."],
+    gl: ["Prezo da vivenda de segunda man", "Variación nun ano do prezo de compra das vivendas de segunda man."],
+    eu: ["Bigarren eskuko etxebizitzen prezioa", "Bigarren eskuko etxebizitzen erosketa-prezioaren urtebeteko aldakuntza."],
+  },
+  "compraventas-vivienda-nueva": {
+    en: ["Sales of new homes", "New homes bought and recorded in the property registries each month."],
+    ca: ["Compravendes d'habitatge nou", "Habitatges nous comprats i inscrits als registres de la propietat cada mes."],
+    gl: ["Compravendas de vivenda nova", "Vivendas novas compradas e inscritas nos rexistros da propiedade cada mes."],
+    eu: ["Etxebizitza berrien salerosketak", "Hilero erosi eta jabetza-erregistroetan inskribatutako etxebizitza berriak."],
+  },
+  "compraventas-vivienda-usada": {
+    en: ["Sales of second-hand homes", "Second-hand homes bought and recorded in the property registries each month."],
+    ca: ["Compravendes d'habitatge de segona mà", "Habitatges de segona mà comprats i inscrits als registres de la propietat cada mes."],
+    gl: ["Compravendas de vivenda de segunda man", "Vivendas de segunda man compradas e inscritas nos rexistros da propiedade cada mes."],
+    eu: ["Bigarren eskuko etxebizitzen salerosketak", "Hilero erosi eta jabetza-erregistroetan inskribatutako bigarren eskuko etxebizitzak."],
+  },
+  "herencias-viviendas": {
+    en: ["Inherited homes", "Homes that change owner by inheritance and are recorded in the property registries each month."],
+    ca: ["Habitatges heretats", "Habitatges que canvien de propietari per herència i inscrits als registres de la propietat cada mes."],
+    gl: ["Vivendas herdadas", "Vivendas que cambian de dono por herdanza e inscritas nos rexistros da propiedade cada mes."],
+    eu: ["Oinordetzan jasotako etxebizitzak", "Hilero jaraunspen bidez jabez aldatu eta jabetza-erregistroetan inskribatutako etxebizitzak."],
+  },
+  "donaciones-viviendas": {
+    en: ["Donated homes", "Homes that change owner by donation (for example, from parents to children) and are recorded in the property registries each month."],
+    ca: ["Habitatges donats", "Habitatges que canvien de propietari per donació (per exemple, de pares a fills) i inscrits als registres de la propietat cada mes."],
+    gl: ["Vivendas doadas", "Vivendas que cambian de dono por doazón (por exemplo, de pais a fillos) e inscritas nos rexistros da propiedade cada mes."],
+    eu: ["Dohaintzan emandako etxebizitzak", "Hilero dohaintza bidez (adibidez, gurasoengandik seme-alabengana) jabez aldatu eta jabetza-erregistroetan inskribatutako etxebizitzak."],
+  },
+  "hacinamiento": {
+    en: ["People living in homes without enough space", "Share of the population living in a home with fewer rooms than the household needs given its size and the age of its members (overcrowding rate)."],
+    ca: ["Persones que viuen en cases amb manca d'espai", "Percentatge de la població que viu en un habitatge amb menys habitacions de les que necessita la llar per la seva mida i l'edat dels seus membres (taxa d'amuntegament)."],
+    gl: ["Persoas que viven en casas con falta de espazo", "Porcentaxe da poboación que vive nunha vivenda con menos cuartos dos que necesita o fogar polo seu tamaño e a idade dos seus membros (taxa de amoreamento)."],
+    eu: ["Leku faltako etxeetan bizi diren pertsonak", "Etxeko kide kopuruaren eta adinaren arabera behar baino gela gutxiago dituen etxebizitza batean bizi den biztanleriaren ehunekoa (pilaketa-tasa)."],
+  },
 } satisfies Record<string, Fila>;
