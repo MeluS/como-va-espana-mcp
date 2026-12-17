@@ -9808,6 +9808,37 @@ export const INDICATORS: IndicatorDef[] = [
     description: "Tasaciones de viviendas (pisos y casas) hechas en el trimestre por las sociedades de tasación que supervisa el Banco de España. Casi todas se piden para una hipoteca, así que adelantan cómo va el mercado de la vivienda.",
     fetch: { kind: "bde", table: "be0930", code: "D_UST71140010" },
   },
+  // Tanda 6 de «todas las familias» (17-12-2026): fondos de inversión, seguros y fondos de pensiones. El Banco de España
+  // difunde las series (capítulos 9 y 10 del Boletín Estadístico) con los datos de la CNMV y de la Dirección General de
+  // Seguros y Fondos de Pensiones; el porqué de no ir al origen está en `INTERMEDIARIO` de vigilancia.py.
+  {
+    id: "fondos-inversion-patrimonio", section: "mercados", name: "Patrimonio de los fondos de inversión", unit: "miles de millones €", decimals: 1,
+    frequency: "mensual", better: "neutral", delta: "pct",
+    source: "Banco de España, fondos de inversión (Boletín Estadístico, cuadro 9.10; datos de la CNMV)", source_url: "https://www.bde.es/webbe/es/estadisticas/compartido/datos/csv/be0910.csv",
+    description: "Dinero que hay en los fondos de inversión españoles a fin de mes: monetarios, de renta fija, de renta variable y el resto. Sube y baja con lo que los partícipes meten o sacan y con lo que valen las inversiones de los fondos.",
+    fetch: { kind: "bde", table: "be0910", code: "D_1E5A0P010_BDN", scale: 0.000001 },
+  },
+  {
+    id: "fondos-inversion-suscripciones-netas", section: "mercados", name: "Dinero que entra en los fondos de inversión", unit: "millones €", decimals: 0,
+    frequency: "mensual", better: "neutral",
+    source: "Banco de España, fondos de inversión (Boletín Estadístico, cuadro 9.10; datos de la CNMV)", source_url: "https://www.bde.es/webbe/es/estadisticas/compartido/datos/csv/be0910.csv",
+    description: "Dinero nuevo que entra en un mes en los fondos de inversión españoles, descontado el que sale: suscripciones menos reembolsos. Si es negativo, los partícipes han sacado más de lo que han metido. No cuenta lo que suben o bajan las inversiones.",
+    fetch: { kind: "bde", table: "be0910", code: "D_1E5A0N000_BDN", scale: 0.001 },
+  },
+  {
+    id: "seguros-activos", section: "mercados", name: "Activos de las aseguradoras", unit: "miles de millones €", decimals: 1,
+    frequency: "trimestral", better: "neutral", delta: "pct",
+    source: "Banco de España, empresas de seguros (Boletín Estadístico, cuadro 10.1; datos de la DGSFP)", source_url: "https://www.bde.es/webbe/es/estadisticas/compartido/datos/csv/be1001.csv",
+    description: "Total del balance de las empresas de seguros españolas a fin de trimestre: lo que tienen invertido, sobre todo en deuda, para responder de los seguros de vida y del resto de las pólizas.",
+    fetch: { kind: "bde", table: "be1001", code: "DFS.Q.M.S128.T00.T.1.W0.S1._T", scale: 0.001 },
+  },
+  {
+    id: "fondos-pensiones-activos", section: "mercados", name: "Activos de los fondos de pensiones", unit: "miles de millones €", decimals: 1,
+    frequency: "trimestral", better: "neutral", delta: "pct",
+    source: "Banco de España, fondos de pensiones (Boletín Estadístico, cuadro 10.5; datos de la DGSFP y del Gobierno Vasco)", source_url: "https://www.bde.es/webbe/es/estadisticas/compartido/datos/csv/be1005.csv",
+    description: "Total del balance de los fondos de pensiones españoles a fin de trimestre: el ahorro acumulado en los planes de pensiones, invertido en deuda, acciones y fondos de inversión. No es la Seguridad Social: son los planes privados, individuales y de empresa.",
+    fetch: { kind: "bde", table: "be1005", code: "DFS.Q.S.S129.T00.T.1.W0.S1._T", scale: 0.001 },
+  },
 ];
 
 export { ES as INE_BASE };

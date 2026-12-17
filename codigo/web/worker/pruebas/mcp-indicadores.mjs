@@ -4,7 +4,7 @@ import { leerInversionOCDE } from '../../../ingest/src/sources/oecd.ts';
 import { mediaDiariaOmie } from '../../../ingest/src/sources/omie.ts';
 
 export async function probarIndicadores({ caso, llamar, leer }) {
-  await caso('Los indicadores de las ampliaciones del 17-12-2026 (30, 26, 14, 13, 15 y 6) dan en el MCP el dato, el periodo y la fuente de su serie', async () => {
+  await caso('Los indicadores de las ampliaciones del 17-12-2026 (30, 26, 14, 13, 15, 6 y 4) dan en el MCP el dato, el periodo y la fuente de su serie', async () => {
     const NUEVOS = {
       'temporalidad-sector-privado': 'ccaa', 'temporalidad-sector-publico': 'ccaa', 'vida-laboral-duracion': 'ue', 'horas-semanales-trabajo': 'ue',
       'sobrecualificacion': 'ue', 'formacion-adultos': 'ccaa', 'salario-mediano': 'ccaa', 'salario-percentil-10': 'ccaa', 'salario-percentil-90': 'ccaa',
@@ -36,6 +36,8 @@ export async function probarIndicadores({ caso, llamar, leer }) {
       // Tanda 5: Encuesta de Morbilidad Hospitalaria del INE (programa que busca la tabla de cada año) y Eurostat.
       'altas-hospitalarias': '', 'altas-hospitalarias-100mil': 'ccaa', 'estancia-media-hospital': '',
       'tasa-circularidad': 'ue', 'explotacion-agua': 'ue', 'brecha-empleo-genero': 'ue',
+      // Tanda 6: fondos de inversión, seguros y fondos de pensiones (Banco de España con datos de la CNMV y la DGSFP).
+      'fondos-inversion-patrimonio': '', 'fondos-inversion-suscripciones-netas': '', 'seguros-activos': '', 'fondos-pensiones-activos': '',
     };
     for (const [indicador, desglose] of Object.entries(NUEVOS)) {
       const { o: hallados } = await llamar('buscar_indicadores', { consulta: indicador });

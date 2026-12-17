@@ -146,4 +146,28 @@ export default {
     gl: ["Débeda en bonos, letras e obrigas de pagamento en circulación", "Valor nominal de todos os valores de débeda (bonos, obrigacións, letras, cédulas e obrigas de pagamento) emitidos polas administracións, os bancos e as empresas residentes en España que seguen vivos a fin de mes. Uns dous terzos son débeda pública."],
     eu: ["Zirkulazioan dagoen zorra bonu, letra eta ordaindukoetan", "Espainian egoitza duten administrazioek, bankuek eta enpresek jaulkitako zor-balore guztien (bonuak, obligazioak, letrak, zedulak eta ordaindukoak) balio nominala, hilaren amaieran bizirik jarraitzen dutenena. Bi heren inguru zor publikoa da."],
   },
+  "fondos-inversion-patrimonio": {
+    en: ["Assets of investment funds", "Money held in Spanish investment funds at the end of the month: money market, fixed income, equity and the rest. It rises and falls with what investors put in or take out and with the value of the funds' investments."],
+    ca: ["Patrimoni dels fons d'inversió", "Diners que hi ha als fons d'inversió espanyols a final de mes: monetaris, de renda fixa, de renda variable i la resta. Puja i baixa amb el que els partícips hi posen o en treuen i amb el que valen les inversions dels fons."],
+    gl: ["Patrimonio dos fondos de investimento", "Diñeiro que hai nos fondos de investimento españois a fin de mes: monetarios, de renda fixa, de renda variable e o resto. Sobe e baixa co que os partícipes meten ou sacan e co que valen os investimentos dos fondos."],
+    eu: ["Inbertsio-funtsen ondarea", "Espainiako inbertsio-funtsetan hilaren amaieran dagoen dirua: diru-merkatukoak, errenta finkokoak, errenta aldakorrekoak eta gainerakoak. Partaideek sartzen edo ateratzen dutenarekin eta funtsen inbertsioen balioarekin igo eta jaisten da."],
+  },
+  "fondos-inversion-suscripciones-netas": {
+    en: ["Money flowing into investment funds", "New money entering Spanish investment funds in a month, net of what leaves: subscriptions minus redemptions. If negative, investors have taken out more than they have put in. It does not count rises or falls in the value of investments."],
+    ca: ["Diners que entren als fons d'inversió", "Diners nous que entren en un mes als fons d'inversió espanyols, descomptats els que en surten: subscripcions menys reemborsaments. Si és negatiu, els partícips n'han tret més del que hi han posat. No compta el que pugen o baixen les inversions."],
+    gl: ["Diñeiro que entra nos fondos de investimento", "Diñeiro novo que entra nun mes nos fondos de investimento españois, descontado o que sae: subscricións menos reembolsos. Se é negativo, os partícipes sacaron máis do que meteron. Non conta o que soben ou baixan os investimentos."],
+    eu: ["Inbertsio-funtsetan sartzen den dirua", "Hilabetean Espainiako inbertsio-funtsetan sartzen den diru berria, ateratzen dena kenduta: harpidetzak ken itzulketak. Negatiboa bada, partaideek sartu dutena baino gehiago atera dute. Ez du zenbatzen inbertsioen balioaren igoera edo jaitsiera."],
+  },
+  "seguros-activos": {
+    en: ["Assets of insurance companies", "Total balance sheet of Spanish insurance corporations at the end of the quarter: what they hold invested, mainly in debt, to back life insurance and other policies."],
+    ca: ["Actius de les asseguradores", "Total del balanç de les empreses d'assegurances espanyoles a final de trimestre: el que tenen invertit, sobretot en deute, per respondre de les assegurances de vida i de la resta de les pòlisses."],
+    gl: ["Activos das aseguradoras", "Total do balance das empresas de seguros españolas a fin de trimestre: o que teñen investido, sobre todo en débeda, para responder dos seguros de vida e do resto das pólizas."],
+    eu: ["Aseguru-etxeen aktiboak", "Espainiako aseguru-enpresen balantzearen guztizkoa hiruhilekoaren amaieran: inbertituta dutena, batez ere zorrean, bizi-aseguruei eta gainerako polizei erantzuteko."],
+  },
+  "fondos-pensiones-activos": {
+    en: ["Assets of pension funds", "Total balance sheet of Spanish pension funds at the end of the quarter: the savings accumulated in pension plans, invested in debt, shares and investment funds. This is not Social Security: these are private plans, individual and occupational."],
+    ca: ["Actius dels fons de pensions", "Total del balanç dels fons de pensions espanyols a final de trimestre: l'estalvi acumulat en els plans de pensions, invertit en deute, accions i fons d'inversió. No és la Seguretat Social: són els plans privats, individuals i d'empresa."],
+    gl: ["Activos dos fondos de pensións", "Total do balance dos fondos de pensións españois a fin de trimestre: o aforro acumulado nos plans de pensións, investido en débeda, accións e fondos de investimento. Non é a Seguridade Social: son os plans privados, individuais e de empresa."],
+    eu: ["Pentsio-funtsen aktiboak", "Espainiako pentsio-funtsen balantzearen guztizkoa hiruhilekoaren amaieran: pentsio-planetan metatutako aurrezkia, zorrean, akzioetan eta inbertsio-funtsetan inbertituta. Ez da Gizarte Segurantza: plan pribatuak dira, banakakoak eta enpresakoak."],
+  },
 } satisfies Record<string, Fila>;

@@ -232,7 +232,7 @@ export const SECTION_PAGES: Record<string, SectionPage> = {
       { title: 'Ingreso mínimo vital', ids: ['imv-hogares', 'imv-beneficiarios', 'imv-cuantia-hogar'] },
       { title: 'Reparto de la renta', ids: ['gini', 'renta-s80-s20', 'brecha-salarial', 'brecha-empleo-genero'] },
       { title: 'Reparto de la riqueza', ids: ['riqueza-10-mas-rico', 'riqueza-50-mas-pobre', 'gini-riqueza', 'riqueza-mediana-hogar'] },
-      { title: 'Ahorros de los hogares', ids: ['riqueza-financiera-hogares', 'riqueza-financiera-neta-hogares', 'riqueza-neta-hogares', 'riqueza-inmobiliaria-hogares'] },
+      { title: 'Ahorros de los hogares', ids: ['riqueza-financiera-hogares', 'riqueza-financiera-neta-hogares', 'riqueza-neta-hogares', 'riqueza-inmobiliaria-hogares', 'fondos-inversion-patrimonio', 'fondos-inversion-suscripciones-netas', 'fondos-pensiones-activos', 'seguros-activos'] },
       { title: 'Bienestar', ids: ['satisfaccion-vida', 'confianza-en-los-demas'] },
     ],
   },
