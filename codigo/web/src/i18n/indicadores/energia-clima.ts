@@ -468,6 +468,23 @@ export default {
       gl: 'Temperatura media do aire na España peninsular ao longo do ano, en graos centígrados, segundo o resumo climatolóxico anual que AEMET publica a mediados de xaneiro. Para o ano en curso está a temperatura de cada mes. Non inclúe Baleares nin Canarias.',
       eu: 'Espainia penintsularreko airearen batez besteko tenperatura urtean zehar, gradu zentigradutan, AEMETek urtarrilaren erdialdean argitaratzen duen urteko laburpen klimatologikoaren arabera. Aurtengo urterako, hilabete bakoitzeko tenperatura dago. Ez ditu Balearrak eta Kanariak barne hartzen.',
     }),
+  // Precipitación de los resúmenes de AEMET (17-12-2026).
+  'precipitacion-media-mes': f(
+    { en: 'Rainfall of the month', ca: 'Pluja del mes', gl: 'Choiva do mes', eu: 'Hilabeteko euria' },
+    {
+      en: 'Average precipitation in mainland Spain during the month, in millimetres (litres per square metre), according to the climate summary that AEMET publishes a few weeks after each month ends. It changes a lot with the season: it is compared with the same month a year earlier. Each point also carries what percentage it is of that month\'s normal in 1991-2020 (since 2023, when AEMET moved to that reference period). It does not include the Balearic or Canary Islands.',
+      ca: 'Precipitació mitjana a l\'Espanya peninsular durant el mes, en mil·límetres (litres per metre quadrat), segons el resum climatològic que AEMET publica unes setmanes després d\'acabar cada mes. Canvia molt amb l\'estació: es compara amb el mateix mes de l\'any anterior. Cada punt porta també quin percentatge és del normal d\'aquell mes en 1991-2020 (des del 2023, quan AEMET va passar a aquest període de referència). No inclou les Balears ni les Canàries.',
+      gl: 'Precipitación media na España peninsular durante o mes, en milímetros (litros por metro cadrado), segundo o resumo climatolóxico que AEMET publica unhas semanas despois de acabar cada mes. Cambia moito coa estación: compárase co mesmo mes do ano anterior. Cada punto trae tamén que porcentaxe é do normal dese mes en 1991-2020 (desde 2023, cando AEMET pasou a ese período de referencia). Non inclúe Baleares nin Canarias.',
+      eu: 'Espainia penintsularreko batez besteko prezipitazioa hilabetean, milimetrotan (litro metro karratuko), AEMETek hilabete bakoitza amaitu eta aste batzuetara argitaratzen duen laburpen klimatologikoaren arabera. Asko aldatzen da urtaroarekin: aurreko urteko hilabete berarekin alderatzen da. Puntu bakoitzak hilabete horretako 1991-2020ko ohiko balioaren zer ehuneko den ere badakar (2023tik, AEMET erreferentziazko aldi horretara pasatu zenetik). Ez ditu Balearrak eta Kanariak barne hartzen.',
+    }),
+  'precipitacion-anual': f(
+    { en: 'Rainfall of the year', ca: 'Pluja de l\'any', gl: 'Choiva do ano', eu: 'Urteko euria' },
+    {
+      en: 'Average precipitation in mainland Spain over the year, in millimetres (litres per square metre), according to the annual climate summary that AEMET publishes in mid-January. For the current year, there is the rainfall of each month. It does not include the Balearic or Canary Islands.',
+      ca: 'Precipitació mitjana a l\'Espanya peninsular al llarg de l\'any, en mil·límetres (litres per metre quadrat), segons el resum climatològic anual que AEMET publica a mitjan gener. Per a l\'any en curs hi ha la pluja de cada mes. No inclou les Balears ni les Canàries.',
+      gl: 'Precipitación media na España peninsular ao longo do ano, en milímetros (litros por metro cadrado), segundo o resumo climatolóxico anual que AEMET publica a mediados de xaneiro. Para o ano en curso está a choiva de cada mes. Non inclúe Baleares nin Canarias.',
+      eu: 'Espainia penintsularreko batez besteko prezipitazioa urtean zehar, milimetrotan (litro metro karratuko), AEMETek urtarrilaren erdialdean argitaratzen duen urteko laburpen klimatologikoaren arabera. Aurtengo urterako, hilabete bakoitzeko euria dago. Ez ditu Balearrak eta Kanariak barne hartzen.',
+    }),
   'temperatura-anomalia': f(
     { en: 'Temperature of the year compared with normal (anomaly)', ca: 'Temperatura de l\'any davant del normal (anomalia)', gl: 'Temperatura do ano fronte ao normal (anomalía)', eu: 'Urteko tenperatura normalarekin alderatuta (anomalia)' },
     {

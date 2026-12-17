@@ -220,6 +220,8 @@ function refs(f: Fetch, def: IndicatorDef, role?: string): SeriesRef[] {
       return r({ org: "Seguridad Social", code: "Serie de afiliación media por regímenes, total sistema", url: "https://www.seg-social.es/wps/portal/wss/internet/EstadisticasPresupuestosEstudios/Estadisticas/EST8/EST10/EST290/EST291" });
     case "ss-nacional":
       return r({ org: "Seguridad Social", code: `banco de datos PX «Afiliados en alta laboral», total nacional${f.regimen ? ", regímenes de autónomos (con y sin SETA)" : ""} (${f.cuenta === "media" ? "media mensual" : "último día del mes"})`, url: "https://w6.seg-social.es/PXWeb/pxweb/es/" });
+    case "ss-px":
+      return r({ org: "Seguridad Social", code: `banco de datos PX, «${f.file.replace(/\.px$/, "")}»${Object.keys(f.match ?? {}).length ? `: ${Object.entries(f.match!).map(([k, v]) => `${k} = ${Array.isArray(v) ? v.join(" + ") : v}`).join("; ")}` : ", totales"}`, url: "https://w6.seg-social.es/PXWeb/pxweb/es/" });
     case "static":
       if (f.script === "scripts/mercados_sociedad.py" || f.script === "scripts/estadisticas_publicas.py") return r({ org: def.source.split(",")[0], code: def.name, url: def.source_url });
       return r(POR_INDICADOR[def.id] ?? SCRIPT[f.script] ?? { org: def.source, code: `elaborada con ${f.script} a partir de la fuente`, ...(def.source_url ? { url: def.source_url } : {}) });
@@ -266,6 +268,8 @@ export function regionRef(spec: RegionFetch, def: IndicatorDef): SeriesRef {
       return { org: "Banco de España", code: `«${spec.prefix}. <territorio>» (cuadro ${spec.table})`, url: `https://www.bde.es/webbe/es/estadisticas/compartido/datos/csv/${spec.table}.csv` };
     case "sepe-paro":
       return { org: "SEPE", code: "Paro_por_municipios_<año>_csv (datos abiertos)", url: "https://sede.sepe.gob.es/es/portaltrabaja/resources/sede/datos_abiertos/datos/" };
+    case "ss-px":
+      return { org: "Seguridad Social", code: `banco de datos PX, «${spec.file.replace(/\.px$/, "")}», por «${spec.region}»`, url: "https://w6.seg-social.es/PXWeb/pxweb/es/" };
     case "ss-afiliados":
       return { org: "Seguridad Social", code: `banco de datos PX «Afiliados en alta laboral», por provincia (${spec.cuenta === "media" ? "media mensual" : "último día del mes"})`, url: "https://w6.seg-social.es/PXWeb/pxweb/es/" };
     case "cgpj":

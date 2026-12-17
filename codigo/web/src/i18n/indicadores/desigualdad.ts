@@ -166,4 +166,16 @@ export default {
     gl: ["Fenda de emprego entre homes e mulleres", "Diferenza entre a taxa de emprego dos homes e a das mulleres de 20 a 64 anos, en puntos porcentuais. Se é de 10 puntos, de cada 100 homes desa idade traballan 10 máis que de cada 100 mulleres. Calcúlaa Eurostat coa Enquisa de Poboación Activa."],
     eu: ["Gizonen eta emakumeen arteko enplegu-arrakala", "20 eta 64 urte bitarteko gizonen enplegu-tasaren eta emakumeenaren arteko aldea, ehuneko-puntutan. 10 puntukoa bada, adin horretako 100 gizonetik 100 emakumetik baino 10 gehiagok egiten dute lan. Eurostatek kalkulatzen du Biztanleria Aktiboaren Inkestarekin."],
   },
+  "base-cotizacion-media-mujeres": {
+    en: ["Average contribution base of women", "Average monthly base on which women in the General Scheme of the Social Security contribute (without the special schemes for farm workers and household employees). It counts all jobs, full-time and part-time, so part of the difference with men comes from women working part-time more often."],
+    ca: ["Base mitjana de cotització de les dones", "Base mitjana mensual per la qual cotitzen les dones del Règim General de la Seguretat Social (sense els sistemes especials agrari i d'empleats de la llar). Compta totes les feines, a jornada completa i parcial, així que part de la diferència amb els homes ve del fet que elles treballen més a temps parcial."],
+    gl: ["Base media de cotización das mulleres", "Base media mensual pola que cotizan as mulleres do Réxime Xeral da Seguridade Social (sen os sistemas especiais agrario e de empregados do fogar). Conta todos os empregos, a xornada completa e parcial, así que parte da diferenza cos homes vén de que elas traballan máis a tempo parcial."],
+    eu: ["Emakumeen batez besteko kotizazio-oinarria", "Gizarte Segurantzaren Erregimen Orokorreko emakumeek kotizatzen duten hileko batez besteko oinarria (nekazaritzako eta etxeko langileen sistema berezirik gabe). Enplegu guztiak zenbatzen ditu, lanaldi osokoak eta partzialekoak; beraz, gizonekiko aldearen zati bat emakumeek lanaldi partzialean gehiago lan egitetik dator."],
+  },
+  "base-cotizacion-media-hombres": {
+    en: ["Average contribution base of men", "Average monthly base on which men in the General Scheme of the Social Security contribute (without the special schemes for farm workers and household employees). It counts all jobs, full-time and part-time."],
+    ca: ["Base mitjana de cotització dels homes", "Base mitjana mensual per la qual cotitzen els homes del Règim General de la Seguretat Social (sense els sistemes especials agrari i d'empleats de la llar). Compta totes les feines, a jornada completa i parcial."],
+    gl: ["Base media de cotización dos homes", "Base media mensual pola que cotizan os homes do Réxime Xeral da Seguridade Social (sen os sistemas especiais agrario e de empregados do fogar). Conta todos os empregos, a xornada completa e parcial."],
+    eu: ["Gizonen batez besteko kotizazio-oinarria", "Gizarte Segurantzaren Erregimen Orokorreko gizonek kotizatzen duten hileko batez besteko oinarria (nekazaritzako eta etxeko langileen sistema berezirik gabe). Enplegu guztiak zenbatzen ditu, lanaldi osokoak eta partzialekoak."],
+  },
 } satisfies Record<string, Fila>;

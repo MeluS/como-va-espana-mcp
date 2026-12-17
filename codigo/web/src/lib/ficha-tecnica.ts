@@ -86,6 +86,7 @@ function nombreSerie(f: Fetch): string {
     case 'y-despues': return nombreSerie(f.then);
     case 'static': return 'un dato que lee un programa propio de la publicación oficial';
     case 'ss-afiliacion-media': case 'ss-nacional': return 'la afiliación de la Seguridad Social';
+    case 'ss-px': return 'una serie del banco de datos de la Seguridad Social';
     case 'aeat': return 'la recaudación de la Agencia Tributaria';
     case 'oecd-infra': return 'la serie de inversión en infraestructuras de la OCDE';
     default: return `una serie de ${f.kind.split('-')[0].toUpperCase()}`;

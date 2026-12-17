@@ -290,6 +290,55 @@ export default {
   'pension-media-jubilacion-mujeres': f(
     { en: 'Average retirement pension of women', ca: 'Pensió mitjana de jubilació de les dones', gl: 'Pensión media de xubilación das mulleres', eu: 'Emakumeen batez besteko erretiro-pentsioa' },
     mas({ en: 'Average nominal monthly amount, in current euros, of contributory retirement pensions received by women, on the 1st of each month.', ca: 'Import mitjà mensual nominal, en euros corrents, de les pensions contributives de jubilació que cobren les dones, el dia 1 de cada mes.', gl: 'Importe medio mensual nominal, en euros correntes, das pensións contributivas de xubilación que cobran as mulleres, o día 1 de cada mes.', eu: 'Emakumeek jasotzen dituzten erretiro-pentsio kontributiboen hileko batez besteko zenbateko nominala, euro korronteetan, hilabete bakoitzeko 1ean.' }, NOMINAL)),
+  // Pensiones por clase (17-12-2026).
+  'pensiones-viudedad': f(
+    { en: 'Widowhood pensions', ca: 'Pensions de viduïtat', gl: 'Pensións de viuvez', eu: 'Alarguntasun-pentsioak' },
+    {
+      en: 'Number of contributory widowhood pensions paid by the Social Security on the 1st of each month: those received by the spouse or partner of a worker or pensioner who has died. They can be received together with a pension of one\'s own, so these are pensions, not people.',
+      ca: 'Nombre de pensions contributives de viduïtat que paga la Seguretat Social el dia 1 de cada mes: les que cobra el cònjuge o la parella d\'un treballador o pensionista que ha mort. Es poden cobrar alhora que una pensió pròpia, així que són pensions, no persones.',
+      gl: 'Número de pensións contributivas de viuvez que paga a Seguridade Social o día 1 de cada mes: as que cobra o cónxuxe ou a parella dun traballador ou pensionista que morreu. Pódense cobrar á vez ca unha pensión propia, así que son pensións, non persoas.',
+      eu: 'Gizarte Segurantzak hil bakoitzaren 1ean ordaintzen dituen alarguntasun-pentsio kontributiboen kopurua: hil den langile edo pentsiodun baten ezkontideak edo bikotekideak jasotzen dituenak. Norberaren pentsioarekin batera jaso daitezke; beraz, pentsioak dira, ez pertsonak.',
+    }),
+  'pension-media-viudedad': f(
+    { en: 'Average widowhood pension', ca: 'Pensió mitjana de viduïtat', gl: 'Pensión media de viuvez', eu: 'Batez besteko alarguntasun-pentsioa' },
+    {
+      en: `Average nominal monthly amount, in current euros, of contributory widowhood pensions, on the 1st of each month. It is the average per pension, not per person: whoever receives it may also have a pension of their own. ${NOMINAL.en}`,
+      ca: `Import mitjà mensual nominal, en euros corrents, de les pensions contributives de viduïtat, el dia 1 de cada mes. És la mitjana per pensió, no per persona: qui la cobra pot tenir a més una pensió pròpia. ${NOMINAL.ca}`,
+      gl: `Importe medio mensual nominal, en euros correntes, das pensións contributivas de viuvez, o día 1 de cada mes. É a media por pensión, non por persoa: quen a cobra pode ter ademais unha pensión propia. ${NOMINAL.gl}`,
+      eu: `Alarguntasun-pentsio kontributiboen hileko batez besteko zenbateko nominala, euro korronteetan, hil bakoitzaren 1ean. Pentsioko batez bestekoa da, ez pertsonakoa: jasotzen duenak bere pentsioa ere izan dezake. ${NOMINAL.eu}`,
+    }),
+  'pensiones-incapacidad-permanente': f(
+    { en: 'Permanent disability pensions', ca: 'Pensions d\'incapacitat permanent', gl: 'Pensións de incapacidade permanente', eu: 'Ezintasun iraunkorreko pentsioak' },
+    {
+      en: 'Number of contributory permanent disability pensions paid by the Social Security on the 1st of each month: those of people who cannot go on working, at all or in their occupation, because of an illness or an accident. On turning 65 they are counted as retirement pensions.',
+      ca: 'Nombre de pensions contributives d\'incapacitat permanent que paga la Seguretat Social el dia 1 de cada mes: les dels qui no poden continuar treballant, del tot o en la seva professió, per una malaltia o un accident. En complir 65 anys passen a comptar-se com a pensions de jubilació.',
+      gl: 'Número de pensións contributivas de incapacidade permanente que paga a Seguridade Social o día 1 de cada mes: as de quen non pode seguir traballando, de todo ou na súa profesión, por unha enfermidade ou un accidente. Ao cumprir 65 anos pasan a contarse como pensións de xubilación.',
+      eu: 'Gizarte Segurantzak hil bakoitzaren 1ean ordaintzen dituen ezintasun iraunkorreko pentsio kontributiboen kopurua: gaixotasun edo istripu baten ondorioz lanean jarraitu ezin dutenenak, erabat edo beren lanbidean. 65 urte betetzean erretiro-pentsio gisa zenbatzen dira.',
+    }),
+  'pension-media-incapacidad-permanente': f(
+    { en: 'Average permanent disability pension', ca: 'Pensió mitjana d\'incapacitat permanent', gl: 'Pensión media de incapacidade permanente', eu: 'Ezintasun iraunkorreko batez besteko pentsioa' },
+    {
+      en: `Average nominal monthly amount, in current euros, of contributory permanent disability pensions, on the 1st of each month. On turning 65, these pensions are counted as retirement pensions. ${NOMINAL.en}`,
+      ca: `Import mitjà mensual nominal, en euros corrents, de les pensions contributives d'incapacitat permanent, el dia 1 de cada mes. En complir 65 anys, aquestes pensions passen a comptar-se com de jubilació. ${NOMINAL.ca}`,
+      gl: `Importe medio mensual nominal, en euros correntes, das pensións contributivas de incapacidade permanente, o día 1 de cada mes. Ao cumprir 65 anos, estas pensións pasan a contarse como de xubilación. ${NOMINAL.gl}`,
+      eu: `Ezintasun iraunkorreko pentsio kontributiboen hileko batez besteko zenbateko nominala, euro korronteetan, hil bakoitzaren 1ean. 65 urte betetzean, pentsio hauek erretirokotzat zenbatzen dira. ${NOMINAL.eu}`,
+    }),
+  'pensiones-orfandad': f(
+    { en: 'Orphan\'s pensions', ca: 'Pensions d\'orfenesa', gl: 'Pensións de orfandade', eu: 'Zurztasun-pentsioak' },
+    {
+      en: 'Number of contributory orphan\'s pensions paid by the Social Security on the 1st of each month: those received by the children of a worker or pensioner who has died, while they are minors or young, or with no age limit if they have a disability.',
+      ca: 'Nombre de pensions contributives d\'orfenesa que paga la Seguretat Social el dia 1 de cada mes: les que cobren els fills d\'un treballador o pensionista que ha mort, mentre són menors o joves, o sense límit d\'edat si tenen una incapacitat.',
+      gl: 'Número de pensións contributivas de orfandade que paga a Seguridade Social o día 1 de cada mes: as que cobran os fillos dun traballador ou pensionista que morreu, mentres son menores ou novos, ou sen límite de idade se teñen unha incapacidade.',
+      eu: 'Gizarte Segurantzak hil bakoitzaren 1ean ordaintzen dituen zurztasun-pentsio kontributiboen kopurua: hil den langile edo pentsiodun baten seme-alabek jasotzen dituztenak, adingabeak edo gazteak diren bitartean, edo adin-mugarik gabe ezintasunen bat badute.',
+    }),
+  'pension-media-orfandad': f(
+    { en: 'Average orphan\'s pension', ca: 'Pensió mitjana d\'orfenesa', gl: 'Pensión media de orfandade', eu: 'Batez besteko zurztasun-pentsioa' },
+    {
+      en: `Average nominal monthly amount, in current euros, of contributory orphan's pensions, on the 1st of each month. ${NOMINAL.en}`,
+      ca: `Import mitjà mensual nominal, en euros corrents, de les pensions contributives d'orfenesa, el dia 1 de cada mes. ${NOMINAL.ca}`,
+      gl: `Importe medio mensual nominal, en euros correntes, das pensións contributivas de orfandade, o día 1 de cada mes. ${NOMINAL.gl}`,
+      eu: `Zurztasun-pentsio kontributiboen hileko batez besteko zenbateko nominala, euro korronteetan, hil bakoitzaren 1ean. ${NOMINAL.eu}`,
+    }),
   'gasto-pensiones-pib': f(
     { en: 'Spending on pension cash benefits (ESSPROS)', ca: 'Despesa en prestacions monetàries de pensions (ESSPROS)', gl: 'Gasto en prestacións monetarias de pensións (ESSPROS)', eu: 'Pentsioen diruzko prestazioetako gastua (ESSPROS)' },
     {

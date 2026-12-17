@@ -109,7 +109,10 @@ export type Fetch =
   /** Afiliación media mensual de toda España, de la serie histórica de la Seguridad Social (desde 2001). */
   | { kind: "ss-afiliacion-media" }
   /** Afiliados de toda España del banco de datos PX de la Seguridad Social (desde 2012): media del mes o último día. */
-  | { kind: "ss-nacional"; cuenta: "media" | "ultimo-dia"; regimen?: "autonomos" };
+  | { kind: "ss-nacional"; cuenta: "media" | "ultimo-dia"; regimen?: "autonomos" }
+  /** Una celda por mes de cualquier fichero del banco de datos PX de la Seguridad Social (ruta desde «Databases»):
+   * `match` fija el valor de cada variable (varios se suman); las que no se nombran van por su total. */
+  | { kind: "ss-px"; file: string; match?: Record<string, string | string[]>; decimals?: number };
 
 /** Desglose territorial (comunidades, provincias o municipios) desde una tabla del INE. */
 export interface CcaaFetch {
@@ -181,6 +184,8 @@ export type RegionFetch =
   | { kind: "mir-anual"; path: string }
   /** Afiliados por provincia (banco de datos PX de la Seguridad Social): media del mes o último día; las comunidades son la suma de sus provincias. */
   | { kind: "ss-afiliados"; cuenta: "media" | "ultimo-dia" }
+  /** Comunidades de un fichero del banco de datos PX de la Seguridad Social: `region` es la variable que las lleva. */
+  | { kind: "ss-px"; file: string; region: string; match?: Record<string, string | string[]>; decimals?: number }
   /** Comunidades como suma de las provincias de `prov` (una tabla del INE), para recuentos que el INE solo da por provincia. */
   | { kind: "suma-provincias" }
   /** Operaciones del INE sin tablas, con una serie por comunidad «<Comunidad>. <nombre>. Dato base.» (agua, residuos). */
