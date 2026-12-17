@@ -4,7 +4,7 @@ import { leerInversionOCDE } from '../../../ingest/src/sources/oecd.ts';
 import { mediaDiariaOmie } from '../../../ingest/src/sources/omie.ts';
 
 export async function probarIndicadores({ caso, llamar, leer }) {
-  await caso('Los indicadores de las ampliaciones del 17-12-2026 (30, 26, 14 y 13) dan en el MCP el dato, el periodo y la fuente de su serie', async () => {
+  await caso('Los indicadores de las ampliaciones del 17-12-2026 (30, 26, 14, 13 y 15) dan en el MCP el dato, el periodo y la fuente de su serie', async () => {
     const NUEVOS = {
       'temporalidad-sector-privado': 'ccaa', 'temporalidad-sector-publico': 'ccaa', 'vida-laboral-duracion': 'ue', 'horas-semanales-trabajo': 'ue',
       'sobrecualificacion': 'ue', 'formacion-adultos': 'ccaa', 'salario-mediano': 'ccaa', 'salario-percentil-10': 'ccaa', 'salario-percentil-90': 'ccaa',
@@ -28,6 +28,11 @@ export async function probarIndicadores({ caso, llamar, leer }) {
       'credito-hogares-saldo': '', 'credito-empresas-saldo': '', 'depositos-hogares-saldo': '', 'depositos-empresas-saldo': '', 'banco-espana-balance': '',
       'capitalizacion-bolsa': '', 'renta-fija-saldo-vivo': '', 'competitividad-precios-zona-euro': '', 'competitividad-precios-desarrollados': '',
       'rentabilidad-empresas': '', 'riqueza-neta-hogares': '', 'riqueza-inmobiliaria-hogares': '', 'tasaciones-viviendas': '',
+      // Tanda 4: estructura de empresas y tablas del INE que no están en su API de series (cuentas medioambientales, energía, turismo).
+      'facturacion-industria': '', 'facturacion-comercio': '', 'facturacion-servicios': '', 'impuestos-ambientales': '', 'consumo-materiales-habitante': '',
+      'productividad-materiales': '', 'gasto-proteccion-ambiental-pib': '', 'economia-ambiental-pib': '', 'economia-ambiental-empleo-pct': '',
+      'residuos-generados-habitante': '', 'intensidad-energetica': '', 'inversion-ambiental-industria': '', 'gasto-energia-industria': '',
+      'turismo-pib-pct': '', 'empleo-turistico': '',
     };
     for (const [indicador, desglose] of Object.entries(NUEVOS)) {
       const { o: hallados } = await llamar('buscar_indicadores', { consulta: indicador });

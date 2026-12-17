@@ -75,6 +75,7 @@ function pasos(f: Fetch | RegionFetch, fuera = true): string[] {
 function nombreSerie(f: Fetch): string {
   switch (f.kind) {
     case 'ine-serie': return `la serie ${f.code} del INE`;
+    case 'ine-tpx': return `la tabla ${f.table} del INE`;
     case 'eurostat': return `la serie ${f.dataset} de Eurostat`;
     case 'bde': return `la serie ${f.code} del Banco de España`;
     case 'ecb': return `la serie ${f.key} del BCE`;

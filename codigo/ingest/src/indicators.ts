@@ -9389,6 +9389,118 @@ export const INDICATORS: IndicatorDef[] = [
     fetch: { kind: "ine-serie", code: "ICNE195" },
   },
   {
+    id: "facturacion-industria", section: "empresas-hogares", name: "Facturación anual de la industria", unit: "miles de millones €", decimals: 1,
+    frequency: "anual", better: "up", delta: "pct",
+    source: "INE, Estadística Estructural de Empresas: Sector Industrial", source_url: "https://www.ine.es/jaxiT3/Tabla.htm?t=76824",
+    description: "Todo lo que facturan en un año las empresas industriales: las extractivas, las manufactureras, las de energía y las de agua y residuos. Es la cifra de negocios, sin IVA.",
+    // El INE la da en miles de euros: `scale` solo la pasa a miles de millones.
+    fetch: { kind: "ine-serie", code: "EEEI97092", scale: 1e-6 },
+  },
+  {
+    id: "facturacion-comercio", section: "empresas-hogares", name: "Facturación anual del comercio", unit: "miles de millones €", decimals: 1,
+    frequency: "anual", better: "up", delta: "pct",
+    source: "INE, Estadística Estructural de Empresas: Sector Comercio", source_url: "https://www.ine.es/jaxiT3/Tabla.htm?t=76818",
+    description: "Todo lo que facturan en un año las empresas de comercio: las mayoristas, las minoristas y las de venta y reparación de vehículos. Es la cifra de negocios, sin IVA.",
+    // El INE la da en miles de euros: `scale` solo la pasa a miles de millones.
+    fetch: { kind: "ine-serie", code: "EEEC23934", scale: 1e-6 },
+  },
+  {
+    id: "facturacion-servicios", section: "empresas-hogares", name: "Facturación anual de los servicios", unit: "miles de millones €", decimals: 1,
+    frequency: "anual", better: "up", delta: "pct",
+    source: "INE, Estadística Estructural de Empresas: Sector Servicios", source_url: "https://www.ine.es/jaxiT3/Tabla.htm?t=76811",
+    description: "Todo lo que facturan en un año las empresas de servicios no financieros: transporte, hostelería, información y comunicaciones, inmobiliarias, actividades profesionales y administrativas y otros servicios. No incluye el comercio. Es la cifra de negocios, sin IVA.",
+    // El INE la da en miles de euros: `scale` solo la pasa a miles de millones.
+    fetch: { kind: "ine-serie", code: "EEES84918", scale: 1e-6 },
+  },
+  // Tablas de INEbase que no están en la API de series del INE (`ine-tpx`): cuentas medioambientales, energía de la industria y turismo.
+  {
+    id: "impuestos-ambientales", section: "energia-clima", name: "Impuestos ambientales", unit: "millones €", decimals: 0,
+    frequency: "anual", better: "neutral", delta: "pct",
+    source: "INE, Cuentas medioambientales: cuenta de impuestos ambientales", source_url: "https://www.ine.es/jaxi/Tabla.htm?tpx=32949",
+    description: "Lo que se recauda en un año con los impuestos que gravan lo que daña el medio ambiente: sobre todo los de la energía (hidrocarburos, electricidad) y el transporte (matriculación, circulación), y los de la contaminación y los recursos.",
+    fetch: { kind: "ine-tpx", table: 32949, match: ["IMPUESTOS AMBIENTALES. TOTAL"] },
+  },
+  {
+    id: "consumo-materiales-habitante", section: "energia-clima", name: "Materiales consumidos por habitante", unit: "toneladas por habitante", decimals: 2,
+    frequency: "anual", better: "down", delta: "pct",
+    source: "INE, Cuentas medioambientales: cuenta de flujos de materiales", source_url: "https://www.ine.es/jaxi/Tabla.htm?tpx=33391",
+    description: "Toneladas de materiales (minerales, combustibles fósiles, biomasa y metales) que usa la economía española en un año por cada habitante: lo que se extrae en España más lo que se importa menos lo que se exporta.",
+    fetch: { kind: "ine-tpx", table: 33391, match: ["Consumo Nacional de Materiales (CNM)", "Valor: Toneladas por habitante"] },
+  },
+  {
+    id: "productividad-materiales", section: "energia-clima", name: "Riqueza generada por tonelada de material", unit: "€ por tonelada", decimals: 0,
+    frequency: "anual", better: "up", delta: "pct",
+    source: "INE, Cuentas medioambientales: cuenta de flujos de materiales", source_url: "https://www.ine.es/jaxi/Tabla.htm?tpx=33392",
+    description: "Euros de PIB que se generan por cada tonelada de materiales que consume la economía. Cuanto más alta, menos recursos naturales hacen falta para producir lo mismo.",
+    fetch: { kind: "ine-tpx", table: 33392, match: ["Productividad del Consumo Nacional de Materiales (CNM)", "Valor: Euros por tonelada"] },
+  },
+  {
+    id: "gasto-proteccion-ambiental-pib", section: "energia-clima", name: "Gasto en proteger el medio ambiente", unit: "% del PIB", decimals: 2,
+    frequency: "anual", better: "neutral", delta: "pp",
+    source: "INE, Cuentas medioambientales: cuenta de gasto en protección medioambiental", source_url: "https://www.ine.es/jaxi/Tabla.htm?tpx=83269",
+    description: "Lo que gastan en un año las administraciones, las empresas y los hogares en proteger el medio ambiente (gestionar residuos y aguas residuales, cuidar el aire, el suelo y la biodiversidad), comparado con el PIB.",
+    fetch: { kind: "ine-tpx", table: 83269, match: ["TOTAL NEEP: Gasto nacional en protección ambiental sobre el PIB"] },
+  },
+  {
+    id: "economia-ambiental-pib", section: "energia-clima", name: "Peso de la economía ambiental", unit: "% del PIB", decimals: 2,
+    frequency: "anual", better: "up", delta: "pp",
+    source: "INE, Cuentas medioambientales: cuenta de bienes y servicios ambientales", source_url: "https://www.ine.es/jaxi/Tabla.htm?tpx=76864",
+    description: "Parte del PIB que generan las actividades cuyo fin es proteger el medio ambiente o gestionar los recursos naturales: energías renovables, ahorro de energía, gestión de residuos y de aguas, entre otras.",
+    fetch: { kind: "ine-tpx", table: 76864, match: ["% PIB", "Total CEP"] },
+  },
+  {
+    id: "economia-ambiental-empleo-pct", section: "energia-clima", name: "Empleo en la economía ambiental", unit: "%", decimals: 2,
+    frequency: "anual", better: "up", delta: "pp",
+    source: "INE, Cuentas medioambientales: cuenta de bienes y servicios ambientales", source_url: "https://www.ine.es/jaxi/Tabla.htm?tpx=76864",
+    description: "Parte del empleo de España, medido en puestos a tiempo completo, que está en actividades cuyo fin es proteger el medio ambiente o gestionar los recursos naturales.",
+    fetch: { kind: "ine-tpx", table: 76864, match: ["% Empleo FTE", "Total CEP"] },
+  },
+  {
+    id: "residuos-generados-habitante", section: "energia-clima", name: "Residuos de toda la economía por habitante", unit: "kg por habitante y año", decimals: 0,
+    frequency: "anual", better: "down", delta: "pct",
+    source: "INE, Cuentas medioambientales: cuenta de los residuos", source_url: "https://www.ine.es/jaxi/Tabla.htm?tpx=33016",
+    description: "Kilos de residuos que generan en un año todas las actividades económicas y los hogares, por cada habitante. Incluye los de la construcción, la industria y la minería, que son la mayor parte: no es lo mismo que la basura de los hogares.",
+    fetch: { kind: "ine-tpx", table: 33016, match: ["Total generación", "Total"] },
+  },
+  {
+    id: "intensidad-energetica", section: "energia-clima", name: "Energía necesaria para producir", unit: "terajulios por millón de € de PIB", decimals: 2,
+    frequency: "anual", better: "down", delta: "pct",
+    source: "INE, Cuentas medioambientales: cuenta de flujos físicos de la energía", source_url: "https://www.ine.es/jaxi/Tabla.htm?tpx=61215",
+    description: "Energía que usa la economía española por cada millón de euros de PIB. Cuanto más baja, menos energía hace falta para producir lo mismo.",
+    // El nombre de la fila lleva el símbolo del euro mal codificado: se busca por su comienzo.
+    fetch: { kind: "ine-tpx", table: 61215, match: ["Intensidad energética*"] },
+  },
+  {
+    id: "inversion-ambiental-industria", section: "energia-clima", name: "Inversión de la industria en proteger el medio ambiente", unit: "millones €", decimals: 0,
+    frequency: "anual", better: "up", delta: "pct",
+    source: "INE, Estadísticas sobre las actividades de protección medioambiental", source_url: "https://www.ine.es/jaxi/Tabla.htm?tpx=36964",
+    description: "Lo que invierten en un año las empresas industriales en equipos e instalaciones para contaminar menos: proteger el aire y el clima, depurar aguas, gestionar residuos o reducir el ruido.",
+    // El INE la da en euros: `scale` solo la pasa a millones.
+    fetch: { kind: "ine-tpx", table: 36964, match: ["INVERSIÓN", "Total"], scale: 1e-6 },
+  },
+  {
+    id: "gasto-energia-industria", section: "energia-clima", name: "Gasto de la industria en energía", unit: "miles de millones €", decimals: 1,
+    frequency: "anual", better: "neutral", delta: "pct",
+    source: "INE, Encuesta de Consumos Energéticos", source_url: "https://www.ine.es/jaxi/Tabla.htm?tpx=31410",
+    description: "Lo que pagan en un año las empresas de la industria extractiva y manufacturera por la energía que consumen: electricidad, gas, gasóleo y demás combustibles.",
+    // El INE la da en miles de euros: `scale` solo la pasa a miles de millones.
+    fetch: { kind: "ine-tpx", table: 31410, match: ["Total industria extractiva y manufacturera", "Total consumos energéticos"], scale: 1e-6 },
+  },
+  {
+    id: "turismo-pib-pct", section: "empresas-hogares", name: "Peso del turismo en la economía", unit: "% del PIB", decimals: 1,
+    frequency: "anual", better: "neutral", delta: "pp",
+    source: "INE, Cuenta Satélite del Turismo de España", source_url: "https://www.ine.es/jaxi/Tabla.htm?tpx=72969",
+    description: "Parte del PIB que genera el turismo, sumando lo que gastan los turistas extranjeros y los residentes y su efecto en el resto de la economía.",
+    fetch: { kind: "ine-tpx", table: 72969, match: ["Producto interior bruto turístico", "Precios corrientes: Porcentaje sobre el PIB"] },
+  },
+  {
+    id: "empleo-turistico", section: "empresas-hogares", name: "Empleo del turismo", unit: "miles de personas", decimals: 1,
+    frequency: "anual", better: "up", delta: "pct",
+    source: "INE, Cuenta Satélite del Turismo de España", source_url: "https://www.ine.es/jaxi/Tabla.htm?tpx=72970",
+    description: "Personas que trabajan en las ramas de actividad características del turismo: hostelería, transporte de viajeros, agencias de viajes, alquiler de vehículos y actividades culturales y recreativas.",
+    fetch: { kind: "ine-tpx", table: 72970, match: ["Empleo turístico"] },
+  },
+  {
     id: "existencias-comercio", section: "empresas-hogares", name: "Existencias del comercio, variación anual", unit: "%", decimals: 1,
     frequency: "trimestral", better: "neutral", delta: "pp",
     source: "INE, Encuesta Coyuntural sobre Stocks y Existencias", source_url: "https://www.ine.es/jaxiT3/Tabla.htm?t=79680",

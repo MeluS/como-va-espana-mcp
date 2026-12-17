@@ -131,6 +131,8 @@ export const UNIDADES: Record<string, [string, string, string, string]> = {
   'miles de operaciones': ['thousand transactions', 'milers d\'operacions', 'miles de operacións', 'milaka eragiketa'],
   'miles de pasajeros': ['thousand passengers', 'milers de passatgers', 'miles de pasaxeiros', 'milaka bidaiari'],
   'miles de personas': ['thousand people', 'milers de persones', 'miles de persoas', 'milaka pertsona'],
+  '€ por tonelada': ['€ per tonne', '€ per tona', '€ por tonelada', '€ tonako'],
+  'terajulios por millón de € de PIB': ['terajoules per million € of GDP', "terajoules per milió d'€ de PIB", 'terajoules por millón de € de PIB', 'terajoule BPGaren milioi €-ko'],
   'miles de t de CO2 eq.': ['thousand t CO2 eq.', 'milers de t de CO2 eq.', 'miles de t de CO2 eq.', 'milaka t CO2 baliokide'],
   'miles de toneladas': ['thousand tonnes', 'milers de tones', 'miles de toneladas', 'milaka tona'],
   'miles de toneladas de CO₂ equivalente': ['thousand tonnes of CO₂ equivalent', 'milers de tones de CO₂ equivalent', 'miles de toneladas de CO₂ equivalente', 'milaka tona CO₂ baliokide'],

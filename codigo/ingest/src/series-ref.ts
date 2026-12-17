@@ -172,6 +172,8 @@ function refs(f: Fetch, def: IndicatorDef, role?: string): SeriesRef[] {
   switch (f.kind) {
     case "ine-serie":
       return r({ org: "INE", code: f.code, url: `https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/${f.code}?nult=24&tip=A` });
+    case "ine-tpx":
+      return r({ org: "INE", code: `tabla ${f.table} (${f.match.join(", ")})`, url: `https://www.ine.es/jaxi/Tabla.htm?tpx=${f.table}` });
     case "eurostat": {
       const q = new URLSearchParams({ ...f.filters, geo: f.geo });
       return r({ org: "Eurostat", code: `${f.dataset} (${filtros({ ...f.filters, geo: f.geo })})`, url: `${EUROSTAT_API}/${f.dataset}?${q}` });
@@ -287,6 +289,7 @@ export function regionRef(spec: RegionFetch, def: IndicatorDef): SeriesRef {
 export function statusFrom(f: Fetch): StatusFrom {
   switch (f.kind) {
     case "ine-serie":
+    case "ine-tpx":
       return "INE";
     case "eurostat":
       return "Eurostat";
