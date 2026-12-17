@@ -245,19 +245,18 @@ export function euRefs(def: IndicatorDef): SeriesRef[] {
 
 /** La serie de origen del dato de cada territorio (comunidades, provincias o municipios). */
 export function regionRef(spec: RegionFetch, def: IndicatorDef): SeriesRef {
-  const corte = def.id === "poblacion" && ((spec.kind === "ine-tabla" && spec.table === 56940)
-    || (spec.kind === "ine-csv-poblacion" && spec.table === 56945))
-    ? { role: "Resultados definitivos detallados", latest_scope: "Último definitivo de este desglose" } : {};
   switch (spec.kind) {
-    case "ine-tabla":
+    case "ine-tabla": {
+      // Con adelanto: los periodos que otra publicación de la fuente lleva por delante de la tabla también se citan.
+      const mas = spec.adelanto ? adelanto(spec.adelanto, def) : undefined;
       return {
-        ...corte,
         org: "INE",
-        code: `tabla ${spec.table} (${spec.match.join(" · ")}${spec.plus ? ` + ${spec.plus.map((x) => x.join(" · ")).join(" + ")}` : ""}${spec.div ? `, dividido entre ${spec.div.join(" · ")}` : ""})`,
+        code: `tabla ${spec.table} (${spec.match.join(" · ")}${spec.plus ? ` + ${spec.plus.map((x) => x.join(" · ")).join(" + ")}` : ""}${spec.div ? `, dividido entre ${spec.div.join(" · ")}` : ""})` + (mas && !mas.code.startsWith("periodos más recientes") ? `; periodos más recientes: ${mas.code}` : ""),
         url: `https://www.ine.es/jaxiT3/Tabla.htm?t=${spec.table}`,
       };
+    }
     case "ine-csv-poblacion":
-      return { ...corte, org: "INE", code: `tabla ${spec.table} (todas las edades, total)`, url: `https://www.ine.es/jaxiT3/Tabla.htm?t=${spec.table}` };
+      return { org: "INE", code: `tabla ${spec.table} (todas las edades, total)`, url: `https://www.ine.es/jaxiT3/Tabla.htm?t=${spec.table}` };
     case "bde-ccaa":
       return { org: "Banco de España", code: `${spec.prefix}_<comunidad> (cuadro ${spec.table})`, url: `https://www.bde.es/webbe/es/estadisticas/compartido/datos/csv/${spec.table}.csv` };
     case "bde-nombres":

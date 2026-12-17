@@ -81,7 +81,12 @@ export const CAMBIO_INFORME_L = {
   igual: ['unchanged', 'igual', 'igual', 'berdin'] as Cuatro,
 };
 /** El estado del dato que da la fuente. */
-export const ESTADO_INFORME_L: Record<string, Cuatro> = { avance: ['preliminary', 'avanç', 'avance', 'aurrerapena'] };
+export const ESTADO_INFORME_L: Record<string, Cuatro> = {
+  avance: ['preliminary', 'avanç', 'avance', 'aurrerapena'],
+  provisional: ['provisional', 'provisional', 'provisional', 'behin-behinekoa'],
+  estimado: ['estimate', 'estimació', 'estimación', 'zenbatespena'],
+  'previsión': ['forecast', 'previsió', 'previsión', 'aurreikuspena'],
+};
 
 export type TextosInforme = {
   /** Título del informe: {x} el lugar, {y} el año. En provincias, {x} es `provincia`. */

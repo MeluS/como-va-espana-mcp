@@ -341,8 +341,10 @@ export const INDICATORS: IndicatorDef[] = [
     delta: "pct",
     description: "Personas que viven en España al principio de cada trimestre.",
     fetch: { kind: "ine-serie", code: "ECP320" },
-    ccaa: { kind: "ine-tabla", table: 56940, match: ["Todas las edades", "Total", "Población"] },
-    prov: { kind: "ine-csv-poblacion", table: 56945 },
+    // Tablas de la serie completa (definitivos y los trimestres provisionales): las de «resultados definitivos»
+    // (56940 y 56945) se quedan en el 1 de enero hasta la revisión anual.
+    ccaa: { kind: "ine-csv-poblacion", table: 59238 },
+    prov: { kind: "ine-csv-poblacion", table: 59589 },
     muni: { kind: "static", script: "scripts/poblacion_municipios.py" },
   },
   {
@@ -484,7 +486,10 @@ export const INDICATORS: IndicatorDef[] = [
     better: "down",
     delta: "pp",
     description: "De cada 100 personas sin discapacidad de 16 a 64 años que trabajan o buscan trabajo, cuántas están en paro, medida igual que la de las personas con discapacidad para poder compararlas. Es la media del año. No coincide con la tasa de paro de la EPA de cada trimestre, que cuenta desde los 16 años sin límite de edad y a todas las personas.",
-    fetch: { kind: "ine-serie", code: "DCS601" },
+    // El INE actualiza esta serie de Tempus más tarde que las de las personas con discapacidad (2025: publicado el
+    // 16-12-2026 y sin actualizar al día siguiente): el último año sale de la tabla de la publicación
+    // (`ingest/scripts/discapacidad_ine.py`).
+    fetch: { kind: "con-adelanto", file: "adelantos/sin-discapacidad-tasa-paro.json", of: { kind: "ine-serie", code: "DCS601" } },
   },
   {
     id: "discapacidad-salario-medio",
@@ -1506,7 +1511,7 @@ export const INDICATORS: IndicatorDef[] = [
     // La API de series del INE (Tempus) va un año por detrás de la nota de prensa: el último año sale del anexo de tablas
     // de la nota (`ingest/scripts/tic_hogares.py`).
     fetch: { kind: "con-adelanto", file: "adelantos/usuarios-internet.json", of: { kind: "ine-serie", code: "DCS1229" } },
-    ccaa: { kind: "ine-tabla", table: 45877, match: ["Dato base"] },
+    ccaa: { kind: "ine-tabla", table: 45877, match: ["Dato base"], adelanto: "adelantos/usuarios-internet.ccaa.json" },
   },
   {
     id: "internet-fijo-100hab",
@@ -7861,12 +7866,16 @@ export const INDICATORS: IndicatorDef[] = [
     description: "De cada 100 personas que viven en España, cuántas nacieron en otro país, tengan o no la nacionalidad española.",
     fetch: { kind: "ratio", a: { kind: "ine-serie", code: "ECP5381" }, b: { kind: "ine-serie", code: "ECP9221" }, scale: 100 },
     ccaa: {
-      kind: "ine-tabla", table: 56943, nult: 8, scale: 100,
+      kind: "ine-tabla", table: 59588, nult: 48, scale: 100,
       match: ["Países y Continentes=Extranjero", "Todas las edades", "Sexo=Total"],
       div: ["Países y Continentes=Total", "Todas las edades", "Sexo=Total"],
     },
-    // Por provincia y municipio, del censo anual (a 1 de enero).
-    prov: { kind: "static", script: "scripts/censo_municipios.py" },
+    prov: {
+      kind: "ine-tabla", table: 59592, nult: 48, scale: 100,
+      match: ["Países y Continentes=Extranjero", "Todas las edades", "Sexo=Total"],
+      div: ["Países y Continentes=Total", "Todas las edades", "Sexo=Total"],
+    },
+    // Por municipio, del censo anual (a 1 de enero).
     muni: { kind: "static", script: "scripts/censo_municipios.py" },
   },
   {
@@ -7909,13 +7918,13 @@ export const INDICATORS: IndicatorDef[] = [
     frequency: "trimestral",
     moment: "inicio",
     source: "INE, Estadística Continua de Población",
-    source_url: "https://www.ine.es/jaxiT3/Tabla.htm?t=77019",
+    source_url: "https://www.ine.es/jaxiT3/Tabla.htm?t=59587",
     better: "neutral",
     delta: "pct",
     description: "Cuántas personas de 65 años o más viven en España al principio de cada trimestre: la suma de los grupos de edad de 65 en adelante. El porcentaje sobre la población es «Población de 65 años o más».",
     fetch: { kind: "suma", of: [{ kind: "ine-serie", code: "ECP4919" }, { kind: "ine-serie", code: "ECP4916" }, { kind: "ine-serie", code: "ECP4913" }, { kind: "ine-serie", code: "ECP4910" }, { kind: "ine-serie", code: "ECP4907" }, { kind: "ine-serie", code: "ECP4904" }] },
-    ccaa: { kind: "ine-tabla", table: 77019, nult: 12, match: ["Nacionalidad=Total", "De 65 a 69 años", "Sexo=Total"], plus: [["Nacionalidad=Total", "De 70 a 74 años", "Sexo=Total"], ["Nacionalidad=Total", "De 75 a 79 años", "Sexo=Total"], ["Nacionalidad=Total", "De 80 a 84 años", "Sexo=Total"], ["Nacionalidad=Total", "De 85 a 89 años", "Sexo=Total"], ["Nacionalidad=Total", "90 y más años", "Sexo=Total"]] },
-    prov: { kind: "ine-tabla", table: 77023, nult: 12, match: ["Nacionalidad=Total", "De 65 a 69 años", "Sexo=Total"], plus: [["Nacionalidad=Total", "De 70 a 74 años", "Sexo=Total"], ["Nacionalidad=Total", "De 75 a 79 años", "Sexo=Total"], ["Nacionalidad=Total", "De 80 a 84 años", "Sexo=Total"], ["Nacionalidad=Total", "De 85 a 89 años", "Sexo=Total"], ["Nacionalidad=Total", "90 y más años", "Sexo=Total"]] },
+    ccaa: { kind: "ine-tabla", table: 59587, nult: 48, match: ["Nacionalidad=Total", "De 65 a 69 años", "Sexo=Total"], plus: [["Nacionalidad=Total", "De 70 a 74 años", "Sexo=Total"], ["Nacionalidad=Total", "De 75 a 79 años", "Sexo=Total"], ["Nacionalidad=Total", "De 80 a 84 años", "Sexo=Total"], ["Nacionalidad=Total", "De 85 a 89 años", "Sexo=Total"], ["Nacionalidad=Total", "90 y más años", "Sexo=Total"]] },
+    prov: { kind: "ine-tabla", table: 59591, nult: 48, match: ["Nacionalidad=Total", "De 65 a 69 años", "Sexo=Total"], plus: [["Nacionalidad=Total", "De 70 a 74 años", "Sexo=Total"], ["Nacionalidad=Total", "De 75 a 79 años", "Sexo=Total"], ["Nacionalidad=Total", "De 80 a 84 años", "Sexo=Total"], ["Nacionalidad=Total", "De 85 a 89 años", "Sexo=Total"], ["Nacionalidad=Total", "90 y más años", "Sexo=Total"]] },
   },
   {
     id: "poblacion-nacionalidad-espanola",
@@ -7926,13 +7935,13 @@ export const INDICATORS: IndicatorDef[] = [
     frequency: "trimestral",
     moment: "inicio",
     source: "INE, Estadística Continua de Población",
-    source_url: "https://www.ine.es/jaxiT3/Tabla.htm?t=77019",
+    source_url: "https://www.ine.es/jaxiT3/Tabla.htm?t=59587",
     better: "neutral",
     delta: "pct",
-    description: "Personas que viven en España y tienen la nacionalidad española, hayan nacido aquí o fuera. No cuenta a los españoles que viven en el extranjero. Por comunidad y provincia, a 1 de enero de cada año.",
+    description: "Personas que viven en España y tienen la nacionalidad española, hayan nacido aquí o fuera. No cuenta a los españoles que viven en el extranjero.",
     fetch: { kind: "ine-serie", code: "ECP4901" },
-    ccaa: { kind: "ine-tabla", table: 77019, nult: 12, match: ["Nacionalidad=Española", "Todas las edades", "Sexo=Total"] },
-    prov: { kind: "ine-tabla", table: 77023, nult: 12, match: ["Nacionalidad=Española", "Todas las edades", "Sexo=Total"] },
+    ccaa: { kind: "ine-tabla", table: 59587, nult: 48, match: ["Nacionalidad=Española", "Todas las edades", "Sexo=Total"] },
+    prov: { kind: "ine-tabla", table: 59591, nult: 48, match: ["Nacionalidad=Española", "Todas las edades", "Sexo=Total"] },
   },
   {
     id: "poblacion-nacionalidad-extranjera",
@@ -7943,13 +7952,13 @@ export const INDICATORS: IndicatorDef[] = [
     frequency: "trimestral",
     moment: "inicio",
     source: "INE, Estadística Continua de Población",
-    source_url: "https://www.ine.es/jaxiT3/Tabla.htm?t=77019",
+    source_url: "https://www.ine.es/jaxiT3/Tabla.htm?t=59587",
     better: "neutral",
     delta: "pct",
-    description: "Personas que viven en España sin la nacionalidad española. Quien nació fuera y se ha nacionalizado cuenta como español. Por comunidad y provincia, a 1 de enero de cada año.",
+    description: "Personas que viven en España sin la nacionalidad española. Quien nació fuera y se ha nacionalizado cuenta como español.",
     fetch: { kind: "ine-serie", code: "ECP701" },
-    ccaa: { kind: "ine-tabla", table: 77019, nult: 12, match: ["Nacionalidad=Extranjera", "Todas las edades", "Sexo=Total"] },
-    prov: { kind: "ine-tabla", table: 77023, nult: 12, match: ["Nacionalidad=Extranjera", "Todas las edades", "Sexo=Total"] },
+    ccaa: { kind: "ine-tabla", table: 59587, nult: 48, match: ["Nacionalidad=Extranjera", "Todas las edades", "Sexo=Total"] },
+    prov: { kind: "ine-tabla", table: 59591, nult: 48, match: ["Nacionalidad=Extranjera", "Todas las edades", "Sexo=Total"] },
   },
   {
     id: "poblacion-extranjera-pct",
@@ -7960,18 +7969,18 @@ export const INDICATORS: IndicatorDef[] = [
     frequency: "trimestral",
     moment: "inicio",
     source: "INE, Estadística Continua de Población",
-    source_url: "https://www.ine.es/jaxiT3/Tabla.htm?t=77019",
+    source_url: "https://www.ine.es/jaxiT3/Tabla.htm?t=59587",
     better: "neutral",
     delta: "pp",
-    description: "De cada 100 personas que viven en España, cuántas no tienen la nacionalidad española. No es lo mismo que haber nacido fuera: quien nació en otro país y se ha nacionalizado cuenta como español, y quien nació en España de padres extranjeros sin nacionalizarse cuenta como extranjero. Por comunidad y provincia, a 1 de enero de cada año.",
+    description: "De cada 100 personas que viven en España, cuántas no tienen la nacionalidad española. No es lo mismo que haber nacido fuera: quien nació en otro país y se ha nacionalizado cuenta como español, y quien nació en España de padres extranjeros sin nacionalizarse cuenta como extranjero.",
     fetch: { kind: "ratio", a: { kind: "ine-serie", code: "ECP701" }, b: { kind: "ine-serie", code: "ECP4961" }, scale: 100 },
     ccaa: {
-      kind: "ine-tabla", table: 77019, nult: 12, scale: 100,
+      kind: "ine-tabla", table: 59587, nult: 48, scale: 100,
       match: ["Nacionalidad=Extranjera", "Todas las edades", "Sexo=Total"],
       div: ["Nacionalidad=Total", "Todas las edades", "Sexo=Total"],
     },
     prov: {
-      kind: "ine-tabla", table: 77023, nult: 12, scale: 100,
+      kind: "ine-tabla", table: 59591, nult: 48, scale: 100,
       match: ["Nacionalidad=Extranjera", "Todas las edades", "Sexo=Total"],
       div: ["Nacionalidad=Total", "Todas las edades", "Sexo=Total"],
     },

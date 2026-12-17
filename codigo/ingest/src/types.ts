@@ -121,6 +121,9 @@ export interface CcaaFetch {
   scale?: number;
   /** Últimos periodos que se piden, para tablas con miles de series. */
   nult?: number;
+  /** Fichero de `data/` (`{regions:[{code,points}]}`, escrito por un script) con los periodos que otra publicación de
+   * la fuente lleve por delante de la tabla: se añaden a cada territorio, como `con-adelanto` en la serie de España. */
+  adelanto?: string;
 }
 
 export interface IndicatorDef {
