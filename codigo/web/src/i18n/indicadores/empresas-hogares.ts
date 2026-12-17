@@ -32,6 +32,114 @@ const CEC: T4 = {
 };
 
 export default {
+  'dgoj-importe': {
+    en: ["Amount wagered online", "Monthly data for gambling operators licensed nationwide. The DGOJ publishes three months at a time. Winnings wagered again count again."],
+    ca: ["Import jugat en línia", "Dades mensuals dels operadors de joc d’àmbit estatal. La DGOJ publica tres mesos alhora. Els premis que es tornen a jugar es compten de nou."],
+    gl: ["Importe xogado en liña", "Datos mensuais dos operadores de xogo de ámbito estatal. A DGOJ publica tres meses de cada vez. Os premios que se volven xogar cóntanse de novo."],
+    eu: ["Sareko jokoan jokatutako dirua", "Estatu mailako joko operadoreen hileko datuak. DGOJk hiru hilabete batera argitaratzen ditu. Berriro jokatutako sariak berriro zenbatzen dira."],
+  },
+  'dgoj-margen': {
+    en: ["Gross gaming revenue online", "Monthly data for gambling operators licensed nationwide. The DGOJ publishes three months at a time. Before operating expenses."],
+    ca: ["Marge brut del joc en línia", "Dades mensuals dels operadors de joc d’àmbit estatal. La DGOJ publica tres mesos alhora. Abans de les despeses d’explotació."],
+    gl: ["Marxe bruta do xogo en liña", "Datos mensuais dos operadores de xogo de ámbito estatal. A DGOJ publica tres meses de cada vez. Antes dos gastos de explotación."],
+    eu: ["Sareko jokoaren marjina gordina", "Estatu mailako joko operadoreen hileko datuak. DGOJk hiru hilabete batera argitaratzen ditu. Ustiapen gastuak kendu aurretik."],
+  },
+  'dgoj-activas': {
+    en: ["Active online gambling accounts", "Monthly data for gambling operators licensed nationwide. The DGOJ publishes three months at a time. One person can use several accounts."],
+    ca: ["Comptes actius de joc en línia", "Dades mensuals dels operadors de joc d’àmbit estatal. La DGOJ publica tres mesos alhora. Una persona pot fer servir diversos comptes."],
+    gl: ["Contas activas de xogo en liña", "Datos mensuais dos operadores de xogo de ámbito estatal. A DGOJ publica tres meses de cada vez. Unha persoa pode usar varias contas."],
+    eu: ["Sareko jokoko kontu aktiboak", "Estatu mailako joko operadoreen hileko datuak. DGOJk hiru hilabete batera argitaratzen ditu. Pertsona batek hainbat kontu erabil ditzake."],
+  },
+  'dgoj-nuevas': {
+    en: ["New online gambling accounts", "Monthly data for gambling operators licensed nationwide. The DGOJ publishes three months at a time. One person can use several accounts."],
+    ca: ["Comptes nous de joc en línia", "Dades mensuals dels operadors de joc d’àmbit estatal. La DGOJ publica tres mesos alhora. Una persona pot fer servir diversos comptes."],
+    gl: ["Contas novas de xogo en liña", "Datos mensuais dos operadores de xogo de ámbito estatal. A DGOJ publica tres meses de cada vez. Unha persoa pode usar varias contas."],
+    eu: ["Sareko jokoko kontu berriak", "Estatu mailako joko operadoreen hileko datuak. DGOJk hiru hilabete batera argitaratzen ditu. Pertsona batek hainbat kontu erabil ditzake."],
+  },
+  'dgoj-depositos': {
+    en: ["Deposits into online gambling accounts", "Monthly data for gambling operators licensed nationwide. The DGOJ publishes three months at a time."],
+    ca: ["Dipòsits en comptes de joc en línia", "Dades mensuals dels operadors de joc d’àmbit estatal. La DGOJ publica tres mesos alhora."],
+    gl: ["Depósitos en contas de xogo en liña", "Datos mensuais dos operadores de xogo de ámbito estatal. A DGOJ publica tres meses de cada vez."],
+    eu: ["Sareko joko kontuetan sartutako dirua", "Estatu mailako joko operadoreen hileko datuak. DGOJk hiru hilabete batera argitaratzen ditu."],
+  },
+  'dgoj-retiradas': {
+    en: ["Withdrawals from online gambling accounts", "Monthly data for gambling operators licensed nationwide. The DGOJ publishes three months at a time."],
+    ca: ["Retirades de comptes de joc en línia", "Dades mensuals dels operadors de joc d’àmbit estatal. La DGOJ publica tres mesos alhora."],
+    gl: ["Retiradas de contas de xogo en liña", "Datos mensuais dos operadores de xogo de ámbito estatal. A DGOJ publica tres meses de cada vez."],
+    eu: ["Sareko joko kontuetatik ateratako dirua", "Estatu mailako joko operadoreen hileko datuak. DGOJk hiru hilabete batera argitaratzen ditu."],
+  },
+  'dgoj-marketing': {
+    en: ["Online gambling marketing expenses", "Monthly data for gambling operators licensed nationwide. The DGOJ publishes three months at a time. Includes advertising, bonuses, affiliates and sponsorship."],
+    ca: ["Despesa en màrqueting del joc en línia", "Dades mensuals dels operadors de joc d’àmbit estatal. La DGOJ publica tres mesos alhora. Inclou publicitat, bons, afiliats i patrocini."],
+    gl: ["Gasto en mercadotecnia do xogo en liña", "Datos mensuais dos operadores de xogo de ámbito estatal. A DGOJ publica tres meses de cada vez. Inclúe publicidade, bonos, afiliados e patrocinio."],
+    eu: ["Sareko jokoaren marketin gastua", "Estatu mailako joko operadoreen hileko datuak. DGOJk hiru hilabete batera argitaratzen ditu. Publizitatea, hobariak, afiliatuak eta babesa barne."],
+  },
+  'enesa-polizas': {
+    en: ["Agricultural insurance policies taken out", "Policies taken out in the year. Figures for some insurance lines in the latest report are provisional."],
+    ca: ["Pòlisses d’assegurança agrària contractades", "Pòlisses contractades durant l’any. Algunes línies de l’última memòria tenen dades provisionals."],
+    gl: ["Pólizas de seguro agrario contratadas", "Pólizas contratadas no ano. Algunhas liñas da última memoria teñen datos provisionais."],
+    eu: ["Kontratatutako nekazaritza aseguru polizak", "Urtean kontratatutako polizak. Azken txosteneko aseguru lerro batzuen datuak behin-behinekoak dira."],
+  },
+  'enesa-superficie': {
+    en: ["Land covered by agricultural insurance", "Policies taken out in the year. Figures for some insurance lines in the latest report are provisional."],
+    ca: ["Superfície amb assegurança agrària", "Pòlisses contractades durant l’any. Algunes línies de l’última memòria tenen dades provisionals."],
+    gl: ["Superficie con seguro agrario", "Pólizas contratadas no ano. Algunhas liñas da última memoria teñen datos provisionais."],
+    eu: ["Nekazaritza aseguruak estalitako azalera", "Urtean kontratatutako polizak. Azken txosteneko aseguru lerro batzuen datuak behin-behinekoak dira."],
+  },
+  'enesa-capital': {
+    en: ["Capital covered by agricultural insurance", "Policies taken out in the year. Figures for some insurance lines in the latest report are provisional."],
+    ca: ["Capital assegurat per l’assegurança agrària", "Pòlisses contractades durant l’any. Algunes línies de l’última memòria tenen dades provisionals."],
+    gl: ["Capital asegurado polo seguro agrario", "Pólizas contratadas no ano. Algunhas liñas da última memoria teñen datos provisionais."],
+    eu: ["Nekazaritza aseguruaren kapital aseguratua", "Urtean kontratatutako polizak. Azken txosteneko aseguru lerro batzuen datuak behin-behinekoak dira."],
+  },
+  'enesa-indemnizaciones': {
+    en: ["Agricultural insurance payouts", "Policies taken out in the year. Figures for some insurance lines in the latest report are provisional. Excludes assessment costs."],
+    ca: ["Indemnitzacions de l’assegurança agrària", "Pòlisses contractades durant l’any. Algunes línies de l’última memòria tenen dades provisionals. Exclou el cost dels peritatges."],
+    gl: ["Indemnizacións do seguro agrario", "Pólizas contratadas no ano. Algunhas liñas da última memoria teñen datos provisionais. Exclúe o custo das peritaxes."],
+    eu: ["Nekazaritza aseguruaren kalte ordainak", "Urtean kontratatutako polizak. Azken txosteneko aseguru lerro batzuen datuak behin-behinekoak dira. Peritazio gastuak kanpo geratzen dira."],
+  },
+  'bibliotecas-censo': {
+    en: ["Libraries in the census", "The Ministry of Culture surveys all types of libraries every two years. Includes libraries that did not respond."],
+    ca: ["Biblioteques censades", "El Ministeri de Cultura estudia tots els tipus de biblioteques cada dos anys. Inclou les biblioteques que no van respondre."],
+    gl: ["Bibliotecas censadas", "O Ministerio de Cultura estuda todos os tipos de bibliotecas cada dous anos. Inclúe as bibliotecas que non responderon."],
+    eu: ["Erroldatutako liburutegiak", "Kultura Ministerioak bi urtean behin aztertzen ditu mota guztietako liburutegiak. Erantzun ez duten liburutegiak ere barne."],
+  },
+  'bibliotecas-visitas': {
+    en: ["In-person library visits", "The Ministry of Culture surveys all types of libraries every two years. Each visit counts separately."],
+    ca: ["Visites presencials a biblioteques", "El Ministeri de Cultura estudia tots els tipus de biblioteques cada dos anys. Cada visita compta per separat."],
+    gl: ["Visitas presenciais ás bibliotecas", "O Ministerio de Cultura estuda todos os tipos de bibliotecas cada dous anos. Cada visita cóntase por separado."],
+    eu: ["Liburutegietara egindako bisitak", "Kultura Ministerioak bi urtean behin aztertzen ditu mota guztietako liburutegiak. Bisita bakoitza bereiz zenbatzen da."],
+  },
+  'bibliotecas-prestamos': {
+    en: ["Printed books borrowed for home use", "The Ministry of Culture surveys all types of libraries every two years. Excludes digital loans."],
+    ca: ["Préstecs domiciliaris de llibres impresos", "El Ministeri de Cultura estudia tots els tipus de biblioteques cada dos anys. Exclou els préstecs digitals."],
+    gl: ["Préstamos domiciliarios de libros impresos", "O Ministerio de Cultura estuda todos os tipos de bibliotecas cada dous anos. Exclúe os préstamos dixitais."],
+    eu: ["Etxera eramateko liburu inprimatuen maileguak", "Kultura Ministerioak bi urtean behin aztertzen ditu mota guztietako liburutegiak. Mailegu digitalak kanpo geratzen dira."],
+  },
+  'cine-estrenos': {
+    en: ["Films released in cinemas", "Annual figures for cinemas in Spain, covering films of all nationalities."],
+    ca: ["Pel·lícules estrenades als cinemes", "Dades anuals dels cinemes d’Espanya per a pel·lícules de totes les nacionalitats."],
+    gl: ["Películas estreadas nos cines", "Datos anuais dos cines de España para películas de todas as nacionalidades."],
+    eu: ["Zinema aretoetan estreinatutako filmak", "Espainiako zinema aretoen urteko datuak, herrialde guztietako filmak barne."],
+  },
+  'cine-recaudacion': {
+    en: ["Cinema box office revenue", "Annual figures for cinemas in Spain, covering films of all nationalities."],
+    ca: ["Recaptació dels cinemes", "Dades anuals dels cinemes d’Espanya per a pel·lícules de totes les nacionalitats."],
+    gl: ["Recadación dos cines", "Datos anuais dos cines de España para películas de todas as nacionalidades."],
+    eu: ["Zinema aretoetako diru bilketa", "Espainiako zinema aretoen urteko datuak, herrialde guztietako filmak barne."],
+  },
+  'cine-media': {
+    en: ["Average box office revenue per admission", "Annual figures for cinemas in Spain, covering films of all nationalities. Includes discounts and promotions. Available since 2020."],
+    ca: ["Recaptació mitjana per espectador de cinema", "Dades anuals dels cinemes d’Espanya per a pel·lícules de totes les nacionalitats. Inclou descomptes i promocions. Disponible des del 2020."],
+    gl: ["Recadación media por espectador de cine", "Datos anuais dos cines de España para películas de todas as nacionalidades. Inclúe descontos e promocións. Dispoñible desde 2020."],
+    eu: ["Batez besteko diru bilketa zinemako ikusleko", "Espainiako zinema aretoen urteko datuak, herrialde guztietako filmak barne. Deskontuak eta eskaintzak barne. 2020tik eskuragarri."],
+  },
+  'licencias-mujeres': {
+    en: ["Women’s sports federation licences", "Year-end licences. One person can have several. Spain includes licences without a regional allocation."],
+    ca: ["Llicències esportives federades femenines", "Llicències a final d’any. Una persona en pot tenir diverses. Espanya inclou les que no tenen comunitat assignada."],
+    gl: ["Licenzas deportivas federadas femininas", "Licenzas a finais de ano. Unha persoa pode ter varias. España inclúe as que non teñen comunidade asignada."],
+    eu: ["Emakumeen kirol federazioetako lizentziak", "Urte amaierako lizentziak. Pertsona batek hainbat izan ditzake. Espainiako datuak erkidegorik gabekoak ere jasotzen ditu."],
+  },
   "sociedades-creadas": {
     en: ["Companies created", "Commercial companies incorporated each month."],
     ca: ["Empreses creades", "Societats mercantils que es constitueixen cada mes."],

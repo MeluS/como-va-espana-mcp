@@ -4,6 +4,31 @@ import { leerInversionOCDE } from '../../../ingest/src/sources/oecd.ts';
 import { mediaDiariaOmie } from '../../../ingest/src/sources/omie.ts';
 
 export async function probarIndicadores({ caso, llamar, leer }) {
+  await caso('Juego, seguros, telecomunicaciones, alimentación, cultura y deporte conservan sus fuentes y cifras', async () => {
+    for (const [org, periodo, claves] of [
+      ['dgoj', '2026-09', ['importe', 'margen', 'activas', 'nuevas', 'depositos', 'retiradas', 'marketing']],
+      ['oaut', '2025', ['recibidas', 'resueltas']],
+      ['enesa', '2025', ['polizas', 'superficie', 'capital', 'indemnizaciones']],
+      ['aesan', '2025', ['expedientes', 'alertas', 'rechazos']],
+      ['bibliotecas', '2024', ['censo', 'visitas', 'prestamos']],
+      ['cine', '2025', ['estrenos', 'recaudacion', 'media']],
+      ['licencias', '2025', ['mujeres']],
+    ]) {
+      for (const clave of claves) {
+        const indicador = org + '-' + clave;
+        const { o } = await llamar('buscar_indicadores', { consulta: indicador });
+        assert.ok(o.indicadores.some(i => i.id === indicador), indicador);
+        const { o: dato } = await llamar('consultar_indicador', { indicador, desde: periodo, hasta: periodo });
+        const p = (await leer('data/series/' + indicador + '.json')).points.find(p => p.t === periodo);
+        assert.equal(dato.dato_del_intervalo.valor, p.v, indicador);
+        if (org === 'dgoj') assert.equal(dato.indicador.cadencia_publicacion, 'trimestral');
+        if (org === 'bibliotecas') assert.equal(dato.indicador.cadencia_publicacion, 'bienal');
+        assert.equal(dato.dato_del_intervalo.fuente.url, p.origen.url, indicador);
+        assert.match(dato.licencia, /https:/);
+        assert.doesNotMatch(dato.licencia, /CC BY/);
+      }
+    }
+  });
   await caso('Las cinco fuentes nuevas conservan la observación, procedencia y condiciones de uso en el MCP', async () => {
     for (const [org, periodo, claves] of [
       ['fogasa', '2026-11', ['expedientes', 'trabajadores', 'salarios', 'indemnizaciones', 'importe']],

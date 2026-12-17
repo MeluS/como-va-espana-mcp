@@ -218,7 +218,7 @@ function refs(f: Fetch, def: IndicatorDef, role?: string): SeriesRef[] {
     case "ss-nacional":
       return r({ org: "Seguridad Social", code: `banco de datos PX «Afiliados en alta laboral», total nacional${f.regimen ? ", regímenes de autónomos (con y sin SETA)" : ""} (${f.cuenta === "media" ? "media mensual" : "último día del mes"})`, url: "https://w6.seg-social.es/PXWeb/pxweb/es/" });
     case "static":
-      if (f.script === "scripts/estadisticas_publicas.py") return r({ org: def.source.split(",")[0], code: def.name, url: def.source_url });
+      if (f.script === "scripts/mercados_sociedad.py" || f.script === "scripts/estadisticas_publicas.py") return r({ org: def.source.split(",")[0], code: def.name, url: def.source_url });
       return r(POR_INDICADOR[def.id] ?? SCRIPT[f.script] ?? { org: def.source, code: `elaborada con ${f.script} a partir de la fuente`, ...(def.source_url ? { url: def.source_url } : {}) });
   }
 }
@@ -277,6 +277,7 @@ export function regionRef(spec: RegionFetch, def: IndicatorDef): SeriesRef {
     case "ine-op":
       return { org: "INE", code: `series «<comunidad>. ${spec.nombre}. Dato base» de la operación ${spec.op}`, url: `https://servicios.ine.es/wstempus/js/ES/SERIES_OPERACION/${spec.op}` };
     case "static":
+      if (spec.script === "scripts/mercados_sociedad.py") return { org: def.source.split(",")[0], code: def.name + " por comunidad autónoma", url: def.source_url };
       if (spec.script === "scripts/estadisticas_publicas.py") return { org: "FOGASA", code: def.name + (spec === def.ccaa ? ", suma de las provincias de cada comunidad" : ", cuadro mensual por provincia"), url: def.source_url };
       return POR_INDICADOR[def.id] ?? SCRIPT[spec.script] ?? { org: def.source, code: `elaborada con ${spec.script} a partir de la fuente`, ...(def.source_url ? { url: def.source_url } : {}) };
   }

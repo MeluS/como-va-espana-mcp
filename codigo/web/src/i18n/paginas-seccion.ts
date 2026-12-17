@@ -209,6 +209,11 @@ export const TEXTOS_SECCION: Record<string, Cuatro> = {
   'Hoteles': ['Hotels', 'Hotels', 'Hoteis', 'Hotelak'],
   'Los viajes de los que viven en España': ['Trips by people living in Spain', 'Els viatges dels qui viuen a Espanya', 'As viaxes dos que viven en España', 'Espainian bizi direnen bidaiak'],
   'El campo: agricultura y ganadería': ['Farming: agriculture and livestock', 'El camp: agricultura i ramaderia', 'O campo: agricultura e gandaría', 'Landa: nekazaritza eta abeltzaintza'],
+  "Juego en línea": ["Online gambling", "Joc en línia", "Xogo en liña", "Sareko jokoa"],
+  "Seguro agrario": ["Agricultural insurance", "Assegurança agrària", "Seguro agrario", "Nekazaritza asegurua"],
+  "Bibliotecas": ["Libraries", "Biblioteques", "Bibliotecas", "Liburutegiak"],
+  "Reclamaciones de telecomunicaciones": ["Telecom complaints", "Reclamacions de telecomunicacions", "Reclamacións de telecomunicacións", "Telekomunikazio erreklamazioak"],
+  "Seguridad alimentaria": ["Food safety", "Seguretat alimentària", "Seguridade alimentaria", "Elikadura segurtasuna"],
   'Cultura y deporte': ['Culture and sport', 'Cultura i esport', 'Cultura e deporte', 'Kultura eta kirola'],
   // Precios
   'La inflación': ['Inflation', 'La inflació', 'A inflación', 'Inflazioa'],

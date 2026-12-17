@@ -93,6 +93,30 @@ const AMBIG = new Set(('alameda alamo aldea antigua ares barrios blanca camas ca
 type Topic = { k: string[]; ids: string[]; weak?: boolean };
 /** Temas: cómo lo dice la gente y a qué indicadores lleva, del más general al más concreto. */
 const TOPICS: Topic[] = [
+  { k: ['juego online', 'juego en linea', 'apuestas online', 'apuestas en linea', 'dgoj'], ids: ['dgoj-importe', 'dgoj-margen', 'dgoj-activas', 'dgoj-nuevas', 'dgoj-depositos', 'dgoj-retiradas', 'dgoj-marketing'], weak: true },
+  { k: ['importe jugado', 'dinero se apuesta online', 'dinero se aposto online', 'se aposto en linea', 'dinero se juega online'], ids: ['dgoj-importe'] },
+  { k: ['margen bruto del juego', 'ggr'], ids: ['dgoj-margen'] },
+  { k: ['cuentas activas de juego', 'cuentas de juego activas'], ids: ['dgoj-activas'] },
+  { k: ['cuentas nuevas de juego', 'nuevas cuentas de juego'], ids: ['dgoj-nuevas'] },
+  { k: ['depositos en cuentas de juego', 'depositos de juego'], ids: ['dgoj-depositos'] },
+  { k: ['retiradas de cuentas de juego', 'retiradas de juego'], ids: ['dgoj-retiradas'] },
+  { k: ['marketing de juego', 'marketing del juego online'], ids: ['dgoj-marketing'] },
+  { k: ['oaut', 'reclamaciones de telecomunicaciones', 'quejas de telecomunicaciones', 'oficina de telecomunicaciones', 'autoridades de telecomunicaciones'], ids: ['oaut-recibidas', 'oaut-resueltas'] },
+  { k: ['seguro agrario', 'seguros agrarios', 'enesa', 'agroseguro'], ids: ['enesa-polizas', 'enesa-superficie', 'enesa-capital', 'enesa-indemnizaciones'], weak: true },
+  { k: ['polizas agrarias', 'polizas de seguro agrario'], ids: ['enesa-polizas'] },
+  { k: ['superficie con seguro agrario', 'hectareas aseguradas'], ids: ['enesa-superficie'] },
+  { k: ['capital asegurado agrario', 'capital del seguro agrario'], ids: ['enesa-capital'] },
+  { k: ['agricultores por los siniestros asegurados', 'indemnizaciones agrarias', 'indemnizaciones del seguro agrario'], ids: ['enesa-indemnizaciones'] },
+  { k: ['aesan', 'sciri', 'red de alerta alimentaria'], ids: ['aesan-expedientes', 'aesan-alertas', 'aesan-rechazos'], weak: true },
+  { k: ['alertas alimentarias', 'alertas del sciri'], ids: ['aesan-alertas'] },
+  { k: ['rechazos alimentarios', 'rechazos de alimentos en frontera'], ids: ['aesan-rechazos'] },
+  { k: ['bibliotecas', 'bibliotecas censadas'], ids: ['bibliotecas-censo', 'bibliotecas-visitas', 'bibliotecas-prestamos'] },
+  { k: ['visitas a bibliotecas', 'visitas en sala a bibliotecas'], ids: ['bibliotecas-visitas'] },
+  { k: ['prestamos de libros impresos', 'libros impresos prestaron', 'libros se prestan en las bibliotecas', 'prestamos domiciliarios de libros impresos'], ids: ['bibliotecas-prestamos'] },
+  { k: ['estrenos de cine', 'peliculas estrenadas', 'peliculas se estrenaron'], ids: ['cine-estrenos'] },
+  { k: ['recaudacion de cine', 'recaudacion de los cines', 'taquilla de cine', 'taquilla', 'recaudan los cines espanoles', 'recaudan los cines', 'recaudaron los cines', 'recaudo el cine'], ids: ['cine-recaudacion'] },
+  { k: ['recaudacion media por espectador', 'recaudacion por espectador de cine'], ids: ['cine-media'] },
+  { k: ['licencias deportivas femeninas', 'licencias federadas femeninas', 'licencias federadas de mujeres', 'licencias deportivas federadas femeninas'], ids: ['licencias-mujeres'] },
   { k: ['fogasa', 'fondo de garantia salarial'], ids: ['fogasa-importe', 'fogasa-salarios', 'fogasa-indemnizaciones', 'fogasa-trabajadores', 'fogasa-expedientes'] },
   { k: ['patentes nacionales', 'patente nacional', 'patentes oepm', 'solicitudes de patentes nacionales'], ids: ['oepm-patentes'] },
   { k: ['modelos de utilidad', 'modelo de utilidad'], ids: ['oepm-modelos-utilidad'] },
@@ -222,7 +246,7 @@ const TOPICS: Topic[] = [
   { k: ['presupuesto de la ue', 'contribuyente neto', 'cuanto aporta espana a la ue', 'cuanto recibe espana de la ue', 'saldo con la ue', 'fondos europeos', 'dinero de europa', 'next generation'], ids: ['ue-saldo-presupuesto', 'ue-saldo-con-ngeu', 'ue-gasto-espana', 'ue-ngeu-espana', 'ue-aportacion-espana'] },
   { k: ['sueldo del alcalde', 'sueldo alcalde', 'cuanto cobra el alcalde', 'cuanto gana el alcalde', 'salario del alcalde', 'sueldo de los alcaldes', 'alcaldes que mas cobran'], ids: ['sueldo-alcalde'] },
   { k: ['proyeccion de poblacion', 'proyecciones de poblacion', 'cuantos seremos', 'poblacion en 2050', 'poblacion futura', 'cuantos habitantes habra'], ids: ['poblacion', 'mayores-65-pct'] },
-  { k: ['cine', 'espectadores de cine', 'ir al cine', 'entradas de cine', 'taquilla', 'salas de cine'], ids: ['cine-espectadores', 'cine-cuota-espanola'] },
+  { k: ['cine', 'espectadores de cine', 'ir al cine', 'entradas de cine', 'salas de cine'], ids: ['cine-espectadores', 'cine-cuota-espanola'] },
   { k: ['cine espanol', 'peliculas espanolas', 'cuota del cine espanol'], ids: ['cine-cuota-espanola', 'cine-espectadores'] },
   { k: ['libros', 'libros publicados', 'libros editados', 'isbn', 'editoriales', 'titulos publicados'], ids: ['libros-editados'] },
   { k: ['museos', 'visitantes de museos', 'visitas a museos'], ids: ['museos-visitantes'] },
@@ -788,6 +812,31 @@ export function parse(q: string, ix: AskIndex): Parsed {
     for (const k of best.at) used[k] = true;
     // El verbo puede separar la medida del organismo («salarios que pagó FOGASA»).
     const texto = all.join(' ');
+    // El verbo y el organismo pueden separar la medida del tema.
+    const tema = out.ids[0] ?? '';
+    if (tema.startsWith('dgoj-')) {
+      const medidas = [
+        ['activas', 'activas'], ['nuevas', 'nuevas'], ['margen', 'margen'], ['marketing', 'marketing'],
+        ['depositos', 'depositos'], ['retiradas', 'retiradas'], ['ingresaron', 'depositos'], ['retiraron', 'retiradas'],
+        ['ingreso', 'depositos'], ['retiro', 'retiradas'],
+      ].filter(([palabra]) => all.includes(palabra));
+      if (medidas.length === 1) out.ids = ['dgoj-' + medidas[0][1]];
+    }
+    if (tema.startsWith('enesa-')) {
+      if (all.includes('capital')) out.ids = ['enesa-capital'];
+      else if (/\b(superficie|hectareas)\b/.test(texto)) out.ids = ['enesa-superficie'];
+      else if (/\b(indemnizaciones|indemnizo|abono|pago)\b/.test(texto)) out.ids = ['enesa-indemnizaciones'];
+    }
+    if (tema.startsWith('oaut-') && /\b(resueltas|resolvio|resolvieron)\b/.test(texto)) out.ids = ['oaut-resueltas'];
+    if (tema.startsWith('aesan-')) {
+      if (all.includes('rechazos')) out.ids = ['aesan-rechazos'];
+      else if (all.includes('alertas')) out.ids = ['aesan-alertas'];
+    }
+    if (tema.startsWith('bibliotecas-')) {
+      if (all.includes('visitas')) out.ids = ['bibliotecas-visitas'];
+      else if (all.includes('impresos') && /\b(prestaron|prestamos)\b/.test(texto)) out.ids = ['bibliotecas-prestamos'];
+    }
+    if (tema.startsWith('licencias-') && /\b(femeninas|mujeres)\b/.test(texto)) out.ids = ['licencias-mujeres'];
     if (all.includes('oepm') && !/\beuropeas?\b/.test(texto)) {
       if (all.includes('marcas')) out.ids = ['oepm-marcas'];
       else if (all.includes('patentes')) out.ids = ['oepm-patentes'];
@@ -901,6 +950,24 @@ export function parse(q: string, ix: AskIndex): Parsed {
         if (cita && (w === sigla || w === 'segun' || w === 'registro')) return false;
         // «Registraron» no cambia la medida. «Registrado» sí distingue el paro registrado de la tasa.
         if (/^(?:registraron|contabilizaron|contabilizo|disponibles?)$/.test(w)) return false;
+        if (id?.startsWith('dgoj-')) {
+          if (/^(?:dgoj|juego|online|linea|operadores)$/.test(w) || w === id.slice(5)) return false;
+          if (id === 'dgoj-activas' || id === 'dgoj-nuevas') return !/^(cuentas|estuvieron|abrieron)$/.test(w);
+          if (id === 'dgoj-depositos') return !/^(?:dinero|euros|importe|cuentas|ingreso|ingresaron)$/.test(w);
+          if (id === 'dgoj-retiradas') return !/^(?:dinero|euros|importe|cuentas|retiro|retiraron)$/.test(w);
+          return !/^(?:dinero|euros|importe|apuesta|aposto|apostaron|jugo|jugado|juega)$/.test(w);
+        }
+        if (id?.startsWith('oaut-')) return !/^(?:oaut|oficina|telecomunicaciones|reclamaciones|usuario|atencion)$/.test(w)
+          && !(id === 'oaut-resueltas' ? /^(resolvio|resolvieron|resueltas)$/ : /^(recibio|recibidas|recibieron|reciben)$/).test(w);
+        if (id?.startsWith('enesa-')) return !/^(?:agrario|seguro|enesa|agroseguro|seguros|agrarios|euros|asegurado|aseguradas|contrataron|contratadas)$/.test(w)
+          && w !== id.slice(6) && !(id === 'enesa-indemnizaciones' && /^(?:pago|abono|indemnizo|cobran)$/.test(w));
+        if (id?.startsWith('aesan-')) return !/^(?:aesan|sciri|red|alimentaria|alimentarias|registrado|gestiono|gestionaron|tramito|frontera)$/.test(w) && w !== id.slice(6);
+        if (id?.startsWith('bibliotecas-')) return !/^(?:bibliotecas|censo|censadas|espanolas|recibieron)$/.test(w)
+          && !(id === 'bibliotecas-visitas' && w === 'visitas')
+          && !(id === 'bibliotecas-prestamos' && /^(?:libros|impresos|prestaron|domicilio|domiciliarios)$/.test(w));
+        if (id === 'licencias-mujeres') return !/^(?:mujeres|licencias|deportivas|federadas|femeninas|tuvieron)$/.test(w);
+        if (id === 'cine-estrenos') return !/^(?:peliculas|estrenaron|cines|salas|cine)$/.test(w);
+        if (id === 'cine-recaudacion') return !/^(?:recaudaron|recaudo|ingresos|cines|salas|cine|euros|dinero)$/.test(w);
         if (id?.startsWith('fogasa-')) return !/^(?:fogasa|pago|pagado|pagados|abonados|abono|abonado|euros|dinero|importe|recibieron|cobraron|pagos|tramito|fondo|garantia|salarial)$/.test(w) && w !== id.slice(7);
         if (id?.startsWith('oepm-')) return !/^(?:solicitudes|solicitaron|recibio|pidieron|presentaron|ante|oepm)$/.test(w);
         if (id?.startsWith('ccs-')) return !/^(?:expedientes|indemnizo|indemnizaciones|importe|euros|consorcio|ccs|inundaciones|inundacion|tramito|bienes|danos)$/.test(w);
@@ -917,6 +984,13 @@ export function parse(q: string, ix: AskIndex): Parsed {
     }
     else out.unknown = left;
   }
+  // Palabras que en otras preguntas son de relleno cambian aquí la unidad solicitada.
+  const medida = out.ids[0] ?? '';
+  if (/^(?:dgoj-|licencias-mujeres|bibliotecas-|aesan-)/.test(medida) &&
+      all.some(w => /^(?:personas?|jugadores?|usuari[oa]s?|deportistas?)$/.test(w))) out.unknown.push('personas');
+  if (medida.startsWith('dgoj-') && !['dgoj-activas', 'dgoj-nuevas'].includes(medida) &&
+      all.some(w => /^(?:cuantas|cuantos|numero)$/.test(w)) && !all.includes('euros')) out.unknown.push('recuento');
+  if (medida === 'cine-espectadores' && all.some(w => /^(?:precio|cuesta|cuestan|costaba)$/.test(w))) out.unknown.push('precio');
   // Un expediente no equivale a una inundación. Una notificación puede ser una modificación de otra.
   if (out.ids[0]?.startsWith('ccs-') && all.includes('cuantas') && all.includes('inundaciones')) out.unknown.push('inundaciones');
   if (out.ids[0] === 'aepd-notificaciones' && all.includes('cuantas') && all.includes('brechas') && !all.includes('notificaciones')) out.unknown.push('brechas');
@@ -1076,7 +1150,7 @@ export function target(p: Parsed, ix: AskIndex): { id: string; level: Level; cod
   if (!p.ids.length) return null;
   // Con palabras sin entender y sin lugar («ley de vivienda») es más probable que se busque una página que un dato.
   // En las series con distintos recuentos, mencionar España tampoco justifica dar el total si se pide un desglose desconocido.
-  if (p.unknown.length && (!p.place || /^(?:incibe|fogasa|ccs|oepm|aemps|aepd)-/.test(p.ids[0]))) return null;
+  if (p.unknown.length && (!p.place || /^(?:incibe|fogasa|ccs|oepm|aemps|aepd|enesa|oaut|aesan|bibliotecas|dgoj|cine|licencias)-/.test(p.ids[0]))) return null;
   const place = p.place;
   if (!place || place.level === 'es') return { id: p.ids[0], level: 'es', code: '', fallback: false };
   const direct = p.ids.find((id) => hasLevel(ix, id, place.level));

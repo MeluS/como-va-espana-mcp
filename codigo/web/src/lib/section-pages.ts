@@ -110,7 +110,10 @@ export const SECTION_PAGES: Record<string, SectionPage> = {
       { title: 'Hoteles', ids: ['pernoctaciones-hoteleras', 'viajeros-hoteles', 'ocupacion-hotelera', 'precio-habitacion-hotel'] },
       { title: 'Los viajes de los que viven en España', ids: ['viajes-residentes', 'personas-viajeras'] },
       { title: 'El campo: agricultura y ganadería', ids: ['renta-agraria', 'precio-tierra', 'cabezas-porcino', 'cabezas-bovino', 'cabezas-ovino', 'cabezas-caprino'] },
-      { title: 'Cultura y deporte', ids: ['cine-espectadores', 'cine-cuota-espanola', 'libros-editados', 'museos-visitantes', 'gasto-cultura-ccaa-habitante', 'licencias-federadas', 'licencias-federadas-por-mil'] },
+      { title: 'Juego en línea', ids: ['dgoj-importe', 'dgoj-margen', 'dgoj-activas', 'dgoj-nuevas', 'dgoj-depositos', 'dgoj-retiradas', 'dgoj-marketing'] },
+      { title: 'Seguro agrario', ids: ['enesa-polizas', 'enesa-superficie', 'enesa-capital', 'enesa-indemnizaciones'] },
+      { title: 'Bibliotecas', ids: ['bibliotecas-censo', 'bibliotecas-visitas', 'bibliotecas-prestamos'] },
+      { title: 'Cultura y deporte', ids: ['cine-espectadores', 'cine-cuota-espanola', 'cine-estrenos', 'cine-recaudacion', 'cine-media', 'libros-editados', 'museos-visitantes', 'gasto-cultura-ccaa-habitante', 'licencias-federadas', 'licencias-federadas-por-mil', 'licencias-mujeres'] },
     ],
   },
   precios: {
@@ -253,6 +256,8 @@ export const SECTION_PAGES: Record<string, SectionPage> = {
       { title: 'Corrupción en los tribunales', ids: ['corrupcion-acusados', 'corrupcion-sentencias', 'corrupcion-condenas-pct'] },
       { title: 'Cuánto tarda la justicia', ids: ['justicia-duracion-civil', 'justicia-duracion-instruccion', 'justicia-duracion-penal', 'justicia-duracion-contencioso', 'justicia-duracion-social', 'justicia-duracion-despidos'] },
       { title: 'Seguridad', ids: ['criminalidad-tasa', 'criminalidad-infracciones', 'criminalidad-homicidios', 'delitos-odio', 'delitos-odio-tasa', 'muertes-trafico', 'fallecidos-trafico', 'siniestros-trafico-victimas', 'heridos-hospitalizados-trafico'] },
+      { title: 'Reclamaciones de telecomunicaciones', ids: ['oaut-recibidas', 'oaut-resueltas'] },
+      { title: 'Seguridad alimentaria', ids: ['aesan-expedientes', 'aesan-alertas', 'aesan-rechazos'] },
       { title: 'Ciberseguridad', ids: ['incibe-incidentes', 'incibe-fraude', 'incibe-phishing', 'incibe-ransomware', 'incibe-sistemas-vulnerables', 'incibe-consultas-017', 'aepd-notificaciones'] },
       // Eurostat va años por detrás de Interior: solo para comparar con la UE.
       { title: 'Seguridad: para comparar con la UE', ids: ['homicidios'] },

@@ -46,6 +46,36 @@ const PISA = (area: T4, nombre: T4): Fila => f(
   });
 
 export default {
+  'oaut-recibidas': {
+    en: ["Telecom complaints received", "Annual cases handled by the Telecom User Office. Resolved cases can include complaints from previous years."],
+    ca: ["Reclamacions de telecomunicacions rebudes", "Expedients anuals de l’Oficina d’Atenció a l’Usuari de Telecomunicacions. Els resolts poden incloure reclamacions d’anys anteriors."],
+    gl: ["Reclamacións de telecomunicacións recibidas", "Expedientes anuais da Oficina de Atención ao Usuario de Telecomunicacións. Os resoltos poden incluír reclamacións de anos anteriores."],
+    eu: ["Jasotako telekomunikazio erreklamazioak", "Telekomunikazio Erabiltzaileen Bulegoko urteko espedienteak. Ebatzitakoak aurreko urteetakoak izan daitezke."],
+  },
+  'oaut-resueltas': {
+    en: ["Telecom complaints resolved", "Annual cases handled by the Telecom User Office. Resolved cases can include complaints from previous years."],
+    ca: ["Reclamacions de telecomunicacions resoltes", "Expedients anuals de l’Oficina d’Atenció a l’Usuari de Telecomunicacions. Els resolts poden incloure reclamacions d’anys anteriors."],
+    gl: ["Reclamacións de telecomunicacións resoltas", "Expedientes anuais da Oficina de Atención ao Usuario de Telecomunicacións. Os resoltos poden incluír reclamacións de anos anteriores."],
+    eu: ["Ebatzitako telekomunikazio erreklamazioak", "Telekomunikazio Erabiltzaileen Bulegoko urteko espedienteak. Ebatzitakoak aurreko urteetakoak izan daitezke."],
+  },
+  'aesan-expedientes': {
+    en: ["Food alert network cases", "Annual SCIRI cases involving Spain. The network records alerts, information notices, border rejections and news."],
+    ca: ["Expedients de la xarxa d’alerta alimentària", "Expedients anuals del SCIRI amb participació d’Espanya. La xarxa registra alertes, informacions, rebutjos a la frontera i novetats."],
+    gl: ["Expedientes da rede de alerta alimentaria", "Expedientes anuais do SCIRI con implicación de España. A rede rexistra alertas, informacións, rexeitamentos na fronteira e novidades."],
+    eu: ["Elikadura alerten sareko espedienteak", "Espainiari dagozkion SCIRIren urteko espedienteak. Sareak alertak, informazioak, mugako ukapenak eta berriak jasotzen ditu."],
+  },
+  'aesan-alertas': {
+    en: ["Food alerts handled by SCIRI", "Annual SCIRI cases involving Spain. The network records alerts, information notices, border rejections and news. Only some alerts are published for consumers."],
+    ca: ["Alertes alimentàries gestionades pel SCIRI", "Expedients anuals del SCIRI amb participació d’Espanya. La xarxa registra alertes, informacions, rebutjos a la frontera i novetats. Només algunes alertes es publiquen per als consumidors."],
+    gl: ["Alertas alimentarias xestionadas polo SCIRI", "Expedientes anuais do SCIRI con implicación de España. A rede rexistra alertas, informacións, rexeitamentos na fronteira e novidades. Só algunhas alertas se publican para os consumidores."],
+    eu: ["SCIRIk kudeatutako elikadura alertak", "Espainiari dagozkion SCIRIren urteko espedienteak. Sareak alertak, informazioak, mugako ukapenak eta berriak jasotzen ditu. Alerta batzuk soilik argitaratzen dira kontsumitzaileentzat."],
+  },
+  'aesan-rechazos': {
+    en: ["Food border rejections", "Annual SCIRI cases involving Spain. The network records alerts, information notices, border rejections and news."],
+    ca: ["Rebutjos alimentaris a la frontera", "Expedients anuals del SCIRI amb participació d’Espanya. La xarxa registra alertes, informacions, rebutjos a la frontera i novetats."],
+    gl: ["Rexeitamentos alimentarios na fronteira", "Expedientes anuais do SCIRI con implicación de España. A rede rexistra alertas, informacións, rexeitamentos na fronteira e novidades."],
+    eu: ["Mugan baztertutako elikagaien espedienteak", "Espainiari dagozkion SCIRIren urteko espedienteak. Sareak alertak, informazioak, mugako ukapenak eta berriak jasotzen ditu."],
+  },
   'aepd-notificaciones': {
     en: ["Personal data breach notifications to the AEPD", "Notifications via all channels, including amendments. The latest table covering each month is used. A breach may generate several notifications."],
     ca: ["Notificacions de bretxes de dades personals a l’AEPD", "Notificacions de tots els canals, incloses les modificacions. S’utilitza la darrera taula que recull cada mes. Una bretxa pot generar diverses notificacions."],

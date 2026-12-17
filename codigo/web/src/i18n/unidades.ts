@@ -1,6 +1,14 @@
 // Unidades del catálogo en inglés, catalán, gallego y euskera: [en, ca, gl, eu]. Las que se escriben igual en todas
 // las lenguas (%, €, GWh, MW, ‰, µg/m³…) no están: se usa la del catálogo. Traducción hecha a mano.
 export const UNIDADES: Record<string, [string, string, string, string]> = {
+  "cuentas": ["accounts", "comptes", "contas", "kontu"],
+  "pólizas": ["policies", "pòlisses", "pólizas", "poliza"],
+  "millones de hectáreas": ["million hectares", "milions d’hectàrees", "millóns de hectáreas", "milioi hektarea"],
+  "alertas": ["alerts", "alertes", "alertas", "alerta"],
+  "bibliotecas": ["libraries", "biblioteques", "bibliotecas", "liburutegi"],
+  "miles de visitas": ["thousand visits", "milers de visites", "miles de visitas", "mila bisita"],
+  "préstamos": ["loans", "préstecs", "préstamos", "mailegu"],
+  "películas": ["films", "pel·lícules", "películas", "film"],
   '$/barril': ['$/barrel', '$/barril', '$/barril', '$/upela'],
   '$/onza': ['$/ounce', '$/unça', '$/onza', '$/ontza'],
   '% al año': ['% a year', '% l\'any', '% ao ano', 'urtean'],
