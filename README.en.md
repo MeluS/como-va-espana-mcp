@@ -43,7 +43,7 @@ It is in [Claude's connector directory](https://claude.ai/directory/connectors/c
 
 ## What it is
 
-[¿Cómo va España?](https://comovaespana.es) ("How is Spain doing?") brings together the country's official data on a single website, without opinion: <!-- inicio:n_en -->680+<!-- fin:n_en --> indicators with their full history, the figure for every municipality, province and region, the comparison with the European Union, each Prime Minister's record, the Government, Congress, elections, polls, the CIS, the laws in the BOE and the state budget.
+[¿Cómo va España?](https://comovaespana.es) ("How is Spain doing?") brings together the country's official data on a single website, without opinion: <!-- inicio:n_en -->720+<!-- fin:n_en --> indicators with their full history, the figure for every municipality, province and region, the comparison with the European Union, each Prime Minister's record, the Government, Congress, elections, polls, the CIS, the laws in the BOE and the state budget.
 
 The MCP server gives all of that to your assistant. Instead of answering from memory, it looks up today's figure and tells you where it comes from.
 
@@ -69,9 +69,9 @@ The MCP server gives all of that to your assistant. Instead of answering from me
 The list is rebuilt every day from the server itself, so it always matches what it gives.
 
 <!-- inicio:datos -->
-**686 indicators** in 14 sections. Click a section to see its indicators, their official source, how often they are published, since when there is a series and at which levels they are given. Each name links to its page on the website, with the latest value and its period. Indicator and source names are in Spanish, as the server gives them.
+**729 indicators** in 14 sections. Click a section to see its indicators, their official source, how often they are published, since when there is a series and at which levels they are given. Each name links to its page on the website, with the latest value and its period. Indicator and source names are in Spanish, as the server gives them.
 
-<details><summary><b>Employment</b> (71)</summary>
+<details><summary><b>Employment</b> (76)</summary>
 
 | Indicator | Source | Frequency | Since | Also by |
 |---|---|---|---|---|
@@ -111,6 +111,11 @@ The list is rebuilt every day from the server itself, so it always matches what 
 | [Paro de larga duración](https://comovaespana.es/indicador/paro-larga-duracion/) | Eurostat | annual | 2009 | EU average, EU countries |
 | [Empleo temporal](https://comovaespana.es/indicador/temporalidad/) | Eurostat | annual | 2009 | EU average, EU countries |
 | [Jóvenes que ni estudian ni trabajan](https://comovaespana.es/indicador/ninis/) | Eurostat | annual | 2000 | EU average, EU countries |
+| [Expedientes abonados por FOGASA](https://comovaespana.es/indicador/fogasa-expedientes/) | FOGASA, prestaciones abonadas por provincia | monthly | 2025-01 | region, province |
+| [Trabajadores con pagos de FOGASA](https://comovaespana.es/indicador/fogasa-trabajadores/) | FOGASA, prestaciones abonadas por provincia | monthly | 2025-01 | region, province |
+| [Salarios abonados por FOGASA](https://comovaespana.es/indicador/fogasa-salarios/) | FOGASA, prestaciones abonadas por provincia | monthly | 2025-01 | region, province |
+| [Indemnizaciones abonadas por FOGASA](https://comovaespana.es/indicador/fogasa-indemnizaciones/) | FOGASA, prestaciones abonadas por provincia | monthly | 2025-01 | region, province |
+| [Importe total abonado por FOGASA](https://comovaespana.es/indicador/fogasa-importe/) | FOGASA, prestaciones abonadas por provincia | monthly | 2025-01 | region, province |
 | [Tasa de paro de los hombres](https://comovaespana.es/indicador/tasa-paro-hombres/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | region |
 | [Tasa de paro de las mujeres](https://comovaespana.es/indicador/tasa-paro-mujeres/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | region |
 | [Tasa de paro de 25 a 54 años](https://comovaespana.es/indicador/tasa-paro-25-54/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | region |
@@ -149,7 +154,7 @@ The list is rebuilt every day from the server itself, so it always matches what 
 
 </details>
 
-<details><summary><b>Economy</b> (35)</summary>
+<details><summary><b>Economy</b> (39)</summary>
 
 | Indicator | Source | Frequency | Since | Also by |
 |---|---|---|---|---|
@@ -162,6 +167,10 @@ The list is rebuilt every day from the server itself, so it always matches what 
 | [Saldo comercial de bienes](https://comovaespana.es/indicador/saldo-comercial-bienes/) | Agencia Tributaria (Departamento de Aduanas), estadísticas de comercio exterior | monthly | 2011-01 | region, province |
 | [Tasa de cobertura del comercio exterior](https://comovaespana.es/indicador/cobertura-comercial/) | Agencia Tributaria (Departamento de Aduanas), estadísticas de comercio exterior | monthly | 2011-01 | region, province |
 | [Saldo con el exterior (cuenta corriente)](https://comovaespana.es/indicador/saldo-exterior/) | Eurostat; el último año, Banco de España (balanza de pagos) y PIB del INE | annual | 1995 | Spain |
+| [Solicitudes de patentes nacionales](https://comovaespana.es/indicador/oepm-patentes/) | OEPM, estadísticas mensuales de propiedad industrial | monthly | 2022-01 | Spain |
+| [Solicitudes de modelos de utilidad](https://comovaespana.es/indicador/oepm-modelos-utilidad/) | OEPM, estadísticas mensuales de propiedad industrial | monthly | 2022-01 | Spain |
+| [Solicitudes de marcas nacionales](https://comovaespana.es/indicador/oepm-marcas/) | OEPM, estadísticas mensuales de propiedad industrial | monthly | 2022-01 | Spain |
+| [Solicitudes de nombres comerciales](https://comovaespana.es/indicador/oepm-nombres-comerciales/) | OEPM, estadísticas mensuales de propiedad industrial | monthly | 2022-01 | Spain |
 | [Posición de inversión internacional neta](https://comovaespana.es/indicador/posicion-inversion-internacional-pib/) | Banco de España, posición de inversión internacional (Boletín Estadístico, cuadro 17.30) | quarterly | 1995-Q4 | Spain |
 | [Deuda externa bruta](https://comovaespana.es/indicador/deuda-externa-pib/) | Banco de España, deuda externa (Boletín Estadístico, cuadro 17.30) | quarterly | 1995-Q4 | Spain |
 | [Inversión extranjera directa en España (últimos 12 meses)](https://comovaespana.es/indicador/inversion-extranjera-directa/) | Banco de España, balanza de pagos (Boletín Estadístico, cuadro 17.12) | monthly | 1993-12 | Spain |
@@ -191,7 +200,7 @@ The list is rebuilt every day from the server itself, so it always matches what 
 
 </details>
 
-<details><summary><b>Businesses and households</b> (53)</summary>
+<details><summary><b>Businesses and households</b> (71)</summary>
 
 | Indicator | Source | Frequency | Since | Also by |
 |---|---|---|---|---|
@@ -204,6 +213,24 @@ The list is rebuilt every day from the server itself, so it always matches what 
 | [Vacas y terneros](https://comovaespana.es/indicador/cabezas-bovino/) | Ministerio de Agricultura, Pesca y Alimentación, Encuestas ganaderas | half-yearly | 2010-05 | region, province |
 | [Ovejas](https://comovaespana.es/indicador/cabezas-ovino/) | Ministerio de Agricultura, Pesca y Alimentación, Encuestas ganaderas | annual | 2010-11 | region, province |
 | [Cabras](https://comovaespana.es/indicador/cabezas-caprino/) | Ministerio de Agricultura, Pesca y Alimentación, Encuestas ganaderas | annual | 2010-11 | region, province |
+| [Importe jugado en línea](https://comovaespana.es/indicador/dgoj-importe/) | DGOJ, mercado de juego en línea de ámbito estatal | monthly | 2013-01 | Spain |
+| [Margen bruto del juego en línea](https://comovaespana.es/indicador/dgoj-margen/) | DGOJ, mercado de juego en línea de ámbito estatal | monthly | 2013-01 | Spain |
+| [Cuentas activas de juego en línea](https://comovaespana.es/indicador/dgoj-activas/) | DGOJ, mercado de juego en línea de ámbito estatal | monthly | 2013-01 | Spain |
+| [Cuentas nuevas de juego en línea](https://comovaespana.es/indicador/dgoj-nuevas/) | DGOJ, mercado de juego en línea de ámbito estatal | monthly | 2013-01 | Spain |
+| [Depósitos en cuentas de juego en línea](https://comovaespana.es/indicador/dgoj-depositos/) | DGOJ, mercado de juego en línea de ámbito estatal | monthly | 2013-01 | Spain |
+| [Retiradas de cuentas de juego en línea](https://comovaespana.es/indicador/dgoj-retiradas/) | DGOJ, mercado de juego en línea de ámbito estatal | monthly | 2013-01 | Spain |
+| [Gasto en marketing de juego en línea](https://comovaespana.es/indicador/dgoj-marketing/) | DGOJ, mercado de juego en línea de ámbito estatal | monthly | 2013-01 | Spain |
+| [Pólizas de seguro agrario contratadas](https://comovaespana.es/indicador/enesa-polizas/) | ENESA, seguro agrario con datos de Agroseguro | annual | 2021 | Spain |
+| [Superficie con seguro agrario](https://comovaespana.es/indicador/enesa-superficie/) | ENESA, seguro agrario con datos de Agroseguro | annual | 2021 | Spain |
+| [Capital asegurado por el seguro agrario](https://comovaespana.es/indicador/enesa-capital/) | ENESA, seguro agrario con datos de Agroseguro | annual | 2021 | Spain |
+| [Indemnizaciones del seguro agrario](https://comovaespana.es/indicador/enesa-indemnizaciones/) | ENESA, seguro agrario con datos de Agroseguro | annual | 2021 | Spain |
+| [Bibliotecas censadas](https://comovaespana.es/indicador/bibliotecas-censo/) | Ministerio de Cultura, Estadística de Bibliotecas | annual | 2020 | region |
+| [Visitas en sala a bibliotecas](https://comovaespana.es/indicador/bibliotecas-visitas/) | Ministerio de Cultura, Estadística de Bibliotecas | annual | 2020 | region |
+| [Préstamos domiciliarios de libros impresos](https://comovaespana.es/indicador/bibliotecas-prestamos/) | Ministerio de Cultura, Estadística de Bibliotecas | annual | 2020 | region |
+| [Películas estrenadas en cines](https://comovaespana.es/indicador/cine-estrenos/) | ICAA, estadística de cinematografía de CULTURAbase | annual | 2000 | Spain |
+| [Recaudación de los cines](https://comovaespana.es/indicador/cine-recaudacion/) | ICAA, estadística de cinematografía de CULTURAbase | annual | 2000 | Spain |
+| [Recaudación media por espectador de cine](https://comovaespana.es/indicador/cine-media/) | ICAA, estadística de cinematografía de CULTURAbase | annual | 2020 | Spain |
+| [Licencias deportivas federadas femeninas](https://comovaespana.es/indicador/licencias-mujeres/) | Consejo Superior de Deportes, licencias por sexo en DEPORTEbase | annual | 2009 | region |
 | [Afiliación de autónomos al RETA el último día del mes](https://comovaespana.es/indicador/autonomos/) | Seguridad Social (el último mes, de su banco de datos; la serie larga, vía Banco de España) | monthly | 1982-01 | Spain |
 | [Rendimiento medio de los autónomos en el IRPF](https://comovaespana.es/indicador/rendimiento-medio-autonomos/) | Agencia Tributaria, Estadística de los rendimientos de actividades económicas en el IRPF (tributación de la actividad por modalidad de determinación del rendimiento y comunidad autónoma) | annual | 2007 | region |
 | [Coches matriculados (últimos 12 meses)](https://comovaespana.es/indicador/matriculaciones-turismos/) | Dirección General de Tráfico (vía Banco de España) | monthly | 1960-12 | Spain |
@@ -607,7 +634,7 @@ The list is rebuilt every day from the server itself, so it always matches what 
 
 </details>
 
-<details><summary><b>Public services</b> (151)</summary>
+<details><summary><b>Public services</b> (165)</summary>
 
 | Indicator | Source | Frequency | Since | Also by |
 |---|---|---|---|---|
@@ -743,6 +770,20 @@ The list is rebuilt every day from the server itself, so it always matches what 
 | [Tráfico de drogas](https://comovaespana.es/indicador/criminalidad-drogas/) | Ministerio del Interior, Balances trimestrales de criminalidad | quarterly | 2017-Q1 | region, province, municipality |
 | [Delitos sexuales](https://comovaespana.es/indicador/criminalidad-sexual/) | Ministerio del Interior, Balances trimestrales de criminalidad | quarterly | 2017-Q1 | region, province, municipality |
 | [Agresiones sexuales con penetración](https://comovaespana.es/indicador/criminalidad-violaciones/) | Ministerio del Interior, Balances trimestrales de criminalidad | quarterly | 2017-Q1 | region, province, municipality |
+| [Reclamaciones de telecomunicaciones recibidas](https://comovaespana.es/indicador/oaut-recibidas/) | OAUT, reclamaciones de telecomunicaciones | annual | 2022 | Spain |
+| [Reclamaciones de telecomunicaciones resueltas](https://comovaespana.es/indicador/oaut-resueltas/) | OAUT, reclamaciones de telecomunicaciones | annual | 2022 | Spain |
+| [Expedientes de la red de alerta alimentaria](https://comovaespana.es/indicador/aesan-expedientes/) | AESAN, red de alerta alimentaria SCIRI | annual | 2024 | Spain |
+| [Alertas alimentarias gestionadas por el SCIRI](https://comovaespana.es/indicador/aesan-alertas/) | AESAN, red de alerta alimentaria SCIRI | annual | 2024 | Spain |
+| [Rechazos alimentarios en frontera](https://comovaespana.es/indicador/aesan-rechazos/) | AESAN, red de alerta alimentaria SCIRI | annual | 2024 | Spain |
+| [Notificaciones de brechas de datos personales a la AEPD](https://comovaespana.es/indicador/aepd-notificaciones/) | AEPD, notificaciones de brechas de datos personales | monthly | 2023-12 | Spain |
+| [Presentaciones de medicamentos con problemas de suministro](https://comovaespana.es/indicador/aemps-suministro/) | AEMPS, informes sobre problemas de suministro de medicamentos | half-yearly | 2024-S1 | Spain |
+| [Presentaciones con problemas de suministro de impacto mayor](https://comovaespana.es/indicador/aemps-impacto-mayor/) | AEMPS, informes sobre problemas de suministro de medicamentos | half-yearly | 2024-S1 | Spain |
+| [Incidentes de ciberseguridad gestionados por INCIBE](https://comovaespana.es/indicador/incibe-incidentes/) | INCIBE, Balance de ciberseguridad | annual | 2023 | Spain |
+| [Fraude online gestionado por INCIBE](https://comovaespana.es/indicador/incibe-fraude/) | INCIBE, Balance de ciberseguridad | annual | 2023 | Spain |
+| [Incidentes de phishing gestionados por INCIBE](https://comovaespana.es/indicador/incibe-phishing/) | INCIBE, Balance de ciberseguridad | annual | 2023 | Spain |
+| [Incidentes de ransomware gestionados por INCIBE](https://comovaespana.es/indicador/incibe-ransomware/) | INCIBE, Balance de ciberseguridad | annual | 2023 | Spain |
+| [Sistemas vulnerables detectados por INCIBE](https://comovaespana.es/indicador/incibe-sistemas-vulnerables/) | INCIBE, Balance de ciberseguridad | annual | 2023 | Spain |
+| [Consultas al 017 de INCIBE](https://comovaespana.es/indicador/incibe-consultas-017/) | INCIBE, Balance de ciberseguridad | annual | 2023 | Spain |
 | [Delitos de odio](https://comovaespana.es/indicador/delitos-odio/) | Ministerio del Interior, Portal Estadístico de Criminalidad: delitos de odio | annual | 2014 | region |
 | [Delitos de odio por habitante](https://comovaespana.es/indicador/delitos-odio-tasa/) | Ministerio del Interior, Portal Estadístico de Criminalidad: delitos de odio; población del INE | annual | 2014 | region |
 | [Homicidios y asesinatos](https://comovaespana.es/indicador/criminalidad-homicidios/) | Ministerio del Interior, Balances trimestrales de criminalidad | quarterly | 2017-Q1 | region, province, municipality |
@@ -765,7 +806,7 @@ The list is rebuilt every day from the server itself, so it always matches what 
 
 </details>
 
-<details><summary><b>Energy and climate</b> (57)</summary>
+<details><summary><b>Energy and climate</b> (59)</summary>
 
 | Indicator | Source | Frequency | Since | Also by |
 |---|---|---|---|---|
@@ -820,6 +861,8 @@ The list is rebuilt every day from the server itself, so it always matches what 
 | [CO2 por kWh de electricidad producida](https://comovaespana.es/indicador/factor-emision-electricidad/) | Red Eléctrica, REData: emisiones y factor de emisión de CO2 de la generación | monthly | 2007-01 | Spain |
 | [Consumo de electricidad](https://comovaespana.es/indicador/demanda-electrica/) | Red Eléctrica, REData: evolución de la demanda eléctrica | monthly | 2013-01 | region |
 | [Consumo de electricidad por habitante](https://comovaespana.es/indicador/demanda-electrica-hab/) | Red Eléctrica, REData: evolución de la demanda eléctrica | annual | 2013 | region |
+| [Expedientes del Consorcio por inundaciones](https://comovaespana.es/indicador/ccs-inundaciones-expedientes/) | Consorcio de Compensación de Seguros (CCS), estadística de riesgos extraordinarios | annual | 1971 | Spain |
+| [Indemnizaciones del Consorcio por inundaciones](https://comovaespana.es/indicador/ccs-inundaciones-indemnizaciones/) | Consorcio de Compensación de Seguros (CCS), estadística de riesgos extraordinarios | annual | 1971 | Spain |
 | [Tierras de cultivo ecológico](https://comovaespana.es/indicador/superficie-ecologica-pct/) | Eurostat; el último año, Ministerio de Agricultura, Pesca y Alimentación (Estadísticas de producción ecológica, provisional) | annual | 2000 | EU average, EU countries |
 | [Territorio protegido](https://comovaespana.es/indicador/espacios-protegidos-pct/) | Eurostat | annual | 2011 | EU average, EU countries |
 | [Energía consumida por habitante](https://comovaespana.es/indicador/consumo-energia-final-hab/) | Eurostat | annual | 2005 | EU average, EU countries |
