@@ -371,6 +371,10 @@ async function filtrosInvalidos(ctx, conjunto, faltan) {
   return faltan.filter(([d, v]) => !categorias.get(d).has(v)).map(([d, v]) => `${d}=${v}`);
 }
 
+// Eurostat abre el periodo nuevo en cuanto un país lo publica: para los demás llega vacío durante días. Se piden unos
+// periodos de más y se devuelven los `ultimos` que traen algún dato de lo pedido.
+const MARGEN_PERIODOS = 3;
+
 async function consultarEurostat(ctx, args) {
   const conjunto = String(args.conjunto).trim().toLowerCase();
   if (!/^[a-z0-9_]{3,40}$/.test(conjunto)) throw new Aviso(`«${args.conjunto}» no parece un código de Eurostat (como «une_rt_m»). Búscalo con \`buscar_catalogo\`.`, { ...MODO });
@@ -378,7 +382,7 @@ async function consultarEurostat(ctx, args) {
   const paises = (args.paises?.length ? args.paises : f.some(([d]) => d === 'geo') ? [] : ['ES', 'EU27_2020']).map((p) => String(p).trim().toUpperCase());
   for (const p of paises) if (!/^[A-Z0-9_]{2,12}$/.test(p)) throw new Aviso(`«${p}» no es un código de país o región de Eurostat (ES, EU27_2020, ES30...).`, { ...MODO });
   const n = args.ultimos ?? 12;
-  const params = [...f, ...paises.map((p) => ['geo', p])].map(([k, v]) => `&${k}=${encodeURIComponent(v)}`).join('') + `&lastTimePeriod=${n}`;
+  const params = [...f, ...paises.map((p) => ['geo', p])].map(([k, v]) => `&${k}=${encodeURIComponent(v)}`).join('') + `&lastTimePeriod=${n + MARGEN_PERIODOS}`;
   let j;
   try { j = await eurostat(conjunto, params, ctx); }
   catch (e) {
@@ -420,9 +424,11 @@ async function consultarEurostat(ctx, args) {
     const t = tiempo.codigos[coord[tk]];
     series.get(id).datos.push({ periodo: PERIODO_EUROSTAT(t), valor: v, ...(est[clave] ? { marca: est[clave] } : {}) });
   }
+  const conDato = [...new Set([...series.values()].flatMap((s) => s.datos.map((d) => d.periodo)))].sort();
+  const desde = conDato.at(-n) ?? '';
   let ultimo = '';
   const out = [...series.entries()].map(([id, s]) => {
-    s.datos.sort((a, b) => (a.periodo < b.periodo ? -1 : 1));
+    s.datos = s.datos.filter((d) => d.periodo >= desde).sort((a, b) => (a.periodo < b.periodo ? -1 : 1));
     const u = s.datos.at(-1)?.periodo ?? '';
     ultimo = masReciente(ultimo, u);
     return {

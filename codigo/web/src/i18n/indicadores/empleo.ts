@@ -628,4 +628,16 @@ export default {
     gl: ["Parados rexistrados sen emprego anterior", "Parados rexistrados que non traballaron antes e por iso non se contan en ningún sector. Cos catro sectores suman o paro rexistrado total. O SEPE dá a serie dos últimos dez anos; aquí gárdanse os meses desde xaneiro de 2017."],
     eu: ["Aurretik lanik izan ez duten erregistratutako langabeak", "Aurretik lanik egin ez duten erregistratutako langabeak; horregatik ez dira inongo sektoretan zenbatzen. Lau sektoreekin batera erregistratutako langabezia osoa osatzen dute. SEPEk azken hamar urteetako seriea ematen du; hemen 2017ko urtarriletik aurrerako hilabeteak gordetzen dira."],
   },
+  "base-cotizacion-media-hogar": {
+    en: ["Average contribution base of household employees", "Average monthly base on which household employees contribute (Special System of the General Scheme of the Social Security). It counts all jobs, full-time and part-time. The Social Security publishes it about six months late."],
+    ca: ["Base mitjana de cotització dels empleats de la llar", "Base mitjana mensual per la qual cotitzen els empleats de la llar (Sistema Especial del Règim General de la Seguretat Social). Compta totes les feines, a jornada completa i parcial. La Seguretat Social la publica amb uns sis mesos de retard."],
+    gl: ["Base media de cotización dos empregados do fogar", "Base media mensual pola que cotizan os empregados do fogar (Sistema Especial do Réxime Xeral da Seguridade Social). Conta todos os empregos, a xornada completa e parcial. A Seguridade Social publícaa cuns seis meses de atraso."],
+    eu: ["Etxeko langileen batez besteko kotizazio-oinarria", "Etxeko langileek kotizatzen duten hileko batez besteko oinarria (Gizarte Segurantzaren Erregimen Orokorreko Sistema Berezia). Enplegu guztiak zenbatzen ditu, lanaldi osokoak eta partzialekoak. Gizarte Segurantzak sei bat hilabeteko atzerapenarekin argitaratzen du."],
+  },
+  "base-cotizacion-media-autonomos": {
+    en: ["Average contribution base of the self-employed", "Average monthly base on which self-employed workers (RETA) contribute. It is the final base for each month, which the Social Security publishes about two years late. The base is not what the self-employed person earns: it is the amount on which they pay their contribution."],
+    ca: ["Base mitjana de cotització dels autònoms", "Base mitjana mensual per la qual cotitzen els treballadors autònoms (RETA). És la base definitiva de cada mes, que la Seguretat Social publica amb uns dos anys de retard. La base no és el que guanya l'autònom: és la quantitat sobre la qual paga la quota."],
+    gl: ["Base media de cotización dos autónomos", "Base media mensual pola que cotizan os traballadores autónomos (RETA). É a base definitiva de cada mes, que a Seguridade Social publica cuns dous anos de atraso. A base non é o que gaña o autónomo: é a cantidade sobre a que paga a súa cota."],
+    eu: ["Autonomoen batez besteko kotizazio-oinarria", "Langile autonomoek (RETA) kotizatzen duten hileko batez besteko oinarria. Hil bakoitzeko behin betiko oinarria da, eta Gizarte Segurantzak bi bat urteko atzerapenarekin argitaratzen du. Oinarria ez da autonomoak irabazten duena: kuota ordaintzeko erabiltzen den zenbatekoa da."],
+  },
 } satisfies Record<string, Fila>;

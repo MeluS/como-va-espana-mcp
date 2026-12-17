@@ -47,6 +47,8 @@ export async function probarIndicadores({ caso, llamar, leer }) {
       'paro-registrado-mujeres': '', 'paro-registrado-hombres': '', 'paro-registrado-menores-25': '', 'paro-registrado-servicios': '',
       'paro-registrado-industria': '', 'paro-registrado-construccion': '', 'paro-registrado-agricultura': '', 'paro-registrado-sin-empleo-anterior': '',
       'aod-rnb-pct': '', 'aod-euros': '',
+      'base-cotizacion-media-hogar': '', 'base-cotizacion-media-autonomos': '', 'pobreza-exclusion-discapacidad': 'ue', 'gasto-discapacidad-pib': 'ue',
+      'cortas-madera': 'ue', 'perdidas-clima-habitante': 'ue', 'perdidas-clima': 'ue',
     };
     for (const [indicador, desglose] of Object.entries(NUEVOS)) {
       const { o: hallados } = await llamar('buscar_indicadores', { consulta: indicador });
