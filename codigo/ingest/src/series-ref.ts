@@ -214,6 +214,8 @@ function refs(f: Fetch, def: IndicatorDef, role?: string): SeriesRef[] {
       return r({ org: "OMIE", code: "marginalpdbc (precio marginal del mercado diario peninsular, zona española de OMIE, columna española)", url: "https://www.omie.es/es/file-access-list?parents%5B0%5D=/&parents%5B1%5D=Mercado%20Diario&parents%5B2%5D=1.%20Precios&dir=Precios%20horarios%20del%20mercado%20diario%20en%20Espa%C3%B1a&realdir=marginalpdbc" });
     case "oecd-infra":
       return r({ org: "OCDE (Foro Internacional del Transporte)", code: `OECD.ITF,DSD_INFRINV@DF_INFRINV,1.0 / ESP.A.INV.EUR.${f.mode}.${f.real ? "Q" : "V"}`, url: `https://sdmx.oecd.org/public/rest/data/OECD.ITF,DSD_INFRINV@DF_INFRINV,1.0/ESP.A.INV.EUR.${f.mode}.${f.real ? "Q" : "V"}?format=csvfile` });
+    case "oecd":
+      return r({ org: "OCDE", code: `${f.flow} / ${f.key}${f.then ? ` y, desde el cambio de método, ${f.then}` : ""}`, url: `https://sdmx.oecd.org/public/rest/data/${f.flow}/${f.then ?? f.key}?format=csvfile` });
     case "oil":
       return r({ org: "Comisión Europea", code: `Weekly Oil Bulletin, «Prices with taxes», ${f.area === "ES" ? "España" : "media de la UE"}, ${f.product === "euro95" ? "Euro-super 95" : "gasóleo de automoción"}`, url: "https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en" });
     case "ss-afiliacion-media":

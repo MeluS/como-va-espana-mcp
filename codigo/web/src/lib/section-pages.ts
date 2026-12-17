@@ -37,6 +37,7 @@ export const SECTION_PAGES: Record<string, SectionPage> = {
     charts: [{ a: 'afiliados-ss' }, { a: 'contratos-indefinidos-pct' }, { a: 'salario-medio' }],
     groups: [
       { title: 'Paro', ids: ['tasa-paro', 'tasa-paro-juvenil', 'paro-registrado', 'paro-larga-duracion', 'parados-larga-duracion', 'hogares-todos-parados', 'tasa-paro-municipios'] },
+      { title: 'El paro registrado, por sexo, edad y sector', ids: ['paro-registrado-mujeres', 'paro-registrado-hombres', 'paro-registrado-menores-25', 'paro-registrado-servicios', 'paro-registrado-industria', 'paro-registrado-construccion', 'paro-registrado-agricultura', 'paro-registrado-sin-empleo-anterior'] },
       { title: 'El paro según los estudios', ids: ['paro-estudios-basicos', 'paro-estudios-superiores'] },
       { title: 'El paro según la nacionalidad', ids: ['tasa-paro-espanoles', 'tasa-paro-extranjeros'] },
       { title: 'Activos, parados e inactivos', ids: ['tasa-actividad', 'activos', 'parados-epa', 'inactivos', 'parados-que-encuentran-empleo', 'ocupados-que-pierden-empleo'] },
@@ -152,7 +153,7 @@ export const SECTION_PAGES: Record<string, SectionPage> = {
       { title: 'Lo que cuesta la deuda del Estado y quién la tiene', ids: ['deuda-estado-tipo-medio', 'deuda-estado-coste-emisiones', 'deuda-estado-vida-media', 'deuda-estado-no-residentes', 'deuda-estado-banco-espana'] },
       { title: 'Ingresos', ids: ['ingresos-publicos-pib', 'presion-fiscal', 'esfuerzo-fiscal', 'recaudacion-total', 'irpf-medio-declarante'] },
       { title: 'De dónde sale la presión fiscal', ids: ['presion-fiscal-cotizaciones', 'cotizaciones-empresas-pib', 'cotizaciones-trabajadores-pib', 'impuestos-renta-personas-pib', 'iva-pib', 'impuesto-sociedades-pib'] },
-      { title: 'Gasto', ids: ['gasto-publico-pib', 'gasto-pensiones-proteccion-pib', 'gasto-pensiones-pib', 'gasto-defensa-pib'] },
+      { title: 'Gasto', ids: ['gasto-publico-pib', 'gasto-pensiones-proteccion-pib', 'gasto-pensiones-pib', 'gasto-defensa-pib', 'aod-rnb-pct', 'aod-euros'] },
       { title: 'España y el presupuesto de la UE', ids: ['ue-saldo-presupuesto', 'ue-saldo-con-ngeu', 'ue-gasto-espana', 'ue-ngeu-espana', 'ue-aportacion-espana'] },
       { title: 'Fondos de cohesión 2021-2027', ids: ['fondos-cohesion-pagado-pct', 'fondos-cohesion-pagado'] },
       { title: 'Cuentas de los ayuntamientos', ids: ['sueldo-alcalde', 'ayto-gasto-habitante', 'ayto-ingresos-habitante', 'ayto-saldo-habitante', 'ayto-impuestos-habitante', 'ayto-personal-habitante', 'ayto-inversion-habitante', 'ayto-gasto-social-habitante', 'ayto-deuda-habitante'] },

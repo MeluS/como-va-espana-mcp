@@ -156,6 +156,7 @@ export const TITULAR_SECCION: Record<string, Record<Idioma, Titular>> = {
 export const TEXTOS_SECCION: Record<string, Cuatro> = {
   // Empleo
   'Paro': ['Unemployment', 'Atur', 'Paro', 'Langabezia'],
+  'El paro registrado, por sexo, edad y sector': ['Registered unemployment by sex, age and sector', 'L\'atur registrat, per sexe, edat i sector', 'O paro rexistrado, por sexo, idade e sector', 'Erregistratutako langabezia, sexuaren, adinaren eta sektorearen arabera'],
   'El paro según los estudios': ['Unemployment by level of education', 'L\'atur segons els estudis', 'O paro segundo os estudos', 'Langabezia ikasketen arabera'],
   'El paro según la nacionalidad': ['Unemployment by nationality', 'L\'atur segons la nacionalitat', 'O paro segundo a nacionalidade', 'Langabezia nazionalitatearen arabera'],
   'Activos, parados e inactivos': ['Active, unemployed and inactive', 'Actius, aturats i inactius', 'Activos, parados e inactivos', 'Aktiboak, langabeak eta inaktiboak'],

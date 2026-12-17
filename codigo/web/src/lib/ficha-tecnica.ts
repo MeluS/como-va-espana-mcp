@@ -89,6 +89,7 @@ function nombreSerie(f: Fetch): string {
     case 'ss-px': return 'una serie del banco de datos de la Seguridad Social';
     case 'aeat': return 'la recaudación de la Agencia Tributaria';
     case 'oecd-infra': return 'la serie de inversión en infraestructuras de la OCDE';
+    case 'oecd': return 'una serie de la base de datos de la OCDE';
     default: return `una serie de ${f.kind.split('-')[0].toUpperCase()}`;
   }
 }

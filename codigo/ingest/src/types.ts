@@ -96,6 +96,8 @@ export type Fetch =
   | { kind: "omie" }
   /** Inversión en infraestructuras de un modo de transporte (RAIL, ROAD…), según el Foro Internacional del Transporte de la OCDE. */
   | { kind: "oecd-infra"; mode: "RAIL" | "ROAD" | "AIR" | "MAR"; real?: boolean }
+  /** Serie anual de un flujo SDMX de la OCDE; `then` es la clave con la que sigue la serie tras un cambio de método. */
+  | { kind: "oecd"; flow: string; key: string; then?: string }
   /** Precio semanal de carburantes con impuestos (Weekly Oil Bulletin de la Comisión Europea), en €/litro. */
   | { kind: "oil"; area: "ES" | "EU"; product: "euro95" | "diesel" }
   /** Serie que no se descarga cada noche: la escribe un script de ingest/scripts cuando la fuente publica. */

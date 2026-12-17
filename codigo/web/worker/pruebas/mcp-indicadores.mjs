@@ -44,6 +44,9 @@ export async function probarIndicadores({ caso, llamar, leer }) {
       'afiliados-extranjeros': 'ccaa', 'afiliados-mujeres': '', 'afiliados-empleados-hogar': '', 'afiliados-agrario': '', 'afiliados-temporales': '',
       'afiliados-temporales-pct': '', 'cuidadores-no-profesionales': '', 'afiliados-erte': '', 'base-cotizacion-media': '',
       'base-cotizacion-media-mujeres': '', 'base-cotizacion-media-hombres': '',
+      'paro-registrado-mujeres': '', 'paro-registrado-hombres': '', 'paro-registrado-menores-25': '', 'paro-registrado-servicios': '',
+      'paro-registrado-industria': '', 'paro-registrado-construccion': '', 'paro-registrado-agricultura': '', 'paro-registrado-sin-empleo-anterior': '',
+      'aod-rnb-pct': '', 'aod-euros': '',
     };
     for (const [indicador, desglose] of Object.entries(NUEVOS)) {
       const { o: hallados } = await llamar('buscar_indicadores', { consulta: indicador });

@@ -27,6 +27,7 @@ export const RUPTURAS: Record<string, { t: number; when: string; text: string }>
   ...Object.fromEntries(['altas-hospitalarias', 'altas-hospitalarias-100mil', 'estancia-media-hospital'].map(id => [id, {
     t: 2016, when: '2016', text: 'Desde 2016 el INE aplica una metodología nueva en la Encuesta de Morbilidad Hospitalaria y clasifica los diagnósticos con la CIE-10 (hasta 2015, con la CIE-9). El INE publica por separado la metodología de «2016 y posteriores» y la de «2015 y anteriores».',
   }])),
+  ...Object.fromEntries(['aod-rnb-pct', 'aod-euros'].map(id => [id, { t: 2018, when: '2018', text: 'Hasta 2017 la OCDE medía la ayuda por sus desembolsos netos; desde 2018 la mide por el «equivalente de donación», que de un préstamo solo cuenta la parte regalada. Las dos etapas no son comparables del todo.' }])),
   'egresados-afiliados': { t: 2014, when: 'Curso 2014-15', text: 'Desde esta cohorte se observa el alta en cualquier día de marzo. Hasta la cohorte 2013-14 solo se observaba el 23 de marzo.' },
   'tasa-paro': {
     t: 2001,
