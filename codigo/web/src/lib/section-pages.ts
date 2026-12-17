@@ -78,7 +78,7 @@ export const SECTION_PAGES: Record<string, SectionPage> = {
       { title: 'Industria y construcción, mes a mes', ids: ['cifra-negocios-industria', 'produccion-construccion', 'consumo-cemento', 'confianza-empresarial'] },
       { title: 'Propiedad industrial', ids: ['oepm-patentes', 'oepm-modelos-utilidad', 'oepm-marcas', 'oepm-nombres-comerciales'] },
       { title: 'Productividad e innovación', ids: ['productividad-hora', 'productividad-hora-variacion', 'gasto-id-pib', 'investigadores', 'patentes-europeas', 'empresas-innovadoras-pct', 'empresas-ia-pct', 'empresas-venden-internet-pct'] },
-      { title: 'Con el exterior', ids: ['balanza-cuenta-corriente', 'saldo-exterior', 'inversion-extranjera-directa', 'posicion-inversion-internacional-pib', 'deuda-externa-pib', 'contenido-importado-exportaciones'] },
+      { title: 'Con el exterior', ids: ['balanza-cuenta-corriente', 'saldo-exterior', 'inversion-extranjera-directa', 'posicion-inversion-internacional-pib', 'deuda-externa-pib', 'contenido-importado-exportaciones', 'competitividad-precios-zona-euro', 'competitividad-precios-desarrollados'] },
       { title: 'Lo que se vende y se compra fuera', ids: ['exportaciones-bienes', 'importaciones-bienes', 'saldo-comercial-bienes', 'cobertura-comercial'] },
     ],
     bars: [
@@ -102,7 +102,7 @@ export const SECTION_PAGES: Record<string, SectionPage> = {
     headline: (c) => [`En ${c.period} se crearon `, n(c.v, 0), ` empresas${pct(c)}`],
     charts: [{ a: 'turistas-internacionales' }, { a: 'ahorro-hogares' }],
     groups: [
-      { title: 'Empresas', ids: ['empresas-activas', 'sociedades-creadas', 'sociedades-disueltas', 'autonomos', 'altas-empresas-empleadoras', 'bajas-empresas-empleadoras', 'natalidad-empresarial', 'mortalidad-empresarial', 'cifra-negocios-empresas', 'rendimiento-medio-autonomos', 'margen-empresas', 'inversion-empresas'] },
+      { title: 'Empresas', ids: ['empresas-activas', 'sociedades-creadas', 'sociedades-disueltas', 'autonomos', 'altas-empresas-empleadoras', 'bajas-empresas-empleadoras', 'natalidad-empresarial', 'mortalidad-empresarial', 'cifra-negocios-empresas', 'rendimiento-medio-autonomos', 'margen-empresas', 'rentabilidad-empresas', 'inversion-empresas'] },
       { title: 'Confianza', ids: ['confianza-consumidor', 'sentimiento-economico'] },
       { title: 'Quiebras y deudas sin pagar', ids: ['quiebras-empresas', 'concursos-acreedores', 'concursos-empresas', 'concursos-personas', 'monitorios'] },
       { title: 'Hogares y consumo', ids: ['ahorro-hogares', 'deuda-hogares', 'gasto-medio-hogar', 'gasto-medio-persona', 'comercio-minorista', 'cifra-negocios-servicios', 'produccion-servicios', 'existencias-comercio'] },
@@ -186,10 +186,12 @@ export const SECTION_PAGES: Record<string, SectionPage> = {
     groups: [
       { title: 'Tipos de interés', ids: ['euribor-12m', 'euribor-12m-diario', 'tipo-bce'] },
       { title: 'Lo que cobran y pagan los bancos', ids: ['tipo-hipotecas-nuevas', 'tipo-credito-consumo', 'tipo-credito-empresas', 'tipo-depositos-plazo', 'morosidad-credito'] },
+      { title: 'Crédito y depósitos de hogares y empresas', ids: ['credito-hogares-saldo', 'credito-empresas-saldo', 'depositos-hogares-saldo', 'depositos-empresas-saldo'] },
       { title: 'Los bancos en cada territorio', ids: ['credito-hogares-empresas', 'depositos-hogares-empresas', 'oficinas-bancarias'] },
       { title: 'Reclamaciones de los clientes', ids: ['reclamaciones-bancos-10mil', 'reclamaciones-bancos'] },
       { title: 'Deuda del Estado', ids: ['prima-riesgo', 'bono-10-anos', 'bono-10-anos-diario', 'letras-12-meses'] },
-      { title: 'Bolsa, divisa, petróleo y oro', ids: ['ibex-35', 'euro-dolar', 'brent', 'oro'] },
+      { title: 'Banco de España y emisiones de deuda', ids: ['banco-espana-balance', 'renta-fija-saldo-vivo'] },
+      { title: 'Bolsa, divisa, petróleo y oro', ids: ['ibex-35', 'capitalizacion-bolsa', 'euro-dolar', 'brent', 'oro'] },
     ],
   },
   demografia: {
@@ -230,7 +232,7 @@ export const SECTION_PAGES: Record<string, SectionPage> = {
       { title: 'Ingreso mínimo vital', ids: ['imv-hogares', 'imv-beneficiarios', 'imv-cuantia-hogar'] },
       { title: 'Reparto de la renta', ids: ['gini', 'renta-s80-s20', 'brecha-salarial'] },
       { title: 'Reparto de la riqueza', ids: ['riqueza-10-mas-rico', 'riqueza-50-mas-pobre', 'gini-riqueza', 'riqueza-mediana-hogar'] },
-      { title: 'Ahorros de los hogares', ids: ['riqueza-financiera-hogares', 'riqueza-financiera-neta-hogares'] },
+      { title: 'Ahorros de los hogares', ids: ['riqueza-financiera-hogares', 'riqueza-financiera-neta-hogares', 'riqueza-neta-hogares', 'riqueza-inmobiliaria-hogares'] },
       { title: 'Bienestar', ids: ['satisfaccion-vida', 'confianza-en-los-demas'] },
     ],
   },

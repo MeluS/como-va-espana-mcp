@@ -153,6 +153,8 @@ export const UNIDADES: Record<string, [string, string, string, string]> = {
   'pendientes por cada resuelto': ['pending per case resolved', 'pendents per cada resolt', 'pendentes por cada resolto', 'zain ebatzitako bakoitzeko'],
   'pensiones': ['pensions', 'pensions', 'pensións', 'pentsio'],
   'pernoctaciones': ['overnight stays', 'pernoctacions', 'pernoctacións', 'gaualdi'],
+  'tasaciones': ['appraisals', 'taxacions', 'taxacións', 'tasazio'],
+  'índice (1T 1999 = 100)': ['index (Q1 1999 = 100)', 'índex (1T 1999 = 100)', 'índice (1T 1999 = 100)', 'indizea (1999ko 1H = 100)'],
   'personas': ['people', 'persones', 'persoas', 'pertsona'],
   'personas a jornada completa': ['full-time equivalent people', 'persones a jornada completa', 'persoas a xornada completa', 'lanaldi osoko pertsona'],
   'personas al día (media del año)': ['people a day (annual average)', 'persones al dia (mitjana de l\'any)', 'persoas ao día (media do ano)', 'pertsona egunean (urteko batez bestekoa)'],

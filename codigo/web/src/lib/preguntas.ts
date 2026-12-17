@@ -580,7 +580,7 @@ const TOPICS: Topic[] = [
   { k: ['autovia', 'autopista'], ids: ['red-autovias'] },
   { k: ['ahorro'], ids: ['ahorro-hogares'] },
   { k: ['riqueza financiera', 'ahorros de los hogares', 'ahorros de las familias', 'activos financieros', 'patrimonio financiero', 'cuanto dinero tienen las familias', 'cuanto dinero tienen los hogares'], ids: ['riqueza-financiera-hogares', 'riqueza-financiera-neta-hogares'] },
-  { k: ['riqueza financiera neta', 'riqueza neta de los hogares', 'patrimonio financiero neto', 'ahorros menos deudas'], ids: ['riqueza-financiera-neta-hogares'] },
+  { k: ['riqueza financiera neta', 'patrimonio financiero neto', 'ahorros menos deudas'], ids: ['riqueza-financiera-neta-hogares'] },
   { k: ['productividad'], ids: ['productividad-hora'] },
   { k: ['exportacion', 'exportaciones', 'cuanto exporta', 'ventas al extranjero', 'exportaciones de mercancias'], ids: ['exportaciones-bienes', 'exportaciones-pib'] },
   { k: ['importacion', 'importaciones', 'cuanto importa', 'compras al extranjero', 'importaciones de mercancias'], ids: ['importaciones-bienes'] },
@@ -632,6 +632,20 @@ const TOPICS: Topic[] = [
   { k: ['natalidad empresarial', 'tasa de natalidad empresarial', 'tasa de natalidad de empresas', 'tasa de creacion de empresas', 'empresas nuevas por cada 100'], ids: ['natalidad-empresarial', 'mortalidad-empresarial'] },
   { k: ['mortalidad empresarial', 'tasa de mortalidad empresarial', 'tasa de mortalidad de empresas', 'tasa de cierre de empresas', 'empresas que cierran', 'cierres de empresas'], ids: ['mortalidad-empresarial', 'natalidad-empresarial'] },
   { k: ['accidentes de tren', 'accidentes ferroviarios', 'muertos en accidentes de tren', 'muertos en accidentes ferroviarios', 'fallecidos en accidentes de tren', 'fallecidos en accidentes ferroviarios', 'seguridad ferroviaria', 'atropellos de tren', 'muertos en las vias'], ids: ['fallecidos-accidentes-tren'] },
+  // Tanda 3 de «todas las familias» (17-12-2026): capítulos del Boletín Estadístico del Banco de España sin ningún dato.
+  { k: ['credito a los hogares', 'credito a hogares', 'credito a las familias', 'prestamos a los hogares', 'prestamos a las familias', 'cuanto deben las familias a los bancos', 'cuanto deben los hogares a los bancos', 'saldo de credito a hogares'], ids: ['credito-hogares-saldo', 'deuda-hogares'] },
+  { k: ['saldo de credito a empresas', 'cuanto deben las empresas a los bancos', 'credito de los bancos a las empresas', 'credito bancario a empresas', 'volumen de credito a empresas'], ids: ['credito-empresas-saldo', 'tipo-credito-empresas'] },
+  { k: ['depositos de los hogares', 'depositos de las familias', 'cuanto dinero tienen las familias en el banco', 'cuanto dinero hay en los bancos', 'dinero en cuentas bancarias', 'ahorro en depositos', 'depositos bancarios de los hogares'], ids: ['depositos-hogares-saldo', 'depositos-empresas-saldo'] },
+  { k: ['depositos de las empresas', 'depositos bancarios de las empresas', 'liquidez de las empresas', 'cuanto dinero tienen las empresas en el banco'], ids: ['depositos-empresas-saldo', 'depositos-hogares-saldo'] },
+  { k: ['balance del banco de espana', 'activo del banco de espana', 'activos del banco de espana', 'tamano del balance del banco de espana', 'cuanto tiene el banco de espana'], ids: ['banco-espana-balance', 'deuda-estado-banco-espana'] },
+  { k: ['capitalizacion bursatil', 'capitalizacion de la bolsa', 'valor de la bolsa', 'valor en bolsa', 'cuanto vale la bolsa', 'cuanto valen las empresas cotizadas', 'valor de las empresas cotizadas'], ids: ['capitalizacion-bolsa', 'ibex-35'] },
+  { k: ['renta fija', 'saldo vivo de renta fija', 'deuda en circulacion', 'bonos en circulacion', 'emisiones de valores', 'emisiones de deuda', 'valores de deuda', 'deuda corporativa'], ids: ['renta-fija-saldo-vivo'] },
+  { k: ['competitividad', 'competitividad de espana', 'indice de competitividad', 'competitividad con la zona euro', 'indice de competitividad con la zona euro', 'competitividad precio', 'competitividad exterior', 'tipo de cambio efectivo real'], ids: ['competitividad-precios-zona-euro', 'competitividad-precios-desarrollados'] },
+  { k: ['competitividad con los paises desarrollados', 'indice de competitividad con los paises desarrollados', 'competitividad con el resto del mundo', 'competitividad con paises desarrollados'], ids: ['competitividad-precios-desarrollados', 'competitividad-precios-zona-euro'] },
+  { k: ['rentabilidad de las empresas', 'rentabilidad empresarial', 'rentabilidad del activo', 'central de balances', 'cuanto ganan las empresas', 'beneficios de las empresas', 'beneficios empresariales'], ids: ['rentabilidad-empresas', 'margen-empresas'] },
+  { k: ['riqueza neta de los hogares', 'riqueza de los hogares', 'riqueza de las familias', 'patrimonio de los hogares', 'patrimonio de las familias', 'patrimonio neto de los hogares', 'riqueza total de los hogares', 'cuanto tienen las familias'], ids: ['riqueza-neta-hogares', 'riqueza-financiera-hogares'] },
+  { k: ['riqueza inmobiliaria', 'riqueza inmobiliaria de los hogares', 'valor de las viviendas', 'cuanto valen las viviendas', 'cuanto valen todas las casas', 'patrimonio inmobiliario'], ids: ['riqueza-inmobiliaria-hogares'] },
+  { k: ['tasaciones', 'tasaciones de viviendas', 'viviendas tasadas', 'tasaciones hipotecarias', 'cuantas tasaciones', 'sociedades de tasacion', 'numero de tasaciones'], ids: ['tasaciones-viviendas'] },
 ];
 
 /** Páginas que no son un dato: se enlazan cuando la pregunta las nombra. */

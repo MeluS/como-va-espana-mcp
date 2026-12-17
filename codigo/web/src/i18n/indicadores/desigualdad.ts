@@ -148,4 +148,16 @@ export default {
     gl: ["Traballadores en risco de pobreza", "Porcentaxe das persoas de 18 anos ou máis con emprego que viven nun fogar con ingresos por debaixo do limiar de pobreza."],
     eu: ["Pobrezia-arriskuan dauden langileak", "Pobrezia-atalasearen azpiko diru-sarrerak dituen etxe batean bizi diren 18 urte edo gehiagoko landunen ehunekoa."],
   },
+  "riqueza-neta-hogares": {
+    en: ["Household net wealth", "Everything households own (homes, deposits, shares, funds, insurance and pension plans) minus what they owe. Homes are a Banco de España estimate and account for about three quarters."],
+    ca: ["Riquesa neta de les llars", "Tot el que tenen les llars (habitatges, dipòsits, accions, fons, assegurances i plans de pensions) menys el que deuen. Els habitatges són una estimació del Banc d'Espanya i pesen unes tres quartes parts."],
+    gl: ["Riqueza neta dos fogares", "Todo o que teñen os fogares (vivendas, depósitos, accións, fondos, seguros e plans de pensións) menos o que deben. As vivendas son unha estimación do Banco de España e pesan unhas tres cuartas partes."],
+    eu: ["Etxeen aberastasun garbia", "Etxeek duten guztia (etxebizitzak, gordailuak, akzioak, funtsak, aseguruak eta pentsio-planak) ken zor dutena. Etxebizitzak Espainiako Bankuaren estimazioa dira eta hiru laurden inguru dira."],
+  },
+  "riqueza-inmobiliaria-hogares": {
+    en: ["Value of households' homes", "Banco de España estimate of what all the homes owned by households are worth, at each quarter's prices. It rises when house prices rise and when new homes are built."],
+    ca: ["Valor dels habitatges de les llars", "Estimació del Banc d'Espanya del que valen tots els habitatges que són de les llars, amb els preus de cada trimestre. Puja quan puja el preu de l'habitatge i quan es construeixen cases noves."],
+    gl: ["Valor das vivendas dos fogares", "Estimación do Banco de España do que valen todas as vivendas que son dos fogares, cos prezos de cada trimestre. Sobe cando sobe o prezo da vivenda e cando se constrúen casas novas."],
+    eu: ["Etxeen etxebizitzen balioa", "Espainiako Bankuaren estimazioa, etxeenak diren etxebizitza guztiek balio dutenari buruzkoa, hiruhileko bakoitzeko prezioekin. Etxebizitzaren prezioa igotzen denean eta etxe berriak eraikitzen direnean igotzen da."],
+  },
 } satisfies Record<string, Fila>;

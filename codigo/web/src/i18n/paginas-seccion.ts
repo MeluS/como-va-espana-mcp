@@ -266,6 +266,8 @@ export const TEXTOS_SECCION: Record<string, Cuatro> = {
   // Bolsa y mercados
   'Tipos de interés': ['Interest rates', 'Tipus d\'interès', 'Tipos de xuro', 'Interes-tasak'],
   'Lo que cobran y pagan los bancos': ['What banks charge and pay', 'El que cobren i paguen els bancs', 'O que cobran e pagan os bancos', 'Bankuek kobratzen eta ordaintzen dutena'],
+  'Crédito y depósitos de hogares y empresas': ['Lending to and deposits of households and businesses', 'Crèdit i dipòsits de llars i empreses', 'Crédito e depósitos de fogares e empresas', 'Etxeen eta enpresen kreditua eta gordailuak'],
+  'Banco de España y emisiones de deuda': ['Banco de España and debt issues', 'Banc d\'Espanya i emissions de deute', 'Banco de España e emisións de débeda', 'Espainiako Bankua eta zor-jaulkipenak'],
   'Los bancos en cada territorio': ['Banks in each region', 'Els bancs a cada territori', 'Os bancos en cada territorio', 'Bankuak lurralde bakoitzean'],
   'Reclamaciones de los clientes': ['Customer complaints', 'Reclamacions dels clients', 'Reclamacións dos clientes', 'Bezeroen erreklamazioak'],
   'Deuda del Estado': ['Government debt', 'Deute de l\'Estat', 'Débeda do Estado', 'Estatuaren zorra'],

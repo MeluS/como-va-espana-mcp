@@ -104,4 +104,46 @@ export default {
     gl: ["Ouro", "Media mensual do prezo do ouro en Londres, en dólares por onza troy (31,1 gramos), segundo o Banco Mundial. Licenza CC BY 4.0. O prezo de cada día (LBMA) non é de libre uso."],
     eu: ["Urrea", "Urrearen prezioaren hileko batez bestekoa Londresen, dolarretan troy ontza bakoitzeko (31,1 gramo), Munduko Bankuaren arabera. CC BY 4.0 lizentzia. Eguneko prezioa (LBMA) ez da erabilera librekoa."],
   },
+  "credito-hogares-saldo": {
+    en: ["Bank lending to households", "What households owe to banks and other credit institutions operating in Spain: mortgages, consumer credit and loans to the self-employed. It is the outstanding balance at the end of the month."],
+    ca: ["Crèdit dels bancs a les llars", "El que les llars deuen als bancs i a la resta d'entitats de crèdit que operen a Espanya: hipoteques, crèdits al consum i préstecs a autònoms. És el saldo viu a final de mes."],
+    gl: ["Crédito dos bancos aos fogares", "O que os fogares deben aos bancos e ás demais entidades de crédito que operan en España: hipotecas, créditos ao consumo e préstamos a autónomos. É o saldo vivo a fin de mes."],
+    eu: ["Bankuen kreditua etxeei", "Etxeek Espainian diharduten bankuei eta gainerako kreditu-erakundeei zor dietena: hipotekak, kontsumo-kredituak eta autonomoentzako maileguak. Hilaren amaierako saldo bizia da."],
+  },
+  "credito-empresas-saldo": {
+    en: ["Bank lending to businesses", "What non-financial companies owe to banks and other credit institutions operating in Spain. It is the outstanding balance at the end of the month."],
+    ca: ["Crèdit dels bancs a les empreses", "El que les empreses no financeres deuen als bancs i a la resta d'entitats de crèdit que operen a Espanya. És el saldo viu a final de mes."],
+    gl: ["Crédito dos bancos ás empresas", "O que as empresas non financeiras deben aos bancos e ás demais entidades de crédito que operan en España. É o saldo vivo a fin de mes."],
+    eu: ["Bankuen kreditua enpresei", "Finantzaz kanpoko enpresek Espainian diharduten bankuei eta gainerako kreditu-erakundeei zor dietena. Hilaren amaierako saldo bizia da."],
+  },
+  "depositos-hogares-saldo": {
+    en: ["Household deposits in banks", "Money that households hold in accounts and term deposits at banks and other credit institutions operating in Spain, at the end of the month."],
+    ca: ["Dipòsits de les llars als bancs", "Diners que les llars tenen en comptes i dipòsits a termini als bancs i a la resta d'entitats de crèdit que operen a Espanya, a final de mes."],
+    gl: ["Depósitos dos fogares nos bancos", "Diñeiro que os fogares teñen en contas e depósitos a prazo nos bancos e nas demais entidades de crédito que operan en España, a fin de mes."],
+    eu: ["Etxeen gordailuak bankuetan", "Etxeek Espainian diharduten bankuetan eta gainerako kreditu-erakundeetan kontuetan eta eperako gordailuetan duten dirua, hilaren amaieran."],
+  },
+  "depositos-empresas-saldo": {
+    en: ["Business deposits in banks", "Money that non-financial companies hold in accounts and term deposits at banks and other credit institutions operating in Spain, at the end of the month."],
+    ca: ["Dipòsits de les empreses als bancs", "Diners que les empreses no financeres tenen en comptes i dipòsits a termini als bancs i a la resta d'entitats de crèdit que operen a Espanya, a final de mes."],
+    gl: ["Depósitos das empresas nos bancos", "Diñeiro que as empresas non financeiras teñen en contas e depósitos a prazo nos bancos e nas demais entidades de crédito que operan en España, a fin de mes."],
+    eu: ["Enpresen gordailuak bankuetan", "Finantzaz kanpoko enpresek Espainian diharduten bankuetan eta gainerako kreditu-erakundeetan kontuetan eta eperako gordailuetan duten dirua, hilaren amaieran."],
+  },
+  "banco-espana-balance": {
+    en: ["Banco de España balance sheet", "Total assets of the Banco de España at the end of the month: mainly government debt and other securities bought under the Eurosystem programmes, loans to banks, gold and foreign currency. It grows when the central bank buys debt and shrinks when it stops reinvesting it."],
+    ca: ["Balanç del Banc d'Espanya", "Total de l'actiu del Banc d'Espanya a final de mes: sobretot el deute públic i altres valors comprats en els programes de l'Eurosistema, els préstecs als bancs, l'or i les divises. Creix quan el banc central compra deute i es redueix quan deixa de reinvertir-lo."],
+    gl: ["Balance do Banco de España", "Total do activo do Banco de España a fin de mes: sobre todo a débeda pública e outros valores comprados nos programas do Eurosistema, os préstamos aos bancos, o ouro e as divisas. Medra cando o banco central compra débeda e redúcese cando deixa de reinvestila."],
+    eu: ["Espainiako Bankuaren balantzea", "Espainiako Bankuaren aktibo osoa hilaren amaieran: batez ere Eurosistemaren programetan erositako zor publikoa eta beste balore batzuk, bankuei emandako maileguak, urrea eta dibisak. Banku zentralak zorra erosten duenean hazten da, eta berrinbertitzeari uzten dionean murrizten da."],
+  },
+  "capitalizacion-bolsa": {
+    en: ["Stock market value of Spanish companies", "Market value of all listed shares issued by companies and banks resident in Spain, at the end of the month. It rises and falls with share prices and with capital increases and stock market listings."],
+    ca: ["Valor en borsa de les empreses espanyoles", "Valor de mercat de totes les accions cotitzades emeses per empreses i bancs residents a Espanya, a final de mes. Puja i baixa amb les cotitzacions i amb les ampliacions de capital i les sortides a borsa."],
+    gl: ["Valor en bolsa das empresas españolas", "Valor de mercado de todas as accións cotizadas emitidas por empresas e bancos residentes en España, a fin de mes. Sobe e baixa coas cotizacións e coas ampliacións de capital e as saídas a bolsa."],
+    eu: ["Espainiako enpresen burtsa-balioa", "Espainian egoitza duten enpresek eta bankuek jaulkitako akzio kotizatu guztien merkatu-balioa, hilaren amaieran. Kotizazioekin eta kapital-zabalkuntzekin eta burtsaratzeekin batera igo eta jaisten da."],
+  },
+  "renta-fija-saldo-vivo": {
+    en: ["Outstanding debt in bonds, bills and notes", "Nominal value of all debt securities (bonds, bills, covered bonds and commercial paper) issued by public administrations, banks and companies resident in Spain that are still outstanding at the end of the month. About two thirds are government debt."],
+    ca: ["Deute en bons, lletres i pagarés en circulació", "Valor nominal de tots els valors de deute (bons, obligacions, lletres, cèdules i pagarés) emesos per les administracions, els bancs i les empreses residents a Espanya que continuen vius a final de mes. Uns dos terços són deute públic."],
+    gl: ["Débeda en bonos, letras e obrigas de pagamento en circulación", "Valor nominal de todos os valores de débeda (bonos, obrigacións, letras, cédulas e obrigas de pagamento) emitidos polas administracións, os bancos e as empresas residentes en España que seguen vivos a fin de mes. Uns dous terzos son débeda pública."],
+    eu: ["Zirkulazioan dagoen zorra bonu, letra eta ordaindukoetan", "Espainian egoitza duten administrazioek, bankuek eta enpresek jaulkitako zor-balore guztien (bonuak, obligazioak, letrak, zedulak eta ordaindukoak) balio nominala, hilaren amaieran bizirik jarraitzen dutenena. Bi heren inguru zor publikoa da."],
+  },
 } satisfies Record<string, Fila>;

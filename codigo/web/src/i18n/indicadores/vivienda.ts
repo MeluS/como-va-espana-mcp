@@ -336,4 +336,10 @@ export default {
     gl: ["Índice para actualizar os alugueiros (IRAV)", "Índice que o INE publica cada mes como referencia para actualizar a renda dos alugueiros de vivenda (artigo 18 da Lei de arrendamentos urbanos). É o menor de tres valores: a inflación, a inflación subxacente e unha taxa axustada que calcula o INE. Só se aplica se o contrato ten cláusula de actualización, co último índice publicado na data do aniversario; os límites temporais en vigor están na páxina de parámetros oficiais."],
     eu: ["Alokairuak eguneratzeko indizea (IRAV)", "INEk hilero argitaratzen duen indizea, etxebizitzen alokairuen errenta eguneratzeko erreferentzia gisa (Hiri Errentamenduen Legearen 18. artikulua). Hiru balioetatik txikiena da: inflazioa, azpiko inflazioa eta INEk kalkulatzen duen tasa doitu bat. Kontratuak eguneratze-klausula badu bakarrik aplikatzen da, urteurrenaren egunean argitaratutako azken indizearekin; indarrean dauden aldi baterako mugak parametro ofizialen orrian daude."],
   },
+  "tasaciones-viviendas": {
+    en: ["Homes appraised", "Appraisals of homes (flats and houses) carried out in the quarter by the appraisal companies supervised by the Banco de España. Almost all are requested for a mortgage, so they anticipate how the housing market is doing."],
+    ca: ["Habitatges taxats", "Taxacions d'habitatges (pisos i cases) fetes durant el trimestre per les societats de taxació que supervisa el Banc d'Espanya. Gairebé totes es demanen per a una hipoteca, de manera que avancen com va el mercat de l'habitatge."],
+    gl: ["Vivendas taxadas", "Taxacións de vivendas (pisos e casas) feitas no trimestre polas sociedades de taxación que supervisa o Banco de España. Case todas se piden para unha hipoteca, así que adiantan como vai o mercado da vivenda."],
+    eu: ["Tasatutako etxebizitzak", "Espainiako Bankuak gainbegiratzen dituen tasazio-sozietateek hiruhilekoan egindako etxebizitzen (pisuak eta etxeak) tasazioak. Ia guztiak hipoteka baterako eskatzen dira, eta, beraz, etxebizitzaren merkatua nola doan aurreratzen dute."],
+  },
 } satisfies Record<string, Fila>;
