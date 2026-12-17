@@ -212,6 +212,8 @@ export const UNIDADES: Record<string, [string, string, string, string]> = {
   'euros constantes por habitante': ['constant euros per person', 'euros constants per habitant', 'euros constantes por habitante', 'euro konstante biztanleko'],
   'millones de euros constantes': ['million constant euros', 'milions d\'euros constants', 'millóns de euros constantes', 'milioi euro konstante'],
   'miles de m³': ['thousand m³', 'milers de m³', 'miles de m³', 'mila m³'],
+  'miles de m²': ['thousand m²', 'milers de m²', 'miles de m²', 'mila m²'],
+  'compraventas': ['sales', 'compravendes', 'compravendas', 'salerosketa'],
   '€ por habitante': ['€ per person', '€ per habitant', '€ por habitante', '€ biztanleko'],
   '€ por hectárea': ['€ per hectare', '€ per hectàrea', '€ por hectárea', '€ hektareako'],
   '€ por m³': ['€ per m³', '€ per m³', '€ por m³', '€ m³-ko'],

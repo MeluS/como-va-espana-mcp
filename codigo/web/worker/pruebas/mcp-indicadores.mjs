@@ -49,6 +49,11 @@ export async function probarIndicadores({ caso, llamar, leer }) {
       'aod-rnb-pct': '', 'aod-euros': '',
       'base-cotizacion-media-hogar': '', 'base-cotizacion-media-autonomos': '', 'pobreza-exclusion-discapacidad': 'ue', 'gasto-discapacidad-pib': 'ue',
       'cortas-madera': 'ue', 'perdidas-clima-habitante': 'ue', 'perdidas-clima': 'ue',
+      'viviendas-protegidas-iniciadas': 'prov', 'viviendas-protegidas-terminadas': 'prov', 'viviendas-protegidas-terminadas-alquiler': 'prov',
+      'viviendas-protegidas-terminadas-promotor-publico': 'prov', 'rehabilitacion-protegida-viviendas': 'prov', 'viviendas-libres-iniciadas': 'prov',
+      'viviendas-libres-terminadas': 'prov', 'parque-viviendas': 'prov', 'viviendas-principales': 'prov',
+      'precio-suelo-urbano': 'prov', 'transacciones-suelo': 'prov', 'valor-transacciones-suelo': 'prov',
+      'superficie-transacciones-suelo': 'prov', 'precio-vivienda-protegida-m2': 'prov',
     };
     for (const [indicador, desglose] of Object.entries(NUEVOS)) {
       const { o: hallados } = await llamar('buscar_indicadores', { consulta: indicador });
