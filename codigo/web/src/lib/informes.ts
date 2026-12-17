@@ -122,6 +122,36 @@ function alDia(d: DatoArticulo): DatoArticulo {
   };
 }
 
+/** Años que enseña la gráfica de contexto de un informe cuando la serie es diaria o semanal. */
+const ANOS_CONTEXTO = 5;
+const NOTA_RESUMEN = {
+  '': '',
+  mensual: ` La gráfica abarca los últimos ${ANOS_CONTEXTO} años con el último dato de cada mes; la ficha del indicador tiene todos.`,
+  escalones: ` La gráfica abarca los últimos ${ANOS_CONTEXTO} años con el día anterior y el día de cada cambio; la ficha del indicador tiene todos.`,
+} as const;
+/**
+ * Periodo de la gráfica de contexto. Con 60 puntos, una serie mensual enseña cinco años, pero una diaria solo dos
+ * meses (el tipo del BCE salía como una raya plana). En diarias y semanales se toman los últimos cinco años con el
+ * último dato real de cada mes; si la serie va a escalones (tipos oficiales), el día antes y el día de cada cambio,
+ * para que el salto se vea donde ocurrió. Nunca se inventa ni se promedia un valor.
+ */
+export function ventanaContexto<P extends { periodo: string; valor: number }>(puntos: P[]): { puntos: P[]; resumen: keyof typeof NOTA_RESUMEN } {
+  const ultimo = puntos[puntos.length - 1];
+  if (!ultimo || ultimo.periodo.length !== 10) return { puntos: puntos.slice(-60), resumen: '' };
+  const desde = `${Number(ultimo.periodo.slice(0, 4)) - ANOS_CONTEXTO}${ultimo.periodo.slice(4)}`;
+  const tramo = puntos.filter((p) => p.periodo.length === 10 && p.periodo > desde);
+  if (tramo.length <= 60) return { puntos: tramo, resumen: '' };
+  const escalones = tramo.filter((p, k) => k > 0 && p.valor !== tramo[k - 1].valor).length <= 40;
+  const elegidos = tramo.filter((p, k) => {
+    const sig = tramo[k + 1];
+    if (k === 0 || !sig) return true;
+    // A escalones, el eje es temporal: basta con los extremos de cada tramo (y la respuesta del MCP pesa menos).
+    if (escalones) return p.valor !== tramo[k - 1].valor || p.valor !== sig.valor;
+    return sig.periodo.slice(0, 7) !== p.periodo.slice(0, 7);
+  });
+  return { puntos: elegidos, resumen: escalones ? 'escalones' : 'mensual' };
+}
+
 /** Contexto actualizado en cada compilación: sin interpolar, mezclar escalas ni convertir previsiones en observaciones. */
 export function contextoOficialInforme(a: Articulo): ContextoIndicadorInforme[] {
   if (a.tipo === 'ficha_estudio') return [];
@@ -142,7 +172,7 @@ export function contextoOficialInforme(a: Articulo): ContextoIndicadorInforme[] 
       .filter((p) => p.estado !== 'previsión').sort((a, b) => tNum(a.periodo) - tNum(b.periodo));
     // Un periodo duplicado no se resuelve eligiendo arbitrariamente una de sus cifras.
     if (puntos.length < 2 || new Set(puntos.map((p) => p.periodo)).size !== puntos.length) return [];
-    const visibles = puntos.slice(-60);
+    const { puntos: visibles, resumen } = ventanaContexto(puntos);
     const ultimo = visibles[visibles.length - 1];
     const relaciones = a.contexto_indicadores?.relaciones;
     const relacion = Array.isArray(relaciones) ? relaciones.find((r) => r?.id === id && typeof r.texto === 'string')?.texto.trim() : '';
@@ -150,7 +180,7 @@ export function contextoOficialInforme(a: Articulo): ContextoIndicadorInforme[] 
       id, nombre: i.name, unidad: i.unit, decimales: i.decimals ?? 1, frecuencia: i.frequency ?? '',
       ...(i.moment ? { moment: i.moment } : {}), fuente: i.source, fuente_url: i.source_url,
       enlace: `/indicador/${id}/`, ...(relacion ? { relacion } : {}),
-      nota: 'Serie de contexto actualizada con la fuente. Puede incluir datos posteriores a la publicación del informe. Sus magnitudes y periodos deben leerse por separado de las cifras y previsiones del informe.',
+      nota: `Serie de contexto actualizada con la fuente. Puede incluir datos posteriores a la publicación del informe. Sus magnitudes y periodos deben leerse por separado de las cifras y previsiones del informe.${NOTA_RESUMEN[resumen]}`,
       ultimo: { ...ultimo, periodo_texto: periodOf(i, ultimo.periodo) }, puntos: visibles,
     }];
   });
