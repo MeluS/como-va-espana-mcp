@@ -4,7 +4,7 @@ import { leerInversionOCDE } from '../../../ingest/src/sources/oecd.ts';
 import { mediaDiariaOmie } from '../../../ingest/src/sources/omie.ts';
 
 export async function probarIndicadores({ caso, llamar, leer }) {
-  await caso('Los indicadores de las ampliaciones del 17-12-2026 (30 y 26) dan en el MCP el dato, el periodo y la fuente de su serie', async () => {
+  await caso('Los indicadores de las ampliaciones del 17-12-2026 (30, 26 y 14) dan en el MCP el dato, el periodo y la fuente de su serie', async () => {
     const NUEVOS = {
       'temporalidad-sector-privado': 'ccaa', 'temporalidad-sector-publico': 'ccaa', 'vida-laboral-duracion': 'ue', 'horas-semanales-trabajo': 'ue',
       'sobrecualificacion': 'ue', 'formacion-adultos': 'ccaa', 'salario-mediano': 'ccaa', 'salario-percentil-10': 'ccaa', 'salario-percentil-90': 'ccaa',
@@ -19,6 +19,11 @@ export async function probarIndicadores({ caso, llamar, leer }) {
       'precios-campings': '', 'precios-turismo-rural': '', 'cifra-negocios-empresas': '', 'existencias-comercio': '', 'altas-empresas-empleadoras': 'ccaa',
       'bajas-empresas-empleadoras': 'ccaa', 'coste-laboral-anual': '', 'precio-trabajo': '', 'coste-laboral-hora': '', 'parados-que-encuentran-empleo': '',
       'ocupados-que-pierden-empleo': '', 'irav': '', 'indice-garantia-competitividad': '', 'precios-servicios-empresas': '', 'viajeros-tren': '', 'mercancias-tren': '',
+      // Tanda 2: operaciones del INE y temas de Eurostat que seguían sin ningún dato.
+      'produccion-servicios': '', 'pernoctaciones-plataformas': '', 'economia-social-vab-pct': '', 'economia-social-empleo-pct': '',
+      'contenido-importado-exportaciones': '', 'administracion-electronica-pct': 'ue', 'empleo-cultural-pct': 'ue', 'empleo-deporte-pct': 'ue',
+      'mercancias-tren-cuota': 'ue', 'viajeros-transporte-colectivo-cuota': 'ue', 'viajeros-tren-cuota': 'ue', 'natalidad-empresarial': 'ue',
+      'mortalidad-empresarial': 'ue', 'fallecidos-accidentes-tren': 'ue',
     };
     for (const [indicador, desglose] of Object.entries(NUEVOS)) {
       const { o: hallados } = await llamar('buscar_indicadores', { consulta: indicador });

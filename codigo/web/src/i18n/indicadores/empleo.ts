@@ -514,4 +514,22 @@ export default {
     gl: ["Ocupados que pasan ao paro", "Persoas en paro no trimestre que tiñan traballo o trimestre anterior."],
     eu: ["Langabeziara igarotzen diren landunak", "Hiruhilekoan langabezian dauden eta aurreko hiruhilekoan lana zuten pertsonak."],
   },
+  "economia-social-empleo-pct": {
+    en: ["Employment in the social economy", "Share of Spain's jobs that are in cooperatives, worker-owned companies, mutual societies, associations, foundations and other social economy entities."],
+    ca: ["Ocupació en l'economia social", "Part dels llocs de treball d'Espanya que són en cooperatives, societats laborals, mutualitats, associacions, fundacions i altres entitats de l'economia social."],
+    gl: ["Emprego na economía social", "Parte dos postos de traballo de España que están en cooperativas, sociedades laborais, mutualidades, asociacións, fundacións e demais entidades da economía social."],
+    eu: ["Enplegua gizarte-ekonomian", "Espainiako lanpostuetatik kooperatibetan, lan-sozietateetan, mutualitateetan, elkarteetan, fundazioetan eta gizarte-ekonomiako gainerako erakundeetan dauden zatia."],
+  },
+  "empleo-cultural-pct": {
+    en: ["Employment in culture", "Share of employed people who work in culture: in a cultural activity (publishing, film, music, performing arts, museums, libraries, architecture, design) or in a cultural occupation in any other sector. Calculated by Eurostat with the Labour Force Survey."],
+    ca: ["Ocupació en la cultura", "Part dels ocupats que treballen en la cultura: en una activitat cultural (edició, cinema, música, arts escèniques, museus, biblioteques, arquitectura, disseny) o en una ocupació cultural en qualsevol altre sector. Ho calcula Eurostat amb l'Enquesta de població activa."],
+    gl: ["Emprego na cultura", "Parte dos ocupados que traballan na cultura: nunha actividade cultural (edición, cine, música, artes escénicas, museos, bibliotecas, arquitectura, deseño) ou nunha ocupación cultural en calquera outro sector. Calcúlao Eurostat coa Enquisa de poboación activa."],
+    eu: ["Enplegua kulturan", "Kulturan lan egiten duten landunen zatia: kultura-jarduera batean (argitalpena, zinema, musika, arte eszenikoak, museoak, liburutegiak, arkitektura, diseinua) edo beste edozein sektoretako kultura-lanbide batean. Eurostatek kalkulatzen du, Biztanleria Aktiboaren Inkestarekin."],
+  },
+  "empleo-deporte-pct": {
+    en: ["Employment in sport", "Share of employed people who work in sport: in facilities, clubs and gyms, or as athletes, coaches and instructors in any sector. Calculated by Eurostat with the Labour Force Survey."],
+    ca: ["Ocupació en l'esport", "Part dels ocupats que treballen en l'esport: en instal·lacions, clubs i gimnasos, o com a esportistes, entrenadors i monitors en qualsevol sector. Ho calcula Eurostat amb l'Enquesta de població activa."],
+    gl: ["Emprego no deporte", "Parte dos ocupados que traballan no deporte: en instalacións, clubs e ximnasios, ou como deportistas, adestradores e monitores en calquera sector. Calcúlao Eurostat coa Enquisa de poboación activa."],
+    eu: ["Enplegua kirolean", "Kirolean lan egiten duten landunen zatia: instalazioetan, klubetan eta gimnasioetan, edo kirolari, entrenatzaile eta begirale gisa edozein sektoretan. Eurostatek kalkulatzen du, Biztanleria Aktiboaren Inkestarekin."],
+  },
 } satisfies Record<string, Fila>;

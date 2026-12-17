@@ -163,6 +163,7 @@ export const TEXTOS_SECCION: Record<string, Cuatro> = {
   'Trabajo': ['Employment', 'Feina', 'Traballo', 'Lana'],
   'Contratos y despidos': ['Contracts and dismissals', 'Contractes i acomiadaments', 'Contratos e despedimentos', 'Kontratuak eta kaleratzeak'],
   'Salarios': ['Wages', 'Salaris', 'Salarios', 'Soldatak'],
+  'Cultura, deporte y economía social': ['Culture, sport and the social economy', 'Cultura, esport i economia social', 'Cultura, deporte e economía social', 'Kultura, kirola eta gizarte-ekonomia'],
   'Personas con discapacidad': ['People with disabilities', 'Persones amb discapacitat', 'Persoas con discapacidade', 'Desgaitasuna duten pertsonak'],
   'Huelgas': ['Strikes', 'Vagues', 'Folgas', 'Grebak'],
   'Bajas por enfermedad o accidente': ['Sick leave', 'Baixes per malaltia o accident', 'Baixas por enfermidade ou accidente', 'Gaixotasun edo istripuagatiko bajak'],

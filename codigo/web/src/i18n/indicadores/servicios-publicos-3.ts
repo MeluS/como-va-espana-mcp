@@ -270,4 +270,10 @@ export default {
     gl: ["Mulleres con orde de protección por violencia de xénero", "Mulleres vítimas de violencia de xénero con orde de protección ou medidas cautelares nos asuntos inscritos no ano no Rexistro Central para a Protección das Vítimas da Violencia Doméstica e de Xénero."],
     eu: ["Genero-indarkeriagatik babes-agindua duten emakumeak", "Genero-indarkeriaren biktima diren emakumeak, babes-agindua edo kautelazko neurriak dituztenak, urtean Etxeko eta Genero Indarkeriaren Biktimak Babesteko Erregistro Zentralean inskribatutako gaietan."],
   },
+  "fallecidos-accidentes-tren": {
+    en: ["Deaths in railway accidents", "People killed in a year in significant railway accidents: collisions, derailments, level crossings and people hit by moving trains (most are people crossing or walking on the track). Suicides are not counted. Published by Eurostat with data from Spain's railway safety agency."],
+    ca: ["Morts en accidents ferroviaris", "Persones mortes en un any en accidents ferroviaris greus: col·lisions, descarrilaments, passos a nivell i atropellaments per trens en moviment (la majoria són persones que creuen o caminen per la via). No compta els suïcidis. Ho publica Eurostat amb les dades de l'Agència Estatal de Seguretat Ferroviària."],
+    gl: ["Mortos en accidentes ferroviarios", "Persoas falecidas nun ano en accidentes ferroviarios graves: colisións, descarrilamentos, pasos a nivel e atropelos por trens en movemento (a maioría son persoas que cruzan ou camiñan pola vía). Non conta os suicidios. Publícao Eurostat cos datos da Axencia Estatal de Seguridade Ferroviaria."],
+    eu: ["Tren-istripuetan hildakoak", "Urtebetean tren-istripu larrietan hildako pertsonak: talkak, errailetik ateratzeak, trenbide-pasaguneak eta mugitzen ari diren trenek harrapatutakoak (gehienak trenbidea gurutzatzen edo bertan oinez dabiltzan pertsonak dira). Ez ditu suizidioak zenbatzen. Eurostatek argitaratzen du, Trenbide Segurtasuneko Estatu Agentziaren datuekin."],
+  },
 } satisfies Record<string, Fila>;

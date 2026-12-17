@@ -522,4 +522,28 @@ export default {
     gl: ["Empresas con asalariados que desaparecen", "Empresas (unidades legais) que deixan de ter asalariados no trimestre."],
     eu: ["Desagertzen diren soldatapekodun enpresak", "Hiruhilekoan soldatapekoak izateari uzten dioten enpresak (unitate legalak)."],
   },
+  "produccion-servicios": {
+    en: ["Services output, annual change", "How much the activity of market services (trade, transport, hospitality, communications, business services) has changed in a year, after discounting price rises and without seasonal or calendar effects."],
+    ca: ["Producció dels serveis, variació anual", "Quant ha canviat en un any l'activitat dels serveis de mercat (comerç, transport, hostaleria, comunicacions, serveis a empreses), descomptada la pujada dels preus i sense l'efecte de l'estacionalitat ni del calendari."],
+    gl: ["Produción dos servizos, variación anual", "Canto cambiou nun ano a actividade dos servizos de mercado (comercio, transporte, hostalaría, comunicacións, servizos a empresas), descontada a suba dos prezos e sen o efecto da estacionalidade nin do calendario."],
+    eu: ["Zerbitzuen ekoizpena, urteko aldakuntza", "Zenbat aldatu den urtebetean merkatuko zerbitzuen jarduera (merkataritza, garraioa, ostalaritza, komunikazioak, enpresentzako zerbitzuak), prezioen igoera kenduta eta urtaroen eta egutegiaren eraginik gabe."],
+  },
+  "pernoctaciones-plataformas": {
+    en: ["Nights in accommodation booked on digital platforms", "Nights spent each month in holiday rentals and other short-stay accommodation booked through the large digital platforms (Airbnb, Booking, Expedia and Tripadvisor). It is an experimental statistic by INE with the data the platforms give to Eurostat; it comes out about six months late."],
+    ca: ["Nits en allotjaments de plataformes digitals", "Nits passades cada mes en habitatges d'ús turístic i altres allotjaments de curta estada reservats a les grans plataformes digitals (Airbnb, Booking, Expedia i Tripadvisor). És una estadística experimental de l'INE amb les dades que les plataformes donen a Eurostat; surt amb uns sis mesos de retard."],
+    gl: ["Noites en aloxamentos de plataformas dixitais", "Noites pasadas cada mes en vivendas de uso turístico e outros aloxamentos de curta estadía reservados nas grandes plataformas dixitais (Airbnb, Booking, Expedia e Tripadvisor). É unha estatística experimental do INE cos datos que as plataformas dan a Eurostat; sae cuns seis meses de atraso."],
+    eu: ["Plataforma digitaletako ostatuetako gauak", "Hilero plataforma digital handietan (Airbnb, Booking, Expedia eta Tripadvisor) erreserbatutako erabilera turistikoko etxebizitzetan eta egonaldi laburreko beste ostatu batzuetan igarotako gauak. INEren estatistika esperimentala da, plataformek Eurostati ematen dizkioten datuekin; sei bat hilabeteko atzerapenarekin ateratzen da."],
+  },
+  "natalidad-empresarial": {
+    en: ["New businesses per 100 active ones", "Businesses born in the year per 100 active businesses (business birth rate), in industry, construction and market services. Published by Eurostat with the harmonised business demography compiled by INE."],
+    ca: ["Empreses noves per cada 100 d'actives", "Empreses nascudes durant l'any per cada 100 empreses actives (taxa de natalitat empresarial), a la indústria, la construcció i els serveis de mercat. Ho publica Eurostat amb la demografia harmonitzada d'empreses que elabora l'INE."],
+    gl: ["Empresas novas por cada 100 activas", "Empresas nacidas no ano por cada 100 empresas activas (taxa de natalidade empresarial), na industria, a construción e os servizos de mercado. Publícao Eurostat coa demografía harmonizada de empresas que elabora o INE."],
+    eu: ["Enpresa berriak 100 enpresa aktiboko", "Urtean sortutako enpresak 100 enpresa aktiboko (enpresen jaiotza-tasa), industrian, eraikuntzan eta merkatuko zerbitzuetan. Eurostatek argitaratzen du, INEk egiten duen enpresen demografia harmonizatuarekin."],
+  },
+  "mortalidad-empresarial": {
+    en: ["Businesses that close per 100 active ones", "Businesses that disappear in the year per 100 active businesses (business death rate), in industry, construction and market services. The latest year is a provisional estimate. Published by Eurostat with the harmonised business demography compiled by INE."],
+    ca: ["Empreses que tanquen per cada 100 d'actives", "Empreses que desapareixen durant l'any per cada 100 empreses actives (taxa de mortalitat empresarial), a la indústria, la construcció i els serveis de mercat. L'últim any és una estimació provisional. Ho publica Eurostat amb la demografia harmonitzada d'empreses que elabora l'INE."],
+    gl: ["Empresas que pechan por cada 100 activas", "Empresas que desaparecen no ano por cada 100 empresas activas (taxa de mortalidade empresarial), na industria, a construción e os servizos de mercado. O último ano é unha estimación provisional. Publícao Eurostat coa demografía harmonizada de empresas que elabora o INE."],
+    eu: ["Ixten diren enpresak 100 enpresa aktiboko", "Urtean desagertzen diren enpresak 100 enpresa aktiboko (enpresen heriotza-tasa), industrian, eraikuntzan eta merkatuko zerbitzuetan. Azken urtea behin-behineko estimazioa da. Eurostatek argitaratzen du, INEk egiten duen enpresen demografia harmonizatuarekin."],
+  },
 } satisfies Record<string, Fila>;

@@ -310,4 +310,28 @@ export default {
     gl: ["Mercadorías en tren", "Toneladas de mercadorías transportadas en tren no trimestre por todas as empresas ferroviarias."],
     eu: ["Treneko salgaiak", "Hiruhilekoan trenbide-enpresa guztiek trenez garraiatutako salgai-tonak."],
   },
+  "administracion-electronica-pct": {
+    en: ["People who use e-government", "People aged 16 to 74 who in the last twelve months have used the website or app of a public authority (checking their own information, booking an appointment, downloading forms, filing their tax return...). Calculated by Eurostat with the survey on ICT use in households carried out by INE."],
+    ca: ["Persones que fan servir l'administració electrònica", "Persones de 16 a 74 anys que en els últims dotze mesos han fet servir el web o l'aplicació d'alguna administració pública (consultar informació pròpia, demanar cita, descarregar impresos, presentar la declaració de la renda...). Ho calcula Eurostat amb l'enquesta sobre ús de tecnologies a les llars que fa l'INE."],
+    gl: ["Persoas que usan a administración electrónica", "Persoas de 16 a 74 anos que nos últimos doce meses usaron a web ou a aplicación dalgunha administración pública (consultar información propia, pedir cita, descargar impresos, presentar a declaración da renda...). Calcúlao Eurostat coa enquisa sobre uso de tecnoloxías nos fogares que fai o INE."],
+    eu: ["Administrazio elektronikoa erabiltzen duten pertsonak", "Azken hamabi hilabeteetan administrazio publikoren baten webgunea edo aplikazioa erabili duten 16 eta 74 urte bitarteko pertsonak (norberaren informazioa kontsultatu, hitzordua eskatu, inprimakiak deskargatu, errenta-aitorpena aurkeztu...). Eurostatek kalkulatzen du, INEk etxeetako teknologien erabilerari buruz egiten duen inkestarekin."],
+  },
+  "mercancias-tren-cuota": {
+    en: ["Freight that travels by rail", "Share of inland freight transport (in tonne-kilometres) carried by rail; the rest goes by road. Calculated by Eurostat with the transport statistics sent by the countries."],
+    ca: ["Mercaderies que viatgen en tren", "Part del transport interior de mercaderies (en tones-quilòmetre) que es fa en tren; la resta va per carretera. Ho calcula Eurostat amb les estadístiques de transport que li envien els països."],
+    gl: ["Mercadorías que viaxan en tren", "Parte do transporte interior de mercadorías (en toneladas-quilómetro) que se fai en tren; o resto vai por estrada. Calcúlao Eurostat coas estatísticas de transporte que lle mandan os países."],
+    eu: ["Trenez doazen salgaiak", "Barneko salgaien garraiotik (tona-kilometrotan) trenez egiten den zatia; gainerakoa errepidez doa. Eurostatek kalkulatzen du, herrialdeek bidaltzen dizkioten garraio-estatistikekin."],
+  },
+  "viajeros-transporte-colectivo-cuota": {
+    en: ["Land travel by public transport", "Share of inland passenger travel by land (in passenger-kilometres) made by train, bus or coach; the rest is made by car. It is a Eurostat estimate with the countries' transport statistics."],
+    ca: ["Viatges per terra en transport col·lectiu", "Part dels desplaçaments interiors de viatgers per terra (en viatgers-quilòmetre) que es fan en tren, autobús o autocar; la resta es fa en cotxe. És una estimació d'Eurostat amb les estadístiques de transport dels països."],
+    gl: ["Viaxes por terra en transporte colectivo", "Parte dos desprazamentos interiores de viaxeiros por terra (en viaxeiros-quilómetro) que se fan en tren, autobús ou autocar; o resto faise en coche. É unha estimación de Eurostat coas estatísticas de transporte dos países."],
+    eu: ["Lurreko bidaiak garraio kolektiboan", "Lurreko barne-bidaiarien joan-etorrietatik (bidaiari-kilometrotan) trenez, autobusez edo autokarrez egiten den zatia; gainerakoa autoz egiten da. Eurostaten estimazioa da, herrialdeetako garraio-estatistikekin."],
+  },
+  "viajeros-tren-cuota": {
+    en: ["Land travel by train", "Share of inland passenger travel by land (in passenger-kilometres) made by train, compared with cars and buses. It is a Eurostat estimate with the countries' transport statistics."],
+    ca: ["Viatges per terra en tren", "Part dels desplaçaments interiors de viatgers per terra (en viatgers-quilòmetre) que es fan en tren, davant del cotxe i l'autobús. És una estimació d'Eurostat amb les estadístiques de transport dels països."],
+    gl: ["Viaxes por terra en tren", "Parte dos desprazamentos interiores de viaxeiros por terra (en viaxeiros-quilómetro) que se fan en tren, fronte ao coche e ao autobús. É unha estimación de Eurostat coas estatísticas de transporte dos países."],
+    eu: ["Lurreko bidaiak trenez", "Lurreko barne-bidaiarien joan-etorrietatik (bidaiari-kilometrotan) trenez egiten den zatia, autoaren eta autobusaren aldean. Eurostaten estimazioa da, herrialdeetako garraio-estatistikekin."],
+  },
 } satisfies Record<string, Fila>;
