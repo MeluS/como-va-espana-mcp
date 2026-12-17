@@ -160,4 +160,10 @@ export default {
     gl: ["Valor das vivendas dos fogares", "Estimación do Banco de España do que valen todas as vivendas que son dos fogares, cos prezos de cada trimestre. Sobe cando sobe o prezo da vivenda e cando se constrúen casas novas."],
     eu: ["Etxeen etxebizitzen balioa", "Espainiako Bankuaren estimazioa, etxeenak diren etxebizitza guztiek balio dutenari buruzkoa, hiruhileko bakoitzeko prezioekin. Etxebizitzaren prezioa igotzen denean eta etxe berriak eraikitzen direnean igotzen da."],
   },
+  "brecha-empleo-genero": {
+    en: ["Employment gap between men and women", "Difference between the employment rate of men and that of women aged 20 to 64, in percentage points. If it is 10 points, out of every 100 men of that age 10 more are in work than out of every 100 women. Eurostat calculates it from the Labour Force Survey."],
+    ca: ["Bretxa d'ocupació entre homes i dones", "Diferència entre la taxa d'ocupació dels homes i la de les dones de 20 a 64 anys, en punts percentuals. Si és de 10 punts, de cada 100 homes d'aquesta edat en treballen 10 més que de cada 100 dones. La calcula Eurostat amb l'Enquesta de Població Activa."],
+    gl: ["Fenda de emprego entre homes e mulleres", "Diferenza entre a taxa de emprego dos homes e a das mulleres de 20 a 64 anos, en puntos porcentuais. Se é de 10 puntos, de cada 100 homes desa idade traballan 10 máis que de cada 100 mulleres. Calcúlaa Eurostat coa Enquisa de Poboación Activa."],
+    eu: ["Gizonen eta emakumeen arteko enplegu-arrakala", "20 eta 64 urte bitarteko gizonen enplegu-tasaren eta emakumeenaren arteko aldea, ehuneko-puntutan. 10 puntukoa bada, adin horretako 100 gizonetik 100 emakumetik baino 10 gehiagok egiten dute lan. Eurostatek kalkulatzen du Biztanleria Aktiboaren Inkestarekin."],
+  },
 } satisfies Record<string, Fila>;

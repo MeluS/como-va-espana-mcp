@@ -4,7 +4,7 @@ import { leerInversionOCDE } from '../../../ingest/src/sources/oecd.ts';
 import { mediaDiariaOmie } from '../../../ingest/src/sources/omie.ts';
 
 export async function probarIndicadores({ caso, llamar, leer }) {
-  await caso('Los indicadores de las ampliaciones del 17-12-2026 (30, 26, 14, 13 y 15) dan en el MCP el dato, el periodo y la fuente de su serie', async () => {
+  await caso('Los indicadores de las ampliaciones del 17-12-2026 (30, 26, 14, 13, 15 y 6) dan en el MCP el dato, el periodo y la fuente de su serie', async () => {
     const NUEVOS = {
       'temporalidad-sector-privado': 'ccaa', 'temporalidad-sector-publico': 'ccaa', 'vida-laboral-duracion': 'ue', 'horas-semanales-trabajo': 'ue',
       'sobrecualificacion': 'ue', 'formacion-adultos': 'ccaa', 'salario-mediano': 'ccaa', 'salario-percentil-10': 'ccaa', 'salario-percentil-90': 'ccaa',
@@ -33,6 +33,9 @@ export async function probarIndicadores({ caso, llamar, leer }) {
       'productividad-materiales': '', 'gasto-proteccion-ambiental-pib': '', 'economia-ambiental-pib': '', 'economia-ambiental-empleo-pct': '',
       'residuos-generados-habitante': '', 'intensidad-energetica': '', 'inversion-ambiental-industria': '', 'gasto-energia-industria': '',
       'turismo-pib-pct': '', 'empleo-turistico': '',
+      // Tanda 5: Encuesta de Morbilidad Hospitalaria del INE (programa que busca la tabla de cada año) y Eurostat.
+      'altas-hospitalarias': '', 'altas-hospitalarias-100mil': 'ccaa', 'estancia-media-hospital': '',
+      'tasa-circularidad': 'ue', 'explotacion-agua': 'ue', 'brecha-empleo-genero': 'ue',
     };
     for (const [indicador, desglose] of Object.entries(NUEVOS)) {
       const { o: hallados } = await llamar('buscar_indicadores', { consulta: indicador });

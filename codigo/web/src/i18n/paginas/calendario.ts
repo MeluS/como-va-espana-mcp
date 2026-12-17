@@ -35,6 +35,7 @@ export const TEXTOS_CAL: Record<string, Cuatro> = {
   "Flujos de la energía": ["Energy flows", "Fluxos de l'energia", "Fluxos da enerxía", "Energia-fluxuak"],
   "Protección ambiental en la industria": ["Environmental protection in industry", "Protecció ambiental a la indústria", "Protección ambiental na industria", "Ingurumenaren babesa industrian"],
   "Consumo de energía de la industria": ["Energy consumption of industry", "Consum d'energia de la indústria", "Consumo de enerxía da industria", "Industriaren energia-kontsumoa"],
+  "Altas hospitalarias": ["Hospital discharges", "Altes hospitalàries", "Altas hospitalarias", "Ospitaleko altak"],
   "Cuenta satélite del turismo": ["Tourism satellite account", "Compte satèl·lit del turisme", "Conta satélite do turismo", "Turismoaren kontu satelitea"],
   'Crédito y depósitos de los bancos': ['Bank lending and deposits', 'Crèdit i dipòsits dels bancs', 'Crédito e depósitos dos bancos', 'Bankuen kreditua eta gordailuak'],
   'Balance del Banco de España': ['Banco de España balance sheet', 'Balanç del Banc d\'Espanya', 'Balance do Banco de España', 'Espainiako Bankuaren balantzea'],

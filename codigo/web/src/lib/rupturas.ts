@@ -24,6 +24,9 @@ export const RUPTURAS: Record<string, { t: number; when: string; text: string }>
   }])),
   ...Object.fromEntries(itf.indicadores.map(id => [id, { t: Number(itf.periodo), when: itf.periodo, text: itf.nota }])),
   'viviendas-turisticas-pct': { t: 2023 + 7 / 12, when: 'Agosto de 2023', text: 'Desde agosto de 2023 el denominador utiliza el Censo de 2021. El porcentaje anterior pertenece a otro tramo metodológico.' },
+  ...Object.fromEntries(['altas-hospitalarias', 'altas-hospitalarias-100mil', 'estancia-media-hospital'].map(id => [id, {
+    t: 2016, when: '2016', text: 'Desde 2016 el INE aplica una metodología nueva en la Encuesta de Morbilidad Hospitalaria y clasifica los diagnósticos con la CIE-10 (hasta 2015, con la CIE-9). El INE publica por separado la metodología de «2016 y posteriores» y la de «2015 y anteriores».',
+  }])),
   'egresados-afiliados': { t: 2014, when: 'Curso 2014-15', text: 'Desde esta cohorte se observa el alta en cualquier día de marzo. Hasta la cohorte 2013-14 solo se observaba el 23 de marzo.' },
   'tasa-paro': {
     t: 2001,

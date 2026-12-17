@@ -84,6 +84,7 @@ export const UNIDADES: Record<string, [string, string, string, string]> = {
   'donantes': ['donors', 'donants', 'doadores', 'emaile'],
   'donantes por millón de hab.': ['donors per million people', 'donants per milió d\'hab.', 'doadores por millón de hab.', 'emaile milioi bat biztanleko'],
   'dólares por euro': ['dollars per euro', 'dòlars per euro', 'dólares por euro', 'dolar euroko'],
+  'altas': ['discharges', 'altes', 'altas', 'alta'],
   'días': ['days', 'dies', 'días', 'egun'],
   'noches': ['nights', 'nits', 'noites', 'gau'],
   'horas': ['hours', 'hores', 'horas', 'ordu'],
