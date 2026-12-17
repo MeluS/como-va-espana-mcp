@@ -484,4 +484,34 @@ export default {
     gl: ["Salario a partir do cal se está no 10 % que máis gaña", "Salario bruto anual por riba do cal está o 10 % dos asalariados que máis gaña (percentil 90)."],
     eu: ["Gehien irabazten duen % 10ean egoteko soldata", "Gehien irabazten duten soldatapekoen % 10 gainetik uzten duen urteko soldata gordina (90. pertzentila)."],
   },
+  "coste-laboral-anual": {
+    en: ["Annual labour cost per worker", "What each worker costs the company in a year: gross pay, Social Security contributions, severance payments, training and other expenses, before deducting subsidies."],
+    ca: ["Cost laboral anual per treballador", "El que costa a l'empresa cada treballador en un any: sou brut, cotitzacions a la Seguretat Social, indemnitzacions, formació i altres despeses, abans de restar subvencions."],
+    gl: ["Custo laboral anual por traballador", "O que lle custa á empresa cada traballador nun ano: soldo bruto, cotizacións á Seguridade Social, indemnizacións, formación e demais gastos, antes de restar subvencións."],
+    eu: ["Urteko lan-kostua langile bakoitzeko", "Langile bakoitzak enpresari urtean kostatzen diona: soldata gordina, Gizarte Segurantzako kotizazioak, kalte-ordainak, prestakuntza eta gainerako gastuak, diru-laguntzak kendu aurretik."],
+  },
+  "precio-trabajo": {
+    en: ["Price of labour, annual change", "How much what is paid for the same job has changed in a year, discounting changes in the type of employment (more or fewer temporary contracts, part-time work, sectors)."],
+    ca: ["Preu del treball, variació anual", "Quant ha canviat en un any el que es paga per un mateix lloc de treball, descomptant els canvis en el tipus d'ocupació (més o menys temporals, jornades parcials, sectors)."],
+    gl: ["Prezo do traballo, variación anual", "Canto cambiou nun ano o que se paga por un mesmo posto de traballo, descontando os cambios no tipo de emprego (máis ou menos temporais, xornadas parciais, sectores)."],
+    eu: ["Lanaren prezioa, urteko aldakuntza", "Lanpostu beragatik ordaintzen dena urtebetean zenbat aldatu den, enplegu motaren aldaketak kenduta (aldi baterako kontratu gehiago edo gutxiago, lanaldi partzialak, sektoreak)."],
+  },
+  "coste-laboral-hora": {
+    en: ["Labour cost per hour worked, annual change", "How much the cost of an hour of work for companies has changed in a year, with the common EU method and without seasonal or calendar effects."],
+    ca: ["Cost laboral per hora treballada, variació anual", "Quant ha canviat en un any el cost d'una hora de treball per a les empreses, amb el mètode comú de la UE i sense l'efecte de l'estacionalitat ni del calendari."],
+    gl: ["Custo laboral por hora traballada, variación anual", "Canto cambiou nun ano o custo dunha hora de traballo para as empresas, co método común da UE e sen o efecto da estacionalidade nin do calendario."],
+    eu: ["Lan-kostua lan egindako orduko, urteko aldakuntza", "Enpresentzat lan-ordu baten kostua urtebetean zenbat aldatu den, EBko metodo bateratuarekin eta urtarokotasunaren eta egutegiaren eraginik gabe."],
+  },
+  "parados-que-encuentran-empleo": {
+    en: ["Unemployed people who find a job", "People in work in the quarter who were unemployed the previous quarter."],
+    ca: ["Aturats que troben feina", "Persones ocupades durant el trimestre que estaven a l'atur el trimestre anterior."],
+    gl: ["Parados que atopan traballo", "Persoas ocupadas no trimestre que estaban en paro o trimestre anterior."],
+    eu: ["Lana aurkitzen duten langabeak", "Hiruhilekoan lanean ari diren eta aurreko hiruhilekoan langabezian zeuden pertsonak."],
+  },
+  "ocupados-que-pierden-empleo": {
+    en: ["Workers who become unemployed", "People unemployed in the quarter who had a job the previous quarter."],
+    ca: ["Ocupats que passen a l'atur", "Persones a l'atur durant el trimestre que tenien feina el trimestre anterior."],
+    gl: ["Ocupados que pasan ao paro", "Persoas en paro no trimestre que tiñan traballo o trimestre anterior."],
+    eu: ["Langabeziara igarotzen diren landunak", "Hiruhilekoan langabezian dauden eta aurreko hiruhilekoan lana zuten pertsonak."],
+  },
 } satisfies Record<string, Fila>;

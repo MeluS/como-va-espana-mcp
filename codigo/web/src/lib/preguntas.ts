@@ -338,7 +338,7 @@ const TOPICS: Topic[] = [
   { k: ['visitante', 'visitantes internacionales', 'excursionistas'], ids: ['turistas-internacionales', 'turistas-extranjeros', 'gasto-turistico'] },
   { k: ['viajes de los espanoles', 'cuantos viajes', 'viajan los espanoles', 'personas que viajan', 'irse de vacaciones', 'viajes de los residentes', 'turismo de residentes'], ids: ['viajes-residentes', 'personas-viajeras'] },
   { k: ['hotel', 'pernoctacion', 'ocupacion hotelera', 'noche hotel'], ids: ['pernoctaciones-hoteleras', 'ocupacion-hotelera', 'viajeros-hoteles'] },
-  { k: ['precio hotel', 'habitacion hotel', 'cuanto cuesta hotel', 'tarifa hotel'], ids: ['precio-habitacion-hotel'] },
+  { k: ['precio hotel', 'habitacion hotel', 'cuanto cuesta hotel', 'tarifa hotel'], ids: ['precio-habitacion-hotel', 'precios-hoteleros'] },
   { k: ['inmigrante', 'inmigracion', 'extranjero', 'nacido extranjero', 'migrante', 'migracion'], ids: ['poblacion-nacida-extranjero', 'nacidos-extranjero', 'poblacion-extranjera-pct', 'saldo-migratorio', 'migracion-exterior'] },
   { k: ['nacionalidad extranjera', 'extranjeros', 'poblacion extranjera', 'porcentaje de extranjeros', 'extranjeros por provincia'], ids: ['poblacion-extranjera-pct', 'poblacion-nacionalidad-extranjera', 'poblacion-nacida-extranjero'] },
   { k: ['cuantos extranjeros', 'cuantos extranjeros hay', 'numero de extranjeros', 'cuantos extranjeros viven', 'personas con nacionalidad extranjera', 'extranjeros viven en espana'], ids: ['poblacion-nacionalidad-extranjera', 'poblacion-extranjera-pct'] },
@@ -352,8 +352,8 @@ const TOPICS: Topic[] = [
   { k: ['familias numerosas', 'familia numerosa', 'cuantas familias numerosas', 'titulos de familia numerosa'], ids: ['familias-numerosas'] },
   { k: ['vive solo', 'viven solos', 'hogar unipersonal', 'una persona hogar', 'soledad'], ids: ['hogares-unipersonales-pct', 'personas-viven-solas'] },
   { k: ['cuanta gente vive sola', 'cuantas personas viven solas', 'cuantos viven solos', 'personas viven solas', 'gente vive sola', 'personas que viven solas'], ids: ['personas-viven-solas', 'hogares-unipersonales-pct'] },
-  { k: ['bodas', 'matrimonios', 'cuanta gente se casa', 'edad para casarse', 'a que edad se casan'], ids: ['nupcialidad', 'divorcios-tasa', 'edad-primer-matrimonio'] },
-  { k: ['divorcios', 'cuantos divorcios', 'divorcio', 'se divorcian'], ids: ['divorcios-tasa', 'nupcialidad'] },
+  { k: ['bodas', 'matrimonios', 'cuanta gente se casa', 'edad para casarse', 'a que edad se casan'], ids: ['nupcialidad', 'matrimonios', 'divorcios-tasa', 'edad-primer-matrimonio'] },
+  { k: ['divorcios', 'divorcio', 'se divorcian'], ids: ['divorcios-tasa', 'divorcios', 'nupcialidad'] },
   { k: ['edad madre', 'edad maternidad', 'a que edad se tienen hijos'], ids: ['edad-media-maternidad', 'fecundidad'] },
   { k: ['nacimiento', 'nace', 'nacen', 'nacieron', 'bebe', 'nino nace', 'ninos nacen', 'ninos nacieron', 'bebes nacieron'], ids: ['nacimientos', 'natalidad'] },
   { k: ['natalidad'], ids: ['natalidad', 'nacimientos'] },
@@ -590,6 +590,33 @@ const TOPICS: Topic[] = [
   { k: ['importaciones sobre el pib', 'importaciones pib', 'peso de las importaciones'], ids: ['importaciones-pib'] },
   { k: ['comercio exterior', 'con quien comercia', 'a quien vende', 'a que paises exporta', 'socios comerciales'], ids: ['exportaciones-bienes', 'importaciones-bienes'] },
   { k: ['i d', 'investigacion', 'ciencia', 'innovacion', 'inversion en i d', 'gasto en i d'], ids: ['gasto-id-pib'] },
+  // Tanda «todas las familias» (17-12-2026): operaciones del INE que no tenían ningún dato.
+  { k: ['cuantos matrimonios', 'cuantas bodas', 'numero de matrimonios', 'numero de bodas', 'matrimonios celebrados', 'bodas celebradas', 'cuantas parejas se casan', 'matrimonios al ano', 'bodas al ano'], ids: ['matrimonios', 'nupcialidad'] },
+  { k: ['cuantos divorcios', 'numero de divorcios', 'divorcios al ano', 'cuantas parejas se divorcian'], ids: ['divorcios', 'divorcios-tasa'] },
+  { k: ['separaciones matrimoniales', 'separacion matrimonial', 'separaciones legales', 'cuantas separaciones', 'parejas que se separan', 'matrimonios que se separan'], ids: ['separaciones', 'divorcios'] },
+  { k: ['partos', 'parto', 'cuantos partos', 'dar a luz', 'mujeres que dan a luz'], ids: ['partos', 'nacimientos'] },
+  { k: ['muertes fetales', 'muerte fetal', 'muertes fetales tardias', 'mortalidad fetal', 'nacidos muertos', 'mortinatos', 'bebes que nacen muertos'], ids: ['muertes-fetales-tardias'] },
+  { k: ['menores condenados', 'menores infractores', 'delincuencia juvenil', 'menores delincuentes', 'condenas a menores', 'delitos de menores', 'delitos cometidos por menores', 'menores que delinquen'], ids: ['menores-condenados'] },
+  { k: ['mujeres con orden de proteccion', 'victimas con orden de proteccion', 'mujeres protegidas por violencia de genero', 'mujeres con medidas cautelares', 'victimas de violencia de genero con proteccion'], ids: ['violencia-genero-victimas-protegidas', 'violencia-genero-ordenes-proteccion'] },
+  { k: ['noches en albergues', 'pernoctaciones en albergues', 'albergues turisticos', 'albergues juveniles', 'viajeros en albergues', 'ocupacion en albergues'], ids: ['pernoctaciones-albergues'] },
+  { k: ['precios hoteleros', 'indice de precios hoteleros', 'subida de los hoteles', 'cuanto han subido los hoteles', 'inflacion hotelera'], ids: ['precios-hoteleros', 'precio-habitacion-hotel'] },
+  { k: ['precios de apartamentos turisticos', 'precio apartamento turistico', 'indice de precios de apartamentos turisticos', 'cuanto han subido los apartamentos turisticos'], ids: ['precios-apartamentos-turisticos'] },
+  { k: ['precio camping', 'precios de los campings', 'indice de precios de campings', 'cuanto han subido los campings'], ids: ['precios-campings'] },
+  { k: ['precio turismo rural', 'precio casa rural', 'precios de las casas rurales', 'precio alojamiento rural', 'indice de precios de turismo rural', 'cuanto han subido las casas rurales'], ids: ['precios-turismo-rural'] },
+  { k: ['ventas de las empresas', 'cifra de negocios empresarial', 'cifra de negocios de las empresas', 'facturacion de las empresas', 'facturacion empresarial', 'cuanto venden las empresas'], ids: ['cifra-negocios-empresas', 'cifra-negocios-industria', 'cifra-negocios-servicios'] },
+  { k: ['existencias', 'existencias del comercio', 'stocks', 'stock del comercio', 'inventarios de las empresas', 'mercancia almacenada'], ids: ['existencias-comercio'] },
+  { k: ['empresas que nacen', 'nacimientos de empresas', 'altas de empresas', 'empresas nuevas con asalariados', 'demografia de empresas', 'demografia empresarial'], ids: ['altas-empresas-empleadoras', 'bajas-empresas-empleadoras', 'sociedades-creadas'] },
+  { k: ['empresas que desaparecen', 'bajas de empresas', 'muertes de empresas', 'empresas que dejan de tener asalariados', 'empresas que mueren'], ids: ['bajas-empresas-empleadoras', 'altas-empresas-empleadoras', 'sociedades-disueltas'] },
+  { k: ['coste laboral anual', 'coste anual por trabajador', 'coste anual de un trabajador', 'encuesta anual de coste laboral', 'cuanto cuesta un trabajador al ano'], ids: ['coste-laboral-anual', 'coste-laboral-trabajador'] },
+  { k: ['precio del trabajo', 'indice de precios del trabajo', 'ipt'], ids: ['precio-trabajo'] },
+  { k: ['coste laboral por hora', 'coste por hora trabajada', 'coste de la hora de trabajo', 'coste laboral armonizado', 'indice de coste laboral armonizado', 'icla'], ids: ['coste-laboral-hora', 'coste-laboral-trabajador'] },
+  { k: ['parados que encuentran trabajo', 'parados que encuentran empleo', 'salen del paro', 'salidas del paro', 'del paro al empleo', 'flujos de la poblacion activa', 'flujos del mercado laboral'], ids: ['parados-que-encuentran-empleo', 'ocupados-que-pierden-empleo'] },
+  { k: ['ocupados que pasan al paro', 'pierden el empleo', 'pierden su empleo', 'pierden el trabajo', 'pierden su trabajo', 'del empleo al paro', 'entradas al paro', 'entran en el paro'], ids: ['ocupados-que-pierden-empleo', 'parados-que-encuentran-empleo'] },
+  { k: ['indice de referencia de arrendamientos', 'historico del irav', 'evolucion del irav', 'serie del irav', 'indice de referencia de arrendamientos de vivienda', 'indice para actualizar el alquiler', 'actualizacion anual del alquiler', 'limite a la subida del alquiler'], ids: ['irav'] },
+  { k: ['indice de garantia de competitividad', 'indice de garantia de la competitividad', 'garantia de competitividad', 'igc'], ids: ['indice-garantia-competitividad'] },
+  { k: ['precios de los servicios a empresas', 'precios del sector servicios', 'indice de precios del sector servicios', 'precios de servicios a empresas'], ids: ['precios-servicios-empresas'] },
+  { k: ['viajeros en tren', 'viajeros de tren', 'pasajeros de tren', 'pasajeros en tren', 'viajan en tren', 'viaja en tren', 'tren', 'trenes', 'viajeros de ferrocarril', 'transporte ferroviario', 'transporte ferroviario de viajeros'], ids: ['viajeros-tren', 'viajeros-cercanias', 'viajeros-alta-velocidad'] },
+  { k: ['mercancias en tren', 'mercancias por tren', 'mercancias por ferrocarril', 'transporte ferroviario de mercancias', 'trenes de mercancias', 'toneladas en tren'], ids: ['mercancias-tren', 'mercancias-carretera'] },
 ];
 
 /** Páginas que no son un dato: se enlazan cuando la pregunta las nombra. */
@@ -634,7 +661,8 @@ const topics = () => (compiled ??= TOPICS.flatMap((t, n) => t.k.map((k) => ({ ke
 // «energía renovable» y «viviendas turísticas», que son también la forma corriente de preguntar por el tema:
 // se da antes la electricidad renovable del mes (Red Eléctrica, la fuente original, que va dos meses por delante de
 // Eurostat) y el porcentaje de viviendas.
-const SIN_NOMBRE_ENTERO = new Set(['precio-alquiler', 'alquiler-medio', 'alquiler-m2', 'alquiler-indice', 'renovables', 'viviendas-turisticas']);
+// «Precio de los hoteles» pregunta por lo que cuesta la habitación, no por cuánto ha cambiado el índice de precios.
+const SIN_NOMBRE_ENTERO = new Set(['precio-alquiler', 'alquiler-medio', 'alquiler-m2', 'alquiler-indice', 'renovables', 'viviendas-turisticas', 'precios-hoteleros']);
 // Estos solo valen por su nombre si la pregunta es el nombre y nada más («Electricidad renovables», la de Eurostat).
 const SOLO_NOMBRE_EXACTO = new Set(['electricidad-renovables']);
 // Palabras del nombre de un dato que acotan a quién se mide: si la pregunta no las lleva, ese dato no vale por su nombre.

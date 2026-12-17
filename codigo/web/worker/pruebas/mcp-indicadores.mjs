@@ -4,7 +4,7 @@ import { leerInversionOCDE } from '../../../ingest/src/sources/oecd.ts';
 import { mediaDiariaOmie } from '../../../ingest/src/sources/omie.ts';
 
 export async function probarIndicadores({ caso, llamar, leer }) {
-  await caso('Los 30 indicadores de la ampliación del 17-12-2026 dan en el MCP el dato, el periodo y la fuente de su serie', async () => {
+  await caso('Los indicadores de las ampliaciones del 17-12-2026 (30 y 26) dan en el MCP el dato, el periodo y la fuente de su serie', async () => {
     const NUEVOS = {
       'temporalidad-sector-privado': 'ccaa', 'temporalidad-sector-publico': 'ccaa', 'vida-laboral-duracion': 'ue', 'horas-semanales-trabajo': 'ue',
       'sobrecualificacion': 'ue', 'formacion-adultos': 'ccaa', 'salario-mediano': 'ccaa', 'salario-percentil-10': 'ccaa', 'salario-percentil-90': 'ccaa',
@@ -13,6 +13,12 @@ export async function probarIndicadores({ caso, llamar, leer }) {
       'nacidos-madre-no-casada-pct': 'prov', 'edad-primer-hijo': 'prov', 'gasto-turista-diario': '', 'estancia-media-turistas': '', 'estancia-media-hoteles': 'prov',
       'gasto-medio-hogar': 'ccaa', 'gasto-medio-persona': 'ccaa', 'riesgo-pobreza-monetaria': 'ccaa', 'carencia-material-severa': 'ccaa',
       'baja-intensidad-trabajo': 'ccaa', 'trabajadores-pobres': 'ue', 'competencias-digitales-basicas': 'ue',
+      // Tanda «todas las familias»: operaciones del INE que no tenían ningún dato.
+      'matrimonios': 'ccaa', 'divorcios': 'ccaa', 'separaciones': 'ccaa', 'partos': '', 'muertes-fetales-tardias': '', 'menores-condenados': '',
+      'violencia-genero-victimas-protegidas': '', 'pernoctaciones-albergues': 'ccaa', 'precios-hoteleros': '', 'precios-apartamentos-turisticos': '',
+      'precios-campings': '', 'precios-turismo-rural': '', 'cifra-negocios-empresas': '', 'existencias-comercio': '', 'altas-empresas-empleadoras': 'ccaa',
+      'bajas-empresas-empleadoras': 'ccaa', 'coste-laboral-anual': '', 'precio-trabajo': '', 'coste-laboral-hora': '', 'parados-que-encuentran-empleo': '',
+      'ocupados-que-pierden-empleo': '', 'irav': '', 'indice-garantia-competitividad': '', 'precios-servicios-empresas': '', 'viajeros-tren': '', 'mercancias-tren': '',
     };
     for (const [indicador, desglose] of Object.entries(NUEVOS)) {
       const { o: hallados } = await llamar('buscar_indicadores', { consulta: indicador });

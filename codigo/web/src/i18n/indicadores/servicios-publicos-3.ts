@@ -258,4 +258,16 @@ export default {
     gl: ["Adultos que seguen formándose", "Persoas de 25 a 64 anos que seguiron algún curso ou estudo, regrado ou non, nas catro semanas anteriores á enquisa (formación permanente). O último ano dáo antes o Ministerio de Educación coa EPA do INE, igual ca o dato de cada comunidade."],
     eu: ["Prestatzen jarraitzen duten helduak", "Inkestaren aurreko lau asteetan ikastaro edo ikasketaren bat, arautua edo ez, egin duten 25 eta 64 urte bitarteko pertsonak (etengabeko prestakuntza). Azken urtea Hezkuntza Ministerioak lehenago ematen du INEren BAIrekin, erkidego bakoitzeko datua bezala."],
   },
+  "menores-condenados": {
+    en: ["Convicted minors", "Minors aged 14 to 17 convicted by final judgment in the year, according to the central register of judgments on the criminal responsibility of minors."],
+    ca: ["Menors condemnats", "Menors de 14 a 17 anys condemnats per sentència ferma durant l'any, segons el Registre Central de Sentències de Responsabilitat Penal dels Menors."],
+    gl: ["Menores condenados", "Menores de 14 a 17 anos condenados por sentenza firme no ano, segundo o Rexistro Central de Sentenzas de Responsabilidade Penal dos Menores."],
+    eu: ["Kondenatutako adingabeak", "Urtean epai irmoz kondenatutako 14 eta 17 urte bitarteko adingabeak, Adingabeen Erantzukizun Penaleko Epaien Erregistro Zentralaren arabera."],
+  },
+  "violencia-genero-victimas-protegidas": {
+    en: ["Women with a protection order for gender violence", "Women victims of gender violence with a protection order or precautionary measures in the cases entered in the year in the central register for the protection of victims of domestic and gender violence."],
+    ca: ["Dones amb ordre de protecció per violència de gènere", "Dones víctimes de violència de gènere amb ordre de protecció o mesures cautelars en els assumptes inscrits durant l'any al Registre Central per a la Protecció de les Víctimes de la Violència Domèstica i de Gènere."],
+    gl: ["Mulleres con orde de protección por violencia de xénero", "Mulleres vítimas de violencia de xénero con orde de protección ou medidas cautelares nos asuntos inscritos no ano no Rexistro Central para a Protección das Vítimas da Violencia Doméstica e de Xénero."],
+    eu: ["Genero-indarkeriagatik babes-agindua duten emakumeak", "Genero-indarkeriaren biktima diren emakumeak, babes-agindua edo kautelazko neurriak dituztenak, urtean Etxeko eta Genero Indarkeriaren Biktimak Babesteko Erregistro Zentralean inskribatutako gaietan."],
+  },
 } satisfies Record<string, Fila>;

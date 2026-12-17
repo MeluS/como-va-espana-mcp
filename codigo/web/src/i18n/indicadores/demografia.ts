@@ -317,4 +317,34 @@ export default {
     gl: ["Idade media das nais ao teren o primeiro fillo", "Idade media das nais ao nacer o seu primeiro fillo."],
     eu: ["Amen batez besteko adina lehen seme-alaba izatean", "Amen batez besteko adina beren lehen seme-alaba jaiotzean."],
   },
+  "matrimonios": {
+    en: ["Marriages", "Marriages celebrated in the year between people living in Spain, of different or the same sex."],
+    ca: ["Matrimonis", "Matrimonis celebrats durant l'any entre persones que resideixen a Espanya, de diferent o del mateix sexe."],
+    gl: ["Matrimonios", "Matrimonios celebrados no ano entre persoas que residen en España, de distinto ou do mesmo sexo."],
+    eu: ["Ezkontzak", "Espainian bizi diren pertsonen artean urtean egindako ezkontzak, sexu desberdinekoak edo berekoak."],
+  },
+  "divorcios": {
+    en: ["Divorces", "Divorces granted by the courts in the year. Separations and annulments are not included."],
+    ca: ["Divorcis", "Divorcis dictats pels jutjats durant l'any. No inclou les separacions ni les nul·litats."],
+    gl: ["Divorcios", "Divorcios ditados polos xulgados no ano. Non inclúe as separacións nin as nulidades."],
+    eu: ["Dibortzioak", "Epaitegiek urtean emandako dibortzioak. Ez ditu banantzeak eta deuseztasunak barne hartzen."],
+  },
+  "separaciones": {
+    en: ["Legal separations", "Legal separations granted in the year: the couple legally stops living together without dissolving the marriage."],
+    ca: ["Separacions matrimonials", "Separacions matrimonials dictades durant l'any: la parella deixa de conviure legalment sense dissoldre el matrimoni."],
+    gl: ["Separacións matrimoniais", "Separacións matrimoniais ditadas no ano: a parella deixa de convivir legalmente sen disolver o matrimonio."],
+    eu: ["Ezkontza-banantzeak", "Urtean emandako ezkontza-banantzeak: bikoteak legez elkarrekin bizitzeari uzten dio, ezkontza desegin gabe."],
+  },
+  "partos": {
+    en: ["Deliveries", "Deliveries by mothers living in Spain in the year. A twin delivery counts once, which is why there are fewer than births."],
+    ca: ["Parts", "Parts de mares que resideixen a Espanya durant l'any. Un part de bessons compta una vegada, per això són menys que els naixements."],
+    gl: ["Partos", "Partos de nais que residen en España no ano. Un parto de xemelgos conta unha vez, por iso son menos ca os nacementos."],
+    eu: ["Erditzeak", "Espainian bizi diren amen erditzeak urtean. Bikien erditzea behin zenbatzen da, eta horregatik jaiotzak baino gutxiago dira."],
+  },
+  "muertes-fetales-tardias": {
+    en: ["Late foetal deaths", "Foetuses that die before birth when the pregnancy was already advanced (viable, in general from 180 days of gestation), of mothers living in Spain."],
+    ca: ["Morts fetals tardanes", "Fetus que moren abans de néixer quan l'embaràs ja estava avançat (viables, en general des dels 180 dies de gestació), de mares que resideixen a Espanya."],
+    gl: ["Mortes fetais tardías", "Fetos que morren antes de nacer cando o embarazo xa estaba avanzado (viables, en xeral desde os 180 días de xestación), de nais que residen en España."],
+    eu: ["Fetu-heriotza berantiarrak", "Haurdunaldia aurreratuta zegoenean jaio aurretik hiltzen diren fetuak (bideragarriak, oro har 180 eguneko haurdunalditik aurrera), Espainian bizi diren amenak."],
+  },
 } satisfies Record<string, Fila>;

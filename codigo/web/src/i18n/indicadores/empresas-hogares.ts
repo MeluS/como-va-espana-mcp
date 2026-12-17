@@ -468,4 +468,58 @@ export default {
     gl: ["Gasto medio por persoa", "O que gastan os fogares ao ano en consumo, repartido entre todas as persoas que viven neles. Inclúe o alugueiro imputado aos propietarios."],
     eu: ["Pertsona bakoitzeko batez besteko gastua", "Etxeek urtean kontsumoan gastatzen dutena, bertan bizi diren pertsona guztien artean banatuta. Jabeei egotzitako alokairua barne."],
   },
+  "pernoctaciones-albergues": {
+    en: ["Nights in hostels", "Nights spent by travellers in hostels each month."],
+    ca: ["Nits en albergs", "Nits passades pels viatgers en albergs cada mes."],
+    gl: ["Noites en albergues", "Noites pasadas polos viaxeiros en albergues cada mes."],
+    eu: ["Gauak aterpetxeetan", "Bidaiariek hilero aterpetxeetan igarotako gauak."],
+  },
+  "precios-hoteleros": {
+    en: ["Hotel prices, annual change", "How much the prices hotels charge all their customers (households, companies, agencies and tour operators) have changed in a year."],
+    ca: ["Preus dels hotels, variació anual", "Quant han canviat en un any els preus que cobren els hotels a tots els seus clients (llars, empreses, agències i operadors turístics)."],
+    gl: ["Prezos dos hoteis, variación anual", "Canto cambiaron nun ano os prezos que cobran os hoteis a todos os seus clientes (fogares, empresas, axencias e operadores turísticos)."],
+    eu: ["Hotelen prezioak, urteko aldakuntza", "Hotelek bezero guztiei (etxeak, enpresak, agentziak eta tour-operadoreak) kobratzen dizkieten prezioak urtebetean zenbat aldatu diren."],
+  },
+  "precios-apartamentos-turisticos": {
+    en: ["Prices of tourist apartments, annual change", "How much the prices charged by tourist apartments have changed in a year."],
+    ca: ["Preus dels apartaments turístics, variació anual", "Quant han canviat en un any els preus que cobren els apartaments turístics."],
+    gl: ["Prezos dos apartamentos turísticos, variación anual", "Canto cambiaron nun ano os prezos que cobran os apartamentos turísticos."],
+    eu: ["Apartamentu turistikoen prezioak, urteko aldakuntza", "Apartamentu turistikoek kobratzen dituzten prezioak urtebetean zenbat aldatu diren."],
+  },
+  "precios-campings": {
+    en: ["Campsite prices, annual change", "How much the prices charged by campsites have changed in a year."],
+    ca: ["Preus dels càmpings, variació anual", "Quant han canviat en un any els preus que cobren els càmpings."],
+    gl: ["Prezos dos cámpings, variación anual", "Canto cambiaron nun ano os prezos que cobran os cámpings."],
+    eu: ["Kanpinen prezioak, urteko aldakuntza", "Kanpinek kobratzen dituzten prezioak urtebetean zenbat aldatu diren."],
+  },
+  "precios-turismo-rural": {
+    en: ["Rural tourism prices, annual change", "How much the prices charged by rural tourism accommodation have changed in a year."],
+    ca: ["Preus del turisme rural, variació anual", "Quant han canviat en un any els preus que cobren els allotjaments de turisme rural."],
+    gl: ["Prezos do turismo rural, variación anual", "Canto cambiaron nun ano os prezos que cobran os aloxamentos de turismo rural."],
+    eu: ["Landa-turismoaren prezioak, urteko aldakuntza", "Landa-turismoko ostatuek kobratzen dituzten prezioak urtebetean zenbat aldatu diren."],
+  },
+  "cifra-negocios-empresas": {
+    en: ["Company sales, annual change", "How much the sales of companies in industry, energy, trade and non-financial services have changed in a year, without seasonal or calendar effects."],
+    ca: ["Vendes de les empreses, variació anual", "Quant han canviat en un any les vendes de les empreses de la indústria, l'energia, el comerç i els serveis no financers, sense l'efecte de l'estacionalitat ni del calendari."],
+    gl: ["Vendas das empresas, variación anual", "Canto cambiaron nun ano as vendas das empresas da industria, a enerxía, o comercio e os servizos non financeiros, sen o efecto da estacionalidade nin do calendario."],
+    eu: ["Enpresen salmentak, urteko aldakuntza", "Industriako, energiako, merkataritzako eta finantzaz kanpoko zerbitzuetako enpresen salmentak urtebetean zenbat aldatu diren, urtarokotasunaren eta egutegiaren eraginik gabe."],
+  },
+  "existencias-comercio": {
+    en: ["Trade inventories, annual change", "How much the value of the goods that trade companies keep in their warehouses has changed in a year."],
+    ca: ["Existències del comerç, variació anual", "Quant ha canviat en un any el valor de la mercaderia que les empreses de comerç guarden als seus magatzems."],
+    gl: ["Existencias do comercio, variación anual", "Canto cambiou nun ano o valor da mercadoría que as empresas de comercio gardan nos seus almacéns."],
+    eu: ["Merkataritzaren izakinak, urteko aldakuntza", "Merkataritza-enpresek biltegietan gordetzen duten salgaien balioa urtebetean zenbat aldatu den."],
+  },
+  "altas-empresas-empleadoras": {
+    en: ["New companies with employees", "Companies (legal units) that start having employees in the quarter."],
+    ca: ["Empreses amb assalariats que neixen", "Empreses (unitats legals) que comencen a tenir assalariats durant el trimestre."],
+    gl: ["Empresas con asalariados que nacen", "Empresas (unidades legais) que comezan a ter asalariados no trimestre."],
+    eu: ["Sortzen diren soldatapekodun enpresak", "Hiruhilekoan soldatapekoak izaten hasten diren enpresak (unitate legalak)."],
+  },
+  "bajas-empresas-empleadoras": {
+    en: ["Companies with employees that disappear", "Companies (legal units) that stop having employees in the quarter."],
+    ca: ["Empreses amb assalariats que desapareixen", "Empreses (unitats legals) que deixen de tenir assalariats durant el trimestre."],
+    gl: ["Empresas con asalariados que desaparecen", "Empresas (unidades legais) que deixan de ter asalariados no trimestre."],
+    eu: ["Desagertzen diren soldatapekodun enpresak", "Hiruhilekoan soldatapekoak izateari uzten dioten enpresak (unitate legalak)."],
+  },
 } satisfies Record<string, Fila>;

@@ -119,4 +119,16 @@ export default {
     gl: ["Prezos de importación, variación anual", "Canto cambiaron nun ano os prezos dos produtos industriais que se mercan fóra, enerxía incluída. O que se paga por importar acaba chegando aos prezos das empresas e, despois, aos do consumo."],
     eu: ["Inportazio-prezioak, urteko aldakuntza", "Kanpoan erosten diren industria-produktuen prezioak, energia barne, urtebetean zenbat aldatu diren. Inportatzeagatik ordaintzen dena enpresen prezioetara iristen da eta, ondoren, kontsumokoetara."],
   },
+  "indice-garantia-competitividad": {
+    en: ["Competitiveness Guarantee Index", "Rate used to revise prices and rents in contracts that do not set another index (for example, commercial leases or public contracts). It follows euro-area inflation corrected for the competitiveness Spain has lost since 1999, with a floor of 0% and a ceiling of 2%."],
+    ca: ["Índex de Garantia de Competitivitat", "Taxa que es fa servir per revisar preus i rendes en contractes que no fixen cap altre índex (per exemple, lloguers de locals o contractes públics). Segueix la inflació de la zona euro corregida per la competitivitat perduda per Espanya des de 1999, amb un terra del 0 % i un sostre del 2 %."],
+    gl: ["Índice de Garantía de Competitividade", "Taxa que se usa para revisar prezos e rendas en contratos que non fixan outro índice (por exemplo, alugueiros de locais ou contratos públicos). Segue a inflación da zona euro corrixida pola competitividade perdida por España desde 1999, cun chan do 0 % e un teito do 2 %."],
+    eu: ["Lehiakortasuna Bermatzeko Indizea", "Beste indizerik finkatzen ez duten kontratuetan prezioak eta errentak berrikusteko erabiltzen den tasa (adibidez, lokalen alokairuak edo kontratu publikoak). Euroguneko inflazioari jarraitzen dio, Espainiak 1999tik galdutako lehiakortasunaren arabera zuzenduta, % 0ko zoruarekin eta % 2ko sabaiarekin."],
+  },
+  "precios-servicios-empresas": {
+    en: ["Prices of services to businesses, annual change", "How much the prices that service companies charge other companies have changed in a year: transport, telecommunications, IT, consultancy, advertising, security or cleaning."],
+    ca: ["Preus dels serveis a empreses, variació anual", "Quant han canviat en un any els preus que cobren les empreses de serveis a altres empreses: transport, telecomunicacions, informàtica, assessoria, publicitat, seguretat o neteja."],
+    gl: ["Prezos dos servizos a empresas, variación anual", "Canto cambiaron nun ano os prezos que cobran as empresas de servizos a outras empresas: transporte, telecomunicacións, informática, asesoría, publicidade, seguridade ou limpeza."],
+    eu: ["Enpresentzako zerbitzuen prezioak, urteko aldakuntza", "Zerbitzu-enpresek beste enpresei kobratzen dizkieten prezioak urtebetean zenbat aldatu diren: garraioa, telekomunikazioak, informatika, aholkularitza, publizitatea, segurtasuna edo garbiketa."],
+  },
 } satisfies Record<string, Fila>;

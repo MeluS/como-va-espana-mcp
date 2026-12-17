@@ -298,4 +298,16 @@ export default {
     gl: ["Persoas con competencias dixitais básicas", "Porcentaxe das persoas de 16 a 74 anos con competencias dixitais básicas ou avanzadas (buscar información, comunicarse, crear contidos, seguridade e resolver problemas con medios dixitais). É o indicador do obxectivo europeo da Década Dixital (80 % en 2030). Ata 2025 medíase cada dous anos."],
     eu: ["Oinarrizko gaitasun digitalak dituzten pertsonak", "Oinarrizko edo goragoko gaitasun digitalak dituzten 16 eta 74 urte bitarteko pertsonen ehunekoa (informazioa bilatzea, komunikatzea, edukiak sortzea, segurtasuna eta arazoak baliabide digitalekin konpontzea). Europako Hamarkada Digitalaren helburuaren adierazlea da (% 80 2030ean). 2025era arte bi urtean behin neurtzen zen."],
   },
+  "viajeros-tren": {
+    en: ["Rail passengers", "Passengers carried by train in the quarter by all railway companies (commuter, medium-distance, long-distance and high-speed services)."],
+    ca: ["Viatgers en tren", "Viatgers transportats en tren durant el trimestre per totes les empreses ferroviàries (rodalia, mitjana distància, llarga distància i alta velocitat)."],
+    gl: ["Viaxeiros en tren", "Viaxeiros transportados en tren no trimestre por todas as empresas ferroviarias (proximidades, media distancia, longa distancia e alta velocidade)."],
+    eu: ["Treneko bidaiariak", "Hiruhilekoan trenbide-enpresa guztiek trenez garraiatutako bidaiariak (aldiriak, distantzia ertaina, distantzia luzea eta abiadura handia)."],
+  },
+  "mercancias-tren": {
+    en: ["Rail freight", "Tonnes of goods carried by train in the quarter by all railway companies."],
+    ca: ["Mercaderies en tren", "Tones de mercaderies transportades en tren durant el trimestre per totes les empreses ferroviàries."],
+    gl: ["Mercadorías en tren", "Toneladas de mercadorías transportadas en tren no trimestre por todas as empresas ferroviarias."],
+    eu: ["Treneko salgaiak", "Hiruhilekoan trenbide-enpresa guztiek trenez garraiatutako salgai-tonak."],
+  },
 } satisfies Record<string, Fila>;

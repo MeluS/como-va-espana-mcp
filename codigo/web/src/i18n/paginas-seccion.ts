@@ -282,6 +282,7 @@ export const TEXTOS_SECCION: Record<string, Cuatro> = {
   'Nacionalidad': ['Nationality', 'Nacionalitat', 'Nacionalidade', 'Nazionalitatea'],
   'De qué se muere': ['What people die of', 'De què es mor', 'De que se morre', 'Zerk eragiten dituen heriotzak'],
   'Exceso de mortalidad, calor y frío': ['Excess mortality, heat and cold', 'Excés de mortalitat, calor i fred', 'Exceso de mortalidade, calor e frío', 'Gehiegizko hilkortasuna, beroa eta hotza'],
+  'Otros índices de precios': ['Other price indices', 'Altres índexs de preus', 'Outros índices de prezos', 'Beste prezio-indize batzuk'],
   'Bodas y divorcios': ['Weddings and divorces', 'Casaments i divorcis', 'Vodas e divorcios', 'Ezkontzak eta dibortzioak'],
   'Nacimientos y defunciones': ['Births and deaths', 'Naixements i defuncions', 'Nacementos e defuncións', 'Jaiotzak eta heriotzak'],
   'Cuando mueren más personas de las que nacen, la población solo crece si llega gente de fuera.': ['When more people die than are born, the population only grows if people arrive from abroad.', 'Quan moren més persones de les que neixen, la població només creix si arriba gent de fora.', 'Cando morren máis persoas das que nacen, a poboación só crece se chega xente de fóra.', 'Jaiotzen direnak baino jende gehiago hiltzen denean, biztanleria kanpotik jendea etortzen bada bakarrik hazten da.'],

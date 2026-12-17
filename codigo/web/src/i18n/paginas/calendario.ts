@@ -13,6 +13,21 @@ export const calendarioHref = (l: Idioma | 'es') => (l === 'es' ? '/calendario/'
 
 /** Nombres de las publicaciones, fuentes, organismos y notas del calendario, por su texto en castellano. */
 export const TEXTOS_CAL: Record<string, Cuatro> = {
+  'Coste laboral anual': ['Annual labour cost', 'Cost laboral anual', 'Custo laboral anual', 'Urteko lan-kostua'],
+  'Coste laboral por hora': ['Labour cost per hour', 'Cost laboral per hora', 'Custo laboral por hora', 'Orduko lan-kostua'],
+  'Divorcios y separaciones': ['Divorces and separations', 'Divorcis i separacions', 'Divorcios e separacións', 'Dibortzioak eta banantzeak'],
+  'Empresas con asalariados que nacen y desaparecen': ['Employer firms that are born and disappear', 'Empreses amb assalariats que neixen i desapareixen', 'Empresas con asalariados que nacen e desaparecen', 'Sortzen eta desagertzen diren soldatapekodun enpresak'],
+  'Existencias del comercio': ['Trade inventories', 'Existències del comerç', 'Existencias do comercio', 'Merkataritzako izakinak'],
+  'Flujos entre el empleo y el paro': ['Flows between employment and unemployment', 'Fluxos entre l\'ocupació i l\'atur', 'Fluxos entre o emprego e o paro', 'Enpleguaren eta langabeziaren arteko fluxuak'],
+  'Matrimonios, partos y muertes fetales': ['Marriages, childbirths and foetal deaths', 'Matrimonis, parts i morts fetals', 'Matrimonios, partos e mortes fetais', 'Ezkontzak, erditzeak eta fetu-heriotzak'],
+  'Menores condenados': ['Convicted minors', 'Menors condemnats', 'Menores condenados', 'Kondenatutako adingabeak'],
+  'Precio del trabajo': ['Price of labour', 'Preu del treball', 'Prezo do traballo', 'Lanaren prezioa'],
+  'Precios de los servicios a empresas': ['Business services prices', 'Preus dels serveis a empreses', 'Prezos dos servizos a empresas', 'Enpresentzako zerbitzuen prezioak'],
+  'Transporte en tren': ['Rail transport', 'Transport en tren', 'Transporte en tren', 'Trenezko garraioa'],
+  'Ventas de las empresas': ['Business sales', 'Vendes de les empreses', 'Vendas das empresas', 'Enpresen salmentak'],
+  'Violencia doméstica y de género (registro)': ['Domestic and gender violence (register)', 'Violència domèstica i de gènere (registre)', 'Violencia doméstica e de xénero (rexistro)', 'Etxeko eta genero-indarkeria (erregistroa)'],
+  'Índice de Garantía de Competitividad': ['Competitiveness Guarantee Index', 'Índex de garantia de competitivitat', 'Índice de garantía de competitividade', 'Lehiakortasuna Bermatzeko Indizea'],
+  'Índice para actualizar los alquileres (IRAV)': ['Index for updating rents (IRAV)', 'Índex per actualitzar els lloguers (IRAV)', 'Índice para actualizar os alugueiros (IRAV)', 'Alokairuak eguneratzeko indizea (IRAV)'],
   'Afiliación a la Seguridad Social': ['Social Security registrations', 'Afiliació a la Seguretat Social', 'Afiliación á Seguridade Social', 'Gizarte Segurantzako afiliazioa'],
   'Ahorro de los hogares y cuentas de las empresas': ['Household saving and company accounts', 'Estalvi de les llars i comptes de les empreses', 'Aforro dos fogares e contas das empresas', 'Etxeen aurrezkia eta enpresen kontuak'],
   'Apartamentos, campings y casas rurales': ['Apartments, campsites and rural houses', 'Apartaments, càmpings i cases rurals', 'Apartamentos, campings e casas rurais', 'Apartamentuak, kanpinak eta landetxeak'],
