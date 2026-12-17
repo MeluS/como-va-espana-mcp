@@ -30,6 +30,7 @@ const MIR = "https://estadisticasdecriminalidad.ses.mir.es/sec/jaxiPx/files/_px/
 
 /** Lo que lee cada script de `ingest/scripts` para las series que no se descargan cada noche desde una API con códigos. */
 const SCRIPT: Record<string, Omit<SeriesRef, "role">> = {
+  "scripts/incibe.py": { org: "INCIBE", code: "Balance anual de ciberseguridad y de la Línea de Ayuda 017", url: "https://www.incibe.es/incibe/informacion-corporativa/que-hacemos#balances" },
   "scripts/criminalidad.py": { org: "Ministerio del Interior", code: "Balance de Criminalidad trimestral (infracciones penales conocidas; últimos 12 meses entre población del INE)", url: "https://estadisticasdecriminalidad.ses.mir.es/publico/portalestadistico/balances.html" },
   "scripts/fotocasa_alquiler.py": { org: "Fotocasa", code: "Índice Inmobiliario Fotocasa, nota de prensa mensual del alquiler (precio medio anunciado, €/m² al mes; tablas de España, comunidades, provincias y capitales)", url: "https://www.fotocasa.es/es/maps/" },
   "scripts/idealista_alquiler.py": { org: "idealista", code: "Informe de precios del alquiler de idealista (precio medio anunciado, €/m² al mes), consultado a mano", url: "https://www.idealista.com/sala-de-prensa/informes-precio-vivienda/alquiler/" },

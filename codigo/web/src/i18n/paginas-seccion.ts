@@ -312,6 +312,7 @@ export const TEXTOS_SECCION: Record<string, Cuatro> = {
   'Justicia': ['Justice', 'Justícia', 'Xustiza', 'Justizia'],
   'Corrupción en los tribunales': ['Corruption cases in the courts', 'Corrupció als tribunals', 'Corrupción nos tribunais', 'Ustelkeria auzitegietan'],
   'Cuánto tarda la justicia': ['How long justice takes', 'Quant triga la justícia', 'Canto tarda a xustiza', 'Zenbat behar duen justiziak'],
+  'Ciberseguridad': ['Cybersecurity', 'Ciberseguretat', 'Ciberseguridade', 'Zibersegurtasuna'],
   'Seguridad': ['Security', 'Seguretat', 'Seguridade', 'Segurtasuna'],
   'Seguridad: para comparar con la UE': ['Security: for comparison with the EU', 'Seguretat: per comparar amb la UE', 'Seguridade: para comparar coa UE', 'Segurtasuna: EBrekin alderatzeko'],
   'Violencia contra las mujeres': ['Violence against women', 'Violència contra les dones', 'Violencia contra as mulleres', 'Emakumeen aurkako indarkeria'],

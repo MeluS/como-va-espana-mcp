@@ -80,6 +80,21 @@ function sinMediaUe(def: IndicatorDef): IndicatorDef {
   return eu?.kind === "eurostat" ? { ...rest, paises: { dataset: eu.dataset, filters: eu.filters } } : rest;
 }
 
+function incibe(id: string, name: string, unit: string, description: string): IndicatorDef {
+  return {
+    id, section: "servicios-publicos", name, unit, decimals: 0, frequency: "anual",
+    source: "INCIBE, Balance de ciberseguridad",
+    source_url: "https://www.incibe.es/incibe/informacion-corporativa/que-hacemos#balances",
+    licencia_fuente: {
+      nombre: "Condiciones de INCIBE",
+      url: "https://www.incibe.es/incibe/aviso-legal",
+      condiciones: "INCIBE exige citar la fuente, respetar la integridad del contenido y usarlo con fines compatibles con su actividad. Para uso comercial u otros usos fuera de esas condiciones exige autorización previa y expresa.",
+    },
+    better: "neutral", delta: "pct", description,
+    fetch: { kind: "static", script: "scripts/incibe.py" },
+  };
+}
+
 /** Lista de indicadores. Para añadir uno, se añade aquí y se ejecuta `npm run ingest`. */
 // Fuentes oficiales con condiciones de uso más estrictas que la CC BY 4.0 de la web (auditoría del 8-12-2026, decisión):
 // van en `licencia_fuente` y salen en la ficha, el CSV, el JSON, el catálogo y el MCP en lugar de la licencia general.
@@ -6304,6 +6319,18 @@ export const INDICATORS: IndicatorDef[] = [
     prov: { kind: "static", script: "scripts/criminalidad.py" },
     muni: { kind: "static", script: "scripts/criminalidad.py" },
   },
+  incibe("incibe-incidentes", "Incidentes de ciberseguridad gestionados por INCIBE", "incidentes",
+    "Incidentes que gestiona el Instituto Nacional de Ciberseguridad durante el año. Este recuento refleja la actividad de INCIBE y no equivale al total de ciberataques en España ni a los ciberdelitos registrados por Interior."),
+  incibe("incibe-fraude", "Fraude online gestionado por INCIBE", "incidentes",
+    "Incidentes de fraude por internet que gestiona INCIBE durante el año. El fraude y el phishing pueden coincidir en un mismo incidente, por lo que las dos cifras no se deben sumar."),
+  incibe("incibe-phishing", "Incidentes de phishing gestionados por INCIBE", "incidentes",
+    "Casos de suplantación en los que alguien se hace pasar por una persona o entidad de confianza para obtener datos personales o bancarios."),
+  incibe("incibe-ransomware", "Incidentes de ransomware gestionados por INCIBE", "incidentes",
+    "Secuestros digitales que gestiona INCIBE durante el año. Los atacantes bloquean el acceso a archivos o sistemas y exigen un rescate."),
+  incibe("incibe-sistemas-vulnerables", "Sistemas vulnerables detectados por INCIBE", "sistemas",
+    "Sistemas en los que INCIBE detecta debilidades de seguridad durante el año. Detectar una vulnerabilidad no implica que alguien la haya aprovechado."),
+  incibe("incibe-consultas-017", "Consultas al 017 de INCIBE", "consultas",
+    "Consultas atendidas por la Línea de Ayuda en Ciberseguridad de INCIBE por teléfono, chat y correo electrónico. Incluye tanto dudas de prevención como peticiones de ayuda tras un incidente."),
   // Delitos de odio, del Portal Estadístico de Criminalidad de Interior (`ingest/scripts/delitos_odio.py`), por comunidad.
   {
     id: "delitos-odio",

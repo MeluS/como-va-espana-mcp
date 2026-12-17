@@ -33,6 +33,19 @@ function textoCalculado(i: Indicator, serie: ReturnType<typeof loadSeries>, avis
     return `En ${periodOf(i, ultimo.t)} se practicaron ${valueText(i, ultimo.v)} derivados de la LAU según el detalle del CGPJ.` +
       (anterior ? ` En el mismo trimestre de un año antes fueron ${valueText(i, anterior.v)}.` : '');
   }
+  if (i.id.startsWith('incibe-')) {
+    const valor = valueText(i, ultimo.v);
+    const accion = {
+      'incibe-incidentes': `gestionó ${valor} de ciberseguridad`,
+      'incibe-fraude': `gestionó ${valor} de fraude online`,
+      'incibe-phishing': `gestionó ${valor} de phishing`,
+      'incibe-ransomware': `gestionó ${valor} de ransomware`,
+      'incibe-sistemas-vulnerables': `detectó ${valor} vulnerables`,
+      'incibe-consultas-017': `atendió ${valor} a través del 017`,
+    } as Record<string, string>;
+    if (accion[i.id]) return `En ${ultimo.t}, INCIBE ${accion[i.id]}.` +
+      (anterior ? ` En ${anterior.t} fueron ${valueText(i, anterior.v)}.` : '');
+  }
   const hoy = `${i.name} registró ${valueText(i, ultimo.v)} (${periodOf(i, ultimo.t)}${estado ? `, ${estado}` : ''}).`;
   if (i.id.startsWith('fondos-cohesion-pagado')) {
     const recogida = serie.updated_at?.slice(0, 16).replace('T', ' ');

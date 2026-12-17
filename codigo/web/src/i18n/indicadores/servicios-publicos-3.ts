@@ -119,6 +119,42 @@ export default {
   'criminalidad-drogas': CRIM({ en: 'Drug trafficking offences', ca: 'Delictes de tràfic de drogues', gl: 'Delitos de tráfico de drogas', eu: 'Droga-trafikoko delituak' }, { en: 'Drug trafficking', ca: 'Tràfic de drogues', gl: 'Tráfico de drogas', eu: 'Droga-trafikoa' }),
   'criminalidad-sexual': CRIM({ en: 'Offences against sexual freedom', ca: 'Delictes contra la llibertat sexual', gl: 'Delitos contra a liberdade sexual', eu: 'Sexu-askatasunaren aurkako delituak' }, { en: 'Sexual offences', ca: 'Delictes sexuals', gl: 'Delitos sexuais', eu: 'Sexu-delituak' }),
   'criminalidad-violaciones': CRIM({ en: 'Sexual assaults with penetration', ca: 'Agressions sexuals amb penetració', gl: 'Agresións sexuais con penetración', eu: 'Sartzearekin egindako sexu-erasoak' }, { en: 'Sexual assaults with penetration', ca: 'Agressions sexuals amb penetració', gl: 'Agresións sexuais con penetración', eu: 'Sartzearekin egindako sexu-erasoak' }),
+  'incibe-incidentes': f(
+    { en: 'Cybersecurity incidents handled by INCIBE', ca: 'Incidents de ciberseguretat gestionats per INCIBE', gl: 'Incidentes de ciberseguridade xestionados por INCIBE', eu: 'INCIBEk kudeatutako zibersegurtasuneko gorabeherak' },
+    { en: 'Incidents handled each year by the Spanish National Cybersecurity Institute. This measures its workload. The total differs from both cyberattacks in Spain and cybercrimes recorded by the Interior Ministry.',
+      ca: 'Incidents que gestiona cada any l’Institut Nacional de Ciberseguretat. La xifra reflecteix la seva activitat i no equival al total de ciberatacs a Espanya ni als ciberdelictes registrats per Interior.',
+      gl: 'Incidentes que xestiona cada ano o Instituto Nacional de Ciberseguridade. A cifra reflicte a súa actividade e non equivale ao total de ciberataques en España nin aos ciberdelitos rexistrados por Interior.',
+      eu: 'Zibersegurtasuneko Institutu Nazionalak urtero kudeatzen dituen gorabeherak. Erakundearen jarduera neurtzen du. Espainiako zibererasoen kopurua eta Barne Ministerioak erregistratutako ziberdelituena bestelako neurriak dira.' }),
+  'incibe-fraude': f(
+    { en: 'Online fraud handled by INCIBE', ca: 'Frau en línia gestionat per INCIBE', gl: 'Fraude en liña xestionada por INCIBE', eu: 'INCIBEk kudeatutako Interneteko iruzurrak' },
+    { en: 'Online fraud incidents handled by INCIBE each year. Some cases may also count as phishing, so adding the figures could count them twice.',
+      ca: 'Incidents de frau per internet que gestiona INCIBE cada any. Un cas també pot comptar com a pesca de credencials, de manera que no s’han de sumar les dues xifres.',
+      gl: 'Incidentes de fraude por internet que xestiona INCIBE cada ano. Un caso tamén pode contar como phishing, polo que non se deben sumar as dúas cifras.',
+      eu: 'INCIBEk urtero kudeatzen dituen Interneteko iruzurrak. Kasu bera phishing gisa ere zenbatu daitekeenez, bi kopuruak ez dira batu behar.' }),
+  'incibe-phishing': f(
+    { en: 'Phishing incidents handled by INCIBE', ca: 'Incidents de pesca de credencials (phishing) gestionats per INCIBE', gl: 'Incidentes de phishing xestionados por INCIBE', eu: 'INCIBEk kudeatutako phishing kasuak' },
+    { en: 'Cases where someone impersonates a trusted person or organisation to obtain personal or banking details.',
+      ca: 'Casos en què algú es fa passar per una persona o entitat de confiança per obtenir dades personals o bancàries.',
+      gl: 'Casos nos que alguén se fai pasar por unha persoa ou entidade de confianza para obter datos persoais ou bancarios.',
+      eu: 'Datu pertsonalak edo bankukoak lortzeko, iruzurgileak konfiantzazko pertsona edo erakunde baten izenean jarduten duela sinetsarazten dio biktimari.' }),
+  'incibe-ransomware': f(
+    { en: 'Ransomware incidents handled by INCIBE', ca: 'Incidents de segrest digital gestionats per INCIBE', gl: 'Incidentes de secuestro dixital xestionados por INCIBE', eu: 'INCIBEk kudeatutako bahiketa digitalak' },
+    { en: 'Ransomware cases handled by INCIBE each year. Attackers block access to files or systems and demand a ransom.',
+      ca: 'Segrestos digitals que gestiona INCIBE cada any. Els atacants bloquegen l’accés a fitxers o sistemes i demanen un rescat.',
+      gl: 'Secuestros dixitais que xestiona INCIBE cada ano. Os atacantes bloquean o acceso a ficheiros ou sistemas e esixen un rescate.',
+      eu: 'INCIBEk urtero kudeatzen dituen bahiketa digitalak. Erasotzaileek fitxategi edo sistemetarako sarbidea blokeatu eta erreskatea eskatzen dute.' }),
+  'incibe-sistemas-vulnerables': f(
+    { en: 'Vulnerable systems detected by INCIBE', ca: 'Sistemes vulnerables detectats per INCIBE', gl: 'Sistemas vulnerables detectados por INCIBE', eu: 'INCIBEk atzemandako sistema kalteberak' },
+    { en: 'Systems in which INCIBE finds security weaknesses each year. A vulnerability can exist without anyone exploiting it.',
+      ca: 'Sistemes en què INCIBE detecta febleses de seguretat durant l’any. Detectar una vulnerabilitat no implica que algú l’hagi aprofitada.',
+      gl: 'Sistemas nos que INCIBE detecta fallos de seguridade durante o ano. Detectar unha vulnerabilidade non implica que alguén a aproveitase.',
+      eu: 'INCIBEk urtean zehar segurtasun ahuleziak antzeman dizkien sistemak. Ahulezia bat aurkitzeak ez du esan nahi inork baliatu duenik.' }),
+  'incibe-consultas-017': f(
+    { en: 'Enquiries to the INCIBE 017 helpline', ca: 'Consultes al 017 d’INCIBE', gl: 'Consultas ao 017 de INCIBE', eu: 'INCIBEren 017 zerbitzuko kontsultak' },
+    { en: 'Enquiries handled by the INCIBE cybersecurity helpline by phone, chat and email. Includes prevention advice and requests for help after an incident.',
+      ca: 'Consultes que atén la línia d’ajuda en ciberseguretat d’INCIBE per telèfon, xat i correu electrònic. Inclou dubtes sobre prevenció i peticions d’ajuda després d’un incident.',
+      gl: 'Consultas que atende a liña de axuda en ciberseguridade de INCIBE por teléfono, chat e correo electrónico. Inclúe dúbidas sobre prevención e peticións de axuda tras un incidente.',
+      eu: 'INCIBEren zibersegurtasuneko laguntza zerbitzuak telefonoz, txatez eta posta elektronikoz erantzundako kontsultak. Prebentzioari buruzko galderak eta gorabeheren ondorengo laguntza eskaerak biltzen ditu.' }),
   'delitos-odio': f(
     { en: 'Hate crimes', ca: 'Delictes d\'odi', gl: 'Delitos de odio', eu: 'Gorroto-delituak' },
     { en: 'Hate crimes and incidents known to the security forces in the year: due to racism or xenophobia, ideology, sexual orientation or gender identity, beliefs, disability, aporophobia and other motives. It includes criminal and administrative offences, like the Interior Ministry\'s annual report. It measures what is reported or detected, not everything that happens.', ca: 'Delictes i incidents d\'odi coneguts per les forces de seguretat durant l\'any: per racisme o xenofòbia, ideologia, orientació sexual o identitat de gènere, creences, discapacitat, aporofòbia i altres motius. Inclou les infraccions penals i les administratives, com l\'informe anual d\'Interior. Mesura el que es denuncia o es detecta, no tot el que passa.', gl: 'Delitos e incidentes de odio coñecidos polas forzas de seguridade no ano: por racismo ou xenofobia, ideoloxía, orientación sexual ou identidade de xénero, crenzas, discapacidade, aporofobia e outros motivos. Inclúe as infraccións penais e as administrativas, como o informe anual de Interior. Mide o que se denuncia ou se detecta, non todo o que ocorre.', eu: 'Segurtasun-indarrek urtean ezagututako gorroto-delituak eta -gertakariak: arrazakeria edo xenofobia, ideologia, sexu-orientazioa edo genero-identitatea, sinesmenak, desgaitasuna, aporofobia eta beste arrazoi batzuengatik. Zigor-arau hausteak eta administratiboak barne, Barne Ministerioaren urteko txostenak bezala. Salatzen edo detektatzen dena neurtzen du, ez gertatzen den guztia.' }),

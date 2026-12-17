@@ -4,6 +4,21 @@ import { leerInversionOCDE } from '../../../ingest/src/sources/oecd.ts';
 import { mediaDiariaOmie } from '../../../ingest/src/sources/omie.ts';
 
 export async function probarIndicadores({ caso, llamar, leer }) {
+  await caso('INCIBE se encuentra por organismo y cita el balance del año consultado', async () => {
+    const { o } = await llamar('buscar_indicadores', { consulta: 'INCIBE' });
+    const ids = new Set(o.indicadores.map(i => i.id));
+    for (const k of ['incidentes', 'fraude', 'phishing', 'ransomware', 'sistemas-vulnerables', 'consultas-017']) {
+      const indicador = 'incibe-' + k;
+      assert.ok(ids.has(indicador), indicador);
+      const { o: dato } = await llamar('consultar_indicador', { indicador, desde: '2024', hasta: '2024' });
+      const p = (await leer('data/series/' + indicador + '.json')).points.find(p => p.t === '2024');
+      assert.equal(dato.dato_del_intervalo.valor, p.v);
+      assert.equal(dato.dato_del_intervalo.fuente.url, p.origen.url);
+      assert.match(dato.como_citar, /INCIBE/);
+      assert.match(dato.licencia, /incibe.es\/incibe\/aviso-legal/);
+      assert.doesNotMatch(dato.licencia, /CC BY/);
+    }
+  });
   await caso('OCDE conserva ruptura y provisionalidad como marcas independientes', async () => {
     const cabecera = 'TRANSPORT_MODE,PRICE_BASE,TIME_PERIOD,OBS_VALUE,UNIT_MULT,OBS_STATUS,OBS_STATUS2';
     for (const [primaria, secundaria] of [['B', 'P'], ['P', 'B'], ['B', ''], ['A', '']]) {
