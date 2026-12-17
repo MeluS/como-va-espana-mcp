@@ -259,13 +259,14 @@ const TOPICS: Topic[] = [
   { k: ['droga', 'trafico droga', 'narcotrafico'], ids: ['criminalidad-drogas'] },
   { k: ['corrupcion', 'casos de corrupcion', 'juicios por corrupcion', 'condenas por corrupcion', 'corruptos', 'cohecho', 'malversacion', 'prevaricacion', 'trafico de influencias'], ids: ['corrupcion-acusados', 'corrupcion-sentencias', 'corrupcion-condenas-pct'] },
   { k: ['condenados', 'condenas', 'personas condenadas', 'sentencias condenatorias', 'penados', 'registro de penados'], ids: ['condenados-tasa'] },
-  { k: ['incibe', 'ciberseguridad'], ids: ['incibe-incidentes', 'incibe-fraude', 'incibe-phishing', 'incibe-ransomware', 'incibe-sistemas-vulnerables', 'incibe-consultas-017'] },
   { k: ['ciberataque', 'incidente de ciberseguridad'], ids: ['incibe-incidentes'] },
   { k: ['fraude online', 'fraude por internet'], ids: ['incibe-fraude'] },
   { k: ['phishing'], ids: ['incibe-phishing'] },
   { k: ['ransomware', 'secuestro digital'], ids: ['incibe-ransomware'] },
   { k: ['sistema vulnerable'], ids: ['incibe-sistemas-vulnerables'] },
-  { k: ['017'], ids: ['incibe-consultas-017'] },
+  { k: ['017', 'consultas al 017', 'linea 017', 'linea de ayuda 017'], ids: ['incibe-consultas-017'] },
+  // En un empate, el indicador concreto («phishing», «017»…) va antes que el organismo.
+  { k: ['incibe', 'ciberseguridad'], ids: ['incibe-incidentes', 'incibe-fraude', 'incibe-phishing', 'incibe-ransomware', 'incibe-sistemas-vulnerables', 'incibe-consultas-017'] },
   { k: ['ciberdelincuencia', 'estafa', 'ciberdelito', 'estafa internet'], ids: ['criminalidad-ciber'] },
   { k: ['turista', 'turismo'], ids: ['turistas-extranjeros', 'turistas-internacionales', 'gasto-turistico', 'pernoctaciones-hoteleras'] },
   { k: ['visitante', 'visitantes internacionales', 'excursionistas'], ids: ['turistas-internacionales', 'turistas-extranjeros', 'gasto-turistico'] },
@@ -689,8 +690,13 @@ export function parse(q: string, ix: AskIndex): Parsed {
   const mesAnio = new RegExp('\\b(' + nombreMes + ')[.\\s-]+(?:de\\s+)?([12]\\d{3})\\b', 'g');
   const diaMesAnio = new RegExp('\\b(\\d{1,2})\\s+de\\s+(' + nombreMes + ')\\s+de\\s+([12]\\d{3})\\b', 'g');
   const ordinales = ['primer','segundo','tercer','cuarto'];
-  // «El año pasado» es el último año entero; «que / con el año pasado» compara y se deja.
   const normalizada = consulta
+    .replace(/\bpor favor\b/g, ' ')
+    .replace(/^\W*(?:(?:me |nos )?(?:puedes|podrias|puede|podria) (?:decir|indicar|mostrar)(?:me|nos)?|(?:me gustaria|quiero|quisiera) saber|dime|indicame|muestrame)\b/, ' ')
+    .replace(/\binstituto nacional de ciberseguridad\b/g, 'incibe')
+    .replace(/\b(?:a lo largo de(?:l)?|durante todo el) ano\b/g, 'durante el ano')
+    .replace(/\bsegun (?:los )?datos oficiales\b/g, ' ')
+    // «El año pasado» es el último año entero; «que / con el año pasado» compara y se deja.
     .replace(/\b(?:del|el) ultimo trimestre\b/g, ' ')
     .replace(/\b(?:del|el) mes pasado\b/g, () => {
       const hoy = new Date();
@@ -855,7 +861,25 @@ export function parse(q: string, ix: AskIndex): Parsed {
     // («precio de la gasolina», «tasa de pobreza») ni otro nombre del mismo tema («emisiones de CO2»).
     else if (best) {
       const delTema = new Set(best.t.k.flatMap((k) => tokens(k)).map(stem));
-      out.unknown = left.filter((w) => !GENERICAS.has(w) && !delTema.has(stem(w)));
+      const id = out.ids[0];
+      // «Según el INE» solo sobra si coincide con la fuente de la serie.
+      const nivel = out.place?.level;
+      const fuente = (nivel && nivel !== 'es' && ix.fuentesTerritoriales?.[id]?.[nivel]) || ix.ind[id]?.[6];
+      const sigla = fuente?.match(/^[A-Z]{3,}\b/)?.[0].toLowerCase();
+      const cita = sigla && all.includes(sigla);
+      out.unknown = left.filter((w) => {
+        if (delTema.has(stem(w))) return false;
+        if (cita && (w === sigla || w === 'segun' || w === 'registro')) return false;
+        // «Registraron» no cambia la medida. «Registrado» sí distingue el paro registrado de la tasa.
+        if (/^(?:registraron|contabilizaron|contabilizo|disponibles?)$/.test(w)) return false;
+        if (!id?.startsWith('incibe-')) return !GENERICAS.has(w);
+        // En INCIBE se cuentan consultas, sistemas o incidentes. No mezclar sus verbos ni sus unidades.
+        if (cita && w === 'balance') return false;
+        if (/^(?:cantidad|fueron|registro|registrados?)$/.test(w)) return false;
+        if (id === 'incibe-consultas-017') return !/^(?:consultas?|telefono|servicio|ciberseguridad|ayuda|linea|atendio|atendieron|atendid[ao]s?|recibio|recibieron|recibidas?)$/.test(w);
+        if (id === 'incibe-sistemas-vulnerables') return !/^(?:detecto|detectaron|detectados?)$/.test(w);
+        return !/^(?:incidentes?|casos?|gestiono|gestionaron|gestionados?)$/.test(w);
+      });
     }
     else out.unknown = left;
   }
@@ -1013,7 +1037,8 @@ export function informeDe(p: Place | null, ix: AskIndex): { t: string; u: string
 export function target(p: Parsed, ix: AskIndex): { id: string; level: Level; code: string; fallback: boolean } | null {
   if (!p.ids.length) return null;
   // Con palabras sin entender y sin lugar («ley de vivienda») es más probable que se busque una página que un dato.
-  if (p.unknown.length && !p.place) return null;
+  // En INCIBE, mencionar España tampoco justifica dar el total si se pide un desglose desconocido.
+  if (p.unknown.length && (!p.place || p.ids[0].startsWith('incibe-'))) return null;
   const place = p.place;
   if (!place || place.level === 'es') return { id: p.ids[0], level: 'es', code: '', fallback: false };
   const direct = p.ids.find((id) => hasLevel(ix, id, place.level));
