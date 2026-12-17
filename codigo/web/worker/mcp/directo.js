@@ -14,8 +14,10 @@ import { periodLabel, finPeriodo, datoAntiguo, haceCuanto, datoDe } from '../../
 import { SITE_NAME } from '../../src/lib/reuse.ts';
 import { cargar, cargarLineas, cargarIndice } from './datos.js';
 import { Aviso, terminos, registroDe, metaDe, buscarLineas, sinVacios } from './comun.js';
+import { hrefTabla } from '../../src/lib/tablas-fuentes.ts';
 
 const UA = 'Mozilla/5.0 (compatible; comovaespana-mcp/1.0; +https://comovaespana.es/mcp/)';
+const SITIO_WEB = 'https://comovaespana.es';
 const TEMPUS = 'https://servicios.ine.es/wstempus/js/ES';
 const EUROSTAT = 'https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data';
 const BDE_API = 'https://app.bde.es/bierest/resources/srdatosapp/listaSeries?idioma=es';
@@ -199,7 +201,7 @@ async function buscarCatalogo(ctx, args) {
     if (org === 'bde') {
       const [codigo, titulo, n, per, cerrado, cur, ejemplos] = r;
       return sinVacios({
-        fuente: 'Banco de España', codigo, titulo, series: n, ejemplos: ejemplos?.length ? ejemplos : null, periodicidad: PER[per] ?? null,
+        fuente: 'Banco de España', codigo, titulo, pagina: `${SITIO_WEB}${hrefTabla('bde', codigo)}`, series: n, ejemplos: ejemplos?.length ? ejemplos : null, periodicidad: PER[per] ?? null,
         cerrada: cerrado ? 'Cuadro sin datos recientes: el Banco de España ya no lo actualiza. Busca el vigente.' : null,
         en_la_web: cur?.length ? cur : null,
         como_seguir: `ver_dimensiones({ fuente: "bde", codigo: "${codigo}" }) para ver sus series y después consultar_bde({ series: ["<código de la serie>"] })`,
@@ -210,6 +212,7 @@ async function buscarCatalogo(ctx, args) {
       fuente: org === 'ine' ? 'INE' : 'Eurostat',
       codigo,
       titulo,
+      pagina: `${SITIO_WEB}${hrefTabla(org, codigo)}`,
       [org === 'ine' ? 'operacion' : 'tema']: org === 'ine' ? meta.ine_operaciones?.[grupo] ?? grupo : meta.eurostat_temas?.[grupo] ?? null,
       periodicidad: PER[per] ?? null,
       cerrada: cerrada ? 'Tabla cerrada: el INE ya no la actualiza (suele ser una base antigua). Busca la vigente.' : null,
@@ -225,7 +228,7 @@ async function buscarCatalogo(ctx, args) {
   if (!filas.length) out.nota = 'Nada coincide. Prueba con menos palabras o con otras («paro» en vez de «desempleados de larga duración»); para Eurostat también sirve buscar en inglés. Antes de esto, `buscar_indicadores` busca entre los indicadores ya preparados de la web.';
   else if (!exacto) out.nota = 'Ninguna tabla tiene todas las palabras: estas son las más parecidas.';
   else if (filas.length > limite) out.nota = `Hay ${filas.length}: se muestran ${limite}. Afina la consulta o sube \`limite\`.`;
-  out.aviso = 'Los títulos de Eurostat están en inglés. Las tablas del INE, de Eurostat y del Banco de España no las ha revisado la web: antes de consultarlas, mira si hay un indicador curado.';
+  out.aviso = 'Cada tabla tiene su página en la web (`pagina`), con las mismas cifras leídas en directo. Los títulos de Eurostat están en inglés. Las tablas del INE, de Eurostat y del Banco de España no las ha revisado la web: antes de consultarlas, mira si hay un indicador curado.';
   return out;
 }
 
@@ -1021,7 +1024,7 @@ export const DIRECTO = [
     nombre: 'buscar_catalogo',
     titulo: 'Buscar en todas las tablas del INE, Eurostat y el Banco de España',
     // Busca en los catálogos estáticos que ya contiene la web.
-    descripcion: `Busca entre las unas 7.000 tablas del INE, 7.600 conjuntos de Eurostat y 500 cuadros del Banco de España (14.000 series del Boletín Estadístico: tipos de interés, crédito, balanza de pagos, deuda...), también los que ¿Cómo va España? no tiene preparados (el índice se rehace cada noche). Devuelve el código de cada tabla, su título, su operación o tema y si ya hay un indicador curado de la web con ese dato. Úsalo cuando \`buscar_indicadores\` no encuentre lo que se busca: «defunciones por causa», «turistas por país de residencia», «encuesta de presupuestos familiares», «créditos dudosos», «youth unemployment». Después, \`ver_dimensiones\` y \`consultar_ine\`, \`consultar_eurostat\` o \`consultar_bde\`. Los títulos de Eurostat están en inglés; la consulta puede ir en español (se traducen las palabras corrientes) o en inglés.`,
+    descripcion: `Busca entre las unas 7.000 tablas del INE, 7.600 conjuntos de Eurostat y 500 cuadros del Banco de España (14.000 series del Boletín Estadístico: tipos de interés, crédito, balanza de pagos, deuda...), también los que ¿Cómo va España? no tiene preparados (el índice se rehace cada noche). Devuelve el código de cada tabla, su título, su operación o tema, la dirección de su página en la web (\`pagina\`, con las cifras leídas en directo) y si ya hay un indicador curado de la web con ese dato. Úsalo cuando \`buscar_indicadores\` no encuentre lo que se busca: «defunciones por causa», «turistas por país de residencia», «encuesta de presupuestos familiares», «créditos dudosos», «youth unemployment». Después, \`ver_dimensiones\` y \`consultar_ine\`, \`consultar_eurostat\` o \`consultar_bde\`. Los títulos de Eurostat están en inglés; la consulta puede ir en español (se traducen las palabras corrientes) o en inglés.`,
     entrada: z.object({
       consulta: z.string().trim().min(1).max(160).describe('Qué se busca, con pocas palabras: «defunciones causa», «hipotecas», «gasto en I+D», o el código de una tabla (50913, une_rt_m, be0403).'),
       fuente: z.enum(['todas', 'ine', 'eurostat', 'bde']).optional().describe('Solo una fuente: «ine», «eurostat» o «bde» (Banco de España); «todas» por defecto.'),
@@ -1114,3 +1117,6 @@ export const DIRECTO = [
     hacer: problemasSuministro,
   },
 ];
+
+// Las páginas automáticas de /tablas/ (worker/tablas.js) leen de las fuentes con estas mismas funciones y límites.
+export { ine as ineDirecto, eurostat as eurostatDirecto, dimensiones as dimensionesEurostat, cabeceraBde, consultarIne, consultarEurostat, consultarBde, buscarCatalogo, cargarCurados, etiqueta as etiquetaPeriodo };

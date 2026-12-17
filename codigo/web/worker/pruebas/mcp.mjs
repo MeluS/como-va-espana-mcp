@@ -437,6 +437,8 @@ await caso('buscar_catalogo', { consulta: 'defunciones causa' }, 'ok', (o) => as
 await caso('buscar_catalogo', { consulta: 'paro juvenil', fuente: 'eurostat' }, 'ok', (o) => assert.ok(o.tablas?.length && o.tablas.every((t) => t.fuente === 'Eurostat') && o.tablas.some((t) => /youth unemployment/i.test(t.titulo)), `paro juvenil en Eurostat: ${JSON.stringify(o).slice(0, 300)}`), true);
 await caso('buscar_catalogo', { consulta: 'une_rt_m' }, 'ok', (o) => assert.equal(o.tablas?.[0]?.codigo, 'une_rt_m', 'el código exacto no sale el primero'), true);
 await caso('buscar_catalogo', { consulta: 'tasa de paro' }, 'ok', (o) => assert.ok(o.indicadores_curados?.some((x) => x.id === 'tasa-paro'), `no remite al indicador curado: ${JSON.stringify(o).slice(0, 300)}`), true);
+await caso('buscar_catalogo', { consulta: '65334' }, 'ok', (o) => assert.equal(o.tablas?.[0]?.pagina, 'https://comovaespana.es/tablas/ine/65334/', `sin la página de la tabla: ${JSON.stringify(o).slice(0, 300)}`), true);
+await caso('buscar_catalogo', { consulta: 'be0403' }, 'ok', (o) => assert.equal(o.tablas?.[0]?.pagina, 'https://comovaespana.es/tablas/bde/be0403/'), true);
 await caso('buscar_catalogo', { consulta: 'xyzzyqwerty' }, 'ok', (o) => assert.ok(o.encontrados === 0 && o.nota, 'sin nota cuando no hay nada'), true);
 await directo('ver_dimensiones', { fuente: 'ine', codigo: '73037' }, 'ok', (o) => assert.ok(o.dimensiones?.some((d) => /Causa/.test(d.variable) && d.valores.some((v) => /^\d+:\d+$/.test(v.filtro))), `dimensiones del INE: ${JSON.stringify(o).slice(0, 300)}`));
 await directo('ver_dimensiones', { fuente: 'ine', codigo: '73037', buscar: 'tumores' }, 'ok', (o) => assert.ok(o.dimensiones?.some((d) => d.valores.some((v) => v.filtro === '577:291296'))));
@@ -1873,6 +1875,19 @@ for (const t of nombres) if (!probadas.has(t)) fallos.push(`La herramienta ${t} 
 
 // ---------- Enlaces a la web ----------
 let rotos = 0;
+let indiceTablas = null;
+/** «ine/65334», «eurostat/une_rt_m», «bde/be0403»: las tablas de /mcp-datos/catalogo.txt y catalogo-bde.txt. */
+function tablasDelIndice() {
+  if (indiceTablas) return indiceTablas;
+  indiceTablas = new Set();
+  for (const f of ['catalogo.txt', 'catalogo-bde.txt']) {
+    for (const l of fs.readFileSync(`${DIST}mcp-datos/${f}`, 'utf8').split('\n')) {
+      const p = l.split('\t');
+      if (p.length === 3) indiceTablas.add(`${p[0].split('|')[0]}/${String(JSON.parse(p[2])[0]).toLowerCase()}`);
+    }
+  }
+  return indiceTablas;
+}
 if (hayDist) {
   const html = new Map();
   for (const [u, de] of enlaces) {
@@ -1882,6 +1897,13 @@ if (hayDist) {
     if (sinQ === '/mcp' || sinQ === '/mcp/' && !fs.existsSync(f)) continue;
     // Los vídeos están en R2 y los sirve el Worker (worker/videos.js), no la compilación: los prueba videos.mjs.
     if (sinQ.startsWith('/videos/')) continue;
+    // Las páginas de las tablas del INE, Eurostat y el Banco de España las escribe el Worker con datos de la fuente
+    // (worker/tablas.js, probado en tablas.mjs): aquí basta con que la tabla esté en el índice del que salen.
+    const tabla = sinQ.match(/^\/tablas\/(ine|eurostat|bde)\/([a-z0-9_]+)\/$/);
+    if (tabla) {
+      if (!tablasDelIndice().has(`${tabla[1]}/${tabla[2]}`)) { rotos++; fallos.push(`Enlace a una tabla que no está en el índice: ${u}\n    en ${de}`); }
+      continue;
+    }
     // El widget de un lugar lo genera el Worker (worker/widget-lugar.js): lo prueban widget-lugar.mjs y el bloque de arriba.
     if (sinQ.startsWith('/insertar/lugar/')) continue;
     // Las fichas de los municipios de menos de 1.000 habitantes no son ficheros: las sirve el Worker (worker/municipios-pequenos.js).

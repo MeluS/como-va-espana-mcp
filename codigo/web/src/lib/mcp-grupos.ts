@@ -58,7 +58,7 @@ export function gruposMcp(indicadores: number): [string, [string, string][]][] {
     ['parametros_oficiales', 'Las cifras que fija una norma, con su norma y su enlace al BOE: salario mínimo (con el del año que viene y el puesto en la UE), IPREM, IRAV, IRPH, euríbor oficial y demás tipos de las hipotecas, interés legal y de demora, ingreso mínimo vital, pensiones, base máxima de cotización, IVA, butano y gas. Las automáticas se leen cada noche; las demás se vigilan en el BOE.'],
   ]],
   ['En directo: INE, Eurostat, Banco de España y AEMPS', [
-    ['buscar_catalogo', 'Busca entre las unas 7.000 tablas del INE, 7.600 conjuntos de Eurostat y 500 cuadros del Banco de España (14.000 series), también los que la web no tiene preparados (el índice se rehace cada noche), y dice si ya hay un indicador revisado de la web con ese dato.'],
+    ['buscar_catalogo', 'Busca entre las unas 7.000 tablas del INE, 7.600 conjuntos de Eurostat y 500 cuadros del Banco de España (14.000 series), también los que la web no tiene preparados (el índice se rehace cada noche), y dice si ya hay un indicador revisado de la web con ese dato. Cada tabla trae en `pagina` su página de la web (/tablas/), con las cifras en directo.'],
     ['ver_dimensiones', 'Las variables y valores de una tabla del INE o de un conjunto de Eurostat, con el filtro listo para consultarla; o las series de un cuadro del Banco de España, con su código.'],
     ['consultar_ine', 'Las cifras de cualquier tabla o serie del INE, pedidas a su API en ese momento: hasta 40 series y 24 periodos, con su periodo y si son provisionales.'],
     ['consultar_eurostat', 'Las cifras de cualquier conjunto de Eurostat, de España y la media de la UE por defecto, pedidas en ese momento.'],

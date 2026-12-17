@@ -133,6 +133,7 @@ export const RECURSOS_GRUPOS: { name: string; items: { href: string; name: strin
     { href: '/prensa-local/', name: 'Prensa local', lead: 'Los datos de tu provincia, el día que salen.' },
     { href: '/docentes/', name: 'Docentes', lead: 'Actividades de clase con datos reales, listas para imprimir.' },
     { href: '/datos-abiertos/', name: 'Datos abiertos y API', lead: 'Todos los datos en CSV y JSON, con su licencia.' },
+    { href: '/tablas/', name: 'Todas las tablas de las fuentes', lead: 'Las 15.000 tablas del INE, Eurostat y el Banco de España, en directo.' },
     { href: '/mcp/', name: 'Para asistentes de IA (MCP)', lead: 'Conecta Claude, ChatGPT o Gemini a estos datos.' },
   ] },
   { name: 'Sobre la web', items: [
