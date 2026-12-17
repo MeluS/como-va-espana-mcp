@@ -54,6 +54,10 @@ export async function probarIndicadores({ caso, llamar, leer }) {
       'viviendas-libres-terminadas': 'prov', 'parque-viviendas': 'prov', 'viviendas-principales': 'prov',
       'precio-suelo-urbano': 'prov', 'transacciones-suelo': 'prov', 'valor-transacciones-suelo': 'prov',
       'superficie-transacciones-suelo': 'prov', 'precio-vivienda-protegida-m2': 'prov',
+      'viajeros-transporte-total': '', 'viajeros-autobus-interurbano': '', 'viajeros-tren-media-distancia': '',
+      'viajeros-tren-larga-distancia': '', 'viajeros-avion-interior': '', 'viajeros-barco-cabotaje': '',
+      'viajeros-transporte-especial-discrecional': '', 'trafico-autopistas-peaje': '', 'trafico-autopistas-peaje-pesados': '',
+      'adjudicaciones-obras-transportes': '',
     };
     for (const [indicador, desglose] of Object.entries(NUEVOS)) {
       const { o: hallados } = await llamar('buscar_indicadores', { consulta: indicador });

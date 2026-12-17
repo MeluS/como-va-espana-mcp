@@ -198,6 +198,7 @@ export const UNIDADES: Record<string, [string, string, string, string]> = {
   'turismos en 12 meses': ['cars in 12 months', 'turismes en 12 mesos', 'turismos en 12 meses', 'auto 12 hilabetean'],
   'turismos por 1.000 habitantes': ['cars per 1,000 people', 'turismes per 1.000 habitants', 'turismos por 1.000 habitantes', 'auto 1.000 biztanleko'],
   'vatios por habitante': ['watts per person', 'watts per habitant', 'vatios por habitante', 'watt biztanleko'],
+  'vehículos al día': ['vehicles per day', 'vehicles al dia', 'vehículos ao día', 'ibilgailu eguneko'],
   'vehículos en 12 meses': ['vehicles in 12 months', 'vehicles en 12 mesos', 'vehículos en 12 meses', 'ibilgailu 12 hilabetean'],
   'veces': ['times', 'vegades', 'veces', 'aldiz'],
   'viajeros': ['passengers', 'viatgers', 'viaxeiros', 'bidaiari'],

@@ -295,9 +295,10 @@ export const SECTION_PAGES: Record<string, SectionPage> = {
       { a: 'inversion-transportes-ejecucion' },
     ],
     groups: [
-      { title: 'Cuánto se invierte', ids: ['inversion-publica-pib', 'inversion-transporte-pib', 'gasto-transporte-pib', 'inversion-ferrocarril-real', 'inversion-carreteras-real', 'inversion-ferrocarril-habitante', 'inversion-carreteras-habitante', 'inversion-ferrocarril', 'inversion-carreteras', 'licitacion-publica'] },
+      { title: 'Cuánto se invierte', ids: ['inversion-publica-pib', 'inversion-transporte-pib', 'gasto-transporte-pib', 'inversion-ferrocarril-real', 'inversion-carreteras-real', 'inversion-ferrocarril-habitante', 'inversion-carreteras-habitante', 'inversion-ferrocarril', 'inversion-carreteras', 'licitacion-publica', 'adjudicaciones-obras-transportes'] },
       { title: 'La red y lo invertido por kilómetro', ids: ['red-alta-velocidad', 'red-ferroviaria', 'red-autovias', 'inversion-ferrocarril-km', 'inversion-ferrocarril-km-av', 'inversion-carreteras-km'] },
-      { title: 'Viajeros del transporte público', ids: ['viajeros-transporte-urbano', 'viajeros-metro', 'viajeros-autobus-urbano', 'viajeros-cercanias', 'viajeros-alta-velocidad', 'viajeros-tren', 'viajeros-tren-cuota', 'viajeros-transporte-colectivo-cuota'] },
+      { title: 'Viajeros del transporte público', ids: ['viajeros-transporte-urbano', 'viajeros-metro', 'viajeros-autobus-urbano', 'viajeros-cercanias', 'viajeros-alta-velocidad', 'viajeros-tren', 'viajeros-tren-cuota', 'viajeros-transporte-colectivo-cuota', 'viajeros-transporte-total', 'viajeros-autobus-interurbano', 'viajeros-tren-media-distancia', 'viajeros-tren-larga-distancia', 'viajeros-avion-interior', 'viajeros-barco-cabotaje', 'viajeros-transporte-especial-discrecional'] },
+      { title: 'Tráfico en las autopistas de peaje', ids: ['trafico-autopistas-peaje', 'trafico-autopistas-peaje-pesados'] },
       { title: 'Aeropuertos y puertos', ids: ['pasajeros-aeropuertos', 'operaciones-aeropuertos', 'mercancias-aeropuertos', 'pasajeros-puertos', 'cruceristas', 'mercancias-puertos', 'mercancias-carretera', 'mercancias-tren', 'mercancias-tren-cuota'] },
       { title: 'Internet: fibra, 1 Gbps y 5G', ids: ['cobertura-fibra', 'cobertura-1gbps', 'cobertura-5g'] },
       { title: 'Internet y móvil contratados', ids: ['usuarios-internet', 'compras-internet-pct', 'administracion-electronica-pct', 'competencias-digitales-basicas', 'internet-fijo-100hab', 'fibra-lineas-pct', 'moviles-100hab', 'portabilidades-movil', 'antenas-5g'] },

@@ -343,6 +343,7 @@ export const TEXTOS_SECCION: Record<string, Cuatro> = {
   // Infraestructuras
   'Cuánto se invierte': ['How much is invested', 'Quant s\'inverteix', 'Canto se inviste', 'Zenbat inbertitzen den'],
   'La red y lo invertido por kilómetro': ['The network and investment per kilometre', 'La xarxa i el que s\'ha invertit per quilòmetre', 'A rede e o investido por quilómetro', 'Sarea eta kilometroko inbertsioa'],
+  'Tráfico en las autopistas de peaje': ['Traffic on toll motorways', 'Trànsit a les autopistes de peatge', 'Tráfico nas autoestradas de peaxe', 'Bidesaridun autobideetako trafikoa'],
   'Viajeros del transporte público': ['Public transport passengers', 'Viatgers del transport públic', 'Viaxeiros do transporte público', 'Garraio publikoko bidaiariak'],
   'Aeropuertos y puertos': ['Airports and ports', 'Aeroports i ports', 'Aeroportos e portos', 'Aireportuak eta portuak'],
   'Internet: fibra, 1 Gbps y 5G': ['Internet: fibre, 1 Gbps and 5G', 'Internet: fibra, 1 Gbps i 5G', 'Internet: fibra, 1 Gbps e 5G', 'Internet: zuntza, 1 Gbps eta 5G'],

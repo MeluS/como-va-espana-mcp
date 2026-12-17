@@ -27,6 +27,7 @@ export const RUPTURAS: Record<string, { t: number; when: string; text: string }>
   ...Object.fromEntries(['altas-hospitalarias', 'altas-hospitalarias-100mil', 'estancia-media-hospital'].map(id => [id, {
     t: 2016, when: '2016', text: 'Desde 2016 el INE aplica una metodología nueva en la Encuesta de Morbilidad Hospitalaria y clasifica los diagnósticos con la CIE-10 (hasta 2015, con la CIE-9). El INE publica por separado la metodología de «2016 y posteriores» y la de «2015 y anteriores».',
   }])),
+  ...Object.fromEntries(['trafico-autopistas-peaje', 'trafico-autopistas-peaje-pesados'].map(id => [id, { t: 2021, when: 'Septiembre de 2021', text: 'La red estatal de peaje se ha reducido al terminar varias concesiones: la AP-1 en diciembre de 2018, la AP-7 entre Tarragona y Alicante y la AP-4 en enero de 2020, y la AP-7 y la AP-2 en Cataluña y Aragón en septiembre de 2021. De 2.550 kilómetros en 2017 ha pasado a unos 1.400, así que la intensidad media de antes y de después no es de los mismos tramos.' }])),
   ...Object.fromEntries(['aod-rnb-pct', 'aod-euros'].map(id => [id, { t: 2018, when: '2018', text: 'Hasta 2017 la OCDE medía la ayuda por sus desembolsos netos; desde 2018 la mide por el «equivalente de donación», que de un préstamo solo cuenta la parte regalada. Las dos etapas no son comparables del todo.' }])),
   'egresados-afiliados': { t: 2014, when: 'Curso 2014-15', text: 'Desde esta cohorte se observa el alta en cualquier día de marzo. Hasta la cohorte 2013-14 solo se observaba el 23 de marzo.' },
   'tasa-paro': {
