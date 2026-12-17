@@ -56,7 +56,7 @@ export type Indicator = {
   status_from?: 'INE' | 'Eurostat' | 'BCE' | null;
 };
 /** `estado`: los periodos que la fuente marca como provisionales, avance, estimados o previsión. */
-export type Series = { id: string; updated_at?: string; source_name?: string; points: Point[]; source_url?: string; estado?: Record<string, 'provisional' | 'avance' | 'estimado' | 'previsión' | 'definitivo'>; /** Margen de error al 95 % de cada periodo, en las unidades del dato (series que salen de una encuesta con cálculo propio). */ margen?: Record<string, number> };
+export type Series = { revisiones?: { t: string; anterior: number; valor: number; fuente_anterior: string; fuente: string }[]; id: string; updated_at?: string; source_name?: string; points: Point[]; source_url?: string; estado?: Record<string, 'provisional' | 'avance' | 'estimado' | 'previsión' | 'definitivo'>; /** Margen de error al 95 % de cada periodo, en las unidades del dato (series que salen de una encuesta con cálculo propio). */ margen?: Record<string, number> };
 export type Region = { code: string; name: string; points: Point[] };
 
 // Una copia por proceso y por compilación. Solo ficheros de lectura que aparecen en muchas fichas.
@@ -114,7 +114,7 @@ export function loadSeries(id: string): Series {
   const points = puntosConEdicion(id,'00',clean(s?.points));
   const estado = id === 'criminalidad-infracciones'
     ? { ...s?.estado, ...Object.fromEntries(points.filter(p => p.s).map(p => [p.t,p.s!])) } : s?.estado;
-  return { id, updated_at: s?.updated_at, ...(s?.source_name ? { source_name: s.source_name } : {}), ...(s?.source_url ? { source_url: s.source_url } : {}), points, ...(estado ? { estado } : {}), ...(s?.margen ? { margen: s.margen } : {}) };
+  return { id, ...(s?.revisiones ? { revisiones: s.revisiones } : {}), updated_at: s?.updated_at, ...(s?.source_name ? { source_name: s.source_name } : {}), ...(s?.source_url ? { source_url: s.source_url } : {}), points, ...(estado ? { estado } : {}), ...(s?.margen ? { margen: s.margen } : {}) };
 }
 
 export function loadEu(id: string): Point[] {

@@ -48,6 +48,36 @@ const SECTOR = (n: [string, string, string, string], que: [string, string, strin
 });
 
 export default {
+  'fogasa-importe': {
+    en: ["Total paid by FOGASA", "The monthly total paid by the Wage Guarantee Fund includes wage arrears and compensation."],
+    ca: ["Import total abonat pel FOGASA", "El total mensual del Fons de Garantia Salarial inclou els salaris pendents i les indemnitzacions."],
+    gl: ["Importe total aboado polo FOGASA", "O total mensual do Fondo de Garantía Salarial inclúe os salarios pendentes e as indemnizacións."],
+    eu: ["FOGASAk ordaindutako guztizkoa", "Soldatak Bermatzeko Funtsaren hileko guztizkoak ordaindu gabeko soldatak eta kalte-ordainak biltzen ditu."],
+  },
+  'fogasa-expedientes': {
+    en: ["Cases paid by FOGASA", "Cases with payments during the month. A case may cover more than one worker."],
+    ca: ["Expedients abonats pel FOGASA", "Expedients amb pagaments durant el mes. Un expedient pot incloure diversos treballadors."],
+    gl: ["Expedientes aboados polo FOGASA", "Expedientes con pagamentos durante o mes. Un expediente pode incluír varios traballadores."],
+    eu: ["FOGASAk ordaindutako espedienteak", "Hilean ordainketak izan dituzten espedienteak. Espediente batek hainbat langile har ditzake."],
+  },
+  'fogasa-trabajadores': {
+    en: ["Workers receiving FOGASA payments", "Workers covered by payments this month. The same person may appear in several months."],
+    ca: ["Treballadors amb pagaments del FOGASA", "Treballadors inclosos en els pagaments del mes. Una persona pot figurar en diversos mesos."],
+    gl: ["Traballadores con pagamentos do FOGASA", "Traballadores incluídos nos pagamentos do mes. Unha persoa pode figurar en varios meses."],
+    eu: ["FOGASAren ordainketak jaso dituzten langileak", "Hileko ordainketetan sartutako langileak. Pertsona bera hainbat hilabetetan ager daiteke."],
+  },
+  'fogasa-salarios': {
+    en: ["Wage arrears paid by FOGASA", "Unpaid wages covered by the fund during the month, included in total payments."],
+    ca: ["Salaris abonats pel FOGASA", "Salaris pendents coberts pel fons durant el mes, inclosos en el total abonat."],
+    gl: ["Salarios aboados polo FOGASA", "Salarios pendentes cubertos polo fondo durante o mes, incluídos no total aboado."],
+    eu: ["FOGASAk ordaindutako soldatak", "Funtsak hilabetean ordaindutako soldata atzeratuak, guztizkoan sartuta."],
+  },
+  'fogasa-indemnizaciones': {
+    en: ["Compensation paid by FOGASA", "Employment compensation covered by the fund during the month, included in total payments."],
+    ca: ["Indemnitzacions abonades pel FOGASA", "Indemnitzacions laborals cobertes pel fons durant el mes, incloses en el total abonat."],
+    gl: ["Indemnizacións aboadas polo FOGASA", "Indemnizacións laborais cubertas polo fondo durante o mes, incluídas no total aboado."],
+    eu: ["FOGASAk ordaindutako kalte-ordainak", "Funtsak hilabetean ordaindutako laneko kalte-ordainak, guztizkoan sartuta."],
+  },
   "afiliados-ss-ultimo-dia": {
     en: ["Social Security affiliates on the last day of the month", "People registered with Social Security on the last day of each month, all schemes. It goes back to 1982, which is why it is used to compare governments. From one month to the next it is misleading: it depends on which day of the week the last day falls, because many contracts end on a Friday or at the end of the month. To follow the monthly trend, see average affiliation. By municipality, employees count where their company's contribution account is (usually the workplace) and the self-employed where they live, so a municipality with industrial estates can have more affiliates than inhabitants; if a scheme has fewer than five affiliates in a municipality, Social Security does not give the exact figure: the sum of what is published is given when the missing part is at most 1%, and otherwise the municipality has no figure."],
     ca: ["Afiliats a la Seguretat Social l'últim dia del mes", "Persones donades d'alta a la Seguretat Social l'últim dia de cada mes, tots els règims. Arriba fins al 1982, per això és la que es fa servir per comparar governs. D'un mes a l'altre enganya: depèn de quin dia de la setmana caigui l'últim dia, perquè molts contractes acaben en divendres o a final de mes. Per seguir el mes a mes, vegeu l'afiliació mitjana. Per municipi, els assalariats compten on té el compte de cotització la seva empresa (normalment, el centre de treball) i els autònoms on viuen, de manera que un municipi amb polígons pot tenir més afiliats que habitants; si en un municipi algun règim té menys de cinc afiliats, la Seguretat Social no dona la xifra exacta: es dona la suma del que s'ha publicat quan el que falta és com a màxim l'1 %, i si no, el municipi va sense dada."],

@@ -10,6 +10,30 @@ const AEAT = {
 };
 
 export default {
+  'oepm-patentes': {
+    en: ["National patent applications", "Monthly applications at the OEPM, including international applications entering the Spanish national phase. European filings are counted separately."],
+    ca: ["Sol·licituds de patents nacionals", "Sol·licituds mensuals a l’OEPM, incloses les internacionals que entren en fase nacional a Espanya. Les europees es compten a part."],
+    gl: ["Solicitudes de patentes nacionais", "Solicitudes mensuais na OEPM, incluídas as internacionais que entran en fase nacional en España. As europeas cóntanse á parte."],
+    eu: ["Patente nazionalen eskaerak", "OEPMko hileko eskaerak, Espainiako fase nazionalean sartu diren nazioartekoak barne. Europakoak bereiz zenbatzen dira."],
+  },
+  'oepm-modelos-utilidad': {
+    en: ["Utility model applications", "Monthly applications to protect technical improvements to products, including international filings entering the national phase."],
+    ca: ["Sol·licituds de models d’utilitat", "Peticions mensuals per protegir millores tècniques de productes, incloses les internacionals que entren en fase nacional."],
+    gl: ["Solicitudes de modelos de utilidade", "Peticións mensuais para protexer melloras técnicas de produtos, incluídas as internacionais que entran na fase nacional."],
+    eu: ["Erabilgarritasun ereduen eskaerak", "Produktuen hobekuntza teknikoak babesteko hileko eskaerak, fase nazionalean sartu diren nazioartekoak barne."],
+  },
+  'oepm-marcas': {
+    en: ["National trade mark applications", "Applications filed with the OEPM during the month. Renewals and grants are counted separately."],
+    ca: ["Sol·licituds de marques nacionals", "Peticions presentades a l’OEPM durant el mes. Les renovacions i concessions es compten a part."],
+    gl: ["Solicitudes de marcas nacionais", "Peticións presentadas na OEPM durante o mes. As renovacións e concesións cóntanse á parte."],
+    eu: ["Marka nazionalen eskaerak", "Hilabetean OEPMn aurkeztutako eskaerak. Berritzeak eta emakidak bereiz zenbatzen dira."],
+  },
+  'oepm-nombres-comerciales': {
+    en: ["Trade name applications", "Monthly applications to protect the name identifying a business in the market."],
+    ca: ["Sol·licituds de noms comercials", "Peticions del mes per protegir el nom que identifica una empresa al mercat."],
+    gl: ["Solicitudes de nomes comerciais", "Peticións do mes para protexer o nome que identifica unha empresa no mercado."],
+    eu: ["Merkataritza izenen eskaerak", "Enpresa bat merkatuan identifikatzen duen izena babesteko hileko eskaerak."],
+  },
   "exportaciones-bienes": {
     en: ["Goods exports", `Value of goods sold abroad in the month, to other EU countries and outside the EU. It does not include services (tourism, for example). ${AEAT.en}`],
     ca: ["Exportacions de béns", `Valor de les mercaderies que es venen a l'estranger durant el mes, a altres països de la UE i fora. No inclou els serveis (el turisme, per exemple). ${AEAT.ca}`],

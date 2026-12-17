@@ -46,6 +46,24 @@ const PISA = (area: T4, nombre: T4): Fila => f(
   });
 
 export default {
+  'aepd-notificaciones': {
+    en: ["Personal data breach notifications to the AEPD", "Notifications via all channels, including amendments. The latest table covering each month is used. A breach may generate several notifications."],
+    ca: ["Notificacions de bretxes de dades personals a l’AEPD", "Notificacions de tots els canals, incloses les modificacions. S’utilitza la darrera taula que recull cada mes. Una bretxa pot generar diverses notificacions."],
+    gl: ["Notificacións de fendas de datos persoais á AEPD", "Notificacións de todas as canles, incluídas as modificacións. Úsase a última táboa que recolle cada mes. Unha fenda pode xerar varias notificacións."],
+    eu: ["Datu pertsonalen urraketen jakinarazpenak AEPDri", "Kanal guztietako jakinarazpenak, aldaketak barne. Hilabete bakoitza jasotzen duen azken taula erabiltzen da. Urraketa batek hainbat jakinarazpen eragin ditzake."],
+  },
+  'aemps-suministro': {
+    en: ["Medicine presentations with supply problems", "Presentations affected during the six months, including high impact cases. One medicine may come in several strengths or formats."],
+    ca: ["Presentacions de medicaments amb problemes de subministrament", "Presentacions afectades durant el semestre, incloses les de més impacte. Un medicament pot tenir diverses dosis o formats."],
+    gl: ["Presentacións de medicamentos con problemas de subministración", "Presentacións afectadas no semestre, incluídas as de maior impacto. Un medicamento pode ter varias doses ou formatos."],
+    eu: ["Hornidura arazoak dituzten sendagaien aurkezpenak", "Seihilekoan arazoak izan dituzten aurkezpenak, eragin handikoak barne. Sendagai batek hainbat dosi edo formatu izan ditzake."],
+  },
+  'aemps-impacto-mayor': {
+    en: ["Presentations with high impact supply problems", "Medicine presentations classified by the AEMPS as having a high impact on patients in the six months. Included in the total."],
+    ca: ["Presentacions amb problemes de subministrament d’impacte major", "Presentacions que l’AEMPS classifica com a casos d’impacte major en els pacients durant el semestre. Formen part del total."],
+    gl: ["Presentacións con problemas de subministración de impacto maior", "Presentacións que a AEMPS clasifica como casos de impacto maior nos pacientes durante o semestre. Forman parte do total."],
+    eu: ["Eragin handiko hornidura arazoak dituzten aurkezpenak", "AEMPSen arabera seihilekoan pazienteengan eragin handia izan duten sendagaien aurkezpenak. Guztizkoan sartuta daude."],
+  },
   'dependencia-ayuda-domicilio': f(
     { en: 'Dependency home help', ca: 'Ajuda a domicili de la dependència', gl: 'Axuda no fogar da dependencia', eu: 'Mendekotasunaren etxez etxeko laguntza' },
     { en: 'Home help benefits of the dependency system in force at the end of the month.', ca: 'Prestacions d\'ajuda a domicili del sistema de dependència en vigor a final de mes.', gl: 'Prestacións de axuda no fogar do sistema de dependencia en vigor a final de mes.', eu: 'Hilabete amaieran indarrean dauden mendekotasun-sistemaren etxez etxeko laguntza-prestazioak.' }),

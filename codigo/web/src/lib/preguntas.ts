@@ -93,6 +93,17 @@ const AMBIG = new Set(('alameda alamo aldea antigua ares barrios blanca camas ca
 type Topic = { k: string[]; ids: string[]; weak?: boolean };
 /** Temas: cómo lo dice la gente y a qué indicadores lleva, del más general al más concreto. */
 const TOPICS: Topic[] = [
+  { k: ['fogasa', 'fondo de garantia salarial'], ids: ['fogasa-importe', 'fogasa-salarios', 'fogasa-indemnizaciones', 'fogasa-trabajadores', 'fogasa-expedientes'] },
+  { k: ['patentes nacionales', 'patente nacional', 'patentes oepm', 'solicitudes de patentes nacionales'], ids: ['oepm-patentes'] },
+  { k: ['modelos de utilidad', 'modelo de utilidad'], ids: ['oepm-modelos-utilidad'] },
+  { k: ['marcas nacionales', 'marca nacional', 'solicitudes de marcas', 'marcas oepm'], ids: ['oepm-marcas'] },
+  { k: ['nombres comerciales', 'nombre comercial'], ids: ['oepm-nombres-comerciales'] },
+  { k: ['oepm', 'propiedad industrial'], ids: ['oepm-patentes', 'oepm-modelos-utilidad', 'oepm-marcas', 'oepm-nombres-comerciales'], weak: true },
+  { k: ['indemnizaciones por inundaciones', 'indemnizacion por inundacion', 'consorcio de compensacion de seguros', 'ccs'], ids: ['ccs-inundaciones-indemnizaciones', 'ccs-inundaciones-expedientes'] },
+  { k: ['inundaciones', 'inundacion', 'expedientes por inundaciones'], ids: ['ccs-inundaciones-expedientes', 'ccs-inundaciones-indemnizaciones'] },
+  { k: ['aepd', 'agencia espanola de proteccion de datos', 'brecha de datos', 'brechas de datos personales', 'notificaciones de brechas'], ids: ['aepd-notificaciones'] },
+  { k: ['suministro de impacto mayor', 'impacto mayor aemps'], ids: ['aemps-impacto-mayor'] },
+  { k: ['aemps', 'problemas de suministro', 'suministro de medicamentos', 'desabastecimiento de medicamentos'], ids: ['aemps-suministro', 'aemps-impacto-mayor'] },
   { k: ['alquiler', 'alquilar', 'precio alquiler', 'renta alquiler', 'alquiler piso', 'alquiler vivienda', 'arrendamiento'], ids: ['alquiler-fotocasa', 'alquiler-idealista', 'alquiler-piso-fotocasa', 'alquiler-piso-idealista', 'alquiler-medio', 'alquiler-m2', 'precio-alquiler', 'alquiler-indice'] },
   { k: ['alquiler metro cuadrado', 'alquiler m2', 'alquiler metro', 'metro cuadrado alquiler'], ids: ['alquiler-fotocasa', 'alquiler-idealista', 'alquiler-m2', 'alquiler-medio'] },
   { k: ['tasa de paro', 'paro EPA'], ids: ['tasa-paro'] },
@@ -775,6 +786,23 @@ export function parse(q: string, ix: AskIndex): Parsed {
   if (best) {
     out.ids = best.t.ids.filter((id) => ix.ind[id]);
     for (const k of best.at) used[k] = true;
+    // El verbo puede separar la medida del organismo («salarios que pagó FOGASA»).
+    const texto = all.join(' ');
+    if (all.includes('oepm') && !/\beuropeas?\b/.test(texto)) {
+      if (all.includes('marcas')) out.ids = ['oepm-marcas'];
+      else if (all.includes('patentes')) out.ids = ['oepm-patentes'];
+    }
+    if (/\bfogasa\b|\bfondo de garantia salarial\b/.test(texto)) {
+      const medidas = ['expedientes', 'trabajadores', 'salarios', 'indemnizaciones'].filter(m => all.includes(m));
+      if (all.includes('personas') && !medidas.length) medidas.push('trabajadores');
+      if (medidas.length === 1 && ix.ind['fogasa-' + medidas[0]]) out.ids = ['fogasa-' + medidas[0]];
+    }
+    if (out.ids[0]?.startsWith('ccs-')) {
+      if (/\b(indemnizaciones|indemnizacion|indemnizo|importe|euros)\b/.test(texto)) out.ids = ['ccs-inundaciones-indemnizaciones'];
+      else if (all.includes('expedientes')) out.ids = ['ccs-inundaciones-expedientes'];
+    }
+    if (out.ids[0]?.startsWith('aemps-') && texto.includes('impacto mayor')) out.ids = ['aemps-impacto-mayor'];
+    out.ids = out.ids.filter(id => ix.ind[id]);
     // «¿Ha subido…?» se contesta mejor con el indicador que ya mide la subida; «¿cuánto cuesta…?», con el que da el precio.
     const text = all.join(' ');
     const first = /(^| )(subi|sube|baja|baj[oó]|bajad|aument|crec|caid|cae|encarec|abarat|dispar|increment)/.test(text) ? 'v' : /(^| )(cuesta|cuestan|vale|valen|precio|precios|coste)( |$)/.test(text) ? 'n' : null;
@@ -856,7 +884,7 @@ export function parse(q: string, ix: AskIndex): Parsed {
   const left = all.filter((w, k) => !used[k] && !STOP.has(w) && !FILLER.has(w));
   if (left.length || !out.ids.length) {
     const hits = byName([...(best ? best.at.map((k) => all[k]) : []), ...left].map(stem));
-    if (hits.length) out.ids = [...hits, ...out.ids.filter((id) => !hits.includes(id))];
+    if (hits.length && !/^(?:fogasa|ccs|aepd|aemps|oepm)-/.test(out.ids[0])) out.ids = [...hits, ...out.ids.filter((id) => !hits.includes(id))];
     // Con un tema ya reconocido no cuentan como «sin entender» ni las palabras genéricas de medida
     // («precio de la gasolina», «tasa de pobreza») ni otro nombre del mismo tema («emisiones de CO2»).
     else if (best) {
@@ -869,9 +897,15 @@ export function parse(q: string, ix: AskIndex): Parsed {
       const cita = sigla && all.includes(sigla);
       out.unknown = left.filter((w) => {
         if (delTema.has(stem(w))) return false;
+        if (id === 'oepm-patentes' && w === 'patentes' || id === 'oepm-marcas' && w === 'marcas') return false;
         if (cita && (w === sigla || w === 'segun' || w === 'registro')) return false;
         // «Registraron» no cambia la medida. «Registrado» sí distingue el paro registrado de la tasa.
         if (/^(?:registraron|contabilizaron|contabilizo|disponibles?)$/.test(w)) return false;
+        if (id?.startsWith('fogasa-')) return !/^(?:fogasa|pago|pagado|pagados|abonados|abono|abonado|euros|dinero|importe|recibieron|cobraron|pagos|tramito|fondo|garantia|salarial)$/.test(w) && w !== id.slice(7);
+        if (id?.startsWith('oepm-')) return !/^(?:solicitudes|solicitaron|recibio|pidieron|presentaron|ante|oepm)$/.test(w);
+        if (id?.startsWith('ccs-')) return !/^(?:expedientes|indemnizo|indemnizaciones|importe|euros|consorcio|ccs|inundaciones|inundacion|tramito|bienes|danos)$/.test(w);
+        if (id === 'aepd-notificaciones') return !/^(?:aepd|recibio|notificaciones|brechas|personales|notificaron)$/.test(w);
+        if (id?.startsWith('aemps-')) return !/^(?:presentaciones|medicamentos|suministro|problemas|impacto|mayor|aemps|comerciales)$/.test(w);
         if (!id?.startsWith('incibe-')) return !GENERICAS.has(w);
         // En INCIBE se cuentan consultas, sistemas o incidentes. No mezclar sus verbos ni sus unidades.
         if (cita && w === 'balance') return false;
@@ -883,6 +917,10 @@ export function parse(q: string, ix: AskIndex): Parsed {
     }
     else out.unknown = left;
   }
+  // Un expediente no equivale a una inundación. Una notificación puede ser una modificación de otra.
+  if (out.ids[0]?.startsWith('ccs-') && all.includes('cuantas') && all.includes('inundaciones')) out.unknown.push('inundaciones');
+  if (out.ids[0] === 'aepd-notificaciones' && all.includes('cuantas') && all.includes('brechas') && !all.includes('notificaciones')) out.unknown.push('brechas');
+  if (out.ids[0]?.startsWith('aemps-') && all.includes('medicamentos') && all.includes('cuantos') && !all.includes('presentaciones')) out.unknown.push('medicamentos');
   if (serpavi) {
     out.ids = [/(?:m[²2]\b|m²|metro cuadrado)/.test(consulta) ? 'alquiler-m2' : 'alquiler-medio'];
     out.unknown = out.unknown.filter(w => !/^(?:serpavi|segun|oficial|pagado|pagada|mediana|metro|metros|cuadrado|cuadrados|m2|m)$/.test(w));
@@ -1037,8 +1075,8 @@ export function informeDe(p: Place | null, ix: AskIndex): { t: string; u: string
 export function target(p: Parsed, ix: AskIndex): { id: string; level: Level; code: string; fallback: boolean } | null {
   if (!p.ids.length) return null;
   // Con palabras sin entender y sin lugar («ley de vivienda») es más probable que se busque una página que un dato.
-  // En INCIBE, mencionar España tampoco justifica dar el total si se pide un desglose desconocido.
-  if (p.unknown.length && (!p.place || p.ids[0].startsWith('incibe-'))) return null;
+  // En las series con distintos recuentos, mencionar España tampoco justifica dar el total si se pide un desglose desconocido.
+  if (p.unknown.length && (!p.place || /^(?:incibe|fogasa|ccs|oepm|aemps|aepd)-/.test(p.ids[0]))) return null;
   const place = p.place;
   if (!place || place.level === 'es') return { id: p.ids[0], level: 'es', code: '', fallback: false };
   const direct = p.ids.find((id) => hasLevel(ix, id, place.level));

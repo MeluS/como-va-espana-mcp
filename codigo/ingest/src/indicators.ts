@@ -80,6 +80,37 @@ function sinMediaUe(def: IndicatorDef): IndicatorDef {
   return eu?.kind === "eurostat" ? { ...rest, paises: { dataset: eu.dataset, filters: eu.filters } } : rest;
 }
 
+const fuentesPublicas = {
+  fogasa: ["empleo", "mensual", "FOGASA, prestaciones abonadas por provincia",
+    "https://www.mites.gob.es/fogasa/estadisticas.html",
+    "https://sede.fogasa.mites.gob.es/DATOSABIERTOS/datosabiertos/estadisticasAvisosLegales.xhtml",
+    "Cita al Fondo de Garantía Salarial y la fecha de actualización. Conserva el sentido de los datos y evita sugerir que el organismo avala su uso."],
+  oepm: ["economia", "mensual", "OEPM, estadísticas mensuales de propiedad industrial",
+    "https://oepm.es/es/sobre-OEPM/estadisticas/estadisticas-de-propiedad-industrial/estadisticas-mensuales-de-la-oepm/",
+    "https://oepm.es/es/avisos-legales/",
+    "Cita la Oficina Española de Patentes y Marcas y la fecha de actualización. Respeta las condiciones de reutilización de la OEPM."],
+  ccs: ["energia-clima", "anual", "Consorcio de Compensación de Seguros (CCS), estadística de riesgos extraordinarios",
+    "https://www.consorseguros.es/", "https://www.consorseguros.es/aviso-legal",
+    "Cita al Consorcio de Compensación de Seguros y la fecha de descarga que figura en cada observación. El Consorcio exige conservar la integridad del contenido y prohíbe su comercialización por terceros."],
+  aepd: ["servicios-publicos", "mensual", "AEPD, notificaciones de brechas de datos personales",
+    "https://www.aepd.es/derechos-y-deberes/cumple-tus-deberes/medidas-de-cumplimiento/brechas-de-datos-personales-notificacion/notificaciones-de-brechas-de-datos-personales",
+    "https://www.aepd.es/la-agencia/datos-abiertos",
+    "Cita a la Agencia Española de Protección de Datos y la fecha de actualización. Conserva el sentido de la información y evita sugerir el respaldo de la Agencia."],
+  aemps: ["servicios-publicos", "semestral", "AEMPS, informes sobre problemas de suministro de medicamentos",
+    "https://www.aemps.gob.es/comunicacion/publicaciones-de-la-aemps/medicamentos-de-uso-humano/informes-sobre-problemas-de-suministro/",
+    "https://www.aemps.gob.es/avisoLegal/",
+    "Cita expresamente a la Agencia Española de Medicamentos y Productos Sanitarios y la fecha de actualización del informe de cada semestre."],
+} as const;
+
+function estadistica(org: keyof typeof fuentesPublicas, clave: string, name: string, unit: string, description: string): IndicatorDef {
+  const [section, frequency, source, source_url, url, condiciones] = fuentesPublicas[org];
+  const fetch = { kind: "static", script: "scripts/estadisticas_publicas.py" } as const;
+  return { id: org + "-" + clave, section, frequency, name, unit, decimals: unit === "€" ? 2 : 0,
+    source, source_url, description, fetch, better: "neutral", delta: "pct",
+    licencia_fuente: { nombre: "Condiciones de " + org.toUpperCase(), url, condiciones },
+    ...(org === "fogasa" ? { prov: fetch, ccaa: { ...fetch } } : {}), ...(org === "ccs" ? { sin_difusion: true } : {}) };
+}
+
 function incibe(id: string, name: string, unit: string, description: string): IndicatorDef {
   return {
     id, section: "servicios-publicos", name, unit, decimals: 0, frequency: "anual",
@@ -6319,6 +6350,35 @@ export const INDICATORS: IndicatorDef[] = [
     prov: { kind: "static", script: "scripts/criminalidad.py" },
     muni: { kind: "static", script: "scripts/criminalidad.py" },
   },
+  estadistica("fogasa", "expedientes", "Expedientes abonados por FOGASA", "expedientes",
+    "Expedientes con prestaciones abonadas por el Fondo de Garantía Salarial durante el mes. Un expediente puede cubrir a varios trabajadores."),
+  estadistica("fogasa", "trabajadores", "Trabajadores con pagos de FOGASA", "personas",
+    "Trabajadores incluidos en las prestaciones abonadas durante el mes. Una persona puede figurar en varios meses, así que la suma anual puede contarla más de una vez."),
+  estadistica("fogasa", "salarios", "Salarios abonados por FOGASA", "€",
+    "Importe mensual de los salarios pendientes que cubrió el Fondo de Garantía Salarial. Es una parte del total abonado."),
+  estadistica("fogasa", "indemnizaciones", "Indemnizaciones abonadas por FOGASA", "€",
+    "Importe mensual de las indemnizaciones laborales que cubrió el Fondo de Garantía Salarial. Es una parte del total abonado."),
+  estadistica("fogasa", "importe", "Importe total abonado por FOGASA", "€",
+    "Lo que pagó el Fondo de Garantía Salarial durante el mes por salarios pendientes e indemnizaciones. Ambas partidas están incluidas en el total."),
+  estadistica("oepm", "patentes", "Solicitudes de patentes nacionales", "solicitudes",
+    "Solicitudes del mes ante la OEPM, incluidas las internacionales que entran en fase nacional en España. Las concesiones y las solicitudes ante la Oficina Europea se cuentan aparte."),
+  estadistica("oepm", "modelos-utilidad", "Solicitudes de modelos de utilidad", "solicitudes",
+    "Solicitudes del mes para proteger mejoras técnicas de productos. Incluye las solicitudes internacionales que pasan a la fase nacional en España."),
+  estadistica("oepm", "marcas", "Solicitudes de marcas nacionales", "solicitudes",
+    "Peticiones de protección de marcas nacionales presentadas en el mes ante la OEPM. Las renovaciones y las concesiones se cuentan aparte."),
+  estadistica("oepm", "nombres-comerciales", "Solicitudes de nombres comerciales", "solicitudes",
+    "Peticiones presentadas en el mes ante la OEPM para proteger el nombre que identifica a una empresa en el mercado."),
+  estadistica("ccs", "inundaciones-expedientes", "Expedientes del Consorcio por inundaciones", "expedientes",
+    "Expedientes de daños en bienes por inundación según el año del siniestro, descontadas anulaciones y denegaciones. Una inundación puede generar muchos expedientes."),
+  estadistica("ccs", "inundaciones-indemnizaciones", "Indemnizaciones del Consorcio por inundaciones", "€",
+    "Importes pagados o provisionados por daños en bienes, según el año del siniestro. Toda la serie está en euros de cierre del último año publicado. Solo cubre los expedientes del Consorcio."),
+  estadistica("aepd", "notificaciones", "Notificaciones de brechas de datos personales a la AEPD", "notificaciones",
+    "Notificaciones recibidas por todos los canales, incluidas las modificaciones. Cada mes usa el último cuadro disponible que lo recoge. Una misma brecha puede generar varias notificaciones. Esta cifra no se suma a los incidentes de INCIBE."),
+  estadistica("aemps", "suministro", "Presentaciones de medicamentos con problemas de suministro", "presentaciones",
+    "Presentaciones comerciales para las que se notificaron problemas de suministro en el semestre. Un medicamento puede tener varias dosis o formatos. La cifra incluye los casos de impacto mayor."),
+  estadistica("aemps", "impacto-mayor", "Presentaciones con problemas de suministro de impacto mayor", "presentaciones",
+    "Presentaciones de medicamentos con problemas de suministro que la AEMPS clasificó como de impacto mayor para los pacientes durante el semestre. Forman parte del total con problemas."),
+
   incibe("incibe-incidentes", "Incidentes de ciberseguridad gestionados por INCIBE", "incidentes",
     "Incidentes que gestiona el Instituto Nacional de Ciberseguridad durante el año. Este recuento refleja la actividad de INCIBE y no equivale al total de ciberataques en España ni a los ciberdelitos registrados por Interior."),
   incibe("incibe-fraude", "Fraude online gestionado por INCIBE", "incidentes",

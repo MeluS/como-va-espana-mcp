@@ -4,6 +4,27 @@ import { leerInversionOCDE } from '../../../ingest/src/sources/oecd.ts';
 import { mediaDiariaOmie } from '../../../ingest/src/sources/omie.ts';
 
 export async function probarIndicadores({ caso, llamar, leer }) {
+  await caso('Las cinco fuentes nuevas conservan la observación, procedencia y condiciones de uso en el MCP', async () => {
+    for (const [org, periodo, claves] of [
+      ['fogasa', '2026-11', ['expedientes', 'trabajadores', 'salarios', 'indemnizaciones', 'importe']],
+      ['oepm', '2026-11', ['patentes', 'modelos-utilidad', 'marcas', 'nombres-comerciales']],
+      ['ccs', '2025', ['inundaciones-expedientes', 'inundaciones-indemnizaciones']],
+      ['aepd', '2025-12', ['notificaciones']],
+      ['aemps', '2026-S1', ['suministro', 'impacto-mayor']],
+    ]) {
+      const { o } = await llamar('buscar_indicadores', { consulta: org.toUpperCase() });
+      for (const clave of claves) {
+        const indicador = org + '-' + clave;
+        assert.ok(o.indicadores.some(i => i.id === indicador), indicador);
+        const { o: dato } = await llamar('consultar_indicador', { indicador, desde: periodo, hasta: periodo });
+        const p = (await leer('data/series/' + indicador + '.json')).points.find(p => p.t === periodo);
+        assert.equal(dato.dato_del_intervalo.valor, p.v, indicador);
+        assert.equal(dato.dato_del_intervalo.fuente.url, p.origen.url, indicador);
+        assert.doesNotMatch(dato.licencia, /CC BY/);
+        assert.match(dato.licencia, /https:/);
+      }
+    }
+  });
   await caso('INCIBE se encuentra por organismo y cita el balance del año consultado', async () => {
     const { o } = await llamar('buscar_indicadores', { consulta: 'INCIBE' });
     const ids = new Set(o.indicadores.map(i => i.id));

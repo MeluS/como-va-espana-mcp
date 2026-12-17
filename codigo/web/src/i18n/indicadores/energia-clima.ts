@@ -63,6 +63,18 @@ const CORES: T4 = {
 };
 
 export default {
+  'ccs-inundaciones-expedientes': {
+    en: ["Flood damage claims handled by the CCS", "Property damage cases by year of the flood, excluding cancellations and denials. One flood can cause many claims."],
+    ca: ["Expedients del Consorci per inundacions", "Expedients de danys en béns per any de la inundació, descomptades les anul·lacions i denegacions. Una inundació pot generar molts expedients."],
+    gl: ["Expedientes do Consorcio por inundacións", "Expedientes de danos en bens por ano da inundación, descontadas as anulacións e denegacións. Unha inundación pode xerar moitos expedientes."],
+    eu: ["Partzuergoaren uholde espedienteak", "Ondasunen kalteen espedienteak uholdearen urtearen arabera, baliogabetuak eta ukatuak kenduta. Uholde batek espediente asko sor ditzake."],
+  },
+  'ccs-inundaciones-indemnizaciones': {
+    en: ["CCS compensation for flood damage", "Amounts paid or reserved for property damage by year of loss, in euros at the end of the last year published."],
+    ca: ["Indemnitzacions del Consorci per inundacions", "Imports pagats o provisionats per danys en béns segons l’any del sinistre, en euros de tancament del darrer any publicat."],
+    gl: ["Indemnizacións do Consorcio por inundacións", "Importes pagados ou provisionados por danos en bens segundo o ano do sinistro, en euros do peche do último ano publicado."],
+    eu: ["Partzuergoaren kalte-ordainak uholdeengatik", "Ondasunen kalteengatik ordaindutako edo erreserbatutako zenbatekoak, ezbeharraren urtearen arabera, argitaratutako azken urtearen amaierako eurotan."],
+  },
   'precio-electricidad': f(
     { en: 'Electricity price (wholesale market)', ca: 'Preu de l\'electricitat (mercat majorista)', gl: 'Prezo da electricidade (mercado maiorista)', eu: 'Elektrizitatearen prezioa (handizkako merkatua)' },
     {
