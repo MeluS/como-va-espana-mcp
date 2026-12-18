@@ -54,7 +54,7 @@ export async function probarIndicadores({ caso, llamar, leer }) {
       'demandantes-otros-no-ocupados': '', 'contratos-fijos-discontinuos': '', 'contratos-jornada-completa': '', 'contratos-jornada-parcial': '',
       'contratos-conversiones-indefinido': '', 'contratos-circunstancias-produccion': '', 'contratos-sustitucion': '', 'contratos-formativos': '',
       'altas-demandas-empleo': '', 'bajas-demandas-empleo': '', 'puestos-trabajo-ofrecidos': '', 'colocaciones': '',
-      'aod-rnb-pct': '', 'aod-euros': '',
+      'aod-rnb-pct': '', 'aod-euros': '', 'fondo-reserva-seguridad-social': '', 'fondo-reserva-dotaciones-mei': '',
       'base-cotizacion-media-hogar': '', 'base-cotizacion-media-autonomos': '', 'pobreza-exclusion-discapacidad': 'ue', 'gasto-discapacidad-pib': 'ue',
       'cortas-madera': 'ue', 'perdidas-clima-habitante': 'ue', 'perdidas-clima': 'ue',
       'viviendas-protegidas-iniciadas': 'prov', 'viviendas-protegidas-terminadas': 'prov', 'viviendas-protegidas-terminadas-alquiler': 'prov',

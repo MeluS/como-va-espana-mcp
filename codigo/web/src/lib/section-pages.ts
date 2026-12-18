@@ -163,7 +163,7 @@ export const SECTION_PAGES: Record<string, SectionPage> = {
       { title: 'Cuentas de los ayuntamientos', ids: ['sueldo-alcalde', 'ayto-gasto-habitante', 'ayto-ingresos-habitante', 'ayto-saldo-habitante', 'ayto-impuestos-habitante', 'ayto-personal-habitante', 'ayto-inversion-habitante', 'ayto-gasto-social-habitante', 'ayto-deuda-habitante'] },
       { title: 'Contratos públicos', ids: ['contratos-adjudicados-importe', 'contratos-menores-importe', 'contratos-una-oferta-pct', 'contratos-sin-publicidad-pct'] },
       { title: 'Impuestos de los ayuntamientos', ids: ['ibi-tipo-urbana', 'ivtm-turismo', 'icio-tipo'] },
-      { title: 'Pensiones', ids: ['pensiones-numero', 'pensiones-jubilacion', 'pension-media', 'nomina-pensiones', 'pension-media-jubilacion', 'pension-media-mujeres', 'pension-media-hombres', 'pension-media-jubilacion-mujeres', 'pension-media-jubilacion-hombres', 'pensiones-viudedad', 'pension-media-viudedad', 'pensiones-incapacidad-permanente', 'pension-media-incapacidad-permanente', 'pensiones-orfandad', 'pension-media-orfandad', 'pensiones-no-contributivas', 'pension-no-contributiva-media'] },
+      { title: 'Pensiones', ids: ['pensiones-numero', 'pensiones-jubilacion', 'pension-media', 'nomina-pensiones', 'pension-media-jubilacion', 'pension-media-mujeres', 'pension-media-hombres', 'pension-media-jubilacion-mujeres', 'pension-media-jubilacion-hombres', 'pensiones-viudedad', 'pension-media-viudedad', 'pensiones-incapacidad-permanente', 'pension-media-incapacidad-permanente', 'pensiones-orfandad', 'pension-media-orfandad', 'pensiones-no-contributivas', 'pension-no-contributiva-media', 'fondo-reserva-seguridad-social', 'fondo-reserva-dotaciones-mei'] },
     ],
     bars: [
       {

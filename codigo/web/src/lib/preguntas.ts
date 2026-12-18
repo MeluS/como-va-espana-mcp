@@ -326,6 +326,8 @@ const TOPICS: Topic[] = [
   { k: ['pension media de orfandad', 'pension media orfandad', 'cuanto se cobra de orfandad', 'cuantia de la pension de orfandad'], ids: ['pension-media-orfandad', 'pensiones-orfandad'] },
   { k: ['orfandad', 'pension de orfandad', 'pensiones de orfandad', 'pension orfandad', 'cuantas pensiones de orfandad hay'], ids: ['pensiones-orfandad', 'pension-media-orfandad'] },
   { k: ['pension mujeres', 'pension media mujeres', 'pension hombres', 'pension media hombres', 'pension por sexo', 'brecha pensiones', 'brecha de genero pensiones', 'pensiones mujeres hombres', 'cobran las mujeres pension'], ids: ['pension-media-mujeres', 'pension-media-hombres', 'pension-media-jubilacion-mujeres', 'pension-media-jubilacion-hombres'] },
+  { k: ['fondo de reserva', 'hucha de las pensiones', 'hucha de pensiones', 'fondo de reserva de la seguridad social', 'cuanto hay en la hucha'], ids: ['fondo-reserva-seguridad-social', 'fondo-reserva-dotaciones-mei'] },
+  { k: ['mecanismo de equidad intergeneracional', 'recaudacion del mei', 'dotaciones del mei', 'cuanto recauda el mei'], ids: ['fondo-reserva-dotaciones-mei', 'fondo-reserva-seguridad-social'] },
   { k: ['gasto pension'], ids: ['gasto-pensiones-pib', 'nomina-pensiones'] },
   { k: ['nomina pension', 'nomina de las pensiones', 'al mes en pensiones', 'gasta al mes en pensiones', 'pensiones cada mes', 'cuanto se gasta en pensiones', 'cuanto cuestan las pensiones', 'dinero en pensiones', 'gasto en pensiones al mes', 'pago de pensiones', 'gasto pension en euros'], ids: ['nomina-pensiones', 'gasto-pensiones-pib'] },
   { k: ['impuesto', 'recaudacion', 'recauda hacienda', 'recauda'], ids: ['recaudacion-total', 'presion-fiscal'] },
