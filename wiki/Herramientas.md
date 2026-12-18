@@ -71,7 +71,7 @@ Da los datos de un lugar de España: un municipio (los 8.100 que hay), una provi
 | `tipo` | uno de: `municipio`, `provincia`, `comunidad`, `isla` | no | Para elegir cuando el nombre vale para varios (Málaga es municipio y provincia; Madrid, municipio y comunidad). Sin él se elige el más pequeño que tenga el dato. |
 | `indicador` | texto | no | Identificador del indicador (por ejemplo «tasa-paro»), tal como lo devuelve `buscar_indicadores`. También vale su nombre. Opcional: sin él se devuelve la ficha del lugar. |
 | `seccion` | texto | no | En la ficha, solo los datos de una sección (empleo, vivienda, demografia...), todos y con la cifra exacta, la fuente completa y el código de cada serie (`codigo_serie`). Las secciones de cada lugar, en `mas_datos.por_seccion`. |
-| `detalle` | uno de: `principales`, `todo` | no | En la ficha: `principales` (por defecto), los datos principales de cada sección; `todo`, la ficha entera (más de 300 datos en una comunidad, con las filas abreviadas: mejor una `seccion`). |
+| `detalle` | uno de: `principales`, `todo` | no | En la ficha: `principales` (por defecto), los datos principales de cada sección; `todo`, la ficha entera (más de 300 datos en una comunidad, con las filas abreviadas; si no caben todos, `faltan_por_seccion` dice cuáles pedir con `seccion`). |
 | `desde` | texto | no | Con `indicador`: primer periodo de la serie (2015, 2015-S2, 2015-T1, 2015-01). `cambio_en_el_intervalo` dice cuánto ha cambiado desde el mismo periodo de ese año, con las dos cifras. |
 | `hasta` | texto | no | Con indicador: último periodo de la serie, incluidos semestres (2015-S1 o 2015-S2). Con un intervalo, cita dato_del_intervalo y como_citar. ultimo_dato conserva el último de toda la edición. |
 | `max_puntos` | número entero, de 1 a 500 | no | Con `indicador`: cuántos puntos de la serie como mucho (40 por defecto). |
@@ -165,7 +165,7 @@ Lo que prevén el FMI, la Comisión Europea, la OCDE y el Banco de España para 
 
 **Buscar en todas las tablas del INE, Eurostat y el Banco de España**
 
-Busca entre las unas 7.000 tablas del INE, 7.600 conjuntos de Eurostat y 500 cuadros del Banco de España (14.000 series del Boletín Estadístico: tipos de interés, crédito, balanza de pagos, deuda...), también los que ¿Cómo va España? no tiene preparados (el índice se rehace cada noche). Devuelve el código de cada tabla, su título, su operación o tema y si ya hay un indicador curado de la web con ese dato. Úsalo cuando `buscar_indicadores` no encuentre lo que se busca: «defunciones por causa», «turistas por país de residencia», «encuesta de presupuestos familiares», «créditos dudosos», «youth unemployment». Después, `ver_dimensiones` y `consultar_ine`, `consultar_eurostat` o `consultar_bde`. Los títulos de Eurostat están en inglés; la consulta puede ir en español (se traducen las palabras corrientes) o en inglés.
+Busca entre las unas 7.000 tablas del INE, 7.600 conjuntos de Eurostat y 500 cuadros del Banco de España (14.000 series del Boletín Estadístico: tipos de interés, crédito, balanza de pagos, deuda...), también los que ¿Cómo va España? no tiene preparados (el índice se rehace cada noche). Devuelve el código de cada tabla, su título, su operación o tema, la dirección de su página en la web (`pagina`, con las cifras leídas en directo) y si ya hay un indicador curado de la web con ese dato. Úsalo cuando `buscar_indicadores` no encuentre lo que se busca: «defunciones por causa», «turistas por país de residencia», «encuesta de presupuestos familiares», «créditos dudosos», «youth unemployment». Después, `ver_dimensiones` y `consultar_ine`, `consultar_eurostat` o `consultar_bde`. Los títulos de Eurostat están en inglés; la consulta puede ir en español (se traducen las palabras corrientes) o en inglés.
 
 | Parámetro | Tipo | Obligatorio | Qué es |
 |---|---|---|---|
@@ -298,6 +298,7 @@ El balance de mandato de un presidente del Gobierno (Aznar, Zapatero, Rajoy o S�
 | `valoracion` | uno de: `mejor`, `peor`, `sin_cambio`, `sin_valorar` | no | Solo los indicadores con esa valoración. |
 | `todos` | sí o no (`true`/`false`) | no | Todos los indicadores del balance (más de 200 en los mandatos recientes) en vez de los principales. |
 | `desde_gobierno` | texto | no | Año en que empezó uno de sus gobiernos (por ejemplo 2020 o 2023 para Sánchez), para contar el balance desde ahí y no desde el principio. |
+| `pagina` | número entero, de 1 a 20 | no | Si la respuesta trae `pagina` (una lista larga, como un área entera), el número de página que se quiere (1 por defecto). |
 | `idioma` | uno de: `es`, `en`, `ca`, `gl`, `eu` | no | Lengua en la que habla la persona (`es`, `en`, `ca`, `gl` o `eu`). Con ella, el nombre y la página en otra lengua (`en_ingles`, `otras_lenguas`) van solo en esa lengua, o no van si es `es`; sin ella, van las cuatro. |
 
 ## Gobierno, Congreso y elecciones
