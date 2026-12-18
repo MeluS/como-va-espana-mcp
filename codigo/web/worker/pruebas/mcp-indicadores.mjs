@@ -64,7 +64,7 @@ export async function probarIndicadores({ caso, llamar, leer }) {
       'ocupados-alta-tecnologia': '', 'ocupados-alta-tecnologia-pct': '', 'empresas-alta-tecnologia': '', 'cifra-negocios-alta-tecnologia': '',
       'exportaciones-alta-tecnologia': '', 'tasa-cobertura-alta-tecnologia': '', 'gasto-id-biotecnologia': '', 'personal-id-biotecnologia': '', 'investigadores-biotecnologia': '',
       'ocupados-sector-tic': '', 'empresas-sector-tic': '', 'cifra-negocios-sector-tic': '', 'valor-anadido-sector-tic': '',
-      'empresas-especialistas-tic-pct': 'ccaa', 'empresas-web-pct': 'ccaa', 'empresas-medios-sociales-pct': 'ccaa', 'empresas-teletrabajo-pct': 'ccaa',
+      'empresas-especialistas-tic-pct': 'ccaa', 'empresas-web-pct': 'ccaa', 'microempresas-internet-pct': 'ccaa', 'microempresas-especialistas-tic-pct': 'ccaa', 'microempresas-web-pct': 'ccaa', 'microempresas-medios-sociales-pct': 'ccaa', 'microempresas-cloud-pct': 'ccaa', 'microempresas-conexion-fija-pct': 'ccaa', 'microempresas-banda-ancha-movil-pct': 'ccaa', 'microempresas-ia-pct': 'ccaa', 'empresas-medios-sociales-pct': 'ccaa', 'empresas-teletrabajo-pct': 'ccaa',
       'empresas-cloud-pct': 'ccaa', 'empresas-ia-pct': 'ccaa',
       'empresas-analitica-datos-pct': 'ccaa', 'empresas-erp-pct': 'ccaa', 'empresas-crm-pct': 'ccaa', 'empresas-software-libre-pct': 'ccaa',
       'empresas-fibra-1gb-pct': 'ccaa', 'personal-dispositivo-movil-pct': 'ccaa', 'dias-teletrabajo-semana': 'ccaa',

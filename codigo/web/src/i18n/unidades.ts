@@ -15,6 +15,7 @@ export const UNIDADES: Record<string, [string, string, string, string]> = {
   '% de los días cotizados': ['% of days contributed', '% dels dies cotitzats', '% dos días cotizados', 'kotizatutako egunen gainean'],
   '% de 16 a 74 años': ['% of people aged 16 to 74', '% de 16 a 74 anys', '% de 16 a 74 anos', '16 eta 74 urte artekoen gainean'],
   '% de 18 a 34 años': ['% of people aged 18 to 34', '% de 18 a 34 anys', '% de 18 a 34 anos', '18 eta 34 urte artekoen gainean'],
+  '% de empresas de menos de 10 empleados': ['% of firms with fewer than 10 employees', '% d\'empreses de menys de 10 treballadors', '% de empresas de menos de 10 empregados', '10 langile baino gutxiagoko enpresen gainean'],
   '% de empresas de 10 o más empleados': ['% of firms with 10 or more employees', '% d\'empreses de 10 o més treballadors', '% de empresas de 10 ou máis empregados', '10 langile edo gehiagoko enpresen gainean'],
   '% de empresas con especialistas en TIC': ['% of firms with ICT specialists', '% d\'empreses amb especialistes en TIC', '% de empresas con especialistas en TIC', 'IKT espezialistak dituzten enpresen gainean'],
   '% de las ventas': ['% of sales', '% de les vendes', '% das vendas', 'salmenten gainean'],
