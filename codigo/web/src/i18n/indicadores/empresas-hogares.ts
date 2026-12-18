@@ -582,4 +582,40 @@ export default {
     gl: ["Emprego do turismo", "Persoas que traballan nas ramas de actividade características do turismo: hostalaría, transporte de viaxeiros, axencias de viaxes, alugueiro de vehículos e actividades culturais e recreativas."],
     eu: ["Turismoaren enplegua", "Turismoaren jarduera-adar bereizgarrietan lan egiten duten pertsonak: ostalaritza, bidaiarien garraioa, bidaia-agentziak, ibilgailuen alokairua eta kultura- eta aisialdi-jarduerak."],
   },
+  "empresas-activas-demografia": {
+    en: ["Companies with activity in the year", "Companies that were active at some point in the year, with or without employees, in industry, construction and services. It is the 'stock' of the INE's Harmonised Business Demography, which follows Eurostat and OECD rules; it does not match the business register count at 1 January, which is a single-day snapshot."],
+    ca: ["Empreses amb activitat durant l'any", "Empreses que han estat actives en algun moment de l'any, amb assalariats o sense, a la indústria, la construcció i els serveis. És l'«estoc» de la Demografia Harmonitzada d'Empreses de l'INE, que segueix les regles d'Eurostat i l'OCDE; no coincideix amb el recompte del directori d'empreses a 1 de gener, que és una foto d'un sol dia."],
+    gl: ["Empresas con actividade no ano", "Empresas que estiveron activas nalgún momento do ano, con ou sen asalariados, na industria, a construción e os servizos. É o «stock» da Demografía Harmonizada de Empresas do INE, que segue as regras de Eurostat e a OCDE; non coincide co reconto do directorio de empresas a 1 de xaneiro, que é unha foto dun só día."],
+    eu: ["Urtean jarduera izan duten enpresak", "Urteko uneren batean aktibo egon diren enpresak, soldatapekoekin edo gabe, industrian, eraikuntzan eta zerbitzuetan. INEren Enpresen Demografia Harmonizatuaren «stocka» da, Eurostaten eta ELGAren arauei jarraitzen diena; ez dator bat urtarrilaren 1eko enpresa-direktorioaren zenbaketarekin, egun bakarreko argazkia baita."],
+  },
+  "nacimientos-empresas": {
+    en: ["Companies born in the year", "Companies that start their activity in the year from scratch: those that only change their name or legal form, merge, split or resume activity after less than two years of inactivity are not counted. According to the INE's Harmonised Business Demography."],
+    ca: ["Empreses nascudes durant l'any", "Empreses que comencen la seva activitat durant l'any partint de zero: no compten les que només canvien de nom o de forma jurídica, es fusionen, es divideixen o reprenen l'activitat després de menys de dos anys aturades. Segons la Demografia Harmonitzada d'Empreses de l'INE."],
+    gl: ["Empresas nacidas no ano", "Empresas que comezan a súa actividade no ano partindo de cero: non contan as que só cambian de nome ou de forma xurídica, se fusionan, se dividen ou retoman a actividade tras menos de dous anos paradas. Segundo a Demografía Harmonizada de Empresas do INE."],
+    eu: ["Urtean jaiotako enpresak", "Urtean jarduera hutsetik hasten duten enpresak: ez dira zenbatzen izena edo forma juridikoa soilik aldatzen dutenak, bat egiten dutenak, zatitzen direnak edo bi urte baino gutxiago geldirik egon ondoren jarduera berrabiarazten dutenak. INEren Enpresen Demografia Harmonizatuaren arabera."],
+  },
+  "muertes-empresas": {
+    en: ["Companies that died in the year", "Companies that cease to exist in the year: they stop all activity and do not resume it in the following two years, not counting mergers, takeovers or changes of legal form. The INE only publishes the provisional figure for each year, because the final one requires waiting those two years. According to the Harmonised Business Demography."],
+    ca: ["Empreses mortes durant l'any", "Empreses que deixen d'existir durant l'any: cessen tota la seva activitat i no la reprenen en els dos anys següents, sense comptar fusions, absorcions ni canvis de forma jurídica. L'INE publica només la xifra provisional de cada any, perquè la definitiva exigeix esperar aquests dos anys. Segons la Demografia Harmonitzada d'Empreses."],
+    gl: ["Empresas mortas no ano", "Empresas que deixan de existir no ano: cesan toda a súa actividade e non a retoman nos dous anos seguintes, sen contar fusións, absorcións nin cambios de forma xurídica. O INE publica só a cifra provisional de cada ano, porque a definitiva esixe agardar eses dous anos. Segundo a Demografía Harmonizada de Empresas."],
+    eu: ["Urtean hildako enpresak", "Urtean desagertzen diren enpresak: jarduera osoa uzten dute eta ez dute hurrengo bi urteetan berrabiarazten, bat-egiteak, xurgapenak eta forma juridikoaren aldaketak kontuan hartu gabe. INEk urte bakoitzeko behin-behineko zifra baino ez du argitaratzen, behin betikoak bi urte horiek itxarotea eskatzen duelako. Enpresen Demografia Harmonizatuaren arabera."],
+  },
+  "supervivencia-empresas-1-ano": {
+    en: ["Companies still active one year after birth", "Out of every 100 companies born the previous year, those still active in the year of the figure. According to the INE's Harmonised Business Demography."],
+    ca: ["Empreses que continuen actives un any després de néixer", "De cada 100 empreses nascudes l'any anterior, les que continuen actives l'any de la dada. Segons la Demografia Harmonitzada d'Empreses de l'INE."],
+    gl: ["Empresas que seguen activas un ano despois de nacer", "De cada 100 empresas nacidas o ano anterior, as que seguen activas no ano do dato. Segundo a Demografía Harmonizada de Empresas do INE."],
+    eu: ["Jaio eta urtebetera aktibo jarraitzen duten enpresak", "Aurreko urtean jaiotako 100 enpresatik, datuaren urtean aktibo jarraitzen dutenak. INEren Enpresen Demografia Harmonizatuaren arabera."],
+  },
+  "supervivencia-empresas-3-anos": {
+    en: ["Companies still active three years after birth", "Out of every 100 companies born three years earlier, those still active in the year of the figure. According to the INE's Harmonised Business Demography."],
+    ca: ["Empreses que continuen actives tres anys després de néixer", "De cada 100 empreses nascudes tres anys abans, les que continuen actives l'any de la dada. Segons la Demografia Harmonitzada d'Empreses de l'INE."],
+    gl: ["Empresas que seguen activas tres anos despois de nacer", "De cada 100 empresas nacidas tres anos antes, as que seguen activas no ano do dato. Segundo a Demografía Harmonizada de Empresas do INE."],
+    eu: ["Jaio eta hiru urtera aktibo jarraitzen duten enpresak", "Hiru urte lehenago jaiotako 100 enpresatik, datuaren urtean aktibo jarraitzen dutenak. INEren Enpresen Demografia Harmonizatuaren arabera."],
+  },
+  "supervivencia-empresas-5-anos": {
+    en: ["Companies still active five years after birth", "Out of every 100 companies born five years earlier, those still active in the year of the figure. According to the INE's Harmonised Business Demography."],
+    ca: ["Empreses que continuen actives cinc anys després de néixer", "De cada 100 empreses nascudes cinc anys abans, les que continuen actives l'any de la dada. Segons la Demografia Harmonitzada d'Empreses de l'INE."],
+    gl: ["Empresas que seguen activas cinco anos despois de nacer", "De cada 100 empresas nacidas cinco anos antes, as que seguen activas no ano do dato. Segundo a Demografía Harmonizada de Empresas do INE."],
+    eu: ["Jaio eta bost urtera aktibo jarraitzen duten enpresak", "Bost urte lehenago jaiotako 100 enpresatik, datuaren urtean aktibo jarraitzen dutenak. INEren Enpresen Demografia Harmonizatuaren arabera."],
+  },
 } satisfies Record<string, Fila>;

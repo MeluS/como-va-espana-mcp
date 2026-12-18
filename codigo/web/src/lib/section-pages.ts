@@ -109,7 +109,7 @@ export const SECTION_PAGES: Record<string, SectionPage> = {
     headline: (c) => [`En ${c.period} se crearon `, n(c.v, 0), ` empresas${pct(c)}`],
     charts: [{ a: 'turistas-internacionales' }, { a: 'ahorro-hogares' }],
     groups: [
-      { title: 'Empresas', ids: ['empresas-activas', 'sociedades-creadas', 'sociedades-disueltas', 'autonomos', 'altas-empresas-empleadoras', 'bajas-empresas-empleadoras', 'natalidad-empresarial', 'mortalidad-empresarial', 'cifra-negocios-empresas', 'facturacion-industria', 'facturacion-comercio', 'facturacion-servicios', 'rendimiento-medio-autonomos', 'margen-empresas', 'rentabilidad-empresas', 'inversion-empresas'] },
+      { title: 'Empresas', ids: ['empresas-activas', 'sociedades-creadas', 'sociedades-disueltas', 'autonomos', 'altas-empresas-empleadoras', 'bajas-empresas-empleadoras', 'natalidad-empresarial', 'mortalidad-empresarial', 'empresas-activas-demografia', 'nacimientos-empresas', 'muertes-empresas', 'supervivencia-empresas-1-ano', 'supervivencia-empresas-3-anos', 'supervivencia-empresas-5-anos', 'cifra-negocios-empresas', 'facturacion-industria', 'facturacion-comercio', 'facturacion-servicios', 'rendimiento-medio-autonomos', 'margen-empresas', 'rentabilidad-empresas', 'inversion-empresas'] },
       { title: 'Confianza', ids: ['confianza-consumidor', 'sentimiento-economico'] },
       { title: 'Quiebras y deudas sin pagar', ids: ['quiebras-empresas', 'concursos-acreedores', 'concursos-empresas', 'concursos-personas', 'monitorios'] },
       { title: 'Hogares y consumo', ids: ['ahorro-hogares', 'deuda-hogares', 'gasto-medio-hogar', 'gasto-medio-persona', 'comercio-minorista', 'cifra-negocios-servicios', 'produccion-servicios', 'existencias-comercio'] },

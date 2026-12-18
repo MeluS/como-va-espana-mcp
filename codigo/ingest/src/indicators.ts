@@ -10731,6 +10731,52 @@ export const INDICATORS: IndicatorDef[] = [
     // El INE la da en miles de euros: `scale` solo la pasa a miles de millones.
     fetch: { kind: "ine-serie", code: "EEES84918", scale: 1e-6 },
   },
+  // Demografía Armonizada de Empresas del INE: una rama de tablas nueva cada año (ingest/scripts/demografia_empresas.py, cada noche).
+  {
+    id: "empresas-activas-demografia", section: "empresas-hogares", name: "Empresas con actividad en el año", unit: "empresas", decimals: 0,
+    frequency: "anual", better: "up", delta: "pct",
+    source: "INE, Demografía Armonizada de Empresas", source_url: "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736161927&menu=resultados&idp=1254735576550",
+    description: "Empresas que han estado activas en algún momento del año, con o sin asalariados, en la industria, la construcción y los servicios. Es el «stock» de la Demografía Armonizada de Empresas del INE, que sigue las reglas de Eurostat y la OCDE; no coincide con el recuento del directorio de empresas a 1 de enero, que es una foto de un solo día.",
+    fetch: { kind: "static", script: "scripts/demografia_empresas.py" },
+    ccaa: { kind: "static", script: "scripts/demografia_empresas.py" },
+  },
+  {
+    id: "nacimientos-empresas", section: "empresas-hogares", name: "Empresas nacidas en el año", unit: "empresas", decimals: 0,
+    frequency: "anual", better: "up", delta: "pct",
+    source: "INE, Demografía Armonizada de Empresas", source_url: "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736161927&menu=resultados&idp=1254735576550",
+    description: "Empresas que empiezan su actividad en el año partiendo de cero: no cuentan las que solo cambian de nombre o de forma jurídica, se fusionan, se dividen o reanudan la actividad tras menos de dos años paradas. Según la Demografía Armonizada de Empresas del INE.",
+    fetch: { kind: "static", script: "scripts/demografia_empresas.py" },
+    ccaa: { kind: "static", script: "scripts/demografia_empresas.py" },
+  },
+  {
+    id: "muertes-empresas", section: "empresas-hogares", name: "Empresas muertas en el año", unit: "empresas", decimals: 0,
+    frequency: "anual", better: "down", delta: "pct",
+    source: "INE, Demografía Armonizada de Empresas", source_url: "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736161927&menu=resultados&idp=1254735576550",
+    description: "Empresas que dejan de existir en el año: cesan toda su actividad y no la retoman en los dos años siguientes, sin contar fusiones, absorciones ni cambios de forma jurídica. El INE publica solo la cifra provisional de cada año, porque la definitiva exige esperar esos dos años. Según la Demografía Armonizada de Empresas.",
+    fetch: { kind: "static", script: "scripts/demografia_empresas.py" },
+    ccaa: { kind: "static", script: "scripts/demografia_empresas.py" },
+  },
+  {
+    id: "supervivencia-empresas-1-ano", section: "empresas-hogares", name: "Empresas que siguen activas un año después de nacer", unit: "%", decimals: 1,
+    frequency: "anual", better: "up", delta: "pp",
+    source: "INE, Demografía Armonizada de Empresas", source_url: "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736161927&menu=resultados&idp=1254735576550",
+    description: "De cada 100 empresas nacidas el año anterior, las que siguen activas en el año del dato. Según la Demografía Armonizada de Empresas del INE.",
+    fetch: { kind: "static", script: "scripts/demografia_empresas.py" },
+  },
+  {
+    id: "supervivencia-empresas-3-anos", section: "empresas-hogares", name: "Empresas que siguen activas tres años después de nacer", unit: "%", decimals: 1,
+    frequency: "anual", better: "up", delta: "pp",
+    source: "INE, Demografía Armonizada de Empresas", source_url: "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736161927&menu=resultados&idp=1254735576550",
+    description: "De cada 100 empresas nacidas tres años antes, las que siguen activas en el año del dato. Según la Demografía Armonizada de Empresas del INE.",
+    fetch: { kind: "static", script: "scripts/demografia_empresas.py" },
+  },
+  {
+    id: "supervivencia-empresas-5-anos", section: "empresas-hogares", name: "Empresas que siguen activas cinco años después de nacer", unit: "%", decimals: 1,
+    frequency: "anual", better: "up", delta: "pp",
+    source: "INE, Demografía Armonizada de Empresas", source_url: "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736161927&menu=resultados&idp=1254735576550",
+    description: "De cada 100 empresas nacidas cinco años antes, las que siguen activas en el año del dato. Según la Demografía Armonizada de Empresas del INE.",
+    fetch: { kind: "static", script: "scripts/demografia_empresas.py" },
+  },
   // Indicadores de Alta Tecnología del INE: una rama de tablas nueva cada año (ingest/scripts/alta_tecnologia.py, cada noche).
   {
     id: "ocupados-alta-tecnologia", section: "economia", name: "Ocupados en sectores de alta tecnología", unit: "miles de personas", decimals: 1,
