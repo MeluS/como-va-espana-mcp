@@ -206,7 +206,7 @@ function refs(f: Fetch, def: IndicatorDef, role?: string): SeriesRef[] {
     case "ine-serie":
       return r({ org: "INE", code: f.code, url: `https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/${f.code}?nult=24&tip=A` });
     case "ine-tpx":
-      return r({ org: "INE", code: `tabla ${f.table} (${f.match.join(", ")})`, url: `https://www.ine.es/jaxi/Tabla.htm?tpx=${f.table}` });
+      return r({ org: "INE", code: `tabla ${f.table} (${f.match.join(", ")}${f.yearVar ? ", cada año" : ""})`, url: `https://www.ine.es/jaxi/Tabla.htm?tpx=${f.table}` });
     case "eurostat": {
       const q = new URLSearchParams({ ...f.filters, geo: f.geo });
       return r({ org: "Eurostat", code: `${f.dataset} (${filtros({ ...f.filters, geo: f.geo })})`, url: `${EUROSTAT_API}/${f.dataset}?${q}` });

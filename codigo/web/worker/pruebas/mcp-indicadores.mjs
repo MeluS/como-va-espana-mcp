@@ -57,6 +57,8 @@ export async function probarIndicadores({ caso, llamar, leer }) {
       'aod-rnb-pct': '', 'aod-euros': '', 'fondo-reserva-seguridad-social': '', 'fondo-reserva-dotaciones-mei': '',
       'ocupados-alta-tecnologia': '', 'ocupados-alta-tecnologia-pct': '', 'empresas-alta-tecnologia': '', 'cifra-negocios-alta-tecnologia': '',
       'exportaciones-alta-tecnologia': '', 'tasa-cobertura-alta-tecnologia': '', 'gasto-id-biotecnologia': '', 'personal-id-biotecnologia': '', 'investigadores-biotecnologia': '',
+      'ocupados-sector-tic': '', 'empresas-sector-tic': '', 'cifra-negocios-sector-tic': '', 'valor-anadido-sector-tic': '',
+      'gasto-id-sector-tic': '', 'personal-id-sector-tic': '', 'investigadores-sector-tic': '', 'empresas-id-sector-tic': '',
       'base-cotizacion-media-hogar': '', 'base-cotizacion-media-autonomos': '', 'pobreza-exclusion-discapacidad': 'ue', 'gasto-discapacidad-pib': 'ue',
       'cortas-madera': 'ue', 'perdidas-clima-habitante': 'ue', 'perdidas-clima': 'ue',
       'viviendas-protegidas-iniciadas': 'prov', 'viviendas-protegidas-terminadas': 'prov', 'viviendas-protegidas-terminadas-alquiler': 'prov',

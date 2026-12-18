@@ -70,7 +70,9 @@ export type Fetch =
   | { kind: "ine-serie"; code: string; scale?: number }
   /** Serie de España de una tabla de INEbase que no está en la API de series (`jaxi/Tabla.htm?tpx=`): la fila cuyos
    * valores de variable son exactamente los de `match` (como en `ine-tabla`). Tiene que salir una sola fila. */
-  | { kind: "ine-tpx"; table: number; match: string[]; scale?: number }
+  // `yearVar`: tablas en las que el año es una variable más (una fila por año, con un solo dato sin periodo). `yearNote`: la
+  // nota del año que vale cuando el INE da un año con dos definiciones («2013 (ámbito ampliado)»).
+  | { kind: "ine-tpx"; table: number; match: string[]; scale?: number; yearVar?: boolean; yearNote?: string }
   | { kind: "eurostat"; dataset: string; filters: Record<string, string>; geo: string }
   | { kind: "ecb"; key: string }
   | { kind: "bde"; table: string; code: string; scale?: number }

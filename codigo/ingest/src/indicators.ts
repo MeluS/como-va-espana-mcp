@@ -10796,6 +10796,64 @@ export const INDICATORS: IndicatorDef[] = [
     description: "Investigadores que trabajan en biotecnología en España, en empresas, administraciones, universidades e instituciones sin fines de lucro, contados en equivalencia a jornada completa. Según la Estadística sobre el Uso de Biotecnología del INE.",
     fetch: { kind: "y-despues", of: { kind: "ine-tpx", table: 79083, match: ["Total Sectores (EJC)"] }, then: { kind: "ine-tpx", table: 79079, match: ["Total Sectores (EJC)"] } },
   },
+  // Indicadores del Sector TIC del INE, «Principales series desde 2003»: tres tablas por indicador (2003-2007, 2008-2021 y desde 2021);
+  // en las dos últimas el año es una variable más (`yearVar`).
+  {
+    id: "ocupados-sector-tic", section: "economia", name: "Ocupados en el sector TIC", unit: "personas", decimals: 0,
+    frequency: "anual", better: "up", delta: "pct",
+    source: "INE, Indicadores del Sector TIC", source_url: "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176742&menu=resultados&idp=1254735576692",
+    description: "Personas que trabajan en el sector de las tecnologías de la información y las comunicaciones (fabricación de equipos electrónicos e informáticos, comercio al por mayor de esos equipos, telecomunicaciones, programación, consultoría informática y servicios de datos). Según los Indicadores del Sector TIC del INE; la clasificación de actividades cambia en 2008 y desde 2022 las empresas se miden como empresa estadística.",
+    fetch: { kind: "y-despues", of: { kind: "y-despues", of: { kind: "ine-tpx", table: 31890, match: ["TOTAL SECTOR TIC"] }, then: { kind: "ine-tpx", table: 59245, match: ["TOTAL SECTOR TIC"], yearVar: true, yearNote: "ámbito ampliado" } }, then: { kind: "ine-tpx", table: 67901, match: ["TOTAL SECTOR TIC"], yearVar: true } },
+  },
+  {
+    id: "empresas-sector-tic", section: "economia", name: "Empresas del sector TIC", unit: "empresas", decimals: 0,
+    frequency: "anual", better: "up", delta: "pct",
+    source: "INE, Indicadores del Sector TIC", source_url: "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176742&menu=resultados&idp=1254735576692",
+    description: "Empresas del sector de las tecnologías de la información y las comunicaciones: fabricantes de equipos electrónicos e informáticos, mayoristas de esos equipos, operadoras de telecomunicaciones, empresas de programación y consultoría informática y servicios de datos. Según los Indicadores del Sector TIC del INE; la clasificación de actividades cambia en 2008 y desde 2022 las empresas se miden como empresa estadística.",
+    fetch: { kind: "y-despues", of: { kind: "y-despues", of: { kind: "ine-tpx", table: 31887, match: ["TOTAL SECTOR TIC"] }, then: { kind: "ine-tpx", table: 59246, match: ["TOTAL SECTOR TIC"], yearVar: true, yearNote: "ámbito ampliado" } }, then: { kind: "ine-tpx", table: 71007, match: ["TOTAL SECTOR TIC"], yearVar: true } },
+  },
+  {
+    id: "cifra-negocios-sector-tic", section: "economia", name: "Cifra de negocios del sector TIC", unit: "millones de euros", decimals: 1,
+    frequency: "anual", better: "up", delta: "pct",
+    source: "INE, Indicadores del Sector TIC", source_url: "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176742&menu=resultados&idp=1254735576692",
+    description: "Lo que facturan en un año las empresas del sector de las tecnologías de la información y las comunicaciones (equipos electrónicos e informáticos, telecomunicaciones, programación, consultoría informática y servicios de datos). Según los Indicadores del Sector TIC del INE; la clasificación de actividades cambia en 2008 y desde 2022 las empresas se miden como empresa estadística.",
+    fetch: { kind: "y-despues", of: { kind: "y-despues", of: { kind: "ine-tpx", table: 31888, match: ["TOTAL SECTOR TIC"], scale: 0.001 }, then: { kind: "ine-tpx", table: 59247, match: ["TOTAL SECTOR TIC"], scale: 0.001, yearVar: true, yearNote: "ámbito ampliado" } }, then: { kind: "ine-tpx", table: 67903, match: ["TOTAL SECTOR TIC"], scale: 0.001, yearVar: true } },
+  },
+  {
+    id: "valor-anadido-sector-tic", section: "economia", name: "Valor añadido del sector TIC", unit: "millones de euros", decimals: 1,
+    frequency: "anual", better: "up", delta: "pct",
+    source: "INE, Indicadores del Sector TIC", source_url: "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176742&menu=resultados&idp=1254735576692",
+    description: "Riqueza que genera en un año el sector de las tecnologías de la información y las comunicaciones: lo que vende menos lo que compra a otras empresas para producirlo (valor añadido a coste de los factores). Según los Indicadores del Sector TIC del INE; la clasificación de actividades cambia en 2008 y desde 2022 las empresas se miden como empresa estadística.",
+    fetch: { kind: "y-despues", of: { kind: "y-despues", of: { kind: "ine-tpx", table: 31889, match: ["TOTAL SECTOR TIC"], scale: 0.001 }, then: { kind: "ine-tpx", table: 59248, match: ["TOTAL SECTOR TIC"], scale: 0.001, yearVar: true, yearNote: "ámbito ampliado" } }, then: { kind: "ine-tpx", table: 67904, match: ["TOTAL SECTOR TIC"], scale: 0.001, yearVar: true } },
+  },
+  {
+    id: "gasto-id-sector-tic", section: "economia", name: "Gasto en I+D del sector TIC", unit: "millones de euros", decimals: 1,
+    frequency: "anual", better: "up", delta: "pct",
+    source: "INE, Indicadores del Sector TIC", source_url: "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176742&menu=resultados&idp=1254735576692",
+    description: "Lo que gastan en un año en investigación y desarrollo dentro de la propia empresa las empresas del sector de las tecnologías de la información y las comunicaciones. Según los Indicadores del Sector TIC del INE; la clasificación de actividades cambia en 2008 y desde 2022 las empresas se miden como empresa estadística.",
+    fetch: { kind: "y-despues", of: { kind: "y-despues", of: { kind: "ine-tpx", table: 31893, match: ["TOTAL SECTOR TIC", "Evolución del Gasto interno en I+D (en miles de euros)"], scale: 0.001 }, then: { kind: "ine-tpx", table: 59249, match: ["Gasto en I+D interna (miles de euros)", "TOTAL SECTOR TIC"], scale: 0.001, yearVar: true, yearNote: "ámbito ampliado" } }, then: { kind: "ine-tpx", table: 67905, match: ["Gasto en I+D interna (miles de euros)", "TOTAL SECTOR TIC"], scale: 0.001, yearVar: true } },
+  },
+  {
+    id: "personal-id-sector-tic", section: "economia", name: "Personal en I+D del sector TIC", unit: "personas a jornada completa", decimals: 1,
+    frequency: "anual", better: "up", delta: "pct",
+    source: "INE, Indicadores del Sector TIC", source_url: "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176742&menu=resultados&idp=1254735576692",
+    description: "Personas que trabajan en investigación y desarrollo en las empresas del sector de las tecnologías de la información y las comunicaciones, contadas en equivalencia a jornada completa: dos personas a media jornada cuentan como una. Según los Indicadores del Sector TIC del INE; la clasificación de actividades cambia en 2008 y desde 2022 las empresas se miden como empresa estadística.",
+    fetch: { kind: "y-despues", of: { kind: "y-despues", of: { kind: "ine-tpx", table: 31893, match: ["TOTAL SECTOR TIC", "Evolución del Personal (en EJC) en I+D"] }, then: { kind: "ine-tpx", table: 59249, match: ["Personal (en EJC) en I+D", "TOTAL SECTOR TIC"], yearVar: true, yearNote: "ámbito ampliado" } }, then: { kind: "ine-tpx", table: 67905, match: ["Personal en I+D. Total (EJC)", "TOTAL SECTOR TIC"], yearVar: true } },
+  },
+  {
+    id: "investigadores-sector-tic", section: "economia", name: "Investigadores del sector TIC", unit: "personas a jornada completa", decimals: 1,
+    frequency: "anual", better: "up", delta: "pct",
+    source: "INE, Indicadores del Sector TIC", source_url: "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176742&menu=resultados&idp=1254735576692",
+    description: "Investigadores que trabajan en las empresas del sector de las tecnologías de la información y las comunicaciones, contados en equivalencia a jornada completa. Según los Indicadores del Sector TIC del INE; la clasificación de actividades cambia en 2008 y desde 2022 las empresas se miden como empresa estadística.",
+    fetch: { kind: "y-despues", of: { kind: "y-despues", of: { kind: "ine-tpx", table: 31893, match: ["TOTAL SECTOR TIC", "Evolución del número de investigadores (en EJC) en I+D"] }, then: { kind: "ine-tpx", table: 59249, match: ["Número de investigadores (en EJC) en I+D", "TOTAL SECTOR TIC"], yearVar: true, yearNote: "ámbito ampliado" } }, then: { kind: "ine-tpx", table: 67905, match: ["Personal investigador en I+D. Total (EJC)", "TOTAL SECTOR TIC"], yearVar: true } },
+  },
+  {
+    id: "empresas-id-sector-tic", section: "economia", name: "Empresas del sector TIC que hacen I+D", unit: "empresas", decimals: 0,
+    frequency: "anual", better: "up", delta: "pct",
+    source: "INE, Indicadores del Sector TIC", source_url: "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176742&menu=resultados&idp=1254735576692",
+    description: "Empresas del sector de las tecnologías de la información y las comunicaciones que realizan actividades de investigación y desarrollo en el año. Según los Indicadores del Sector TIC del INE; la clasificación de actividades cambia en 2008 y desde 2022 las empresas se miden como empresa estadística.",
+    fetch: { kind: "y-despues", of: { kind: "y-despues", of: { kind: "ine-tpx", table: 31893, match: ["TOTAL SECTOR TIC", "Evolución del número de empresas que realizan I+D"] }, then: { kind: "ine-tpx", table: 59249, match: ["Número de empresas que realizan I+D", "TOTAL SECTOR TIC"], yearVar: true, yearNote: "ámbito ampliado" } }, then: { kind: "ine-tpx", table: 67905, match: ["Número de empresas que realizan I+D", "TOTAL SECTOR TIC"], yearVar: true } },
+  },
   // Tablas de INEbase que no están en la API de series del INE (`ine-tpx`): cuentas medioambientales, energía de la industria y turismo.
   {
     id: "impuestos-ambientales", section: "energia-clima", name: "Impuestos ambientales", unit: "millones €", decimals: 0,
