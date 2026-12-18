@@ -308,7 +308,7 @@ export function regionRef(spec: RegionFetch, def: IndicatorDef): SeriesRef {
     case "sepe-paro":
       return { org: "SEPE", code: "Paro_por_municipios_<año>_csv (datos abiertos)", url: "https://sede.sepe.gob.es/es/portaltrabaja/resources/sede/datos_abiertos/datos/" };
     case "ss-px":
-      return { org: "Seguridad Social", code: `banco de datos PX, «${spec.file.replace(/\.px$/, "")}», por «${spec.region}»`, url: "https://w6.seg-social.es/PXWeb/pxweb/es/" };
+      return { org: "Seguridad Social", code: `banco de datos PX, «${spec.file.replace(/\.px$/, "")}»${spec.then ? ` y, después, «${spec.then.file.replace(/\.px$/, "")}»` : ""}, por «${spec.region}»`, url: "https://w6.seg-social.es/PXWeb/pxweb/es/" };
     case "ss-afiliados":
       return { org: "Seguridad Social", code: `banco de datos PX «Afiliados en alta laboral», por provincia (${spec.cuenta === "media" ? "media mensual" : "último día del mes"})`, url: "https://w6.seg-social.es/PXWeb/pxweb/es/" };
     case "cgpj":

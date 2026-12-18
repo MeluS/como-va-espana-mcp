@@ -189,8 +189,10 @@ export type RegionFetch =
   | { kind: "mir-anual"; path: string }
   /** Afiliados por provincia (banco de datos PX de la Seguridad Social): media del mes o último día; las comunidades son la suma de sus provincias. */
   | { kind: "ss-afiliados"; cuenta: "media" | "ultimo-dia" }
-  /** Comunidades de un fichero del banco de datos PX de la Seguridad Social: `region` es la variable que las lleva. */
-  | { kind: "ss-px"; file: string; region: string; match?: Record<string, string | string[]>; decimals?: number }
+  /** Comunidades de un fichero del banco de datos PX de la Seguridad Social: `region` es la variable que las lleva. Con
+   * `then`, otro fichero que sigue al primero (como `y-despues`: de él solo los meses posteriores al último del primero). */
+  | { kind: "ss-px"; file: string; region: string; match?: Record<string, string | string[]>; decimals?: number;
+      then?: { file: string; match?: Record<string, string | string[]>; minMeses?: number } }
   /** Comunidades como suma de las provincias de `prov` (una tabla del INE), para recuentos que el INE solo da por provincia. */
   | { kind: "suma-provincias" }
   /** Operaciones del INE sin tablas, con una serie por comunidad «<Comunidad>. <nombre>. Dato base.» (agua, residuos). */
