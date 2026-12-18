@@ -10845,6 +10845,34 @@ export const INDICATORS: IndicatorDef[] = [
     fetch: { kind: "static", script: "scripts/eticce_tablas.py" },
     ccaa: { kind: "static", script: "scripts/eticce_tablas.py" },
   },
+  {
+    id: "ventas-comercio-electronico-empresas", section: "economia", name: "Ventas de las empresas por comercio electrónico", unit: "miles de millones €", decimals: 1,
+    frequency: "anual", better: "up", delta: "pct",
+    source: "INE, Encuesta sobre el Uso de TIC y del Comercio Electrónico en las Empresas", source_url: "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176743&menu=resultados&idp=1254735576692",
+    description: "Lo que venden en un año por comercio electrónico las empresas de 10 o más empleados: pedidos recibidos en su web o aplicación, en plataformas de venta o por intercambio electrónico de datos (EDI) con otras empresas. No incluye el sector financiero ni las empresas de menos de 10 empleados. Lo pregunta la encuesta del INE sobre el uso de TIC y del comercio electrónico en las empresas en el primer trimestre del año siguiente.",
+    fetch: { kind: "static", script: "scripts/eticce_tablas.py" },
+  },
+  {
+    id: "ventas-comercio-electronico-pct", section: "economia", name: "Parte de las ventas de las empresas que se hace por comercio electrónico", unit: "% de las ventas", decimals: 2,
+    frequency: "anual", better: "up", delta: "pp",
+    source: "INE, Encuesta sobre el Uso de TIC y del Comercio Electrónico en las Empresas", source_url: "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176743&menu=resultados&idp=1254735576692",
+    description: "De todo lo que venden en un año las empresas de 10 o más empleados, parte que llega por comercio electrónico: su web o aplicación, plataformas de venta o intercambio electrónico de datos (EDI) con otras empresas. Lo pregunta la encuesta del INE sobre el uso de TIC y del comercio electrónico en las empresas en el primer trimestre del año siguiente.",
+    fetch: { kind: "static", script: "scripts/eticce_tablas.py" },
+  },
+  {
+    id: "empresas-compran-internet-pct", section: "economia", name: "Empresas que compran por internet", unit: "% de empresas de 10 o más empleados", decimals: 2,
+    frequency: "anual", better: "up", delta: "pp",
+    source: "INE, Encuesta sobre el Uso de TIC y del Comercio Electrónico en las Empresas", source_url: "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176743&menu=resultados&idp=1254735576692",
+    description: "Parte de las empresas de 10 o más empleados que hicieron en el año alguna compra por comercio electrónico: en páginas web, aplicaciones o plataformas, o por intercambio electrónico de datos (EDI). Desde 2021 el dato es de empresas estadísticas, no de unidades legales. Lo pregunta la encuesta del INE sobre el uso de TIC y del comercio electrónico en las empresas en el primer trimestre del año siguiente.",
+    fetch: { kind: "static", script: "scripts/eticce_tablas.py" },
+  },
+  {
+    id: "gasto-seguridad-tic-empresas", section: "economia", name: "Gasto de las empresas en seguridad informática", unit: "millones €", decimals: 1,
+    frequency: "anual", better: "neutral", delta: "pct",
+    source: "INE, Encuesta sobre el Uso de TIC y del Comercio Electrónico en las Empresas", source_url: "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176743&menu=resultados&idp=1254735576692",
+    description: "Lo que gastan en un año las empresas de 10 o más empleados en seguridad de sus sistemas informáticos: programas, equipos, servicios y personal. Lo pregunta la encuesta del INE sobre el uso de TIC y del comercio electrónico en las empresas en el primer trimestre del año siguiente.",
+    fetch: { kind: "static", script: "scripts/eticce_tablas.py" },
+  },
   // Demografía Armonizada de Empresas del INE: una rama de tablas nueva cada año (ingest/scripts/demografia_empresas.py, cada noche).
   {
     id: "empresas-activas-demografia", section: "empresas-hogares", name: "Empresas con actividad en el año", unit: "empresas", decimals: 0,

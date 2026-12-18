@@ -63,6 +63,7 @@ export async function probarIndicadores({ caso, llamar, leer }) {
       'empresas-analitica-datos-pct': 'ccaa', 'empresas-erp-pct': 'ccaa', 'empresas-crm-pct': 'ccaa', 'empresas-software-libre-pct': 'ccaa',
       'empresas-fibra-1gb-pct': 'ccaa', 'personal-dispositivo-movil-pct': 'ccaa', 'dias-teletrabajo-semana': 'ccaa',
       'empresas-mujeres-especialistas-tic-pct': 'ccaa', 'gasto-ia-empresas': 'ccaa',
+      'ventas-comercio-electronico-empresas': '', 'ventas-comercio-electronico-pct': '', 'empresas-compran-internet-pct': '', 'gasto-seguridad-tic-empresas': '',
       'empresas-activas-demografia': 'ccaa', 'nacimientos-empresas': 'ccaa', 'muertes-empresas': 'ccaa',
       'supervivencia-empresas-1-ano': '', 'supervivencia-empresas-3-anos': '', 'supervivencia-empresas-5-anos': '',
       'gasto-id-sector-tic': '', 'personal-id-sector-tic': '', 'investigadores-sector-tic': '', 'empresas-id-sector-tic': '',
