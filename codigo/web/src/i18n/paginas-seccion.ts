@@ -172,6 +172,7 @@ export const TEXTOS_SECCION: Record<string, Cuatro> = {
   'Contratos por modalidad y jornada': ['Contracts by type and working time', 'Contractes per modalitat i jornada', 'Contratos por modalidade e xornada', 'Kontratuak, modalitatearen eta lanaldiaren arabera'],
   'Oficinas de empleo: altas, bajas, puestos y colocaciones': ['Employment offices: registrations, deregistrations, vacancies and placements', 'Oficines d\'ocupació: altes, baixes, llocs i col·locacions', 'Oficinas de emprego: altas, baixas, postos e colocacións', 'Enplegu-bulegoak: altak, bajak, lanpostuak eta laneratzeak'],
   'Salarios': ['Wages', 'Salaris', 'Salarios', 'Soldatak'],
+  'Bases de cotización por contrato, grupo y actividad': ['Contribution bases by contract, group and activity', 'Bases de cotització per contracte, grup i activitat', 'Bases de cotización por contrato, grupo e actividade', 'Kotizazio-oinarriak kontratuaren, taldearen eta jardueraren arabera'],
   'Cultura, deporte y economía social': ['Culture, sport and the social economy', 'Cultura, esport i economia social', 'Cultura, deporte e economía social', 'Kultura, kirola eta gizarte-ekonomia'],
   'Economía y medio ambiente': ['Economy and the environment', 'Economia i medi ambient', 'Economía e medio ambiente', 'Ekonomia eta ingurumena'],
   'Personas con discapacidad': ['People with disabilities', 'Persones amb discapacitat', 'Persoas con discapacidade', 'Desgaitasuna duten pertsonak'],
