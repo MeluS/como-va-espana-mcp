@@ -42,6 +42,8 @@ export async function probarIndicadores({ caso, llamar, leer }) {
       'pensiones-viudedad': '', 'pension-media-viudedad': '', 'pensiones-incapacidad-permanente': '', 'pension-media-incapacidad-permanente': '',
       'pensiones-orfandad': '', 'pension-media-orfandad': '',
       'afiliados-extranjeros': 'ccaa', 'afiliados-mujeres': '', 'afiliados-empleados-hogar': '', 'afiliados-agrario': '', 'afiliados-temporales': '',
+      'afiliados-agricultura': '', 'afiliados-industria': '', 'afiliados-construccion': '', 'afiliados-servicios': '', 'afiliados-asalariados': '', 'afiliados-ss-desestacionalizado': '', 'afiliados-empleo-publico': 'ccaa', 'afiliados-empleo-publico-estatal': 'ccaa', 'afiliados-empleo-publico-autonomico': 'ccaa', 'afiliados-empleo-publico-local':
+      'ccaa', 'afiliados-indefinidos': 'ccaa', 'afiliados-fijos-discontinuos': 'ccaa', 'afiliados-tiempo-parcial': 'ccaa', 'afiliados-menores-30': 'ccaa', 'afiliados-mayores-55': 'ccaa', 'empresas-inscritas-ss': '',
       'afiliados-temporales-pct': '', 'cuidadores-no-profesionales': '', 'afiliados-erte': '', 'base-cotizacion-media': '',
       'base-cotizacion-media-mujeres': '', 'base-cotizacion-media-hombres': '',
       'paro-registrado-mujeres': 'prov', 'paro-registrado-hombres': 'prov', 'paro-registrado-menores-25': 'prov', 'paro-registrado-servicios': 'prov',

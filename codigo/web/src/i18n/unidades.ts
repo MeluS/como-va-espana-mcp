@@ -17,6 +17,7 @@ export const UNIDADES: Record<string, [string, string, string, string]> = {
   '% de empresas de 10 o más empleados': ['% of firms with 10 or more employees', '% d\'empreses de 10 o més treballadors', '% de empresas de 10 ou máis empregados', '10 langile edo gehiagoko enpresen gainean'],
   '% de empresas con especialistas en TIC': ['% of firms with ICT specialists', '% d\'empreses amb especialistes en TIC', '% de empresas con especialistas en TIC', 'IKT espezialistak dituzten enpresen gainean'],
   '% de las ventas': ['% of sales', '% de les vendes', '% das vendas', 'salmenten gainean'],
+  'cuentas de cotización': ['contribution accounts', 'comptes de cotització', 'contas de cotización', 'kotizazio-kontu'],
   '% del personal': ['% of staff', '% del personal', '% do persoal', 'langileen gainean'],
   'días por semana': ['days per week', 'dies per setmana', 'días por semana', 'egun astean'],
   '% de habitaciones': ['% of rooms', '% d\'habitacions', '% de habitacións', 'logelen gainean'],

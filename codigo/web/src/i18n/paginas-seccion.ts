@@ -163,6 +163,7 @@ export const TEXTOS_SECCION: Record<string, Cuatro> = {
   'El paro según la nacionalidad': ['Unemployment by nationality', 'L\'atur segons la nacionalitat', 'O paro segundo a nacionalidade', 'Langabezia nazionalitatearen arabera'],
   'Activos, parados e inactivos': ['Active, unemployed and inactive', 'Actius, aturats i inactius', 'Activos, parados e inactivos', 'Aktiboak, langabeak eta inaktiboak'],
   'Jornada': ['Working hours', 'Jornada', 'Xornada', 'Lanaldia'],
+  'Afiliación por sector, contrato y edad': ['Registered workers by sector, contract and age', 'Afiliació per sector, contracte i edat', 'Afiliación por sector, contrato e idade', 'Afiliazioa sektorearen, kontratuaren eta adinaren arabera'],
   'Trabajo': ['Employment', 'Feina', 'Traballo', 'Lana'],
   'Contratos y despidos': ['Contracts and dismissals', 'Contractes i acomiadaments', 'Contratos e despedimentos', 'Kontratuak eta kaleratzeak'],
   'Demandantes de empleo': ['Jobseekers', 'Demandants d\'ocupació', 'Demandantes de emprego', 'Enplegu-eskatzaileak'],

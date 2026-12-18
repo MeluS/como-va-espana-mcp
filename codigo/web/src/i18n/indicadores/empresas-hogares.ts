@@ -618,4 +618,10 @@ export default {
     gl: ["Empresas que seguen activas cinco anos despois de nacer", "De cada 100 empresas nacidas cinco anos antes, as que seguen activas no ano do dato. Segundo a Demografía Harmonizada de Empresas do INE."],
     eu: ["Jaio eta bost urtera aktibo jarraitzen duten enpresak", "Bost urte lehenago jaiotako 100 enpresatik, datuaren urtean aktibo jarraitzen dutenak. INEren Enpresen Demografia Harmonizatuaren arabera."],
   },
+  "empresas-inscritas-ss": {
+    en: ["Company contribution accounts with Social Security", "Contribution account codes active on the last day of the month, in the General, Sea and Coal schemes. A company has at least one account for each province and activity in which it employs someone, so there are more accounts than companies."],
+    ca: ["Comptes de cotització d'empreses a la Seguretat Social", "Codis de compte de cotització en alta l'últim dia del mes, en els règims General, del Mar i del Carbó. Una empresa té almenys un compte per cada província i activitat en què dona feina a algú, de manera que hi ha més comptes que empreses."],
+    gl: ["Contas de cotización de empresas na Seguridade Social", "Códigos de conta de cotización en alta o último día do mes, nos réximes Xeral, do Mar e do Carbón. Unha empresa ten polo menos unha conta por cada provincia e actividade na que emprega a alguén, polo que hai máis contas ca empresas."],
+    eu: ["Enpresen kotizazio-kontuak Gizarte Segurantzan", "Hilaren azken egunean alta emanda dauden kotizazio-kontuen kodeak, Erregimen Orokorrean, Itsasokoan eta Ikatzarenean. Enpresa batek gutxienez kontu bat du norbait enplegatzen duen probintzia eta jarduera bakoitzeko; beraz, enpresak baino kontu gehiago daude."],
+  },
 } satisfies Record<string, Fila>;
