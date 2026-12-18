@@ -36,8 +36,9 @@ export const SECTION_PAGES: Record<string, SectionPage> = {
     headline: (c) => ['El paro está en el ', `${n(c.v, 2)} %`, points(c, 2)],
     charts: [{ a: 'afiliados-ss' }, { a: 'contratos-indefinidos-pct' }, { a: 'salario-medio' }],
     groups: [
-      { title: 'Paro', ids: ['tasa-paro', 'tasa-paro-juvenil', 'paro-registrado', 'paro-larga-duracion', 'parados-larga-duracion', 'paro-registrado-larga-duracion', 'paro-registrado-larga-duracion-pct', 'hogares-todos-parados', 'tasa-paro-municipios'] },
+      { title: 'Paro', ids: ['tasa-paro', 'tasa-paro-juvenil', 'paro-registrado', 'paro-larga-duracion', 'parados-larga-duracion', 'paro-registrado-larga-duracion', 'paro-registrado-larga-duracion-pct', 'paro-registrado-mas-dos-anos', 'hogares-todos-parados', 'tasa-paro-municipios'] },
       { title: 'El paro registrado, por sexo, edad y sector', ids: ['paro-registrado-mujeres', 'paro-registrado-hombres', 'paro-registrado-menores-25', 'paro-registrado-25-44', 'paro-registrado-mayores-45', 'paro-registrado-servicios', 'paro-registrado-industria', 'paro-registrado-construccion', 'paro-registrado-agricultura', 'paro-registrado-sin-empleo-anterior'] },
+      { title: 'El paro registrado, por nivel de estudios', ids: ['paro-registrado-estudios-primarios', 'paro-registrado-estudios-secundarios', 'paro-registrado-estudios-superiores', 'paro-registrado-universitarios', 'paro-registrado-fp'] },
       { title: 'Demandantes de empleo', ids: ['demandantes-empleo', 'demandantes-empleo-no-ocupados', 'demandantes-empleo-ocupados', 'demandantes-disponibilidad-limitada', 'demandantes-otros-no-ocupados'] },
       { title: 'El paro según los estudios', ids: ['paro-estudios-basicos', 'paro-estudios-superiores'] },
       { title: 'El paro según la nacionalidad', ids: ['tasa-paro-espanoles', 'tasa-paro-extranjeros', 'paro-registrado-extranjeros', 'demandantes-empleo-extranjeros'] },
