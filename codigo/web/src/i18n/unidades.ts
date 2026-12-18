@@ -78,6 +78,8 @@ export const UNIDADES: Record<string, [string, string, string, string]> = {
   'centros': ['centres', 'centres', 'centros', 'zentro'],
   'concursos': ['insolvency proceedings', 'concursos', 'concursos', 'konkurtso'],
   'contratos': ['contracts', 'contractes', 'contratos', 'kontratu'],
+  'colocaciones': ['placements', 'col·locacions', 'colocacións', 'laneratze'],
+  'demandas de empleo': ['jobseeker registrations', 'demandes d\'ocupació', 'demandas de emprego', 'enplegu-eskari'],
   'demandas': ['claims', 'demandes', 'demandas', 'demanda'],
   'denuncias': ['reports', 'denúncies', 'denuncias', 'salaketa'],
   'dispositivos': ['devices', 'dispositius', 'dispositivos', 'gailu'],
