@@ -12,6 +12,7 @@ export const UNIDADES: Record<string, [string, string, string, string]> = {
   '$/barril': ['$/barrel', '$/barril', '$/barril', '$/upela'],
   '$/onza': ['$/ounce', '$/unça', '$/onza', '$/ontza'],
   '% al año': ['% a year', '% l\'any', '% ao ano', 'urtean'],
+  '% de los cuidadores': ['% of carers', '% dels cuidadors', '% dos coidadores', 'zaintzaileen gainean'],
   '% de los días cotizados': ['% of days contributed', '% dels dies cotitzats', '% dos días cotizados', 'kotizatutako egunen gainean'],
   '% de 16 a 74 años': ['% of people aged 16 to 74', '% de 16 a 74 anys', '% de 16 a 74 anos', '16 eta 74 urte artekoen gainean'],
   '% de 18 a 34 años': ['% of people aged 18 to 34', '% de 18 a 34 anys', '% de 18 a 34 anos', '18 eta 34 urte artekoen gainean'],
