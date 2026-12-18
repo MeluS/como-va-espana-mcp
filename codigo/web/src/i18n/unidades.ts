@@ -167,6 +167,7 @@ export const UNIDADES: Record<string, [string, string, string, string]> = {
   'índice (1T 1999 = 100)': ['index (Q1 1999 = 100)', 'índex (1T 1999 = 100)', 'índice (1T 1999 = 100)', 'indizea (1999ko 1H = 100)'],
   'personas': ['people', 'persones', 'persoas', 'pertsona'],
   'personas a jornada completa': ['full-time equivalent people', 'persones a jornada completa', 'persoas a xornada completa', 'lanaldi osoko pertsona'],
+  'bajas al día (media del mes)': ['exits a day (monthly average)', 'baixes al dia (mitjana del mes)', 'baixas ao día (media do mes)', 'baja egunean (hileko batez bestekoa)'],
   'personas al día (media del año)': ['people a day (annual average)', 'persones al dia (mitjana de l\'any)', 'persoas ao día (media do ano)', 'pertsona egunean (urteko batez bestekoa)'],
   'personas en 12 meses': ['people in 12 months', 'persones en 12 mesos', 'persoas en 12 meses', 'pertsona 12 hilabetean'],
   'plazas': ['places', 'places', 'prazas', 'plaza'],

@@ -165,6 +165,7 @@ export const TEXTOS_SECCION: Record<string, Cuatro> = {
   'Jornada': ['Working hours', 'Jornada', 'Xornada', 'Lanaldia'],
   'Afiliación por sector, contrato y edad': ['Registered workers by sector, contract and age', 'Afiliació per sector, contracte i edat', 'Afiliación por sector, contrato e idade', 'Afiliazioa sektorearen, kontratuaren eta adinaren arabera'],
   'Trabajadores extranjeros': ['Foreign workers', 'Treballadors estrangers', 'Traballadores estranxeiros', 'Langile atzerritarrak'],
+  'Bajas de afiliación por causa': ['Registration exits by cause', 'Baixes d\'afiliació per causa', 'Baixas de afiliación por causa', 'Afiliazio-bajak arrazoiaren arabera'],
   'Trabajo': ['Employment', 'Feina', 'Traballo', 'Lana'],
   'Contratos y despidos': ['Contracts and dismissals', 'Contractes i acomiadaments', 'Contratos e despedimentos', 'Kontratuak eta kaleratzeak'],
   'Demandantes de empleo': ['Jobseekers', 'Demandants d\'ocupació', 'Demandantes de emprego', 'Enplegu-eskatzaileak'],
