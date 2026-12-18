@@ -115,8 +115,8 @@ export type Fetch =
   /** Afiliados de toda España del banco de datos PX de la Seguridad Social (desde 2012): media del mes o último día. */
   | { kind: "ss-nacional"; cuenta: "media" | "ultimo-dia"; regimen?: "autonomos" }
   /** Una celda por mes de cualquier fichero del banco de datos PX de la Seguridad Social (ruta desde «Databases»):
-   * `match` fija el valor de cada variable (varios se suman); las que no se nombran van por su total. */
-  /** `minMeses`: los meses que tiene que traer como mínimo (12 si no se dice; menos en un fichero que acaba de empezar). */
+   * `match` fija el valor de cada variable (varios se suman); las que no se nombran van por su total. `minMeses`: los meses
+   * que tiene que traer como mínimo (12 si no se dice; menos en un fichero que acaba de empezar). */
   | { kind: "ss-px"; file: string; match?: Record<string, string | string[]>; decimals?: number; minMeses?: number };
 
 /** Desglose territorial (comunidades, provincias o municipios) desde una tabla del INE. */
