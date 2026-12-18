@@ -58,6 +58,8 @@ export async function probarIndicadores({ caso, llamar, leer }) {
       'ocupados-alta-tecnologia': '', 'ocupados-alta-tecnologia-pct': '', 'empresas-alta-tecnologia': '', 'cifra-negocios-alta-tecnologia': '',
       'exportaciones-alta-tecnologia': '', 'tasa-cobertura-alta-tecnologia': '', 'gasto-id-biotecnologia': '', 'personal-id-biotecnologia': '', 'investigadores-biotecnologia': '',
       'ocupados-sector-tic': '', 'empresas-sector-tic': '', 'cifra-negocios-sector-tic': '', 'valor-anadido-sector-tic': '',
+      'empresas-especialistas-tic-pct': 'ccaa', 'empresas-web-pct': 'ccaa', 'empresas-medios-sociales-pct': 'ccaa', 'empresas-teletrabajo-pct': 'ccaa',
+      'empresas-cloud-pct': 'ccaa', 'empresas-ia-pct': 'ccaa',
       'empresas-activas-demografia': 'ccaa', 'nacimientos-empresas': 'ccaa', 'muertes-empresas': 'ccaa',
       'supervivencia-empresas-1-ano': '', 'supervivencia-empresas-3-anos': '', 'supervivencia-empresas-5-anos': '',
       'gasto-id-sector-tic': '', 'personal-id-sector-tic': '', 'investigadores-sector-tic': '', 'empresas-id-sector-tic': '',

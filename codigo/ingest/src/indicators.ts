@@ -7886,6 +7886,7 @@ export const INDICATORS: IndicatorDef[] = [
     delta: "pp",
     description: "Parte de las empresas de 10 o más empleados que usan alguna tecnología de inteligencia artificial (análisis de texto, reconocimiento de voz, generación de texto o imágenes, aprendizaje automático…) en el primer trimestre del año. La pregunta no se hizo en 2022.",
     fetch: { kind: "static", script: "scripts/eticce_empresas.py" },
+    ccaa: { kind: "static", script: "scripts/eticce_tablas.py" },
   },
   {
     id: "empresas-venden-internet-pct",
@@ -10730,6 +10731,47 @@ export const INDICATORS: IndicatorDef[] = [
     description: "Todo lo que facturan en un año las empresas de servicios no financieros: transporte, hostelería, información y comunicaciones, inmobiliarias, actividades profesionales y administrativas y otros servicios. No incluye el comercio. Es la cifra de negocios, sin IVA.",
     // El INE la da en miles de euros: `scale` solo la pasa a miles de millones.
     fetch: { kind: "ine-serie", code: "EEES84918", scale: 1e-6 },
+  },
+  // Uso de TIC en las empresas de 10 o más empleados, con comunidades: tablas de cada edición de la ETICCE (ingest/scripts/eticce_tablas.py, cada noche).
+  {
+    id: "empresas-especialistas-tic-pct", section: "economia", name: "Empresas con especialistas en TIC", unit: "% de empresas de 10 o más empleados", decimals: 2,
+    frequency: "anual", better: "up", delta: "pp",
+    source: "INE, Encuesta sobre el Uso de TIC y del Comercio Electrónico en las Empresas", source_url: "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176743&menu=resultados&idp=1254735576692",
+    description: "Parte de las empresas de 10 o más empleados que tienen en plantilla especialistas en tecnologías de la información y las comunicaciones (informáticos, programadores, administradores de sistemas…). Dato del primer trimestre de cada año, de la encuesta del INE sobre el uso de TIC en las empresas; en cada comunidad cuentan las empresas con sede en ella.",
+    fetch: { kind: "static", script: "scripts/eticce_tablas.py" },
+    ccaa: { kind: "static", script: "scripts/eticce_tablas.py" },
+  },
+  {
+    id: "empresas-web-pct", section: "economia", name: "Empresas con página web", unit: "% de empresas de 10 o más empleados", decimals: 2,
+    frequency: "anual", better: "up", delta: "pp",
+    source: "INE, Encuesta sobre el Uso de TIC y del Comercio Electrónico en las Empresas", source_url: "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176743&menu=resultados&idp=1254735576692",
+    description: "Parte de las empresas de 10 o más empleados con conexión a internet que tienen sitio o página web. Hasta 2023 el INE preguntaba por «conexión a internet y página web»; desde 2024, solo por la página web, y el dato no es del todo comparable. Dato del primer trimestre de cada año, de la encuesta del INE sobre el uso de TIC en las empresas; en cada comunidad cuentan las empresas con sede en ella.",
+    fetch: { kind: "static", script: "scripts/eticce_tablas.py" },
+    ccaa: { kind: "static", script: "scripts/eticce_tablas.py" },
+  },
+  {
+    id: "empresas-medios-sociales-pct", section: "economia", name: "Empresas que usan redes sociales", unit: "% de empresas de 10 o más empleados", decimals: 2,
+    frequency: "anual", better: "neutral", delta: "pp",
+    source: "INE, Encuesta sobre el Uso de TIC y del Comercio Electrónico en las Empresas", source_url: "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176743&menu=resultados&idp=1254735576692",
+    description: "Parte de las empresas de 10 o más empleados con conexión a internet que utilizan medios sociales (redes sociales, blogs, plataformas de vídeo o imágenes) con perfil propio. Dato del primer trimestre de cada año, de la encuesta del INE sobre el uso de TIC en las empresas; en cada comunidad cuentan las empresas con sede en ella.",
+    fetch: { kind: "static", script: "scripts/eticce_tablas.py" },
+    ccaa: { kind: "static", script: "scripts/eticce_tablas.py" },
+  },
+  {
+    id: "empresas-teletrabajo-pct", section: "economia", name: "Empresas que permiten el teletrabajo", unit: "% de empresas de 10 o más empleados", decimals: 2,
+    frequency: "anual", better: "neutral", delta: "pp",
+    source: "INE, Encuesta sobre el Uso de TIC y del Comercio Electrónico en las Empresas", source_url: "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176743&menu=resultados&idp=1254735576692",
+    description: "Parte de las empresas de 10 o más empleados que permiten a sus empleados trabajar a distancia. La pregunta se hace desde 2021, en plena pandemia. Dato del primer trimestre de cada año, de la encuesta del INE sobre el uso de TIC en las empresas; en cada comunidad cuentan las empresas con sede en ella.",
+    fetch: { kind: "static", script: "scripts/eticce_tablas.py" },
+    ccaa: { kind: "static", script: "scripts/eticce_tablas.py" },
+  },
+  {
+    id: "empresas-cloud-pct", section: "economia", name: "Empresas que pagan servicios en la nube", unit: "% de empresas de 10 o más empleados", decimals: 2,
+    frequency: "anual", better: "up", delta: "pp",
+    source: "INE, Encuesta sobre el Uso de TIC y del Comercio Electrónico en las Empresas", source_url: "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176743&menu=resultados&idp=1254735576692",
+    description: "Parte de las empresas de 10 o más empleados con conexión a internet que compran servicios de computación en la nube (correo, almacenamiento, programas o capacidad de cálculo en servidores ajenos). La redacción de la pregunta cambió en 2023 y en 2025 («de pago») y en 2022 no se hizo. Dato del primer trimestre de cada año, de la encuesta del INE sobre el uso de TIC en las empresas; en cada comunidad cuentan las empresas con sede en ella.",
+    fetch: { kind: "static", script: "scripts/eticce_tablas.py" },
+    ccaa: { kind: "static", script: "scripts/eticce_tablas.py" },
   },
   // Demografía Armonizada de Empresas del INE: una rama de tablas nueva cada año (ingest/scripts/demografia_empresas.py, cada noche).
   {
