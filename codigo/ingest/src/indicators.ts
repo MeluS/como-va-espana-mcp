@@ -11606,6 +11606,49 @@ export const INDICATORS: IndicatorDef[] = [
     description: "Empresas del sector de las tecnologías de la información y las comunicaciones que realizan actividades de investigación y desarrollo en el año. Según los Indicadores del Sector TIC del INE; la clasificación de actividades cambia en 2008 y desde 2022 las empresas se miden como empresa estadística.",
     fetch: { kind: "y-despues", of: { kind: "y-despues", of: { kind: "ine-tpx", table: 31893, match: ["TOTAL SECTOR TIC", "Evolución del número de empresas que realizan I+D"] }, then: { kind: "ine-tpx", table: 59249, match: ["Número de empresas que realizan I+D", "TOTAL SECTOR TIC"], yearVar: true, yearNote: "ámbito ampliado" } }, then: { kind: "ine-tpx", table: 67905, match: ["Número de empresas que realizan I+D", "TOTAL SECTOR TIC"], yearVar: true } },
   },
+  // Indicadores del Sector TIC del INE: salarios, producción y comercio exterior de bienes TIC (series 2008-2021 y una rama por año).
+  {
+    id: "coste-salarial-hora-sector-tic", section: "economia", name: "Coste salarial por hora en el sector TIC", unit: "€/hora", decimals: 2,
+    frequency: "anual", better: "up", delta: "pct",
+    source: "INE, Indicadores del Sector TIC", source_url: "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176742&menu=resultados&idp=1254735576692",
+    description: "Lo que cuesta en salario cada hora trabajada en las empresas del sector de las tecnologías de la información y las comunicaciones (fabricación de equipos, telecomunicaciones, informática), en el cuarto trimestre de cada año. El INE lo toma de la Encuesta Trimestral de Coste Laboral para las ramas del sector.",
+    fetch: { kind: "static", script: "scripts/sector_tic.py" },
+  },
+  {
+    id: "coste-salarial-mes-sector-tic", section: "economia", name: "Coste salarial por trabajador y mes en el sector TIC", unit: "€/mes", decimals: 2,
+    frequency: "anual", better: "up", delta: "pct",
+    source: "INE, Indicadores del Sector TIC", source_url: "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176742&menu=resultados&idp=1254735576692",
+    description: "Salario bruto medio al mes de cada trabajador en las empresas del sector de las tecnologías de la información y las comunicaciones, en el cuarto trimestre de cada año, según la Encuesta Trimestral de Coste Laboral que recoge el INE en sus Indicadores del Sector TIC.",
+    fetch: { kind: "static", script: "scripts/sector_tic.py" },
+  },
+  {
+    id: "produccion-bienes-tic", section: "economia", name: "Producción de bienes TIC", unit: "millones de euros", decimals: 1,
+    frequency: "anual", better: "up", delta: "pct",
+    source: "INE, Indicadores del Sector TIC", source_url: "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176742&menu=resultados&idp=1254735576692",
+    description: "Valor de lo que fabrica la industria española en un año en equipos de telecomunicaciones, ordenadores, componentes electrónicos, equipos de audio y vídeo y otros productos de las tecnologías de la información, según la Encuesta Industrial de Productos del INE.",
+    fetch: { kind: "static", script: "scripts/sector_tic.py" },
+  },
+  {
+    id: "exportaciones-bienes-tic", section: "economia", name: "Exportaciones de bienes TIC", unit: "millones de euros", decimals: 1,
+    frequency: "anual", better: "up", delta: "pct",
+    source: "INE, Indicadores del Sector TIC", source_url: "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176742&menu=resultados&idp=1254735576692",
+    description: "Valor de lo que España vende al exterior en un año en equipos de telecomunicaciones, ordenadores, componentes electrónicos, equipos de audio y vídeo y otros bienes de las tecnologías de la información, con datos de Aduanas. El INE da la cifra desde 2017; antes solo publica el saldo.",
+    fetch: { kind: "static", script: "scripts/sector_tic.py" },
+  },
+  {
+    id: "importaciones-bienes-tic", section: "economia", name: "Importaciones de bienes TIC", unit: "millones de euros", decimals: 1,
+    frequency: "anual", better: "neutral", delta: "pct",
+    source: "INE, Indicadores del Sector TIC", source_url: "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176742&menu=resultados&idp=1254735576692",
+    description: "Valor de lo que España compra al exterior en un año en equipos de telecomunicaciones, ordenadores, componentes electrónicos, equipos de audio y vídeo y otros bienes de las tecnologías de la información, con datos de Aduanas. El INE da la cifra desde 2017.",
+    fetch: { kind: "static", script: "scripts/sector_tic.py" },
+  },
+  {
+    id: "saldo-comercial-bienes-tic", section: "economia", name: "Saldo comercial de bienes TIC", unit: "millones de euros", decimals: 1,
+    frequency: "anual", better: "up",
+    source: "INE, Indicadores del Sector TIC", source_url: "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176742&menu=resultados&idp=1254735576692",
+    description: "Exportaciones menos importaciones de bienes de las tecnologías de la información y las comunicaciones en un año. Negativo: España compra fuera más equipos electrónicos e informáticos de los que vende.",
+    fetch: { kind: "static", script: "scripts/sector_tic.py" },
+  },
   // Tablas de INEbase que no están en la API de series del INE (`ine-tpx`): cuentas medioambientales, energía de la industria y turismo.
   {
     id: "impuestos-ambientales", section: "energia-clima", name: "Impuestos ambientales", unit: "millones €", decimals: 0,

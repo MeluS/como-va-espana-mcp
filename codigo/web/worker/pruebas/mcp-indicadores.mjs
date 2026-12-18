@@ -73,6 +73,7 @@ export async function probarIndicadores({ caso, llamar, leer }) {
       'empresas-activas-demografia': 'ccaa', 'nacimientos-empresas': 'ccaa', 'muertes-empresas': 'ccaa',
       'supervivencia-empresas-1-ano': '', 'supervivencia-empresas-3-anos': '', 'supervivencia-empresas-5-anos': '',
       'gasto-id-sector-tic': '', 'personal-id-sector-tic': '', 'investigadores-sector-tic': '', 'empresas-id-sector-tic': '',
+      'coste-salarial-hora-sector-tic': '', 'coste-salarial-mes-sector-tic': '', 'produccion-bienes-tic': '', 'exportaciones-bienes-tic': '', 'importaciones-bienes-tic': '', 'saldo-comercial-bienes-tic': '',
       'base-cotizacion-media-hogar': '', 'base-cotizacion-media-autonomos': '', 'pobreza-exclusion-discapacidad': 'ue', 'gasto-discapacidad-pib': 'ue',
       'cortas-madera': 'ue', 'perdidas-clima-habitante': 'ue', 'perdidas-clima': 'ue',
       'viviendas-protegidas-iniciadas': 'prov', 'viviendas-protegidas-terminadas': 'prov', 'viviendas-protegidas-terminadas-alquiler': 'prov',

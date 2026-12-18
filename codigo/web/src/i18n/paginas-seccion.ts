@@ -199,6 +199,7 @@ export const TEXTOS_SECCION: Record<string, Cuatro> = {
   'Comercio electrónico de las empresas': ['E-commerce by companies', 'Comerç electrònic de les empreses', 'Comercio electrónico das empresas', 'Enpresen merkataritza elektronikoa'],
   'Digitalización de las empresas': ['Digitalisation of companies', 'Digitalització de les empreses', 'Dixitalización das empresas', 'Enpresen digitalizazioa'],
   'El sector TIC': ['The ICT sector', 'El sector TIC', 'O sector TIC', 'IKT sektorea'],
+  'Salarios, producción y comercio exterior del sector TIC': ['Wages, production and foreign trade of the ICT sector', 'Salaris, producció i comerç exterior del sector TIC', 'Salarios, produción e comercio exterior do sector TIC', 'IKT sektoreko soldatak, ekoizpena eta kanpo-merkataritza'],
   'Alta tecnología y biotecnología': ['High technology and biotechnology', 'Alta tecnologia i biotecnologia', 'Alta tecnoloxía e biotecnoloxía', 'Goi-teknologia eta bioteknologia'],
   'Productividad e innovación': ['Productivity and innovation', 'Productivitat i innovació', 'Produtividade e innovación', 'Produktibitatea eta berrikuntza'],
   'Con el exterior': ['With the rest of the world', 'Amb l\'exterior', 'Co exterior', 'Kanpoaldearekin'],

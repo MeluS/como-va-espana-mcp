@@ -442,4 +442,40 @@ export default {
     gl: ["Gasto das empresas en seguridade informática", "O que gastan nun ano as empresas de 10 ou máis empregados en seguridade dos seus sistemas informáticos: programas, equipos, servizos e persoal. Pregúntao a enquisa do INE sobre o uso de TIC e do comercio electrónico nas empresas no primeiro trimestre do ano seguinte."],
     eu: ["Enpresen gastua segurtasun informatikoan", "10 langile edo gehiagoko enpresek urtebetean beren sistema informatikoen segurtasunean gastatzen dutena: programak, ekipoak, zerbitzuak eta langileak. INEren enpresen IKT erabilerari eta merkataritza elektronikoari buruzko inkestak galdetzen du hurrengo urteko lehen hiruhilekoan."],
   },
+  "coste-salarial-hora-sector-tic": {
+    en: ["Hourly wage cost in the ICT sector", "What each hour worked costs in wages at companies in the information and communications technology sector (equipment manufacturing, telecommunications, computing), in the fourth quarter of each year. The INE takes it from the Quarterly Labour Cost Survey for the sector's branches."],
+    ca: ["Cost salarial per hora al sector TIC", "El que costa en salari cada hora treballada a les empreses del sector de les tecnologies de la informació i les comunicacions (fabricació d'equips, telecomunicacions, informàtica), al quart trimestre de cada any. L'INE el pren de l'Enquesta Trimestral de Cost Laboral per a les branques del sector."],
+    gl: ["Custo salarial por hora no sector TIC", "O que custa en salario cada hora traballada nas empresas do sector das tecnoloxías da información e as comunicacións (fabricación de equipos, telecomunicacións, informática), no cuarto trimestre de cada ano. O INE tómao da Enquisa Trimestral de Custo Laboral para as ramas do sector."],
+    eu: ["Orduko soldata-kostua IKT sektorean", "Informazio eta komunikazio teknologien sektoreko enpresetan (ekipoen fabrikazioa, telekomunikazioak, informatika) lan egindako ordu bakoitzak soldatan zenbat balio duen, urte bakoitzeko laugarren hiruhilekoan. INEk Lan Kostuaren Hiruhileko Inkestatik hartzen du sektoreko adarretarako."],
+  },
+  "coste-salarial-mes-sector-tic": {
+    en: ["Monthly wage cost per worker in the ICT sector", "Average gross monthly wage of each worker at companies in the information and communications technology sector, in the fourth quarter of each year, according to the Quarterly Labour Cost Survey compiled by the INE in its ICT Sector Indicators."],
+    ca: ["Cost salarial per treballador i mes al sector TIC", "Salari brut mitjà al mes de cada treballador a les empreses del sector de les tecnologies de la informació i les comunicacions, al quart trimestre de cada any, segons l'Enquesta Trimestral de Cost Laboral que recull l'INE als seus Indicadors del Sector TIC."],
+    gl: ["Custo salarial por traballador e mes no sector TIC", "Salario bruto medio ao mes de cada traballador nas empresas do sector das tecnoloxías da información e as comunicacións, no cuarto trimestre de cada ano, segundo a Enquisa Trimestral de Custo Laboral que recolle o INE nos seus Indicadores do Sector TIC."],
+    eu: ["Langile eta hileko soldata-kostua IKT sektorean", "Informazio eta komunikazio teknologien sektoreko enpresetako langile bakoitzaren hileko batez besteko soldata gordina, urte bakoitzeko laugarren hiruhilekoan, INEk IKT Sektoreko Adierazleetan jasotzen duen Lan Kostuaren Hiruhileko Inkestaren arabera."],
+  },
+  "produccion-bienes-tic": {
+    en: ["Production of ICT goods", "Value of what Spanish industry makes in a year in telecommunications equipment, computers, electronic components, audio and video equipment and other information technology products, according to the INE's Industrial Products Survey."],
+    ca: ["Producció de béns TIC", "Valor del que fabrica la indústria espanyola en un any en equips de telecomunicacions, ordinadors, components electrònics, equips d'àudio i vídeo i altres productes de les tecnologies de la informació, segons l'Enquesta Industrial de Productes de l'INE."],
+    gl: ["Produción de bens TIC", "Valor do que fabrica a industria española nun ano en equipos de telecomunicacións, ordenadores, compoñentes electrónicos, equipos de audio e vídeo e outros produtos das tecnoloxías da información, segundo a Enquisa Industrial de Produtos do INE."],
+    eu: ["IKT ondasunen ekoizpena", "Espainiako industriak urtebetean telekomunikazio-ekipoetan, ordenagailuetan, osagai elektronikoetan, audio- eta bideo-ekipoetan eta informazioaren teknologietako beste produktu batzuetan fabrikatzen duenaren balioa, INEren Produktuen Industria Inkestaren arabera."],
+  },
+  "exportaciones-bienes-tic": {
+    en: ["Exports of ICT goods", "Value of what Spain sells abroad in a year in telecommunications equipment, computers, electronic components, audio and video equipment and other information technology goods, with Customs data. The INE gives the figure from 2017; before that it only publishes the balance."],
+    ca: ["Exportacions de béns TIC", "Valor del que Espanya ven a l'exterior en un any en equips de telecomunicacions, ordinadors, components electrònics, equips d'àudio i vídeo i altres béns de les tecnologies de la informació, amb dades de Duanes. L'INE dona la xifra des del 2017; abans només publica el saldo."],
+    gl: ["Exportacións de bens TIC", "Valor do que España vende ao exterior nun ano en equipos de telecomunicacións, ordenadores, compoñentes electrónicos, equipos de audio e vídeo e outros bens das tecnoloxías da información, con datos de Aduanas. O INE dá a cifra desde 2017; antes só publica o saldo."],
+    eu: ["IKT ondasunen esportazioak", "Espainiak urtebetean atzerrira saltzen duenaren balioa telekomunikazio-ekipoetan, ordenagailuetan, osagai elektronikoetan, audio- eta bideo-ekipoetan eta informazioaren teknologietako beste ondasun batzuetan, Aduanen datuekin. INEk 2017tik ematen du zifra; lehenago saldoa bakarrik argitaratzen du."],
+  },
+  "importaciones-bienes-tic": {
+    en: ["Imports of ICT goods", "Value of what Spain buys abroad in a year in telecommunications equipment, computers, electronic components, audio and video equipment and other information technology goods, with Customs data. The INE gives the figure from 2017."],
+    ca: ["Importacions de béns TIC", "Valor del que Espanya compra a l'exterior en un any en equips de telecomunicacions, ordinadors, components electrònics, equips d'àudio i vídeo i altres béns de les tecnologies de la informació, amb dades de Duanes. L'INE dona la xifra des del 2017."],
+    gl: ["Importacións de bens TIC", "Valor do que España compra ao exterior nun ano en equipos de telecomunicacións, ordenadores, compoñentes electrónicos, equipos de audio e vídeo e outros bens das tecnoloxías da información, con datos de Aduanas. O INE dá a cifra desde 2017."],
+    eu: ["IKT ondasunen inportazioak", "Espainiak urtebetean atzerrian erosten duenaren balioa telekomunikazio-ekipoetan, ordenagailuetan, osagai elektronikoetan, audio- eta bideo-ekipoetan eta informazioaren teknologietako beste ondasun batzuetan, Aduanen datuekin. INEk 2017tik ematen du zifra."],
+  },
+  "saldo-comercial-bienes-tic": {
+    en: ["Trade balance in ICT goods", "Exports minus imports of information and communications technology goods in a year. Negative: Spain buys more electronic and computer equipment abroad than it sells."],
+    ca: ["Saldo comercial de béns TIC", "Exportacions menys importacions de béns de les tecnologies de la informació i les comunicacions en un any. Negatiu: Espanya compra fora més equips electrònics i informàtics dels que ven."],
+    gl: ["Saldo comercial de bens TIC", "Exportacións menos importacións de bens das tecnoloxías da información e as comunicacións nun ano. Negativo: España compra fóra máis equipos electrónicos e informáticos dos que vende."],
+    eu: ["IKT ondasunen merkataritza-saldoa", "Informazio eta komunikazio teknologien ondasunen esportazioak ken inportazioak urtebetean. Negatiboa: Espainiak saltzen dituenak baino ekipo elektroniko eta informatiko gehiago erosten ditu kanpoan."],
+  },
 } satisfies Record<string, Fila>;
