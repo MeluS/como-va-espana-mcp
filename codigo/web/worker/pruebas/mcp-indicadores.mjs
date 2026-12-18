@@ -44,6 +44,9 @@ export async function probarIndicadores({ caso, llamar, leer }) {
       'afiliados-extranjeros': 'ccaa', 'afiliados-mujeres': '', 'afiliados-empleados-hogar': '', 'afiliados-agrario': '', 'afiliados-temporales': '',
       'afiliados-agricultura': '', 'afiliados-industria': '', 'afiliados-construccion': '', 'afiliados-servicios': '', 'afiliados-asalariados': '', 'afiliados-ss-desestacionalizado': '', 'afiliados-empleo-publico': 'ccaa', 'afiliados-empleo-publico-estatal': 'ccaa', 'afiliados-empleo-publico-autonomico': 'ccaa', 'afiliados-empleo-publico-local':
       'ccaa', 'afiliados-indefinidos': 'ccaa', 'afiliados-fijos-discontinuos': 'ccaa', 'afiliados-tiempo-parcial': 'ccaa', 'afiliados-menores-30': 'ccaa', 'afiliados-mayores-55': 'ccaa', 'empresas-inscritas-ss': '',
+      'afiliados-extranjeros-ue': 'ccaa', 'afiliados-extranjeros-no-ue': 'ccaa', 'afiliadas-extranjeras': 'ccaa', 'autonomos-extranjeros': 'ccaa', 'afiliados-extranjeros-hogar': 'ccaa', 'afiliados-extranjeros-agrario': 'ccaa',
+      'afiliados-nacionalidad-marruecos': '', 'afiliados-nacionalidad-colombia': '', 'afiliados-nacionalidad-rumania': '', 'afiliados-nacionalidad-venezuela': '', 'afiliados-nacionalidad-italia': '',
+      'afiliados-nacionalidad-peru': '', 'afiliados-nacionalidad-china': '', 'afiliados-nacionalidad-honduras': '', 'afiliados-nacionalidad-ucrania': '', 'afiliados-nacionalidad-ecuador': '',
       'afiliados-temporales-pct': '', 'cuidadores-no-profesionales': '', 'afiliados-erte': '', 'base-cotizacion-media': '',
       'base-cotizacion-media-mujeres': '', 'base-cotizacion-media-hombres': '',
       'paro-registrado-mujeres': 'prov', 'paro-registrado-hombres': 'prov', 'paro-registrado-menores-25': 'prov', 'paro-registrado-servicios': 'prov',

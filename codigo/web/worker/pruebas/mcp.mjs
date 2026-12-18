@@ -1015,6 +1015,12 @@ for (const p of ['Sánchez', 'Rajoy', 'Zapatero', 'Aznar', 'pedro sanchez', 'Jos
 await caso('balance_presidente', { presidente: 'González' }, 'ok', (o) => assert.equal(o.presidente?.nombre, 'Felipe González', JSON.stringify(o).slice(0, 300)));
 await caso('balance_presidente', { presidente: 'Sánchez', area: 'empleo', todos: true });
 await caso('balance_presidente', { presidente: 'Rajoy', valoracion: 'peor' });
+await caso('balance_presidente', { presidente: 'Sánchez', desde_gobierno: '2023', area: 'Servicios públicos' }, 'ok', (o) => {
+  assert.ok(o.pagina?.de > 1 && o.pagina.numero === 1 && o.indicadores.length < o.pagina.indicadores_en_total, JSON.stringify(o.pagina));
+});
+await caso('balance_presidente', { presidente: 'Sánchez', desde_gobierno: '2023', area: 'Servicios públicos', pagina: 2 }, 'ok', (o) => assert.equal(o.pagina?.numero, 2));
+await caso('balance_presidente', { presidente: 'Sánchez', desde_gobierno: '2023', area: 'Servicios públicos', pagina: 20 }, 'aviso');
+await caso('balance_presidente', { presidente: 'Rajoy', area: 'Cuentas públicas', pagina: 2 }, 'aviso');
 await caso('balance_presidente', { presidente: 'Franco' }, 'aviso');
 await caso('proximas_publicaciones', {});
 await caso('proximas_publicaciones', { dias: 60 });

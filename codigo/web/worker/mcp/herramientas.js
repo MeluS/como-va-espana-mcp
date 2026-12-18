@@ -1804,6 +1804,22 @@ const periodosDichos = (r) => {
     && r.how === `${p.al_empezar.desde} → ${p.al_acabar.desde}`;
 };
 
+/** Parte una lista que no cabría en una respuesta (`MAX_TEXTO`) en páginas de unos 45.000 caracteres. */
+function paginarFilas(items, cabe = 58_000, porPagina = 45_000) {
+  if (JSON.stringify(items).length <= cabe) return [items];
+  const paginas = [];
+  let actual = [];
+  let peso = 0;
+  for (const it of items) {
+    const n = JSON.stringify(it).length + 1;
+    if (actual.length && peso + n > porPagina) { paginas.push(actual); actual = []; peso = 0; }
+    actual.push(it);
+    peso += n;
+  }
+  if (actual.length) paginas.push(actual);
+  return paginas;
+}
+
 async function balancePresidente(ctx, args) {
   const { B, p } = await presidenteDe(ctx, args.presidente);
   let variante = p.balances[0];
@@ -1832,6 +1848,22 @@ async function balancePresidente(ctx, args) {
   }
   const enlace = `${SITE}/balance/${variante.id}/`;
   const hasta = bal.to ?? 'hoy';
+  let indicadores = filas.map((r) => ({
+      indicador: r.id, nombre: r.n, area: r.ar, ...(r.un ? { unidad: r.un } : {}),
+      ...(r.k === 'tasa' ? { media_del_mandato: r.b, recorrido: r.ch } : { al_empezar: r.a, al_acabar: r.b, cambio: r.ch }),
+      ...(r.sub ? { detalle: r.sub } : {}), como_se_compara: r.how, ...(periodosDichos(r) ? {} : { periodos_nacionales: r.periodos }), valoracion: VEREDICTO[r.v],
+      ...(r.eu ? { media_ue: r.eu } : {}), ...(r.gap ? { frente_a_la_ue: r.gap } : {}), ...(r.metodo_ocde ? { metodologia_ocde: r.metodo_ocde } : {}), ...(r.metodo_eurostat ? { metodologia_eurostat: r.metodo_eurostat } : {}), ...(r.margenes_nivel ? { margenes_nivel: r.margenes_nivel } : {}), ...(r.note ? { nota: r.note } : {}), fuente: r.src,
+    }));
+  // Un área entera puede pasar de 150 indicadores: si la lista no cabe en una respuesta, va por páginas.
+  const paginas = paginarFilas(indicadores);
+  let pagina;
+  if (paginas.length > 1) {
+    const numero = args.pagina ?? 1;
+    if (numero > paginas.length) throw new Aviso(`La lista tiene ${paginas.length} páginas.`, { paginas: paginas.length });
+    pagina = { numero, de: paginas.length, indicadores_en_total: indicadores.length,
+      ...(numero < paginas.length ? { siguiente: `Repite la consulta con \`pagina: ${numero + 1}\`.` } : {}) };
+    indicadores = paginas[numero - 1];
+  } else if ((args.pagina ?? 1) > 1) throw new Aviso('La lista cabe en una sola página.', { paginas: 1 });
   return {
     aviso_de_contexto: B.aviso,
     presidente: { nombre: p.name, partido: p.party, mandato: `${fechaLarga(p.start)} – ${p.end ? fechaLarga(p.end) : 'hoy'}`, anos_en_el_cargo: p.years, lo_que_le_toco: p.ctx },
@@ -1840,12 +1872,8 @@ async function balancePresidente(ctx, args) {
     como_leer_el_recuento: 'Cada indicador se compara al empezar y al acabar. «Mejor» o «peor» según lo que la web considera mejor para ese indicador (que baje el paro, que suba el empleo); las tasas de variación y los indicadores neutrales no se valoran.',
     por_area: bal.areas.map((a) => ({ area: a.name, ...recuento(a) })),
     se_muestran: filtro,
-    indicadores: filas.map((r) => ({
-      indicador: r.id, nombre: r.n, area: r.ar, ...(r.un ? { unidad: r.un } : {}),
-      ...(r.k === 'tasa' ? { media_del_mandato: r.b, recorrido: r.ch } : { al_empezar: r.a, al_acabar: r.b, cambio: r.ch }),
-      ...(r.sub ? { detalle: r.sub } : {}), como_se_compara: r.how, ...(periodosDichos(r) ? {} : { periodos_nacionales: r.periodos }), valoracion: VEREDICTO[r.v],
-      ...(r.eu ? { media_ue: r.eu } : {}), ...(r.gap ? { frente_a_la_ue: r.gap } : {}), ...(r.metodo_ocde ? { metodologia_ocde: r.metodo_ocde } : {}), ...(r.metodo_eurostat ? { metodologia_eurostat: r.metodo_eurostat } : {}), ...(r.margenes_nivel ? { margenes_nivel: r.margenes_nivel } : {}), ...(r.note ? { nota: r.note } : {}), fuente: r.src,
-    })),
+    ...(pagina ? { pagina } : {}),
+    indicadores,
     ...(bal.cis ? { lo_que_preocupaba_segun_el_cis: cisBalance(bal.cis, p.short) } : {}),
     ...(bal.ia ? { resumen: { lo_que_mejora: bal.ia.mejora, lo_que_empeora: bal.ia.empeora, el_resto: bal.ia.resto, aviso: `Texto de ${SITE_NAME}, generado con inteligencia artificial solo a partir de las cifras de este balance y comprobado cifra a cifra por un programa. No valora ni explica causas.`, ...(bal.ia.generado ? { generado_el: bal.ia.generado.slice(0, 10) } : {}) } } : {}),
     ...(bal.video ? { video: { que_es: `El balance de ${p.short} contado en ${bal.video.duracion}, con las cifras publicadas hasta el ${fechaLarga(bal.video.fecha)}: las de hoy pueden ser más recientes.`, horizontal: abs(bal.video.horizontal), vertical: abs(bal.video.vertical), ...(bal.video.en_x ? { en_x: bal.video.en_x } : {}), capitulos: bal.video.capitulos.map(([t, nm]) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')} ${nm}`), enlace: `${enlace}#video` } } : {}),
@@ -2128,6 +2156,7 @@ export const INDICADORES = [
       valoracion: z.enum(['mejor', 'peor', 'sin_cambio', 'sin_valorar']).optional().describe('Solo los indicadores con esa valoración.'),
       todos: z.boolean().optional().describe('Todos los indicadores del balance (más de 200 en los mandatos recientes) en vez de los principales.'),
       desde_gobierno: z.coerce.string().trim().max(10).optional().describe('Año en que empezó uno de sus gobiernos (por ejemplo 2020 o 2023 para Sánchez), para contar el balance desde ahí y no desde el principio.'),
+      pagina: z.coerce.number().int().min(1).max(20).optional().describe('Si la respuesta trae `pagina` (una lista larga, como un área entera), el número de página que se quiere (1 por defecto).'),
       idioma: IDIOMA_CONVERSACION,
     }),
     hacer: balancePresidente,

@@ -99,10 +99,21 @@ try {
     // Una cifra claramente distinta, con el periodo dicho: tiene que decir que no coincide (o que mide otra cosa).
     if (Math.abs(v) > 0) {
       // Alejándose del cero, y sin que el número pierda los decimales al escribirse (1,00 sería «1», un redondeo amplio).
-      let otra = redondo(v * 1.37 + Math.sign(v) * 10 ** -d, d);
-      if (d > 0 && Number.isInteger(otra)) otra = redondo(otra + Math.sign(v) * 10 ** -d, d);
-      const r = await una({ dato: x.id, valor: otra, unidad: x.u, periodo: t });
+      const distinta = (base) => {
+        let o = redondo(base * 1.37 + Math.sign(base) * 10 ** -d, d);
+        if (d > 0 && Number.isInteger(o)) o = redondo(o + Math.sign(base) * 10 ** -d, d);
+        return o;
+      };
+      let otra = distinta(v);
+      let r = await una({ dato: x.id, valor: otra, unidad: x.u, periodo: t });
       hechas++;
+      // Si la cifra inventada es justo una que la fuente publicó antes para ese periodo (un provisional que
+      // luego revisó), «coincide_cifra_revisada» es la respuesta correcta: se prueba con otra más alejada.
+      if (r.veredicto === 'coincide_cifra_revisada') {
+        otra = distinta(otra);
+        r = await una({ dato: x.id, valor: otra, unidad: x.u, periodo: t });
+        hechas++;
+      }
       cambiadas++;
       if (r.veredicto === 'no_coincide') firmes++;
       else if (BIEN.has(r.veredicto)) anota(x.id, `una cifra un 37 % distinta (${otra}) sale «${r.veredicto}»: ${r.explicacion}`);
