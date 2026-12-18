@@ -55,6 +55,8 @@ export async function probarIndicadores({ caso, llamar, leer }) {
       'contratos-conversiones-indefinido': '', 'contratos-circunstancias-produccion': '', 'contratos-sustitucion': '', 'contratos-formativos': '',
       'altas-demandas-empleo': '', 'bajas-demandas-empleo': '', 'puestos-trabajo-ofrecidos': '', 'colocaciones': '',
       'aod-rnb-pct': '', 'aod-euros': '', 'fondo-reserva-seguridad-social': '', 'fondo-reserva-dotaciones-mei': '',
+      'ocupados-alta-tecnologia': '', 'ocupados-alta-tecnologia-pct': '', 'empresas-alta-tecnologia': '', 'cifra-negocios-alta-tecnologia': '',
+      'exportaciones-alta-tecnologia': '', 'tasa-cobertura-alta-tecnologia': '', 'gasto-id-biotecnologia': '', 'personal-id-biotecnologia': '', 'investigadores-biotecnologia': '',
       'base-cotizacion-media-hogar': '', 'base-cotizacion-media-autonomos': '', 'pobreza-exclusion-discapacidad': 'ue', 'gasto-discapacidad-pib': 'ue',
       'cortas-madera': 'ue', 'perdidas-clima-habitante': 'ue', 'perdidas-clima': 'ue',
       'viviendas-protegidas-iniciadas': 'prov', 'viviendas-protegidas-terminadas': 'prov', 'viviendas-protegidas-terminadas-alquiler': 'prov',

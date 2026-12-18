@@ -193,6 +193,7 @@ export const TEXTOS_SECCION: Record<string, Cuatro> = {
   // Economía
   'Crecimiento': ['Growth', 'Creixement', 'Crecemento', 'Hazkundea'],
   'Industria y construcción, mes a mes': ['Industry and construction, month by month', 'Indústria i construcció, mes a mes', 'Industria e construción, mes a mes', 'Industria eta eraikuntza, hilabetez hilabete'],
+  'Alta tecnología y biotecnología': ['High technology and biotechnology', 'Alta tecnologia i biotecnologia', 'Alta tecnoloxía e biotecnoloxía', 'Goi-teknologia eta bioteknologia'],
   'Productividad e innovación': ['Productivity and innovation', 'Productivitat i innovació', 'Produtividade e innovación', 'Produktibitatea eta berrikuntza'],
   'Con el exterior': ['With the rest of the world', 'Amb l\'exterior', 'Co exterior', 'Kanpoaldearekin'],
   'Lo que se vende y se compra fuera': ['What is sold and bought abroad', 'El que es ven i es compra fora', 'O que se vende e se compra fóra', 'Kanpoan saltzen eta erosten dena'],

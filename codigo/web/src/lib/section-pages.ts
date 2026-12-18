@@ -83,6 +83,7 @@ export const SECTION_PAGES: Record<string, SectionPage> = {
       { title: 'Industria y construcción, mes a mes', ids: ['cifra-negocios-industria', 'produccion-construccion', 'consumo-cemento', 'confianza-empresarial'] },
       { title: 'Propiedad industrial', ids: ['oepm-patentes', 'oepm-modelos-utilidad', 'oepm-marcas', 'oepm-nombres-comerciales'] },
       { title: 'Productividad e innovación', ids: ['productividad-hora', 'productividad-hora-variacion', 'gasto-id-pib', 'investigadores', 'patentes-europeas', 'empresas-innovadoras-pct', 'empresas-ia-pct', 'empresas-venden-internet-pct'] },
+      { title: 'Alta tecnología y biotecnología', ids: ['ocupados-alta-tecnologia', 'ocupados-alta-tecnologia-pct', 'empresas-alta-tecnologia', 'cifra-negocios-alta-tecnologia', 'exportaciones-alta-tecnologia', 'tasa-cobertura-alta-tecnologia', 'gasto-id-biotecnologia', 'personal-id-biotecnologia', 'investigadores-biotecnologia'] },
       { title: 'Con el exterior', ids: ['balanza-cuenta-corriente', 'saldo-exterior', 'inversion-extranjera-directa', 'posicion-inversion-internacional-pib', 'deuda-externa-pib', 'contenido-importado-exportaciones', 'competitividad-precios-zona-euro', 'competitividad-precios-desarrollados'] },
       { title: 'Lo que se vende y se compra fuera', ids: ['exportaciones-bienes', 'importaciones-bienes', 'saldo-comercial-bienes', 'cobertura-comercial'] },
     ],

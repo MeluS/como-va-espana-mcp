@@ -10731,6 +10731,71 @@ export const INDICATORS: IndicatorDef[] = [
     // El INE la da en miles de euros: `scale` solo la pasa a miles de millones.
     fetch: { kind: "ine-serie", code: "EEES84918", scale: 1e-6 },
   },
+  // Indicadores de Alta Tecnología del INE: una rama de tablas nueva cada año (ingest/scripts/alta_tecnologia.py, cada noche).
+  {
+    id: "ocupados-alta-tecnologia", section: "economia", name: "Ocupados en sectores de alta tecnología", unit: "miles de personas", decimals: 1,
+    frequency: "anual", better: "up", delta: "pct",
+    source: "INE, Indicadores de Alta Tecnología", source_url: "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176979&menu=resultados&idp=1254735576669",
+    description: "Personas que trabajan en los sectores de alta y media-alta tecnología: las manufacturas de alta tecnología (farmacia, electrónica, aeronáutica), las de media-alta (química, maquinaria, automóvil) y los servicios de alta tecnología (telecomunicaciones, informática, investigación y desarrollo). Media del año según la Encuesta de Población Activa, en los Indicadores de Alta Tecnología del INE.",
+    fetch: { kind: "static", script: "scripts/alta_tecnologia.py" },
+  },
+  {
+    id: "ocupados-alta-tecnologia-pct", section: "economia", name: "Ocupados en alta tecnología sobre el total", unit: "%", decimals: 1,
+    frequency: "anual", better: "up", delta: "pp",
+    source: "INE, Indicadores de Alta Tecnología", source_url: "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176979&menu=resultados&idp=1254735576669",
+    description: "De cada 100 personas ocupadas en España, las que trabajan en los sectores de alta y media-alta tecnología (manufacturas de alta y media-alta tecnología y servicios de alta tecnología). Media del año, según los Indicadores de Alta Tecnología del INE.",
+    fetch: { kind: "static", script: "scripts/alta_tecnologia.py" },
+  },
+  {
+    id: "empresas-alta-tecnologia", section: "economia", name: "Empresas de alta tecnología", unit: "empresas", decimals: 0,
+    frequency: "anual", better: "up", delta: "pct",
+    source: "INE, Indicadores de Alta Tecnología", source_url: "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176979&menu=resultados&idp=1254735576669",
+    description: "Empresas de los sectores de alta y media-alta tecnología (manufacturas de alta y media-alta tecnología y servicios de alta tecnología), según los Indicadores de Alta Tecnología del INE. Desde 2021 la unidad es la empresa estadística, que puede agrupar varias sociedades de un mismo grupo: el salto de ese año no es comparable con los anteriores.",
+    fetch: { kind: "static", script: "scripts/alta_tecnologia.py" },
+  },
+  {
+    id: "cifra-negocios-alta-tecnologia", section: "economia", name: "Cifra de negocios de la alta tecnología", unit: "millones de euros", decimals: 1,
+    frequency: "anual", better: "up", delta: "pct",
+    source: "INE, Indicadores de Alta Tecnología", source_url: "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176979&menu=resultados&idp=1254735576669",
+    description: "Lo que facturan en un año las empresas de los sectores de alta y media-alta tecnología (manufacturas de alta y media-alta tecnología y servicios de alta tecnología), según los Indicadores de Alta Tecnología del INE. Desde 2021 la unidad es la empresa estadística y la cifra no es del todo comparable con las anteriores.",
+    fetch: { kind: "static", script: "scripts/alta_tecnologia.py" },
+  },
+  {
+    id: "exportaciones-alta-tecnologia", section: "economia", name: "Exportaciones de productos de alta tecnología", unit: "millones de euros", decimals: 1,
+    frequency: "anual", better: "up", delta: "pct",
+    source: "INE, Indicadores de Alta Tecnología", source_url: "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176979&menu=resultados&idp=1254735576669",
+    description: "Valor de lo que España vende al exterior en un año en productos de alta tecnología (farmacéuticos, aeronáuticos, electrónicos, informáticos, instrumentos científicos y otros de la lista internacional), con datos de Aduanas recogidos en los Indicadores de Alta Tecnología del INE.",
+    fetch: { kind: "static", script: "scripts/alta_tecnologia.py" },
+  },
+  {
+    id: "tasa-cobertura-alta-tecnologia", section: "economia", name: "Tasa de cobertura del comercio de alta tecnología", unit: "%", decimals: 1,
+    frequency: "anual", better: "up", delta: "pp",
+    source: "INE, Indicadores de Alta Tecnología", source_url: "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736176979&menu=resultados&idp=1254735576669",
+    description: "Lo que España exporta en productos de alta tecnología por cada 100 euros que importa de esos mismos productos. Por debajo de 100, compra fuera más alta tecnología de la que vende. Con datos de Aduanas, en los Indicadores de Alta Tecnología del INE.",
+    fetch: { kind: "static", script: "scripts/alta_tecnologia.py" },
+  },
+  // Estadística sobre el Uso de Biotecnología del INE: la serie hasta 2021 (unidad legal) y la que sigue desde 2021 (empresa estadística).
+  {
+    id: "gasto-id-biotecnologia", section: "economia", name: "Gasto en I+D en biotecnología", unit: "millones de euros", decimals: 1,
+    frequency: "anual", better: "up", delta: "pct",
+    source: "INE, Estadística sobre el Uso de Biotecnología", source_url: "https://www.ine.es/jaxi/Tabla.htm?tpx=79076",
+    description: "Lo que se gasta en España en un año en investigación y desarrollo en biotecnología, sumando empresas, administraciones públicas, universidades e instituciones sin fines de lucro. Según la Estadística sobre el Uso de Biotecnología del INE; desde 2022 las empresas se miden como empresa estadística.",
+    fetch: { kind: "y-despues", of: { kind: "ine-tpx", table: 79080, match: ["Total Sectores (miles de euros)"], scale: 0.001 }, then: { kind: "ine-tpx", table: 79076, match: ["Total Sectores (miles de euros)"], scale: 0.001 } },
+  },
+  {
+    id: "personal-id-biotecnologia", section: "economia", name: "Personal en I+D en biotecnología", unit: "personas a jornada completa", decimals: 1,
+    frequency: "anual", better: "up", delta: "pct",
+    source: "INE, Estadística sobre el Uso de Biotecnología", source_url: "https://www.ine.es/jaxi/Tabla.htm?tpx=79078",
+    description: "Personas que trabajan en investigación y desarrollo en biotecnología en España (investigadores, técnicos y auxiliares), contadas en equivalencia a jornada completa: dos personas a media jornada cuentan como una. Según la Estadística sobre el Uso de Biotecnología del INE.",
+    fetch: { kind: "y-despues", of: { kind: "ine-tpx", table: 79082, match: ["Total Sectores (EJC)"] }, then: { kind: "ine-tpx", table: 79078, match: ["Total Sectores (EJC)"] } },
+  },
+  {
+    id: "investigadores-biotecnologia", section: "economia", name: "Investigadores en biotecnología", unit: "personas a jornada completa", decimals: 1,
+    frequency: "anual", better: "up", delta: "pct",
+    source: "INE, Estadística sobre el Uso de Biotecnología", source_url: "https://www.ine.es/jaxi/Tabla.htm?tpx=79079",
+    description: "Investigadores que trabajan en biotecnología en España, en empresas, administraciones, universidades e instituciones sin fines de lucro, contados en equivalencia a jornada completa. Según la Estadística sobre el Uso de Biotecnología del INE.",
+    fetch: { kind: "y-despues", of: { kind: "ine-tpx", table: 79083, match: ["Total Sectores (EJC)"] }, then: { kind: "ine-tpx", table: 79079, match: ["Total Sectores (EJC)"] } },
+  },
   // Tablas de INEbase que no están en la API de series del INE (`ine-tpx`): cuentas medioambientales, energía de la industria y turismo.
   {
     id: "impuestos-ambientales", section: "energia-clima", name: "Impuestos ambientales", unit: "millones €", decimals: 0,
