@@ -109,7 +109,9 @@ try {
       hechas++;
       // Si la cifra inventada es justo una que la fuente publicó antes para ese periodo (un provisional que
       // luego revisó), «coincide_cifra_revisada» es la respuesta correcta: se prueba con otra más alejada.
-      if (r.veredicto === 'coincide_cifra_revisada') {
+      // Lo mismo si la cifra inventada es justo la que Eurostat publica para España en su comparación europea
+      // (por ejemplo 0,1 → 0,2 en precios industriales de bienes de consumo): es un dato publicado de verdad.
+      if (r.veredicto === 'coincide_cifra_revisada' || (r.veredicto === 'coincide' && /comparación europea de Eurostat/.test(r.explicacion ?? ''))) {
         otra = distinta(otra);
         r = await una({ dato: x.id, valor: otra, unidad: x.u, periodo: t });
         hechas++;
