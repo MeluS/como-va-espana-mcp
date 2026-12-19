@@ -201,6 +201,7 @@ export const TEXTOS_SECCION: Record<string, Cuatro> = {
   'Las cuentas de cada comunidad': ['Each region\'s accounts', 'Els comptes de cada comunitat', 'As contas de cada comunidade', 'Erkidego bakoitzaren kontuak'],
   'Peso de cada rama en el PIB': ['Share of each industry in GDP', 'Pes de cada branca en el PIB', 'Peso de cada rama no PIB', 'Adar bakoitzaren pisua BPGan'],
   'Materiales de obra pública': ['Public works materials', 'Materials d\'obra pública', 'Materiais de obra pública', 'Herri-lanetako materialak'],
+  'En qué invierte el país': ['What the country invests in', 'En què inverteix el país', 'En que inviste o país', 'Zertan inbertitzen du herrialdeak'],
   'Crecimiento': ['Growth', 'Creixement', 'Crecemento', 'Hazkundea'],
   'Industria y construcción, mes a mes': ['Industry and construction, month by month', 'Indústria i construcció, mes a mes', 'Industria e construción, mes a mes', 'Industria eta eraikuntza, hilabetez hilabete'],
   'Comercio electrónico de las empresas': ['E-commerce by companies', 'Comerç electrònic de les empreses', 'Comercio electrónico das empresas', 'Enpresen merkataritza elektronikoa'],
