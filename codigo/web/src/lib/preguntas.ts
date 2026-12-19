@@ -768,6 +768,8 @@ const TOPICS: Topic[] = [
   { k: ['peso del turismo y la hosteleria en el pib', 'peso de la hosteleria', 'peso del comercio'], ids: ['peso-pib-comercio-transporte-hosteleria'] },
   { k: ['peso de la agricultura', 'cuanto pesa el campo', 'agricultura en el pib'], ids: ['peso-pib-agricultura'] },
   { k: ['horas trabajadas por comunidad', 'horas trabajadas al ano'], ids: ['horas-trabajadas-territorios'] },
+  { k: ['turismo interior', 'turismo nacional', 'turistas espanoles por provincias', 'turistas de otras provincias', 'cuantos turistas espanoles', 'turismo con moviles', 'turistas medidos con el movil'], ids: ['turistas-otra-provincia', 'noches-turismo-otra-provincia', 'noches-por-viaje-otra-provincia'] },
+  { k: ['espanoles que viajan al extranjero', 'turistas al extranjero', 'viajes al extranjero', 'turismo emisor'], ids: ['turistas-al-extranjero', 'noches-turismo-extranjero', 'noches-por-viaje-extranjero'] },
   { k: ['afiliados por sector', 'afiliados por actividad', 'empleo por actividad', 'en que sector trabaja mas gente', 'trabajadores por sector de actividad'], ids: ['afiliados-comercio', 'afiliados-hosteleria', 'afiliados-sanidad-servicios-sociales', 'afiliados-educacion'] },
   { k: ['afiliados en la hosteleria', 'empleo en la hosteleria', 'cuantos camareros hay', 'trabajadores de la hosteleria'], ids: ['afiliados-hosteleria'] },
   { k: ['afiliados en el comercio', 'empleo en el comercio', 'trabajadores del comercio', 'dependientes'], ids: ['afiliados-comercio'] },

@@ -133,7 +133,7 @@ export const SECTION_PAGES: Record<string, SectionPage> = {
       { title: 'Coches y vehículos', ids: ['matriculaciones-turismos', 'turismos-matriculados-mes', 'matriculaciones-electrificados', 'turismos-por-mil-habitantes', 'parque-etiqueta-cero-pct', 'turismos-15-anos-pct'] },
       { title: 'Turismo', ids: ['turistas-extranjeros', 'turistas-internacionales', 'turismo-pib-pct', 'empleo-turistico', 'gasto-turistico', 'gasto-turista-medio', 'gasto-turista-diario', 'estancia-media-turistas', 'pernoctaciones-turismo-rural', 'pernoctaciones-apartamentos', 'pernoctaciones-campings', 'pernoctaciones-albergues', 'pernoctaciones-plataformas', 'precios-apartamentos-turisticos', 'precios-campings', 'precios-turismo-rural'] },
       { title: 'Hoteles', ids: ['pernoctaciones-hoteleras', 'viajeros-hoteles', 'ocupacion-hotelera', 'estancia-media-hoteles', 'precio-habitacion-hotel', 'precios-hoteleros'] },
-      { title: 'Los viajes de los que viven en España', ids: ['viajes-residentes', 'personas-viajeras'] },
+      { title: 'Los viajes de los que viven en España', ids: ['viajes-residentes', 'personas-viajeras', 'turistas-otra-provincia', 'noches-turismo-otra-provincia', 'noches-por-viaje-otra-provincia', 'turistas-al-extranjero', 'noches-turismo-extranjero', 'noches-por-viaje-extranjero'] },
       { title: 'El campo: agricultura y ganadería', ids: ['renta-agraria', 'precio-tierra', 'cabezas-porcino', 'cabezas-bovino', 'cabezas-ovino', 'cabezas-caprino'] },
       { title: 'Juego en línea', ids: ['dgoj-importe', 'dgoj-margen', 'dgoj-activas', 'dgoj-nuevas', 'dgoj-depositos', 'dgoj-retiradas', 'dgoj-marketing'] },
       { title: 'Seguro agrario', ids: ['enesa-polizas', 'enesa-superficie', 'enesa-capital', 'enesa-indemnizaciones'] },
