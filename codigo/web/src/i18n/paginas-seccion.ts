@@ -202,6 +202,7 @@ export const TEXTOS_SECCION: Record<string, Cuatro> = {
   'Digitalización de las microempresas': ['Digitalisation of micro-firms', 'Digitalització de les microempreses', 'Dixitalización das microempresas', 'Mikroenpresen digitalizazioa'],
   'Empresas por actividad': ['Employers by activity', 'Empreses per activitat', 'Empresas por actividade', 'Enpresak jardueraren arabera'],
   'Temporalidad por actividad': ['Temporary contracts by activity', 'Temporalitat per activitat', 'Temporalidade por actividade', 'Behin-behinekotasuna jardueraren arabera'],
+  'Extranjeros por actividad': ['Foreign workers by activity', 'Estrangers per activitat', 'Estranxeiros por actividade', 'Atzerritarrak jardueraren arabera'],
   'Afiliados por actividad': ['Registered workers by activity', 'Afiliats per activitat', 'Afiliados por actividade', 'Afiliatuak jardueraren arabera'],
   'Digitalización de las empresas': ['Digitalisation of companies', 'Digitalització de les empreses', 'Dixitalización das empresas', 'Enpresen digitalizazioa'],
   'El sector TIC': ['The ICT sector', 'El sector TIC', 'O sector TIC', 'IKT sektorea'],
