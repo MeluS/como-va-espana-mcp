@@ -770,6 +770,8 @@ const TOPICS: Topic[] = [
   { k: ['horas trabajadas por comunidad', 'horas trabajadas al ano'], ids: ['horas-trabajadas-territorios'] },
   { k: ['turismo interior', 'turismo nacional', 'turistas espanoles por provincias', 'turistas de otras provincias', 'cuantos turistas espanoles', 'turismo con moviles', 'turistas medidos con el movil'], ids: ['turistas-otra-provincia', 'noches-turismo-otra-provincia', 'noches-por-viaje-otra-provincia'] },
   { k: ['espanoles que viajan al extranjero', 'turistas al extranjero', 'viajes al extranjero', 'turismo emisor'], ids: ['turistas-al-extranjero', 'noches-turismo-extranjero', 'noches-por-viaje-extranjero'] },
+  { k: ['precio de los materiales de construccion', 'materiales de construccion', 'precio del cemento', 'precio del acero', 'revision de precios de obras', 'indices de revision de precios'], ids: ['precio-material-cemento', 'precio-material-acero', 'precio-material-energia', 'precio-material-ligantes'] },
+  { k: ['gasto de los turistas por comunidad', 'gasto turistico por comunidad', 'cuanto gastan los turistas en mi comunidad', 'gasto con tarjeta de los turistas'], ids: ['gasto-tarjeta-visitantes-extranjeros', 'gasto-turistico'] },
   { k: ['afiliados por sector', 'afiliados por actividad', 'empleo por actividad', 'en que sector trabaja mas gente', 'trabajadores por sector de actividad'], ids: ['afiliados-comercio', 'afiliados-hosteleria', 'afiliados-sanidad-servicios-sociales', 'afiliados-educacion'] },
   { k: ['afiliados en la hosteleria', 'empleo en la hosteleria', 'cuantos camareros hay', 'trabajadores de la hosteleria'], ids: ['afiliados-hosteleria'] },
   { k: ['afiliados en el comercio', 'empleo en el comercio', 'trabajadores del comercio', 'dependientes'], ids: ['afiliados-comercio'] },
