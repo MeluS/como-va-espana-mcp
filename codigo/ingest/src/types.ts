@@ -127,7 +127,7 @@ export interface CcaaFetch {
   match: string[];
   /** Otros filtros de la misma tabla que se suman a `match` (p. ej. «Muy bueno» + «Bueno»). */
   plus?: string[][];
-  /** Filtro del denominador en la misma tabla: el resultado es match / div · scale. */
+  /** Filtro del denominador en la misma tabla: el resultado es match / div · scale. Sin `div`, el valor · scale (cambio de unidad). */
   div?: string[];
   scale?: number;
   /** Últimos periodos que se piden, para tablas con miles de series. */

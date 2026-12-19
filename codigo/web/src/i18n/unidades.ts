@@ -152,6 +152,7 @@ export const UNIDADES: Record<string, [string, string, string, string]> = {
   'miles de millones €': ['€ billion', 'milers de milions d\'€', 'miles de millóns de €', 'mila milioi €'],
   'millones de envases': ['million packs', 'milions d\'envasos', 'millóns de envases', 'milioi ontzi'],
   'millones de espectadores': ['million viewers', 'milions d\'espectadors', 'millóns de espectadores', 'milioi ikusle'],
+  'millones de horas': ['million hours', 'milions d\'hores', 'millóns de horas', 'milioi ordu'],
   'millones de euros': ['€ million', 'milions d\'euros', 'millóns de euros', 'milioi euro'],
   'millones de euros de 2015': ['million 2015 euros', 'milions d\'euros de 2015', 'millóns de euros de 2015', 'milioi 2015eko euro'],
   'millones de euros de 2015 por km': ['million 2015 euros per km', 'milions d\'euros de 2015 per km', 'millóns de euros de 2015 por km', 'milioi 2015eko euro km-ko'],

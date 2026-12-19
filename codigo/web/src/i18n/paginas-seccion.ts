@@ -198,6 +198,8 @@ export const TEXTOS_SECCION: Record<string, Cuatro> = {
   // Economía
   'El PIB por ramas de actividad': ['GDP by industry', 'El PIB per branques d\'activitat', 'O PIB por ramas de actividade', 'BPG jarduera-adarren arabera'],
   'Empleo por ramas de actividad': ['Employment by industry', 'Ocupació per branques d\'activitat', 'Emprego por ramas de actividade', 'Enplegua jarduera-adarren arabera'],
+  'Las cuentas de cada comunidad': ['Each region\'s accounts', 'Els comptes de cada comunitat', 'As contas de cada comunidade', 'Erkidego bakoitzaren kontuak'],
+  'Peso de cada rama en el PIB': ['Share of each industry in GDP', 'Pes de cada branca en el PIB', 'Peso de cada rama no PIB', 'Adar bakoitzaren pisua BPGan'],
   'Crecimiento': ['Growth', 'Creixement', 'Crecemento', 'Hazkundea'],
   'Industria y construcción, mes a mes': ['Industry and construction, month by month', 'Indústria i construcció, mes a mes', 'Industria e construción, mes a mes', 'Industria eta eraikuntza, hilabetez hilabete'],
   'Comercio electrónico de las empresas': ['E-commerce by companies', 'Comerç electrònic de les empreses', 'Comercio electrónico das empresas', 'Enpresen merkataritza elektronikoa'],

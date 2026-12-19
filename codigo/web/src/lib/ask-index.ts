@@ -13,7 +13,7 @@ import { RANKINGS, rankingHref } from './clasificaciones';
 import type { AskIndex, AskInd } from './preguntas';
 
 // Indicadores que ya son una variación anual: su valor dice cuánto sube o baja, no hay que comparar dos fechas.
-const VAR = new Set(['precio-vivienda', 'precio-alquiler', 'pib-variacion-anual', 'comercio-minorista', 'pib-consumo-hogares', 'pib-consumo-publico', 'pib-inversion', 'pib-exportaciones', 'pib-importaciones', 'productividad-hora-variacion', 'produccion-industrial']);
+const VAR = new Set(['precio-vivienda', 'precio-alquiler', 'pib-variacion-anual', 'comercio-minorista', 'pib-consumo-hogares', 'pib-consumo-publico', 'pib-inversion', 'pib-exportaciones', 'pib-importaciones', 'productividad-hora-variacion', 'produccion-industrial', 'pib-crecimiento-territorios']);
 export const isVar = (id: string) => VAR.has(id) || id.startsWith('vab-') || id.startsWith('empleo-contabilidad-') || id.startsWith('ipc-') || id.startsWith('cesta-');
 
 let cache: AskIndex | null = null;
