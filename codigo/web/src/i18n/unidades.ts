@@ -240,6 +240,7 @@ export const UNIDADES: Record<string, [string, string, string, string]> = {
   '€/m² al mes': ['€/m² per month', '€/m² al mes', '€/m² ao mes', '€/m² hilean'],
   '€/mes': ['€/month', '€/mes', '€/mes', '€/hilean'],
   '€/hora': ['€/hour', '€/hora', '€/hora', '€/orduko'],
+  '€/día': ['€/day', '€/dia', '€/día', '€/eguneko'],
   'mm': ['mm', 'mm', 'mm', 'mm'],
 };
 

@@ -208,6 +208,8 @@ export const TEXTOS_SECCION: Record<string, Cuatro> = {
   'Precios industriales por tipo de bien': ['Industrial prices by type of goods', 'Preus industrials per tipus de béns', 'Prezos industriais por tipo de ben', 'Industria-prezioak ondasun motaren arabera'],
   'Las ventas de las tiendas': ['Shop sales', 'Les vendes de les botigues', 'As vendas das tendas', 'Dendetako salmentak'],
   'Las ventas de los servicios': ['Services turnover', 'Les vendes dels serveis', 'As vendas dos servizos', 'Zerbitzuen salmentak'],
+  'Coste laboral por actividad': ['Labour cost by activity', 'Cost laboral per activitat', 'Custo laboral por actividade', 'Lan-kostua jardueraren arabera'],
+  'Vacantes por actividad': ['Job vacancies by activity', 'Llocs vacants per activitat', 'Postos vacantes por actividade', 'Lanpostu hutsak jardueraren arabera'],
   'Crecimiento': ['Growth', 'Creixement', 'Crecemento', 'Hazkundea'],
   'Industria y construcción, mes a mes': ['Industry and construction, month by month', 'Indústria i construcció, mes a mes', 'Industria e construción, mes a mes', 'Industria eta eraikuntza, hilabetez hilabete'],
   'Comercio electrónico de las empresas': ['E-commerce by companies', 'Comerç electrònic de les empreses', 'Comercio electrónico das empresas', 'Enpresen merkataritza elektronikoa'],
