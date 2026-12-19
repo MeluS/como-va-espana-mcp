@@ -43,7 +43,7 @@ It is in [Claude's connector directory](https://claude.ai/directory/connectors/c
 
 ## What it is
 
-[¿Cómo va España?](https://comovaespana.es) ("How is Spain doing?") brings together the country's official data on a single website, without opinion: <!-- inicio:n_en -->1010+<!-- fin:n_en --> indicators with their full history, the figure for every municipality, province and region, the comparison with the European Union, each Prime Minister's record, the Government, Congress, elections, polls, the CIS, the laws in the BOE and the state budget.
+[¿Cómo va España?](https://comovaespana.es) ("How is Spain doing?") brings together the country's official data on a single website, without opinion: <!-- inicio:n_en -->1150+<!-- fin:n_en --> indicators with their full history, the figure for every municipality, province and region, the comparison with the European Union, each Prime Minister's record, the Government, Congress, elections, polls, the CIS, the laws in the BOE and the state budget.
 
 The MCP server gives all of that to your assistant. Instead of answering from memory, it looks up today's figure and tells you where it comes from.
 
@@ -69,9 +69,9 @@ The MCP server gives all of that to your assistant. Instead of answering from me
 The list is rebuilt every day from the server itself, so it always matches what it gives.
 
 <!-- inicio:datos -->
-**1013 indicators** in 14 sections. Click a section to see its indicators, their official source, how often they are published, since when there is a series and at which levels they are given. Each name links to its page on the website, with the latest value and its period. Indicator and source names are in Spanish, as the server gives them.
+**1157 indicators** in 14 sections. Click a section to see its indicators, their official source, how often they are published, since when there is a series and at which levels they are given. Each name links to its page on the website, with the latest value and its period. Indicator and source names are in Spanish, as the server gives them.
 
-<details><summary><b>Employment</b> (176)</summary>
+<details><summary><b>Employment</b> (277)</summary>
 
 | Indicator | Source | Frequency | Since | Also by |
 |---|---|---|---|---|
@@ -91,19 +91,57 @@ The list is rebuilt every day from the server itself, so it always matches what 
 | [Afiliados extranjeros a la Seguridad Social](https://comovaespana.es/indicador/afiliados-extranjeros/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2012-01 | region |
 | [Mujeres afiliadas a la Seguridad Social](https://comovaespana.es/indicador/afiliados-mujeres/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2012-01 | Spain |
 | [Empleados de hogar afiliados a la Seguridad Social](https://comovaespana.es/indicador/afiliados-empleados-hogar/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2012-01 | Spain |
-| [Asalariados del campo afiliados a la Seguridad Social](https://comovaespana.es/indicador/afiliados-agrario/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2012-01 | Spain |
+| [Asalariados del campo afiliados a la Seguridad Social](https://comovaespana.es/indicador/afiliados-agrario/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2012-01 | region |
+| [Asalariados del campo en periodos sin actividad](https://comovaespana.es/indicador/afiliados-agrario-inactivos/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2012-01 | region |
 | [Afiliados con contrato temporal](https://comovaespana.es/indicador/afiliados-temporales/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2012-01 | Spain |
 | [Afiliados con contrato temporal (% del Régimen General)](https://comovaespana.es/indicador/afiliados-temporales-pct/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2012-01 | Spain |
+| [Temporalidad de los afiliados en la agricultura](https://comovaespana.es/indicador/afiliados-temporales-pct-agricultura/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2009-01 | Spain |
+| [Temporalidad de los afiliados en la industria](https://comovaespana.es/indicador/afiliados-temporales-pct-industria/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2009-01 | Spain |
+| [Temporalidad de los afiliados en la construcción](https://comovaespana.es/indicador/afiliados-temporales-pct-construccion/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2009-01 | Spain |
+| [Temporalidad de los afiliados en el comercio](https://comovaespana.es/indicador/afiliados-temporales-pct-comercio/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2009-01 | Spain |
+| [Temporalidad de los afiliados en el transporte](https://comovaespana.es/indicador/afiliados-temporales-pct-transporte/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2009-01 | Spain |
+| [Temporalidad de los afiliados en la hostelería](https://comovaespana.es/indicador/afiliados-temporales-pct-hosteleria/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2009-01 | Spain |
+| [Temporalidad de los afiliados en información y comunicaciones](https://comovaespana.es/indicador/afiliados-temporales-pct-informacion-comunicaciones/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2009-01 | Spain |
+| [Temporalidad de los afiliados en banca y seguros](https://comovaespana.es/indicador/afiliados-temporales-pct-financieras/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2009-01 | Spain |
+| [Temporalidad de los afiliados en actividades inmobiliarias](https://comovaespana.es/indicador/afiliados-temporales-pct-inmobiliarias/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2009-01 | Spain |
+| [Temporalidad de los afiliados en actividades profesionales, científicas y técnicas](https://comovaespana.es/indicador/afiliados-temporales-pct-profesionales/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2009-01 | Spain |
+| [Temporalidad de los afiliados en actividades administrativas y servicios auxiliares](https://comovaespana.es/indicador/afiliados-temporales-pct-administrativas/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2009-01 | Spain |
+| [Temporalidad de los afiliados en la Administración pública](https://comovaespana.es/indicador/afiliados-temporales-pct-administracion-publica/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2009-01 | Spain |
+| [Temporalidad de los afiliados en la educación](https://comovaespana.es/indicador/afiliados-temporales-pct-educacion/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2009-01 | Spain |
+| [Temporalidad de los afiliados en la sanidad y los servicios sociales](https://comovaespana.es/indicador/afiliados-temporales-pct-sanidad-servicios-sociales/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2009-01 | Spain |
+| [Temporalidad de los afiliados en actividades artísticas, recreativas y deportivas](https://comovaespana.es/indicador/afiliados-temporales-pct-actividades-artisticas/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2009-01 | Spain |
+| [Temporalidad de los afiliados en otros servicios](https://comovaespana.es/indicador/afiliados-temporales-pct-otros-servicios/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2009-01 | Spain |
 | [Afiliados en la agricultura, la ganadería y la pesca](https://comovaespana.es/indicador/afiliados-agricultura/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2008-01 | Spain |
 | [Afiliados en la industria](https://comovaespana.es/indicador/afiliados-industria/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2008-01 | Spain |
 | [Afiliados en la construcción](https://comovaespana.es/indicador/afiliados-construccion/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2008-01 | Spain |
 | [Afiliados en los servicios](https://comovaespana.es/indicador/afiliados-servicios/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2008-01 | Spain |
 | [Afiliados asalariados](https://comovaespana.es/indicador/afiliados-asalariados/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2008-01 | Spain |
 | [Afiliados a la Seguridad Social desestacionalizados](https://comovaespana.es/indicador/afiliados-ss-desestacionalizado/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2008-01 | Spain |
+| [Afiliados en las industrias extractivas](https://comovaespana.es/indicador/afiliados-industrias-extractivas/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2009-01 | region |
+| [Afiliados en la industria manufacturera](https://comovaespana.es/indicador/afiliados-industria-manufacturera/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2009-01 | region |
+| [Afiliados en el suministro de energía](https://comovaespana.es/indicador/afiliados-energia/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2009-01 | region |
+| [Afiliados en agua, saneamiento y residuos](https://comovaespana.es/indicador/afiliados-agua-residuos/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2009-01 | region |
+| [Afiliados en el comercio](https://comovaespana.es/indicador/afiliados-comercio/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2009-01 | region |
+| [Afiliados en el transporte y almacenamiento](https://comovaespana.es/indicador/afiliados-transporte/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2009-01 | region |
+| [Afiliados en la hostelería](https://comovaespana.es/indicador/afiliados-hosteleria/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2009-01 | region |
+| [Afiliados en información y comunicaciones](https://comovaespana.es/indicador/afiliados-informacion-comunicaciones/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2009-01 | region |
+| [Afiliados en banca y seguros](https://comovaespana.es/indicador/afiliados-financieras/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2009-01 | region |
+| [Afiliados en actividades inmobiliarias](https://comovaespana.es/indicador/afiliados-inmobiliarias/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2009-01 | region |
+| [Afiliados en actividades profesionales, científicas y técnicas](https://comovaespana.es/indicador/afiliados-profesionales/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2009-01 | region |
+| [Afiliados en actividades administrativas y servicios auxiliares](https://comovaespana.es/indicador/afiliados-administrativas/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2009-01 | region |
+| [Afiliados en la Administración pública y defensa](https://comovaespana.es/indicador/afiliados-administracion-publica/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2009-01 | region |
+| [Afiliados en la educación](https://comovaespana.es/indicador/afiliados-educacion/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2009-01 | region |
+| [Afiliados en la sanidad y los servicios sociales](https://comovaespana.es/indicador/afiliados-sanidad-servicios-sociales/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2009-01 | region |
+| [Afiliados en actividades artísticas, recreativas y deportivas](https://comovaespana.es/indicador/afiliados-actividades-artisticas/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2009-01 | region |
+| [Afiliados en otros servicios](https://comovaespana.es/indicador/afiliados-otros-servicios/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2009-01 | region |
 | [Afiliados en el empleo público](https://comovaespana.es/indicador/afiliados-empleo-publico/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2013-10 | region |
 | [Afiliados en el empleo público estatal](https://comovaespana.es/indicador/afiliados-empleo-publico-estatal/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2013-10 | region |
 | [Afiliados en el empleo público autonómico](https://comovaespana.es/indicador/afiliados-empleo-publico-autonomico/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2013-10 | region |
 | [Afiliados en el empleo público local](https://comovaespana.es/indicador/afiliados-empleo-publico-local/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2013-10 | region |
+| [Empleo público en la administración general y la defensa](https://comovaespana.es/indicador/afiliados-empleo-publico-administracion/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2013-10 | Spain |
+| [Empleo público en educación](https://comovaespana.es/indicador/afiliados-empleo-publico-educacion/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2013-10 | Spain |
+| [Empleo público en sanidad](https://comovaespana.es/indicador/afiliados-empleo-publico-sanidad/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2013-10 | Spain |
+| [Empleo público en servicios sociales](https://comovaespana.es/indicador/afiliados-empleo-publico-servicios-sociales/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2013-10 | Spain |
 | [Afiliados con contrato indefinido](https://comovaespana.es/indicador/afiliados-indefinidos/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2009-01 | region |
 | [Afiliados con contrato fijo discontinuo](https://comovaespana.es/indicador/afiliados-fijos-discontinuos/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2009-01 | region |
 | [Afiliados con contrato a tiempo parcial](https://comovaespana.es/indicador/afiliados-tiempo-parcial/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2009-01 | region |
@@ -115,6 +153,18 @@ The list is rebuilt every day from the server itself, so it always matches what 
 | [Autónomos extranjeros](https://comovaespana.es/indicador/autonomos-extranjeros/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2012-01 | region |
 | [Empleados de hogar extranjeros afiliados](https://comovaespana.es/indicador/afiliados-extranjeros-hogar/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2012-01 | region |
 | [Asalariados del campo extranjeros afiliados](https://comovaespana.es/indicador/afiliados-extranjeros-agrario/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2012-01 | region |
+| [Afiliados extranjeros en la industria](https://comovaespana.es/indicador/afiliados-extranjeros-industria/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2012-01 | region |
+| [Afiliados extranjeros en la construcción](https://comovaespana.es/indicador/afiliados-extranjeros-construccion/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2012-01 | region |
+| [Afiliados extranjeros en el comercio](https://comovaespana.es/indicador/afiliados-extranjeros-comercio/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2012-01 | region |
+| [Afiliados extranjeros en el transporte](https://comovaespana.es/indicador/afiliados-extranjeros-transporte/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2012-01 | region |
+| [Afiliados extranjeros en la hostelería](https://comovaespana.es/indicador/afiliados-extranjeros-hosteleria/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2012-01 | region |
+| [Afiliados extranjeros en información y comunicaciones](https://comovaespana.es/indicador/afiliados-extranjeros-informacion-comunicaciones/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2012-01 | region |
+| [Afiliados extranjeros en actividades profesionales, científicas y técnicas](https://comovaespana.es/indicador/afiliados-extranjeros-profesionales/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2012-01 | region |
+| [Afiliados extranjeros en actividades administrativas y servicios auxiliares](https://comovaespana.es/indicador/afiliados-extranjeros-administrativas/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2012-01 | region |
+| [Afiliados extranjeros en la educación](https://comovaespana.es/indicador/afiliados-extranjeros-educacion/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2012-01 | region |
+| [Afiliados extranjeros en la sanidad y los servicios sociales](https://comovaespana.es/indicador/afiliados-extranjeros-sanidad-servicios-sociales/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2012-01 | region |
+| [Afiliados extranjeros en actividades artísticas, recreativas y deportivas](https://comovaespana.es/indicador/afiliados-extranjeros-actividades-artisticas/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2012-01 | region |
+| [Afiliados extranjeros en otros servicios](https://comovaespana.es/indicador/afiliados-extranjeros-otros-servicios/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2012-01 | region |
 | [Afiliados de nacionalidad marroquí](https://comovaespana.es/indicador/afiliados-nacionalidad-marruecos/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2012-01 | Spain |
 | [Afiliados de nacionalidad colombiana](https://comovaespana.es/indicador/afiliados-nacionalidad-colombia/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2012-01 | Spain |
 | [Afiliados de nacionalidad rumana](https://comovaespana.es/indicador/afiliados-nacionalidad-rumania/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2012-01 | Spain |
@@ -132,10 +182,48 @@ The list is rebuilt every day from the server itself, so it always matches what 
 | [Bajas por no superar el periodo de prueba](https://comovaespana.es/indicador/bajas-afiliacion-periodo-prueba/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2012-01 | Spain |
 | [Bajas de fijos discontinuos que pasan a la inactividad](https://comovaespana.es/indicador/bajas-afiliacion-fijos-discontinuos/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2012-01 | Spain |
 | [Bajas por paso a pensionista](https://comovaespana.es/indicador/bajas-afiliacion-jubilacion/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2012-01 | Spain |
-| [Trabajadores en ERTE](https://comovaespana.es/indicador/afiliados-erte/) | Seguridad Social, afiliados en ERTE (banco de datos) | monthly | 2022-04 | Spain |
-| [Base media de cotización](https://comovaespana.es/indicador/base-cotizacion-media/) | Seguridad Social, bases de cotización y cotizantes del Régimen General (banco de datos) | monthly | 2018-01 | Spain |
+| [Trabajadores en ERTE](https://comovaespana.es/indicador/afiliados-erte/) | Seguridad Social, afiliados en ERTE (banco de datos) | monthly | 2022-04 | region |
+| [Días cotizados en baja por incapacidad temporal](https://comovaespana.es/indicador/dias-cotizados-it-pct/) | Seguridad Social, días cotizados (banco de datos) | monthly | 2019-01 | Spain |
+| [Días cotizados en ERTE](https://comovaespana.es/indicador/dias-cotizados-erte-pct/) | Seguridad Social, días cotizados (banco de datos) | monthly | 2019-01 | Spain |
+| [Días cotizados en otras prestaciones](https://comovaespana.es/indicador/dias-cotizados-otras-prestaciones-pct/) | Seguridad Social, días cotizados (banco de datos) | monthly | 2019-01 | Spain |
+| [Días cotizados con contrato temporal](https://comovaespana.es/indicador/dias-cotizados-temporales-pct/) | Seguridad Social, días cotizados (banco de datos) | monthly | 2019-01 | Spain |
+| [Días cotizados como fijo discontinuo](https://comovaespana.es/indicador/dias-cotizados-fijos-discontinuos-pct/) | Seguridad Social, días cotizados (banco de datos) | monthly | 2019-01 | Spain |
+| [Días cotizados a tiempo parcial](https://comovaespana.es/indicador/dias-cotizados-tiempo-parcial-pct/) | Seguridad Social, días cotizados (banco de datos) | monthly | 2019-01 | Spain |
+| [Trabajadores en ERTE por causas económicas, técnicas, organizativas o de producción](https://comovaespana.es/indicador/afiliados-erte-etop/) | Seguridad Social, afiliados en ERTE (banco de datos) | monthly | 2022-04 | Spain |
+| [Trabajadores en ERTE por fuerza mayor](https://comovaespana.es/indicador/afiliados-erte-fuerza-mayor/) | Seguridad Social, afiliados en ERTE (banco de datos) | monthly | 2022-04 | Spain |
+| [Trabajadores en ERTE del Mecanismo RED](https://comovaespana.es/indicador/afiliados-erte-mecanismo-red/) | Seguridad Social, afiliados en ERTE (banco de datos) | monthly | 2022-04 | Spain |
+| [Trabajadores en ERTE con reducción de jornada](https://comovaespana.es/indicador/afiliados-erte-reduccion-jornada/) | Seguridad Social, afiliados en ERTE (banco de datos) | monthly | 2022-04 | Spain |
+| [Base media de cotización](https://comovaespana.es/indicador/base-cotizacion-media/) | Seguridad Social, bases de cotización y cotizantes del Régimen General (banco de datos) | monthly | 2018-01 | region |
 | [Base media de cotización de los empleados de hogar](https://comovaespana.es/indicador/base-cotizacion-media-hogar/) | Seguridad Social, bases de cotización y cotizantes del Sistema Especial para Empleados de Hogar (banco de datos) | monthly | 2022-01 | Spain |
-| [Base media de cotización de los autónomos](https://comovaespana.es/indicador/base-cotizacion-media-autonomos/) | Seguridad Social, bases de cotización y cotizantes del Régimen de Autónomos (banco de datos) | monthly | 2018-01 | Spain |
+| [Base media de cotización de los autónomos](https://comovaespana.es/indicador/base-cotizacion-media-autonomos/) | Seguridad Social, bases de cotización y cotizantes del Régimen de Autónomos (banco de datos) | monthly | 2018-01 | region |
+| [Base media de cotización de los indefinidos a tiempo completo](https://comovaespana.es/indicador/base-cotizacion-media-indefinidos-completo/) | Seguridad Social, bases de cotización y cotizantes del Régimen General (banco de datos) | monthly | 2018-01 | Spain |
+| [Base media de cotización de los indefinidos a tiempo parcial](https://comovaespana.es/indicador/base-cotizacion-media-indefinidos-parcial/) | Seguridad Social, bases de cotización y cotizantes del Régimen General (banco de datos) | monthly | 2018-01 | Spain |
+| [Base media de cotización de los temporales a tiempo completo](https://comovaespana.es/indicador/base-cotizacion-media-temporales-completo/) | Seguridad Social, bases de cotización y cotizantes del Régimen General (banco de datos) | monthly | 2018-01 | Spain |
+| [Base media de cotización de los temporales a tiempo parcial](https://comovaespana.es/indicador/base-cotizacion-media-temporales-parcial/) | Seguridad Social, bases de cotización y cotizantes del Régimen General (banco de datos) | monthly | 2018-01 | Spain |
+| [Base media de cotización de ingenieros y licenciados](https://comovaespana.es/indicador/base-cotizacion-media-ingenieros-licenciados/) | Seguridad Social, bases de cotización y cotizantes del Régimen General (banco de datos) | monthly | 2018-01 | Spain |
+| [Base media de cotización de ingenieros técnicos, peritos y ayudantes titulados](https://comovaespana.es/indicador/base-cotizacion-media-ingenieros-tecnicos/) | Seguridad Social, bases de cotización y cotizantes del Régimen General (banco de datos) | monthly | 2018-01 | Spain |
+| [Base media de cotización de jefes administrativos y de taller](https://comovaespana.es/indicador/base-cotizacion-media-jefes-administrativos-taller/) | Seguridad Social, bases de cotización y cotizantes del Régimen General (banco de datos) | monthly | 2018-01 | Spain |
+| [Base media de cotización de ayudantes, oficiales y auxiliares administrativos y subalternos](https://comovaespana.es/indicador/base-cotizacion-media-administrativos-auxiliares/) | Seguridad Social, bases de cotización y cotizantes del Régimen General (banco de datos) | monthly | 2018-01 | Spain |
+| [Base media de cotización de oficiales de oficio, especialistas y peones](https://comovaespana.es/indicador/base-cotizacion-media-oficiales-peones/) | Seguridad Social, bases de cotización y cotizantes del Régimen General (banco de datos) | monthly | 2018-01 | Spain |
+| [Base media de cotización en la agricultura, la ganadería y la pesca](https://comovaespana.es/indicador/base-cotizacion-media-agricultura/) | Seguridad Social, bases de cotización y cotizantes del Régimen General (banco de datos) | monthly | 2018-01 | Spain |
+| [Base media de cotización en las industrias extractivas](https://comovaespana.es/indicador/base-cotizacion-media-industrias-extractivas/) | Seguridad Social, bases de cotización y cotizantes del Régimen General (banco de datos) | monthly | 2018-01 | Spain |
+| [Base media de cotización en la industria manufacturera](https://comovaespana.es/indicador/base-cotizacion-media-industria-manufacturera/) | Seguridad Social, bases de cotización y cotizantes del Régimen General (banco de datos) | monthly | 2018-01 | Spain |
+| [Base media de cotización en la energía (electricidad, gas y vapor)](https://comovaespana.es/indicador/base-cotizacion-media-energia/) | Seguridad Social, bases de cotización y cotizantes del Régimen General (banco de datos) | monthly | 2018-01 | Spain |
+| [Base media de cotización en el agua, el saneamiento y los residuos](https://comovaespana.es/indicador/base-cotizacion-media-agua-residuos/) | Seguridad Social, bases de cotización y cotizantes del Régimen General (banco de datos) | monthly | 2018-01 | Spain |
+| [Base media de cotización en la construcción](https://comovaespana.es/indicador/base-cotizacion-media-construccion/) | Seguridad Social, bases de cotización y cotizantes del Régimen General (banco de datos) | monthly | 2018-01 | Spain |
+| [Base media de cotización en el comercio](https://comovaespana.es/indicador/base-cotizacion-media-comercio/) | Seguridad Social, bases de cotización y cotizantes del Régimen General (banco de datos) | monthly | 2018-01 | Spain |
+| [Base media de cotización en el transporte y el almacenamiento](https://comovaespana.es/indicador/base-cotizacion-media-transporte/) | Seguridad Social, bases de cotización y cotizantes del Régimen General (banco de datos) | monthly | 2018-01 | Spain |
+| [Base media de cotización en la hostelería](https://comovaespana.es/indicador/base-cotizacion-media-hosteleria/) | Seguridad Social, bases de cotización y cotizantes del Régimen General (banco de datos) | monthly | 2018-01 | Spain |
+| [Base media de cotización en las actividades financieras y de seguros](https://comovaespana.es/indicador/base-cotizacion-media-financieras/) | Seguridad Social, bases de cotización y cotizantes del Régimen General (banco de datos) | monthly | 2018-01 | Spain |
+| [Base media de cotización en las actividades inmobiliarias](https://comovaespana.es/indicador/base-cotizacion-media-inmobiliarias/) | Seguridad Social, bases de cotización y cotizantes del Régimen General (banco de datos) | monthly | 2018-01 | Spain |
+| [Base media de cotización en las actividades profesionales, científicas y técnicas](https://comovaespana.es/indicador/base-cotizacion-media-profesionales/) | Seguridad Social, bases de cotización y cotizantes del Régimen General (banco de datos) | monthly | 2018-01 | Spain |
+| [Base media de cotización en las actividades administrativas y servicios auxiliares](https://comovaespana.es/indicador/base-cotizacion-media-administrativas/) | Seguridad Social, bases de cotización y cotizantes del Régimen General (banco de datos) | monthly | 2018-01 | Spain |
+| [Base media de cotización en la Administración pública y la defensa](https://comovaespana.es/indicador/base-cotizacion-media-administracion-publica/) | Seguridad Social, bases de cotización y cotizantes del Régimen General (banco de datos) | monthly | 2018-01 | Spain |
+| [Base media de cotización en la educación](https://comovaespana.es/indicador/base-cotizacion-media-educacion/) | Seguridad Social, bases de cotización y cotizantes del Régimen General (banco de datos) | monthly | 2018-01 | Spain |
+| [Base media de cotización en la sanidad y los servicios sociales](https://comovaespana.es/indicador/base-cotizacion-media-sanidad-servicios-sociales/) | Seguridad Social, bases de cotización y cotizantes del Régimen General (banco de datos) | monthly | 2018-01 | Spain |
+| [Base media de cotización en las actividades artísticas, recreativas y deportivas](https://comovaespana.es/indicador/base-cotizacion-media-actividades-artisticas/) | Seguridad Social, bases de cotización y cotizantes del Régimen General (banco de datos) | monthly | 2018-01 | Spain |
+| [Base media de cotización de los trabajadores extranjeros](https://comovaespana.es/indicador/base-cotizacion-media-extranjeros/) | Seguridad Social, bases de cotización y cotizantes del Régimen General (banco de datos) | monthly | 2018-01 | Spain |
+| [Base media de cotización de los autónomos extranjeros](https://comovaespana.es/indicador/base-cotizacion-media-autonomos-extranjeros/) | Seguridad Social, bases de cotización y cotizantes del Régimen de Autónomos (banco de datos) | monthly | 2018-01 | Spain |
 | [Paro registrado](https://comovaespana.es/indicador/paro-registrado/) | SEPE (el último mes, de sus datos de avance; la serie larga, vía Banco de España, Boletín Estadístico 24.15) | monthly | 1933-07 | region, province, municipality |
 | [Paro registrado, mujeres](https://comovaespana.es/indicador/paro-registrado-mujeres/) | SEPE, paro registrado (series de sus datos de avance) | monthly | 2001-01 | region, province |
 | [Paro registrado, hombres](https://comovaespana.es/indicador/paro-registrado-hombres/) | SEPE, paro registrado (series de sus datos de avance) | monthly | 2001-01 | region, province |
@@ -234,6 +322,19 @@ The list is rebuilt every day from the server itself, so it always matches what 
 | [Bajas de demandas de empleo](https://comovaespana.es/indicador/bajas-demandas-empleo/) | SEPE, Estadística de demandantes de empleo, puestos de trabajo y colocaciones (el último mes, de su estadística mensual; la serie larga, vía Banco de España, Boletín Estadístico 24.16) | monthly | 2005-05 | Spain |
 | [Puestos de trabajo ofrecidos a los servicios públicos de empleo](https://comovaespana.es/indicador/puestos-trabajo-ofrecidos/) | SEPE, Estadística de demandantes de empleo, puestos de trabajo y colocaciones (el último mes, de su estadística mensual; la serie larga, vía Banco de España, Boletín Estadístico 24.16) | monthly | 2005-05 | Spain |
 | [Colocaciones registradas](https://comovaespana.es/indicador/colocaciones/) | SEPE, Estadística de demandantes de empleo, puestos de trabajo y colocaciones (el último mes, de su estadística mensual; la serie larga, vía Banco de España, Boletín Estadístico 24.16) | monthly | 2005-05 | Spain |
+| [Empleo según la Contabilidad Nacional, variación anual](https://comovaespana.es/indicador/empleo-contabilidad-nacional/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | EU average, EU countries |
+| [Empleo en la agricultura, variación anual](https://comovaespana.es/indicador/empleo-contabilidad-agricultura/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | EU average, EU countries |
+| [Empleo en la industria, variación anual](https://comovaespana.es/indicador/empleo-contabilidad-industria/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | EU average, EU countries |
+| [Empleo en la industria manufacturera, variación anual](https://comovaespana.es/indicador/empleo-contabilidad-industria-manufacturera/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | EU average, EU countries |
+| [Empleo en la construcción, variación anual](https://comovaespana.es/indicador/empleo-contabilidad-construccion/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | EU average, EU countries |
+| [Empleo en los servicios, variación anual](https://comovaespana.es/indicador/empleo-contabilidad-servicios/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | Spain |
+| [Empleo en el comercio, el transporte y la hostelería, variación anual](https://comovaespana.es/indicador/empleo-contabilidad-comercio-transporte-hosteleria/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | EU average, EU countries |
+| [Empleo en la información y las comunicaciones, variación anual](https://comovaespana.es/indicador/empleo-contabilidad-informacion-comunicaciones/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | EU average, EU countries |
+| [Empleo en las finanzas y los seguros, variación anual](https://comovaespana.es/indicador/empleo-contabilidad-financieras/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | EU average, EU countries |
+| [Empleo en las actividades inmobiliarias, variación anual](https://comovaespana.es/indicador/empleo-contabilidad-inmobiliarias/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | EU average, EU countries |
+| [Empleo en las actividades profesionales y administrativas, variación anual](https://comovaespana.es/indicador/empleo-contabilidad-profesionales/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | EU average, EU countries |
+| [Empleo en la administración pública, la educación y la sanidad, variación anual](https://comovaespana.es/indicador/empleo-contabilidad-administracion-publica/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | EU average, EU countries |
+| [Empleo en el ocio, la cultura y otros servicios, variación anual](https://comovaespana.es/indicador/empleo-contabilidad-actividades-artisticas/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | EU average, EU countries |
 | [Demandas por despido](https://comovaespana.es/indicador/demandas-despido/) | Consejo General del Poder Judicial, Efecto de la crisis en los órganos judiciales | quarterly | 2007-Q1 | region, province |
 | [Empleo temporal en el sector privado](https://comovaespana.es/indicador/temporalidad-sector-privado/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | region |
 | [Empleo temporal en el sector público](https://comovaespana.es/indicador/temporalidad-sector-publico/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | region |
@@ -254,7 +355,7 @@ The list is rebuilt every day from the server itself, so it always matches what 
 
 </details>
 
-<details><summary><b>Economy</b> (84)</summary>
+<details><summary><b>Economy</b> (104)</summary>
 
 | Indicator | Source | Frequency | Since | Also by |
 |---|---|---|---|---|
@@ -289,6 +390,18 @@ The list is rebuilt every day from the server itself, so it always matches what 
 | [Inversión, variación anual](https://comovaespana.es/indicador/pib-inversion/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | EU average, EU countries |
 | [Exportaciones, variación anual](https://comovaespana.es/indicador/pib-exportaciones/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | EU average, EU countries |
 | [Importaciones, variación anual](https://comovaespana.es/indicador/pib-importaciones/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | EU average, EU countries |
+| [Valor añadido de la agricultura, variación anual](https://comovaespana.es/indicador/vab-agricultura/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | EU average, EU countries |
+| [Valor añadido de la industria, variación anual](https://comovaespana.es/indicador/vab-industria/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | EU average, EU countries |
+| [Valor añadido de la industria manufacturera, variación anual](https://comovaespana.es/indicador/vab-industria-manufacturera/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | EU average, EU countries |
+| [Valor añadido de la construcción, variación anual](https://comovaespana.es/indicador/vab-construccion/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | EU average, EU countries |
+| [Valor añadido de los servicios, variación anual](https://comovaespana.es/indicador/vab-servicios/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | Spain |
+| [Valor añadido del comercio, el transporte y la hostelería, variación anual](https://comovaespana.es/indicador/vab-comercio-transporte-hosteleria/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | EU average, EU countries |
+| [Valor añadido de la información y las comunicaciones, variación anual](https://comovaespana.es/indicador/vab-informacion-comunicaciones/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | EU average, EU countries |
+| [Valor añadido de las finanzas y los seguros, variación anual](https://comovaespana.es/indicador/vab-financieras/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | EU average, EU countries |
+| [Valor añadido de las actividades inmobiliarias, variación anual](https://comovaespana.es/indicador/vab-inmobiliarias/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | EU average, EU countries |
+| [Valor añadido de las actividades profesionales y administrativas, variación anual](https://comovaespana.es/indicador/vab-profesionales/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | EU average, EU countries |
+| [Valor añadido de la administración pública, la educación y la sanidad, variación anual](https://comovaespana.es/indicador/vab-administracion-publica/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | EU average, EU countries |
+| [Valor añadido del ocio, la cultura y otros servicios, variación anual](https://comovaespana.es/indicador/vab-actividades-artisticas/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | EU average, EU countries |
 | [Consumo de los hogares](https://comovaespana.es/indicador/consumo-hogares-pib/) | Eurostat; el último año, INE (Contabilidad Nacional Trimestral, suma de los cuatro trimestres) | annual | 1995 | EU average, EU countries |
 | [Consumo público](https://comovaespana.es/indicador/consumo-publico-pib/) | Eurostat; el último año, INE (Contabilidad Nacional Trimestral, suma de los cuatro trimestres) | annual | 1995 | EU average, EU countries |
 | [Inversión](https://comovaespana.es/indicador/inversion-pib/) | Eurostat; el último año, INE (Contabilidad Nacional Trimestral, suma de los cuatro trimestres) | annual | 1995 | EU average, EU countries |
@@ -302,6 +415,14 @@ The list is rebuilt every day from the server itself, so it always matches what 
 | [Empresas que usan redes sociales](https://comovaespana.es/indicador/empresas-medios-sociales-pct/) | INE, Encuesta sobre el Uso de TIC y del Comercio Electrónico en las Empresas | annual | 2018 | region |
 | [Empresas que permiten el teletrabajo](https://comovaespana.es/indicador/empresas-teletrabajo-pct/) | INE, Encuesta sobre el Uso de TIC y del Comercio Electrónico en las Empresas | annual | 2021 | region |
 | [Empresas que pagan servicios en la nube](https://comovaespana.es/indicador/empresas-cloud-pct/) | INE, Encuesta sobre el Uso de TIC y del Comercio Electrónico en las Empresas | annual | 2018 | region |
+| [Microempresas con conexión a internet](https://comovaespana.es/indicador/microempresas-internet-pct/) | INE, Encuesta sobre el Uso de TIC y del Comercio Electrónico en las Empresas | annual | 2017 | region |
+| [Microempresas con especialistas en TIC](https://comovaespana.es/indicador/microempresas-especialistas-tic-pct/) | INE, Encuesta sobre el Uso de TIC y del Comercio Electrónico en las Empresas | annual | 2017 | region |
+| [Microempresas con página web](https://comovaespana.es/indicador/microempresas-web-pct/) | INE, Encuesta sobre el Uso de TIC y del Comercio Electrónico en las Empresas | annual | 2017 | region |
+| [Microempresas que usan redes sociales](https://comovaespana.es/indicador/microempresas-medios-sociales-pct/) | INE, Encuesta sobre el Uso de TIC y del Comercio Electrónico en las Empresas | annual | 2017 | region |
+| [Microempresas que pagan servicios en la nube](https://comovaespana.es/indicador/microempresas-cloud-pct/) | INE, Encuesta sobre el Uso de TIC y del Comercio Electrónico en las Empresas | annual | 2017 | region |
+| [Microempresas con internet por conexión fija](https://comovaespana.es/indicador/microempresas-conexion-fija-pct/) | INE, Encuesta sobre el Uso de TIC y del Comercio Electrónico en las Empresas | annual | 2021 | region |
+| [Microempresas con internet móvil](https://comovaespana.es/indicador/microempresas-banda-ancha-movil-pct/) | INE, Encuesta sobre el Uso de TIC y del Comercio Electrónico en las Empresas | annual | 2021 | region |
+| [Microempresas que usan inteligencia artificial](https://comovaespana.es/indicador/microempresas-ia-pct/) | INE, Encuesta sobre el Uso de TIC y del Comercio Electrónico en las Empresas | annual | 2025 | region |
 | [Empresas que analizan datos con su propio personal](https://comovaespana.es/indicador/empresas-analitica-datos-pct/) | INE, Encuesta sobre el Uso de TIC y del Comercio Electrónico en las Empresas | annual | 2023 | region |
 | [Empresas con programa de gestión integral (ERP)](https://comovaespana.es/indicador/empresas-erp-pct/) | INE, Encuesta sobre el Uso de TIC y del Comercio Electrónico en las Empresas | annual | 2023 | region |
 | [Empresas con programa de gestión de clientes (CRM)](https://comovaespana.es/indicador/empresas-crm-pct/) | INE, Encuesta sobre el Uso de TIC y del Comercio Electrónico en las Empresas | annual | 2023 | region |
@@ -345,11 +466,28 @@ The list is rebuilt every day from the server itself, so it always matches what 
 
 </details>
 
-<details><summary><b>Businesses and households</b> (102)</summary>
+<details><summary><b>Businesses and households</b> (119)</summary>
 
 | Indicator | Source | Frequency | Since | Also by |
 |---|---|---|---|---|
 | [Cuentas de cotización de empresas en la Seguridad Social](https://comovaespana.es/indicador/empresas-inscritas-ss/) | Seguridad Social, códigos de cuenta de cotización (banco de datos) | monthly | 1994-01 | Spain |
+| [Cuentas de cotización de empresas en la agricultura](https://comovaespana.es/indicador/cuentas-cotizacion-agricultura/) | Seguridad Social, códigos de cuenta de cotización (banco de datos) | monthly | 2009-01 | Spain |
+| [Cuentas de cotización de empresas en la industria](https://comovaespana.es/indicador/cuentas-cotizacion-industria/) | Seguridad Social, códigos de cuenta de cotización (banco de datos) | monthly | 2009-01 | Spain |
+| [Cuentas de cotización de empresas en la construcción](https://comovaespana.es/indicador/cuentas-cotizacion-construccion/) | Seguridad Social, códigos de cuenta de cotización (banco de datos) | monthly | 2009-01 | Spain |
+| [Cuentas de cotización de empresas en el comercio](https://comovaespana.es/indicador/cuentas-cotizacion-comercio/) | Seguridad Social, códigos de cuenta de cotización (banco de datos) | monthly | 2009-01 | Spain |
+| [Cuentas de cotización de empresas en el transporte](https://comovaespana.es/indicador/cuentas-cotizacion-transporte/) | Seguridad Social, códigos de cuenta de cotización (banco de datos) | monthly | 2009-01 | Spain |
+| [Cuentas de cotización de empresas en la hostelería](https://comovaespana.es/indicador/cuentas-cotizacion-hosteleria/) | Seguridad Social, códigos de cuenta de cotización (banco de datos) | monthly | 2009-01 | Spain |
+| [Cuentas de cotización de empresas en información y comunicaciones](https://comovaespana.es/indicador/cuentas-cotizacion-informacion-comunicaciones/) | Seguridad Social, códigos de cuenta de cotización (banco de datos) | monthly | 2009-01 | Spain |
+| [Cuentas de cotización de empresas en banca y seguros](https://comovaespana.es/indicador/cuentas-cotizacion-financieras/) | Seguridad Social, códigos de cuenta de cotización (banco de datos) | monthly | 2009-01 | Spain |
+| [Cuentas de cotización de empresas en actividades inmobiliarias](https://comovaespana.es/indicador/cuentas-cotizacion-inmobiliarias/) | Seguridad Social, códigos de cuenta de cotización (banco de datos) | monthly | 2009-01 | Spain |
+| [Cuentas de cotización de empresas en actividades profesionales, científicas y técnicas](https://comovaespana.es/indicador/cuentas-cotizacion-profesionales/) | Seguridad Social, códigos de cuenta de cotización (banco de datos) | monthly | 2009-01 | Spain |
+| [Cuentas de cotización de empresas en actividades administrativas y servicios auxiliares](https://comovaespana.es/indicador/cuentas-cotizacion-administrativas/) | Seguridad Social, códigos de cuenta de cotización (banco de datos) | monthly | 2009-01 | Spain |
+| [Cuentas de cotización de empresas en la Administración pública](https://comovaespana.es/indicador/cuentas-cotizacion-administracion-publica/) | Seguridad Social, códigos de cuenta de cotización (banco de datos) | monthly | 2009-01 | Spain |
+| [Cuentas de cotización de empresas en la educación](https://comovaespana.es/indicador/cuentas-cotizacion-educacion/) | Seguridad Social, códigos de cuenta de cotización (banco de datos) | monthly | 2009-01 | Spain |
+| [Cuentas de cotización de empresas en la sanidad y los servicios sociales](https://comovaespana.es/indicador/cuentas-cotizacion-sanidad-servicios-sociales/) | Seguridad Social, códigos de cuenta de cotización (banco de datos) | monthly | 2009-01 | Spain |
+| [Cuentas de cotización de empresas en actividades artísticas, recreativas y deportivas](https://comovaespana.es/indicador/cuentas-cotizacion-actividades-artisticas/) | Seguridad Social, códigos de cuenta de cotización (banco de datos) | monthly | 2009-01 | Spain |
+| [Cuentas de cotización de empresas en otros servicios](https://comovaespana.es/indicador/cuentas-cotizacion-otros-servicios/) | Seguridad Social, códigos de cuenta de cotización (banco de datos) | monthly | 2009-01 | Spain |
+| [Cuentas de cotización de empresas en los hogares](https://comovaespana.es/indicador/cuentas-cotizacion-hogares/) | Seguridad Social, códigos de cuenta de cotización (banco de datos) | monthly | 2009-01 | Spain |
 | [Empresas creadas](https://comovaespana.es/indicador/sociedades-creadas/) | INE, Estadística de Sociedades Mercantiles | monthly | 1995-01 | region |
 | [Turistas internacionales](https://comovaespana.es/indicador/turistas-extranjeros/) | INE, Movimientos Turísticos en Fronteras (FRONTUR) | monthly | 2015-10 | Spain |
 | [Visitantes internacionales](https://comovaespana.es/indicador/turistas-internacionales/) | INE, Movimientos Turísticos en Fronteras (FRONTUR) | monthly | 2015-10 | Spain |
@@ -893,11 +1031,17 @@ The list is rebuilt every day from the server itself, so it always matches what 
 
 </details>
 
-<details><summary><b>Public services</b> (173)</summary>
+<details><summary><b>Public services</b> (179)</summary>
 
 | Indicator | Source | Frequency | Since | Also by |
 |---|---|---|---|---|
-| [Cuidadores familiares de dependientes que cotizan a la Seguridad Social](https://comovaespana.es/indicador/cuidadores-no-profesionales/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2017-01 | Spain |
+| [Cuidadores familiares de dependientes que cotizan a la Seguridad Social](https://comovaespana.es/indicador/cuidadores-no-profesionales/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2017-01 | region |
+| [Mujeres entre los cuidadores familiares que cotizan](https://comovaespana.es/indicador/cuidadoras-no-profesionales-mujeres-pct/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2017-01 | Spain |
+| [Población cubierta por los servicios sociales municipales](https://comovaespana.es/indicador/servicios-sociales-cobertura-poblacion/) | Ministerio de Derechos Sociales, Consumo y Agenda 2030, Plan Concertado de Prestaciones Básicas de Servicios Sociales | annual | 1988 | Spain |
+| [Gasto en servicios sociales de atención primaria](https://comovaespana.es/indicador/servicios-sociales-gasto/) | Ministerio de Derechos Sociales, Consumo y Agenda 2030, Plan Concertado de Prestaciones Básicas de Servicios Sociales | annual | 1988 | Spain |
+| [Parte del gasto de servicios sociales que va a prestaciones](https://comovaespana.es/indicador/servicios-sociales-gasto-prestaciones-pct/) | Ministerio de Derechos Sociales, Consumo y Agenda 2030, Plan Concertado de Prestaciones Básicas de Servicios Sociales | annual | 1988 | Spain |
+| [Trabajadores de los servicios sociales municipales](https://comovaespana.es/indicador/servicios-sociales-personal/) | Ministerio de Derechos Sociales, Consumo y Agenda 2030, Plan Concertado de Prestaciones Básicas de Servicios Sociales | annual | 1988 | Spain |
+| [Centros de servicios sociales municipales](https://comovaespana.es/indicador/servicios-sociales-centros/) | Ministerio de Derechos Sociales, Consumo y Agenda 2030, Plan Concertado de Prestaciones Básicas de Servicios Sociales | annual | 1988 | Spain |
 | [Gasto público en sanidad](https://comovaespana.es/indicador/gasto-sanidad-pib/) | Eurostat; para los años que adelanta la IGAE, gasto por funciones de la IGAE y PIB del INE | annual | 1995 | EU average, EU countries |
 | [Gasto público en educación](https://comovaespana.es/indicador/gasto-educacion-pib/) | Eurostat; para los años que adelanta la IGAE, gasto por funciones de la IGAE y PIB del INE | annual | 1995 | EU average, EU countries |
 | [Abandono escolar temprano](https://comovaespana.es/indicador/abandono-escolar/) | Eurostat; el último año, Ministerio de Educación (EPA del INE) | annual | 1992 | region, EU average, EU countries |
