@@ -38,6 +38,7 @@ export const EJEMPLOS = {
   desde_que_naciste: {"ano": 1990},
   juego_mas_o_menos: {},
   juegos_del_dia: { juego: 'provincia' },
+  juego_libre: { juego: 'cadena', tema: 'alquiler-fotocasa' },
   calcular_tu_inflacion: {"lugar": "Madrid"},
   datos_a_fondo: {"tema": "piramide_de_poblacion"},
   glosario: {"termino": "IPC"},

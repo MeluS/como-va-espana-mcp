@@ -11,6 +11,8 @@ import { Aviso, VIA, sinVacios, enLenguas } from './comun.js';
 import { IDIOMA_CONVERSACION } from './herramientas.js';
 import { nacisteHref } from '../../src/i18n/paginas/naciste.ts';
 import { juegosHref } from '../../src/i18n/paginas/juegos.ts';
+import { cadena, temasCadena, contrarreloj, semillaNueva, semillaValida, VIDAS, SEGUNDOS } from '../../src/lib/juegos-libres.ts';
+import { libreHref } from '../../src/i18n/paginas/juegos-libres.ts';
 
 async function naciste(ctx, args) {
   const D = await cargar(ctx, '/desde-que-naciste/datos.json');
@@ -110,6 +112,45 @@ async function juegos(ctx, args) {
   return sinVacios(out);
 }
 
+// Juegos libres («Juega cuanto quieras»): partidas que salen de una semilla, las mismas que da la web con ese enlace.
+async function juegoLibre(ctx, args) {
+  const D = await cargar(ctx, '/juego/datos.json');
+  if (!D?.duelos?.length) throw new Aviso('Los juegos libres no están disponibles ahora mismo.');
+  const cual = args.juego === 'contrarreloj' ? 'contrarreloj' : 'cadena';
+  if (args.semilla != null && !semillaValida(String(args.semilla).toLowerCase())) throw new Aviso('La semilla son de 4 a 12 letras minúsculas o cifras, las de `?s=` en el enlace de un reto. Sin semilla sale una partida nueva.');
+  const semilla = args.semilla != null ? String(args.semilla).toLowerCase() : semillaNueva();
+  const n = Math.min(30, Math.max(3, Math.round(Number(args.preguntas ?? 10)) || 10));
+  if (cual === 'cadena') {
+    const temas = temasCadena(D);
+    if (args.tema && !temas.some((t) => t.id === args.tema)) throw new Aviso(`No hay cadena del tema «${args.tema}». Temas: ${temas.map((t) => t.id).join(', ')}.`);
+    const G = cadena(D, semilla, args.tema || undefined);
+    if (!G) throw new Aviso('Faltan datos para «La cadena» ahora mismo.');
+    const sufijo = `?s=${semilla}&t=${encodeURIComponent(G.tema)}`;
+    return sinVacios({
+      juego: 'La cadena', semilla, tema: G.tema, dato: `${G.nombre}${G.sufijo ?? ''}`, periodo: G.periodo, fuente: G.fuente, nota: G.nota ?? null,
+      como_jugar: `Es una cadena de comparaciones del mismo dato entre lugares. Da la cifra del primer lugar (\`referencia\`) y pregunta por el siguiente; espera la respuesta (una de las dos \`opciones\`) y solo entonces di si acierta con \`solucion\`, que lleva la cifra. El lugar recién descubierto es la referencia de la pregunta siguiente. La partida acaba al tercer fallo (${VIDAS} vidas) y el resultado es el número de aciertos. No enseñes \`respuesta\` ni \`solucion\` antes de que conteste. Si se acaban los eslabones, pide más con la misma \`semilla\` y \`preguntas\` más alto: salen los mismos y los siguientes.`,
+      eslabones: Array.from({ length: n }, (_, k) => G.eslabon(k)).map((e) => ({
+        numero: e.numero, referencia: `${e.a.n}: ${e.a.texto}`, pregunta: e.pregunta, opciones: [G.opciones.mas, G.opciones.menos], respuesta: G.opciones[e.respuesta], solucion: `${e.solucion} (${G.periodo})`,
+      })),
+      otros_temas: temas.map((t) => t.id),
+      enlace: `${SITE}/juegos/cadena/${sufijo}`, ...enLenguas(args.idioma, (l) => libreHref(l, 'cadena'), sufijo),
+      como_citar: `«La cadena», ${VIA} (${SITE}/juegos/cadena/), con el último dato de ${G.fuente} (${G.periodo}).`,
+    });
+  }
+  const preguntas = Array.from({ length: n }, (_, k) => contrarreloj(D, semilla, k)).filter(Boolean);
+  if (!preguntas.length) throw new Aviso('Faltan datos para «Contrarreloj» ahora mismo.');
+  return sinVacios({
+    juego: 'Contrarreloj', semilla,
+    como_jugar: `En la web son ${SEGUNDOS} segundos de preguntas seguidas; aquí, sin reloj, haz las preguntas de una en una y lo más deprisa que la persona quiera: enseña \`contexto\` y \`pregunta\`, espera una de las dos \`opciones\` y solo entonces di si acierta con \`solucion\`, su periodo y su fuente. No enseñes \`respuesta\` ni \`solucion\` antes. El resultado es el número de aciertos. Con la misma \`semilla\` salen las mismas preguntas que en el enlace.`,
+    preguntas: preguntas.map((p, k) => sinVacios({
+      numero: k + 1, tema: p.tema, contexto: p.contexto, pregunta: p.pregunta, opciones: [p.opciones.mas, p.opciones.menos],
+      respuesta: p.opciones[p.respuesta], solucion: p.solucion, periodo: p.periodo, fuente: p.fuente, nota: p.nota ?? null, enlace: p.enlace,
+    })),
+    enlace: `${SITE}/juegos/contrarreloj/?s=${semilla}`, ...enLenguas(args.idioma, (l) => libreHref(l, 'contrarreloj'), `?s=${semilla}`),
+    como_citar: `«Contrarreloj», ${VIA} (${SITE}/juegos/contrarreloj/), con los últimos datos de cada organismo.`,
+  });
+}
+
 export const NACISTE = [{
   nombre: 'desde_que_naciste',
   titulo: 'España desde que naciste: cuánto ha cambiado todo desde un año',
@@ -139,4 +180,16 @@ export const NACISTE = [{
     idioma: IDIOMA_CONVERSACION,
   }),
   hacer: juegos,
+}, {
+  nombre: 'juego_libre',
+  titulo: 'Juegos para repetir: La cadena y Contrarreloj',
+  descripcion: 'Los juegos de un jugador de la web que se repiten todas las veces que se quiera («Juega cuanto quieras», /juegos/), con el último dato publicado. «La cadena»: una serie de comparaciones del mismo dato entre provincias o comunidades («¿es el alquiler en Burgos más o menos caro que en Palencia?»), donde cada lugar descubierto es la referencia del siguiente, con tres vidas; se puede elegir el tema (alquiler según el Índice Inmobiliario Fotocasa, paro, renta, pensiones, esperanza de vida y unos cincuenta más). «Contrarreloj»: preguntas seguidas de más o menos sobre provincias y sobre España. Cada partida sale de una `semilla`: sin ella, una partida nueva cada vez; con la de un enlace de reto de la web (`?s=`), la misma partida que jugó quien reta. Trae cada pregunta con su respuesta, la solución con sus cifras, el periodo y la fuente. Úsalo cuando la persona quiera jugar más de una vez o seguir jugando tras los juegos del día: pregunta de una en una y no enseñes la respuesta antes de que conteste. Para los juegos de hoy, iguales para todos, `juego_mas_o_menos` y `juegos_del_dia`. «El mapa mudo» solo se juega en la web, tocando el mapa. `en_ingles` y `otras_lenguas` enlazan el juego en inglés, catalán, gallego y euskera (las preguntas de aquí van en castellano).',
+  entrada: z.object({
+    juego: z.enum(['cadena', 'contrarreloj']).optional().describe('«cadena» (por defecto) o «contrarreloj».'),
+    tema: z.string().max(60).optional().describe('Solo en «cadena»: el identificador del dato («alquiler-fotocasa», «tasa-paro», «renta-media», «pension-media», «esperanza-vida.ccaa»...). Sin él, lo elige la semilla. La respuesta trae la lista en `otros_temas`.'),
+    semilla: z.string().max(12).optional().describe('La partida: de 4 a 12 letras minúsculas o cifras (la de `?s=` en un enlace de reto). Sin ella, una partida nueva.'),
+    preguntas: z.coerce.number().int().min(3).max(30).optional().describe('Cuántas preguntas o eslabones traer (10 por defecto, 30 como mucho).'),
+    idioma: IDIOMA_CONVERSACION,
+  }),
+  hacer: juegoLibre,
 }];

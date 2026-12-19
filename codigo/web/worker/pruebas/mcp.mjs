@@ -1484,6 +1484,28 @@ await caso('juegos_del_dia', { juego: 'ano', fecha: '2026-12-12' }, 'ok', (o) =>
 await caso('juego_mas_o_menos', { idioma: 'ca' }, 'ok', (o) => assert.ok(o.otras_lenguas?.ca?.enlace?.endsWith('/ca/jocs/mes-o-menys/') && !o.en_ingles, `más o menos en catalán: ${JSON.stringify(o.otras_lenguas)}`));
 await caso('juego_mas_o_menos', { idioma: 'es' }, 'ok', (o) => assert.ok(!o.en_ingles && !o.otras_lenguas, 'en castellano, sin enlaces a otras lenguas'));
 await caso('juegos_del_dia', { fecha: '2026-12-01' }, 'aviso');
+// Juegos libres: la misma semilla da la misma partida; cada eslabón encadena con el anterior y lleva su cifra y el periodo.
+await caso('juego_libre', { juego: 'cadena', tema: 'alquiler-fotocasa', semilla: 'abc123', preguntas: 6 }, 'ok', (o) => {
+  assert.ok(o.eslabones.length === 6 && o.tema === 'alquiler-fotocasa' && o.periodo && /Fotocasa/.test(o.dato), `cadena: ${JSON.stringify(o).slice(0, 300)}`);
+  for (const [k, e] of o.eslabones.entries()) {
+    assert.ok(e.opciones.includes(e.respuesta) && e.solucion.includes(o.periodo) && e.pregunta.includes('¿'), `eslabón: ${JSON.stringify(e)}`);
+    if (k) assert.ok(o.eslabones[k - 1].solucion.startsWith(e.referencia.split(':')[0]), `no encadena: ${e.referencia} tras ${o.eslabones[k - 1].solucion}`);
+  }
+  assert.ok(o.enlace.endsWith('/juegos/cadena/?s=abc123&t=alquiler-fotocasa') && o.en_ingles?.enlace?.includes('/en/games/the-chain/?s=abc123'), o.enlace);
+});
+{
+  const a = await llamar('juego_libre', { juego: 'cadena', semilla: 'abc123', preguntas: 4 }), b = await llamar('juego_libre', { juego: 'cadena', semilla: 'abc123', preguntas: 8 });
+  assert.deepEqual(b.o.eslabones.slice(0, 4), a.o.eslabones, 'la misma semilla no da la misma cadena');
+}
+await caso('juego_libre', { juego: 'contrarreloj', semilla: 'abc123' }, 'ok', (o) => {
+  assert.ok(o.preguntas.length === 10 && new Set(o.preguntas.map((p) => p.tema)).size >= 8, 'contrarreloj repite temas');
+  for (const p of o.preguntas) assert.ok(p.opciones.includes(p.respuesta) && p.periodo && p.fuente && p.solucion.includes(p.periodo), `pregunta: ${JSON.stringify(p)}`);
+  for (const p of o.preguntas.filter((x) => /alquiler anunciado/i.test(x.tema))) assert.ok(/Fotocasa/.test(p.contexto + p.solucion), 'alquiler sin Fotocasa');
+});
+await caso('juego_libre', {}, 'ok', (o) => assert.ok(o.juego === 'La cadena' && /^[a-z0-9]{6}$/.test(o.semilla) && o.otros_temas.length > 20, 'sin argumentos: una cadena nueva'));
+await caso('juego_libre', { juego: 'cadena', tema: 'no-existe' }, 'aviso');
+await caso('juego_libre', { semilla: '¡hola!' }, 'aviso');
+await caso('juego_libre', { juego: 'contrarreloj', idioma: 'gl' }, 'ok', (o) => assert.ok(o.otras_lenguas?.gl?.enlace?.includes('/gl/xogos/contra-o-reloxo/?s=') && !o.en_ingles, JSON.stringify(o.otras_lenguas)));
 await caso('juego_mas_o_menos', { fecha: '2999-01-01' }, 'aviso');
 await caso('juego_mas_o_menos', { fecha: 'mañana' }, 'aviso');
 // «¿Dónde vivirías mejor?»: sin pesos no hay clasificación; con pesos, cada lugar con su porqué, el periodo y la fuente.

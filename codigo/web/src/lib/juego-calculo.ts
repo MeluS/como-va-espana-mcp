@@ -202,6 +202,25 @@ function tendencia(u: JuegoUmbral, r: () => number, numero: number, T?: TrJuegos
 }
 
 /**
+ * Una pregunta suelta para los juegos libres (lib/juegos-libres.ts): la misma para la misma semilla y el mismo número.
+ * El tema sale de una baraja fija de la semilla, así que no se repite hasta haber pasado por todos.
+ */
+export function preguntaLibre(D: JuegoDatos, semilla: string, k: number, T?: TrJuegos): JuegoPregunta | null {
+  const mezcla = azar(`libre:${semilla}`);
+  const cartas: { tipo: 'duelo' | 'umbral' | 'tendencia'; x: JuegoDuelo | JuegoUmbral }[] = [
+    ...D.duelos.map((x) => ({ tipo: 'duelo' as const, x })), ...D.umbrales.map((x) => ({ tipo: 'umbral' as const, x })), ...D.umbrales.map((x) => ({ tipo: 'tendencia' as const, x })),
+  ];
+  for (let i = cartas.length - 1; i > 0; i--) { const j = Math.floor(mezcla() * (i + 1)); [cartas[i], cartas[j]] = [cartas[j], cartas[i]]; }
+  const r = azar(`libre:${semilla}:${k}`);
+  for (let salto = 0; salto < cartas.length; salto++) {
+    const c = cartas[(k + salto * 7) % cartas.length];
+    const p = c.tipo === 'duelo' ? duelo(c.x as JuegoDuelo, r, k + 1, T) : c.tipo === 'umbral' ? umbral(c.x as JuegoUmbral, r, k + 1, T) : tendencia(c.x as JuegoUmbral, r, k + 1, T);
+    if (p) return p;
+  }
+  return null;
+}
+
+/**
  * Las cinco preguntas de un día: dos duelos, una contra una cifra, una de «¿ha subido o bajado?» y otra de cualquier
  * tipo, de cinco temas distintos, en orden repetible. Los temas van en una rueda fija que avanza cada día, para que
  * no se repitan hasta haber pasado por todos; lo que cambia al azar del día es el lugar, la cifra y el plazo.
