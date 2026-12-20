@@ -102,6 +102,7 @@ export const UNIDADES: Record<string, [string, string, string, string]> = {
   '% de 0 a 64 años': ['% of people aged 0 to 64', '% de 0 a 64 anys', '% de 0 a 64 anos', '0 eta 64 urte artekoen gainean'],
   'empresas': ['companies', 'empreses', 'empresas', 'enpresa'],
   'enfermeras y enfermeros': ['nurses', 'infermeres i infermers', 'enfermeiras e enfermeiros', 'erizain'],
+  'establecimientos': ['establishments', 'establiments', 'establecementos', 'establezimendu'],
   'estaciones base': ['base stations', 'estacions base', 'estacións base', 'oinarrizko estazio'],
   'estudiantes': ['students', 'estudiants', 'estudantes', 'ikasle'],
   'euros al año': ['euros a year', 'euros l\'any', 'euros ao ano', 'euro urtean'],
