@@ -122,6 +122,7 @@ export const UNIDADES: Record<string, [string, string, string, string]> = {
   'hectáreas': ['hectares', 'hectàrees', 'hectáreas', 'hektarea'],
   'hijos': ['children per woman', 'fills per dona', 'fillos por muller', 'seme-alaba emakumeko'],
   'hipotecas': ['mortgages', 'hipoteques', 'hipotecas', 'hipoteka'],
+  'fincas': ['properties', 'finques', 'fincas', 'finka'],
   'hogares': ['households', 'llars', 'fogares', 'etxe'],
   'horas al mes': ['hours a month', 'hores al mes', 'horas ao mes', 'ordu hilean'],
   'horas/año': ['hours/year', 'hores/any', 'horas/ano', 'ordu/urte'],
