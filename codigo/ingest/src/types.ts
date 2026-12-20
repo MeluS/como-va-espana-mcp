@@ -75,7 +75,8 @@ export type Fetch =
   | { kind: "ine-tpx"; table: number; match: string[]; scale?: number; yearVar?: boolean; yearNote?: string }
   | { kind: "eurostat"; dataset: string; filters: Record<string, string>; geo: string }
   | { kind: "ecb"; key: string }
-  | { kind: "bde"; table: string; code: string; scale?: number }
+  // trimestral: el cuadro llama «mensual» a una serie que solo tiene datos a fin de trimestre (crédito por finalidades).
+  | { kind: "bde"; table: string; code: string; scale?: number; trimestral?: boolean }
   | { kind: "diff"; a: Fetch; b: Fetch; scale?: number }
   /** Suma de varias series, en los periodos que tienen todas (p. ej. salud «muy buena» + «buena»). */
   | { kind: "suma"; of: Fetch[] }

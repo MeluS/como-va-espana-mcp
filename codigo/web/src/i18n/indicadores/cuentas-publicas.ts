@@ -712,4 +712,22 @@ export default {
     gl: ["Gasto en protección social despois de impostos", "Gasto en protección social en porcentaxe do PIB despois de restar os impostos e cotizacións que pagan os que cobran as prestacións (por exemplo, o IRPF das pensións). Sae das contas europeas de protección social (SEEPROS), que elabora España co método común da UE; publícao Eurostat."],
     eu: ["Zergen ondoko babes sozialeko gastua", "Babes sozialeko gastua BPGaren ehunekotan, prestazioak jasotzen dituztenek ordaintzen dituzten zergak eta kotizazioak kenduta (adibidez, pentsioen PFEZ). Babes sozialeko Europako kontuetatik dator (SEEPROS), Espainiak EBko metodo komunarekin egiten dituenak; Eurostatek argitaratzen du."],
   },
+  "letras-tesoro-hogares": {
+    en: ["Treasury bills held by households", "Face value of Treasury bills (central government debt of one year or less) held by households and non-profit institutions at the end of the month, in billions of euros."],
+    ca: ["Lletres del Tresor en mans de les llars", "Valor nominal de les Lletres del Tresor (deute de l'Estat a un any o menys) que tenen les famílies i les institucions sense ànim de lucre a final de mes, en milers de milions d'euros."],
+    gl: ["Letras do Tesouro en mans dos fogares", "Valor nominal das Letras do Tesouro (débeda do Estado a un ano ou menos) que teñen as familias e as institucións sen fins de lucro a fin de mes, en miles de millóns de euros."],
+    eu: ["Etxeen esku dauden Altxorraren letrak", "Familiek eta irabazi-asmorik gabeko erakundeek hilabete amaieran dituzten Altxorraren letren (urtebete edo gutxiagoko Estatuaren zorra) balio nominala, mila milioi eurotan."],
+  },
+  "bonos-estado-hogares": {
+    en: ["Government bonds held by households", "Face value of government bonds (debt of more than one year) held by households and non-profit institutions at the end of the month, in billions of euros."],
+    ca: ["Bons i obligacions de l'Estat en mans de les llars", "Valor nominal dels bons i obligacions de l'Estat (deute a més d'un any) que tenen les famílies i les institucions sense ànim de lucre a final de mes, en milers de milions d'euros."],
+    gl: ["Bonos e obrigas do Estado en mans dos fogares", "Valor nominal dos bonos e obrigas do Estado (débeda a máis dun ano) que teñen as familias e as institucións sen fins de lucro a fin de mes, en miles de millóns de euros."],
+    eu: ["Etxeen esku dauden Estatuaren bonuak eta obligazioak", "Familiek eta irabazi-asmorik gabeko erakundeek hilabete amaieran dituzten Estatuaren bonu eta obligazioen (urtebete baino gehiagoko zorra) balio nominala, mila milioi eurotan."],
+  },
+  "bonos-estado-bancos": {
+    en: ["Government bonds held by banks", "Face value of government bonds held by Spanish banks and other credit institutions (excluding the Bank of Spain and money market funds) at the end of the month, in billions of euros."],
+    ca: ["Bons i obligacions de l'Estat en mans dels bancs", "Valor nominal dels bons i obligacions de l'Estat que tenen els bancs i altres entitats de crèdit espanyoles (sense el Banc d'Espanya ni els fons monetaris) a final de mes, en milers de milions d'euros."],
+    gl: ["Bonos e obrigas do Estado en mans dos bancos", "Valor nominal dos bonos e obrigas do Estado que teñen os bancos e demais entidades de crédito españolas (sen o Banco de España nin os fondos monetarios) a fin de mes, en miles de millóns de euros."],
+    eu: ["Bankuen esku dauden Estatuaren bonuak eta obligazioak", "Espainiako bankuek eta gainerako kreditu-erakundeek (Espainiako Bankua eta diru-funtsak kanpo) hilabete amaieran dituzten Estatuaren bonu eta obligazioen balio nominala, mila milioi eurotan."],
+  },
 } satisfies Record<string, Fila>;
