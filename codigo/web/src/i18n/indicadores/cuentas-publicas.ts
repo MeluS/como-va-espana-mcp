@@ -544,4 +544,10 @@ export default {
     gl: ["Dotacións do MEI ao Fondo de Reserva", "O que entra cada ano no Fondo de Reserva da Seguridade Social polo Mecanismo de Equidade Interxeracional (MEI), a cotización adicional que empresas e traballadores pagan desde 2023 para reforzar o «peto das pensións». É a diferenza entre o acumulado a fin dun ano e a fin do anterior, segundo o informe anual ás Cortes."],
     eu: ["MEIren ekarpenak Erreserba Funtsera", "Belaunaldien arteko Ekitate Mekanismoaren (MEI) bidez urtero Gizarte Segurantzaren Erreserba Funtsean sartzen dena: enpresek eta langileek 2023tik «pentsioen itsulapikoa» indartzeko ordaintzen duten kotizazio gehigarria. Urte baten amaieran eta aurrekoaren amaieran metatutakoaren arteko aldea da, Gorteetarako urteko txostenaren arabera."],
   },
+  "deficit-trimestral-pib": {
+    en: ["Government balance each quarter", "Difference between what general government takes in and what it spends each quarter, as a percentage of GDP. Negative means a deficit. Seasonally and calendar adjusted data, according to the INE's Quarterly Non-Financial Accounts for Institutional Sectors."],
+    ca: ["Saldo públic de cada trimestre", "Diferència entre el que ingressen i el que gasten les administracions públiques cada trimestre, en percentatge del PIB. Negatiu vol dir dèficit. Dades corregides d'estacionalitat i calendari, segons els Comptes Trimestrals no Financers dels Sectors Institucionals de l'INE."],
+    gl: ["Saldo público de cada trimestre", "Diferenza entre o que ingresan e o que gastan as administracións públicas en cada trimestre, en porcentaxe do PIB. Negativo significa déficit. Datos corrixidos de estacionalidade e calendario, segundo as Contas Trimestrais non Financeiras dos Sectores Institucionais do INE."],
+    eu: ["Saldo publikoa hiruhilekoz", "Administrazio publikoek hiruhileko bakoitzean jasotzen eta gastatzen dutenaren arteko aldea, BPGaren ehunekotan. Negatiboak defizita esan nahi du. Urtaroaren eta egutegiaren arabera zuzendutako datuak, INEren Sektore Instituzionalen Hiruhileko Kontu ez-Finantzarioen arabera."],
+  },
 } satisfies Record<string, Fila>;
