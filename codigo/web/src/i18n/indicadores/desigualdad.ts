@@ -406,4 +406,22 @@ export default {
     gl: ["Ingresos netos medios por fogar", "Ingresos netos que entran nun fogar nun ano, de media, segundo a Enquisa de Condicións de Vida. Os ingresos son os do ano anterior á enquisa."],
     eu: ["Batez besteko diru-sarrera garbiak etxeko", "Etxe batean urtean sartzen diren batez besteko diru-sarrera garbiak, Bizi Baldintzen Inkestaren arabera. Diru-sarrerak inkestaren aurreko urtekoak dira."],
   },
+  "mujeres-parlamento-pct": {
+    en: ["Women in the national parliament", "Share of seats in the Spanish Congress and Senate held by women. Compiled by the European Institute for Gender Equality and published by Eurostat."],
+    ca: ["Dones al Congrés i al Senat", "Part dels escons del Congrés i el Senat que ocupen dones. Ho recull l'Institut Europeu de la Igualtat de Gènere i ho publica Eurostat."],
+    gl: ["Mulleres no Congreso e no Senado", "Parte dos escanos do Congreso e o Senado que ocupan mulleres. Recólleo o Instituto Europeo da Igualdade de Xénero e publícao Eurostat."],
+    eu: ["Emakumeak Kongresuan eta Senatuan", "Kongresuko eta Senatuko eserlekuetatik emakumeek betetzen dutenen zatia. Genero Berdintasunerako Europako Institutuak biltzen du eta Eurostatek argitaratzen du."],
+  },
+  "mujeres-gobierno-pct": {
+    en: ["Women in the national government", "Share of members of the Spanish government (prime minister and ministers) who are women. Compiled by the European Institute for Gender Equality and published by Eurostat."],
+    ca: ["Dones al Govern", "Part dels membres del Govern d'Espanya (presidència i ministeris) que són dones. Ho recull l'Institut Europeu de la Igualtat de Gènere i ho publica Eurostat."],
+    gl: ["Mulleres no Goberno", "Parte dos membros do Goberno de España (presidencia e ministerios) que son mulleres. Recólleo o Instituto Europeo da Igualdade de Xénero e publícao Eurostat."],
+    eu: ["Emakumeak Gobernuan", "Espainiako Gobernuko kideetatik (presidentetza eta ministerioak) emakumeak direnen zatia. Genero Berdintasunerako Europako Institutuak biltzen du eta Eurostatek argitaratzen du."],
+  },
+  "mujeres-consejos-empresas-pct": {
+    en: ["Women on the boards of large companies", "Share of board seats in Spain's largest listed companies held by women. Compiled by the European Institute for Gender Equality and published by Eurostat."],
+    ca: ["Dones als consells de les grans empreses", "Part dels llocs dels consells d'administració de les empreses cotitzades més grans d'Espanya que ocupen dones. Ho recull l'Institut Europeu de la Igualtat de Gènere i ho publica Eurostat."],
+    gl: ["Mulleres nos consellos das grandes empresas", "Parte dos postos dos consellos de administración das maiores empresas cotizadas de España que ocupan mulleres. Recólleo o Instituto Europeo da Igualdade de Xénero e publícao Eurostat."],
+    eu: ["Emakumeak enpresa handien kontseiluetan", "Espainiako burtsan kotizatzen duten enpresa handienen administrazio-kontseiluetako postuetatik emakumeek betetzen dutenen zatia. Genero Berdintasunerako Europako Institutuak biltzen du eta Eurostatek argitaratzen du."],
+  },
 } satisfies Record<string, Fila>;
