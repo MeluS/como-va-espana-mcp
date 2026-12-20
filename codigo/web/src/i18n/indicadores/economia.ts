@@ -1636,4 +1636,22 @@ export default {
     gl: ["Expectativas de prezos dos empresarios do resto de servizos", "Diferenza, en puntos, entre os xerentes de establecementos do resto de servizos que prevén subir os seus prezos no trimestre que comeza e os que prevén baixalos. Por riba de cero, máis empresas pensan subilos ca baixalos."],
     eu: ["Enpresaburuen prezio-itxaropenak (gainerako zerbitzuetako sektorea)", "Hasten ari den hiruhilekoan prezioak igotzea aurreikusten duten establezimenduetako kudeatzaileen (gainerako zerbitzuetako sektorea) eta jaistea aurreikusten dutenen arteko aldea, puntutan. Zerotik gora, enpresa gehiagok pentsatzen dute igotzea jaistea baino."],
   },
+  "produccion-construccion-edificios": {
+    en: ["Building construction output, annual change", "How much activity in building construction has changed over a year, in volume (without the effect of prices). Not adjusted for working days."],
+    ca: ["Producció de la construcció d'edificis, variació anual", "Quant ha canviat en un any l'activitat de la construcció d'edificis, en volum (sense l'efecte dels preus). Sense corregir els dies laborables."],
+    gl: ["Produción da construción de edificios, variación anual", "Canto cambiou nun ano a actividade de a construción de edificios, en volume (sen o efecto dos prezos). Sen corrixir os días laborables."],
+    eu: ["Eraikinen eraikuntzaren ekoizpena, urteko aldakuntza", "Urtebetean zenbat aldatu den eraikinen eraikuntzaren jarduera, bolumenean (prezioen eraginik gabe). Lanegunak zuzendu gabe."],
+  },
+  "produccion-construccion-ingenieria-civil": {
+    en: ["Civil engineering output, annual change", "How much activity in civil engineering (roads, railways, networks) has changed over a year, in volume (without the effect of prices). Not adjusted for working days."],
+    ca: ["Producció de l'obra civil, variació anual", "Quant ha canviat en un any l'activitat de l'obra civil (carreteres, vies, xarxes), en volum (sense l'efecte dels preus). Sense corregir els dies laborables."],
+    gl: ["Produción da obra civil, variación anual", "Canto cambiou nun ano a actividade de a obra civil (estradas, vías, redes), en volume (sen o efecto dos prezos). Sen corrixir os días laborables."],
+    eu: ["Obra zibilaren ekoizpena, urteko aldakuntza", "Urtebetean zenbat aldatu den obra zibilaren (errepideak, bideak, sareak) jarduera, bolumenean (prezioen eraginik gabe). Lanegunak zuzendu gabe."],
+  },
+  "produccion-construccion-especializada": {
+    en: ["Specialised construction output, annual change", "How much activity in specialised construction activities (installations, finishing, demolition) has changed over a year, in volume (without the effect of prices). Not adjusted for working days."],
+    ca: ["Producció de la construcció especialitzada, variació anual", "Quant ha canviat en un any l'activitat de les activitats de construcció especialitzada (instal·lacions, acabats, enderrocs), en volum (sense l'efecte dels preus). Sense corregir els dies laborables."],
+    gl: ["Produción da construción especializada, variación anual", "Canto cambiou nun ano a actividade de as actividades de construción especializada (instalacións, acabados, demolicións), en volume (sen o efecto dos prezos). Sen corrixir os días laborables."],
+    eu: ["Eraikuntza espezializatuaren ekoizpena, urteko aldakuntza", "Urtebetean zenbat aldatu den eraikuntza espezializatuaren (instalazioak, akaberak, eraispenak) jarduera, bolumenean (prezioen eraginik gabe). Lanegunak zuzendu gabe."],
+  },
 } satisfies Record<string, Fila>;
