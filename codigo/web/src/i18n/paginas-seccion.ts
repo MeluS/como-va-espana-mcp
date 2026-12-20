@@ -256,6 +256,8 @@ export const TEXTOS_SECCION: Record<string, Cuatro> = {
   'Paro de larga duración por edad y estudios': ['Long-term unemployment by age and education', "Atur de llarga durada per edat i estudis", 'Paro de longa duración por idade e estudos', 'Iraupen luzeko langabezia, adinaren eta ikasketen arabera'],
   'Por qué no trabajan ni buscan trabajo': ['Why people neither work nor look for work', 'Per què no treballen ni busquen feina', 'Por que non traballan nin buscan traballo', 'Zergatik ez duten lanik egiten ez lan bila dabiltzan'],
   'Cuántos trabajan por cuenta ajena': ['How many are employees', "Quants treballen per compte d'altri", 'Cantos traballan por conta allea', 'Zenbatek egiten duten lan besteren kontura'],
+  'La temporalidad por sexo y edad': ['Temporary employment by sex and age', 'La temporalitat per sexe i edat', 'A temporalidade por sexo e idade', 'Behin-behinekotasuna, sexuaren eta adinaren arabera'],
+  'Asalariados por tipo de contrato': ['Employees by type of contract', 'Assalariats per tipus de contracte', 'Asalariados por tipo de contrato', 'Soldatapekoak, kontratu motaren arabera'],
   'Crecimiento': ['Growth', 'Creixement', 'Crecemento', 'Hazkundea'],
   'Industria y construcción, mes a mes': ['Industry and construction, month by month', 'Indústria i construcció, mes a mes', 'Industria e construción, mes a mes', 'Industria eta eraikuntza, hilabetez hilabete'],
   'Comercio electrónico de las empresas': ['E-commerce by companies', 'Comerç electrònic de les empreses', 'Comercio electrónico das empresas', 'Enpresen merkataritza elektronikoa'],
