@@ -215,6 +215,8 @@ export const TEXTOS_SECCION: Record<string, Cuatro> = {
   'La producción de cada industria': ['Output of each industry', 'La producció de cada indústria', 'A produción de cada industria', 'Industria bakoitzaren ekoizpena'],
   'Precios de cada industria': ['Prices of each industry', 'Preus de cada indústria', 'Prezos de cada industria', 'Industria bakoitzaren prezioak'],
   'Las ventas de cada industria': ['Turnover of each industry', 'Les vendes de cada indústria', 'As vendas de cada industria', 'Industria bakoitzaren salmentak'],
+  'Precios de cada servicio a empresas': ['Prices of each business service', 'Preus de cada servei a empreses', 'Prezos de cada servizo a empresas', 'Enpresentzako zerbitzu bakoitzaren prezioak'],
+  'El IPC por subgrupos': ['The CPI by subgroup', "L'IPC per subgrups", 'O IPC por subgrupos', 'KPIa azpitaldeka'],
   'Crecimiento': ['Growth', 'Creixement', 'Crecemento', 'Hazkundea'],
   'Industria y construcción, mes a mes': ['Industry and construction, month by month', 'Indústria i construcció, mes a mes', 'Industria e construción, mes a mes', 'Industria eta eraikuntza, hilabetez hilabete'],
   'Comercio electrónico de las empresas': ['E-commerce by companies', 'Comerç electrònic de les empreses', 'Comercio electrónico das empresas', 'Enpresen merkataritza elektronikoa'],
