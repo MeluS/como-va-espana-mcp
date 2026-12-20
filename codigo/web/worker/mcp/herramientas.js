@@ -1267,6 +1267,34 @@ async function consultarTerritorio(ctx, args) {
         avisar();
       }
     }
+    // Una sección entera de una comunidad (empleo pasa de 130 datos) también puede rozar MAX_TEXTO. Con `seccion` cada dato
+    // conserva su cifra exacta, unidad, periodo, fuente completa y la cifra de España; solo se quitan, por pasos, la descripción
+    // larga del código de la serie, el dato de hace un año, lo que repite `texto` (el periodo en palabras) y el código de la serie, que da `indicador`.
+    // Si ni así cabe, se dejan fuera las últimas filas y `aviso_de_tamano` dice cuáles pedir con `indicador`.
+    if (seccion && JSON.stringify(out).length > FICHA_ENTERA_MAX) {
+      const corto = (c) => (typeof c === 'string' && c.length > 60 ? c.replace(/^(\S+ \S+) \(.*?(?: \(([^()]+)\))?$/, (_, a, org) => (org ? `${a} (${org})` : a)) : c);
+      const pasos = [
+        ['la descripción larga del código de la serie (queda el número de serie o tabla)', (f) => (f.codigo_serie ? { ...f, codigo_serie: corto(f.codigo_serie) } : f)],
+        ['`hace_un_anio`', ({ hace_un_anio: _h, ...f }) => f],
+        ['el periodo en palabras (sigue en `texto`)', ({ periodo: _q, ...f }) => f],
+        ['el código de la serie (lo da `indicador`)', ({ codigo_serie: _c, ...f }) => f],
+      ];
+      const quitados = [];
+      for (const [que, quitar] of pasos) {
+        if (JSON.stringify(out).length + 400 <= FICHA_ENTERA_MAX) break;
+        out.datos = out.datos.map(quitar);
+        quitados.push(que);
+      }
+      const fuera = [];
+      const avisar = () => {
+        out.aviso_de_tamano = `Para que la sección quepa en una respuesta, las filas van sin ${quitados.join('; ')}${fuera.length ? `, y faltan ${fuera.length} datos: pídelos con \`indicador\` (${fuera.join(', ')})` : ''}.`;
+      };
+      avisar();
+      while (JSON.stringify(out).length > FICHA_ENTERA_MAX && out.datos.length) {
+        fuera.unshift(out.datos.pop().indicador);
+        avisar();
+      }
+    }
     return out;
   }
 
