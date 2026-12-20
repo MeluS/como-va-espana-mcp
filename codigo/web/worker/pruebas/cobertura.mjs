@@ -855,6 +855,8 @@ async function territorios() {
       for (const f of r.o.faltan_por_seccion ?? []) {
         const s = await llamar('consultar_territorio', { lugar: reg.n, tipo, seccion: f.seccion });
         if (s.error) { falla(`${reg.n}: consultar_territorio con seccion «${f.seccion}» da error: ${s.error}`); continue; }
+        // Una sección que no cabe en una respuesta va en `partes`: se piden todas.
+        for (let parte = 2; parte <= (s.o.partes ?? 1); parte++) s.o.datos.push(...((await llamar('consultar_territorio', { lugar: reg.n, tipo, seccion: f.seccion, parte })).o?.datos ?? []));
         for (const d of s.o.datos ?? []) if (!mcp.has(d.indicador)) mcp.set(d.indicador, periodoFila(d));
       }
       for (const [idInd, w] of web) {

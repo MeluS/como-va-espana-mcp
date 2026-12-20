@@ -194,7 +194,10 @@ async function buscarCatalogo(ctx, args) {
   // título y, a igualdad, las más nuevas del INE (su número es más alto).
   filas.sort((a, b) => a.r[4] - b.r[4] || b.ex - a.ex || b.puntos - a.puntos || (a.org === 'ine' && b.org === 'ine' ? Number(b.r[0]) - Number(a.r[0]) : 0));
   const ix = await cargarIndice(ctx);
-  const curadas = [...new Set(filas.filter((f) => f.ex).slice(0, 40).flatMap(({ r }) => r[5] ?? []))].slice(0, 6).map((id) => ix.porId.get(id)).filter(Boolean);
+  // El indicador que se llama como la consulta va primero: una tabla con muchos desgloses no lo deja fuera de los seis.
+  const llano = (s) => String(s ?? '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim();
+  const candidatas = [...new Set(filas.filter((f) => f.ex).slice(0, 40).flatMap(({ r }) => r[5] ?? []))].map((id) => ix.porId.get(id)).filter(Boolean);
+  const curadas = [...candidatas.filter((x) => llano(x.n) === llano(q)), ...candidatas.filter((x) => llano(x.n) !== llano(q))].slice(0, 6);
   const meta = await cargarCurados(ctx);
   const PER = { M: 'mensual', Q: 'trimestral', S: 'semestral', A: 'anual', W: 'semanal', D: 'diaria' };
   const res = filas.slice(0, limite).map(({ org, r }) => {

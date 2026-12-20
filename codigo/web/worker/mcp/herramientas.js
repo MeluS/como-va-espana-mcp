@@ -10,6 +10,7 @@ import { avisoEurostat } from '../../src/lib/metodologia-eurostat.ts';
 // Las cifras se escriben con las mismas funciones que usan las páginas (src/lib/), así que coinciden con la web.
 import { z } from 'zod';
 import { SALIDA_INDICADOR, SALIDA_TERRITORIO, SALIDA_BUSCAR, SALIDA_COMPARAR, SALIDA_ULTIMOS } from './contratos.js';
+import { MAX_TEXTO } from './limites.js';
 import { diaValido, pideIsla, islaConParoIstac, visorParoIstac, parse, norm, placeKey, puntosMunicipales, enlaceObservacion } from '../../src/lib/preguntas.ts';
 import { periodOf, periodLabel, computeDelta, esVut, observacionesVut, fmtNumber, tNum, signOf, datoAntiguo, haceCuanto, mesesDe, datoDe } from '../../src/lib/format.ts';
 import { notaEurostat, SITE, SITE_NAME, LICENSE, indicatorUrl, citeText, valueText } from '../../src/lib/reuse.ts';
@@ -1267,33 +1268,37 @@ async function consultarTerritorio(ctx, args) {
         avisar();
       }
     }
-    // Una sección entera de una comunidad (empleo pasa de 130 datos) también puede rozar MAX_TEXTO. Con `seccion` cada dato
-    // conserva su cifra exacta, unidad, periodo, fuente completa y la cifra de España; solo se quitan, por pasos, la descripción
-    // larga del código de la serie, el dato de hace un año, lo que repite `texto` (el periodo en palabras) y el código de la serie, que da `indicador`.
-    // Si ni así cabe, se dejan fuera las últimas filas y `aviso_de_tamano` dice cuáles pedir con `indicador`.
-    if (seccion && JSON.stringify(out).length > FICHA_ENTERA_MAX) {
+    // Una sección entera de una comunidad (empleo pasa de 140 datos) no siempre cabe en una respuesta. Con `seccion` cada
+    // dato conserva su cifra exacta, unidad, periodo, fuente completa, la cifra de España y el código de la serie; si no
+    // cabe, primero se recorta la descripción larga del código y se quita el dato de hace un año y, si aun así no cabe, la
+    // sección se parte en `partes` que se piden con `parte`. Ningún dato se queda sin forma de llegar a él.
+    if (seccion) {
       const corto = (c) => (typeof c === 'string' && c.length > 60 ? c.replace(/^(\S+ \S+) \(.*?(?: \(([^()]+)\))?$/, (_, a, org) => (org ? `${a} (${org})` : a)) : c);
-      const pasos = [
-        ['la descripción larga del código de la serie (queda el número de serie o tabla)', (f) => (f.codigo_serie ? { ...f, codigo_serie: corto(f.codigo_serie) } : f)],
-        ['`hace_un_anio`', ({ hace_un_anio: _h, ...f }) => f],
-        ['el periodo en palabras (sigue en `texto`)', ({ periodo: _q, ...f }) => f],
-        ['el código de la serie (lo da `indicador`)', ({ codigo_serie: _c, ...f }) => f],
-      ];
       const quitados = [];
-      for (const [que, quitar] of pasos) {
-        if (JSON.stringify(out).length + 400 <= FICHA_ENTERA_MAX) break;
-        out.datos = out.datos.map(quitar);
-        quitados.push(que);
+      if (JSON.stringify(out).length > FICHA_ENTERA_MAX) {
+        out.datos = out.datos.map(({ hace_un_anio: _h, ...f }) => (f.codigo_serie ? { ...f, codigo_serie: corto(f.codigo_serie) } : f));
+        quitados.push('la descripción larga del código de la serie (queda el número de serie o tabla)', '`hace_un_anio`');
       }
-      const fuera = [];
-      const avisar = () => {
-        out.aviso_de_tamano = `Para que la sección quepa en una respuesta, las filas van sin ${quitados.join('; ')}${fuera.length ? `, y faltan ${fuera.length} datos: pídelos con \`indicador\` (${fuera.join(', ')})` : ''}.`;
-      };
-      avisar();
-      while (JSON.stringify(out).length > FICHA_ENTERA_MAX && out.datos.length) {
-        fuera.unshift(out.datos.pop().indicador);
-        avisar();
-      }
+      const sin = quitados.length ? ` Las filas van sin ${quitados.join(' ni ')}.` : '';
+      if (JSON.stringify(out).length + 400 > FICHA_ENTERA_MAX) {
+        const filas = out.datos;
+        out.datos = [];
+        const base = JSON.stringify(out).length + 700 + sin.length;
+        const trozos = [[]];
+        let peso = base;
+        for (const f of filas) {
+          const p = JSON.stringify(f).length + 1;
+          if (trozos.at(-1).length && peso + p > FICHA_ENTERA_MAX) { trozos.push([]); peso = base; }
+          trozos.at(-1).push(f);
+          peso += p;
+        }
+        const pedida = Math.max(1, Math.trunc(Number(args.parte) || 1));
+        const k = Math.min(pedida, trozos.length);
+        out.datos = trozos[k - 1];
+        out.parte = k;
+        out.partes = trozos.length;
+        out.aviso_de_tamano = `La sección tiene ${filas.length} datos y va en ${trozos.length} partes para caber en una respuesta: esta es la parte ${k} (${out.datos.length} datos)${k < trozos.length ? `; la siguiente se pide con \`parte: ${k + 1}\`` : ''}.${pedida > trozos.length ? ` Se pidió la parte ${pedida}, que no existe: va la última.` : ''}${sin}`;
+      } else if (sin) out.aviso_de_tamano = sin.trim();
     }
     return out;
   }
@@ -1773,14 +1778,18 @@ async function compararPresidentes(ctx, args) {
   const quien = (key) => { const p = pres.get(key); return { presidente: p.name, partido: p.party_short, mandato: `${fechaLarga(p.start)} – ${p.end ? fechaLarga(p.end) : 'hoy'}`, anos_en_el_cargo: p.years, lo_que_le_toco: p.ctx }; };
   const aviso = C.aviso;
   if (!args.indicador) {
-    const porArea = {};
+    let porArea = {};
     for (const i of C.inds) (porArea[i.ar] ??= []).push({ id: i.id, nombre: i.n });
+    // Con más de mil datos comparables, la lista con nombres no cabe en una respuesta: van solo los identificadores.
+    const soloIds = JSON.stringify(porArea).length > 40_000;
+    if (soloIds) porArea = Object.fromEntries(Object.entries(porArea).map(([a, l]) => [a, l.map((x) => x.id)]));
     return {
       aviso_de_contexto: aviso,
       presidentes: B.presidents.map((p) => quien(p.key)),
       tabla_de_mandatos: B.table.map((row) => ({ dato: row.label, indicador: row.id, ...Object.fromEntries(B.presidents.map((p) => [p.short, row.cells[p.key]])) })),
       como_leer_la_tabla: 'En «A → B», A es el valor al empezar el mandato y B al acabar (o ahora). Los porcentajes sueltos son el cambio en el mandato; «al año», la media anual.',
       indicadores_que_se_pueden_comparar: porArea,
+      ...(soloIds ? { nota_indicadores: `Son ${C.inds.length}, por áreas y solo con su identificador, que ya dice cuál es; el nombre lo da \`buscar_indicadores\`.` } : {}),
       como_seguir: 'Pasa `indicador` para ver uno de ellos con cada presidente. `balance_presidente` da el balance entero de uno.',
       reglas: REGLAS, metodo: METODO, enlace: `${SITE}/balance/comparar/`, ...enLenguas(args.idioma, compararHref),
       como_citar: `Comparativa de mandatos con datos oficiales, ${VIA} (${SITE}/balance/comparar/). ${aviso}`,
@@ -1921,6 +1930,7 @@ const nombresDe = (ix, ids) => ids.map((id) => ix.porId.get(id)).filter(Boolean)
 /** La clave de un tema de avisos, igual que `claveTema` de src/lib/avisos.ts (que no se importa: lee ficheros). */
 const claveTema = (nombre) => nombre.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
 
+const MAX_DATOS_PUBLICACION = 12;
 async function proximasPublicaciones(ctx, args) {
   const [K, ix] = await Promise.all([cargar(ctx, '/mcp-datos/calendario.json'), cargarIndice(ctx)]);
   if (!K) throw new Aviso('No se ha podido leer el calendario de publicaciones.');
@@ -1944,14 +1954,19 @@ async function proximasPublicaciones(ctx, args) {
     }
   }
   if (args.fuente) { const q = norm(args.fuente); lista = lista.filter((p) => norm(p.fuente).includes(q) || norm(p.nombre).includes(q)); }
+  // Sin filtro, una publicación grande (EPA, PIB, IPC) da sus primeros datos y cuántos son (con `indicador` y su nombre salen
+  // todos). Si aun así no cabe en una respuesta, menos datos por publicación y, al final, menos publicaciones.
+  const publicacion = (p, cap) => ({
+    fecha: p.fecha, hora: p.hora, que_se_publica: p.nombre, ...(p.periodo ? { periodo: p.periodo } : {}), organismo: p.fuente,
+    indicadores: nombresDe(ix, filtro ? p.ids : p.ids.slice(0, cap)),
+    ...(!filtro && p.ids.length > cap ? { indicadores_en_total: p.ids.length, todos_sus_indicadores: `proximas_publicaciones({ indicador: ${JSON.stringify(p.nombre)} })` } : {}),
+    ...(p.prevista ? { fecha_estimada: true } : {}),
+    la_web_lo_recoge: p.auto ? 'a los pocos minutos de publicarse' : 'esa misma noche', ...(p.nota ? { nota: p.nota } : {}), calendario_oficial: p.url,
+    avisame: `${SITE}/avisos/?tema=${claveTema(p.nombre)}`,
+  });
   const out = {
     ...(filtro ? { [filtro.id ? 'indicador' : 'publicacion']: filtro, se_muestran: 'las próximas publicaciones, sin límite de días' } : { desde_hoy_hasta: `${dias} días` }),
-    publicaciones: lista.map((p) => ({
-      fecha: p.fecha, hora: p.hora, que_se_publica: p.nombre, ...(p.periodo ? { periodo: p.periodo } : {}), organismo: p.fuente,
-      indicadores: nombresDe(ix, p.ids), ...(p.prevista ? { fecha_estimada: true } : {}),
-      la_web_lo_recoge: p.auto ? 'a los pocos minutos de publicarse' : 'esa misma noche', ...(p.nota ? { nota: p.nota } : {}), calendario_oficial: p.url,
-      avisame: `${SITE}/avisos/?tema=${claveTema(p.nombre)}`,
-    })),
+    publicaciones: [],
     avisos: `Cualquiera puede pedir que se le avise cuando salga una publicación (por correo, en el navegador, por RSS o en su calendario) en ${SITE}/avisos/; el enlace \`avisame\` de cada una lleva directo a la suya. Allí también se puede seguir un tema entero (empleo, vivienda, sanidad…) o cualquier dato suelto, tenga o no fecha en el calendario (\`seguir_este_dato\` en \`consultar_indicador\`), y elegir si llega al momento, en un resumen diario o con el boletín de los lunes.`,
     hora: 'Hora peninsular española.',
     calendarios_oficiales: K.calendarios.map((c) => ({ organismo: c.nombre, url: c.url })),
@@ -1960,6 +1975,15 @@ async function proximasPublicaciones(ctx, args) {
     ...(['en', 'ca', 'gl', 'eu'].includes(args.idioma) ? { avisos_en_tu_lengua: { enlace: `${SITE}${avisosHref(args.idioma)}`, nota: 'La página está en esa lengua; los correos, notificaciones, calendarios y RSS de los avisos llegan en castellano.' } } : {}),
     como_citar: `Calendario de publicaciones de los organismos oficiales, ${VIA} (${SITE}/calendario/).`,
   };
+  const cabe = () => JSON.stringify(out).length < MAX_TEXTO - 6000;
+  for (const cap of filtro ? [Infinity] : [MAX_DATOS_PUBLICACION, 4, 0]) {
+    out.publicaciones = lista.map((p) => publicacion(p, cap));
+    if (cabe()) break;
+  }
+  if (!cabe()) {
+    while (out.publicaciones.length > 1 && !cabe()) out.publicaciones.pop();
+    out.nota_tamano = `Hay ${lista.length} publicaciones en ese plazo y van las ${out.publicaciones.length} primeras para caber en una respuesta: pide menos días o filtra por \`fuente\`.`;
+  }
   if (!lista.length) out.nota = filtro ? 'No hay ninguna publicación próxima de este indicador en el calendario: no todos los organismos publican sus fechas con antelación.' : `No hay ninguna publicación prevista en ${dias} días con ese filtro. Prueba con más días.`;
   if (lista.some((p) => p.prevista)) out.nota_fechas_estimadas = 'Las marcadas con `fecha_estimada` no salen de un calendario oficial: se calculan con la regla habitual de ese organismo.';
   return out;
@@ -2139,6 +2163,7 @@ export const INDICADORES = [
       tipo: z.enum(['municipio', 'provincia', 'comunidad', 'isla']).optional().describe('Para elegir cuando el nombre vale para varios (Málaga es municipio y provincia; Madrid, municipio y comunidad). Sin él se elige el más pequeño que tenga el dato.'),
       indicador: texto().optional().describe(`${INDICADOR} Opcional: sin él se devuelve la ficha del lugar.`),
       seccion: texto(60).optional().describe('En la ficha, solo los datos de una sección (empleo, vivienda, demografia...), todos y con la cifra exacta, la fuente completa y el código de cada serie (`codigo_serie`). Las secciones de cada lugar, en `mas_datos.por_seccion`.'),
+      parte: z.coerce.number().int().min(1).max(20).optional().describe('Con `seccion`: si la sección no cabe en una respuesta, va en `partes` y esta es la que se pide (1 por defecto).'),
       detalle: z.enum(['principales', 'todo']).optional().describe('En la ficha: `principales` (por defecto), los datos principales de cada sección; `todo`, la ficha entera (más de 300 datos en una comunidad, con las filas abreviadas; si no caben todos, `faltan_por_seccion` dice cuáles pedir con `seccion`).'),
       desde: fecha.describe('Con `indicador`: primer periodo de la serie (2015, 2015-S2, 2015-T1, 2015-01). `cambio_en_el_intervalo` dice cuánto ha cambiado desde el mismo periodo de ese año, con las dos cifras.'),
       hasta: fecha.describe('Con indicador: último periodo de la serie, incluidos semestres (2015-S1 o 2015-S2). Con un intervalo, cita dato_del_intervalo y como_citar. ultimo_dato conserva el último de toda la edición.'),

@@ -965,12 +965,25 @@ await caso('consultar_territorio', { lugar: 'Aragón', seccion: 'empleo' }, 'ok'
     assert.ok(!entera.o.mas_datos && entera.texto.length > corta.texto.length * 1.8, `${lugar}: la ficha entera no pesa más que la principal`);
     // Cada sección da todos sus datos, con la cifra exacta y el código de la serie: ninguno se queda sin forma de pedirlo.
     const vistos = new Map();
+    // Una sección que no cabe en una respuesta va en `partes`: entre todas dan sus datos, sin repetir ninguno.
     for (const sec of corta.o.mas_datos.por_seccion) {
-      await caso('consultar_territorio', { lugar, tipo, seccion: sec.seccion }, 'ok', (o) => {
-        assert.equal(o.datos.length, sec.datos, `${lugar}, ${sec.seccion}: ${o.datos.length} datos y la ficha anuncia ${sec.datos}`);
-        assert.ok(o.datos.every((d) => typeof d.valor === 'number' && d.periodo), `${lugar}, ${sec.seccion}: con sección, cada dato lleva su cifra exacta y su periodo`);
-        assert.ok(!o.mas_datos, 'con sección no hay más datos que anunciar');
-        for (const d of o.datos) vistos.set(d.indicador, sec.seccion);
+      let suma = 0;
+      for (let parte = 1, partes = 1; parte <= partes; parte++) {
+        await caso('consultar_territorio', { lugar, tipo, seccion: sec.seccion, ...(parte > 1 ? { parte } : {}) }, 'ok', (o) => {
+          partes = o.partes ?? 1;
+          assert.ok((o.parte ?? 1) === parte && partes <= 5, `${lugar}, ${sec.seccion}: parte ${o.parte} de ${partes}`);
+          assert.ok(partes === 1 || /parte/.test(o.aviso_de_tamano ?? ''), `${lugar}, ${sec.seccion}: va en partes sin decirlo`);
+          assert.ok(o.datos.every((d) => typeof d.valor === 'number' && d.periodo), `${lugar}, ${sec.seccion}: con sección, cada dato lleva su cifra exacta y su periodo`);
+          assert.ok(!o.mas_datos, 'con sección no hay más datos que anunciar');
+          for (const d of o.datos) { assert.ok(!vistos.has(d.indicador), `${lugar}: ${d.indicador} sale en dos partes`); vistos.set(d.indicador, sec.seccion); }
+          suma += o.datos.length;
+        });
+      }
+      assert.equal(suma, sec.datos, `${lugar}, ${sec.seccion}: ${suma} datos y la ficha anuncia ${sec.datos}`);
+      // Una parte que no existe da la última y lo dice.
+      if (suma > 0) await caso('consultar_territorio', { lugar, tipo, seccion: sec.seccion, parte: 20 }, 'ok', (o) => {
+        assert.equal(o.parte ?? 1, o.partes ?? 1, `${lugar}, ${sec.seccion}: la parte 20 no da la última`);
+        assert.ok(!o.partes || /no existe/.test(o.aviso_de_tamano ?? ''), `${lugar}, ${sec.seccion}: no avisa de que la parte 20 no existe`);
       });
     }
     // Las secciones juntas dan la ficha entera y, además, justo las filas que la ficha entera dice que le faltan.
@@ -1006,7 +1019,11 @@ await caso('comparar_territorios', { indicador: 'pension-media', nivel: 'provinc
 await caso('comparar_territorios', { indicador: 'gasolina-95-estaciones', nivel: 'provincias', limite: 60 }, 'ok', (o) => assert.ok(JSON.stringify(o).includes('Las Palmas') && JSON.stringify(o).includes('Madrid'), `gasolina por provincias: ${JSON.stringify(o).slice(0, 300)}`));
 await caso('consultar_indicador', { indicador: 'gasoleo-a-estaciones' }, 'ok', (o) => assert.ok(JSON.stringify(o).includes('Transición Ecológica'), `gasóleo en las gasolineras: ${JSON.stringify(o).slice(0, 300)}`));
 await caso('consultar_territorio', { lugar: 'Ourense', tipo: 'provincia', indicador: 'pension-media-jubilacion', desde: '2008' });
-await caso('comparar_presidentes', {});
+await caso('comparar_presidentes', {}, 'ok', (o) => {
+  const l = Object.values(o.indicadores_que_se_pueden_comparar ?? {}).flat();
+  assert.ok(l.length > 100 && l.some((x) => (x.id ?? x) === 'tasa-paro'), 'comparativa de presidentes: falta la lista de indicadores');
+  assert.ok(typeof l[0] !== 'string' || /buscar_indicadores/.test(o.nota_indicadores ?? ''), 'comparativa de presidentes: solo identificadores sin decirlo');
+});
 for (const i of ['tasa de paro', 'deuda pública', 'ipc', 'precio de la vivienda', 'pib']) await caso('comparar_presidentes', { indicador: i });
 await caso('comparar_presidentes', { indicador: 'unicornios' }, 'aviso');
 for (const p of ['Sánchez', 'Rajoy', 'Zapatero', 'Aznar', 'pedro sanchez', 'José María Aznar']) await caso('balance_presidente', { presidente: p });
@@ -1024,6 +1041,11 @@ await caso('balance_presidente', { presidente: 'Rajoy', area: 'Cuentas públicas
 await caso('balance_presidente', { presidente: 'Franco' }, 'aviso');
 await caso('proximas_publicaciones', {});
 await caso('proximas_publicaciones', { dias: 60 });
+// A 120 días cabe en una respuesta: menos datos por publicación (con cuántos son y cómo pedirlos todos) y, si hace falta, menos publicaciones.
+await caso('proximas_publicaciones', { dias: 120 }, 'ok', (o) => {
+  assert.ok(o.publicaciones.length > 0 && o.publicaciones.every((p) => !p.indicadores_en_total || (p.indicadores_en_total > p.indicadores.length && /proximas_publicaciones/.test(p.todos_sus_indicadores))), 'calendario a 120 días: datos recortados sin decir cuántos son');
+  assert.ok(!o.nota_tamano || /van las \d+ primeras/.test(o.nota_tamano), `calendario a 120 días: ${o.nota_tamano}`);
+});
 await caso('proximas_publicaciones', { indicador: 'epa' });
 await caso('proximas_publicaciones', { fuente: 'INE', dias: 30 });
 await caso('informes_de_organismos', {}, 'ok', (o) => assert.ok(Array.isArray(o.proximos) && o.organismos_vigilados.length >= 6 && o.enlace.endsWith('/calendario/#informes'), 'faltan los informes'));
