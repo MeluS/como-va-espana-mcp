@@ -2,7 +2,7 @@
 
 > Esta página se rehace sola cada día preguntando al servidor (`scripts/actualizar_wiki.py`). Cada descripción es la misma que lee el asistente.
 
-El servidor tiene **54 herramientas**, todas de solo lectura: no modifican los datos publicados. El asistente elige cuál usar; no hace falta saber sus nombres. Si quieres ver qué combinación de herramientas encaja con cada tipo de pregunta, mira [Recetas](Recetas.md).
+El servidor tiene **55 herramientas**, todas de solo lectura: no modifican los datos publicados. El asistente elige cuál usar; no hace falta saber sus nombres. Si quieres ver qué combinación de herramientas encaja con cada tipo de pregunta, mira [Recetas](Recetas.md).
 
 ## Índice
 
@@ -15,7 +15,7 @@ El servidor tiene **54 herramientas**, todas de solo lectura: no modifican los d
 - **Leyes y Presupuestos:** [`buscar_leyes`](#buscar_leyes), [`consultar_ley`](#consultar_ley), [`iniciativas_legislativas`](#iniciativas_legislativas), [`presupuestos_del_estado`](#presupuestos_del_estado)
 - **Actualidad y dinero público:** [`titulares_de_prensa`](#titulares_de_prensa), [`medios_de_comunicacion`](#medios_de_comunicacion), [`contratos_y_subvenciones`](#contratos_y_subvenciones), [`datos_a_fondo`](#datos_a_fondo), [`calculadoras`](#calculadoras), [`calcular_tu_inflacion`](#calcular_tu_inflacion), [`parametros_oficiales`](#parametros_oficiales), [`historias`](#historias), [`estudios_consumo`](#estudios_consumo), [`fuentes_lgtbi`](#fuentes_lgtbi), [`donde_vivir`](#donde_vivir), [`desde_que_naciste`](#desde_que_naciste), [`juego_mas_o_menos`](#juego_mas_o_menos), [`juegos_del_dia`](#juegos_del_dia), [`actividades_de_clase`](#actividades_de_clase)
 - **Para entender y citar:** [`glosario`](#glosario), [`sobre_los_datos`](#sobre_los_datos), [`search`](#search), [`fetch`](#fetch)
-- **Otras:** [`cruzar_datos`](#cruzar_datos)
+- **Otras:** [`cruzar_datos`](#cruzar_datos), [`juego_libre`](#juego_libre)
 
 ## Indicadores y territorios
 
@@ -71,6 +71,7 @@ Da los datos de un lugar de España: un municipio (los 8.100 que hay), una provi
 | `tipo` | uno de: `municipio`, `provincia`, `comunidad`, `isla` | no | Para elegir cuando el nombre vale para varios (Málaga es municipio y provincia; Madrid, municipio y comunidad). Sin él se elige el más pequeño que tenga el dato. |
 | `indicador` | texto | no | Identificador del indicador (por ejemplo «tasa-paro»), tal como lo devuelve `buscar_indicadores`. También vale su nombre. Opcional: sin él se devuelve la ficha del lugar. |
 | `seccion` | texto | no | En la ficha, solo los datos de una sección (empleo, vivienda, demografia...), todos y con la cifra exacta, la fuente completa y el código de cada serie (`codigo_serie`). Las secciones de cada lugar, en `mas_datos.por_seccion`. |
+| `parte` | número entero, de 1 a 20 | no | Con `seccion`: si la sección no cabe en una respuesta, va en `partes` y esta es la que se pide (1 por defecto). |
 | `detalle` | uno de: `principales`, `todo` | no | En la ficha: `principales` (por defecto), los datos principales de cada sección; `todo`, la ficha entera (más de 300 datos en una comunidad, con las filas abreviadas; si no caben todos, `faltan_por_seccion` dice cuáles pedir con `seccion`). |
 | `desde` | texto | no | Con `indicador`: primer periodo de la serie (2015, 2015-S2, 2015-T1, 2015-01). `cambio_en_el_intervalo` dice cuánto ha cambiado desde el mismo periodo de ese año, con las dos cifras. |
 | `hasta` | texto | no | Con indicador: último periodo de la serie, incluidos semestres (2015-S1 o 2015-S2). Con un intervalo, cita dato_del_intervalo y como_citar. ultimo_dato conserva el último de toda la edición. |
@@ -805,6 +806,20 @@ Descubre cruces de Eurostat por tema o indicador. Con cruce devuelve las series 
 | `pais` | texto | no | Código de país, por ejemplo PT. Incluye siempre España y UE-27. |
 | `desde` | número entero, de 1900 a 2200 | no | Inicio de una ventana disponible para el cruce. |
 | `limite` | número entero, de 1 a 100 | no | Cuántos resultados como mucho (10 por defecto). |
+| `idioma` | uno de: `es`, `en`, `ca`, `gl`, `eu` | no | Lengua en la que habla la persona (`es`, `en`, `ca`, `gl` o `eu`). Con ella, el nombre y la página en otra lengua (`en_ingles`, `otras_lenguas`) van solo en esa lengua, o no van si es `es`; sin ella, van las cuatro. |
+
+### `juego_libre`
+
+**Juegos para repetir: La cadena y Contrarreloj**
+
+Los juegos de un jugador de la web que se repiten todas las veces que se quiera («Juega cuanto quieras», /juegos/), con el último dato publicado. «La cadena»: una serie de comparaciones del mismo dato entre provincias o comunidades («¿es el alquiler en Burgos más o menos caro que en Palencia?»), donde cada lugar descubierto es la referencia del siguiente, con tres vidas; se puede elegir el tema (alquiler según el Índice Inmobiliario Fotocasa, paro, renta, pensiones, esperanza de vida y unos cincuenta más). «Contrarreloj»: preguntas seguidas de más o menos sobre provincias y sobre España. Cada partida sale de una `semilla`: sin ella, una partida nueva cada vez; con la de un enlace de reto de la web (`?s=`), la misma partida que jugó quien reta. Trae cada pregunta con su respuesta, la solución con sus cifras, el periodo y la fuente. Úsalo cuando la persona quiera jugar más de una vez o seguir jugando tras los juegos del día: pregunta de una en una y no enseñes la respuesta antes de que conteste. Para los juegos de hoy, iguales para todos, `juego_mas_o_menos` y `juegos_del_dia`. «El mapa mudo» solo se juega en la web, tocando el mapa. `en_ingles` y `otras_lenguas` enlazan el juego en inglés, catalán, gallego y euskera (las preguntas de aquí van en castellano).
+
+| Parámetro | Tipo | Obligatorio | Qué es |
+|---|---|---|---|
+| `juego` | uno de: `cadena`, `contrarreloj` | no | «cadena» (por defecto) o «contrarreloj». |
+| `tema` | texto | no | Solo en «cadena»: el identificador del dato («alquiler-fotocasa», «tasa-paro», «renta-media», «pension-media», «esperanza-vida.ccaa»...). Sin él, lo elige la semilla. La respuesta trae la lista en `otros_temas`. |
+| `semilla` | texto | no | La partida: de 4 a 12 letras minúsculas o cifras (la de `?s=` en un enlace de reto). Sin ella, una partida nueva. |
+| `preguntas` | número entero, de 3 a 30 | no | Cuántas preguntas o eslabones traer (10 por defecto, 30 como mucho). |
 | `idioma` | uno de: `es`, `en`, `ca`, `gl`, `eu` | no | Lengua en la que habla la persona (`es`, `en`, `ca`, `gl` o `eu`). Con ella, el nombre y la página en otra lengua (`en_ingles`, `otras_lenguas`) van solo en esa lengua, o no van si es `es`; sin ella, van las cuatro. |
 
 ## Guiones (*prompts*)

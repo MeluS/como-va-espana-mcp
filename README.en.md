@@ -43,7 +43,7 @@ It is in [Claude's connector directory](https://claude.ai/directory/connectors/c
 
 ## What it is
 
-[¿Cómo va España?](https://comovaespana.es) ("How is Spain doing?") brings together the country's official data on a single website, without opinion: <!-- inicio:n_en -->1150+<!-- fin:n_en --> indicators with their full history, the figure for every municipality, province and region, the comparison with the European Union, each Prime Minister's record, the Government, Congress, elections, polls, the CIS, the laws in the BOE and the state budget.
+[¿Cómo va España?](https://comovaespana.es) ("How is Spain doing?") brings together the country's official data on a single website, without opinion: <!-- inicio:n_en -->2400+<!-- fin:n_en --> indicators with their full history, the figure for every municipality, province and region, the comparison with the European Union, each Prime Minister's record, the Government, Congress, elections, polls, the CIS, the laws in the BOE and the state budget.
 
 The MCP server gives all of that to your assistant. Instead of answering from memory, it looks up today's figure and tells you where it comes from.
 
@@ -69,17 +69,137 @@ The MCP server gives all of that to your assistant. Instead of answering from me
 The list is rebuilt every day from the server itself, so it always matches what it gives.
 
 <!-- inicio:datos -->
-**1157 indicators** in 14 sections. Click a section to see its indicators, their official source, how often they are published, since when there is a series and at which levels they are given. Each name links to its page on the website, with the latest value and its period. Indicator and source names are in Spanish, as the server gives them.
+**2408 indicators** in 14 sections. Click a section to see its indicators, their official source, how often they are published, since when there is a series and at which levels they are given. Each name links to its page on the website, with the latest value and its period. Indicator and source names are in Spanish, as the server gives them.
 
-<details><summary><b>Employment</b> (277)</summary>
+<details><summary><b>Employment</b> (789)</summary>
 
 | Indicator | Source | Frequency | Since | Also by |
 |---|---|---|---|---|
 | [Tasa de paro](https://comovaespana.es/indicador/tasa-paro/) | INE, Encuesta de Población Activa | quarterly | 1976-Q3 | region, province, EU average, EU countries |
 | [Afiliados a la Seguridad Social](https://comovaespana.es/indicador/afiliados-ss/) | Ministerio de Inclusión, Seguridad Social y Migraciones, serie de afiliación media por regímenes | monthly | 2001-01 | region, province |
 | [Afiliados a la Seguridad Social el último día del mes](https://comovaespana.es/indicador/afiliados-ss-ultimo-dia/) | Ministerio de Inclusión, Seguridad Social y Migraciones (el último mes, de su banco de datos; la serie larga, vía Banco de España, Boletín Estadístico 24.19) | monthly | 1982-01 | region, province, municipality |
+| [Salario medio anual en las industrias extractivas](https://comovaespana.es/indicador/salario-anual-industrias-extractivas/) | INE, Encuesta Anual de Estructura Salarial | annual | 2008 | Spain |
+| [Salario medio anual en la industria manufacturera](https://comovaespana.es/indicador/salario-anual-industria-manufacturera/) | INE, Encuesta Anual de Estructura Salarial | annual | 2008 | Spain |
+| [Salario medio anual en el suministro de energía](https://comovaespana.es/indicador/salario-anual-energia/) | INE, Encuesta Anual de Estructura Salarial | annual | 2008 | Spain |
+| [Salario medio anual en agua, saneamiento y residuos](https://comovaespana.es/indicador/salario-anual-agua-residuos/) | INE, Encuesta Anual de Estructura Salarial | annual | 2008 | Spain |
+| [Salario medio anual en la construcción](https://comovaespana.es/indicador/salario-anual-construccion/) | INE, Encuesta Anual de Estructura Salarial | annual | 2008 | Spain |
+| [Salario medio anual en el comercio](https://comovaespana.es/indicador/salario-anual-comercio/) | INE, Encuesta Anual de Estructura Salarial | annual | 2008 | Spain |
+| [Salario medio anual en el transporte y el almacenamiento](https://comovaespana.es/indicador/salario-anual-transporte/) | INE, Encuesta Anual de Estructura Salarial | annual | 2008 | Spain |
+| [Salario medio anual en la hostelería](https://comovaespana.es/indicador/salario-anual-hosteleria/) | INE, Encuesta Anual de Estructura Salarial | annual | 2008 | Spain |
+| [Salario medio anual en información y comunicaciones](https://comovaespana.es/indicador/salario-anual-informacion-comunicaciones/) | INE, Encuesta Anual de Estructura Salarial | annual | 2008 | Spain |
+| [Salario medio anual en la banca y los seguros](https://comovaespana.es/indicador/salario-anual-financieras/) | INE, Encuesta Anual de Estructura Salarial | annual | 2008 | Spain |
+| [Salario medio anual en las actividades inmobiliarias](https://comovaespana.es/indicador/salario-anual-inmobiliarias/) | INE, Encuesta Anual de Estructura Salarial | annual | 2008 | Spain |
+| [Salario medio anual en actividades profesionales, científicas y técnicas](https://comovaespana.es/indicador/salario-anual-profesionales/) | INE, Encuesta Anual de Estructura Salarial | annual | 2008 | Spain |
+| [Salario medio anual en actividades administrativas y servicios auxiliares](https://comovaespana.es/indicador/salario-anual-administrativas/) | INE, Encuesta Anual de Estructura Salarial | annual | 2008 | Spain |
+| [Salario medio anual en la Administración pública y defensa](https://comovaespana.es/indicador/salario-anual-administracion-publica/) | INE, Encuesta Anual de Estructura Salarial | annual | 2008 | Spain |
+| [Salario medio anual en la educación](https://comovaespana.es/indicador/salario-anual-educacion/) | INE, Encuesta Anual de Estructura Salarial | annual | 2008 | Spain |
+| [Salario medio anual en la sanidad y los servicios sociales](https://comovaespana.es/indicador/salario-anual-sanidad-servicios-sociales/) | INE, Encuesta Anual de Estructura Salarial | annual | 2008 | Spain |
+| [Salario medio anual en actividades artísticas, recreativas y deportivas](https://comovaespana.es/indicador/salario-anual-actividades-artisticas/) | INE, Encuesta Anual de Estructura Salarial | annual | 2008 | Spain |
+| [Salario medio anual en otros servicios](https://comovaespana.es/indicador/salario-anual-otros-servicios/) | INE, Encuesta Anual de Estructura Salarial | annual | 2008 | Spain |
+| [Salario medio anual de los directores y gerentes](https://comovaespana.es/indicador/salario-anual-ocupacion-directivos/) | INE, Encuesta Anual de Estructura Salarial | annual | 2008 | Spain |
+| [Salario medio anual de los profesionales de la salud y la enseñanza](https://comovaespana.es/indicador/salario-anual-ocupacion-profesionales-salud-ensenanza/) | INE, Encuesta Anual de Estructura Salarial | annual | 2008 | Spain |
+| [Salario medio anual de otros profesionales científicos e intelectuales](https://comovaespana.es/indicador/salario-anual-ocupacion-otros-profesionales/) | INE, Encuesta Anual de Estructura Salarial | annual | 2008 | Spain |
+| [Salario medio anual de los técnicos y profesionales de apoyo](https://comovaespana.es/indicador/salario-anual-ocupacion-tecnicos-apoyo/) | INE, Encuesta Anual de Estructura Salarial | annual | 2008 | Spain |
+| [Salario medio anual de los empleados de oficina que no atienden al público](https://comovaespana.es/indicador/salario-anual-ocupacion-oficina-sin-publico/) | INE, Encuesta Anual de Estructura Salarial | annual | 2008 | Spain |
+| [Salario medio anual de los empleados de oficina que atienden al público](https://comovaespana.es/indicador/salario-anual-ocupacion-oficina-con-publico/) | INE, Encuesta Anual de Estructura Salarial | annual | 2008 | Spain |
+| [Salario medio anual de los trabajadores de restauración y comercio](https://comovaespana.es/indicador/salario-anual-ocupacion-restauracion-comercio/) | INE, Encuesta Anual de Estructura Salarial | annual | 2008 | Spain |
+| [Salario medio anual de los trabajadores de salud y cuidado de personas](https://comovaespana.es/indicador/salario-anual-ocupacion-cuidados/) | INE, Encuesta Anual de Estructura Salarial | annual | 2008 | Spain |
+| [Salario medio anual de los trabajadores de protección y seguridad](https://comovaespana.es/indicador/salario-anual-ocupacion-seguridad/) | INE, Encuesta Anual de Estructura Salarial | annual | 2008 | Spain |
+| [Salario medio anual de los trabajadores cualificados del campo y la pesca](https://comovaespana.es/indicador/salario-anual-ocupacion-cualificados-campo/) | INE, Encuesta Anual de Estructura Salarial | annual | 2008 | Spain |
+| [Salario medio anual de los obreros cualificados de la construcción](https://comovaespana.es/indicador/salario-anual-ocupacion-cualificados-construccion/) | INE, Encuesta Anual de Estructura Salarial | annual | 2008 | Spain |
+| [Salario medio anual de los obreros cualificados de la industria](https://comovaespana.es/indicador/salario-anual-ocupacion-cualificados-industria/) | INE, Encuesta Anual de Estructura Salarial | annual | 2008 | Spain |
+| [Salario medio anual de los operadores de instalaciones y montadores](https://comovaespana.es/indicador/salario-anual-ocupacion-operadores-instalaciones/) | INE, Encuesta Anual de Estructura Salarial | annual | 2008 | Spain |
+| [Salario medio anual de los conductores y operadores de maquinaria móvil](https://comovaespana.es/indicador/salario-anual-ocupacion-conductores/) | INE, Encuesta Anual de Estructura Salarial | annual | 2008 | Spain |
+| [Salario medio anual de los trabajadores no cualificados de los servicios](https://comovaespana.es/indicador/salario-anual-ocupacion-no-cualificados-servicios/) | INE, Encuesta Anual de Estructura Salarial | annual | 2008 | Spain |
+| [Salario medio anual de los peones del campo, la industria, la construcción y el transporte](https://comovaespana.es/indicador/salario-anual-ocupacion-peones/) | INE, Encuesta Anual de Estructura Salarial | annual | 2008 | Spain |
+| [Salario medio anual de los hombres](https://comovaespana.es/indicador/salario-anual-hombres/) | INE, Encuesta Anual de Estructura Salarial | annual | 2008 | Spain |
+| [Salario medio anual de las mujeres](https://comovaespana.es/indicador/salario-anual-mujeres/) | INE, Encuesta Anual de Estructura Salarial | annual | 2008 | Spain |
+| [Salario medio anual con jornada completa](https://comovaespana.es/indicador/salario-anual-jornada-completa/) | INE, Encuesta Anual de Estructura Salarial | annual | 2008 | Spain |
+| [Salario medio anual con jornada parcial](https://comovaespana.es/indicador/salario-anual-jornada-parcial/) | INE, Encuesta Anual de Estructura Salarial | annual | 2008 | Spain |
+| [Salario medio anual con contrato indefinido](https://comovaespana.es/indicador/salario-anual-contrato-indefinido/) | INE, Encuesta Anual de Estructura Salarial | annual | 2008 | Spain |
+| [Salario medio anual con contrato temporal](https://comovaespana.es/indicador/salario-anual-contrato-temporal/) | INE, Encuesta Anual de Estructura Salarial | annual | 2008 | Spain |
+| [Salario medio anual de los menores de 20 años](https://comovaespana.es/indicador/salario-anual-edad-menos-20/) | INE, Encuesta Anual de Estructura Salarial | annual | 2008 | Spain |
+| [Salario medio anual de los asalariados de 20 a 24 años](https://comovaespana.es/indicador/salario-anual-edad-20-24/) | INE, Encuesta Anual de Estructura Salarial | annual | 2008 | Spain |
+| [Salario medio anual de los asalariados de 25 a 29 años](https://comovaespana.es/indicador/salario-anual-edad-25-29/) | INE, Encuesta Anual de Estructura Salarial | annual | 2008 | Spain |
+| [Salario medio anual de los asalariados de 30 a 34 años](https://comovaespana.es/indicador/salario-anual-edad-30-34/) | INE, Encuesta Anual de Estructura Salarial | annual | 2008 | Spain |
+| [Salario medio anual de los asalariados de 35 a 39 años](https://comovaespana.es/indicador/salario-anual-edad-35-39/) | INE, Encuesta Anual de Estructura Salarial | annual | 2008 | Spain |
+| [Salario medio anual de los asalariados de 40 a 44 años](https://comovaespana.es/indicador/salario-anual-edad-40-44/) | INE, Encuesta Anual de Estructura Salarial | annual | 2008 | Spain |
+| [Salario medio anual de los asalariados de 45 a 49 años](https://comovaespana.es/indicador/salario-anual-edad-45-49/) | INE, Encuesta Anual de Estructura Salarial | annual | 2008 | Spain |
+| [Salario medio anual de los asalariados de 50 a 54 años](https://comovaespana.es/indicador/salario-anual-edad-50-54/) | INE, Encuesta Anual de Estructura Salarial | annual | 2008 | Spain |
+| [Salario medio anual de los asalariados de 55 a 59 años](https://comovaespana.es/indicador/salario-anual-edad-55-59/) | INE, Encuesta Anual de Estructura Salarial | annual | 2008 | Spain |
+| [Salario medio anual de los asalariados de 60 a 64 años](https://comovaespana.es/indicador/salario-anual-edad-60-64/) | INE, Encuesta Anual de Estructura Salarial | annual | 2008 | Spain |
+| [Salario medio anual de los asalariados de 65 años o más](https://comovaespana.es/indicador/salario-anual-edad-65-mas/) | INE, Encuesta Anual de Estructura Salarial | annual | 2008 | Spain |
+| [Salario medio anual de los asalariados españoles](https://comovaespana.es/indicador/salario-anual-nacionalidad-espanoles/) | INE, Encuesta Anual de Estructura Salarial | annual | 2008 | Spain |
+| [Salario medio anual de los asalariados de otros países de la UE](https://comovaespana.es/indicador/salario-anual-nacionalidad-ue/) | INE, Encuesta Anual de Estructura Salarial | annual | 2020 | Spain |
+| [Salario medio anual de los asalariados del resto de Europa](https://comovaespana.es/indicador/salario-anual-nacionalidad-resto-europa/) | INE, Encuesta Anual de Estructura Salarial | annual | 2020 | Spain |
+| [Salario medio anual de los asalariados africanos](https://comovaespana.es/indicador/salario-anual-nacionalidad-africa/) | INE, Encuesta Anual de Estructura Salarial | annual | 2008 | Spain |
+| [Salario medio anual de los asalariados americanos](https://comovaespana.es/indicador/salario-anual-nacionalidad-america/) | INE, Encuesta Anual de Estructura Salarial | annual | 2008 | Spain |
+| [Salario medio anual de los asalariados de otros países](https://comovaespana.es/indicador/salario-anual-nacionalidad-otros-paises/) | INE, Encuesta Anual de Estructura Salarial | annual | 2008 | Spain |
+| [Asalariados que ganan hasta 1 salarios mínimos](https://comovaespana.es/indicador/asalariados-smi-hasta-1/) | INE, Encuesta Anual de Estructura Salarial | annual | 2008 | Spain |
+| [Asalariados que ganan de 1 a 2 salarios mínimos](https://comovaespana.es/indicador/asalariados-smi-1-2/) | INE, Encuesta Anual de Estructura Salarial | annual | 2008 | Spain |
+| [Asalariados que ganan de 2 a 3 salarios mínimos](https://comovaespana.es/indicador/asalariados-smi-2-3/) | INE, Encuesta Anual de Estructura Salarial | annual | 2008 | Spain |
+| [Asalariados que ganan de 3 a 4 salarios mínimos](https://comovaespana.es/indicador/asalariados-smi-3-4/) | INE, Encuesta Anual de Estructura Salarial | annual | 2008 | Spain |
+| [Asalariados que ganan de 4 a 5 salarios mínimos](https://comovaespana.es/indicador/asalariados-smi-4-5/) | INE, Encuesta Anual de Estructura Salarial | annual | 2008 | Spain |
+| [Asalariados que ganan de 5 a 6 salarios mínimos](https://comovaespana.es/indicador/asalariados-smi-5-6/) | INE, Encuesta Anual de Estructura Salarial | annual | 2008 | Spain |
+| [Asalariados que ganan de 6 a 7 salarios mínimos](https://comovaespana.es/indicador/asalariados-smi-6-7/) | INE, Encuesta Anual de Estructura Salarial | annual | 2008 | Spain |
+| [Asalariados que ganan de 7 a 8 salarios mínimos](https://comovaespana.es/indicador/asalariados-smi-7-8/) | INE, Encuesta Anual de Estructura Salarial | annual | 2008 | Spain |
+| [Asalariados que ganan más de 8 salarios mínimos](https://comovaespana.es/indicador/asalariados-smi-mas-8/) | INE, Encuesta Anual de Estructura Salarial | annual | 2008 | Spain |
+| [Desigualdad de los salarios (índice de Gini)](https://comovaespana.es/indicador/gini-salarios/) | INE, Encuesta Anual de Estructura Salarial | annual | 2008 | Spain |
+| [Asalariados con salario bajo](https://comovaespana.es/indicador/salario-bajo-pct/) | INE, Encuesta Anual de Estructura Salarial | annual | 2008 | Spain |
+| [Mujeres entre los asalariados con salario bajo](https://comovaespana.es/indicador/salario-bajo-mujeres-pct/) | INE, Encuesta Anual de Estructura Salarial | annual | 2008 | Spain |
+| [Distancia entre los salarios altos y los bajos (D9/D1)](https://comovaespana.es/indicador/salarios-d9-d1/) | INE, Encuesta Anual de Estructura Salarial | annual | 2008 | Spain |
+| [Distancia entre los salarios altos y la mediana (D9/D5)](https://comovaespana.es/indicador/salarios-d9-d5/) | INE, Encuesta Anual de Estructura Salarial | annual | 2008 | Spain |
+| [Distancia entre la mediana y los salarios bajos (D5/D1)](https://comovaespana.es/indicador/salarios-d5-d1/) | INE, Encuesta Anual de Estructura Salarial | annual | 2008 | Spain |
 | [Salario medio anual](https://comovaespana.es/indicador/salario-medio/) | INE, Encuesta Anual de Estructura Salarial | annual | 2008 | region |
 | [Salario medio mensual (EPA)](https://comovaespana.es/indicador/salario-medio-epa/) | INE, Encuesta de Población Activa (salarios del empleo principal) | annual | 2006 | region |
+| [Salario medio mensual (EPA): hombres](https://comovaespana.es/indicador/salario-epa-hombres/) | INE, Encuesta de Población Activa (salarios del empleo principal) | annual | 2006 | region |
+| [Salario medio mensual (EPA): mujeres](https://comovaespana.es/indicador/salario-epa-mujeres/) | INE, Encuesta de Población Activa (salarios del empleo principal) | annual | 2006 | region |
+| [Salario medio mensual (EPA): de 16 a 24 años](https://comovaespana.es/indicador/salario-epa-edad-16-24/) | INE, Encuesta de Población Activa (salarios del empleo principal) | annual | 2006 | Spain |
+| [Salario medio mensual (EPA): de 25 a 34 años](https://comovaespana.es/indicador/salario-epa-edad-25-34/) | INE, Encuesta de Población Activa (salarios del empleo principal) | annual | 2006 | Spain |
+| [Salario medio mensual (EPA): de 35 a 44 años](https://comovaespana.es/indicador/salario-epa-edad-35-44/) | INE, Encuesta de Población Activa (salarios del empleo principal) | annual | 2006 | Spain |
+| [Salario medio mensual (EPA): de 45 a 54 años](https://comovaespana.es/indicador/salario-epa-edad-45-54/) | INE, Encuesta de Población Activa (salarios del empleo principal) | annual | 2006 | Spain |
+| [Salario medio mensual (EPA): de 55 años o más](https://comovaespana.es/indicador/salario-epa-edad-55-mas/) | INE, Encuesta de Población Activa (salarios del empleo principal) | annual | 2006 | Spain |
+| [Salario medio mensual (EPA): nacionalidad española](https://comovaespana.es/indicador/salario-epa-nacionalidad-espanola/) | INE, Encuesta de Población Activa (salarios del empleo principal) | annual | 2006 | Spain |
+| [Salario medio mensual (EPA): doble nacionalidad](https://comovaespana.es/indicador/salario-epa-doble-nacionalidad/) | INE, Encuesta de Población Activa (salarios del empleo principal) | annual | 2006 | Spain |
+| [Salario medio mensual (EPA): nacionalidad extranjera](https://comovaespana.es/indicador/salario-epa-nacionalidad-extranjera/) | INE, Encuesta de Población Activa (salarios del empleo principal) | annual | 2006 | Spain |
+| [Salario medio mensual (EPA): nacidos en España](https://comovaespana.es/indicador/salario-epa-nacidos-espana/) | INE, Encuesta de Población Activa (salarios del empleo principal) | annual | 2006 | Spain |
+| [Salario medio mensual (EPA): nacidos en el extranjero](https://comovaespana.es/indicador/salario-epa-nacidos-extranjero/) | INE, Encuesta de Población Activa (salarios del empleo principal) | annual | 2006 | Spain |
+| [Salario medio mensual (EPA): estudios primarios o menos](https://comovaespana.es/indicador/salario-epa-estudios-primarios/) | INE, Encuesta de Población Activa (salarios del empleo principal) | annual | 2014 | Spain |
+| [Salario medio mensual (EPA): ESO o similar](https://comovaespana.es/indicador/salario-epa-estudios-eso/) | INE, Encuesta de Población Activa (salarios del empleo principal) | annual | 2014 | Spain |
+| [Salario medio mensual (EPA): bachillerato](https://comovaespana.es/indicador/salario-epa-estudios-bachillerato/) | INE, Encuesta de Población Activa (salarios del empleo principal) | annual | 2014 | Spain |
+| [Salario medio mensual (EPA): FP de grado medio y similar](https://comovaespana.es/indicador/salario-epa-estudios-fp-medio/) | INE, Encuesta de Población Activa (salarios del empleo principal) | annual | 2014 | Spain |
+| [Salario medio mensual (EPA): estudios superiores](https://comovaespana.es/indicador/salario-epa-estudios-superiores/) | INE, Encuesta de Población Activa (salarios del empleo principal) | annual | 2014 | Spain |
+| [Salario medio mensual (EPA): estudios de formación general](https://comovaespana.es/indicador/salario-epa-campo-generales/) | INE, Encuesta de Población Activa (salarios del empleo principal) | annual | 2016 | Spain |
+| [Salario medio mensual (EPA): estudios de educación](https://comovaespana.es/indicador/salario-epa-campo-educacion/) | INE, Encuesta de Población Activa (salarios del empleo principal) | annual | 2016 | Spain |
+| [Salario medio mensual (EPA): estudios de artes, humanidades y lenguas](https://comovaespana.es/indicador/salario-epa-campo-artes-humanidades/) | INE, Encuesta de Población Activa (salarios del empleo principal) | annual | 2016 | Spain |
+| [Salario medio mensual (EPA): estudios de ciencias sociales y periodismo](https://comovaespana.es/indicador/salario-epa-campo-ciencias-sociales/) | INE, Encuesta de Población Activa (salarios del empleo principal) | annual | 2016 | Spain |
+| [Salario medio mensual (EPA): estudios de empresa, administración y derecho](https://comovaespana.es/indicador/salario-epa-campo-negocios-derecho/) | INE, Encuesta de Población Activa (salarios del empleo principal) | annual | 2016 | Spain |
+| [Salario medio mensual (EPA): estudios de ciencias y matemáticas](https://comovaespana.es/indicador/salario-epa-campo-ciencias/) | INE, Encuesta de Población Activa (salarios del empleo principal) | annual | 2016 | Spain |
+| [Salario medio mensual (EPA): estudios de informática y telecomunicaciones](https://comovaespana.es/indicador/salario-epa-campo-tic/) | INE, Encuesta de Población Activa (salarios del empleo principal) | annual | 2016 | Spain |
+| [Salario medio mensual (EPA): estudios de ingeniería, industria y construcción](https://comovaespana.es/indicador/salario-epa-campo-ingenieria/) | INE, Encuesta de Población Activa (salarios del empleo principal) | annual | 2016 | Spain |
+| [Salario medio mensual (EPA): estudios de agricultura y veterinaria](https://comovaespana.es/indicador/salario-epa-campo-agricultura/) | INE, Encuesta de Población Activa (salarios del empleo principal) | annual | 2016 | Spain |
+| [Salario medio mensual (EPA): estudios de salud y servicios sociales](https://comovaespana.es/indicador/salario-epa-campo-salud/) | INE, Encuesta de Población Activa (salarios del empleo principal) | annual | 2016 | Spain |
+| [Salario medio mensual (EPA): estudios de servicios (turismo, transporte, seguridad)](https://comovaespana.es/indicador/salario-epa-campo-servicios/) | INE, Encuesta de Población Activa (salarios del empleo principal) | annual | 2016 | Spain |
+| [Salario medio mensual (EPA): jornada completa](https://comovaespana.es/indicador/salario-epa-jornada-completa/) | INE, Encuesta de Población Activa (salarios del empleo principal) | annual | 2006 | Spain |
+| [Salario medio mensual (EPA): jornada parcial](https://comovaespana.es/indicador/salario-epa-jornada-parcial/) | INE, Encuesta de Población Activa (salarios del empleo principal) | annual | 2006 | Spain |
+| [Salario medio mensual (EPA): contrato indefinido](https://comovaespana.es/indicador/salario-epa-contrato-indefinido/) | INE, Encuesta de Población Activa (salarios del empleo principal) | annual | 2006 | Spain |
+| [Salario medio mensual (EPA): contrato temporal](https://comovaespana.es/indicador/salario-epa-contrato-temporal/) | INE, Encuesta de Población Activa (salarios del empleo principal) | annual | 2006 | Spain |
+| [Salario medio mensual (EPA): directores y gerentes](https://comovaespana.es/indicador/salario-epa-ocupacion-directivos/) | INE, Encuesta de Población Activa (salarios del empleo principal) | annual | 2011 | Spain |
+| [Salario medio mensual (EPA): profesionales científicos e intelectuales](https://comovaespana.es/indicador/salario-epa-ocupacion-profesionales-cientificos/) | INE, Encuesta de Población Activa (salarios del empleo principal) | annual | 2011 | Spain |
+| [Salario medio mensual (EPA): técnicos y profesionales de apoyo](https://comovaespana.es/indicador/salario-epa-ocupacion-tecnicos-apoyo/) | INE, Encuesta de Población Activa (salarios del empleo principal) | annual | 2011 | Spain |
+| [Salario medio mensual (EPA): empleados administrativos y de oficina](https://comovaespana.es/indicador/salario-epa-ocupacion-administrativos/) | INE, Encuesta de Población Activa (salarios del empleo principal) | annual | 2011 | Spain |
+| [Salario medio mensual (EPA): trabajadores de restauración, servicios personales, seguridad y ventas](https://comovaespana.es/indicador/salario-epa-ocupacion-servicios-vendedores/) | INE, Encuesta de Población Activa (salarios del empleo principal) | annual | 2011 | Spain |
+| [Salario medio mensual (EPA): trabajadores cualificados del campo y la pesca](https://comovaespana.es/indicador/salario-epa-ocupacion-cualificados-campo/) | INE, Encuesta de Población Activa (salarios del empleo principal) | annual | 2011 | Spain |
+| [Salario medio mensual (EPA): obreros cualificados de la industria y la construcción](https://comovaespana.es/indicador/salario-epa-ocupacion-obreros-cualificados/) | INE, Encuesta de Población Activa (salarios del empleo principal) | annual | 2011 | Spain |
+| [Salario medio mensual (EPA): operadores de maquinaria y montadores](https://comovaespana.es/indicador/salario-epa-ocupacion-operadores-maquinaria/) | INE, Encuesta de Población Activa (salarios del empleo principal) | annual | 2011 | Spain |
+| [Salario medio mensual (EPA): ocupaciones elementales (peones, limpieza)](https://comovaespana.es/indicador/salario-epa-ocupacion-ocupaciones-elementales/) | INE, Encuesta de Población Activa (salarios del empleo principal) | annual | 2011 | Spain |
+| [Salario medio mensual (EPA): militares](https://comovaespana.es/indicador/salario-epa-ocupacion-militares/) | INE, Encuesta de Población Activa (salarios del empleo principal) | annual | 2011 | Spain |
+| [Salario medio mensual (EPA): centros de 1 a 5 trabajadores](https://comovaespana.es/indicador/salario-epa-centro-1-5/) | INE, Encuesta de Población Activa (salarios del empleo principal) | annual | 2021 | Spain |
+| [Salario medio mensual (EPA): centros de 6 a 9 trabajadores](https://comovaespana.es/indicador/salario-epa-centro-6-9/) | INE, Encuesta de Población Activa (salarios del empleo principal) | annual | 2021 | Spain |
+| [Salario medio mensual (EPA): centros de 10 a 19 trabajadores](https://comovaespana.es/indicador/salario-epa-centro-10-19/) | INE, Encuesta de Población Activa (salarios del empleo principal) | annual | 2021 | Spain |
+| [Salario medio mensual (EPA): centros de 20 a 49 trabajadores](https://comovaespana.es/indicador/salario-epa-centro-20-49/) | INE, Encuesta de Población Activa (salarios del empleo principal) | annual | 2021 | Spain |
+| [Salario medio mensual (EPA): centros de 50 a 249 trabajadores](https://comovaespana.es/indicador/salario-epa-centro-50-249/) | INE, Encuesta de Población Activa (salarios del empleo principal) | annual | 2021 | Spain |
+| [Salario medio mensual (EPA): centros de 250 trabajadores o más](https://comovaespana.es/indicador/salario-epa-centro-250-mas/) | INE, Encuesta de Población Activa (salarios del empleo principal) | annual | 2021 | Spain |
 | [Coste salarial por trabajador al mes](https://comovaespana.es/indicador/coste-salarial-trabajador/) | INE, Encuesta Trimestral de Coste Laboral | quarterly | 2000-Q1 | region |
 | [Tasa de actividad de las personas con discapacidad](https://comovaespana.es/indicador/discapacidad-tasa-actividad/) | INE, El Empleo de las Personas con Discapacidad | annual | 2014 | Spain |
 | [Tasa de empleo de las personas con discapacidad](https://comovaespana.es/indicador/discapacidad-tasa-empleo/) | INE, El Empleo de las Personas con Discapacidad | annual | 2014 | Spain |
@@ -89,7 +209,7 @@ The list is rebuilt every day from the server itself, so it always matches what 
 | [Salario de las personas con discapacidad frente a las que no la tienen](https://comovaespana.es/indicador/discapacidad-salario-ratio/) | INE, Salario de las Personas con Discapacidad | annual | 2011 | Spain |
 | [Paro juvenil (menores de 25)](https://comovaespana.es/indicador/tasa-paro-juvenil/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | region, EU average, EU countries |
 | [Afiliados extranjeros a la Seguridad Social](https://comovaespana.es/indicador/afiliados-extranjeros/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2012-01 | region |
-| [Mujeres afiliadas a la Seguridad Social](https://comovaespana.es/indicador/afiliados-mujeres/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2012-01 | Spain |
+| [Mujeres afiliadas a la Seguridad Social](https://comovaespana.es/indicador/afiliados-mujeres/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2012-01 | region |
 | [Empleados de hogar afiliados a la Seguridad Social](https://comovaespana.es/indicador/afiliados-empleados-hogar/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2012-01 | Spain |
 | [Asalariados del campo afiliados a la Seguridad Social](https://comovaespana.es/indicador/afiliados-agrario/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2012-01 | region |
 | [Asalariados del campo en periodos sin actividad](https://comovaespana.es/indicador/afiliados-agrario-inactivos/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2012-01 | region |
@@ -147,6 +267,9 @@ The list is rebuilt every day from the server itself, so it always matches what 
 | [Afiliados con contrato a tiempo parcial](https://comovaespana.es/indicador/afiliados-tiempo-parcial/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2009-01 | region |
 | [Afiliados menores de 30 años](https://comovaespana.es/indicador/afiliados-menores-30/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2012-01 | region |
 | [Afiliados de 55 años o más](https://comovaespana.es/indicador/afiliados-mayores-55/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2012-01 | region |
+| [Hombres afiliados a la Seguridad Social](https://comovaespana.es/indicador/afiliados-hombres/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2012-01 | region |
+| [Afiliados de 30 a 44 años](https://comovaespana.es/indicador/afiliados-30-44/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2012-01 | region |
+| [Afiliados de 45 a 54 años](https://comovaespana.es/indicador/afiliados-45-54/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2012-01 | region |
 | [Afiliados extranjeros de países de la Unión Europea](https://comovaespana.es/indicador/afiliados-extranjeros-ue/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2012-01 | region |
 | [Afiliados extranjeros de fuera de la Unión Europea](https://comovaespana.es/indicador/afiliados-extranjeros-no-ue/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2012-01 | region |
 | [Mujeres extranjeras afiliadas a la Seguridad Social](https://comovaespana.es/indicador/afiliadas-extranjeras/) | Seguridad Social, estadística de afiliación (banco de datos, afiliados medios) | monthly | 2012-01 | region |
@@ -277,8 +400,8 @@ The list is rebuilt every day from the server itself, so it always matches what 
 | [Salarios abonados por FOGASA](https://comovaespana.es/indicador/fogasa-salarios/) | FOGASA, prestaciones abonadas por provincia | monthly | 2025-01 | region, province |
 | [Indemnizaciones abonadas por FOGASA](https://comovaespana.es/indicador/fogasa-indemnizaciones/) | FOGASA, prestaciones abonadas por provincia | monthly | 2025-01 | region, province |
 | [Importe total abonado por FOGASA](https://comovaespana.es/indicador/fogasa-importe/) | FOGASA, prestaciones abonadas por provincia | monthly | 2025-01 | region, province |
-| [Tasa de paro de los hombres](https://comovaespana.es/indicador/tasa-paro-hombres/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | region |
-| [Tasa de paro de las mujeres](https://comovaespana.es/indicador/tasa-paro-mujeres/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | region |
+| [Tasa de paro de los hombres](https://comovaespana.es/indicador/tasa-paro-hombres/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | region, province |
+| [Tasa de paro de las mujeres](https://comovaespana.es/indicador/tasa-paro-mujeres/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | region, province |
 | [Tasa de paro de 25 a 54 años](https://comovaespana.es/indicador/tasa-paro-25-54/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | region |
 | [Tasa de paro de los mayores de 55](https://comovaespana.es/indicador/tasa-paro-mayores-55/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | region |
 | [Ocupados que querrían trabajar más horas](https://comovaespana.es/indicador/subempleo/) | INE, Encuesta de Población Activa | quarterly | 2005-Q1 | Spain |
@@ -286,25 +409,306 @@ The list is rebuilt every day from the server itself, so it always matches what 
 | [Población activa](https://comovaespana.es/indicador/activos/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | region, province |
 | [Parados (EPA)](https://comovaespana.es/indicador/parados-epa/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | region, province |
 | [Población inactiva](https://comovaespana.es/indicador/inactivos/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | region, province |
+| [Tasa de salarización](https://comovaespana.es/indicador/tasa-salarizacion/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | Spain |
+| [Tasa de salarización: hombres](https://comovaespana.es/indicador/tasa-salarizacion-hombres/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | Spain |
+| [Tasa de salarización: mujeres](https://comovaespana.es/indicador/tasa-salarizacion-mujeres/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | Spain |
+| [Tasa de salarización en la agricultura, la ganadería y la pesca](https://comovaespana.es/indicador/tasa-salarizacion-agricultura/) | INE, Encuesta de Población Activa | quarterly | 2008-Q1 | Spain |
+| [Tasa de salarización en las industrias extractivas](https://comovaespana.es/indicador/tasa-salarizacion-industrias-extractivas/) | INE, Encuesta de Población Activa | quarterly | 2008-Q1 | Spain |
+| [Tasa de salarización en la industria manufacturera](https://comovaespana.es/indicador/tasa-salarizacion-industria-manufacturera/) | INE, Encuesta de Población Activa | quarterly | 2008-Q1 | Spain |
+| [Tasa de salarización en el suministro de energía](https://comovaespana.es/indicador/tasa-salarizacion-energia/) | INE, Encuesta de Población Activa | quarterly | 2008-Q1 | Spain |
+| [Tasa de salarización en agua, saneamiento y residuos](https://comovaespana.es/indicador/tasa-salarizacion-agua-residuos/) | INE, Encuesta de Población Activa | quarterly | 2008-Q1 | Spain |
+| [Tasa de salarización en la construcción](https://comovaespana.es/indicador/tasa-salarizacion-construccion/) | INE, Encuesta de Población Activa | quarterly | 2008-Q1 | Spain |
+| [Tasa de salarización en el comercio](https://comovaespana.es/indicador/tasa-salarizacion-comercio/) | INE, Encuesta de Población Activa | quarterly | 2008-Q1 | Spain |
+| [Tasa de salarización en el transporte y el almacenamiento](https://comovaespana.es/indicador/tasa-salarizacion-transporte/) | INE, Encuesta de Población Activa | quarterly | 2008-Q1 | Spain |
+| [Tasa de salarización en la hostelería](https://comovaespana.es/indicador/tasa-salarizacion-hosteleria/) | INE, Encuesta de Población Activa | quarterly | 2008-Q1 | Spain |
+| [Tasa de salarización en información y comunicaciones](https://comovaespana.es/indicador/tasa-salarizacion-informacion-comunicaciones/) | INE, Encuesta de Población Activa | quarterly | 2008-Q1 | Spain |
+| [Tasa de salarización en la banca y los seguros](https://comovaespana.es/indicador/tasa-salarizacion-financieras/) | INE, Encuesta de Población Activa | quarterly | 2008-Q1 | Spain |
+| [Tasa de salarización en las actividades inmobiliarias](https://comovaespana.es/indicador/tasa-salarizacion-inmobiliarias/) | INE, Encuesta de Población Activa | quarterly | 2008-Q1 | Spain |
+| [Tasa de salarización en actividades profesionales, científicas y técnicas](https://comovaespana.es/indicador/tasa-salarizacion-profesionales/) | INE, Encuesta de Población Activa | quarterly | 2008-Q1 | Spain |
+| [Tasa de salarización en actividades administrativas y servicios auxiliares](https://comovaespana.es/indicador/tasa-salarizacion-administrativas/) | INE, Encuesta de Población Activa | quarterly | 2008-Q1 | Spain |
+| [Tasa de salarización en la educación](https://comovaespana.es/indicador/tasa-salarizacion-educacion/) | INE, Encuesta de Población Activa | quarterly | 2008-Q1 | Spain |
+| [Tasa de salarización en la sanidad y los servicios sociales](https://comovaespana.es/indicador/tasa-salarizacion-sanidad-servicios-sociales/) | INE, Encuesta de Población Activa | quarterly | 2008-Q1 | Spain |
+| [Tasa de salarización en actividades artísticas, recreativas y deportivas](https://comovaespana.es/indicador/tasa-salarizacion-actividades-artisticas/) | INE, Encuesta de Población Activa | quarterly | 2008-Q1 | Spain |
+| [Tasa de salarización en otros servicios](https://comovaespana.es/indicador/tasa-salarizacion-otros-servicios/) | INE, Encuesta de Población Activa | quarterly | 2008-Q1 | Spain |
+| [Inactivos que estudian](https://comovaespana.es/indicador/inactivos-estudiantes/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | region, province |
+| [Inactivos jubilados o prejubilados](https://comovaespana.es/indicador/inactivos-jubilados/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | region |
+| [Inactivos que se dedican a las labores del hogar](https://comovaespana.es/indicador/inactivos-labores-hogar/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | region, province |
+| [Inactivos con incapacidad permanente](https://comovaespana.es/indicador/inactivos-incapacitados/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | region, province |
+| [Inactivos que cobran una pensión que no es de jubilación](https://comovaespana.es/indicador/inactivos-otra-pension/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | region |
+| [Inactivos por otros motivos](https://comovaespana.es/indicador/inactivos-otros/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | region, province |
 | [Ocupados a tiempo parcial](https://comovaespana.es/indicador/tiempo-parcial-pct/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | region |
 | [Trabajan a tiempo parcial porque no encuentran jornada completa](https://comovaespana.es/indicador/parcial-involuntario-pct/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | Spain |
 | [Tasa de paro de los extranjeros](https://comovaespana.es/indicador/tasa-paro-extranjeros/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | region |
 | [Tasa de paro de los españoles](https://comovaespana.es/indicador/tasa-paro-espanoles/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | region |
+| [Tasa de actividad de los españoles](https://comovaespana.es/indicador/tasa-actividad-espanoles/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | region |
+| [Tasa de actividad de los extranjeros](https://comovaespana.es/indicador/tasa-actividad-extranjeros/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | region |
+| [Tasa de actividad de los extranjeros de la UE](https://comovaespana.es/indicador/tasa-actividad-extranjeros-ue/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | region |
+| [Tasa de actividad de los extranjeros de fuera de la UE](https://comovaespana.es/indicador/tasa-actividad-extranjeros-no-ue/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | region |
+| [Tasa de empleo de los españoles](https://comovaespana.es/indicador/tasa-empleo-espanoles/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | region |
+| [Tasa de empleo de los extranjeros](https://comovaespana.es/indicador/tasa-empleo-extranjeros/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | region |
+| [Tasa de empleo de los extranjeros de la UE](https://comovaespana.es/indicador/tasa-empleo-extranjeros-ue/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | region |
+| [Tasa de empleo de los extranjeros de fuera de la UE](https://comovaespana.es/indicador/tasa-empleo-extranjeros-no-ue/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | region |
+| [Tasa de paro de los extranjeros de la UE](https://comovaespana.es/indicador/tasa-paro-extranjeros-ue/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | region |
+| [Tasa de paro de los extranjeros de fuera de la UE](https://comovaespana.es/indicador/tasa-paro-extranjeros-no-ue/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | region |
 | [Coste laboral por trabajador al mes](https://comovaespana.es/indicador/coste-laboral-trabajador/) | INE, Encuesta Trimestral de Coste Laboral | quarterly | 2000-Q1 | region |
 | [Horas trabajadas al mes por trabajador](https://comovaespana.es/indicador/horas-efectivas-mes/) | INE, Encuesta Trimestral de Coste Laboral | quarterly | 2008-Q1 | region |
 | [Puestos de trabajo vacantes](https://comovaespana.es/indicador/vacantes/) | INE, Encuesta Trimestral de Coste Laboral | quarterly | 2013-Q3 | region |
+| [Coste laboral por trabajador en la industria](https://comovaespana.es/indicador/coste-laboral-trabajador-industria/) | INE, Encuesta Trimestral de Coste Laboral | quarterly | 2008-Q1 | region |
+| [Coste laboral por trabajador en la construcción](https://comovaespana.es/indicador/coste-laboral-trabajador-construccion/) | INE, Encuesta Trimestral de Coste Laboral | quarterly | 2008-Q1 | region |
+| [Coste laboral por trabajador en los servicios](https://comovaespana.es/indicador/coste-laboral-trabajador-servicios/) | INE, Encuesta Trimestral de Coste Laboral | quarterly | 2008-Q1 | region |
+| [Coste laboral por trabajador en las industrias extractivas](https://comovaespana.es/indicador/coste-laboral-trabajador-industrias-extractivas/) | INE, Encuesta Trimestral de Coste Laboral | quarterly | 2008-Q1 | Spain |
+| [Coste laboral por trabajador en la industria manufacturera](https://comovaespana.es/indicador/coste-laboral-trabajador-industria-manufacturera/) | INE, Encuesta Trimestral de Coste Laboral | quarterly | 2008-Q1 | Spain |
+| [Coste laboral por trabajador en el suministro de energía](https://comovaespana.es/indicador/coste-laboral-trabajador-energia/) | INE, Encuesta Trimestral de Coste Laboral | quarterly | 2008-Q1 | Spain |
+| [Coste laboral por trabajador en agua, saneamiento y residuos](https://comovaespana.es/indicador/coste-laboral-trabajador-agua-residuos/) | INE, Encuesta Trimestral de Coste Laboral | quarterly | 2008-Q1 | Spain |
+| [Coste laboral por trabajador en el comercio](https://comovaespana.es/indicador/coste-laboral-trabajador-comercio/) | INE, Encuesta Trimestral de Coste Laboral | quarterly | 2008-Q1 | Spain |
+| [Coste laboral por trabajador en el transporte y el almacenamiento](https://comovaespana.es/indicador/coste-laboral-trabajador-transporte/) | INE, Encuesta Trimestral de Coste Laboral | quarterly | 2008-Q1 | Spain |
+| [Coste laboral por trabajador en la hostelería](https://comovaespana.es/indicador/coste-laboral-trabajador-hosteleria/) | INE, Encuesta Trimestral de Coste Laboral | quarterly | 2008-Q1 | Spain |
+| [Coste laboral por trabajador en información y comunicaciones](https://comovaespana.es/indicador/coste-laboral-trabajador-informacion-comunicaciones/) | INE, Encuesta Trimestral de Coste Laboral | quarterly | 2008-Q1 | Spain |
+| [Coste laboral por trabajador en la banca y los seguros](https://comovaespana.es/indicador/coste-laboral-trabajador-financieras/) | INE, Encuesta Trimestral de Coste Laboral | quarterly | 2008-Q1 | Spain |
+| [Coste laboral por trabajador en las actividades inmobiliarias](https://comovaespana.es/indicador/coste-laboral-trabajador-inmobiliarias/) | INE, Encuesta Trimestral de Coste Laboral | quarterly | 2008-Q1 | Spain |
+| [Coste laboral por trabajador en actividades profesionales, científicas y técnicas](https://comovaespana.es/indicador/coste-laboral-trabajador-profesionales/) | INE, Encuesta Trimestral de Coste Laboral | quarterly | 2008-Q1 | Spain |
+| [Coste laboral por trabajador en actividades administrativas y servicios auxiliares](https://comovaespana.es/indicador/coste-laboral-trabajador-administrativas/) | INE, Encuesta Trimestral de Coste Laboral | quarterly | 2008-Q1 | Spain |
+| [Coste laboral por trabajador en la Administración pública y defensa](https://comovaespana.es/indicador/coste-laboral-trabajador-administracion-publica/) | INE, Encuesta Trimestral de Coste Laboral | quarterly | 2008-Q1 | Spain |
+| [Coste laboral por trabajador en la educación](https://comovaespana.es/indicador/coste-laboral-trabajador-educacion/) | INE, Encuesta Trimestral de Coste Laboral | quarterly | 2008-Q1 | Spain |
+| [Coste laboral por trabajador en la sanidad y los servicios sociales](https://comovaespana.es/indicador/coste-laboral-trabajador-sanidad-servicios-sociales/) | INE, Encuesta Trimestral de Coste Laboral | quarterly | 2008-Q1 | Spain |
+| [Coste laboral por trabajador en actividades artísticas, recreativas y deportivas](https://comovaespana.es/indicador/coste-laboral-trabajador-actividades-artisticas/) | INE, Encuesta Trimestral de Coste Laboral | quarterly | 2008-Q1 | Spain |
+| [Coste laboral por trabajador en otros servicios](https://comovaespana.es/indicador/coste-laboral-trabajador-otros-servicios/) | INE, Encuesta Trimestral de Coste Laboral | quarterly | 2008-Q1 | Spain |
+| [Puestos vacantes en la industria](https://comovaespana.es/indicador/vacantes-industria/) | INE, Encuesta Trimestral de Coste Laboral | quarterly | 2013-Q3 | Spain |
+| [Puestos vacantes en la construcción](https://comovaespana.es/indicador/vacantes-construccion/) | INE, Encuesta Trimestral de Coste Laboral | quarterly | 2013-Q3 | Spain |
+| [Puestos vacantes en los servicios](https://comovaespana.es/indicador/vacantes-servicios/) | INE, Encuesta Trimestral de Coste Laboral | quarterly | 2013-Q3 | Spain |
+| [Puestos vacantes en la industria manufacturera](https://comovaespana.es/indicador/vacantes-industria-manufacturera/) | INE, Encuesta Trimestral de Coste Laboral | quarterly | 2013-Q3 | Spain |
+| [Puestos vacantes en agua, saneamiento y residuos](https://comovaespana.es/indicador/vacantes-agua-residuos/) | INE, Encuesta Trimestral de Coste Laboral | quarterly | 2013-Q3 | Spain |
+| [Puestos vacantes en el comercio](https://comovaespana.es/indicador/vacantes-comercio/) | INE, Encuesta Trimestral de Coste Laboral | quarterly | 2013-Q3 | Spain |
+| [Puestos vacantes en el transporte y el almacenamiento](https://comovaespana.es/indicador/vacantes-transporte/) | INE, Encuesta Trimestral de Coste Laboral | quarterly | 2013-Q3 | Spain |
+| [Puestos vacantes en la hostelería](https://comovaespana.es/indicador/vacantes-hosteleria/) | INE, Encuesta Trimestral de Coste Laboral | quarterly | 2013-Q3 | Spain |
+| [Puestos vacantes en información y comunicaciones](https://comovaespana.es/indicador/vacantes-informacion-comunicaciones/) | INE, Encuesta Trimestral de Coste Laboral | quarterly | 2013-Q3 | Spain |
+| [Puestos vacantes en la banca y los seguros](https://comovaespana.es/indicador/vacantes-financieras/) | INE, Encuesta Trimestral de Coste Laboral | quarterly | 2013-Q3 | Spain |
+| [Puestos vacantes en actividades profesionales, científicas y técnicas](https://comovaespana.es/indicador/vacantes-profesionales/) | INE, Encuesta Trimestral de Coste Laboral | quarterly | 2013-Q3 | Spain |
+| [Puestos vacantes en actividades administrativas y servicios auxiliares](https://comovaespana.es/indicador/vacantes-administrativas/) | INE, Encuesta Trimestral de Coste Laboral | quarterly | 2013-Q3 | Spain |
+| [Puestos vacantes en la Administración pública y defensa](https://comovaespana.es/indicador/vacantes-administracion-publica/) | INE, Encuesta Trimestral de Coste Laboral | quarterly | 2013-Q3 | Spain |
+| [Puestos vacantes en la educación](https://comovaespana.es/indicador/vacantes-educacion/) | INE, Encuesta Trimestral de Coste Laboral | quarterly | 2013-Q3 | Spain |
+| [Puestos vacantes en la sanidad y los servicios sociales](https://comovaespana.es/indicador/vacantes-sanidad-servicios-sociales/) | INE, Encuesta Trimestral de Coste Laboral | quarterly | 2013-Q3 | Spain |
+| [Puestos vacantes en actividades artísticas, recreativas y deportivas](https://comovaespana.es/indicador/vacantes-actividades-artisticas/) | INE, Encuesta Trimestral de Coste Laboral | quarterly | 2013-Q3 | Spain |
+| [Puestos vacantes en otros servicios](https://comovaespana.es/indicador/vacantes-otros-servicios/) | INE, Encuesta Trimestral de Coste Laboral | quarterly | 2013-Q3 | Spain |
+| [Coste laboral por hora trabajada en la industria](https://comovaespana.es/indicador/coste-laboral-hora-industria/) | INE, Encuesta Trimestral de Coste Laboral | quarterly | 2000-Q1 | region |
+| [Coste laboral por hora trabajada en la construcción](https://comovaespana.es/indicador/coste-laboral-hora-construccion/) | INE, Encuesta Trimestral de Coste Laboral | quarterly | 2000-Q1 | region |
+| [Coste laboral por hora trabajada en los servicios](https://comovaespana.es/indicador/coste-laboral-hora-servicios/) | INE, Encuesta Trimestral de Coste Laboral | quarterly | 2000-Q1 | region |
+| [Coste laboral por hora trabajada en las industrias extractivas](https://comovaespana.es/indicador/coste-laboral-hora-industrias-extractivas/) | INE, Encuesta Trimestral de Coste Laboral | quarterly | 2008-Q1 | Spain |
+| [Coste laboral por hora trabajada en la industria manufacturera](https://comovaespana.es/indicador/coste-laboral-hora-industria-manufacturera/) | INE, Encuesta Trimestral de Coste Laboral | quarterly | 2008-Q1 | Spain |
+| [Coste laboral por hora trabajada en el suministro de energía](https://comovaespana.es/indicador/coste-laboral-hora-energia/) | INE, Encuesta Trimestral de Coste Laboral | quarterly | 2008-Q1 | Spain |
+| [Coste laboral por hora trabajada en agua, saneamiento y residuos](https://comovaespana.es/indicador/coste-laboral-hora-agua-residuos/) | INE, Encuesta Trimestral de Coste Laboral | quarterly | 2008-Q1 | Spain |
+| [Coste laboral por hora trabajada en el comercio](https://comovaespana.es/indicador/coste-laboral-hora-comercio/) | INE, Encuesta Trimestral de Coste Laboral | quarterly | 2008-Q1 | Spain |
+| [Coste laboral por hora trabajada en el transporte y el almacenamiento](https://comovaespana.es/indicador/coste-laboral-hora-transporte/) | INE, Encuesta Trimestral de Coste Laboral | quarterly | 2008-Q1 | Spain |
+| [Coste laboral por hora trabajada en la hostelería](https://comovaespana.es/indicador/coste-laboral-hora-hosteleria/) | INE, Encuesta Trimestral de Coste Laboral | quarterly | 2008-Q1 | Spain |
+| [Coste laboral por hora trabajada en información y comunicaciones](https://comovaespana.es/indicador/coste-laboral-hora-informacion-comunicaciones/) | INE, Encuesta Trimestral de Coste Laboral | quarterly | 2008-Q1 | Spain |
+| [Coste laboral por hora trabajada en la banca y los seguros](https://comovaespana.es/indicador/coste-laboral-hora-financieras/) | INE, Encuesta Trimestral de Coste Laboral | quarterly | 2008-Q1 | Spain |
+| [Coste laboral por hora trabajada en las actividades inmobiliarias](https://comovaespana.es/indicador/coste-laboral-hora-inmobiliarias/) | INE, Encuesta Trimestral de Coste Laboral | quarterly | 2008-Q1 | Spain |
+| [Coste laboral por hora trabajada en actividades profesionales, científicas y técnicas](https://comovaespana.es/indicador/coste-laboral-hora-profesionales/) | INE, Encuesta Trimestral de Coste Laboral | quarterly | 2008-Q1 | Spain |
+| [Coste laboral por hora trabajada en actividades administrativas y servicios auxiliares](https://comovaespana.es/indicador/coste-laboral-hora-administrativas/) | INE, Encuesta Trimestral de Coste Laboral | quarterly | 2008-Q1 | Spain |
+| [Coste laboral por hora trabajada en la Administración pública y defensa](https://comovaespana.es/indicador/coste-laboral-hora-administracion-publica/) | INE, Encuesta Trimestral de Coste Laboral | quarterly | 2008-Q1 | Spain |
+| [Coste laboral por hora trabajada en la educación](https://comovaespana.es/indicador/coste-laboral-hora-educacion/) | INE, Encuesta Trimestral de Coste Laboral | quarterly | 2008-Q1 | Spain |
+| [Coste laboral por hora trabajada en la sanidad y los servicios sociales](https://comovaespana.es/indicador/coste-laboral-hora-sanidad-servicios-sociales/) | INE, Encuesta Trimestral de Coste Laboral | quarterly | 2008-Q1 | Spain |
+| [Coste laboral por hora trabajada en actividades artísticas, recreativas y deportivas](https://comovaespana.es/indicador/coste-laboral-hora-actividades-artisticas/) | INE, Encuesta Trimestral de Coste Laboral | quarterly | 2008-Q1 | Spain |
+| [Coste laboral por hora trabajada en otros servicios](https://comovaespana.es/indicador/coste-laboral-hora-otros-servicios/) | INE, Encuesta Trimestral de Coste Laboral | quarterly | 2008-Q1 | Spain |
+| [Horas trabajadas al mes por trabajador en la industria](https://comovaespana.es/indicador/horas-efectivas-mes-industria/) | INE, Encuesta Trimestral de Coste Laboral | quarterly | 2008-Q1 | region |
+| [Horas trabajadas al mes por trabajador en la construcción](https://comovaespana.es/indicador/horas-efectivas-mes-construccion/) | INE, Encuesta Trimestral de Coste Laboral | quarterly | 2008-Q1 | region |
+| [Horas trabajadas al mes por trabajador en los servicios](https://comovaespana.es/indicador/horas-efectivas-mes-servicios/) | INE, Encuesta Trimestral de Coste Laboral | quarterly | 2008-Q1 | region |
+| [Horas trabajadas al mes por trabajador en las industrias extractivas](https://comovaespana.es/indicador/horas-efectivas-mes-industrias-extractivas/) | INE, Encuesta Trimestral de Coste Laboral | quarterly | 2008-Q1 | Spain |
+| [Horas trabajadas al mes por trabajador en la industria manufacturera](https://comovaespana.es/indicador/horas-efectivas-mes-industria-manufacturera/) | INE, Encuesta Trimestral de Coste Laboral | quarterly | 2008-Q1 | Spain |
+| [Horas trabajadas al mes por trabajador en el suministro de energía](https://comovaespana.es/indicador/horas-efectivas-mes-energia/) | INE, Encuesta Trimestral de Coste Laboral | quarterly | 2008-Q1 | Spain |
+| [Horas trabajadas al mes por trabajador en agua, saneamiento y residuos](https://comovaespana.es/indicador/horas-efectivas-mes-agua-residuos/) | INE, Encuesta Trimestral de Coste Laboral | quarterly | 2008-Q1 | Spain |
+| [Horas trabajadas al mes por trabajador en el comercio](https://comovaespana.es/indicador/horas-efectivas-mes-comercio/) | INE, Encuesta Trimestral de Coste Laboral | quarterly | 2008-Q1 | Spain |
+| [Horas trabajadas al mes por trabajador en el transporte y el almacenamiento](https://comovaespana.es/indicador/horas-efectivas-mes-transporte/) | INE, Encuesta Trimestral de Coste Laboral | quarterly | 2008-Q1 | Spain |
+| [Horas trabajadas al mes por trabajador en la hostelería](https://comovaespana.es/indicador/horas-efectivas-mes-hosteleria/) | INE, Encuesta Trimestral de Coste Laboral | quarterly | 2008-Q1 | Spain |
+| [Horas trabajadas al mes por trabajador en información y comunicaciones](https://comovaespana.es/indicador/horas-efectivas-mes-informacion-comunicaciones/) | INE, Encuesta Trimestral de Coste Laboral | quarterly | 2008-Q1 | Spain |
+| [Horas trabajadas al mes por trabajador en la banca y los seguros](https://comovaespana.es/indicador/horas-efectivas-mes-financieras/) | INE, Encuesta Trimestral de Coste Laboral | quarterly | 2008-Q1 | Spain |
+| [Horas trabajadas al mes por trabajador en las actividades inmobiliarias](https://comovaespana.es/indicador/horas-efectivas-mes-inmobiliarias/) | INE, Encuesta Trimestral de Coste Laboral | quarterly | 2008-Q1 | Spain |
+| [Horas trabajadas al mes por trabajador en actividades profesionales, científicas y técnicas](https://comovaespana.es/indicador/horas-efectivas-mes-profesionales/) | INE, Encuesta Trimestral de Coste Laboral | quarterly | 2008-Q1 | Spain |
+| [Horas trabajadas al mes por trabajador en actividades administrativas y servicios auxiliares](https://comovaespana.es/indicador/horas-efectivas-mes-administrativas/) | INE, Encuesta Trimestral de Coste Laboral | quarterly | 2008-Q1 | Spain |
+| [Horas trabajadas al mes por trabajador en la Administración pública y defensa](https://comovaespana.es/indicador/horas-efectivas-mes-administracion-publica/) | INE, Encuesta Trimestral de Coste Laboral | quarterly | 2008-Q1 | Spain |
+| [Horas trabajadas al mes por trabajador en la educación](https://comovaespana.es/indicador/horas-efectivas-mes-educacion/) | INE, Encuesta Trimestral de Coste Laboral | quarterly | 2008-Q1 | Spain |
+| [Horas trabajadas al mes por trabajador en la sanidad y los servicios sociales](https://comovaespana.es/indicador/horas-efectivas-mes-sanidad-servicios-sociales/) | INE, Encuesta Trimestral de Coste Laboral | quarterly | 2008-Q1 | Spain |
+| [Horas trabajadas al mes por trabajador en actividades artísticas, recreativas y deportivas](https://comovaespana.es/indicador/horas-efectivas-mes-actividades-artisticas/) | INE, Encuesta Trimestral de Coste Laboral | quarterly | 2008-Q1 | Spain |
+| [Horas trabajadas al mes por trabajador en otros servicios](https://comovaespana.es/indicador/horas-efectivas-mes-otros-servicios/) | INE, Encuesta Trimestral de Coste Laboral | quarterly | 2008-Q1 | Spain |
+| [Coste laboral por hora trabajada](https://comovaespana.es/indicador/coste-laboral-hora-euros/) | INE, Encuesta Trimestral de Coste Laboral | quarterly | 2008-Q1 | region |
+| [Coste salarial por trabajador a jornada completa](https://comovaespana.es/indicador/coste-salarial-jornada-completa/) | INE, Encuesta Trimestral de Coste Laboral | quarterly | 2008-Q1 | Spain |
+| [Coste salarial por trabajador a tiempo parcial](https://comovaespana.es/indicador/coste-salarial-jornada-parcial/) | INE, Encuesta Trimestral de Coste Laboral | quarterly | 2008-Q1 | Spain |
+| [Cotizaciones sociales de la empresa por trabajador](https://comovaespana.es/indicador/cotizaciones-empresa-trabajador/) | INE, Encuesta Trimestral de Coste Laboral | quarterly | 2008-Q1 | Spain |
+| [Coste de los despidos por trabajador](https://comovaespana.es/indicador/coste-despido-trabajador/) | INE, Encuesta Trimestral de Coste Laboral | quarterly | 2008-Q1 | Spain |
+| [Indemnización media por trabajador despedido](https://comovaespana.es/indicador/indemnizacion-trabajador-despedido/) | INE, Encuesta Trimestral de Coste Laboral | quarterly | 2008-Q1 | Spain |
+| [Coste de una hora extra](https://comovaespana.es/indicador/coste-hora-extra/) | INE, Encuesta Trimestral de Coste Laboral | quarterly | 2008-Q1 | Spain |
+| [Pago de la empresa por cada día de baja](https://comovaespana.es/indicador/pago-empresa-dia-baja/) | INE, Encuesta Trimestral de Coste Laboral | quarterly | 2008-Q1 | Spain |
 | [Ocupados que teletrabajan la mayoría de los días](https://comovaespana.es/indicador/teletrabajo-habitual-pct/) | INE, Encuesta de Población Activa (media anual) | annual | 2006 | region |
 | [Ocupados que teletrabajan alguna vez](https://comovaespana.es/indicador/teletrabajo-pct/) | INE, Encuesta de Población Activa (media anual) | annual | 2006 | region |
 | [Hogares con todos sus activos en paro](https://comovaespana.es/indicador/hogares-todos-parados/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | region |
+| [Ocupados que trabajan algún sábado](https://comovaespana.es/indicador/trabajo-sabados-pct/) | INE, Encuesta de Población Activa (media anual) | annual | 2006 | region |
+| [Ocupados que trabajan algún domingo](https://comovaespana.es/indicador/trabajo-domingos-pct/) | INE, Encuesta de Población Activa (media anual) | annual | 2006 | region |
+| [Ocupados que trabajan al final de la tarde](https://comovaespana.es/indicador/trabajo-tarde-pct/) | INE, Encuesta de Población Activa (media anual) | annual | 2006 | region |
+| [Ocupados que trabajan de noche](https://comovaespana.es/indicador/trabajo-noche-pct/) | INE, Encuesta de Población Activa (media anual) | annual | 2006 | region |
+| [Asalariados que trabajan a turnos](https://comovaespana.es/indicador/asalariados-turnos-pct/) | INE, Encuesta de Población Activa (media anual) | annual | 2006 | region |
+| [Hogares con todos sus activos trabajando](https://comovaespana.es/indicador/hogares-todos-ocupados/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | region |
+| [Hogares con al menos la mitad de sus activos en paro](https://comovaespana.es/indicador/hogares-mitad-parados/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | region |
 | [Tasa de paro con estudios superiores](https://comovaespana.es/indicador/paro-estudios-superiores/) | INE, Encuesta de Población Activa | quarterly | 2021-Q1 | Spain |
 | [Tasa de paro con estudios hasta la ESO](https://comovaespana.es/indicador/paro-estudios-basicos/) | INE, Encuesta de Población Activa | quarterly | 2021-Q1 | Spain |
+| [Tasa de paro sin haber terminado la primaria](https://comovaespana.es/indicador/paro-estudios-sin-primaria/) | INE, Encuesta de Población Activa | quarterly | 2021-Q1 | Spain |
+| [Tasa de empleo (20 a 64 años) sin haber terminado la primaria](https://comovaespana.es/indicador/empleo-estudios-sin-primaria/) | INE, Encuesta de Población Activa | quarterly | 2021-Q1 | Spain |
+| [Tasa de paro de larga duración sin haber terminado la primaria](https://comovaespana.es/indicador/paro-larga-duracion-estudios-sin-primaria/) | INE, Encuesta de Población Activa | quarterly | 2021-Q1 | Spain |
+| [Tasa de empleo (20 a 64 años) con estudios hasta la ESO](https://comovaespana.es/indicador/empleo-estudios-basicos/) | INE, Encuesta de Población Activa | quarterly | 2021-Q1 | Spain |
+| [Tasa de paro de larga duración con estudios hasta la ESO](https://comovaespana.es/indicador/paro-larga-duracion-estudios-basicos/) | INE, Encuesta de Población Activa | quarterly | 2021-Q1 | Spain |
+| [Tasa de paro con bachillerato o FP de grado medio](https://comovaespana.es/indicador/paro-estudios-secundaria-superior/) | INE, Encuesta de Población Activa | quarterly | 2021-Q1 | Spain |
+| [Tasa de empleo (20 a 64 años) con bachillerato o FP de grado medio](https://comovaespana.es/indicador/empleo-estudios-secundaria-superior/) | INE, Encuesta de Población Activa | quarterly | 2021-Q1 | Spain |
+| [Tasa de paro de larga duración con bachillerato o FP de grado medio](https://comovaespana.es/indicador/paro-larga-duracion-estudios-secundaria-superior/) | INE, Encuesta de Población Activa | quarterly | 2021-Q1 | Spain |
+| [Tasa de empleo (20 a 64 años) con estudios superiores](https://comovaespana.es/indicador/empleo-estudios-superiores/) | INE, Encuesta de Población Activa | quarterly | 2021-Q1 | Spain |
+| [Tasa de paro de larga duración con estudios superiores](https://comovaespana.es/indicador/paro-larga-duracion-estudios-superiores/) | INE, Encuesta de Población Activa | quarterly | 2021-Q1 | Spain |
+| [Tasa de paro de larga duración de 16 a 24 años](https://comovaespana.es/indicador/paro-larga-duracion-16-24/) | INE, Encuesta de Población Activa | quarterly | 2021-Q1 | Spain |
+| [Tasa de paro de larga duración de 25 a 54 años](https://comovaespana.es/indicador/paro-larga-duracion-25-54/) | INE, Encuesta de Población Activa | quarterly | 2021-Q1 | Spain |
+| [Tasa de paro de larga duración de 55 a 74 años](https://comovaespana.es/indicador/paro-larga-duracion-55-74/) | INE, Encuesta de Población Activa | quarterly | 2021-Q1 | Spain |
+| [Tasa de empleo de 20 a 24 años](https://comovaespana.es/indicador/tasa-empleo-20-24/) | INE, Encuesta de Población Activa | quarterly | 2021-Q1 | Spain |
+| [Tasa de empleo de 25 a 29 años](https://comovaespana.es/indicador/tasa-empleo-25-29/) | INE, Encuesta de Población Activa | quarterly | 2021-Q1 | Spain |
+| [Tasa de empleo de 30 a 34 años](https://comovaespana.es/indicador/tasa-empleo-30-34/) | INE, Encuesta de Población Activa | quarterly | 2021-Q1 | Spain |
+| [Tasa de empleo de 35 a 39 años](https://comovaespana.es/indicador/tasa-empleo-35-39/) | INE, Encuesta de Población Activa | quarterly | 2021-Q1 | Spain |
+| [Tasa de empleo de 40 a 44 años](https://comovaespana.es/indicador/tasa-empleo-40-44/) | INE, Encuesta de Población Activa | quarterly | 2021-Q1 | Spain |
+| [Tasa de empleo de 45 a 49 años](https://comovaespana.es/indicador/tasa-empleo-45-49/) | INE, Encuesta de Población Activa | quarterly | 2021-Q1 | Spain |
+| [Tasa de empleo de 50 a 54 años](https://comovaespana.es/indicador/tasa-empleo-50-54/) | INE, Encuesta de Población Activa | quarterly | 2021-Q1 | Spain |
+| [Tasa de empleo de 55 a 64 años](https://comovaespana.es/indicador/tasa-empleo-55-64/) | INE, Encuesta de Población Activa | quarterly | 2021-Q1 | Spain |
 | [Personas con empleo](https://comovaespana.es/indicador/ocupados/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | region, province |
 | [Parados de larga duración](https://comovaespana.es/indicador/parados-larga-duracion/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | region |
-| [Ocupados en la agricultura](https://comovaespana.es/indicador/ocupados-agricultura/) | INE, Encuesta de Población Activa | quarterly | 2008-Q1 | province |
-| [Ocupados en la industria](https://comovaespana.es/indicador/ocupados-industria/) | INE, Encuesta de Población Activa | quarterly | 2008-Q1 | province |
-| [Ocupados en la construcción](https://comovaespana.es/indicador/ocupados-construccion/) | INE, Encuesta de Población Activa | quarterly | 2008-Q1 | province |
-| [Ocupados en los servicios](https://comovaespana.es/indicador/ocupados-servicios/) | INE, Encuesta de Población Activa | quarterly | 2008-Q1 | province |
-| [Asalariados del sector público](https://comovaespana.es/indicador/empleados-publicos/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | Spain |
+| [Parados por fin de contrato](https://comovaespana.es/indicador/parados-causa-fin-contrato/) | INE, Encuesta de Población Activa | quarterly | 2020-Q2 | region |
+| [Parados por despido](https://comovaespana.es/indicador/parados-causa-despido/) | INE, Encuesta de Población Activa | quarterly | 2020-Q2 | region |
+| [Parados que dejaron el empleo por enfermedad](https://comovaespana.es/indicador/parados-causa-enfermedad/) | INE, Encuesta de Población Activa | quarterly | 2020-Q2 | region |
+| [Parados que dejaron el empleo para cuidar a otros](https://comovaespana.es/indicador/parados-causa-cuidados/) | INE, Encuesta de Población Activa | quarterly | 2020-Q2 | Spain |
+| [Parados que dejaron el empleo por obligaciones familiares](https://comovaespana.es/indicador/parados-causa-obligaciones-familiares/) | INE, Encuesta de Población Activa | quarterly | 2020-Q2 | region |
+| [Parados que dejaron el empleo para estudiar](https://comovaespana.es/indicador/parados-causa-estudios/) | INE, Encuesta de Población Activa | quarterly | 2020-Q2 | region |
+| [Parados que dejaron el empleo por otras razones](https://comovaespana.es/indicador/parados-causa-otras-razones/) | INE, Encuesta de Población Activa | quarterly | 2020-Q2 | region |
+| [Parados que llevan tres años o más sin trabajar](https://comovaespana.es/indicador/parados-causa-hace-3-anos/) | INE, Encuesta de Población Activa | quarterly | 2020-Q2 | region |
+| [Subempleados en la agricultura](https://comovaespana.es/indicador/subempleados-agricultura/) | INE, Encuesta de Población Activa | quarterly | 2008-Q1 | Spain |
+| [Subempleados en la industria](https://comovaespana.es/indicador/subempleados-industria/) | INE, Encuesta de Población Activa | quarterly | 2008-Q1 | Spain |
+| [Subempleados en la construcción](https://comovaespana.es/indicador/subempleados-construccion/) | INE, Encuesta de Población Activa | quarterly | 2008-Q1 | Spain |
+| [Subempleados en los servicios](https://comovaespana.es/indicador/subempleados-servicios/) | INE, Encuesta de Población Activa | quarterly | 2008-Q1 | Spain |
+| [Asalariados subempleados](https://comovaespana.es/indicador/subempleados-asalariados/) | INE, Encuesta de Población Activa | quarterly | 2005-Q1 | Spain |
+| [Trabajadores por cuenta propia subempleados](https://comovaespana.es/indicador/subempleados-cuenta-propia/) | INE, Encuesta de Población Activa | quarterly | 2005-Q1 | Spain |
+| [Ocupados en la agricultura](https://comovaespana.es/indicador/ocupados-agricultura/) | INE, Encuesta de Población Activa | quarterly | 2008-Q1 | region, province |
+| [Ocupados en la industria](https://comovaespana.es/indicador/ocupados-industria/) | INE, Encuesta de Población Activa | quarterly | 2008-Q1 | region, province |
+| [Ocupados en la construcción](https://comovaespana.es/indicador/ocupados-construccion/) | INE, Encuesta de Población Activa | quarterly | 2008-Q1 | region, province |
+| [Ocupados en los servicios](https://comovaespana.es/indicador/ocupados-servicios/) | INE, Encuesta de Población Activa | quarterly | 2008-Q1 | region, province |
+| [Ocupados en las industrias extractivas](https://comovaespana.es/indicador/ocupados-epa-industrias-extractivas/) | INE, Encuesta de Población Activa | quarterly | 2008-Q1 | Spain |
+| [Ocupados en la industria manufacturera](https://comovaespana.es/indicador/ocupados-epa-industria-manufacturera/) | INE, Encuesta de Población Activa | quarterly | 2008-Q1 | region |
+| [Ocupados en el suministro de energía](https://comovaespana.es/indicador/ocupados-epa-energia/) | INE, Encuesta de Población Activa | quarterly | 2008-Q1 | Spain |
+| [Ocupados en agua, saneamiento y residuos](https://comovaespana.es/indicador/ocupados-epa-agua-residuos/) | INE, Encuesta de Población Activa | quarterly | 2008-Q1 | Spain |
+| [Ocupados en el comercio](https://comovaespana.es/indicador/ocupados-epa-comercio/) | INE, Encuesta de Población Activa | quarterly | 2008-Q1 | Spain |
+| [Ocupados en el transporte y el almacenamiento](https://comovaespana.es/indicador/ocupados-epa-transporte/) | INE, Encuesta de Población Activa | quarterly | 2008-Q1 | Spain |
+| [Ocupados en la hostelería](https://comovaespana.es/indicador/ocupados-epa-hosteleria/) | INE, Encuesta de Población Activa | quarterly | 2008-Q1 | Spain |
+| [Ocupados en información y comunicaciones](https://comovaespana.es/indicador/ocupados-epa-informacion-comunicaciones/) | INE, Encuesta de Población Activa | quarterly | 2008-Q1 | region |
+| [Ocupados en la banca y los seguros](https://comovaespana.es/indicador/ocupados-epa-financieras/) | INE, Encuesta de Población Activa | quarterly | 2008-Q1 | region |
+| [Ocupados en las actividades inmobiliarias](https://comovaespana.es/indicador/ocupados-epa-inmobiliarias/) | INE, Encuesta de Población Activa | quarterly | 2008-Q1 | region |
+| [Ocupados en actividades profesionales, científicas y técnicas](https://comovaespana.es/indicador/ocupados-epa-profesionales/) | INE, Encuesta de Población Activa | quarterly | 2008-Q1 | Spain |
+| [Ocupados en actividades administrativas y servicios auxiliares](https://comovaespana.es/indicador/ocupados-epa-administrativas/) | INE, Encuesta de Población Activa | quarterly | 2008-Q1 | Spain |
+| [Ocupados en la Administración pública y defensa](https://comovaespana.es/indicador/ocupados-epa-administracion-publica/) | INE, Encuesta de Población Activa | quarterly | 2008-Q1 | Spain |
+| [Ocupados en la educación](https://comovaespana.es/indicador/ocupados-epa-educacion/) | INE, Encuesta de Población Activa | quarterly | 2008-Q1 | Spain |
+| [Ocupados en la sanidad y los servicios sociales](https://comovaespana.es/indicador/ocupados-epa-sanidad-servicios-sociales/) | INE, Encuesta de Población Activa | quarterly | 2008-Q1 | Spain |
+| [Ocupados en actividades artísticas, recreativas y deportivas](https://comovaespana.es/indicador/ocupados-epa-actividades-artisticas/) | INE, Encuesta de Población Activa | quarterly | 2008-Q1 | Spain |
+| [Ocupados en otros servicios](https://comovaespana.es/indicador/ocupados-epa-otros-servicios/) | INE, Encuesta de Población Activa | quarterly | 2008-Q1 | Spain |
+| [Ocupados en los hogares como empleadores (servicio doméstico)](https://comovaespana.es/indicador/ocupados-epa-hogares/) | INE, Encuesta de Población Activa | quarterly | 2008-Q1 | Spain |
+| [Ocupados: directores y gerentes](https://comovaespana.es/indicador/ocupados-ocupacion-directores/) | INE, Encuesta de Población Activa | quarterly | 2011-Q1 | region |
+| [Ocupados: técnicos y profesionales científicos e intelectuales](https://comovaespana.es/indicador/ocupados-ocupacion-profesionales-cientificos/) | INE, Encuesta de Población Activa | quarterly | 2011-Q1 | region |
+| [Ocupados: técnicos y profesionales de apoyo](https://comovaespana.es/indicador/ocupados-ocupacion-tecnicos-apoyo/) | INE, Encuesta de Población Activa | quarterly | 2011-Q1 | region |
+| [Ocupados: empleados de oficina, contables y administrativos](https://comovaespana.es/indicador/ocupados-ocupacion-empleados-oficina/) | INE, Encuesta de Población Activa | quarterly | 2011-Q1 | region |
+| [Ocupados: trabajadores de restauración, servicios personales, seguridad y comercio](https://comovaespana.es/indicador/ocupados-ocupacion-servicios-vendedores/) | INE, Encuesta de Población Activa | quarterly | 2011-Q1 | region |
+| [Ocupados: trabajadores cualificados del campo, la ganadería y la pesca](https://comovaespana.es/indicador/ocupados-ocupacion-agricolas-cualificados/) | INE, Encuesta de Población Activa | quarterly | 2011-Q1 | region |
+| [Ocupados: artesanos y trabajadores cualificados de la industria y la construcción](https://comovaespana.es/indicador/ocupados-ocupacion-artesanos-cualificados/) | INE, Encuesta de Población Activa | quarterly | 2011-Q1 | region |
+| [Ocupados: operadores de instalaciones y maquinaria y montadores](https://comovaespana.es/indicador/ocupados-ocupacion-operadores-maquinaria/) | INE, Encuesta de Población Activa | quarterly | 2011-Q1 | region |
+| [Ocupados: ocupaciones elementales (peones, limpieza, empleo doméstico)](https://comovaespana.es/indicador/ocupados-ocupacion-elementales/) | INE, Encuesta de Población Activa | quarterly | 2011-Q1 | region |
+| [Ocupados: ocupaciones militares](https://comovaespana.es/indicador/ocupados-ocupacion-militares/) | INE, Encuesta de Población Activa | quarterly | 2011-Q1 | Spain |
+| [Ocupados: profesionales de la salud (medicina, enfermería, farmacia…)](https://comovaespana.es/indicador/ocupados-ocupacion-profesionales-salud/) | INE, Encuesta de Población Activa | quarterly | 2011-Q1 | Spain |
+| [Ocupados: profesores de infantil, primaria, secundaria, FP y universidad](https://comovaespana.es/indicador/ocupados-ocupacion-profesores/) | INE, Encuesta de Población Activa | quarterly | 2011-Q1 | Spain |
+| [Ocupados: profesionales de las tecnologías de la información](https://comovaespana.es/indicador/ocupados-ocupacion-profesionales-tic/) | INE, Encuesta de Población Activa | quarterly | 2011-Q1 | Spain |
+| [Ocupados: técnicos de las tecnologías de la información y las comunicaciones](https://comovaespana.es/indicador/ocupados-ocupacion-tecnicos-tic/) | INE, Encuesta de Población Activa | quarterly | 2011-Q1 | Spain |
+| [Ocupados: trabajadores de los cuidados a las personas (auxiliares sanitarios, cuidadores)](https://comovaespana.es/indicador/ocupados-ocupacion-cuidados-personas/) | INE, Encuesta de Población Activa | quarterly | 2011-Q1 | Spain |
+| [Ocupados: conductores de vehículos (camión, autobús, taxi, reparto)](https://comovaespana.es/indicador/ocupados-ocupacion-conductores/) | INE, Encuesta de Población Activa | quarterly | 2011-Q1 | Spain |
+| [Ocupados: empleados domésticos](https://comovaespana.es/indicador/ocupados-ocupacion-empleados-domesticos/) | INE, Encuesta de Población Activa | quarterly | 2011-Q1 | Spain |
+| [Ocupados por cuenta propia](https://comovaespana.es/indicador/ocupados-cuenta-propia/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | region |
+| [Empleadores](https://comovaespana.es/indicador/ocupados-empleadores/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | region |
+| [Autónomos sin asalariados](https://comovaespana.es/indicador/ocupados-autonomos-sin-asalariados/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | region |
+| [Miembros de cooperativas](https://comovaespana.es/indicador/ocupados-cooperativistas/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | Spain |
+| [Ayudas familiares](https://comovaespana.es/indicador/ocupados-ayuda-familiar/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | Spain |
+| [Asalariados (EPA)](https://comovaespana.es/indicador/ocupados-asalariados/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | region |
+| [Asalariados del sector privado](https://comovaespana.es/indicador/ocupados-asalariados-privado/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | region |
+| [Ocupados de 16 a 24 años de edad](https://comovaespana.es/indicador/ocupados-16-24/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | Spain |
+| [Parados de 16 a 24 años de edad](https://comovaespana.es/indicador/parados-16-24/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | Spain |
+| [Ocupados de 25 a 34 años de edad](https://comovaespana.es/indicador/ocupados-25-34/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | Spain |
+| [Parados de 25 a 34 años de edad](https://comovaespana.es/indicador/parados-25-34/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | Spain |
+| [Ocupados de 35 a 44 años de edad](https://comovaespana.es/indicador/ocupados-35-44/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | Spain |
+| [Parados de 35 a 44 años de edad](https://comovaespana.es/indicador/parados-35-44/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | Spain |
+| [Ocupados de 45 a 54 años de edad](https://comovaespana.es/indicador/ocupados-45-54/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | Spain |
+| [Parados de 45 a 54 años de edad](https://comovaespana.es/indicador/parados-45-54/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | Spain |
+| [Ocupados de 55 a 64 años de edad](https://comovaespana.es/indicador/ocupados-55-64/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | Spain |
+| [Parados de 55 a 64 años de edad](https://comovaespana.es/indicador/parados-55-64/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | Spain |
+| [Ocupados de 65 años o más de edad](https://comovaespana.es/indicador/ocupados-65-mas/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | Spain |
+| [Ocupados de nacionalidad española](https://comovaespana.es/indicador/ocupados-espanoles/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | region |
+| [Ocupados de nacionalidad extranjera](https://comovaespana.es/indicador/ocupados-extranjeros/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | region |
+| [Ocupados con nacionalidad de otro país de la UE](https://comovaespana.es/indicador/ocupados-extranjeros-ue/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | region |
+| [Ocupados con nacionalidad de un país de fuera de la UE](https://comovaespana.es/indicador/ocupados-extranjeros-no-ue/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | region |
+| [Número de ocupados con estudios primarios o menos](https://comovaespana.es/indicador/ocupados-formacion-hasta-primaria/) | INE, Encuesta de Población Activa | quarterly | 2014-Q1 | region |
+| [Número de parados con estudios primarios o menos](https://comovaespana.es/indicador/parados-formacion-hasta-primaria/) | INE, Encuesta de Población Activa | quarterly | 2014-Q1 | Spain |
+| [Número de ocupados con la ESO o similar](https://comovaespana.es/indicador/ocupados-formacion-secundaria-primera/) | INE, Encuesta de Población Activa | quarterly | 2014-Q1 | region |
+| [Número de parados con la ESO o similar](https://comovaespana.es/indicador/parados-formacion-secundaria-primera/) | INE, Encuesta de Población Activa | quarterly | 2014-Q1 | region |
+| [Número de ocupados con bachillerato](https://comovaespana.es/indicador/ocupados-formacion-bachillerato/) | INE, Encuesta de Población Activa | quarterly | 2014-Q1 | region |
+| [Número de parados con bachillerato](https://comovaespana.es/indicador/parados-formacion-bachillerato/) | INE, Encuesta de Población Activa | quarterly | 2014-Q1 | region |
+| [Número de ocupados con FP de grado medio](https://comovaespana.es/indicador/ocupados-formacion-fp/) | INE, Encuesta de Población Activa | quarterly | 2014-Q1 | region |
+| [Número de parados con FP de grado medio](https://comovaespana.es/indicador/parados-formacion-fp/) | INE, Encuesta de Población Activa | quarterly | 2014-Q1 | region |
+| [Número de ocupados con estudios superiores](https://comovaespana.es/indicador/ocupados-formacion-superior/) | INE, Encuesta de Población Activa | quarterly | 2014-Q1 | region |
+| [Número de parados con estudios superiores](https://comovaespana.es/indicador/parados-formacion-superior/) | INE, Encuesta de Población Activa | quarterly | 2014-Q1 | region |
+| [Asalariados de la Administración central](https://comovaespana.es/indicador/asalariados-publico-central/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | Spain |
+| [Asalariados de las comunidades autónomas](https://comovaespana.es/indicador/asalariados-publico-autonomica/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | Spain |
+| [Asalariados de los ayuntamientos y demás administración local](https://comovaespana.es/indicador/asalariados-publico-local/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | Spain |
+| [Asalariados de las empresas e instituciones públicas](https://comovaespana.es/indicador/asalariados-publico-empresas-publicas/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | Spain |
+| [Tasa de paro de 16 a 19 años](https://comovaespana.es/indicador/tasa-paro-16-19/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | Spain |
+| [Tasa de paro de 20 a 24 años](https://comovaespana.es/indicador/tasa-paro-20-24/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | Spain |
+| [Tasa de paro de 25 a 29 años](https://comovaespana.es/indicador/tasa-paro-25-29/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | Spain |
+| [Tasa de paro de 30 a 34 años](https://comovaespana.es/indicador/tasa-paro-30-34/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | Spain |
+| [Tasa de paro de 35 a 39 años](https://comovaespana.es/indicador/tasa-paro-35-39/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | Spain |
+| [Tasa de paro de 40 a 44 años](https://comovaespana.es/indicador/tasa-paro-40-44/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | Spain |
+| [Tasa de paro de 45 a 49 años](https://comovaespana.es/indicador/tasa-paro-45-49/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | Spain |
+| [Tasa de paro de 50 a 54 años](https://comovaespana.es/indicador/tasa-paro-50-54/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | Spain |
+| [Tasa de paro de 55 a 59 años](https://comovaespana.es/indicador/tasa-paro-55-59/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | Spain |
+| [Tasa de paro de 60 a 64 años](https://comovaespana.es/indicador/tasa-paro-60-64/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | Spain |
+| [Tasa de paro de 65 a 69 años](https://comovaespana.es/indicador/tasa-paro-65-69/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | Spain |
+| [Tasa de actividad de los hombres](https://comovaespana.es/indicador/tasa-actividad-hombres/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | region, province |
+| [Tasa de actividad de las mujeres](https://comovaespana.es/indicador/tasa-actividad-mujeres/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | region, province |
+| [Tasa de actividad de 16 a 19 años](https://comovaespana.es/indicador/tasa-actividad-16-19/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | Spain |
+| [Tasa de actividad de 20 a 24 años](https://comovaespana.es/indicador/tasa-actividad-20-24/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | Spain |
+| [Tasa de actividad de 25 a 29 años](https://comovaespana.es/indicador/tasa-actividad-25-29/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | Spain |
+| [Tasa de actividad de 30 a 34 años](https://comovaespana.es/indicador/tasa-actividad-30-34/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | Spain |
+| [Tasa de actividad de 35 a 39 años](https://comovaespana.es/indicador/tasa-actividad-35-39/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | Spain |
+| [Tasa de actividad de 40 a 44 años](https://comovaespana.es/indicador/tasa-actividad-40-44/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | Spain |
+| [Tasa de actividad de 45 a 49 años](https://comovaespana.es/indicador/tasa-actividad-45-49/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | Spain |
+| [Tasa de actividad de 50 a 54 años](https://comovaespana.es/indicador/tasa-actividad-50-54/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | Spain |
+| [Tasa de actividad de 55 a 59 años](https://comovaespana.es/indicador/tasa-actividad-55-59/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | Spain |
+| [Tasa de actividad de 60 a 64 años](https://comovaespana.es/indicador/tasa-actividad-60-64/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | Spain |
+| [Tasa de actividad de 65 a 69 años](https://comovaespana.es/indicador/tasa-actividad-65-69/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | Spain |
+| [Tasa de empleo (EPA)](https://comovaespana.es/indicador/tasa-empleo-epa/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | region, province |
+| [Tasa de empleo de los hombres](https://comovaespana.es/indicador/tasa-empleo-hombres/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | region, province |
+| [Tasa de empleo de las mujeres](https://comovaespana.es/indicador/tasa-empleo-mujeres/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | region, province |
+| [Tasa de empleo de los menores de 25 años](https://comovaespana.es/indicador/tasa-empleo-menores-25/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | region |
+| [Tasa de empleo de 25 a 54 años](https://comovaespana.es/indicador/tasa-empleo-25-54/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | region |
+| [Tasa de empleo de los mayores de 55 años](https://comovaespana.es/indicador/tasa-empleo-mayores-55/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | region |
+| [Hombres ocupados](https://comovaespana.es/indicador/ocupados-hombres/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | region |
+| [Mujeres ocupadas](https://comovaespana.es/indicador/ocupados-mujeres/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | region |
+| [Hombres en paro (EPA)](https://comovaespana.es/indicador/parados-hombres/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | region |
+| [Mujeres en paro (EPA)](https://comovaespana.es/indicador/parados-mujeres/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | region |
+| [Parados que vienen de la agricultura](https://comovaespana.es/indicador/parados-sector-agricultura/) | INE, Encuesta de Población Activa | quarterly | 2008-Q1 | region |
+| [Parados que vienen de la industria](https://comovaespana.es/indicador/parados-sector-industria/) | INE, Encuesta de Población Activa | quarterly | 2008-Q1 | region |
+| [Parados que vienen de la construcción](https://comovaespana.es/indicador/parados-sector-construccion/) | INE, Encuesta de Población Activa | quarterly | 2008-Q1 | region |
+| [Parados que vienen de los servicios](https://comovaespana.es/indicador/parados-sector-servicios/) | INE, Encuesta de Población Activa | quarterly | 2008-Q1 | region |
+| [Parados sin empleo en el último año](https://comovaespana.es/indicador/parados-sin-empleo-reciente/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | region |
+| [Parados que ya han encontrado empleo](https://comovaespana.es/indicador/parados-busqueda-ya-encontrado/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | Spain |
+| [Parados que llevan menos de un mes buscando](https://comovaespana.es/indicador/parados-busqueda-menos-1-mes/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | Spain |
+| [Parados que llevan de 1 a 3 meses buscando](https://comovaespana.es/indicador/parados-busqueda-1-3-meses/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | Spain |
+| [Parados que llevan de 3 a 6 meses buscando](https://comovaespana.es/indicador/parados-busqueda-3-6-meses/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | Spain |
+| [Parados que llevan de 6 meses a 1 año buscando](https://comovaespana.es/indicador/parados-busqueda-6-12-meses/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | Spain |
+| [Parados que llevan de 1 a 2 años buscando](https://comovaespana.es/indicador/parados-busqueda-1-2-anos/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | Spain |
+| [Parados que llevan 2 años o más buscando](https://comovaespana.es/indicador/parados-busqueda-mas-2-anos/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | Spain |
+| [Asalariados del sector público](https://comovaespana.es/indicador/empleados-publicos/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | region |
 | [Personal de las administraciones públicas](https://comovaespana.es/indicador/personal-administraciones/) | Ministerio para la Transformación Digital y de la Función Pública, Registro Central de Personal | half-yearly | 2019-07 | region, province |
 | [Personal de las administraciones por cada 1.000 habitantes](https://comovaespana.es/indicador/personal-administraciones-por-mil/) | Ministerio para la Transformación Digital y de la Función Pública, Registro Central de Personal; INE, Estadística Continua de Población | half-yearly | 2019-07 | region, province |
 | [Contratos de trabajo firmados](https://comovaespana.es/indicador/contratos-firmados/) | SEPE, Estadística de contratos (el último mes, de sus datos de avance; la serie larga, vía Banco de España) | monthly | 1985-01 | Spain |
@@ -335,17 +739,125 @@ The list is rebuilt every day from the server itself, so it always matches what 
 | [Empleo en las actividades profesionales y administrativas, variación anual](https://comovaespana.es/indicador/empleo-contabilidad-profesionales/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | EU average, EU countries |
 | [Empleo en la administración pública, la educación y la sanidad, variación anual](https://comovaespana.es/indicador/empleo-contabilidad-administracion-publica/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | EU average, EU countries |
 | [Empleo en el ocio, la cultura y otros servicios, variación anual](https://comovaespana.es/indicador/empleo-contabilidad-actividades-artisticas/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | EU average, EU countries |
+| [Horas trabajadas en toda la economía, variación anual](https://comovaespana.es/indicador/horas-contabilidad-nacional/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | EU average, EU countries |
+| [Horas trabajadas en la agricultura, variación anual](https://comovaespana.es/indicador/horas-contabilidad-agricultura/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | EU average, EU countries |
+| [Horas trabajadas en la industria, variación anual](https://comovaespana.es/indicador/horas-contabilidad-industria/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | EU average, EU countries |
+| [Horas trabajadas en la industria manufacturera, variación anual](https://comovaespana.es/indicador/horas-contabilidad-industria-manufacturera/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | EU average, EU countries |
+| [Horas trabajadas en la construcción, variación anual](https://comovaespana.es/indicador/horas-contabilidad-construccion/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | EU average, EU countries |
+| [Horas trabajadas en los servicios, variación anual](https://comovaespana.es/indicador/horas-contabilidad-servicios/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | Spain |
+| [Horas trabajadas en el comercio, el transporte y la hostelería, variación anual](https://comovaespana.es/indicador/horas-contabilidad-comercio-transporte-hosteleria/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | EU average, EU countries |
+| [Horas trabajadas en la información y las comunicaciones, variación anual](https://comovaespana.es/indicador/horas-contabilidad-informacion-comunicaciones/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | EU average, EU countries |
+| [Horas trabajadas en las finanzas y los seguros, variación anual](https://comovaespana.es/indicador/horas-contabilidad-financieras/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | EU average, EU countries |
+| [Horas trabajadas en las actividades inmobiliarias, variación anual](https://comovaespana.es/indicador/horas-contabilidad-inmobiliarias/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | EU average, EU countries |
+| [Horas trabajadas en las actividades profesionales y administrativas, variación anual](https://comovaespana.es/indicador/horas-contabilidad-profesionales/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | EU average, EU countries |
+| [Horas trabajadas en la administración pública, la educación y la sanidad, variación anual](https://comovaespana.es/indicador/horas-contabilidad-administracion-publica/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | EU average, EU countries |
+| [Horas trabajadas en el ocio, la cultura y otros servicios, variación anual](https://comovaespana.es/indicador/horas-contabilidad-actividades-artisticas/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | EU average, EU countries |
+| [Asalariados en toda la economía, variación anual](https://comovaespana.es/indicador/asalariados-contabilidad-nacional/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | EU average, EU countries |
+| [Asalariados en la agricultura, variación anual](https://comovaespana.es/indicador/asalariados-contabilidad-agricultura/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | EU average, EU countries |
+| [Asalariados en la industria, variación anual](https://comovaespana.es/indicador/asalariados-contabilidad-industria/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | EU average, EU countries |
+| [Asalariados en la industria manufacturera, variación anual](https://comovaespana.es/indicador/asalariados-contabilidad-industria-manufacturera/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | EU average, EU countries |
+| [Asalariados en la construcción, variación anual](https://comovaespana.es/indicador/asalariados-contabilidad-construccion/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | EU average, EU countries |
+| [Asalariados en los servicios, variación anual](https://comovaespana.es/indicador/asalariados-contabilidad-servicios/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | Spain |
+| [Asalariados en el comercio, el transporte y la hostelería, variación anual](https://comovaespana.es/indicador/asalariados-contabilidad-comercio-transporte-hosteleria/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | EU average, EU countries |
+| [Asalariados en la información y las comunicaciones, variación anual](https://comovaespana.es/indicador/asalariados-contabilidad-informacion-comunicaciones/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | EU average, EU countries |
+| [Asalariados en las finanzas y los seguros, variación anual](https://comovaespana.es/indicador/asalariados-contabilidad-financieras/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | EU average, EU countries |
+| [Asalariados en las actividades inmobiliarias, variación anual](https://comovaespana.es/indicador/asalariados-contabilidad-inmobiliarias/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | EU average, EU countries |
+| [Asalariados en las actividades profesionales y administrativas, variación anual](https://comovaespana.es/indicador/asalariados-contabilidad-profesionales/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | EU average, EU countries |
+| [Asalariados en la administración pública, la educación y la sanidad, variación anual](https://comovaespana.es/indicador/asalariados-contabilidad-administracion-publica/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | EU average, EU countries |
+| [Asalariados en el ocio, la cultura y otros servicios, variación anual](https://comovaespana.es/indicador/asalariados-contabilidad-actividades-artisticas/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | EU average, EU countries |
+| [Empleo equivalente a tiempo completo, variación anual](https://comovaespana.es/indicador/empleo-contabilidad-tiempo-completo/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | Spain |
 | [Demandas por despido](https://comovaespana.es/indicador/demandas-despido/) | Consejo General del Poder Judicial, Efecto de la crisis en los órganos judiciales | quarterly | 2007-Q1 | region, province |
 | [Empleo temporal en el sector privado](https://comovaespana.es/indicador/temporalidad-sector-privado/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | region |
 | [Empleo temporal en el sector público](https://comovaespana.es/indicador/temporalidad-sector-publico/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | region |
+| [Tasa de temporalidad (EPA)](https://comovaespana.es/indicador/temporalidad-epa/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | region |
+| [Tasa de temporalidad de los hombres](https://comovaespana.es/indicador/temporalidad-hombres/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | region |
+| [Tasa de temporalidad de las mujeres](https://comovaespana.es/indicador/temporalidad-mujeres/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | region |
+| [Tasa de temporalidad de 16 a 19 años](https://comovaespana.es/indicador/temporalidad-16-19/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | Spain |
+| [Tasa de temporalidad de 20 a 24 años](https://comovaespana.es/indicador/temporalidad-20-24/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | Spain |
+| [Tasa de temporalidad de 25 a 29 años](https://comovaespana.es/indicador/temporalidad-25-29/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | Spain |
+| [Tasa de temporalidad de 30 a 39 años](https://comovaespana.es/indicador/temporalidad-30-39/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | Spain |
+| [Tasa de temporalidad de 40 a 49 años](https://comovaespana.es/indicador/temporalidad-40-49/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | Spain |
+| [Tasa de temporalidad de 50 a 59 años](https://comovaespana.es/indicador/temporalidad-50-59/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | Spain |
+| [Tasa de temporalidad de 60 a 69 años](https://comovaespana.es/indicador/temporalidad-60-69/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | Spain |
+| [Asalariados fijos discontinuos](https://comovaespana.es/indicador/asalariados-fijos-discontinuos/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | Spain |
+| [Asalariados temporales eventuales](https://comovaespana.es/indicador/asalariados-temporales-eventuales/) | INE, Encuesta de Población Activa | quarterly | 2005-Q1 | Spain |
+| [Asalariados temporales interinos (sustituciones)](https://comovaespana.es/indicador/asalariados-temporales-interinos/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | Spain |
+| [Asalariados temporales por obra o servicio](https://comovaespana.es/indicador/asalariados-temporales-obra-servicio/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | Spain |
+| [Asalariados temporales de temporada](https://comovaespana.es/indicador/asalariados-temporales-estacionales/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | Spain |
+| [Asalariados con contrato de formación o prácticas](https://comovaespana.es/indicador/asalariados-temporales-formacion/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | Spain |
+| [Asalariados temporales en periodo de prueba](https://comovaespana.es/indicador/asalariados-temporales-periodo-prueba/) | INE, Encuesta de Población Activa | quarterly | 2002-Q1 | Spain |
 | [Duración de la vida laboral](https://comovaespana.es/indicador/vida-laboral-duracion/) | Eurostat | annual | 2000 | EU average, EU countries |
 | [Horas de trabajo a la semana](https://comovaespana.es/indicador/horas-semanales-trabajo/) | Eurostat | annual | 2008 | EU average, EU countries |
 | [Titulados superiores en empleos que no piden ese nivel](https://comovaespana.es/indicador/sobrecualificacion/) | Eurostat | annual | 1995 | EU average, EU countries |
 | [Salario mediano anual](https://comovaespana.es/indicador/salario-mediano/) | INE, Encuesta Anual de Estructura Salarial | annual | 2008 | region |
 | [Salario del 10 % que menos gana](https://comovaespana.es/indicador/salario-percentil-10/) | INE, Encuesta Anual de Estructura Salarial | annual | 2008 | region |
 | [Salario a partir del cual se está en el 10 % que más gana](https://comovaespana.es/indicador/salario-percentil-90/) | INE, Encuesta Anual de Estructura Salarial | annual | 2008 | region |
-| [Coste laboral anual por trabajador](https://comovaespana.es/indicador/coste-laboral-anual/) | INE, Encuesta Anual de Coste Laboral | annual | 2010 | Spain |
-| [Precio del trabajo, variación anual](https://comovaespana.es/indicador/precio-trabajo/) | INE, Índice de Precios del Trabajo | annual | 2009 | Spain |
+| [Coste laboral anual por trabajador](https://comovaespana.es/indicador/coste-laboral-anual/) | INE, Encuesta Anual de Coste Laboral | annual | 2008 | region |
+| [Coste laboral anual: sueldos y salarios](https://comovaespana.es/indicador/coste-laboral-anual-sueldos/) | INE, Encuesta Anual de Coste Laboral | annual | 2008 | region |
+| [Coste laboral anual: cotizaciones sociales obligatorias](https://comovaespana.es/indicador/coste-laboral-anual-cotizaciones-obligatorias/) | INE, Encuesta Anual de Coste Laboral | annual | 2008 | region |
+| [Coste laboral anual: cotizaciones voluntarias (planes de pensiones y seguros)](https://comovaespana.es/indicador/coste-laboral-anual-cotizaciones-voluntarias/) | INE, Encuesta Anual de Coste Laboral | annual | 2008 | region |
+| [Coste laboral anual: prestaciones sociales directas](https://comovaespana.es/indicador/coste-laboral-anual-prestaciones-sociales/) | INE, Encuesta Anual de Coste Laboral | annual | 2008 | region |
+| [Coste laboral anual: indemnizaciones por despido](https://comovaespana.es/indicador/coste-laboral-anual-indemnizaciones-despido/) | INE, Encuesta Anual de Coste Laboral | annual | 2008 | region |
+| [Coste laboral anual: gastos en formación](https://comovaespana.es/indicador/coste-laboral-anual-formacion/) | INE, Encuesta Anual de Coste Laboral | annual | 2008 | region |
+| [Coste laboral anual: transporte de los trabajadores](https://comovaespana.es/indicador/coste-laboral-anual-transporte/) | INE, Encuesta Anual de Coste Laboral | annual | 2008 | region |
+| [Coste laboral anual: gastos sociales (comedores, guarderías)](https://comovaespana.es/indicador/coste-laboral-anual-gastos-sociales/) | INE, Encuesta Anual de Coste Laboral | annual | 2008 | region |
+| [Coste laboral anual: subvenciones y bonificaciones](https://comovaespana.es/indicador/coste-laboral-anual-subvenciones/) | INE, Encuesta Anual de Coste Laboral | annual | 2008 | region |
+| [Coste laboral anual neto por trabajador](https://comovaespana.es/indicador/coste-laboral-anual-neto/) | INE, Encuesta Anual de Coste Laboral | annual | 2008 | region |
+| [Coste laboral anual en centros de menos de 50 trabajadores](https://comovaespana.es/indicador/coste-laboral-anual-pequenas/) | INE, Encuesta Anual de Coste Laboral | annual | 2008 | region |
+| [Coste laboral anual en centros de 50 a 199 trabajadores](https://comovaespana.es/indicador/coste-laboral-anual-medianas/) | INE, Encuesta Anual de Coste Laboral | annual | 2008 | region |
+| [Coste laboral anual en centros de 200 trabajadores o más](https://comovaespana.es/indicador/coste-laboral-anual-grandes/) | INE, Encuesta Anual de Coste Laboral | annual | 2008 | region |
+| [Coste laboral anual con convenio colectivo estatal](https://comovaespana.es/indicador/coste-laboral-anual-convenio-estatal/) | INE, Encuesta Anual de Coste Laboral | annual | 2010 | Spain |
+| [Coste laboral anual con convenio colectivo provincial o autonómico](https://comovaespana.es/indicador/coste-laboral-anual-convenio-sectorial/) | INE, Encuesta Anual de Coste Laboral | annual | 2010 | Spain |
+| [Coste laboral anual con convenio de empresa](https://comovaespana.es/indicador/coste-laboral-anual-convenio-empresa/) | INE, Encuesta Anual de Coste Laboral | annual | 2010 | Spain |
+| [Coste laboral anual sin convenio colectivo](https://comovaespana.es/indicador/coste-laboral-anual-sin-convenio/) | INE, Encuesta Anual de Coste Laboral | annual | 2010 | Spain |
+| [Precio del trabajo, variación anual](https://comovaespana.es/indicador/precio-trabajo/) | INE, Índice de Precios del Trabajo | annual | 2009 | region |
+| [Precio del trabajo en las industrias extractivas, variación anual](https://comovaespana.es/indicador/precio-trabajo-industrias-extractivas/) | INE, Índice de Precios del Trabajo | annual | 2009 | Spain |
+| [Precio del trabajo en la industria manufacturera, variación anual](https://comovaespana.es/indicador/precio-trabajo-industria-manufacturera/) | INE, Índice de Precios del Trabajo | annual | 2009 | Spain |
+| [Precio del trabajo en el suministro de energía, variación anual](https://comovaespana.es/indicador/precio-trabajo-energia/) | INE, Índice de Precios del Trabajo | annual | 2009 | Spain |
+| [Precio del trabajo en agua, saneamiento y residuos, variación anual](https://comovaespana.es/indicador/precio-trabajo-agua-residuos/) | INE, Índice de Precios del Trabajo | annual | 2009 | Spain |
+| [Precio del trabajo en la construcción, variación anual](https://comovaespana.es/indicador/precio-trabajo-construccion/) | INE, Índice de Precios del Trabajo | annual | 2009 | Spain |
+| [Precio del trabajo en el comercio, variación anual](https://comovaespana.es/indicador/precio-trabajo-comercio/) | INE, Índice de Precios del Trabajo | annual | 2009 | Spain |
+| [Precio del trabajo en el transporte y el almacenamiento, variación anual](https://comovaespana.es/indicador/precio-trabajo-transporte/) | INE, Índice de Precios del Trabajo | annual | 2009 | Spain |
+| [Precio del trabajo en la hostelería, variación anual](https://comovaespana.es/indicador/precio-trabajo-hosteleria/) | INE, Índice de Precios del Trabajo | annual | 2009 | Spain |
+| [Precio del trabajo en información y comunicaciones, variación anual](https://comovaespana.es/indicador/precio-trabajo-informacion-comunicaciones/) | INE, Índice de Precios del Trabajo | annual | 2009 | Spain |
+| [Precio del trabajo en la banca y los seguros, variación anual](https://comovaespana.es/indicador/precio-trabajo-financieras/) | INE, Índice de Precios del Trabajo | annual | 2009 | Spain |
+| [Precio del trabajo en las actividades inmobiliarias, variación anual](https://comovaespana.es/indicador/precio-trabajo-inmobiliarias/) | INE, Índice de Precios del Trabajo | annual | 2009 | Spain |
+| [Precio del trabajo en actividades profesionales, científicas y técnicas, variación anual](https://comovaespana.es/indicador/precio-trabajo-profesionales/) | INE, Índice de Precios del Trabajo | annual | 2009 | Spain |
+| [Precio del trabajo en actividades administrativas y servicios auxiliares, variación anual](https://comovaespana.es/indicador/precio-trabajo-administrativas/) | INE, Índice de Precios del Trabajo | annual | 2009 | Spain |
+| [Precio del trabajo en la Administración pública y defensa, variación anual](https://comovaespana.es/indicador/precio-trabajo-administracion-publica/) | INE, Índice de Precios del Trabajo | annual | 2009 | Spain |
+| [Precio del trabajo en la educación, variación anual](https://comovaespana.es/indicador/precio-trabajo-educacion/) | INE, Índice de Precios del Trabajo | annual | 2009 | Spain |
+| [Precio del trabajo en la sanidad y los servicios sociales, variación anual](https://comovaespana.es/indicador/precio-trabajo-sanidad-servicios-sociales/) | INE, Índice de Precios del Trabajo | annual | 2009 | Spain |
+| [Precio del trabajo en actividades artísticas, recreativas y deportivas, variación anual](https://comovaespana.es/indicador/precio-trabajo-actividades-artisticas/) | INE, Índice de Precios del Trabajo | annual | 2009 | Spain |
+| [Precio del trabajo en otros servicios, variación anual](https://comovaespana.es/indicador/precio-trabajo-otros-servicios/) | INE, Índice de Precios del Trabajo | annual | 2009 | Spain |
+| [Precio del trabajo (centros de 1 a 49 trabajadores), variación anual](https://comovaespana.es/indicador/precio-trabajo-empresas-pequenas/) | INE, Índice de Precios del Trabajo | annual | 2009 | Spain |
+| [Precio del trabajo (centros de 50 a 199 trabajadores), variación anual](https://comovaespana.es/indicador/precio-trabajo-empresas-medianas/) | INE, Índice de Precios del Trabajo | annual | 2009 | Spain |
+| [Precio del trabajo (centros de 200 trabajadores o más), variación anual](https://comovaespana.es/indicador/precio-trabajo-empresas-grandes/) | INE, Índice de Precios del Trabajo | annual | 2009 | Spain |
+| [Precio del trabajo (directores y gerentes), variación anual](https://comovaespana.es/indicador/precio-trabajo-ocupacion-directivos/) | INE, Índice de Precios del Trabajo | annual | 2009 | Spain |
+| [Precio del trabajo (profesionales científicos e intelectuales), variación anual](https://comovaespana.es/indicador/precio-trabajo-ocupacion-profesionales-cientificos/) | INE, Índice de Precios del Trabajo | annual | 2009 | Spain |
+| [Precio del trabajo (técnicos y profesionales de apoyo), variación anual](https://comovaespana.es/indicador/precio-trabajo-ocupacion-tecnicos-apoyo/) | INE, Índice de Precios del Trabajo | annual | 2009 | Spain |
+| [Precio del trabajo (empleados administrativos y de oficina), variación anual](https://comovaespana.es/indicador/precio-trabajo-ocupacion-administrativos/) | INE, Índice de Precios del Trabajo | annual | 2009 | Spain |
+| [Precio del trabajo (trabajadores de servicios y ventas, y militares), variación anual](https://comovaespana.es/indicador/precio-trabajo-ocupacion-servicios-vendedores/) | INE, Índice de Precios del Trabajo | annual | 2009 | Spain |
+| [Precio del trabajo (trabajadores cualificados del campo, la industria y la construcción), variación anual](https://comovaespana.es/indicador/precio-trabajo-ocupacion-cualificados/) | INE, Índice de Precios del Trabajo | annual | 2009 | Spain |
+| [Precio del trabajo (operadores de maquinaria y montadores), variación anual](https://comovaespana.es/indicador/precio-trabajo-ocupacion-operadores-maquinaria/) | INE, Índice de Precios del Trabajo | annual | 2009 | Spain |
+| [Precio del trabajo (ocupaciones elementales (peones, limpieza)), variación anual](https://comovaespana.es/indicador/precio-trabajo-ocupacion-ocupaciones-elementales/) | INE, Índice de Precios del Trabajo | annual | 2009 | Spain |
+| [Precio del trabajo (hombres), variación anual](https://comovaespana.es/indicador/precio-trabajo-hombres/) | INE, Índice de Precios del Trabajo | annual | 2009 | Spain |
+| [Precio del trabajo (mujeres), variación anual](https://comovaespana.es/indicador/precio-trabajo-mujeres/) | INE, Índice de Precios del Trabajo | annual | 2009 | Spain |
+| [Precio del trabajo (menores de 25 años), variación anual](https://comovaespana.es/indicador/precio-trabajo-edad-menores-25/) | INE, Índice de Precios del Trabajo | annual | 2009 | Spain |
+| [Precio del trabajo (de 25 a 34 años), variación anual](https://comovaespana.es/indicador/precio-trabajo-edad-25-34/) | INE, Índice de Precios del Trabajo | annual | 2009 | Spain |
+| [Precio del trabajo (de 35 a 44 años), variación anual](https://comovaespana.es/indicador/precio-trabajo-edad-35-44/) | INE, Índice de Precios del Trabajo | annual | 2009 | Spain |
+| [Precio del trabajo (de 45 a 54 años), variación anual](https://comovaespana.es/indicador/precio-trabajo-edad-45-54/) | INE, Índice de Precios del Trabajo | annual | 2009 | Spain |
+| [Precio del trabajo (de 55 años o más), variación anual](https://comovaespana.es/indicador/precio-trabajo-edad-55-mas/) | INE, Índice de Precios del Trabajo | annual | 2009 | Spain |
+| [Precio del trabajo (menos de 1 año en la empresa), variación anual](https://comovaespana.es/indicador/precio-trabajo-antiguedad-menos-1/) | INE, Índice de Precios del Trabajo | annual | 2009 | Spain |
+| [Precio del trabajo (de 1 a 3 años en la empresa), variación anual](https://comovaespana.es/indicador/precio-trabajo-antiguedad-1-3/) | INE, Índice de Precios del Trabajo | annual | 2009 | Spain |
+| [Precio del trabajo (de 4 a 10 años en la empresa), variación anual](https://comovaespana.es/indicador/precio-trabajo-antiguedad-4-10/) | INE, Índice de Precios del Trabajo | annual | 2009 | Spain |
+| [Precio del trabajo (de 11 a 20 años en la empresa), variación anual](https://comovaespana.es/indicador/precio-trabajo-antiguedad-11-20/) | INE, Índice de Precios del Trabajo | annual | 2009 | Spain |
+| [Precio del trabajo (21 años o más en la empresa), variación anual](https://comovaespana.es/indicador/precio-trabajo-antiguedad-21-mas/) | INE, Índice de Precios del Trabajo | annual | 2009 | Spain |
+| [Precio del trabajo (nacionalidad española), variación anual](https://comovaespana.es/indicador/precio-trabajo-nacionalidad-espanola/) | INE, Índice de Precios del Trabajo | annual | 2009 | Spain |
+| [Precio del trabajo (nacionalidad extranjera), variación anual](https://comovaespana.es/indicador/precio-trabajo-nacionalidad-extranjera/) | INE, Índice de Precios del Trabajo | annual | 2009 | Spain |
+| [Precio del trabajo (contrato indefinido), variación anual](https://comovaespana.es/indicador/precio-trabajo-contrato-indefinido/) | INE, Índice de Precios del Trabajo | annual | 2009 | Spain |
+| [Precio del trabajo (contrato temporal), variación anual](https://comovaespana.es/indicador/precio-trabajo-contrato-temporal/) | INE, Índice de Precios del Trabajo | annual | 2009 | Spain |
+| [Precio del trabajo (jornada completa), variación anual](https://comovaespana.es/indicador/precio-trabajo-jornada-completa/) | INE, Índice de Precios del Trabajo | annual | 2009 | Spain |
+| [Precio del trabajo (jornada parcial), variación anual](https://comovaespana.es/indicador/precio-trabajo-jornada-parcial/) | INE, Índice de Precios del Trabajo | annual | 2009 | Spain |
 | [Coste laboral por hora, variación anual](https://comovaespana.es/indicador/coste-laboral-hora/) | INE, Índice de Coste Laboral Armonizado | quarterly | 2001-Q1 | Spain |
 | [Parados que encuentran trabajo](https://comovaespana.es/indicador/parados-que-encuentran-empleo/) | INE, Estadística de Flujos de la Población Activa | quarterly | 2005-Q2 | Spain |
 | [Ocupados que pasan al paro](https://comovaespana.es/indicador/ocupados-que-pierden-empleo/) | INE, Estadística de Flujos de la Población Activa | quarterly | 2005-Q2 | Spain |
@@ -355,13 +867,31 @@ The list is rebuilt every day from the server itself, so it always matches what 
 
 </details>
 
-<details><summary><b>Economy</b> (104)</summary>
+<details><summary><b>Economy</b> (280)</summary>
 
 | Indicator | Source | Frequency | Since | Also by |
 |---|---|---|---|---|
 | [Crecimiento del PIB](https://comovaespana.es/indicador/pib-variacion-anual/) | INE, Contabilidad Nacional Trimestral; por comunidad, estimación de la AIReF (METCAP) | quarterly | 1996-Q1 | region, EU average, EU countries |
 | [PIB por habitante](https://comovaespana.es/indicador/pib-per-capita/) | Eurostat; el último año, INE | annual | 1995 | EU average, EU countries |
 | [Gasto en I+D](https://comovaespana.es/indicador/gasto-id-pib/) | Eurostat; el último año, INE (Estadística sobre Actividades de I+D) | annual | 1995 | EU average, EU countries |
+| [PIB por territorio](https://comovaespana.es/indicador/pib-territorios/) | INE, Contabilidad Regional de España | annual | 2000 | region, province |
+| [PIB regional, variación anual](https://comovaespana.es/indicador/pib-crecimiento-territorios/) | INE, Contabilidad Regional de España | annual | 2001 | region |
+| [Renta disponible de los hogares por habitante](https://comovaespana.es/indicador/renta-disponible-hogares-habitante/) | INE, Contabilidad Regional de España | annual | 2000 | region |
+| [Inversión por territorio](https://comovaespana.es/indicador/inversion-territorios/) | INE, Contabilidad Regional de España | annual | 2000 | region |
+| [Remuneración de los asalariados por territorio](https://comovaespana.es/indicador/remuneracion-asalariados-territorios/) | INE, Contabilidad Regional de España | annual | 2000 | region |
+| [Empleo según la Contabilidad Regional](https://comovaespana.es/indicador/ocupados-contabilidad-regional/) | INE, Contabilidad Regional de España | annual | 2000 | region, province |
+| [Horas trabajadas al año por territorio](https://comovaespana.es/indicador/horas-trabajadas-territorios/) | INE, Contabilidad Regional de España | annual | 2000 | region |
+| [Peso de la agricultura en el PIB](https://comovaespana.es/indicador/peso-pib-agricultura/) | INE, Contabilidad Regional de España | annual | 2000 | region, province |
+| [Peso de la industria en el PIB](https://comovaespana.es/indicador/peso-pib-industria/) | INE, Contabilidad Regional de España | annual | 2000 | region, province |
+| [Peso de la industria manufacturera en el PIB](https://comovaespana.es/indicador/peso-pib-industria-manufacturera/) | INE, Contabilidad Regional de España | annual | 2000 | region, province |
+| [Peso de la construcción en el PIB](https://comovaespana.es/indicador/peso-pib-construccion/) | INE, Contabilidad Regional de España | annual | 2000 | region, province |
+| [Peso del comercio, el transporte y la hostelería en el PIB](https://comovaespana.es/indicador/peso-pib-comercio-transporte-hosteleria/) | INE, Contabilidad Regional de España | annual | 2000 | region |
+| [Peso de la información y las comunicaciones en el PIB](https://comovaespana.es/indicador/peso-pib-informacion-comunicaciones/) | INE, Contabilidad Regional de España | annual | 2000 | region |
+| [Peso de las finanzas y los seguros en el PIB](https://comovaespana.es/indicador/peso-pib-financieras/) | INE, Contabilidad Regional de España | annual | 2000 | region |
+| [Peso de las actividades inmobiliarias en el PIB](https://comovaespana.es/indicador/peso-pib-inmobiliarias/) | INE, Contabilidad Regional de España | annual | 2000 | region |
+| [Peso de las actividades profesionales y administrativas en el PIB](https://comovaespana.es/indicador/peso-pib-profesionales/) | INE, Contabilidad Regional de España | annual | 2000 | region |
+| [Peso de la administración pública, la educación y la sanidad en el PIB](https://comovaespana.es/indicador/peso-pib-administracion-publica/) | INE, Contabilidad Regional de España | annual | 2000 | region |
+| [Peso del ocio, la cultura y otros servicios en el PIB](https://comovaespana.es/indicador/peso-pib-actividades-artisticas/) | INE, Contabilidad Regional de España | annual | 2000 | region |
 | [Saldo de la balanza por cuenta corriente (últimos 12 meses)](https://comovaespana.es/indicador/balanza-cuenta-corriente/) | Banco de España, balanza de pagos (Boletín Estadístico, cuadro 17.1) | monthly | 1993-12 | Spain |
 | [Exportaciones de bienes](https://comovaespana.es/indicador/exportaciones-bienes/) | Agencia Tributaria (Departamento de Aduanas), estadísticas de comercio exterior | monthly | 2011-01 | region, province |
 | [Importaciones de bienes](https://comovaespana.es/indicador/importaciones-bienes/) | Agencia Tributaria (Departamento de Aduanas), estadísticas de comercio exterior | monthly | 2011-01 | region, province |
@@ -381,15 +911,112 @@ The list is rebuilt every day from the server itself, so it always matches what 
 | [Empresas que venden por internet](https://comovaespana.es/indicador/empresas-venden-internet-pct/) | INE, Encuesta sobre el Uso de TIC y del Comercio Electrónico en las Empresas | annual | 2019 | Spain |
 | [Patentes pedidas a la Oficina Europea](https://comovaespana.es/indicador/patentes-europeas/) | Eurostat | annual | 2004 | EU average, EU countries |
 | [Ventas de la industria, variación anual](https://comovaespana.es/indicador/cifra-negocios-industria/) | INE, Índices de Cifras de Negocios en la Industria | monthly | 2003-01 | region |
+| [Ventas de la industria de bienes de consumo, variación anual](https://comovaespana.es/indicador/cifra-negocios-industria-consumo/) | INE, Índices de Cifras de Negocios en la Industria | monthly | 2003-01 | Spain |
+| [Ventas de la industria de bienes de consumo duradero, variación anual](https://comovaespana.es/indicador/cifra-negocios-industria-consumo-duradero/) | INE, Índices de Cifras de Negocios en la Industria | monthly | 2003-01 | Spain |
+| [Ventas de la industria de bienes de consumo no duradero, variación anual](https://comovaespana.es/indicador/cifra-negocios-industria-consumo-no-duradero/) | INE, Índices de Cifras de Negocios en la Industria | monthly | 2003-01 | Spain |
+| [Ventas de la industria de bienes de equipo, variación anual](https://comovaespana.es/indicador/cifra-negocios-industria-equipo/) | INE, Índices de Cifras de Negocios en la Industria | monthly | 2003-01 | Spain |
+| [Ventas de la industria de bienes intermedios, variación anual](https://comovaespana.es/indicador/cifra-negocios-industria-intermedios/) | INE, Índices de Cifras de Negocios en la Industria | monthly | 2003-01 | Spain |
+| [Ventas de la industria de energía, variación anual](https://comovaespana.es/indicador/cifra-negocios-industria-energia/) | INE, Índices de Cifras de Negocios en la Industria | monthly | 2003-01 | Spain |
+| [Ventas de la industria manufacturera, variación anual](https://comovaespana.es/indicador/cifra-negocios-industria-manufacturera/) | INE, Índices de Cifras de Negocios en la Industria | monthly | 2003-01 | Spain |
+| [Ventas de las industrias extractivas, variación anual](https://comovaespana.es/indicador/cifra-negocios-industria-extractivas/) | INE, Índices de Cifras de Negocios en la Industria | monthly | 2003-01 | Spain |
 | [Consumo de cemento](https://comovaespana.es/indicador/consumo-cemento/) | Banco de España, Boletín Estadístico (cuadro 23.11), con la Estadística del Cemento del Ministerio de Industria y Oficemen | monthly | 1970-01 | Spain |
+| [Producción de la construcción de edificios, variación anual](https://comovaespana.es/indicador/produccion-construccion-edificios/) | INE, Índice de Producción de la Construcción | monthly | 2025-01 | Spain |
+| [Producción de la obra civil, variación anual](https://comovaespana.es/indicador/produccion-construccion-ingenieria-civil/) | INE, Índice de Producción de la Construcción | monthly | 2025-01 | Spain |
+| [Producción de la construcción especializada, variación anual](https://comovaespana.es/indicador/produccion-construccion-especializada/) | INE, Índice de Producción de la Construcción | monthly | 2025-01 | Spain |
 | [Producción de la construcción, variación anual](https://comovaespana.es/indicador/produccion-construccion/) | INE, Índice de Producción de la Construcción | monthly | 2025-01 | Spain |
+| [Confianza de los empresarios de la industria](https://comovaespana.es/indicador/confianza-empresarial-industria/) | INE, Indicadores de Confianza Empresarial | quarterly | 2013-Q1 | Spain |
+| [Confianza de los empresarios de la construcción](https://comovaespana.es/indicador/confianza-empresarial-construccion/) | INE, Indicadores de Confianza Empresarial | quarterly | 2013-Q1 | Spain |
+| [Confianza de los empresarios del comercio](https://comovaespana.es/indicador/confianza-empresarial-comercio/) | INE, Indicadores de Confianza Empresarial | quarterly | 2013-Q1 | Spain |
+| [Confianza de los empresarios del transporte y la hostelería](https://comovaespana.es/indicador/confianza-empresarial-transporte-hosteleria/) | INE, Indicadores de Confianza Empresarial | quarterly | 2013-Q1 | Spain |
+| [Confianza de los empresarios del resto de servicios](https://comovaespana.es/indicador/confianza-empresarial-resto-servicios/) | INE, Indicadores de Confianza Empresarial | quarterly | 2013-Q1 | Spain |
+| [Confianza de los empresarios: menos de 10 empleados](https://comovaespana.es/indicador/confianza-empresarial-micro/) | INE, Indicadores de Confianza Empresarial | quarterly | 2013-Q1 | Spain |
+| [Confianza de los empresarios: de 10 a 49 empleados](https://comovaespana.es/indicador/confianza-empresarial-pequenas/) | INE, Indicadores de Confianza Empresarial | quarterly | 2013-Q1 | Spain |
+| [Confianza de los empresarios: de 50 a 199 empleados](https://comovaespana.es/indicador/confianza-empresarial-medianas/) | INE, Indicadores de Confianza Empresarial | quarterly | 2013-Q1 | Spain |
+| [Confianza de los empresarios: de 200 a 999 empleados](https://comovaespana.es/indicador/confianza-empresarial-grandes/) | INE, Indicadores de Confianza Empresarial | quarterly | 2013-Q1 | Spain |
+| [Confianza de los empresarios: 1.000 empleados o más](https://comovaespana.es/indicador/confianza-empresarial-muy-grandes/) | INE, Indicadores de Confianza Empresarial | quarterly | 2013-Q1 | Spain |
+| [Balance de los empresarios del trimestre pasado](https://comovaespana.es/indicador/confianza-empresarial-trimestre-pasado/) | INE, Indicadores de Confianza Empresarial | quarterly | 2013-Q1 | region |
+| [Expectativas de los empresarios para el próximo trimestre](https://comovaespana.es/indicador/confianza-empresarial-expectativas/) | INE, Indicadores de Confianza Empresarial | quarterly | 2013-Q1 | region |
+| [Expectativas de empleo de los empresarios](https://comovaespana.es/indicador/expectativas-empleo-empresas/) | INE, Indicadores de Confianza Empresarial | quarterly | 2021-Q1 | Spain |
+| [Expectativas de empleo de los empresarios de la industria](https://comovaespana.es/indicador/expectativas-empleo-empresas-industria/) | INE, Indicadores de Confianza Empresarial | quarterly | 2021-Q1 | Spain |
+| [Expectativas de empleo de los empresarios de la construcción](https://comovaespana.es/indicador/expectativas-empleo-empresas-construccion/) | INE, Indicadores de Confianza Empresarial | quarterly | 2021-Q1 | Spain |
+| [Expectativas de empleo de los empresarios del comercio](https://comovaespana.es/indicador/expectativas-empleo-empresas-comercio/) | INE, Indicadores de Confianza Empresarial | quarterly | 2021-Q1 | Spain |
+| [Expectativas de empleo de los empresarios del transporte y la hostelería](https://comovaespana.es/indicador/expectativas-empleo-empresas-transporte-hosteleria/) | INE, Indicadores de Confianza Empresarial | quarterly | 2021-Q1 | Spain |
+| [Expectativas de empleo de los empresarios del resto de servicios](https://comovaespana.es/indicador/expectativas-empleo-empresas-resto-servicios/) | INE, Indicadores de Confianza Empresarial | quarterly | 2021-Q1 | Spain |
+| [Expectativas de precios de los empresarios](https://comovaespana.es/indicador/expectativas-precios-empresas/) | INE, Indicadores de Confianza Empresarial | quarterly | 2021-Q1 | Spain |
+| [Expectativas de precios de los empresarios de la industria](https://comovaespana.es/indicador/expectativas-precios-empresas-industria/) | INE, Indicadores de Confianza Empresarial | quarterly | 2021-Q1 | Spain |
+| [Expectativas de precios de los empresarios de la construcción](https://comovaespana.es/indicador/expectativas-precios-empresas-construccion/) | INE, Indicadores de Confianza Empresarial | quarterly | 2021-Q1 | Spain |
+| [Expectativas de precios de los empresarios del comercio](https://comovaespana.es/indicador/expectativas-precios-empresas-comercio/) | INE, Indicadores de Confianza Empresarial | quarterly | 2021-Q1 | Spain |
+| [Expectativas de precios de los empresarios del transporte y la hostelería](https://comovaespana.es/indicador/expectativas-precios-empresas-transporte-hosteleria/) | INE, Indicadores de Confianza Empresarial | quarterly | 2021-Q1 | Spain |
+| [Expectativas de precios de los empresarios del resto de servicios](https://comovaespana.es/indicador/expectativas-precios-empresas-resto-servicios/) | INE, Indicadores de Confianza Empresarial | quarterly | 2021-Q1 | Spain |
 | [Confianza de los empresarios](https://comovaespana.es/indicador/confianza-empresarial/) | INE, Indicadores de Confianza Empresarial | quarterly | 2012-Q1 | region |
+| [Renta nacional bruta, variación anual](https://comovaespana.es/indicador/renta-nacional-variacion/) | INE, Cuentas Trimestrales no Financieras de los Sectores Institucionales | quarterly | 2000-Q1 | Spain |
+| [Renta disponible nacional, variación anual](https://comovaespana.es/indicador/renta-disponible-nacional-variacion/) | INE, Cuentas Trimestrales no Financieras de los Sectores Institucionales | quarterly | 2000-Q1 | Spain |
+| [Ahorro bruto del país, variación anual](https://comovaespana.es/indicador/ahorro-nacional-variacion/) | INE, Cuentas Trimestrales no Financieras de los Sectores Institucionales | quarterly | 2000-Q1 | Spain |
+| [Capacidad o necesidad de financiación de España](https://comovaespana.es/indicador/capacidad-financiacion-espana/) | INE, Cuentas Trimestrales no Financieras de los Sectores Institucionales | quarterly | 1999-Q1 | Spain |
 | [PIB en euros (últimos cuatro trimestres)](https://comovaespana.es/indicador/pib-euros/) | INE, Contabilidad Nacional Trimestral | quarterly | 1995-Q4 | Spain |
 | [Consumo de los hogares, variación anual](https://comovaespana.es/indicador/pib-consumo-hogares/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | EU average, EU countries |
 | [Consumo público, variación anual](https://comovaespana.es/indicador/pib-consumo-publico/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | EU average, EU countries |
 | [Inversión, variación anual](https://comovaespana.es/indicador/pib-inversion/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | EU average, EU countries |
 | [Exportaciones, variación anual](https://comovaespana.es/indicador/pib-exportaciones/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | EU average, EU countries |
 | [Importaciones, variación anual](https://comovaespana.es/indicador/pib-importaciones/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | EU average, EU countries |
+| [Demanda nacional, variación anual](https://comovaespana.es/indicador/pib-demanda-nacional/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | EU average, EU countries |
+| [Consumo final, variación anual](https://comovaespana.es/indicador/pib-consumo-final/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | EU average, EU countries |
+| [Consumo de los hogares en bienes duraderos, variación anual](https://comovaespana.es/indicador/pib-consumo-hogares-duraderos/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | EU average, EU countries |
+| [Consumo de los hogares en bienes semiduraderos, variación anual](https://comovaespana.es/indicador/pib-consumo-hogares-semiduraderos/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | EU average, EU countries |
+| [Consumo de los hogares en bienes no duraderos, variación anual](https://comovaespana.es/indicador/pib-consumo-hogares-no-duraderos/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | EU average, EU countries |
+| [Consumo de los hogares en servicios, variación anual](https://comovaespana.es/indicador/pib-consumo-hogares-servicios/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | EU average, EU countries |
+| [Consumo de las instituciones sin fines de lucro, variación anual](https://comovaespana.es/indicador/pib-consumo-isflsh/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | EU average, EU countries |
+| [Consumo público individual, variación anual](https://comovaespana.es/indicador/pib-consumo-publico-individual/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | EU average, EU countries |
+| [Consumo público colectivo, variación anual](https://comovaespana.es/indicador/pib-consumo-publico-colectivo/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | EU average, EU countries |
+| [Consumo individual efectivo, variación anual](https://comovaespana.es/indicador/pib-consumo-individual-efectivo/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | EU average, EU countries |
+| [Formación bruta de capital, variación anual](https://comovaespana.es/indicador/pib-formacion-capital/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | EU average, EU countries |
+| [Inversión en construcción, variación anual](https://comovaespana.es/indicador/pib-inversion-construccion/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | EU average, EU countries |
+| [Inversión en vivienda, variación anual](https://comovaespana.es/indicador/pib-inversion-vivienda/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | EU average, EU countries |
+| [Inversión en otros edificios y obras, variación anual](https://comovaespana.es/indicador/pib-inversion-otras-construcciones/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | EU average, EU countries |
+| [Inversión en maquinaria y bienes de equipo, variación anual](https://comovaespana.es/indicador/pib-inversion-maquinaria/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | EU average, EU countries |
+| [Inversión en material de transporte, variación anual](https://comovaespana.es/indicador/pib-inversion-material-transporte/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | EU average, EU countries |
+| [Inversión en otra maquinaria y equipo, variación anual](https://comovaespana.es/indicador/pib-inversion-otra-maquinaria/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | Spain |
+| [Inversión en recursos biológicos, variación anual](https://comovaespana.es/indicador/pib-inversion-recursos-biologicos/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | EU average, EU countries |
+| [Inversión en propiedad intelectual, variación anual](https://comovaespana.es/indicador/pib-inversion-propiedad-intelectual/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | EU average, EU countries |
+| [Exportaciones de bienes, variación anual](https://comovaespana.es/indicador/pib-exportaciones-bienes/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | EU average, EU countries |
+| [Exportaciones de servicios, variación anual](https://comovaespana.es/indicador/pib-exportaciones-servicios/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | EU average, EU countries |
+| [Gasto en España de los no residentes, variación anual](https://comovaespana.es/indicador/pib-gasto-no-residentes/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | Spain |
+| [Importaciones de bienes, variación anual](https://comovaespana.es/indicador/pib-importaciones-bienes/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | EU average, EU countries |
+| [Importaciones de servicios, variación anual](https://comovaespana.es/indicador/pib-importaciones-servicios/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | EU average, EU countries |
+| [Gasto fuera de España de los residentes, variación anual](https://comovaespana.es/indicador/pib-gasto-residentes-fuera/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | Spain |
+| [Remuneración de los asalariados, variación anual](https://comovaespana.es/indicador/remuneracion-contabilidad-nacional/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | Spain |
+| [Sueldos y salarios en total, variación anual](https://comovaespana.es/indicador/sueldos-contabilidad-nacional/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | Spain |
+| [Cotizaciones sociales de los empleadores, variación anual](https://comovaespana.es/indicador/cotizaciones-contabilidad-nacional/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | Spain |
+| [Excedente bruto de explotación y renta mixta, variación anual](https://comovaespana.es/indicador/excedente-contabilidad-nacional/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | Spain |
+| [Impuestos netos sobre la producción y las importaciones, variación anual](https://comovaespana.es/indicador/impuestos-contabilidad-nacional/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | Spain |
+| [Remuneración de los asalariados de la agricultura, variación anual](https://comovaespana.es/indicador/remuneracion-contabilidad-agricultura/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | Spain |
+| [Remuneración de los asalariados de la industria, variación anual](https://comovaespana.es/indicador/remuneracion-contabilidad-industria/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | Spain |
+| [Remuneración de los asalariados de la industria manufacturera, variación anual](https://comovaespana.es/indicador/remuneracion-contabilidad-industria-manufacturera/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | Spain |
+| [Remuneración de los asalariados de la construcción, variación anual](https://comovaespana.es/indicador/remuneracion-contabilidad-construccion/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | Spain |
+| [Remuneración de los asalariados de los servicios, variación anual](https://comovaespana.es/indicador/remuneracion-contabilidad-servicios/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | Spain |
+| [Remuneración de los asalariados del comercio, el transporte y la hostelería, variación anual](https://comovaespana.es/indicador/remuneracion-contabilidad-comercio-transporte-hosteleria/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | Spain |
+| [Remuneración de los asalariados de la información y las comunicaciones, variación anual](https://comovaespana.es/indicador/remuneracion-contabilidad-informacion-comunicaciones/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | Spain |
+| [Remuneración de los asalariados de las finanzas y los seguros, variación anual](https://comovaespana.es/indicador/remuneracion-contabilidad-financieras/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | Spain |
+| [Remuneración de los asalariados de las actividades inmobiliarias, variación anual](https://comovaespana.es/indicador/remuneracion-contabilidad-inmobiliarias/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | Spain |
+| [Remuneración de los asalariados de las actividades profesionales y administrativas, variación anual](https://comovaespana.es/indicador/remuneracion-contabilidad-profesionales/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | Spain |
+| [Remuneración de los asalariados de la administración pública, la educación y la sanidad, variación anual](https://comovaespana.es/indicador/remuneracion-contabilidad-administracion-publica/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | Spain |
+| [Remuneración de los asalariados del ocio, la cultura y otros servicios, variación anual](https://comovaespana.es/indicador/remuneracion-contabilidad-actividades-artisticas/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | Spain |
+| [Productividad por puesto de trabajo, variación anual](https://comovaespana.es/indicador/productividad-contabilidad-puesto/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | Spain |
+| [Productividad por hora trabajada cada trimestre, variación anual](https://comovaespana.es/indicador/productividad-contabilidad-hora/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | EU average, EU countries |
+| [Remuneración media por asalariado, variación anual](https://comovaespana.es/indicador/remuneracion-contabilidad-por-asalariado/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | Spain |
+| [Coste laboral unitario, variación anual](https://comovaespana.es/indicador/coste-laboral-unitario/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | EU average, EU countries |
+| [Inversión total en euros](https://comovaespana.es/indicador/inversion-total-euros/) | INE, Contabilidad Nacional Anual de España | annual | 1995 | Spain |
+| [Inversión en vivienda](https://comovaespana.es/indicador/inversion-vivienda/) | INE, Contabilidad Nacional Anual de España | annual | 1995 | Spain |
+| [Inversión en otros edificios y obras](https://comovaespana.es/indicador/inversion-otras-construcciones/) | INE, Contabilidad Nacional Anual de España | annual | 1995 | Spain |
+| [Inversión en vehículos y material de transporte](https://comovaespana.es/indicador/inversion-material-transporte/) | INE, Contabilidad Nacional Anual de España | annual | 1995 | Spain |
+| [Inversión en equipos informáticos y de telecomunicaciones](https://comovaespana.es/indicador/inversion-equipos-tic/) | INE, Contabilidad Nacional Anual de España | annual | 1995 | Spain |
+| [Inversión en otra maquinaria y bienes de equipo](https://comovaespana.es/indicador/inversion-otra-maquinaria/) | INE, Contabilidad Nacional Anual de España | annual | 1995 | Spain |
+| [Inversión en propiedad intelectual](https://comovaespana.es/indicador/inversion-propiedad-intelectual/) | INE, Contabilidad Nacional Anual de España | annual | 1995 | Spain |
+| [Inversión en investigación y desarrollo](https://comovaespana.es/indicador/inversion-investigacion-desarrollo/) | INE, Contabilidad Nacional Anual de España | annual | 1995 | Spain |
+| [Inversión en programas informáticos y bases de datos](https://comovaespana.es/indicador/inversion-software/) | INE, Contabilidad Nacional Anual de España | annual | 1995 | Spain |
+| [Capital acumulado del país](https://comovaespana.es/indicador/stock-capital-neto/) | INE, Contabilidad Nacional Anual de España | annual | 1995 | Spain |
+| [Capital acumulado en viviendas](https://comovaespana.es/indicador/stock-capital-viviendas/) | INE, Contabilidad Nacional Anual de España | annual | 1995 | Spain |
+| [Desgaste del capital](https://comovaespana.es/indicador/consumo-capital-fijo/) | INE, Contabilidad Nacional Anual de España | annual | 1995 | Spain |
 | [Valor añadido de la agricultura, variación anual](https://comovaespana.es/indicador/vab-agricultura/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | EU average, EU countries |
 | [Valor añadido de la industria, variación anual](https://comovaespana.es/indicador/vab-industria/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | EU average, EU countries |
 | [Valor añadido de la industria manufacturera, variación anual](https://comovaespana.es/indicador/vab-industria-manufacturera/) | INE, Contabilidad Nacional Trimestral | quarterly | 1996-Q1 | EU average, EU countries |
@@ -410,6 +1037,67 @@ The list is rebuilt every day from the server itself, so it always matches what 
 | [Productividad por hora trabajada](https://comovaespana.es/indicador/productividad-hora/) | Eurostat | annual | 1995 | EU average, EU countries |
 | [Productividad por hora, variación anual](https://comovaespana.es/indicador/productividad-hora-variacion/) | Eurostat | annual | 1996 | EU average, EU countries |
 | [Producción industrial, variación anual](https://comovaespana.es/indicador/produccion-industrial/) | INE, Índice de Producción Industrial | monthly | 1993-01 | EU average, EU countries |
+| [Producción industrial de bienes de consumo, variación anual](https://comovaespana.es/indicador/produccion-industrial-consumo/) | INE, Índice de Producción Industrial | monthly | 1993-01 | EU average, EU countries |
+| [Producción industrial de bienes de consumo duradero, variación anual](https://comovaespana.es/indicador/produccion-industrial-consumo-duradero/) | INE, Índice de Producción Industrial | monthly | 1993-01 | EU average, EU countries |
+| [Producción industrial de bienes de consumo no duradero, variación anual](https://comovaespana.es/indicador/produccion-industrial-consumo-no-duradero/) | INE, Índice de Producción Industrial | monthly | 1993-01 | EU average, EU countries |
+| [Producción industrial de bienes de equipo, variación anual](https://comovaespana.es/indicador/produccion-industrial-equipo/) | INE, Índice de Producción Industrial | monthly | 1993-01 | EU average, EU countries |
+| [Producción industrial de bienes intermedios, variación anual](https://comovaespana.es/indicador/produccion-industrial-intermedios/) | INE, Índice de Producción Industrial | monthly | 1993-01 | EU average, EU countries |
+| [Producción industrial de energía, variación anual](https://comovaespana.es/indicador/produccion-industrial-energia/) | INE, Índice de Producción Industrial | monthly | 1993-01 | Spain |
+| [Producción industrial de la industria manufacturera, variación anual](https://comovaespana.es/indicador/produccion-industrial-manufacturera/) | INE, Índice de Producción Industrial | monthly | 1993-01 | EU average, EU countries |
+| [Producción industrial de las industrias extractivas, variación anual](https://comovaespana.es/indicador/produccion-industrial-extractivas/) | INE, Índice de Producción Industrial | monthly | 1993-01 | EU average, EU countries |
+| [Producción industrial de electricidad y gas, variación anual](https://comovaespana.es/indicador/produccion-industrial-electricidad-gas/) | INE, Índice de Producción Industrial | monthly | 1993-01 | EU average, EU countries |
+| [Producción industrial de agua y residuos, variación anual](https://comovaespana.es/indicador/produccion-industrial-agua-residuos/) | INE, Índice de Producción Industrial | monthly | 2012-01 | Spain |
+| [Ventas de la industria: otras industrias extractivas (canteras, arena, sal), variación anual](https://comovaespana.es/indicador/cifra-negocios-industria-otras-extractivas/) | INE, Índices de Cifras de Negocios en la Industria | monthly | 2003-01 | Spain |
+| [Ventas de la industria: alimentación, variación anual](https://comovaespana.es/indicador/cifra-negocios-industria-alimentacion/) | INE, Índices de Cifras de Negocios en la Industria | monthly | 2003-01 | Spain |
+| [Ventas de la industria: bebidas, variación anual](https://comovaespana.es/indicador/cifra-negocios-industria-bebidas/) | INE, Índices de Cifras de Negocios en la Industria | monthly | 2003-01 | Spain |
+| [Ventas de la industria: tabaco, variación anual](https://comovaespana.es/indicador/cifra-negocios-industria-tabaco/) | INE, Índices de Cifras de Negocios en la Industria | monthly | 2003-01 | Spain |
+| [Ventas de la industria: textil, variación anual](https://comovaespana.es/indicador/cifra-negocios-industria-textil/) | INE, Índices de Cifras de Negocios en la Industria | monthly | 2003-01 | Spain |
+| [Ventas de la industria: confección de ropa, variación anual](https://comovaespana.es/indicador/cifra-negocios-industria-confeccion/) | INE, Índices de Cifras de Negocios en la Industria | monthly | 2003-01 | Spain |
+| [Ventas de la industria: cuero y calzado, variación anual](https://comovaespana.es/indicador/cifra-negocios-industria-cuero-calzado/) | INE, Índices de Cifras de Negocios en la Industria | monthly | 2003-01 | Spain |
+| [Ventas de la industria: madera y corcho, variación anual](https://comovaespana.es/indicador/cifra-negocios-industria-madera/) | INE, Índices de Cifras de Negocios en la Industria | monthly | 2003-01 | Spain |
+| [Ventas de la industria: papel, variación anual](https://comovaespana.es/indicador/cifra-negocios-industria-papel/) | INE, Índices de Cifras de Negocios en la Industria | monthly | 2003-01 | Spain |
+| [Ventas de la industria: artes gráficas, variación anual](https://comovaespana.es/indicador/cifra-negocios-industria-artes-graficas/) | INE, Índices de Cifras de Negocios en la Industria | monthly | 2003-01 | Spain |
+| [Ventas de la industria: coquerías y refino de petróleo, variación anual](https://comovaespana.es/indicador/cifra-negocios-industria-refino/) | INE, Índices de Cifras de Negocios en la Industria | monthly | 2003-01 | Spain |
+| [Ventas de la industria: química, variación anual](https://comovaespana.es/indicador/cifra-negocios-industria-quimica/) | INE, Índices de Cifras de Negocios en la Industria | monthly | 2003-01 | Spain |
+| [Ventas de la industria: productos farmacéuticos, variación anual](https://comovaespana.es/indicador/cifra-negocios-industria-farmaceutica/) | INE, Índices de Cifras de Negocios en la Industria | monthly | 2003-01 | Spain |
+| [Ventas de la industria: caucho y plásticos, variación anual](https://comovaespana.es/indicador/cifra-negocios-industria-caucho-plasticos/) | INE, Índices de Cifras de Negocios en la Industria | monthly | 2003-01 | Spain |
+| [Ventas de la industria: minerales no metálicos (cemento, vidrio, cerámica), variación anual](https://comovaespana.es/indicador/cifra-negocios-industria-minerales-no-metalicos/) | INE, Índices de Cifras de Negocios en la Industria | monthly | 2003-01 | Spain |
+| [Ventas de la industria: metalurgia, variación anual](https://comovaespana.es/indicador/cifra-negocios-industria-metalurgia/) | INE, Índices de Cifras de Negocios en la Industria | monthly | 2003-01 | Spain |
+| [Ventas de la industria: productos metálicos, variación anual](https://comovaespana.es/indicador/cifra-negocios-industria-productos-metalicos/) | INE, Índices de Cifras de Negocios en la Industria | monthly | 2003-01 | Spain |
+| [Ventas de la industria: productos informáticos, electrónicos y ópticos, variación anual](https://comovaespana.es/indicador/cifra-negocios-industria-informatica-electronica/) | INE, Índices de Cifras de Negocios en la Industria | monthly | 2003-01 | Spain |
+| [Ventas de la industria: material y equipo eléctrico, variación anual](https://comovaespana.es/indicador/cifra-negocios-industria-material-electrico/) | INE, Índices de Cifras de Negocios en la Industria | monthly | 2003-01 | Spain |
+| [Ventas de la industria: maquinaria y equipo, variación anual](https://comovaespana.es/indicador/cifra-negocios-industria-maquinaria/) | INE, Índices de Cifras de Negocios en la Industria | monthly | 2003-01 | Spain |
+| [Ventas de la industria: vehículos de motor, variación anual](https://comovaespana.es/indicador/cifra-negocios-industria-vehiculos/) | INE, Índices de Cifras de Negocios en la Industria | monthly | 2003-01 | Spain |
+| [Ventas de la industria: otro material de transporte (barcos, trenes, aviones), variación anual](https://comovaespana.es/indicador/cifra-negocios-industria-otro-transporte/) | INE, Índices de Cifras de Negocios en la Industria | monthly | 2003-01 | Spain |
+| [Ventas de la industria: muebles, variación anual](https://comovaespana.es/indicador/cifra-negocios-industria-muebles/) | INE, Índices de Cifras de Negocios en la Industria | monthly | 2003-01 | Spain |
+| [Ventas de la industria: otras manufacturas (joyería, juguetes, material médico…), variación anual](https://comovaespana.es/indicador/cifra-negocios-industria-otras-manufactureras/) | INE, Índices de Cifras de Negocios en la Industria | monthly | 2003-01 | Spain |
+| [Ventas de la industria: reparación e instalación de maquinaria, variación anual](https://comovaespana.es/indicador/cifra-negocios-industria-reparacion-maquinaria/) | INE, Índices de Cifras de Negocios en la Industria | monthly | 2003-01 | Spain |
+| [Producción industrial: otras industrias extractivas (canteras, arena, sal), variación anual](https://comovaespana.es/indicador/produccion-industrial-otras-extractivas/) | INE, Índice de Producción Industrial | monthly | 1993-01 | EU average, EU countries |
+| [Producción industrial: alimentación, variación anual](https://comovaespana.es/indicador/produccion-industrial-alimentacion/) | INE, Índice de Producción Industrial | monthly | 1993-01 | EU average, EU countries |
+| [Producción industrial: bebidas, variación anual](https://comovaespana.es/indicador/produccion-industrial-bebidas/) | INE, Índice de Producción Industrial | monthly | 1993-01 | EU average, EU countries |
+| [Producción industrial: textil, variación anual](https://comovaespana.es/indicador/produccion-industrial-textil/) | INE, Índice de Producción Industrial | monthly | 1993-01 | EU average, EU countries |
+| [Producción industrial: confección de ropa, variación anual](https://comovaespana.es/indicador/produccion-industrial-confeccion/) | INE, Índice de Producción Industrial | monthly | 1993-01 | EU average, EU countries |
+| [Producción industrial: cuero y calzado, variación anual](https://comovaespana.es/indicador/produccion-industrial-cuero-calzado/) | INE, Índice de Producción Industrial | monthly | 1993-01 | EU average, EU countries |
+| [Producción industrial: madera y corcho, variación anual](https://comovaespana.es/indicador/produccion-industrial-madera/) | INE, Índice de Producción Industrial | monthly | 1993-01 | EU average, EU countries |
+| [Producción industrial: papel, variación anual](https://comovaespana.es/indicador/produccion-industrial-papel/) | INE, Índice de Producción Industrial | monthly | 1993-01 | EU average, EU countries |
+| [Producción industrial: artes gráficas, variación anual](https://comovaespana.es/indicador/produccion-industrial-artes-graficas/) | INE, Índice de Producción Industrial | monthly | 1993-01 | EU average, EU countries |
+| [Producción industrial: coquerías y refino de petróleo, variación anual](https://comovaespana.es/indicador/produccion-industrial-refino/) | INE, Índice de Producción Industrial | monthly | 1993-01 | EU average, EU countries |
+| [Producción industrial: química, variación anual](https://comovaespana.es/indicador/produccion-industrial-quimica/) | INE, Índice de Producción Industrial | monthly | 1993-01 | EU average, EU countries |
+| [Producción industrial: productos farmacéuticos, variación anual](https://comovaespana.es/indicador/produccion-industrial-farmaceutica/) | INE, Índice de Producción Industrial | monthly | 1993-01 | EU average, EU countries |
+| [Producción industrial: caucho y plásticos, variación anual](https://comovaespana.es/indicador/produccion-industrial-caucho-plasticos/) | INE, Índice de Producción Industrial | monthly | 1993-01 | EU average, EU countries |
+| [Producción industrial: minerales no metálicos (cemento, vidrio, cerámica), variación anual](https://comovaespana.es/indicador/produccion-industrial-minerales-no-metalicos/) | INE, Índice de Producción Industrial | monthly | 1993-01 | EU average, EU countries |
+| [Producción industrial: metalurgia, variación anual](https://comovaespana.es/indicador/produccion-industrial-metalurgia/) | INE, Índice de Producción Industrial | monthly | 1993-01 | EU average, EU countries |
+| [Producción industrial: productos metálicos, variación anual](https://comovaespana.es/indicador/produccion-industrial-productos-metalicos/) | INE, Índice de Producción Industrial | monthly | 1993-01 | EU average, EU countries |
+| [Producción industrial: productos informáticos, electrónicos y ópticos, variación anual](https://comovaespana.es/indicador/produccion-industrial-informatica-electronica/) | INE, Índice de Producción Industrial | monthly | 1993-01 | EU average, EU countries |
+| [Producción industrial: material y equipo eléctrico, variación anual](https://comovaespana.es/indicador/produccion-industrial-material-electrico/) | INE, Índice de Producción Industrial | monthly | 1993-01 | EU average, EU countries |
+| [Producción industrial: maquinaria y equipo, variación anual](https://comovaespana.es/indicador/produccion-industrial-maquinaria/) | INE, Índice de Producción Industrial | monthly | 1993-01 | EU average, EU countries |
+| [Producción industrial: vehículos de motor, variación anual](https://comovaespana.es/indicador/produccion-industrial-vehiculos/) | INE, Índice de Producción Industrial | monthly | 1993-01 | EU average, EU countries |
+| [Producción industrial: otro material de transporte (barcos, trenes, aviones), variación anual](https://comovaespana.es/indicador/produccion-industrial-otro-transporte/) | INE, Índice de Producción Industrial | monthly | 1993-01 | EU average, EU countries |
+| [Producción industrial: muebles, variación anual](https://comovaespana.es/indicador/produccion-industrial-muebles/) | INE, Índice de Producción Industrial | monthly | 1993-01 | EU average, EU countries |
+| [Producción industrial: otras manufacturas (joyería, juguetes, material médico…), variación anual](https://comovaespana.es/indicador/produccion-industrial-otras-manufactureras/) | INE, Índice de Producción Industrial | monthly | 1993-01 | EU average, EU countries |
+| [Producción industrial: reparación e instalación de maquinaria, variación anual](https://comovaespana.es/indicador/produccion-industrial-reparacion-maquinaria/) | INE, Índice de Producción Industrial | monthly | 2003-01 | EU average, EU countries |
+| [Producción industrial: captación y distribución de agua, variación anual](https://comovaespana.es/indicador/produccion-industrial-agua/) | INE, Índice de Producción Industrial | monthly | 2012-01 | Spain |
+| [Producción industrial regional, variación anual](https://comovaespana.es/indicador/produccion-industrial-territorios/) | INE, Índice de Producción Industrial | monthly | 1976-01 | region |
 | [Empresas con especialistas en TIC](https://comovaespana.es/indicador/empresas-especialistas-tic-pct/) | INE, Encuesta sobre el Uso de TIC y del Comercio Electrónico en las Empresas | annual | 2018 | region |
 | [Empresas con página web](https://comovaespana.es/indicador/empresas-web-pct/) | INE, Encuesta sobre el Uso de TIC y del Comercio Electrónico en las Empresas | annual | 2018 | region |
 | [Empresas que usan redes sociales](https://comovaespana.es/indicador/empresas-medios-sociales-pct/) | INE, Encuesta sobre el Uso de TIC y del Comercio Electrónico en las Empresas | annual | 2018 | region |
@@ -466,7 +1154,7 @@ The list is rebuilt every day from the server itself, so it always matches what 
 
 </details>
 
-<details><summary><b>Businesses and households</b> (119)</summary>
+<details><summary><b>Businesses and households</b> (379)</summary>
 
 | Indicator | Source | Frequency | Since | Also by |
 |---|---|---|---|---|
@@ -488,6 +1176,22 @@ The list is rebuilt every day from the server itself, so it always matches what 
 | [Cuentas de cotización de empresas en actividades artísticas, recreativas y deportivas](https://comovaespana.es/indicador/cuentas-cotizacion-actividades-artisticas/) | Seguridad Social, códigos de cuenta de cotización (banco de datos) | monthly | 2009-01 | Spain |
 | [Cuentas de cotización de empresas en otros servicios](https://comovaespana.es/indicador/cuentas-cotizacion-otros-servicios/) | Seguridad Social, códigos de cuenta de cotización (banco de datos) | monthly | 2009-01 | Spain |
 | [Cuentas de cotización de empresas en los hogares](https://comovaespana.es/indicador/cuentas-cotizacion-hogares/) | Seguridad Social, códigos de cuenta de cotización (banco de datos) | monthly | 2009-01 | Spain |
+| [Capital de las empresas creadas](https://comovaespana.es/indicador/capital-sociedades-creadas/) | INE, Estadística de Sociedades Mercantiles | monthly | 1995-01 | region |
+| [Empresas que amplían capital](https://comovaespana.es/indicador/sociedades-amplian-capital/) | INE, Estadística de Sociedades Mercantiles | monthly | 1995-01 | region |
+| [Capital de las ampliaciones de empresas](https://comovaespana.es/indicador/capital-ampliaciones/) | INE, Estadística de Sociedades Mercantiles | monthly | 1995-01 | region |
+| [Empresas que reducen capital](https://comovaespana.es/indicador/sociedades-reducen-capital/) | INE, Estadística de Sociedades Mercantiles | monthly | 1995-01 | region |
+| [Capital de las reducciones de empresas](https://comovaespana.es/indicador/capital-reducciones/) | INE, Estadística de Sociedades Mercantiles | monthly | 1995-01 | region |
+| [Empresas creadas menos disueltas en la agricultura, la ganadería y la pesca](https://comovaespana.es/indicador/saldo-sociedades-agricultura/) | INE, Estadística de Sociedades Mercantiles | monthly | 2012-01 | Spain |
+| [Empresas creadas menos disueltas en la industria y la energía](https://comovaespana.es/indicador/saldo-sociedades-industria-energia/) | INE, Estadística de Sociedades Mercantiles | monthly | 2012-01 | Spain |
+| [Empresas creadas menos disueltas en la construcción](https://comovaespana.es/indicador/saldo-sociedades-construccion/) | INE, Estadística de Sociedades Mercantiles | monthly | 2012-01 | Spain |
+| [Empresas creadas menos disueltas en el comercio](https://comovaespana.es/indicador/saldo-sociedades-comercio/) | INE, Estadística de Sociedades Mercantiles | monthly | 2012-01 | Spain |
+| [Empresas creadas menos disueltas en el transporte y el almacenamiento](https://comovaespana.es/indicador/saldo-sociedades-transporte/) | INE, Estadística de Sociedades Mercantiles | monthly | 2012-01 | Spain |
+| [Empresas creadas menos disueltas en la hostelería](https://comovaespana.es/indicador/saldo-sociedades-hosteleria/) | INE, Estadística de Sociedades Mercantiles | monthly | 2012-01 | Spain |
+| [Empresas creadas menos disueltas en la información y las comunicaciones](https://comovaespana.es/indicador/saldo-sociedades-informacion-comunicaciones/) | INE, Estadística de Sociedades Mercantiles | monthly | 2012-01 | Spain |
+| [Empresas creadas menos disueltas en las inmobiliarias, las finanzas y los seguros](https://comovaespana.es/indicador/saldo-sociedades-inmobiliarias-financieras/) | INE, Estadística de Sociedades Mercantiles | monthly | 2012-01 | Spain |
+| [Empresas creadas menos disueltas en las actividades profesionales, científicas y técnicas](https://comovaespana.es/indicador/saldo-sociedades-profesionales/) | INE, Estadística de Sociedades Mercantiles | monthly | 2012-01 | Spain |
+| [Empresas creadas menos disueltas en las actividades administrativas y servicios auxiliares](https://comovaespana.es/indicador/saldo-sociedades-administrativas/) | INE, Estadística de Sociedades Mercantiles | monthly | 2012-01 | Spain |
+| [Empresas creadas menos disueltas en el resto de servicios](https://comovaespana.es/indicador/saldo-sociedades-resto-servicios/) | INE, Estadística de Sociedades Mercantiles | monthly | 2012-01 | Spain |
 | [Empresas creadas](https://comovaespana.es/indicador/sociedades-creadas/) | INE, Estadística de Sociedades Mercantiles | monthly | 1995-01 | region |
 | [Turistas internacionales](https://comovaespana.es/indicador/turistas-extranjeros/) | INE, Movimientos Turísticos en Fronteras (FRONTUR) | monthly | 2015-10 | Spain |
 | [Visitantes internacionales](https://comovaespana.es/indicador/turistas-internacionales/) | INE, Movimientos Turísticos en Fronteras (FRONTUR) | monthly | 2015-10 | Spain |
@@ -527,15 +1231,133 @@ The list is rebuilt every day from the server itself, so it always matches what 
 | [Vehículos con etiqueta Cero](https://comovaespana.es/indicador/parque-etiqueta-cero-pct/) | Dirección General de Tráfico, datos municipales de información general (parque de vehículos a 31 de diciembre y población del padrón a 1 de enero) | annual | 2023 | region, province, municipality |
 | [Coches con 15 años o más](https://comovaespana.es/indicador/turismos-15-anos-pct/) | Dirección General de Tráfico, datos municipales de información general (parque de vehículos a 31 de diciembre y población del padrón a 1 de enero) | annual | 2023 | region, province, municipality |
 | [Ventas del comercio minorista](https://comovaespana.es/indicador/comercio-minorista/) | INE, Índices de Comercio al por Menor | monthly | 2001-01 | region |
+| [Ventas de las tiendas de alimentación](https://comovaespana.es/indicador/ventas-comercio-alimentacion/) | INE, Índices de Comercio al por Menor | monthly | 2001-01 | Spain |
+| [Ventas de las tiendas que no son de alimentación](https://comovaespana.es/indicador/ventas-comercio-no-alimentacion/) | INE, Índices de Comercio al por Menor | monthly | 2001-01 | Spain |
+| [Ventas de las tiendas de ropa y calzado](https://comovaespana.es/indicador/ventas-comercio-equipo-personal/) | INE, Índices de Comercio al por Menor | monthly | 2001-01 | Spain |
+| [Ventas de las tiendas de equipamiento del hogar](https://comovaespana.es/indicador/ventas-comercio-equipo-hogar/) | INE, Índices de Comercio al por Menor | monthly | 2001-01 | Spain |
+| [Ventas de farmacias y perfumerías](https://comovaespana.es/indicador/ventas-comercio-salud/) | INE, Índices de Comercio al por Menor | monthly | 2001-01 | Spain |
+| [Ventas de las gasolineras](https://comovaespana.es/indicador/ventas-comercio-estaciones-servicio/) | INE, Índices de Comercio al por Menor | monthly | 2001-01 | Spain |
+| [Ventas del comercio por Internet y por correo](https://comovaespana.es/indicador/ventas-comercio-internet/) | INE, Índices de Comercio al por Menor | monthly | 2001-01 | Spain |
+| [Ventas de las grandes superficies](https://comovaespana.es/indicador/ventas-comercio-grandes-superficies/) | INE, Índices de Comercio al por Menor | monthly | 2001-01 | Spain |
+| [Ventas de las grandes cadenas de tiendas](https://comovaespana.es/indicador/ventas-comercio-grandes-cadenas/) | INE, Índices de Comercio al por Menor | monthly | 2006-01 | Spain |
+| [Ventas de las pequeñas cadenas de tiendas](https://comovaespana.es/indicador/ventas-comercio-pequenas-cadenas/) | INE, Índices de Comercio al por Menor | monthly | 2006-01 | Spain |
+| [Ventas de las tiendas de un solo local](https://comovaespana.es/indicador/ventas-comercio-unilocalizadas/) | INE, Índices de Comercio al por Menor | monthly | 2006-01 | Spain |
+| [Empleo del comercio minorista, variación anual](https://comovaespana.es/indicador/empleo-comercio-minorista/) | INE, Índices de Comercio al por Menor | monthly | 2005-01 | Spain |
 | [Ventas de las empresas de servicios](https://comovaespana.es/indicador/cifra-negocios-servicios/) | INE, Indicadores de Actividad del Sector Servicios | monthly | 2001-01 | region |
+| [Ventas del comercio, variación anual](https://comovaespana.es/indicador/ventas-servicios-comercio/) | INE, Indicadores de Actividad del Sector Servicios | monthly | 2001-01 | Spain |
+| [Ventas de concesionarios y talleres de vehículos, variación anual](https://comovaespana.es/indicador/ventas-servicios-vehiculos/) | INE, Indicadores de Actividad del Sector Servicios | monthly | 2001-01 | Spain |
+| [Ventas del comercio al por mayor, variación anual](https://comovaespana.es/indicador/ventas-servicios-comercio-mayor/) | INE, Indicadores de Actividad del Sector Servicios | monthly | 2001-01 | Spain |
+| [Ventas del transporte y el almacenamiento, variación anual](https://comovaespana.es/indicador/ventas-servicios-transporte/) | INE, Indicadores de Actividad del Sector Servicios | monthly | 2001-01 | Spain |
+| [Ventas del transporte por carretera y tren, variación anual](https://comovaespana.es/indicador/ventas-servicios-transporte-terrestre/) | INE, Indicadores de Actividad del Sector Servicios | monthly | 2001-01 | Spain |
+| [Ventas del transporte aéreo, variación anual](https://comovaespana.es/indicador/ventas-servicios-transporte-aereo/) | INE, Indicadores de Actividad del Sector Servicios | monthly | 2001-01 | Spain |
+| [Ventas de la hostelería, variación anual](https://comovaespana.es/indicador/ventas-servicios-hosteleria/) | INE, Indicadores de Actividad del Sector Servicios | monthly | 2001-01 | Spain |
+| [Ventas de los hoteles y otros alojamientos, variación anual](https://comovaespana.es/indicador/ventas-servicios-alojamiento/) | INE, Indicadores de Actividad del Sector Servicios | monthly | 2001-01 | Spain |
+| [Ventas de los bares y restaurantes, variación anual](https://comovaespana.es/indicador/ventas-servicios-restauracion/) | INE, Indicadores de Actividad del Sector Servicios | monthly | 2001-01 | Spain |
+| [Ventas de la información y las comunicaciones, variación anual](https://comovaespana.es/indicador/ventas-servicios-informacion-comunicaciones/) | INE, Indicadores de Actividad del Sector Servicios | monthly | 2001-01 | Spain |
+| [Ventas de las telecomunicaciones, variación anual](https://comovaespana.es/indicador/ventas-servicios-telecomunicaciones/) | INE, Indicadores de Actividad del Sector Servicios | monthly | 2001-01 | Spain |
+| [Ventas de la programación y la consultoría informática, variación anual](https://comovaespana.es/indicador/ventas-servicios-informatica/) | INE, Indicadores de Actividad del Sector Servicios | monthly | 2001-01 | Spain |
+| [Ventas de las actividades profesionales, científicas y técnicas, variación anual](https://comovaespana.es/indicador/ventas-servicios-profesionales/) | INE, Indicadores de Actividad del Sector Servicios | monthly | 2001-01 | Spain |
+| [Ventas de las actividades administrativas y auxiliares, variación anual](https://comovaespana.es/indicador/ventas-servicios-administrativas/) | INE, Indicadores de Actividad del Sector Servicios | monthly | 2001-01 | Spain |
+| [Turistas británicos llegados a España](https://comovaespana.es/indicador/turistas-britanicos/) | INE, Movimientos Turísticos en Fronteras (FRONTUR) | monthly | 2015-10 | Spain |
+| [Turistas alemanes llegados a España](https://comovaespana.es/indicador/turistas-alemanes/) | INE, Movimientos Turísticos en Fronteras (FRONTUR) | monthly | 2015-10 | Spain |
+| [Turistas franceses llegados a España](https://comovaespana.es/indicador/turistas-franceses/) | INE, Movimientos Turísticos en Fronteras (FRONTUR) | monthly | 2015-10 | Spain |
+| [Turistas italianos llegados a España](https://comovaespana.es/indicador/turistas-italianos/) | INE, Movimientos Turísticos en Fronteras (FRONTUR) | monthly | 2015-10 | Spain |
+| [Turistas nórdicos llegados a España](https://comovaespana.es/indicador/turistas-nordicos/) | INE, Movimientos Turísticos en Fronteras (FRONTUR) | monthly | 2015-10 | Spain |
+| [Turistas neerlandeses llegados a España](https://comovaespana.es/indicador/turistas-neerlandeses/) | INE, Movimientos Turísticos en Fronteras (FRONTUR) | monthly | 2015-10 | Spain |
+| [Turistas belgas llegados a España](https://comovaespana.es/indicador/turistas-belgas/) | INE, Movimientos Turísticos en Fronteras (FRONTUR) | monthly | 2015-10 | Spain |
+| [Turistas irlandeses llegados a España](https://comovaespana.es/indicador/turistas-irlandeses/) | INE, Movimientos Turísticos en Fronteras (FRONTUR) | monthly | 2015-10 | Spain |
+| [Turistas portugueses llegados a España](https://comovaespana.es/indicador/turistas-portugueses/) | INE, Movimientos Turísticos en Fronteras (FRONTUR) | monthly | 2015-10 | Spain |
+| [Turistas suizos llegados a España](https://comovaespana.es/indicador/turistas-suizos/) | INE, Movimientos Turísticos en Fronteras (FRONTUR) | monthly | 2015-10 | Spain |
+| [Turistas estadounidenses llegados a España](https://comovaespana.es/indicador/turistas-estadounidenses/) | INE, Movimientos Turísticos en Fronteras (FRONTUR) | monthly | 2015-10 | Spain |
+| [Turistas del resto de Europa llegados a España](https://comovaespana.es/indicador/turistas-resto-europa/) | INE, Movimientos Turísticos en Fronteras (FRONTUR) | monthly | 2015-10 | Spain |
+| [Turistas del resto de América llegados a España](https://comovaespana.es/indicador/turistas-resto-america/) | INE, Movimientos Turísticos en Fronteras (FRONTUR) | monthly | 2015-10 | Spain |
+| [Turistas del resto del mundo llegados a España](https://comovaespana.es/indicador/turistas-resto-mundo/) | INE, Movimientos Turísticos en Fronteras (FRONTUR) | monthly | 2015-10 | Spain |
+| [Gasto de los turistas británicos](https://comovaespana.es/indicador/gasto-turistas-britanicos/) | INE, Encuesta de Gasto Turístico (EGATUR) | monthly | 2015-10 | Spain |
+| [Gasto medio de los turistas británicos por viaje](https://comovaespana.es/indicador/gasto-medio-turistas-britanicos/) | INE, Encuesta de Gasto Turístico (EGATUR) | monthly | 2015-10 | Spain |
+| [Gasto de los turistas alemanes](https://comovaespana.es/indicador/gasto-turistas-alemanes/) | INE, Encuesta de Gasto Turístico (EGATUR) | monthly | 2015-10 | Spain |
+| [Gasto medio de los turistas alemanes por viaje](https://comovaespana.es/indicador/gasto-medio-turistas-alemanes/) | INE, Encuesta de Gasto Turístico (EGATUR) | monthly | 2015-10 | Spain |
+| [Gasto de los turistas franceses](https://comovaespana.es/indicador/gasto-turistas-franceses/) | INE, Encuesta de Gasto Turístico (EGATUR) | monthly | 2015-10 | Spain |
+| [Gasto medio de los turistas franceses por viaje](https://comovaespana.es/indicador/gasto-medio-turistas-franceses/) | INE, Encuesta de Gasto Turístico (EGATUR) | monthly | 2015-10 | Spain |
+| [Gasto de los turistas italianos](https://comovaespana.es/indicador/gasto-turistas-italianos/) | INE, Encuesta de Gasto Turístico (EGATUR) | monthly | 2015-10 | Spain |
+| [Gasto medio de los turistas italianos por viaje](https://comovaespana.es/indicador/gasto-medio-turistas-italianos/) | INE, Encuesta de Gasto Turístico (EGATUR) | monthly | 2015-10 | Spain |
+| [Gasto de los turistas nórdicos](https://comovaespana.es/indicador/gasto-turistas-nordicos/) | INE, Encuesta de Gasto Turístico (EGATUR) | monthly | 2015-10 | Spain |
+| [Gasto medio de los turistas nórdicos por viaje](https://comovaespana.es/indicador/gasto-medio-turistas-nordicos/) | INE, Encuesta de Gasto Turístico (EGATUR) | monthly | 2015-10 | Spain |
+| [Turistas internacionales llegados en avión](https://comovaespana.es/indicador/turistas-avion/) | INE, Movimientos Turísticos en Fronteras (FRONTUR) | monthly | 2015-10 | Spain |
+| [Turistas internacionales llegados por carretera](https://comovaespana.es/indicador/turistas-carretera/) | INE, Movimientos Turísticos en Fronteras (FRONTUR) | monthly | 2015-10 | Spain |
+| [Turistas internacionales llegados en barco](https://comovaespana.es/indicador/turistas-barco/) | INE, Movimientos Turísticos en Fronteras (FRONTUR) | monthly | 2015-10 | Spain |
+| [Turistas internacionales llegados en tren](https://comovaespana.es/indicador/turistas-tren/) | INE, Movimientos Turísticos en Fronteras (FRONTUR) | monthly | 2015-10 | Spain |
+| [Turistas internacionales alojados en hoteles](https://comovaespana.es/indicador/turistas-alojados-hoteles/) | INE, Movimientos Turísticos en Fronteras (FRONTUR) | monthly | 2015-10 | Spain |
+| [Turistas internacionales alojados en viviendas de alquiler](https://comovaespana.es/indicador/turistas-vivienda-alquiler/) | INE, Movimientos Turísticos en Fronteras (FRONTUR) | monthly | 2015-10 | Spain |
+| [Turistas internacionales en otros alojamientos de pago](https://comovaespana.es/indicador/turistas-otros-alojamientos-pago/) | INE, Movimientos Turísticos en Fronteras (FRONTUR) | monthly | 2015-10 | Spain |
+| [Turistas internacionales alojados en vivienda propia](https://comovaespana.es/indicador/turistas-vivienda-propia/) | INE, Movimientos Turísticos en Fronteras (FRONTUR) | monthly | 2015-10 | Spain |
+| [Turistas internacionales alojados en casa de familiares o amigos](https://comovaespana.es/indicador/turistas-casa-familiares/) | INE, Movimientos Turísticos en Fronteras (FRONTUR) | monthly | 2015-10 | Spain |
+| [Turistas internacionales en otros alojamientos sin pagar](https://comovaespana.es/indicador/turistas-otros-alojamientos-gratis/) | INE, Movimientos Turísticos en Fronteras (FRONTUR) | monthly | 2015-10 | Spain |
+| [Turistas internacionales que vienen de vacaciones](https://comovaespana.es/indicador/turistas-ocio/) | INE, Movimientos Turísticos en Fronteras (FRONTUR) | monthly | 2015-10 | Spain |
+| [Turistas internacionales que vienen por trabajo o negocios](https://comovaespana.es/indicador/turistas-negocios/) | INE, Movimientos Turísticos en Fronteras (FRONTUR) | monthly | 2015-10 | Spain |
+| [Turistas internacionales que vienen por otros motivos](https://comovaespana.es/indicador/turistas-otros-motivos/) | INE, Movimientos Turísticos en Fronteras (FRONTUR) | monthly | 2015-10 | Spain |
+| [Turistas internacionales con paquete turístico](https://comovaespana.es/indicador/turistas-paquete/) | INE, Movimientos Turísticos en Fronteras (FRONTUR) | monthly | 2015-10 | Spain |
+| [Turistas internacionales que viajan por su cuenta](https://comovaespana.es/indicador/turistas-sin-paquete/) | INE, Movimientos Turísticos en Fronteras (FRONTUR) | monthly | 2015-10 | Spain |
+| [Excursionistas internacionales](https://comovaespana.es/indicador/excursionistas-internacionales/) | INE, Movimientos Turísticos en Fronteras (FRONTUR) | monthly | 2015-10 | Spain |
+| [Gasto de los turistas extranjeros en paquetes turísticos](https://comovaespana.es/indicador/gasto-turistas-paquete/) | INE, Encuesta de Gasto Turístico (EGATUR) | monthly | 2015-10 | Spain |
+| [Gasto de los turistas extranjeros en el viaje de ida y vuelta](https://comovaespana.es/indicador/gasto-turistas-transporte/) | INE, Encuesta de Gasto Turístico (EGATUR) | monthly | 2015-10 | Spain |
+| [Gasto de los turistas extranjeros en alojamiento](https://comovaespana.es/indicador/gasto-turistas-alojamiento/) | INE, Encuesta de Gasto Turístico (EGATUR) | monthly | 2015-10 | Spain |
+| [Gasto de los turistas extranjeros en comida y bebida](https://comovaespana.es/indicador/gasto-turistas-comida/) | INE, Encuesta de Gasto Turístico (EGATUR) | monthly | 2015-10 | Spain |
+| [Gasto de los turistas extranjeros en actividades](https://comovaespana.es/indicador/gasto-turistas-actividades/) | INE, Encuesta de Gasto Turístico (EGATUR) | monthly | 2015-10 | Spain |
+| [Gasto de los turistas extranjeros en otras cosas](https://comovaespana.es/indicador/gasto-turistas-otros/) | INE, Encuesta de Gasto Turístico (EGATUR) | monthly | 2015-10 | Spain |
 | [Gasto de los turistas extranjeros](https://comovaespana.es/indicador/gasto-turistico/) | INE, Encuesta de Gasto Turístico (EGATUR) | monthly | 2015-10 | Spain |
 | [Gasto medio por turista](https://comovaespana.es/indicador/gasto-turista-medio/) | INE, Encuesta de Gasto Turístico (EGATUR) | monthly | 2015-10 | Spain |
+| [Viajeros en hoteles: residentes en España](https://comovaespana.es/indicador/viajeros-hoteles-residentes/) | INE, Coyuntura Turística Hotelera (EOH) | monthly | 1999-01 | region, province |
+| [Noches en hoteles: residentes en España](https://comovaespana.es/indicador/pernoctaciones-hoteleras-residentes/) | INE, Coyuntura Turística Hotelera (EOH) | monthly | 1999-01 | region, province |
+| [Viajeros en hoteles: residentes en el extranjero](https://comovaespana.es/indicador/viajeros-hoteles-extranjeros/) | INE, Coyuntura Turística Hotelera (EOH) | monthly | 1999-01 | region, province |
+| [Noches en hoteles: residentes en el extranjero](https://comovaespana.es/indicador/pernoctaciones-hoteleras-extranjeros/) | INE, Coyuntura Turística Hotelera (EOH) | monthly | 1999-01 | region, province |
+| [Hoteles abiertos](https://comovaespana.es/indicador/hoteles-abiertos/) | INE, Coyuntura Turística Hotelera (EOH) | monthly | 1999-01 | region, province |
+| [Plazas hoteleras](https://comovaespana.es/indicador/plazas-hoteleras/) | INE, Coyuntura Turística Hotelera (EOH) | monthly | 1999-01 | region, province |
+| [Ocupación hotelera por plazas](https://comovaespana.es/indicador/ocupacion-hotelera-plazas/) | INE, Coyuntura Turística Hotelera (EOH) | monthly | 1999-01 | region, province |
+| [Ocupación hotelera en fin de semana](https://comovaespana.es/indicador/ocupacion-hotelera-fin-semana/) | INE, Coyuntura Turística Hotelera (EOH) | monthly | 2001-01 | region, province |
+| [Empleados en hoteles](https://comovaespana.es/indicador/personal-hoteles/) | INE, Coyuntura Turística Hotelera (EOH) | monthly | 1999-01 | region, province |
+| [Noches en hoteles de cinco estrellas](https://comovaespana.es/indicador/pernoctaciones-hoteles-cinco-estrellas/) | INE, Coyuntura Turística Hotelera (EOH) | monthly | 1999-01 | Spain |
+| [Noches en hoteles de cuatro estrellas](https://comovaespana.es/indicador/pernoctaciones-hoteles-cuatro-estrellas/) | INE, Coyuntura Turística Hotelera (EOH) | monthly | 1999-01 | Spain |
+| [Noches en hoteles de tres estrellas](https://comovaespana.es/indicador/pernoctaciones-hoteles-tres-estrellas/) | INE, Coyuntura Turística Hotelera (EOH) | monthly | 1999-01 | Spain |
+| [Noches en hoteles de dos estrellas](https://comovaespana.es/indicador/pernoctaciones-hoteles-dos-estrellas/) | INE, Coyuntura Turística Hotelera (EOH) | monthly | 1999-01 | Spain |
+| [Noches en hoteles de una estrella](https://comovaespana.es/indicador/pernoctaciones-hoteles-una-estrella/) | INE, Coyuntura Turística Hotelera (EOH) | monthly | 1999-01 | Spain |
+| [Noches en hostales de dos y tres estrellas](https://comovaespana.es/indicador/pernoctaciones-hoteles-hostales-dos-tres/) | INE, Coyuntura Turística Hotelera (EOH) | monthly | 1999-01 | Spain |
+| [Noches en hostales de una estrella](https://comovaespana.es/indicador/pernoctaciones-hoteles-hostales-una/) | INE, Coyuntura Turística Hotelera (EOH) | monthly | 1999-01 | Spain |
+| [Noches de hotel de los turistas británicos](https://comovaespana.es/indicador/pernoctaciones-hoteles-reino-unido/) | INE, Coyuntura Turística Hotelera (EOH) | monthly | 1999-01 | Spain |
+| [Noches de hotel de los turistas alemanes](https://comovaespana.es/indicador/pernoctaciones-hoteles-alemania/) | INE, Coyuntura Turística Hotelera (EOH) | monthly | 1999-01 | Spain |
+| [Noches de hotel de los turistas franceses](https://comovaespana.es/indicador/pernoctaciones-hoteles-francia/) | INE, Coyuntura Turística Hotelera (EOH) | monthly | 1999-01 | Spain |
+| [Noches de hotel de los turistas estadounidenses](https://comovaespana.es/indicador/pernoctaciones-hoteles-estados-unidos/) | INE, Coyuntura Turística Hotelera (EOH) | monthly | 1999-01 | Spain |
+| [Noches de hotel de los turistas neerlandeses](https://comovaespana.es/indicador/pernoctaciones-hoteles-paises-bajos/) | INE, Coyuntura Turística Hotelera (EOH) | monthly | 1999-01 | Spain |
+| [Noches de hotel de los turistas irlandeses](https://comovaespana.es/indicador/pernoctaciones-hoteles-irlanda/) | INE, Coyuntura Turística Hotelera (EOH) | monthly | 1999-01 | Spain |
+| [Noches de hotel de los turistas italianos](https://comovaespana.es/indicador/pernoctaciones-hoteles-italia/) | INE, Coyuntura Turística Hotelera (EOH) | monthly | 1999-01 | Spain |
+| [Noches de hotel de los turistas polacos](https://comovaespana.es/indicador/pernoctaciones-hoteles-polonia/) | INE, Coyuntura Turística Hotelera (EOH) | monthly | 1999-01 | Spain |
+| [Noches de hotel de los turistas belgas](https://comovaespana.es/indicador/pernoctaciones-hoteles-belgica/) | INE, Coyuntura Turística Hotelera (EOH) | monthly | 1999-01 | Spain |
+| [Noches de hotel de los turistas suizos](https://comovaespana.es/indicador/pernoctaciones-hoteles-suiza/) | INE, Coyuntura Turística Hotelera (EOH) | monthly | 1999-01 | Spain |
+| [Noches de hotel de los turistas suecos](https://comovaespana.es/indicador/pernoctaciones-hoteles-suecia/) | INE, Coyuntura Turística Hotelera (EOH) | monthly | 1999-01 | Spain |
+| [Noches de hotel de los turistas portugueses](https://comovaespana.es/indicador/pernoctaciones-hoteles-portugal/) | INE, Coyuntura Turística Hotelera (EOH) | monthly | 1999-01 | Spain |
+| [Noches de hotel de los turistas noruegos](https://comovaespana.es/indicador/pernoctaciones-hoteles-noruega/) | INE, Coyuntura Turística Hotelera (EOH) | monthly | 1999-01 | Spain |
+| [Noches de hotel de los turistas latinoamericanos y canadienses](https://comovaespana.es/indicador/pernoctaciones-hoteles-america-sin-eeuu/) | INE, Coyuntura Turística Hotelera (EOH) | monthly | 1999-01 | Spain |
+| [Viajeros en apartamentos turísticos](https://comovaespana.es/indicador/viajeros-apartamentos/) | INE, Coyuntura Turística en Apartamentos Turísticos (EOAP) | monthly | 2000-01 | region |
+| [Ocupación de apartamentos turísticos](https://comovaespana.es/indicador/ocupacion-apartamentos/) | INE, Coyuntura Turística en Apartamentos Turísticos (EOAP) | monthly | 2000-01 | region |
+| [Empleados en apartamentos turísticos](https://comovaespana.es/indicador/personal-apartamentos/) | INE, Coyuntura Turística en Apartamentos Turísticos (EOAP) | monthly | 2000-01 | region |
+| [Viajeros en campings](https://comovaespana.es/indicador/viajeros-campings/) | INE, Coyuntura Turística en Campings (EOAC) | monthly | 1999-01 | region |
+| [Ocupación de campings](https://comovaespana.es/indicador/ocupacion-campings/) | INE, Coyuntura Turística en Campings (EOAC) | monthly | 1999-01 | region |
+| [Empleados en campings](https://comovaespana.es/indicador/personal-campings/) | INE, Coyuntura Turística en Campings (EOAC) | monthly | 1999-01 | region |
+| [Viajeros en casas rurales](https://comovaespana.es/indicador/viajeros-turismo-rural/) | INE, Coyuntura Turística en Alojamientos de Turismo Rural (EOTR) | monthly | 2001-01 | region |
+| [Ocupación de casas rurales](https://comovaespana.es/indicador/ocupacion-turismo-rural/) | INE, Coyuntura Turística en Alojamientos de Turismo Rural (EOTR) | monthly | 2001-01 | region |
+| [Empleados en casas rurales](https://comovaespana.es/indicador/personal-turismo-rural/) | INE, Coyuntura Turística en Alojamientos de Turismo Rural (EOTR) | monthly | 2001-01 | region |
 | [Noches en hoteles](https://comovaespana.es/indicador/pernoctaciones-hoteleras/) | INE, Coyuntura Turística Hotelera (EOH) | monthly | 1999-01 | region, province |
 | [Noches en apartamentos turísticos](https://comovaespana.es/indicador/pernoctaciones-apartamentos/) | INE, Coyuntura Turística en Apartamentos Turísticos (EOAP) | monthly | 2000-01 | region |
 | [Noches en campings](https://comovaespana.es/indicador/pernoctaciones-campings/) | INE, Coyuntura Turística en Campings (EOAC) | monthly | 1999-01 | region |
 | [Noches en casas rurales](https://comovaespana.es/indicador/pernoctaciones-turismo-rural/) | INE, Coyuntura Turística en Alojamientos de Turismo Rural (EOTR) | monthly | 2001-01 | region |
 | [Viajeros en hoteles](https://comovaespana.es/indicador/viajeros-hoteles/) | INE, Coyuntura Turística Hotelera (EOH) | monthly | 1999-01 | region, province |
 | [Viajes de los residentes](https://comovaespana.es/indicador/viajes-residentes/) | INE, Encuesta de Turismo de Residentes (ETR) | quarterly | 2015-Q1 | region |
+| [Turistas que viajan a otra provincia](https://comovaespana.es/indicador/turistas-otra-provincia/) | INE, Medición del turismo interno a partir de los teléfonos móviles (estadística experimental) | monthly | 2019-07 | region, province |
+| [Gasto con tarjeta de los visitantes extranjeros](https://comovaespana.es/indicador/gasto-tarjeta-visitantes-extranjeros/) | INE, Distribución del gasto en destino de los visitantes extranjeros (estadística experimental) | quarterly | 2018-Q1 | region |
+| [Noches de turismo en otra provincia](https://comovaespana.es/indicador/noches-turismo-otra-provincia/) | INE, Medición del turismo interno a partir de los teléfonos móviles (estadística experimental) | monthly | 2019-07 | Spain |
+| [Noches por viaje a otra provincia](https://comovaespana.es/indicador/noches-por-viaje-otra-provincia/) | INE, Medición del turismo interno a partir de los teléfonos móviles (estadística experimental) | monthly | 2019-07 | Spain |
+| [Turistas que viajan al extranjero](https://comovaespana.es/indicador/turistas-al-extranjero/) | INE, Medición del turismo emisor a partir de los teléfonos móviles (estadística experimental) | monthly | 2019-07 | Spain |
+| [Noches de turismo en el extranjero](https://comovaespana.es/indicador/noches-turismo-extranjero/) | INE, Medición del turismo emisor a partir de los teléfonos móviles (estadística experimental) | monthly | 2019-07 | Spain |
+| [Noches por viaje al extranjero](https://comovaespana.es/indicador/noches-por-viaje-extranjero/) | INE, Medición del turismo emisor a partir de los teléfonos móviles (estadística experimental) | monthly | 2019-07 | Spain |
 | [Personas que viajan por ocio](https://comovaespana.es/indicador/personas-viajeras/) | INE, Encuesta de Turismo de Residentes (ETR) | annual | 2015 | region |
 | [Ocupación de los hoteles](https://comovaespana.es/indicador/ocupacion-hotelera/) | INE, Coyuntura Turística Hotelera (EOH) | monthly | 1999-01 | region, province |
 | [Precio medio de una habitación de hotel](https://comovaespana.es/indicador/precio-habitacion-hotel/) | INE, Indicadores de Rentabilidad del Sector Hotelero | monthly | 2008-01 | region, province |
@@ -543,6 +1365,10 @@ The list is rebuilt every day from the server itself, so it always matches what 
 | [Deuda de los hogares](https://comovaespana.es/indicador/deuda-hogares/) | Eurostat | annual | 1995 | EU average, EU countries |
 | [Margen de las empresas](https://comovaespana.es/indicador/margen-empresas/) | INE, Cuentas Trimestrales no Financieras de los Sectores Institucionales | quarterly | 1999-Q1 | EU average, EU countries |
 | [Inversión de las empresas](https://comovaespana.es/indicador/inversion-empresas/) | INE, Cuentas Trimestrales no Financieras de los Sectores Institucionales | quarterly | 1999-Q1 | EU average, EU countries |
+| [Renta disponible de los hogares, variación anual](https://comovaespana.es/indicador/renta-disponible-hogares-variacion/) | INE, Cuentas Trimestrales no Financieras de los Sectores Institucionales | quarterly | 2000-Q1 | Spain |
+| [Ahorro bruto de los hogares, variación anual](https://comovaespana.es/indicador/ahorro-bruto-hogares-variacion/) | INE, Cuentas Trimestrales no Financieras de los Sectores Institucionales | quarterly | 2000-Q1 | Spain |
+| [Valor añadido de las empresas no financieras, variación anual](https://comovaespana.es/indicador/valor-anadido-empresas-variacion/) | INE, Cuentas Trimestrales no Financieras de los Sectores Institucionales | quarterly | 2000-Q1 | Spain |
+| [Excedente de las empresas no financieras, variación anual](https://comovaespana.es/indicador/excedente-empresas-variacion/) | INE, Cuentas Trimestrales no Financieras de los Sectores Institucionales | quarterly | 2000-Q1 | Spain |
 | [Quiebras de empresas](https://comovaespana.es/indicador/quiebras-empresas/) | Eurostat | quarterly | 2015-Q1 | EU average, EU countries |
 | [Empresas disueltas](https://comovaespana.es/indicador/sociedades-disueltas/) | INE, Estadística de Sociedades Mercantiles | monthly | 1995-01 | region |
 | [Confianza del consumidor](https://comovaespana.es/indicador/confianza-consumidor/) | Comisión Europea (DG ECFIN), encuesta a los consumidores, vía Eurostat | monthly | 1986-06 | EU average, EU countries |
@@ -564,6 +1390,32 @@ The list is rebuilt every day from the server itself, so it always matches what 
 | [Estancia media en los hoteles](https://comovaespana.es/indicador/estancia-media-hoteles/) | INE, Coyuntura Turística Hotelera (EOH) | monthly | 1999-01 | region, province |
 | [Gasto medio por hogar](https://comovaespana.es/indicador/gasto-medio-hogar/) | INE, Encuesta de Presupuestos Familiares | annual | 2016 | region |
 | [Gasto medio por persona](https://comovaespana.es/indicador/gasto-medio-persona/) | INE, Encuesta de Presupuestos Familiares | annual | 2016 | region |
+| [Gasto medio por hogar en alimentación](https://comovaespana.es/indicador/gasto-hogar-alimentacion/) | INE, Encuesta de Presupuestos Familiares | annual | 2016 | region |
+| [Parte del gasto de los hogares en alimentación](https://comovaespana.es/indicador/gasto-hogar-alimentacion-pct/) | INE, Encuesta de Presupuestos Familiares | annual | 2016 | region |
+| [Gasto medio por hogar en alcohol y tabaco](https://comovaespana.es/indicador/gasto-hogar-alcohol-tabaco/) | INE, Encuesta de Presupuestos Familiares | annual | 2016 | region |
+| [Parte del gasto de los hogares en alcohol y tabaco](https://comovaespana.es/indicador/gasto-hogar-alcohol-tabaco-pct/) | INE, Encuesta de Presupuestos Familiares | annual | 2016 | region |
+| [Gasto medio por hogar en ropa y calzado](https://comovaespana.es/indicador/gasto-hogar-ropa/) | INE, Encuesta de Presupuestos Familiares | annual | 2016 | region |
+| [Parte del gasto de los hogares en ropa y calzado](https://comovaespana.es/indicador/gasto-hogar-ropa-pct/) | INE, Encuesta de Presupuestos Familiares | annual | 2016 | region |
+| [Gasto medio por hogar en vivienda, agua, luz y gas](https://comovaespana.es/indicador/gasto-hogar-vivienda-suministros/) | INE, Encuesta de Presupuestos Familiares | annual | 2016 | region |
+| [Parte del gasto de los hogares en vivienda, agua, luz y gas](https://comovaespana.es/indicador/gasto-hogar-vivienda-suministros-pct/) | INE, Encuesta de Presupuestos Familiares | annual | 2016 | region |
+| [Gasto medio por hogar en muebles y artículos del hogar](https://comovaespana.es/indicador/gasto-hogar-muebles-hogar/) | INE, Encuesta de Presupuestos Familiares | annual | 2016 | region |
+| [Parte del gasto de los hogares en muebles y artículos del hogar](https://comovaespana.es/indicador/gasto-hogar-muebles-hogar-pct/) | INE, Encuesta de Presupuestos Familiares | annual | 2016 | region |
+| [Gasto medio por hogar en salud](https://comovaespana.es/indicador/gasto-hogar-sanidad/) | INE, Encuesta de Presupuestos Familiares | annual | 2016 | region |
+| [Parte del gasto de los hogares en salud](https://comovaespana.es/indicador/gasto-hogar-sanidad-pct/) | INE, Encuesta de Presupuestos Familiares | annual | 2016 | region |
+| [Gasto medio por hogar en transporte](https://comovaespana.es/indicador/gasto-hogar-transporte/) | INE, Encuesta de Presupuestos Familiares | annual | 2016 | region |
+| [Parte del gasto de los hogares en transporte](https://comovaespana.es/indicador/gasto-hogar-transporte-pct/) | INE, Encuesta de Presupuestos Familiares | annual | 2016 | region |
+| [Gasto medio por hogar en teléfono, internet y comunicaciones](https://comovaespana.es/indicador/gasto-hogar-comunicaciones/) | INE, Encuesta de Presupuestos Familiares | annual | 2016 | region |
+| [Parte del gasto de los hogares en teléfono, internet y comunicaciones](https://comovaespana.es/indicador/gasto-hogar-comunicaciones-pct/) | INE, Encuesta de Presupuestos Familiares | annual | 2016 | region |
+| [Gasto medio por hogar en ocio, deporte y cultura](https://comovaespana.es/indicador/gasto-hogar-ocio-cultura/) | INE, Encuesta de Presupuestos Familiares | annual | 2016 | region |
+| [Parte del gasto de los hogares en ocio, deporte y cultura](https://comovaespana.es/indicador/gasto-hogar-ocio-cultura-pct/) | INE, Encuesta de Presupuestos Familiares | annual | 2016 | region |
+| [Gasto medio por hogar en educación](https://comovaespana.es/indicador/gasto-hogar-educacion/) | INE, Encuesta de Presupuestos Familiares | annual | 2016 | region |
+| [Parte del gasto de los hogares en educación](https://comovaespana.es/indicador/gasto-hogar-educacion-pct/) | INE, Encuesta de Presupuestos Familiares | annual | 2016 | region |
+| [Gasto medio por hogar en restaurantes y hoteles](https://comovaespana.es/indicador/gasto-hogar-restaurantes-hoteles/) | INE, Encuesta de Presupuestos Familiares | annual | 2016 | region |
+| [Parte del gasto de los hogares en restaurantes y hoteles](https://comovaespana.es/indicador/gasto-hogar-restaurantes-hoteles-pct/) | INE, Encuesta de Presupuestos Familiares | annual | 2016 | region |
+| [Gasto medio por hogar en seguros y servicios financieros](https://comovaespana.es/indicador/gasto-hogar-seguros-finanzas/) | INE, Encuesta de Presupuestos Familiares | annual | 2016 | region |
+| [Parte del gasto de los hogares en seguros y servicios financieros](https://comovaespana.es/indicador/gasto-hogar-seguros-finanzas-pct/) | INE, Encuesta de Presupuestos Familiares | annual | 2016 | region |
+| [Gasto medio por hogar en cuidado personal y otros gastos](https://comovaespana.es/indicador/gasto-hogar-otros-bienes/) | INE, Encuesta de Presupuestos Familiares | annual | 2016 | region |
+| [Parte del gasto de los hogares en cuidado personal y otros gastos](https://comovaespana.es/indicador/gasto-hogar-otros-bienes-pct/) | INE, Encuesta de Presupuestos Familiares | annual | 2016 | region |
 | [Noches en albergues](https://comovaespana.es/indicador/pernoctaciones-albergues/) | INE, Encuesta de Ocupación en Albergues | monthly | 2014-01 | region |
 | [Precios de los hoteles, variación anual](https://comovaespana.es/indicador/precios-hoteleros/) | INE, Índice de Precios Hoteleros | monthly | 2001-01 | Spain |
 | [Precios de los apartamentos turísticos, variación anual](https://comovaespana.es/indicador/precios-apartamentos-turisticos/) | INE, Índice de Precios de Apartamentos Turísticos | monthly | 2003-01 | Spain |
@@ -573,6 +1425,102 @@ The list is rebuilt every day from the server itself, so it always matches what 
 | [Facturación anual de la industria](https://comovaespana.es/indicador/facturacion-industria/) | INE, Estadística Estructural de Empresas: Sector Industrial | annual | 2018 | Spain |
 | [Facturación anual del comercio](https://comovaespana.es/indicador/facturacion-comercio/) | INE, Estadística Estructural de Empresas: Sector Comercio | annual | 2018 | Spain |
 | [Facturación anual de los servicios](https://comovaespana.es/indicador/facturacion-servicios/) | INE, Estadística Estructural de Empresas: Sector Servicios | annual | 2018 | Spain |
+| [Número de empresas de la industria](https://comovaespana.es/indicador/empresas-industria/) | INE, Estadística Estructural de Empresas: Sector Industrial | annual | 2018 | Spain |
+| [Personas que trabajan en las empresas de la industria](https://comovaespana.es/indicador/personal-empresas-industria/) | INE, Estadística Estructural de Empresas: Sector Industrial | annual | 2018 | Spain |
+| [Valor añadido de las empresas de la industria](https://comovaespana.es/indicador/valor-anadido-industria/) | INE, Estadística Estructural de Empresas: Sector Industrial | annual | 2018 | Spain |
+| [Valor añadido por persona en la industria](https://comovaespana.es/indicador/productividad-industria/) | INE, Estadística Estructural de Empresas: Sector Industrial | annual | 2018 | Spain |
+| [Inversión de las empresas de la industria](https://comovaespana.es/indicador/inversion-empresas-industria/) | INE, Estadística Estructural de Empresas: Sector Industrial | annual | 2018 | Spain |
+| [Gastos de personal de las empresas de la industria](https://comovaespana.es/indicador/gastos-personal-industria/) | INE, Estadística Estructural de Empresas: Sector Industrial | annual | 2018 | Spain |
+| [Excedente bruto de explotación de la industria](https://comovaespana.es/indicador/excedente-bruto-industria/) | INE, Estadística Estructural de Empresas: Sector Industrial | annual | 2018 | Spain |
+| [Número de empresas de las industrias extractivas](https://comovaespana.es/indicador/empresas-industrias-extractivas/) | INE, Estadística Estructural de Empresas: Sector Industrial | annual | 2018 | Spain |
+| [Personas que trabajan en las empresas de las industrias extractivas](https://comovaespana.es/indicador/personal-empresas-industrias-extractivas/) | INE, Estadística Estructural de Empresas: Sector Industrial | annual | 2018 | Spain |
+| [Facturación anual de las industrias extractivas](https://comovaespana.es/indicador/facturacion-industrias-extractivas/) | INE, Estadística Estructural de Empresas: Sector Industrial | annual | 2018 | Spain |
+| [Valor añadido de las empresas de las industrias extractivas](https://comovaespana.es/indicador/valor-anadido-industrias-extractivas/) | INE, Estadística Estructural de Empresas: Sector Industrial | annual | 2018 | Spain |
+| [Valor añadido por persona en las industrias extractivas](https://comovaespana.es/indicador/productividad-industrias-extractivas/) | INE, Estadística Estructural de Empresas: Sector Industrial | annual | 2018 | Spain |
+| [Número de empresas de la industria manufacturera](https://comovaespana.es/indicador/empresas-industria-manufacturera/) | INE, Estadística Estructural de Empresas: Sector Industrial | annual | 2018 | Spain |
+| [Personas que trabajan en las empresas de la industria manufacturera](https://comovaespana.es/indicador/personal-empresas-industria-manufacturera/) | INE, Estadística Estructural de Empresas: Sector Industrial | annual | 2018 | Spain |
+| [Facturación anual de la industria manufacturera](https://comovaespana.es/indicador/facturacion-industria-manufacturera/) | INE, Estadística Estructural de Empresas: Sector Industrial | annual | 2018 | Spain |
+| [Valor añadido de las empresas de la industria manufacturera](https://comovaespana.es/indicador/valor-anadido-industria-manufacturera/) | INE, Estadística Estructural de Empresas: Sector Industrial | annual | 2018 | Spain |
+| [Valor añadido por persona en la industria manufacturera](https://comovaespana.es/indicador/productividad-industria-manufacturera/) | INE, Estadística Estructural de Empresas: Sector Industrial | annual | 2018 | Spain |
+| [Número de empresas del suministro de electricidad y gas](https://comovaespana.es/indicador/empresas-energia/) | INE, Estadística Estructural de Empresas: Sector Industrial | annual | 2018 | Spain |
+| [Personas que trabajan en las empresas del suministro de electricidad y gas](https://comovaespana.es/indicador/personal-empresas-energia/) | INE, Estadística Estructural de Empresas: Sector Industrial | annual | 2018 | Spain |
+| [Facturación anual del suministro de electricidad y gas](https://comovaespana.es/indicador/facturacion-energia/) | INE, Estadística Estructural de Empresas: Sector Industrial | annual | 2018 | Spain |
+| [Valor añadido de las empresas del suministro de electricidad y gas](https://comovaespana.es/indicador/valor-anadido-energia/) | INE, Estadística Estructural de Empresas: Sector Industrial | annual | 2018 | Spain |
+| [Valor añadido por persona en el suministro de electricidad y gas](https://comovaespana.es/indicador/productividad-energia/) | INE, Estadística Estructural de Empresas: Sector Industrial | annual | 2018 | Spain |
+| [Número de empresas del agua y los residuos](https://comovaespana.es/indicador/empresas-agua-residuos/) | INE, Estadística Estructural de Empresas: Sector Industrial | annual | 2018 | Spain |
+| [Personas que trabajan en las empresas del agua y los residuos](https://comovaespana.es/indicador/personal-empresas-agua-residuos/) | INE, Estadística Estructural de Empresas: Sector Industrial | annual | 2018 | Spain |
+| [Facturación anual del agua y los residuos](https://comovaespana.es/indicador/facturacion-agua-residuos/) | INE, Estadística Estructural de Empresas: Sector Industrial | annual | 2018 | Spain |
+| [Valor añadido de las empresas del agua y los residuos](https://comovaespana.es/indicador/valor-anadido-agua-residuos/) | INE, Estadística Estructural de Empresas: Sector Industrial | annual | 2018 | Spain |
+| [Valor añadido por persona en el agua y los residuos](https://comovaespana.es/indicador/productividad-agua-residuos/) | INE, Estadística Estructural de Empresas: Sector Industrial | annual | 2018 | Spain |
+| [Número de empresas del comercio](https://comovaespana.es/indicador/empresas-comercio/) | INE, Estadística Estructural de Empresas: Sector Comercio | annual | 2018 | Spain |
+| [Personas que trabajan en las empresas del comercio](https://comovaespana.es/indicador/personal-empresas-comercio/) | INE, Estadística Estructural de Empresas: Sector Comercio | annual | 2018 | Spain |
+| [Valor añadido de las empresas del comercio](https://comovaespana.es/indicador/valor-anadido-comercio/) | INE, Estadística Estructural de Empresas: Sector Comercio | annual | 2018 | Spain |
+| [Valor añadido por persona en el comercio](https://comovaespana.es/indicador/productividad-comercio/) | INE, Estadística Estructural de Empresas: Sector Comercio | annual | 2018 | Spain |
+| [Inversión de las empresas del comercio](https://comovaespana.es/indicador/inversion-empresas-comercio/) | INE, Estadística Estructural de Empresas: Sector Comercio | annual | 2018 | Spain |
+| [Gastos de personal de las empresas del comercio](https://comovaespana.es/indicador/gastos-personal-comercio/) | INE, Estadística Estructural de Empresas: Sector Comercio | annual | 2018 | Spain |
+| [Excedente bruto de explotación del comercio](https://comovaespana.es/indicador/excedente-bruto-comercio/) | INE, Estadística Estructural de Empresas: Sector Comercio | annual | 2018 | Spain |
+| [Número de empresas de la venta y reparación de vehículos](https://comovaespana.es/indicador/empresas-comercio-vehiculos/) | INE, Estadística Estructural de Empresas: Sector Comercio | annual | 2018 | Spain |
+| [Personas que trabajan en las empresas de la venta y reparación de vehículos](https://comovaespana.es/indicador/personal-empresas-comercio-vehiculos/) | INE, Estadística Estructural de Empresas: Sector Comercio | annual | 2018 | Spain |
+| [Facturación anual de la venta y reparación de vehículos](https://comovaespana.es/indicador/facturacion-comercio-vehiculos/) | INE, Estadística Estructural de Empresas: Sector Comercio | annual | 2018 | Spain |
+| [Valor añadido de las empresas de la venta y reparación de vehículos](https://comovaespana.es/indicador/valor-anadido-comercio-vehiculos/) | INE, Estadística Estructural de Empresas: Sector Comercio | annual | 2018 | Spain |
+| [Valor añadido por persona en la venta y reparación de vehículos](https://comovaespana.es/indicador/productividad-comercio-vehiculos/) | INE, Estadística Estructural de Empresas: Sector Comercio | annual | 2018 | Spain |
+| [Número de empresas del comercio mayorista](https://comovaespana.es/indicador/empresas-comercio-mayorista/) | INE, Estadística Estructural de Empresas: Sector Comercio | annual | 2018 | Spain |
+| [Personas que trabajan en las empresas del comercio mayorista](https://comovaespana.es/indicador/personal-empresas-comercio-mayorista/) | INE, Estadística Estructural de Empresas: Sector Comercio | annual | 2018 | Spain |
+| [Facturación anual del comercio mayorista](https://comovaespana.es/indicador/facturacion-comercio-mayorista/) | INE, Estadística Estructural de Empresas: Sector Comercio | annual | 2018 | Spain |
+| [Valor añadido de las empresas del comercio mayorista](https://comovaespana.es/indicador/valor-anadido-comercio-mayorista/) | INE, Estadística Estructural de Empresas: Sector Comercio | annual | 2018 | Spain |
+| [Valor añadido por persona en el comercio mayorista](https://comovaespana.es/indicador/productividad-comercio-mayorista/) | INE, Estadística Estructural de Empresas: Sector Comercio | annual | 2018 | Spain |
+| [Número de empresas del comercio minorista](https://comovaespana.es/indicador/empresas-comercio-minorista/) | INE, Estadística Estructural de Empresas: Sector Comercio | annual | 2018 | Spain |
+| [Personas que trabajan en las empresas del comercio minorista](https://comovaespana.es/indicador/personal-empresas-comercio-minorista/) | INE, Estadística Estructural de Empresas: Sector Comercio | annual | 2018 | Spain |
+| [Facturación anual del comercio minorista](https://comovaespana.es/indicador/facturacion-comercio-minorista/) | INE, Estadística Estructural de Empresas: Sector Comercio | annual | 2018 | Spain |
+| [Valor añadido de las empresas del comercio minorista](https://comovaespana.es/indicador/valor-anadido-comercio-minorista/) | INE, Estadística Estructural de Empresas: Sector Comercio | annual | 2018 | Spain |
+| [Valor añadido por persona en el comercio minorista](https://comovaespana.es/indicador/productividad-comercio-minorista/) | INE, Estadística Estructural de Empresas: Sector Comercio | annual | 2018 | Spain |
+| [Número de empresas de los servicios](https://comovaespana.es/indicador/empresas-servicios/) | INE, Estadística Estructural de Empresas: Sector Servicios | annual | 2018 | Spain |
+| [Personas que trabajan en las empresas de los servicios](https://comovaespana.es/indicador/personal-empresas-servicios/) | INE, Estadística Estructural de Empresas: Sector Servicios | annual | 2018 | Spain |
+| [Valor añadido de las empresas de los servicios](https://comovaespana.es/indicador/valor-anadido-servicios/) | INE, Estadística Estructural de Empresas: Sector Servicios | annual | 2018 | Spain |
+| [Valor añadido por persona en los servicios](https://comovaespana.es/indicador/productividad-servicios/) | INE, Estadística Estructural de Empresas: Sector Servicios | annual | 2018 | Spain |
+| [Inversión de las empresas de los servicios](https://comovaespana.es/indicador/inversion-empresas-servicios/) | INE, Estadística Estructural de Empresas: Sector Servicios | annual | 2018 | Spain |
+| [Gastos de personal de las empresas de los servicios](https://comovaespana.es/indicador/gastos-personal-servicios/) | INE, Estadística Estructural de Empresas: Sector Servicios | annual | 2018 | Spain |
+| [Excedente bruto de explotación de los servicios](https://comovaespana.es/indicador/excedente-bruto-servicios/) | INE, Estadística Estructural de Empresas: Sector Servicios | annual | 2018 | Spain |
+| [Número de empresas del transporte y el almacenamiento](https://comovaespana.es/indicador/empresas-transporte/) | INE, Estadística Estructural de Empresas: Sector Servicios | annual | 2018 | Spain |
+| [Personas que trabajan en las empresas del transporte y el almacenamiento](https://comovaespana.es/indicador/personal-empresas-transporte/) | INE, Estadística Estructural de Empresas: Sector Servicios | annual | 2018 | Spain |
+| [Facturación anual del transporte y el almacenamiento](https://comovaespana.es/indicador/facturacion-transporte/) | INE, Estadística Estructural de Empresas: Sector Servicios | annual | 2018 | Spain |
+| [Valor añadido de las empresas del transporte y el almacenamiento](https://comovaespana.es/indicador/valor-anadido-transporte/) | INE, Estadística Estructural de Empresas: Sector Servicios | annual | 2018 | Spain |
+| [Valor añadido por persona en el transporte y el almacenamiento](https://comovaespana.es/indicador/productividad-transporte/) | INE, Estadística Estructural de Empresas: Sector Servicios | annual | 2018 | Spain |
+| [Número de empresas de la hostelería](https://comovaespana.es/indicador/empresas-hosteleria/) | INE, Estadística Estructural de Empresas: Sector Servicios | annual | 2018 | Spain |
+| [Personas que trabajan en las empresas de la hostelería](https://comovaespana.es/indicador/personal-empresas-hosteleria/) | INE, Estadística Estructural de Empresas: Sector Servicios | annual | 2018 | Spain |
+| [Facturación anual de la hostelería](https://comovaespana.es/indicador/facturacion-hosteleria/) | INE, Estadística Estructural de Empresas: Sector Servicios | annual | 2018 | Spain |
+| [Valor añadido de las empresas de la hostelería](https://comovaespana.es/indicador/valor-anadido-hosteleria/) | INE, Estadística Estructural de Empresas: Sector Servicios | annual | 2018 | Spain |
+| [Valor añadido por persona en la hostelería](https://comovaespana.es/indicador/productividad-hosteleria/) | INE, Estadística Estructural de Empresas: Sector Servicios | annual | 2018 | Spain |
+| [Número de empresas de la información y las comunicaciones](https://comovaespana.es/indicador/empresas-informacion-comunicaciones/) | INE, Estadística Estructural de Empresas: Sector Servicios | annual | 2018 | Spain |
+| [Personas que trabajan en las empresas de la información y las comunicaciones](https://comovaespana.es/indicador/personal-empresas-informacion-comunicaciones/) | INE, Estadística Estructural de Empresas: Sector Servicios | annual | 2018 | Spain |
+| [Facturación anual de la información y las comunicaciones](https://comovaespana.es/indicador/facturacion-informacion-comunicaciones/) | INE, Estadística Estructural de Empresas: Sector Servicios | annual | 2018 | Spain |
+| [Valor añadido de las empresas de la información y las comunicaciones](https://comovaespana.es/indicador/valor-anadido-informacion-comunicaciones/) | INE, Estadística Estructural de Empresas: Sector Servicios | annual | 2018 | Spain |
+| [Valor añadido por persona en la información y las comunicaciones](https://comovaespana.es/indicador/productividad-informacion-comunicaciones/) | INE, Estadística Estructural de Empresas: Sector Servicios | annual | 2018 | Spain |
+| [Número de empresas de las actividades inmobiliarias](https://comovaespana.es/indicador/empresas-inmobiliarias/) | INE, Estadística Estructural de Empresas: Sector Servicios | annual | 2018 | Spain |
+| [Personas que trabajan en las empresas de las actividades inmobiliarias](https://comovaespana.es/indicador/personal-empresas-inmobiliarias/) | INE, Estadística Estructural de Empresas: Sector Servicios | annual | 2018 | Spain |
+| [Facturación anual de las actividades inmobiliarias](https://comovaespana.es/indicador/facturacion-inmobiliarias/) | INE, Estadística Estructural de Empresas: Sector Servicios | annual | 2018 | Spain |
+| [Valor añadido de las empresas de las actividades inmobiliarias](https://comovaespana.es/indicador/valor-anadido-inmobiliarias/) | INE, Estadística Estructural de Empresas: Sector Servicios | annual | 2018 | Spain |
+| [Valor añadido por persona en las actividades inmobiliarias](https://comovaespana.es/indicador/productividad-inmobiliarias/) | INE, Estadística Estructural de Empresas: Sector Servicios | annual | 2018 | Spain |
+| [Número de empresas de las actividades profesionales, científicas y técnicas](https://comovaespana.es/indicador/empresas-profesionales/) | INE, Estadística Estructural de Empresas: Sector Servicios | annual | 2018 | Spain |
+| [Personas que trabajan en las empresas de las actividades profesionales, científicas y técnicas](https://comovaespana.es/indicador/personal-empresas-profesionales/) | INE, Estadística Estructural de Empresas: Sector Servicios | annual | 2018 | Spain |
+| [Facturación anual de las actividades profesionales, científicas y técnicas](https://comovaespana.es/indicador/facturacion-profesionales/) | INE, Estadística Estructural de Empresas: Sector Servicios | annual | 2018 | Spain |
+| [Valor añadido de las empresas de las actividades profesionales, científicas y técnicas](https://comovaespana.es/indicador/valor-anadido-profesionales/) | INE, Estadística Estructural de Empresas: Sector Servicios | annual | 2018 | Spain |
+| [Valor añadido por persona en las actividades profesionales, científicas y técnicas](https://comovaespana.es/indicador/productividad-profesionales/) | INE, Estadística Estructural de Empresas: Sector Servicios | annual | 2018 | Spain |
+| [Número de empresas de las actividades administrativas y servicios auxiliares](https://comovaespana.es/indicador/empresas-administrativas/) | INE, Estadística Estructural de Empresas: Sector Servicios | annual | 2018 | Spain |
+| [Personas que trabajan en las empresas de las actividades administrativas y servicios auxiliares](https://comovaespana.es/indicador/personal-empresas-administrativas/) | INE, Estadística Estructural de Empresas: Sector Servicios | annual | 2018 | Spain |
+| [Facturación anual de las actividades administrativas y servicios auxiliares](https://comovaespana.es/indicador/facturacion-administrativas/) | INE, Estadística Estructural de Empresas: Sector Servicios | annual | 2018 | Spain |
+| [Valor añadido de las empresas de las actividades administrativas y servicios auxiliares](https://comovaespana.es/indicador/valor-anadido-administrativas/) | INE, Estadística Estructural de Empresas: Sector Servicios | annual | 2018 | Spain |
+| [Valor añadido por persona en las actividades administrativas y servicios auxiliares](https://comovaespana.es/indicador/productividad-administrativas/) | INE, Estadística Estructural de Empresas: Sector Servicios | annual | 2018 | Spain |
+| [Número de empresas de las actividades artísticas y recreativas](https://comovaespana.es/indicador/empresas-artisticas/) | INE, Estadística Estructural de Empresas: Sector Servicios | annual | 2018 | Spain |
+| [Personas que trabajan en las empresas de las actividades artísticas y recreativas](https://comovaespana.es/indicador/personal-empresas-artisticas/) | INE, Estadística Estructural de Empresas: Sector Servicios | annual | 2018 | Spain |
+| [Facturación anual de las actividades artísticas y recreativas](https://comovaespana.es/indicador/facturacion-artisticas/) | INE, Estadística Estructural de Empresas: Sector Servicios | annual | 2018 | Spain |
+| [Valor añadido de las empresas de las actividades artísticas y recreativas](https://comovaespana.es/indicador/valor-anadido-artisticas/) | INE, Estadística Estructural de Empresas: Sector Servicios | annual | 2018 | Spain |
+| [Valor añadido por persona en las actividades artísticas y recreativas](https://comovaespana.es/indicador/productividad-artisticas/) | INE, Estadística Estructural de Empresas: Sector Servicios | annual | 2018 | Spain |
+| [Número de empresas de otros servicios (reparaciones, peluquerías, lavanderías…)](https://comovaespana.es/indicador/empresas-otros-servicios/) | INE, Estadística Estructural de Empresas: Sector Servicios | annual | 2018 | Spain |
+| [Personas que trabajan en las empresas de otros servicios (reparaciones, peluquerías, lavanderías…)](https://comovaespana.es/indicador/personal-empresas-otros-servicios/) | INE, Estadística Estructural de Empresas: Sector Servicios | annual | 2018 | Spain |
+| [Facturación anual de otros servicios (reparaciones, peluquerías, lavanderías…)](https://comovaespana.es/indicador/facturacion-otros-servicios/) | INE, Estadística Estructural de Empresas: Sector Servicios | annual | 2018 | Spain |
+| [Valor añadido de las empresas de otros servicios (reparaciones, peluquerías, lavanderías…)](https://comovaespana.es/indicador/valor-anadido-otros-servicios/) | INE, Estadística Estructural de Empresas: Sector Servicios | annual | 2018 | Spain |
+| [Valor añadido por persona en otros servicios (reparaciones, peluquerías, lavanderías…)](https://comovaespana.es/indicador/productividad-otros-servicios/) | INE, Estadística Estructural de Empresas: Sector Servicios | annual | 2018 | Spain |
 | [Empresas con actividad en el año](https://comovaespana.es/indicador/empresas-activas-demografia/) | INE, Demografía Armonizada de Empresas | annual | 2014 | region |
 | [Empresas nacidas en el año](https://comovaespana.es/indicador/nacimientos-empresas/) | INE, Demografía Armonizada de Empresas | annual | 2014 | region |
 | [Empresas muertas en el año](https://comovaespana.es/indicador/muertes-empresas/) | INE, Demografía Armonizada de Empresas | annual | 2014 | region |
@@ -592,11 +1540,26 @@ The list is rebuilt every day from the server itself, so it always matches what 
 
 </details>
 
-<details><summary><b>Prices</b> (43)</summary>
+<details><summary><b>Prices</b> (242)</summary>
 
 | Indicator | Source | Frequency | Since | Also by |
 |---|---|---|---|---|
 | [Inflación (IPC)](https://comovaespana.es/indicador/ipc-general/) | INE, Índice de Precios de Consumo | monthly | 1962-01 | region, province, EU average, EU countries |
+| [Precio de los materiales de obra: cemento](https://comovaespana.es/indicador/precio-material-cemento/) | INE, Índices de Precios de Materiales y Energía | monthly | 2012-01 | Spain |
+| [Precio de los materiales de obra: acero](https://comovaespana.es/indicador/precio-material-acero/) | INE, Índices de Precios de Materiales y Energía | monthly | 2012-01 | Spain |
+| [Precio de los materiales de obra: energía](https://comovaespana.es/indicador/precio-material-energia/) | INE, Índices de Precios de Materiales y Energía | monthly | 2012-01 | Spain |
+| [Precio de los materiales de obra: ligantes (betunes)](https://comovaespana.es/indicador/precio-material-ligantes/) | INE, Índices de Precios de Materiales y Energía | monthly | 2012-01 | Spain |
+| [Precio de los materiales de obra: áridos y rocas](https://comovaespana.es/indicador/precio-material-aridos-rocas/) | INE, Índices de Precios de Materiales y Energía | monthly | 2012-01 | Spain |
+| [Precio de los materiales de obra: cerámica](https://comovaespana.es/indicador/precio-material-ceramica/) | INE, Índices de Precios de Materiales y Energía | monthly | 2012-01 | Spain |
+| [Precio de los materiales de obra: madera](https://comovaespana.es/indicador/precio-material-madera/) | INE, Índices de Precios de Materiales y Energía | monthly | 2012-01 | Spain |
+| [Precio de los materiales de obra: aluminio](https://comovaespana.es/indicador/precio-material-aluminio/) | INE, Índices de Precios de Materiales y Energía | monthly | 2012-01 | Spain |
+| [Precio de los materiales de obra: cobre](https://comovaespana.es/indicador/precio-material-cobre/) | INE, Índices de Precios de Materiales y Energía | monthly | 2012-01 | Spain |
+| [Precio de los materiales de obra: vidrio](https://comovaespana.es/indicador/precio-material-vidrio/) | INE, Índices de Precios de Materiales y Energía | monthly | 2012-01 | Spain |
+| [Precio de los materiales de obra: productos plásticos](https://comovaespana.es/indicador/precio-material-plasticos/) | INE, Índices de Precios de Materiales y Energía | monthly | 2012-01 | Spain |
+| [Precio de los materiales de obra: productos químicos](https://comovaespana.es/indicador/precio-material-quimicos/) | INE, Índices de Precios de Materiales y Energía | monthly | 2012-01 | Spain |
+| [Precio de los materiales de obra: materiales electrónicos](https://comovaespana.es/indicador/precio-material-materiales-electronicos/) | INE, Índices de Precios de Materiales y Energía | monthly | 2012-01 | Spain |
+| [Precio de los materiales de obra: focos y luminarias](https://comovaespana.es/indicador/precio-material-focos-luminarias/) | INE, Índices de Precios de Materiales y Energía | monthly | 2012-01 | Spain |
+| [Precio de los materiales de obra: explosivos](https://comovaespana.es/indicador/precio-material-explosivos/) | INE, Índices de Precios de Materiales y Energía | monthly | 2012-01 | Spain |
 | [Gasolina 95](https://comovaespana.es/indicador/gasolina-95/) | Comisión Europea, Weekly Oil Bulletin | weekly | 2005-01-03 | EU average |
 | [Gasóleo A (diésel)](https://comovaespana.es/indicador/gasoleo-a/) | Comisión Europea, Weekly Oil Bulletin | weekly | 2005-01-03 | EU average |
 | [Gasolina 95 en las gasolineras](https://comovaespana.es/indicador/gasolina-95-estaciones/) | Ministerio para la Transición Ecológica, precios de carburantes en las estaciones de servicio (media calculada por ¿Cómo va España?) | daily | 2012-01-01 | region, province |
@@ -617,6 +1580,48 @@ The list is rebuilt every day from the server itself, so it always matches what 
 | [IPC: Restaurantes y alojamiento](https://comovaespana.es/indicador/ipc-grupo-restaurantes/) | INE, Índice de Precios de Consumo | monthly | 2002-01 | region, province |
 | [IPC: Seguros y servicios financieros](https://comovaespana.es/indicador/ipc-grupo-seguros/) | INE, Índice de Precios de Consumo | monthly | 2002-01 | region, province |
 | [IPC: Cuidado personal y otros](https://comovaespana.es/indicador/ipc-grupo-cuidado-personal/) | INE, Índice de Precios de Consumo | monthly | 2002-01 | region, province |
+| [IPC por subgrupos: alimentos](https://comovaespana.es/indicador/ipc-subgrupo-alimentos/) | INE, Índice de Precios de Consumo | monthly | 2002-01 | region |
+| [IPC por subgrupos: bebidas no alcohólicas](https://comovaespana.es/indicador/ipc-subgrupo-bebidas-no-alcoholicas/) | INE, Índice de Precios de Consumo | monthly | 2002-01 | region |
+| [IPC por subgrupos: bebidas alcohólicas](https://comovaespana.es/indicador/ipc-subgrupo-bebidas-alcoholicas/) | INE, Índice de Precios de Consumo | monthly | 2002-01 | region |
+| [IPC por subgrupos: tabaco](https://comovaespana.es/indicador/ipc-subgrupo-tabaco/) | INE, Índice de Precios de Consumo | monthly | 2002-01 | region |
+| [IPC por subgrupos: ropa](https://comovaespana.es/indicador/ipc-subgrupo-vestido/) | INE, Índice de Precios de Consumo | monthly | 2002-01 | region |
+| [IPC por subgrupos: calzado](https://comovaespana.es/indicador/ipc-subgrupo-calzado/) | INE, Índice de Precios de Consumo | monthly | 2002-01 | region |
+| [IPC por subgrupos: alquiler de vivienda](https://comovaespana.es/indicador/ipc-subgrupo-alquiler-vivienda/) | INE, Índice de Precios de Consumo | monthly | 2002-01 | region |
+| [IPC por subgrupos: mantenimiento y reparación de la vivienda](https://comovaespana.es/indicador/ipc-subgrupo-mantenimiento-vivienda/) | INE, Índice de Precios de Consumo | monthly | 2002-01 | region |
+| [IPC por subgrupos: agua, basuras y otros servicios de la vivienda](https://comovaespana.es/indicador/ipc-subgrupo-agua-servicios-vivienda/) | INE, Índice de Precios de Consumo | monthly | 2002-01 | region |
+| [IPC por subgrupos: electricidad, gas y otros combustibles](https://comovaespana.es/indicador/ipc-subgrupo-electricidad-gas/) | INE, Índice de Precios de Consumo | monthly | 2002-01 | region |
+| [IPC por subgrupos: muebles y alfombras](https://comovaespana.es/indicador/ipc-subgrupo-muebles/) | INE, Índice de Precios de Consumo | monthly | 2002-01 | region |
+| [IPC por subgrupos: textiles para el hogar](https://comovaespana.es/indicador/ipc-subgrupo-textiles-hogar/) | INE, Índice de Precios de Consumo | monthly | 2002-01 | region |
+| [IPC por subgrupos: electrodomésticos](https://comovaespana.es/indicador/ipc-subgrupo-electrodomesticos/) | INE, Índice de Precios de Consumo | monthly | 2002-01 | region |
+| [IPC por subgrupos: menaje del hogar](https://comovaespana.es/indicador/ipc-subgrupo-menaje/) | INE, Índice de Precios de Consumo | monthly | 2002-01 | region |
+| [IPC por subgrupos: herramientas para la casa y el jardín](https://comovaespana.es/indicador/ipc-subgrupo-herramientas/) | INE, Índice de Precios de Consumo | monthly | 2002-01 | region |
+| [IPC por subgrupos: limpieza y servicio doméstico](https://comovaespana.es/indicador/ipc-subgrupo-mantenimiento-hogar/) | INE, Índice de Precios de Consumo | monthly | 2002-01 | region |
+| [IPC por subgrupos: medicamentos y productos sanitarios](https://comovaespana.es/indicador/ipc-subgrupo-medicamentos/) | INE, Índice de Precios de Consumo | monthly | 2002-01 | region |
+| [IPC por subgrupos: médicos, dentistas y consultas](https://comovaespana.es/indicador/ipc-subgrupo-consultas-medicas/) | INE, Índice de Precios de Consumo | monthly | 2002-01 | region |
+| [IPC por subgrupos: hospitales](https://comovaespana.es/indicador/ipc-subgrupo-hospitales/) | INE, Índice de Precios de Consumo | monthly | 2002-01 | region |
+| [IPC por subgrupos: compra de vehículos](https://comovaespana.es/indicador/ipc-subgrupo-compra-vehiculos/) | INE, Índice de Precios de Consumo | monthly | 2002-01 | region |
+| [IPC por subgrupos: uso del coche (carburantes, reparaciones, aparcamiento)](https://comovaespana.es/indicador/ipc-subgrupo-uso-vehiculos/) | INE, Índice de Precios de Consumo | monthly | 2002-01 | region |
+| [IPC por subgrupos: transporte de pasajeros (tren, autobús, avión)](https://comovaespana.es/indicador/ipc-subgrupo-transporte-pasajeros/) | INE, Índice de Precios de Consumo | monthly | 2002-01 | region |
+| [IPC por subgrupos: móviles, ordenadores y televisores](https://comovaespana.es/indicador/ipc-subgrupo-equipos-comunicacion/) | INE, Índice de Precios de Consumo | monthly | 2002-01 | region |
+| [IPC por subgrupos: teléfono, internet y televisión de pago](https://comovaespana.es/indicador/ipc-subgrupo-servicios-comunicacion/) | INE, Índice de Precios de Consumo | monthly | 2008-01 | region |
+| [IPC por subgrupos: juguetes, deporte y otros artículos de ocio](https://comovaespana.es/indicador/ipc-subgrupo-articulos-ocio/) | INE, Índice de Precios de Consumo | monthly | 2002-01 | region |
+| [IPC por subgrupos: jardinería y mascotas](https://comovaespana.es/indicador/ipc-subgrupo-jardineria-mascotas/) | INE, Índice de Precios de Consumo | monthly | 2008-01 | region |
+| [IPC por subgrupos: servicios recreativos y deportivos](https://comovaespana.es/indicador/ipc-subgrupo-servicios-ocio/) | INE, Índice de Precios de Consumo | monthly | 2002-01 | region |
+| [IPC por subgrupos: cine, teatro, museos y otros servicios culturales](https://comovaespana.es/indicador/ipc-subgrupo-servicios-culturales/) | INE, Índice de Precios de Consumo | monthly | 2002-01 | region |
+| [IPC por subgrupos: periódicos, libros y papelería](https://comovaespana.es/indicador/ipc-subgrupo-prensa-libros/) | INE, Índice de Precios de Consumo | monthly | 2002-01 | region |
+| [IPC por subgrupos: viajes organizados](https://comovaespana.es/indicador/ipc-subgrupo-paquetes-turisticos/) | INE, Índice de Precios de Consumo | monthly | 2002-01 | region |
+| [IPC por subgrupos: educación infantil y primaria](https://comovaespana.es/indicador/ipc-subgrupo-educacion-infantil-primaria/) | INE, Índice de Precios de Consumo | monthly | 2018-01 | region |
+| [IPC por subgrupos: educación secundaria](https://comovaespana.es/indicador/ipc-subgrupo-educacion-secundaria/) | INE, Índice de Precios de Consumo | monthly | 2018-01 | region |
+| [IPC por subgrupos: universidad y educación superior](https://comovaespana.es/indicador/ipc-subgrupo-educacion-superior/) | INE, Índice de Precios de Consumo | monthly | 2002-01 | region |
+| [IPC por subgrupos: academias y cursos](https://comovaespana.es/indicador/ipc-subgrupo-educacion-no-reglada/) | INE, Índice de Precios de Consumo | monthly | 2002-01 | region |
+| [IPC por subgrupos: bares, restaurantes y comedores](https://comovaespana.es/indicador/ipc-subgrupo-restaurantes/) | INE, Índice de Precios de Consumo | monthly | 2002-01 | region |
+| [IPC por subgrupos: hoteles y alojamientos](https://comovaespana.es/indicador/ipc-subgrupo-alojamiento/) | INE, Índice de Precios de Consumo | monthly | 2002-01 | region |
+| [IPC por subgrupos: seguros](https://comovaespana.es/indicador/ipc-subgrupo-seguros/) | INE, Índice de Precios de Consumo | monthly | 2002-01 | region |
+| [IPC por subgrupos: servicios bancarios y financieros](https://comovaespana.es/indicador/ipc-subgrupo-servicios-financieros/) | INE, Índice de Precios de Consumo | monthly | 2002-01 | region |
+| [IPC por subgrupos: peluquería, cosmética e higiene](https://comovaespana.es/indicador/ipc-subgrupo-cuidado-personal/) | INE, Índice de Precios de Consumo | monthly | 2002-01 | region |
+| [IPC por subgrupos: joyas, relojes y otros efectos personales](https://comovaespana.es/indicador/ipc-subgrupo-efectos-personales/) | INE, Índice de Precios de Consumo | monthly | 2002-01 | region |
+| [IPC por subgrupos: residencias, guarderías y ayuda a domicilio](https://comovaespana.es/indicador/ipc-subgrupo-proteccion-social/) | INE, Índice de Precios de Consumo | monthly | 2018-01 | region |
+| [IPC por subgrupos: otros servicios (trámites, servicios jurídicos, funerarias…)](https://comovaespana.es/indicador/ipc-subgrupo-otros-servicios/) | INE, Índice de Precios de Consumo | monthly | 2002-01 | region |
 | [Cesta básica: Pan](https://comovaespana.es/indicador/cesta-pan/) | INE, Índice de Precios de Consumo | monthly | 2002-01 | Spain |
 | [Cesta básica: Leche](https://comovaespana.es/indicador/cesta-leche/) | INE, Índice de Precios de Consumo | monthly | 2018-01 | Spain |
 | [Cesta básica: Huevos](https://comovaespana.es/indicador/cesta-huevos/) | INE, Índice de Precios de Consumo | monthly | 2002-01 | Spain |
@@ -634,20 +1639,192 @@ The list is rebuilt every day from the server itself, so it always matches what 
 | [Cesta básica: Alquiler](https://comovaespana.es/indicador/cesta-alquiler/) | INE, Índice de Precios de Consumo | monthly | 2002-01 | Spain |
 | [Cesta básica: Bares y restaurantes](https://comovaespana.es/indicador/cesta-restaurantes/) | INE, Índice de Precios de Consumo | monthly | 2018-01 | Spain |
 | [Inflación armonizada (IPCA)](https://comovaespana.es/indicador/ipca-general/) | INE, Índice de Precios de Consumo Armonizado | monthly | 1997-01 | EU average, EU countries |
+| [Precios de exportación de bienes de consumo, variación anual](https://comovaespana.es/indicador/precios-exportacion-consumo/) | INE, Índices de Precios de Exportación y de Importación de Productos Industriales | monthly | 2006-01 | Spain |
+| [Precios de exportación de bienes de consumo duradero, variación anual](https://comovaespana.es/indicador/precios-exportacion-consumo-duradero/) | INE, Índices de Precios de Exportación y de Importación de Productos Industriales | monthly | 2006-01 | Spain |
+| [Precios de exportación de bienes de consumo no duradero, variación anual](https://comovaespana.es/indicador/precios-exportacion-consumo-no-duradero/) | INE, Índices de Precios de Exportación y de Importación de Productos Industriales | monthly | 2006-01 | Spain |
+| [Precios de exportación de bienes de equipo, variación anual](https://comovaespana.es/indicador/precios-exportacion-equipo/) | INE, Índices de Precios de Exportación y de Importación de Productos Industriales | monthly | 2006-01 | Spain |
+| [Precios de exportación de bienes intermedios, variación anual](https://comovaespana.es/indicador/precios-exportacion-intermedios/) | INE, Índices de Precios de Exportación y de Importación de Productos Industriales | monthly | 2006-01 | Spain |
+| [Precios de exportación de la energía, variación anual](https://comovaespana.es/indicador/precios-exportacion-energia/) | INE, Índices de Precios de Exportación y de Importación de Productos Industriales | monthly | 2006-01 | Spain |
+| [Precios de exportación sin la energía, variación anual](https://comovaespana.es/indicador/precios-exportacion-sin-energia/) | INE, Índices de Precios de Exportación y de Importación de Productos Industriales | monthly | 2006-01 | Spain |
+| [Precios de exportación con la zona euro, variación anual](https://comovaespana.es/indicador/precios-exportacion-zona-euro/) | INE, Índices de Precios de Exportación y de Importación de Productos Industriales | monthly | 2022-01 | Spain |
+| [Precios de exportación con países fuera de la zona euro, variación anual](https://comovaespana.es/indicador/precios-exportacion-fuera-euro/) | INE, Índices de Precios de Exportación y de Importación de Productos Industriales | monthly | 2022-01 | Spain |
+| [Precios de importación de bienes de consumo, variación anual](https://comovaespana.es/indicador/precios-importacion-consumo/) | INE, Índices de Precios de Exportación y de Importación de Productos Industriales | monthly | 2006-01 | Spain |
+| [Precios de importación de bienes de consumo duradero, variación anual](https://comovaespana.es/indicador/precios-importacion-consumo-duradero/) | INE, Índices de Precios de Exportación y de Importación de Productos Industriales | monthly | 2006-01 | Spain |
+| [Precios de importación de bienes de consumo no duradero, variación anual](https://comovaespana.es/indicador/precios-importacion-consumo-no-duradero/) | INE, Índices de Precios de Exportación y de Importación de Productos Industriales | monthly | 2006-01 | Spain |
+| [Precios de importación de bienes de equipo, variación anual](https://comovaespana.es/indicador/precios-importacion-equipo/) | INE, Índices de Precios de Exportación y de Importación de Productos Industriales | monthly | 2006-01 | Spain |
+| [Precios de importación de bienes intermedios, variación anual](https://comovaespana.es/indicador/precios-importacion-intermedios/) | INE, Índices de Precios de Exportación y de Importación de Productos Industriales | monthly | 2006-01 | Spain |
+| [Precios de importación de la energía, variación anual](https://comovaespana.es/indicador/precios-importacion-energia/) | INE, Índices de Precios de Exportación y de Importación de Productos Industriales | monthly | 2006-01 | Spain |
+| [Precios de importación sin la energía, variación anual](https://comovaespana.es/indicador/precios-importacion-sin-energia/) | INE, Índices de Precios de Exportación y de Importación de Productos Industriales | monthly | 2006-01 | Spain |
+| [Precios de importación con la zona euro, variación anual](https://comovaespana.es/indicador/precios-importacion-zona-euro/) | INE, Índices de Precios de Exportación y de Importación de Productos Industriales | monthly | 2022-01 | Spain |
+| [Precios de importación con países fuera de la zona euro, variación anual](https://comovaespana.es/indicador/precios-importacion-fuera-euro/) | INE, Índices de Precios de Exportación y de Importación de Productos Industriales | monthly | 2022-01 | Spain |
+| [Precios de exportación: minerales metálicos, variación anual](https://comovaespana.es/indicador/precios-exportacion-minerales-metalicos/) | INE, Índices de Precios de Exportación y de Importación de Productos Industriales | monthly | 2006-01 | Spain |
+| [Precios de exportación: otras industrias extractivas (canteras, arena, sal), variación anual](https://comovaespana.es/indicador/precios-exportacion-otras-extractivas/) | INE, Índices de Precios de Exportación y de Importación de Productos Industriales | monthly | 2006-01 | Spain |
+| [Precios de exportación: alimentación, variación anual](https://comovaespana.es/indicador/precios-exportacion-alimentacion/) | INE, Índices de Precios de Exportación y de Importación de Productos Industriales | monthly | 2006-01 | Spain |
+| [Precios de exportación: bebidas, variación anual](https://comovaespana.es/indicador/precios-exportacion-bebidas/) | INE, Índices de Precios de Exportación y de Importación de Productos Industriales | monthly | 2006-01 | Spain |
+| [Precios de exportación: tabaco, variación anual](https://comovaespana.es/indicador/precios-exportacion-tabaco/) | INE, Índices de Precios de Exportación y de Importación de Productos Industriales | monthly | 2006-01 | Spain |
+| [Precios de exportación: textil, variación anual](https://comovaespana.es/indicador/precios-exportacion-textil/) | INE, Índices de Precios de Exportación y de Importación de Productos Industriales | monthly | 2006-01 | Spain |
+| [Precios de exportación: confección de ropa, variación anual](https://comovaespana.es/indicador/precios-exportacion-confeccion/) | INE, Índices de Precios de Exportación y de Importación de Productos Industriales | monthly | 2006-01 | Spain |
+| [Precios de exportación: cuero y calzado, variación anual](https://comovaespana.es/indicador/precios-exportacion-cuero-calzado/) | INE, Índices de Precios de Exportación y de Importación de Productos Industriales | monthly | 2006-01 | Spain |
+| [Precios de exportación: madera y corcho, variación anual](https://comovaespana.es/indicador/precios-exportacion-madera/) | INE, Índices de Precios de Exportación y de Importación de Productos Industriales | monthly | 2006-01 | Spain |
+| [Precios de exportación: papel, variación anual](https://comovaespana.es/indicador/precios-exportacion-papel/) | INE, Índices de Precios de Exportación y de Importación de Productos Industriales | monthly | 2006-01 | Spain |
+| [Precios de exportación: artes gráficas, variación anual](https://comovaespana.es/indicador/precios-exportacion-artes-graficas/) | INE, Índices de Precios de Exportación y de Importación de Productos Industriales | monthly | 2014-01 | Spain |
+| [Precios de exportación: coquerías y refino de petróleo, variación anual](https://comovaespana.es/indicador/precios-exportacion-refino/) | INE, Índices de Precios de Exportación y de Importación de Productos Industriales | monthly | 2006-01 | Spain |
+| [Precios de exportación: química, variación anual](https://comovaespana.es/indicador/precios-exportacion-quimica/) | INE, Índices de Precios de Exportación y de Importación de Productos Industriales | monthly | 2006-01 | Spain |
+| [Precios de exportación: productos farmacéuticos, variación anual](https://comovaespana.es/indicador/precios-exportacion-farmaceutica/) | INE, Índices de Precios de Exportación y de Importación de Productos Industriales | monthly | 2006-01 | Spain |
+| [Precios de exportación: caucho y plásticos, variación anual](https://comovaespana.es/indicador/precios-exportacion-caucho-plasticos/) | INE, Índices de Precios de Exportación y de Importación de Productos Industriales | monthly | 2006-01 | Spain |
+| [Precios de exportación: minerales no metálicos (cemento, vidrio, cerámica), variación anual](https://comovaespana.es/indicador/precios-exportacion-minerales-no-metalicos/) | INE, Índices de Precios de Exportación y de Importación de Productos Industriales | monthly | 2006-01 | Spain |
+| [Precios de exportación: metalurgia, variación anual](https://comovaespana.es/indicador/precios-exportacion-metalurgia/) | INE, Índices de Precios de Exportación y de Importación de Productos Industriales | monthly | 2006-01 | Spain |
+| [Precios de exportación: productos metálicos, variación anual](https://comovaespana.es/indicador/precios-exportacion-productos-metalicos/) | INE, Índices de Precios de Exportación y de Importación de Productos Industriales | monthly | 2006-01 | Spain |
+| [Precios de exportación: productos informáticos, electrónicos y ópticos, variación anual](https://comovaespana.es/indicador/precios-exportacion-informatica-electronica/) | INE, Índices de Precios de Exportación y de Importación de Productos Industriales | monthly | 2006-01 | Spain |
+| [Precios de exportación: material y equipo eléctrico, variación anual](https://comovaespana.es/indicador/precios-exportacion-material-electrico/) | INE, Índices de Precios de Exportación y de Importación de Productos Industriales | monthly | 2006-01 | Spain |
+| [Precios de exportación: maquinaria y equipo, variación anual](https://comovaespana.es/indicador/precios-exportacion-maquinaria/) | INE, Índices de Precios de Exportación y de Importación de Productos Industriales | monthly | 2006-01 | Spain |
+| [Precios de exportación: vehículos de motor, variación anual](https://comovaespana.es/indicador/precios-exportacion-vehiculos/) | INE, Índices de Precios de Exportación y de Importación de Productos Industriales | monthly | 2006-01 | Spain |
+| [Precios de exportación: otro material de transporte (barcos, trenes, aviones), variación anual](https://comovaespana.es/indicador/precios-exportacion-otro-transporte/) | INE, Índices de Precios de Exportación y de Importación de Productos Industriales | monthly | 2006-01 | Spain |
+| [Precios de exportación: muebles, variación anual](https://comovaespana.es/indicador/precios-exportacion-muebles/) | INE, Índices de Precios de Exportación y de Importación de Productos Industriales | monthly | 2006-01 | Spain |
+| [Precios de exportación: otras manufacturas (joyería, juguetes, material médico…), variación anual](https://comovaespana.es/indicador/precios-exportacion-otras-manufactureras/) | INE, Índices de Precios de Exportación y de Importación de Productos Industriales | monthly | 2006-01 | Spain |
+| [Precios de exportación: reparación e instalación de maquinaria, variación anual](https://comovaespana.es/indicador/precios-exportacion-reparacion-maquinaria/) | INE, Índices de Precios de Exportación y de Importación de Productos Industriales | monthly | 2014-01 | Spain |
+| [Precios de exportación: electricidad y gas, variación anual](https://comovaespana.es/indicador/precios-exportacion-electricidad-gas/) | INE, Índices de Precios de Exportación y de Importación de Productos Industriales | monthly | 2006-01 | Spain |
+| [Precios de importación: carbón, variación anual](https://comovaespana.es/indicador/precios-importacion-carbon/) | INE, Índices de Precios de Exportación y de Importación de Productos Industriales | monthly | 2006-01 | Spain |
+| [Precios de importación: petróleo crudo y gas natural, variación anual](https://comovaespana.es/indicador/precios-importacion-petroleo-gas/) | INE, Índices de Precios de Exportación y de Importación de Productos Industriales | monthly | 2006-01 | Spain |
+| [Precios de importación: minerales metálicos, variación anual](https://comovaespana.es/indicador/precios-importacion-minerales-metalicos/) | INE, Índices de Precios de Exportación y de Importación de Productos Industriales | monthly | 2006-01 | Spain |
+| [Precios de importación: otras industrias extractivas (canteras, arena, sal), variación anual](https://comovaespana.es/indicador/precios-importacion-otras-extractivas/) | INE, Índices de Precios de Exportación y de Importación de Productos Industriales | monthly | 2006-01 | Spain |
+| [Precios de importación: alimentación, variación anual](https://comovaespana.es/indicador/precios-importacion-alimentacion/) | INE, Índices de Precios de Exportación y de Importación de Productos Industriales | monthly | 2006-01 | Spain |
+| [Precios de importación: bebidas, variación anual](https://comovaespana.es/indicador/precios-importacion-bebidas/) | INE, Índices de Precios de Exportación y de Importación de Productos Industriales | monthly | 2006-01 | Spain |
+| [Precios de importación: tabaco, variación anual](https://comovaespana.es/indicador/precios-importacion-tabaco/) | INE, Índices de Precios de Exportación y de Importación de Productos Industriales | monthly | 2006-01 | Spain |
+| [Precios de importación: textil, variación anual](https://comovaespana.es/indicador/precios-importacion-textil/) | INE, Índices de Precios de Exportación y de Importación de Productos Industriales | monthly | 2006-01 | Spain |
+| [Precios de importación: confección de ropa, variación anual](https://comovaespana.es/indicador/precios-importacion-confeccion/) | INE, Índices de Precios de Exportación y de Importación de Productos Industriales | monthly | 2006-01 | Spain |
+| [Precios de importación: cuero y calzado, variación anual](https://comovaespana.es/indicador/precios-importacion-cuero-calzado/) | INE, Índices de Precios de Exportación y de Importación de Productos Industriales | monthly | 2006-01 | Spain |
+| [Precios de importación: madera y corcho, variación anual](https://comovaespana.es/indicador/precios-importacion-madera/) | INE, Índices de Precios de Exportación y de Importación de Productos Industriales | monthly | 2006-01 | Spain |
+| [Precios de importación: papel, variación anual](https://comovaespana.es/indicador/precios-importacion-papel/) | INE, Índices de Precios de Exportación y de Importación de Productos Industriales | monthly | 2006-01 | Spain |
+| [Precios de importación: coquerías y refino de petróleo, variación anual](https://comovaespana.es/indicador/precios-importacion-refino/) | INE, Índices de Precios de Exportación y de Importación de Productos Industriales | monthly | 2006-01 | Spain |
+| [Precios de importación: química, variación anual](https://comovaespana.es/indicador/precios-importacion-quimica/) | INE, Índices de Precios de Exportación y de Importación de Productos Industriales | monthly | 2006-01 | Spain |
+| [Precios de importación: productos farmacéuticos, variación anual](https://comovaespana.es/indicador/precios-importacion-farmaceutica/) | INE, Índices de Precios de Exportación y de Importación de Productos Industriales | monthly | 2006-01 | Spain |
+| [Precios de importación: caucho y plásticos, variación anual](https://comovaespana.es/indicador/precios-importacion-caucho-plasticos/) | INE, Índices de Precios de Exportación y de Importación de Productos Industriales | monthly | 2006-01 | Spain |
+| [Precios de importación: minerales no metálicos (cemento, vidrio, cerámica), variación anual](https://comovaespana.es/indicador/precios-importacion-minerales-no-metalicos/) | INE, Índices de Precios de Exportación y de Importación de Productos Industriales | monthly | 2006-01 | Spain |
+| [Precios de importación: metalurgia, variación anual](https://comovaespana.es/indicador/precios-importacion-metalurgia/) | INE, Índices de Precios de Exportación y de Importación de Productos Industriales | monthly | 2006-01 | Spain |
+| [Precios de importación: productos metálicos, variación anual](https://comovaespana.es/indicador/precios-importacion-productos-metalicos/) | INE, Índices de Precios de Exportación y de Importación de Productos Industriales | monthly | 2006-01 | Spain |
+| [Precios de importación: productos informáticos, electrónicos y ópticos, variación anual](https://comovaespana.es/indicador/precios-importacion-informatica-electronica/) | INE, Índices de Precios de Exportación y de Importación de Productos Industriales | monthly | 2006-01 | Spain |
+| [Precios de importación: material y equipo eléctrico, variación anual](https://comovaespana.es/indicador/precios-importacion-material-electrico/) | INE, Índices de Precios de Exportación y de Importación de Productos Industriales | monthly | 2006-01 | Spain |
+| [Precios de importación: maquinaria y equipo, variación anual](https://comovaespana.es/indicador/precios-importacion-maquinaria/) | INE, Índices de Precios de Exportación y de Importación de Productos Industriales | monthly | 2006-01 | Spain |
+| [Precios de importación: vehículos de motor, variación anual](https://comovaespana.es/indicador/precios-importacion-vehiculos/) | INE, Índices de Precios de Exportación y de Importación de Productos Industriales | monthly | 2006-01 | Spain |
+| [Precios de importación: otro material de transporte (barcos, trenes, aviones), variación anual](https://comovaespana.es/indicador/precios-importacion-otro-transporte/) | INE, Índices de Precios de Exportación y de Importación de Productos Industriales | monthly | 2006-01 | Spain |
+| [Precios de importación: muebles, variación anual](https://comovaespana.es/indicador/precios-importacion-muebles/) | INE, Índices de Precios de Exportación y de Importación de Productos Industriales | monthly | 2006-01 | Spain |
+| [Precios de importación: otras manufacturas (joyería, juguetes, material médico…), variación anual](https://comovaespana.es/indicador/precios-importacion-otras-manufactureras/) | INE, Índices de Precios de Exportación y de Importación de Productos Industriales | monthly | 2006-01 | Spain |
+| [Precios de importación: electricidad y gas, variación anual](https://comovaespana.es/indicador/precios-importacion-electricidad-gas/) | INE, Índices de Precios de Exportación y de Importación de Productos Industriales | monthly | 2006-01 | Spain |
 | [Precios de exportación, variación anual](https://comovaespana.es/indicador/precios-exportacion/) | INE, Índices de Precios de Exportación y de Importación de Productos Industriales | monthly | 2006-01 | Spain |
 | [Precios de importación, variación anual](https://comovaespana.es/indicador/precios-importacion/) | INE, Índices de Precios de Exportación y de Importación de Productos Industriales | monthly | 2006-01 | Spain |
 | [Precios industriales, variación anual](https://comovaespana.es/indicador/precios-industriales/) | INE, Índices de Precios Industriales | monthly | 1976-01 | region, EU average, EU countries |
+| [Precios industriales de los bienes de consumo, variación anual](https://comovaespana.es/indicador/precios-industriales-consumo/) | INE, Índices de Precios Industriales | monthly | 1976-01 | region, EU average, EU countries |
+| [Precios industriales: otras industrias extractivas (canteras, arena, sal), variación anual](https://comovaespana.es/indicador/precios-industriales-otras-extractivas/) | INE, Índices de Precios Industriales | monthly | 1976-01 | EU average, EU countries |
+| [Precios industriales: alimentación, variación anual](https://comovaespana.es/indicador/precios-industriales-alimentacion/) | INE, Índices de Precios Industriales | monthly | 1976-01 | EU average, EU countries |
+| [Precios industriales: bebidas, variación anual](https://comovaespana.es/indicador/precios-industriales-bebidas/) | INE, Índices de Precios Industriales | monthly | 1976-01 | EU average, EU countries |
+| [Precios industriales: tabaco, variación anual](https://comovaespana.es/indicador/precios-industriales-tabaco/) | INE, Índices de Precios Industriales | monthly | 1976-01 | Spain |
+| [Precios industriales: textil, variación anual](https://comovaespana.es/indicador/precios-industriales-textil/) | INE, Índices de Precios Industriales | monthly | 1976-01 | EU average, EU countries |
+| [Precios industriales: confección de ropa, variación anual](https://comovaespana.es/indicador/precios-industriales-confeccion/) | INE, Índices de Precios Industriales | monthly | 1976-01 | EU average, EU countries |
+| [Precios industriales: cuero y calzado, variación anual](https://comovaespana.es/indicador/precios-industriales-cuero-calzado/) | INE, Índices de Precios Industriales | monthly | 1976-01 | EU average, EU countries |
+| [Precios industriales: madera y corcho, variación anual](https://comovaespana.es/indicador/precios-industriales-madera/) | INE, Índices de Precios Industriales | monthly | 1976-01 | EU average, EU countries |
+| [Precios industriales: papel, variación anual](https://comovaespana.es/indicador/precios-industriales-papel/) | INE, Índices de Precios Industriales | monthly | 1976-01 | EU average, EU countries |
+| [Precios industriales: artes gráficas, variación anual](https://comovaespana.es/indicador/precios-industriales-artes-graficas/) | INE, Índices de Precios Industriales | monthly | 1976-01 | EU average, EU countries |
+| [Precios industriales: coquerías y refino de petróleo, variación anual](https://comovaespana.es/indicador/precios-industriales-refino/) | INE, Índices de Precios Industriales | monthly | 1976-01 | EU average, EU countries |
+| [Precios industriales: química, variación anual](https://comovaespana.es/indicador/precios-industriales-quimica/) | INE, Índices de Precios Industriales | monthly | 1976-01 | EU average, EU countries |
+| [Precios industriales: productos farmacéuticos, variación anual](https://comovaespana.es/indicador/precios-industriales-farmaceutica/) | INE, Índices de Precios Industriales | monthly | 1976-01 | EU average, EU countries |
+| [Precios industriales: caucho y plásticos, variación anual](https://comovaespana.es/indicador/precios-industriales-caucho-plasticos/) | INE, Índices de Precios Industriales | monthly | 1976-01 | EU average, EU countries |
+| [Precios industriales: minerales no metálicos (cemento, vidrio, cerámica), variación anual](https://comovaespana.es/indicador/precios-industriales-minerales-no-metalicos/) | INE, Índices de Precios Industriales | monthly | 1976-01 | EU average, EU countries |
+| [Precios industriales: metalurgia, variación anual](https://comovaespana.es/indicador/precios-industriales-metalurgia/) | INE, Índices de Precios Industriales | monthly | 1976-01 | EU average, EU countries |
+| [Precios industriales: productos metálicos, variación anual](https://comovaespana.es/indicador/precios-industriales-productos-metalicos/) | INE, Índices de Precios Industriales | monthly | 1976-01 | EU average, EU countries |
+| [Precios industriales: productos informáticos, electrónicos y ópticos, variación anual](https://comovaespana.es/indicador/precios-industriales-informatica-electronica/) | INE, Índices de Precios Industriales | monthly | 1976-01 | EU average, EU countries |
+| [Precios industriales: material y equipo eléctrico, variación anual](https://comovaespana.es/indicador/precios-industriales-material-electrico/) | INE, Índices de Precios Industriales | monthly | 1976-01 | EU average, EU countries |
+| [Precios industriales: maquinaria y equipo, variación anual](https://comovaespana.es/indicador/precios-industriales-maquinaria/) | INE, Índices de Precios Industriales | monthly | 1976-01 | EU average, EU countries |
+| [Precios industriales: vehículos de motor, variación anual](https://comovaespana.es/indicador/precios-industriales-vehiculos/) | INE, Índices de Precios Industriales | monthly | 1976-01 | EU average, EU countries |
+| [Precios industriales: otro material de transporte (barcos, trenes, aviones), variación anual](https://comovaespana.es/indicador/precios-industriales-otro-transporte/) | INE, Índices de Precios Industriales | monthly | 1976-01 | EU average, EU countries |
+| [Precios industriales: muebles, variación anual](https://comovaespana.es/indicador/precios-industriales-muebles/) | INE, Índices de Precios Industriales | monthly | 1976-01 | EU average, EU countries |
+| [Precios industriales: otras manufacturas (joyería, juguetes, material médico…), variación anual](https://comovaespana.es/indicador/precios-industriales-otras-manufactureras/) | INE, Índices de Precios Industriales | monthly | 1976-01 | EU average, EU countries |
+| [Precios industriales: reparación e instalación de maquinaria, variación anual](https://comovaespana.es/indicador/precios-industriales-reparacion-maquinaria/) | INE, Índices de Precios Industriales | monthly | 2014-01 | EU average, EU countries |
+| [Precios industriales: electricidad y gas, variación anual](https://comovaespana.es/indicador/precios-industriales-electricidad-gas/) | INE, Índices de Precios Industriales | monthly | 1976-01 | EU average, EU countries |
+| [Precios industriales: captación y distribución de agua, variación anual](https://comovaespana.es/indicador/precios-industriales-agua/) | INE, Índices de Precios Industriales | monthly | 2008-01 | EU average, EU countries |
+| [Precios industriales de los bienes de consumo duradero, variación anual](https://comovaespana.es/indicador/precios-industriales-consumo-duradero/) | INE, Índices de Precios Industriales | monthly | 1976-01 | region, EU average, EU countries |
+| [Precios industriales de los bienes de consumo no duradero, variación anual](https://comovaespana.es/indicador/precios-industriales-consumo-no-duradero/) | INE, Índices de Precios Industriales | monthly | 1976-01 | region, EU average, EU countries |
+| [Precios industriales de los bienes de equipo, variación anual](https://comovaespana.es/indicador/precios-industriales-equipo/) | INE, Índices de Precios Industriales | monthly | 1976-01 | region, EU average, EU countries |
+| [Precios industriales de los bienes intermedios, variación anual](https://comovaespana.es/indicador/precios-industriales-intermedios/) | INE, Índices de Precios Industriales | monthly | 1976-01 | region, EU average, EU countries |
+| [Precios industriales de la energía, variación anual](https://comovaespana.es/indicador/precios-industriales-energia/) | INE, Índices de Precios Industriales | monthly | 1976-01 | region, EU average, EU countries |
+| [Precios industriales sin la energía, variación anual](https://comovaespana.es/indicador/precios-industriales-sin-energia/) | INE, Índices de Precios Industriales | monthly | 1976-01 | region |
 | [Índice de Garantía de Competitividad](https://comovaespana.es/indicador/indice-garantia-competitividad/) | INE, Índice de Garantía de la Competitividad | monthly | 2015-01 | Spain |
 | [Precios de los servicios a empresas, variación anual](https://comovaespana.es/indicador/precios-servicios-empresas/) | INE, Índices de Precios del Sector Servicios | quarterly | 2022-Q1 | Spain |
+| [Precios de los servicios a empresas: transporte y almacenamiento, variación anual](https://comovaespana.es/indicador/precios-servicios-transporte/) | INE, Índices de Precios del Sector Servicios | quarterly | 2022-Q1 | Spain |
+| [Precios de los servicios a empresas: transporte por carretera, tren y tubería, variación anual](https://comovaespana.es/indicador/precios-servicios-transporte-terrestre/) | INE, Índices de Precios del Sector Servicios | quarterly | 2022-Q1 | Spain |
+| [Precios de los servicios a empresas: transporte marítimo, variación anual](https://comovaespana.es/indicador/precios-servicios-transporte-maritimo/) | INE, Índices de Precios del Sector Servicios | quarterly | 2022-Q1 | Spain |
+| [Precios de los servicios a empresas: transporte marítimo de pasajeros, variación anual](https://comovaespana.es/indicador/precios-servicios-transporte-maritimo-pasajeros/) | INE, Índices de Precios del Sector Servicios | quarterly | 2022-Q1 | Spain |
+| [Precios de los servicios a empresas: transporte marítimo de mercancías, variación anual](https://comovaespana.es/indicador/precios-servicios-transporte-maritimo-mercancias/) | INE, Índices de Precios del Sector Servicios | quarterly | 2008-Q1 | Spain |
+| [Precios de los servicios a empresas: transporte aéreo de pasajeros, variación anual](https://comovaespana.es/indicador/precios-servicios-transporte-aereo/) | INE, Índices de Precios del Sector Servicios | quarterly | 2022-Q1 | Spain |
+| [Precios de los servicios a empresas: almacenamiento y actividades anexas al transporte, variación anual](https://comovaespana.es/indicador/precios-servicios-almacenamiento/) | INE, Índices de Precios del Sector Servicios | quarterly | 2022-Q1 | Spain |
+| [Precios de los servicios a empresas: depósito y almacenamiento, variación anual](https://comovaespana.es/indicador/precios-servicios-deposito/) | INE, Índices de Precios del Sector Servicios | quarterly | 2008-Q1 | Spain |
+| [Precios de los servicios a empresas: manipulación de mercancías, variación anual](https://comovaespana.es/indicador/precios-servicios-manipulacion-mercancias/) | INE, Índices de Precios del Sector Servicios | quarterly | 2008-Q1 | Spain |
+| [Precios de los servicios a empresas: correos y mensajería, variación anual](https://comovaespana.es/indicador/precios-servicios-correos/) | INE, Índices de Precios del Sector Servicios | quarterly | 2022-Q1 | Spain |
+| [Precios de los servicios a empresas: hostelería, variación anual](https://comovaespana.es/indicador/precios-servicios-hosteleria/) | INE, Índices de Precios del Sector Servicios | quarterly | 2022-Q1 | Spain |
+| [Precios de los servicios a empresas: hoteles y otros alojamientos, variación anual](https://comovaespana.es/indicador/precios-servicios-alojamiento/) | INE, Índices de Precios del Sector Servicios | quarterly | 2022-Q1 | Spain |
+| [Precios de los servicios a empresas: comidas y bebidas, variación anual](https://comovaespana.es/indicador/precios-servicios-restauracion/) | INE, Índices de Precios del Sector Servicios | quarterly | 2022-Q1 | Spain |
+| [Precios de los servicios a empresas: información y comunicaciones, variación anual](https://comovaespana.es/indicador/precios-servicios-informacion-comunicaciones/) | INE, Índices de Precios del Sector Servicios | quarterly | 2022-Q1 | Spain |
+| [Precios de los servicios a empresas: edición, variación anual](https://comovaespana.es/indicador/precios-servicios-edicion/) | INE, Índices de Precios del Sector Servicios | quarterly | 2022-Q1 | Spain |
+| [Precios de los servicios a empresas: cine, vídeo, televisión y música, variación anual](https://comovaespana.es/indicador/precios-servicios-cine-video-musica/) | INE, Índices de Precios del Sector Servicios | quarterly | 2022-Q1 | Spain |
+| [Precios de los servicios a empresas: emisión de radio y televisión, variación anual](https://comovaespana.es/indicador/precios-servicios-radio-television/) | INE, Índices de Precios del Sector Servicios | quarterly | 2022-Q1 | Spain |
+| [Precios de los servicios a empresas: telecomunicaciones, variación anual](https://comovaespana.es/indicador/precios-servicios-telecomunicaciones/) | INE, Índices de Precios del Sector Servicios | quarterly | 2022-Q1 | Spain |
+| [Precios de los servicios a empresas: telecomunicaciones para empresas, variación anual](https://comovaespana.es/indicador/precios-servicios-telecomunicaciones-empresas/) | INE, Índices de Precios del Sector Servicios | quarterly | 2008-Q1 | Spain |
+| [Precios de los servicios a empresas: telecomunicaciones para hogares, variación anual](https://comovaespana.es/indicador/precios-servicios-telecomunicaciones-hogares/) | INE, Índices de Precios del Sector Servicios | quarterly | 2022-Q1 | Spain |
+| [Precios de los servicios a empresas: programación y consultoría informática, variación anual](https://comovaespana.es/indicador/precios-servicios-informatica/) | INE, Índices de Precios del Sector Servicios | quarterly | 2008-Q1 | Spain |
+| [Precios de los servicios a empresas: proceso de datos, hosting y portales web, variación anual](https://comovaespana.es/indicador/precios-servicios-servicios-informacion/) | INE, Índices de Precios del Sector Servicios | quarterly | 2008-Q1 | Spain |
+| [Precios de los servicios a empresas: actividades inmobiliarias, variación anual](https://comovaespana.es/indicador/precios-servicios-inmobiliarias/) | INE, Índices de Precios del Sector Servicios | quarterly | 2022-Q1 | Spain |
+| [Precios de los servicios a empresas: actividades profesionales, científicas y técnicas, variación anual](https://comovaespana.es/indicador/precios-servicios-profesionales/) | INE, Índices de Precios del Sector Servicios | quarterly | 2022-Q1 | Spain |
+| [Precios de los servicios a empresas: abogados, gestorías y contabilidad, variación anual](https://comovaespana.es/indicador/precios-servicios-juridicas-contabilidad/) | INE, Índices de Precios del Sector Servicios | quarterly | 2022-Q1 | Spain |
+| [Precios de los servicios a empresas: consultoría de gestión, variación anual](https://comovaespana.es/indicador/precios-servicios-consultoria/) | INE, Índices de Precios del Sector Servicios | quarterly | 2022-Q1 | Spain |
+| [Precios de los servicios a empresas: arquitectura, ingeniería y ensayos técnicos, variación anual](https://comovaespana.es/indicador/precios-servicios-arquitectura-ingenieria/) | INE, Índices de Precios del Sector Servicios | quarterly | 2008-Q1 | Spain |
+| [Precios de los servicios a empresas: publicidad, variación anual](https://comovaespana.es/indicador/precios-servicios-publicidad/) | INE, Índices de Precios del Sector Servicios | quarterly | 2008-Q1 | Spain |
+| [Precios de los servicios a empresas: estudios de mercado, variación anual](https://comovaespana.es/indicador/precios-servicios-estudios-mercado/) | INE, Índices de Precios del Sector Servicios | quarterly | 2008-Q1 | Spain |
+| [Precios de los servicios a empresas: actividades administrativas y servicios auxiliares, variación anual](https://comovaespana.es/indicador/precios-servicios-administrativas/) | INE, Índices de Precios del Sector Servicios | quarterly | 2022-Q1 | Spain |
+| [Precios de los servicios a empresas: alquiler de vehículos, máquinas y otros bienes, variación anual](https://comovaespana.es/indicador/precios-servicios-alquiler/) | INE, Índices de Precios del Sector Servicios | quarterly | 2022-Q1 | Spain |
+| [Precios de los servicios a empresas: agencias de colocación y empresas de trabajo temporal, variación anual](https://comovaespana.es/indicador/precios-servicios-empleo/) | INE, Índices de Precios del Sector Servicios | quarterly | 2008-Q1 | Spain |
+| [Precios de los servicios a empresas: agencias de viajes y operadores turísticos, variación anual](https://comovaespana.es/indicador/precios-servicios-agencias-viajes/) | INE, Índices de Precios del Sector Servicios | quarterly | 2022-Q1 | Spain |
+| [Precios de los servicios a empresas: seguridad privada, variación anual](https://comovaespana.es/indicador/precios-servicios-seguridad/) | INE, Índices de Precios del Sector Servicios | quarterly | 2008-Q1 | Spain |
+| [Precios de los servicios a empresas: limpieza y servicios a edificios, variación anual](https://comovaespana.es/indicador/precios-servicios-limpieza/) | INE, Índices de Precios del Sector Servicios | quarterly | 2022-Q1 | Spain |
+| [Precios de los servicios a empresas: servicios de oficina y otros servicios a empresas, variación anual](https://comovaespana.es/indicador/precios-servicios-oficina/) | INE, Índices de Precios del Sector Servicios | quarterly | 2022-Q1 | Spain |
 
 </details>
 
-<details><summary><b>Housing</b> (70)</summary>
+<details><summary><b>Housing</b> (106)</summary>
 
 | Indicator | Source | Frequency | Since | Also by |
 |---|---|---|---|---|
 | [Precio de la vivienda](https://comovaespana.es/indicador/precio-vivienda/) | INE, Índice de Precios de Vivienda | quarterly | 2007-Q1 | region, EU average, EU countries |
 | [Precio del alquiler](https://comovaespana.es/indicador/precio-alquiler/) | INE, Índice de Precios de Vivienda en Alquiler | annual | 2012 | region, province, municipality |
+| [Hipotecas sobre todo tipo de fincas](https://comovaespana.es/indicador/hipotecas-total-fincas/) | INE, Estadística de Hipotecas | monthly | 2003-01 | region |
+| [Hipotecas sobre fincas rústicas](https://comovaespana.es/indicador/hipotecas-fincas-rusticas/) | INE, Estadística de Hipotecas | monthly | 2003-01 | region |
+| [Hipotecas sobre fincas urbanas](https://comovaespana.es/indicador/hipotecas-fincas-urbanas/) | INE, Estadística de Hipotecas | monthly | 2003-01 | region |
+| [Hipotecas sobre solares](https://comovaespana.es/indicador/hipotecas-solares/) | INE, Estadística de Hipotecas | monthly | 2003-01 | region |
+| [Hipotecas sobre locales, naves y otras fincas urbanas](https://comovaespana.es/indicador/hipotecas-otras-urbanas/) | INE, Estadística de Hipotecas | monthly | 2003-01 | region |
+| [Dinero prestado en hipotecas (todas las fincas)](https://comovaespana.es/indicador/importe-hipotecas-total/) | INE, Estadística de Hipotecas | monthly | 2003-01 | region |
+| [Dinero prestado en hipotecas sobre viviendas](https://comovaespana.es/indicador/importe-hipotecas-vivienda/) | INE, Estadística de Hipotecas | monthly | 2003-01 | region |
+| [Hipotecas concedidas por bancos](https://comovaespana.es/indicador/hipotecas-bancos/) | INE, Estadística de Hipotecas | monthly | 2003-01 | region |
+| [Hipotecas concedidas por otras entidades](https://comovaespana.es/indicador/hipotecas-otras-entidades/) | INE, Estadística de Hipotecas | monthly | 2003-01 | region |
+| [Interés medio de las hipotecas sobre viviendas inscritas](https://comovaespana.es/indicador/interes-hipotecas-vivienda/) | INE, Estadística de Hipotecas | monthly | 2003-01 | Spain |
+| [Interés medio de las hipotecas sobre viviendas a tipo fijo](https://comovaespana.es/indicador/interes-hipotecas-vivienda-fijo/) | INE, Estadística de Hipotecas | monthly | 2003-01 | Spain |
+| [Interés medio de las hipotecas sobre viviendas a tipo variable](https://comovaespana.es/indicador/interes-hipotecas-vivienda-variable/) | INE, Estadística de Hipotecas | monthly | 2003-01 | Spain |
+| [Interés medio de las hipotecas sobre todas las fincas inscritas](https://comovaespana.es/indicador/interes-hipotecas-fincas/) | INE, Estadística de Hipotecas | monthly | 2003-01 | Spain |
+| [Plazo medio de las hipotecas sobre viviendas](https://comovaespana.es/indicador/plazo-hipotecas-vivienda/) | INE, Estadística de Hipotecas | monthly | 2003-01 | Spain |
+| [Plazo medio de las hipotecas sobre todas las fincas](https://comovaespana.es/indicador/plazo-hipotecas-fincas/) | INE, Estadística de Hipotecas | monthly | 2003-01 | Spain |
+| [Hipotecas que cambian sus condiciones](https://comovaespana.es/indicador/hipotecas-cambios/) | INE, Estadística de Hipotecas | monthly | 2006-01 | region |
+| [Hipotecas renegociadas con el mismo banco](https://comovaespana.es/indicador/hipotecas-novaciones/) | INE, Estadística de Hipotecas | monthly | 2006-01 | region |
+| [Hipotecas que cambian de titular](https://comovaespana.es/indicador/hipotecas-subrogacion-deudor/) | INE, Estadística de Hipotecas | monthly | 2006-01 | region |
+| [Hipotecas que se cambian de banco](https://comovaespana.es/indicador/hipotecas-cambio-banco/) | INE, Estadística de Hipotecas | monthly | 2006-01 | region |
+| [Hipotecas canceladas](https://comovaespana.es/indicador/hipotecas-canceladas/) | INE, Estadística de Hipotecas | monthly | 2006-01 | region |
+| [Hipotecas sobre viviendas canceladas](https://comovaespana.es/indicador/hipotecas-canceladas-vivienda/) | INE, Estadística de Hipotecas | monthly | 2006-01 | region |
+| [Fincas que cambian de dueño](https://comovaespana.es/indicador/fincas-transmitidas/) | INE, Estadística de Transmisiones de Derechos de la Propiedad | monthly | 2007-01 | region, province |
+| [Fincas rústicas que cambian de dueño](https://comovaespana.es/indicador/fincas-rusticas-transmitidas/) | INE, Estadística de Transmisiones de Derechos de la Propiedad | monthly | 2007-01 | region, province |
+| [Fincas urbanas que cambian de dueño](https://comovaespana.es/indicador/fincas-urbanas-transmitidas/) | INE, Estadística de Transmisiones de Derechos de la Propiedad | monthly | 2007-01 | region, province |
+| [Solares que cambian de dueño](https://comovaespana.es/indicador/solares-transmitidos/) | INE, Estadística de Transmisiones de Derechos de la Propiedad | monthly | 2007-01 | region, province |
+| [Locales, garajes y otras fincas urbanas que cambian de dueño](https://comovaespana.es/indicador/otras-urbanas-transmitidas/) | INE, Estadística de Transmisiones de Derechos de la Propiedad | monthly | 2007-01 | region, province |
+| [Viviendas que cambian de dueño](https://comovaespana.es/indicador/viviendas-transmitidas/) | INE, Estadística de Transmisiones de Derechos de la Propiedad | monthly | 2007-01 | region, province |
+| [Viviendas que se intercambian (permutas)](https://comovaespana.es/indicador/permutas-viviendas/) | INE, Estadística de Transmisiones de Derechos de la Propiedad | monthly | 2007-01 | region, province |
+| [Compraventas de vivienda libre](https://comovaespana.es/indicador/compraventas-vivienda-libre/) | INE, Estadística de Transmisiones de Derechos de la Propiedad | monthly | 2007-01 | region, province |
+| [Compraventas de vivienda protegida](https://comovaespana.es/indicador/compraventas-vivienda-protegida/) | INE, Estadística de Transmisiones de Derechos de la Propiedad | monthly | 2007-01 | region, province |
 | [Hipotecas sobre viviendas](https://comovaespana.es/indicador/hipotecas-vivienda/) | INE, Estadística de Hipotecas | monthly | 2003-01 | region |
 | [Importe medio de las hipotecas sobre viviendas](https://comovaespana.es/indicador/importe-medio-hipoteca/) | INE, Estadística de Hipotecas | monthly | 2003-01 | region |
 | [Hipotecas a tipo fijo](https://comovaespana.es/indicador/hipotecas-tipo-fijo/) | INE, Estadística de Hipotecas | monthly | 2003-01 | Spain |
@@ -696,6 +1873,12 @@ The list is rebuilt every day from the server itself, so it always matches what 
 | [Desahucios por ejecución hipotecaria](https://comovaespana.es/indicador/desahucios-hipoteca/) | Consejo General del Poder Judicial, Efecto de la crisis en los órganos judiciales | quarterly | 2013-Q1 | region, province |
 | [Juicios por ocupación ilegal de viviendas](https://comovaespana.es/indicador/ocupacion-ilegal-juicios/) | Consejo General del Poder Judicial, Efecto de la crisis en los órganos judiciales | quarterly | 2018-Q3 | region, province |
 | [Allanamientos y usurpaciones de inmuebles](https://comovaespana.es/indicador/usurpaciones/) | Ministerio del Interior, Portal Estadístico de Criminalidad | annual | 2010 | region, province |
+| [Hogares que viven en casa propia](https://comovaespana.es/indicador/hogares-propiedad/) | INE, Encuesta de Condiciones de Vida | annual | 2004 | region |
+| [Hogares con casa propia ya pagada](https://comovaespana.es/indicador/hogares-propiedad-sin-hipoteca/) | INE, Encuesta de Condiciones de Vida | annual | 2010 | region |
+| [Hogares que pagan una hipoteca](https://comovaespana.es/indicador/hogares-propiedad-con-hipoteca/) | INE, Encuesta de Condiciones de Vida | annual | 2010 | region |
+| [Hogares de alquiler a precio de mercado](https://comovaespana.es/indicador/hogares-alquiler-mercado/) | INE, Encuesta de Condiciones de Vida | annual | 2004 | region |
+| [Hogares de alquiler por debajo del precio de mercado](https://comovaespana.es/indicador/hogares-alquiler-reducido/) | INE, Encuesta de Condiciones de Vida | annual | 2004 | region |
+| [Hogares que viven en una casa cedida](https://comovaespana.es/indicador/hogares-cesion/) | INE, Encuesta de Condiciones de Vida | annual | 2004 | region |
 | [Población que vive de alquiler](https://comovaespana.es/indicador/poblacion-alquiler/) | Eurostat | annual | 2007 | EU average, EU countries |
 | [Población que vive de alquiler a precio de mercado](https://comovaespana.es/indicador/poblacion-alquiler-mercado/) | Eurostat | annual | 2007 | EU average, EU countries |
 | [Extranjeros que viven de alquiler](https://comovaespana.es/indicador/alquiler-extranjeros/) | Eurostat | annual | 2007 | EU average, EU countries |
@@ -719,7 +1902,7 @@ The list is rebuilt every day from the server itself, so it always matches what 
 
 </details>
 
-<details><summary><b>Public finances</b> (90)</summary>
+<details><summary><b>Public finances</b> (91)</summary>
 
 | Indicator | Source | Frequency | Since | Also by |
 |---|---|---|---|---|
@@ -799,6 +1982,7 @@ The list is rebuilt every day from the server itself, so it always matches what 
 | [Recaudación por impuestos especiales](https://comovaespana.es/indicador/recaudacion-especiales/) | Agencia Tributaria, Informe mensual de recaudación tributaria | monthly | 1995-12 | Spain |
 | [Intereses de la deuda pública](https://comovaespana.es/indicador/intereses-deuda-pib/) | Eurostat (cuentas de las administraciones públicas); el último año, IGAE (contabilidad nacional trimestral de las administraciones públicas) | annual | 1995 | EU average, EU countries |
 | [IRPF medio por declaración de la renta](https://comovaespana.es/indicador/irpf-medio-declarante/) | Agencia Tributaria, Estadística de los declarantes del IRPF (resumen del impuesto y distribución por comunidades autónomas) | annual | 2017 | Spain |
+| [Saldo público de cada trimestre](https://comovaespana.es/indicador/deficit-trimestral-pib/) | INE, Cuentas Trimestrales no Financieras de los Sectores Institucionales | quarterly | 1999-Q1 | EU average, EU countries |
 | [Sueldo del alcalde](https://comovaespana.es/indicador/sueldo-alcalde/) | Ministerio para la Transformación Digital y de la Función Pública, ISPA (retribuciones de los cargos electos de las entidades locales) | annual | 2024 | region, province, municipality |
 | [Gasto del ayuntamiento por habitante](https://comovaespana.es/indicador/ayto-gasto-habitante/) | Ministerio de Hacienda, liquidaciones de los presupuestos de las entidades locales (CONPREL) | annual | 2015 | region, province, municipality |
 | [Ingresos del ayuntamiento por habitante](https://comovaespana.es/indicador/ayto-ingresos-habitante/) | Ministerio de Hacienda, liquidaciones de los presupuestos de las entidades locales (CONPREL) | annual | 2015 | region, province, municipality |
@@ -925,7 +2109,7 @@ The list is rebuilt every day from the server itself, so it always matches what 
 
 </details>
 
-<details><summary><b>Demography</b> (59)</summary>
+<details><summary><b>Demography</b> (89)</summary>
 
 | Indicator | Source | Frequency | Since | Also by |
 |---|---|---|---|---|
@@ -957,6 +2141,29 @@ The list is rebuilt every day from the server itself, so it always matches what 
 | [Tasa de dependencia](https://comovaespana.es/indicador/tasa-dependencia/) | INE, Indicadores Demográficos Básicos | annual | 1975 | region, province, municipality |
 | [Nacidos de madre extranjera](https://comovaespana.es/indicador/nacidos-madre-extranjera-pct/) | INE, Indicadores Demográficos Básicos | annual | 2002 | region |
 | [Personas que obtienen la nacionalidad española](https://comovaespana.es/indicador/nacionalidades-concedidas/) | INE, Estadística de Adquisiciones de Nacionalidad Española de Residentes | annual | 2013 | region |
+| [Saldo migratorio total de cada territorio](https://comovaespana.es/indicador/saldo-migratorio-total/) | INE, Estadística de Migraciones y Cambios de Residencia | annual | 2021 | region, province |
+| [Saldo migratorio de los españoles](https://comovaespana.es/indicador/saldo-migratorio-espanoles/) | INE, Estadística de Migraciones y Cambios de Residencia | annual | 2021 | region, province |
+| [Saldo migratorio de los extranjeros](https://comovaespana.es/indicador/saldo-migratorio-extranjeros/) | INE, Estadística de Migraciones y Cambios de Residencia | annual | 2021 | region, province |
+| [Cambios de residencia entre comunidades](https://comovaespana.es/indicador/migraciones-interautonomicas/) | INE, Estadística de Migraciones y Cambios de Residencia | annual | 2021 | Spain |
+| [Nacionalidades concedidas por residencia](https://comovaespana.es/indicador/nacionalidades-por-residencia/) | INE, Estadística de Adquisiciones de Nacionalidad Española de Residentes | annual | 2013 | region |
+| [Nacionalidades concedidas por otros motivos](https://comovaespana.es/indicador/nacionalidades-otros-motivos/) | INE, Estadística de Adquisiciones de Nacionalidad Española de Residentes | annual | 2013 | region |
+| [Nacionalidad española concedida a sudamericanos](https://comovaespana.es/indicador/nacionalidades-sudamericanos/) | INE, Estadística de Adquisiciones de Nacionalidad Española de Residentes | annual | 2013 | Spain |
+| [Nacionalidad española concedida a centroamericanos y caribeños](https://comovaespana.es/indicador/nacionalidades-centroamericanos/) | INE, Estadística de Adquisiciones de Nacionalidad Española de Residentes | annual | 2013 | Spain |
+| [Nacionalidad española concedida a africanos](https://comovaespana.es/indicador/nacionalidades-africanos/) | INE, Estadística de Adquisiciones de Nacionalidad Española de Residentes | annual | 2013 | Spain |
+| [Nacionalidad española concedida a asiáticos](https://comovaespana.es/indicador/nacionalidades-asiaticos/) | INE, Estadística de Adquisiciones de Nacionalidad Española de Residentes | annual | 2013 | Spain |
+| [Nacionalidad española concedida a ciudadanos de otros países de la UE](https://comovaespana.es/indicador/nacionalidades-europeos-ue/) | INE, Estadística de Adquisiciones de Nacionalidad Española de Residentes | annual | 2020 | Spain |
+| [Nacionalidad española concedida a marroquíes](https://comovaespana.es/indicador/nacionalidades-marroquies/) | INE, Estadística de Adquisiciones de Nacionalidad Española de Residentes | annual | 2013 | Spain |
+| [Nacionalidad española concedida a colombianos](https://comovaespana.es/indicador/nacionalidades-colombianos/) | INE, Estadística de Adquisiciones de Nacionalidad Española de Residentes | annual | 2013 | Spain |
+| [Nacionalidad española concedida a venezolanos](https://comovaespana.es/indicador/nacionalidades-venezolanos/) | INE, Estadística de Adquisiciones de Nacionalidad Española de Residentes | annual | 2013 | Spain |
+| [Nacionalidad española concedida a hondureños](https://comovaespana.es/indicador/nacionalidades-hondurenos/) | INE, Estadística de Adquisiciones de Nacionalidad Española de Residentes | annual | 2013 | Spain |
+| [Nacionalidad española concedida a peruanos](https://comovaespana.es/indicador/nacionalidades-peruanos/) | INE, Estadística de Adquisiciones de Nacionalidad Española de Residentes | annual | 2013 | Spain |
+| [Nacionalidad española concedida a cubanos](https://comovaespana.es/indicador/nacionalidades-cubanos/) | INE, Estadística de Adquisiciones de Nacionalidad Española de Residentes | annual | 2013 | Spain |
+| [Nacionalidad española concedida a ecuatorianos](https://comovaespana.es/indicador/nacionalidades-ecuatorianos/) | INE, Estadística de Adquisiciones de Nacionalidad Española de Residentes | annual | 2013 | Spain |
+| [Nacionalidad española concedida a argentinos](https://comovaespana.es/indicador/nacionalidades-argentinos/) | INE, Estadística de Adquisiciones de Nacionalidad Española de Residentes | annual | 2013 | Spain |
+| [Nacionalidad española concedida a dominicanos](https://comovaespana.es/indicador/nacionalidades-dominicanos/) | INE, Estadística de Adquisiciones de Nacionalidad Española de Residentes | annual | 2013 | Spain |
+| [Nacionalidad española concedida a bolivianos](https://comovaespana.es/indicador/nacionalidades-bolivianos/) | INE, Estadística de Adquisiciones de Nacionalidad Española de Residentes | annual | 2013 | Spain |
+| [Nacionalidad española concedida a rumanos](https://comovaespana.es/indicador/nacionalidades-rumanos/) | INE, Estadística de Adquisiciones de Nacionalidad Española de Residentes | annual | 2013 | Spain |
+| [Nacionalidad española concedida a pakistaníes](https://comovaespana.es/indicador/nacionalidades-pakistanies/) | INE, Estadística de Adquisiciones de Nacionalidad Española de Residentes | annual | 2013 | Spain |
 | [Españoles que se van a vivir al extranjero](https://comovaespana.es/indicador/emigrantes-espanoles/) | INE, Estadística de Migraciones y Cambios de Residencia | annual | 2021 | region |
 | [Llegadas a España desde el extranjero](https://comovaespana.es/indicador/inmigraciones-exterior/) | INE, Estadística de Migraciones y Cambios de Residencia | annual | 2021 | region, province |
 | [Población nacida en el extranjero](https://comovaespana.es/indicador/poblacion-nacida-extranjero/) | INE, Estadística Continua de Población | quarterly | 2002-Q1 | region, province, municipality |
@@ -969,6 +2176,13 @@ The list is rebuilt every day from the server itself, so it always matches what 
 | [Muertes por cáncer](https://comovaespana.es/indicador/muertes-cancer/) | INE, Estadística de defunciones según la causa de muerte | annual | 1980 | region, province |
 | [Muertes por enfermedades del corazón y la circulación](https://comovaespana.es/indicador/muertes-circulatorio/) | INE, Estadística de defunciones según la causa de muerte | annual | 1980 | region, province |
 | [Muertes por enfermedades respiratorias](https://comovaespana.es/indicador/muertes-respiratorio/) | INE, Estadística de defunciones según la causa de muerte | annual | 1980 | region, province |
+| [Muertes por enfermedades infecciosas](https://comovaespana.es/indicador/muertes-infecciosas/) | INE, Estadística de defunciones según la causa de muerte | annual | 1980 | region, province |
+| [Muertes por diabetes y otras enfermedades endocrinas](https://comovaespana.es/indicador/muertes-endocrinas/) | INE, Estadística de defunciones según la causa de muerte | annual | 1980 | region, province |
+| [Muertes por demencia y otros trastornos mentales](https://comovaespana.es/indicador/muertes-mentales/) | INE, Estadística de defunciones según la causa de muerte | annual | 1980 | region, province |
+| [Muertes por alzhéimer y otras enfermedades del sistema nervioso](https://comovaespana.es/indicador/muertes-nervioso/) | INE, Estadística de defunciones según la causa de muerte | annual | 1980 | region, province |
+| [Muertes por enfermedades del aparato digestivo](https://comovaespana.es/indicador/muertes-digestivo/) | INE, Estadística de defunciones según la causa de muerte | annual | 1980 | region, province |
+| [Muertes por enfermedades del riñón y genitourinarias](https://comovaespana.es/indicador/muertes-genitourinario/) | INE, Estadística de defunciones según la causa de muerte | annual | 1980 | region, province |
+| [Muertes por accidentes, violencia y otras causas externas](https://comovaespana.es/indicador/muertes-causas-externas/) | INE, Estadística de defunciones según la causa de muerte | annual | 1980 | region, province |
 | [Muertes por suicidio](https://comovaespana.es/indicador/muertes-suicidio/) | INE, Estadística de defunciones según la causa de muerte | annual | 1999 | region, province |
 | [Interrupciones voluntarias del embarazo](https://comovaespana.es/indicador/ive-tasa/) | Ministerio de Sanidad, estadística de interrupciones voluntarias del embarazo | annual | 2016 | region |
 | [Exceso de mortalidad](https://comovaespana.es/indicador/exceso-mortalidad/) | Instituto de Salud Carlos III, sistema MoMo de vigilancia de la mortalidad diaria | monthly | 2015-01 | region, province |
@@ -991,7 +2205,7 @@ The list is rebuilt every day from the server itself, so it always matches what 
 
 </details>
 
-<details><summary><b>Inequality and well-being</b> (33)</summary>
+<details><summary><b>Inequality and well-being</b> (70)</summary>
 
 | Indicator | Source | Frequency | Since | Also by |
 |---|---|---|---|---|
@@ -1008,6 +2222,43 @@ The list is rebuilt every day from the server itself, so it always matches what 
 | [No pueden mantener la casa a una temperatura adecuada](https://comovaespana.es/indicador/temperatura-vivienda-no-puede/) | INE, Encuesta de Condiciones de Vida | annual | 2004 | region, EU average, EU countries |
 | [No pueden comer carne o pescado cada dos días](https://comovaespana.es/indicador/comida-proteinas-no-puede/) | INE, Encuesta de Condiciones de Vida | annual | 2004 | region, EU average, EU countries |
 | [Hogares con mucha dificultad para llegar a fin de mes](https://comovaespana.es/indicador/llegar-fin-de-mes/) | Eurostat; el último año, INE | annual | 2004 | EU average, EU countries |
+| [Riesgo de pobreza monetaria de los hombres](https://comovaespana.es/indicador/riesgo-pobreza-hombres/) | INE, Encuesta de Condiciones de Vida | annual | 2008 | Spain |
+| [Riesgo de pobreza monetaria de las mujeres](https://comovaespana.es/indicador/riesgo-pobreza-mujeres/) | INE, Encuesta de Condiciones de Vida | annual | 2008 | Spain |
+| [Riesgo de pobreza monetaria de los menores de 16 años](https://comovaespana.es/indicador/riesgo-pobreza-menores-16/) | INE, Encuesta de Condiciones de Vida | annual | 2008 | Spain |
+| [Riesgo de pobreza monetaria de 16 a 29 años](https://comovaespana.es/indicador/riesgo-pobreza-16-29/) | INE, Encuesta de Condiciones de Vida | annual | 2008 | Spain |
+| [Riesgo de pobreza monetaria de 30 a 44 años](https://comovaespana.es/indicador/riesgo-pobreza-30-44/) | INE, Encuesta de Condiciones de Vida | annual | 2008 | Spain |
+| [Riesgo de pobreza monetaria de 45 a 64 años](https://comovaespana.es/indicador/riesgo-pobreza-45-64/) | INE, Encuesta de Condiciones de Vida | annual | 2008 | Spain |
+| [Riesgo de pobreza monetaria de quienes tienen como mucho estudios primarios](https://comovaespana.es/indicador/riesgo-pobreza-estudios-primaria/) | INE, Encuesta de Condiciones de Vida | annual | 2008 | Spain |
+| [Riesgo de pobreza monetaria de quienes tienen la ESO o equivalente](https://comovaespana.es/indicador/riesgo-pobreza-estudios-secundaria-1/) | INE, Encuesta de Condiciones de Vida | annual | 2008 | Spain |
+| [Riesgo de pobreza monetaria de quienes tienen bachillerato o FP de grado medio](https://comovaespana.es/indicador/riesgo-pobreza-estudios-secundaria-2/) | INE, Encuesta de Condiciones de Vida | annual | 2008 | Spain |
+| [Riesgo de pobreza monetaria de quienes tienen estudios superiores](https://comovaespana.es/indicador/riesgo-pobreza-estudios-superior/) | INE, Encuesta de Condiciones de Vida | annual | 2008 | Spain |
+| [Riesgo de pobreza monetaria de los parados](https://comovaespana.es/indicador/riesgo-pobreza-parados/) | INE, Encuesta de Condiciones de Vida | annual | 2008 | Spain |
+| [Riesgo de pobreza monetaria de los jubilados](https://comovaespana.es/indicador/riesgo-pobreza-jubilados/) | INE, Encuesta de Condiciones de Vida | annual | 2008 | Spain |
+| [Riesgo de pobreza monetaria de los inactivos que no son jubilados](https://comovaespana.es/indicador/riesgo-pobreza-otros-inactivos/) | INE, Encuesta de Condiciones de Vida | annual | 2008 | Spain |
+| [Riesgo de pobreza monetaria de los españoles](https://comovaespana.es/indicador/riesgo-pobreza-espanoles/) | INE, Encuesta de Condiciones de Vida | annual | 2008 | Spain |
+| [Riesgo de pobreza monetaria de los extranjeros de la UE](https://comovaespana.es/indicador/riesgo-pobreza-extranjeros-ue/) | INE, Encuesta de Condiciones de Vida | annual | 2008 | Spain |
+| [Riesgo de pobreza monetaria de los extranjeros de fuera de la UE](https://comovaespana.es/indicador/riesgo-pobreza-extranjeros-no-ue/) | INE, Encuesta de Condiciones de Vida | annual | 2008 | Spain |
+| [Riesgo de pobreza monetaria de quienes viven solos](https://comovaespana.es/indicador/riesgo-pobreza-hogar-unipersonal/) | INE, Encuesta de Condiciones de Vida | annual | 2008 | Spain |
+| [Riesgo de pobreza monetaria de las parejas sin hijos a cargo](https://comovaespana.es/indicador/riesgo-pobreza-hogar-pareja-sin-ninos/) | INE, Encuesta de Condiciones de Vida | annual | 2008 | Spain |
+| [Riesgo de pobreza monetaria de otros hogares sin niños](https://comovaespana.es/indicador/riesgo-pobreza-hogar-otros-sin-ninos/) | INE, Encuesta de Condiciones de Vida | annual | 2008 | Spain |
+| [Riesgo de pobreza monetaria de los hogares monoparentales](https://comovaespana.es/indicador/riesgo-pobreza-hogar-monoparental/) | INE, Encuesta de Condiciones de Vida | annual | 2008 | Spain |
+| [Riesgo de pobreza monetaria de las parejas con hijos](https://comovaespana.es/indicador/riesgo-pobreza-hogar-pareja-con-ninos/) | INE, Encuesta de Condiciones de Vida | annual | 2008 | Spain |
+| [Riesgo de pobreza monetaria de otros hogares con niños](https://comovaespana.es/indicador/riesgo-pobreza-hogar-otros-con-ninos/) | INE, Encuesta de Condiciones de Vida | annual | 2008 | Spain |
+| [Riesgo de pobreza o exclusión (AROPE) de los hombres](https://comovaespana.es/indicador/arope-hombres/) | INE, Encuesta de Condiciones de Vida | annual | 2014 | Spain |
+| [Riesgo de pobreza o exclusión (AROPE) de las mujeres](https://comovaespana.es/indicador/arope-mujeres/) | INE, Encuesta de Condiciones de Vida | annual | 2014 | Spain |
+| [Riesgo de pobreza o exclusión (AROPE) de los menores de 16 años](https://comovaespana.es/indicador/arope-menores-16/) | INE, Encuesta de Condiciones de Vida | annual | 2014 | Spain |
+| [Riesgo de pobreza o exclusión (AROPE) de 16 a 29 años](https://comovaespana.es/indicador/arope-16-29/) | INE, Encuesta de Condiciones de Vida | annual | 2014 | Spain |
+| [Riesgo de pobreza o exclusión (AROPE) de 30 a 44 años](https://comovaespana.es/indicador/arope-30-44/) | INE, Encuesta de Condiciones de Vida | annual | 2014 | Spain |
+| [Riesgo de pobreza o exclusión (AROPE) de 45 a 64 años](https://comovaespana.es/indicador/arope-45-64/) | INE, Encuesta de Condiciones de Vida | annual | 2014 | Spain |
+| [Riesgo de pobreza o exclusión (AROPE) de 18 a 64 años](https://comovaespana.es/indicador/arope-18-64/) | INE, Encuesta de Condiciones de Vida | annual | 2014 | Spain |
+| [Riesgo de pobreza con el umbral de 2008](https://comovaespana.es/indicador/riesgo-pobreza-umbral-2008/) | INE, Encuesta de Condiciones de Vida | annual | 2008 | region |
+| [No pueden permitirse tener coche](https://comovaespana.es/indicador/coche-no-puede/) | INE, Encuesta de Condiciones de Vida | annual | 2004 | region |
+| [No pueden permitirse tener ordenador](https://comovaespana.es/indicador/ordenador-no-puede/) | INE, Encuesta de Condiciones de Vida | annual | 2004 | region |
+| [No pueden cambiar los muebles viejos](https://comovaespana.es/indicador/muebles-no-puede/) | INE, Encuesta de Condiciones de Vida | annual | 2008 | region |
+| [Se retrasan en los pagos de la casa](https://comovaespana.es/indicador/retrasos-pagos-vivienda/) | INE, Encuesta de Condiciones de Vida | annual | 2004 | region |
+| [Ingresos netos medios por persona](https://comovaespana.es/indicador/ingresos-ecv-persona/) | INE, Encuesta de Condiciones de Vida | annual | 2008 | region |
+| [Ingresos netos medios por unidad de consumo](https://comovaespana.es/indicador/ingresos-ecv-unidad-consumo/) | INE, Encuesta de Condiciones de Vida | annual | 2008 | region |
+| [Ingresos netos medios por hogar](https://comovaespana.es/indicador/ingresos-ecv-hogar/) | INE, Encuesta de Condiciones de Vida | annual | 2008 | region |
 | [Personas satisfechas con su vida](https://comovaespana.es/indicador/satisfaccion-vida/) | INE, Indicadores de Calidad de Vida (Encuesta de Condiciones de Vida) | annual | 2013 | region |
 | [Personas que confían en los demás](https://comovaespana.es/indicador/confianza-en-los-demas/) | INE, Indicadores de Calidad de Vida (Encuesta de Condiciones de Vida) | annual | 2013 | region |
 | [Personas sin hogar alojadas en centros](https://comovaespana.es/indicador/personas-sin-hogar-alojadas/) | INE, Encuesta de Centros y Servicios de Atención a las Personas Sin Hogar y en Exclusión Residencial | annual | 2016 | Spain |
@@ -1406,7 +2657,7 @@ There are more ready-to-copy configurations (Windsurf, Gemini CLI, Codex, a `cur
 ## Tools
 
 <!-- inicio:herramientas -->
-54 tools, all read-only and with a title. The assistant picks which one to use; you don't need to know their names.
+55 tools, all read-only and with a title. The assistant picks which one to use; you don't need to know their names.
 
 ### Indicators and territories
 
@@ -1511,6 +2762,7 @@ There are more ready-to-copy configurations (Windsurf, Gemini CLI, Codex, a `cur
 | Tool | What it does |
 |---|---|
 | `cruzar_datos` | Detrás del dato · España frente a Europa |
+| `juego_libre` | Juegos para repetir: La cadena y Contrarreloj |
 <!-- fin:herramientas -->
 
 It also comes with five *prompts*: `como_va_espana`, `radiografia_de_un_lugar`, `comparar_presidentes`, `explicar_un_dato` and `que_dice_la_prensa`.
