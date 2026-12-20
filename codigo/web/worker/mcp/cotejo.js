@@ -177,7 +177,8 @@ function casa(c, x) {
   const us = unidadSerie(x);
   if (c.tipo !== 'variacion' || x.k === 'v') return compatibles(c.u, us);
   if (c.u.familia === 'pct') return true;
-  if (c.u.familia === 'puntos') return us.familia === 'pct' || us.familia === 'puntos';
+  // «Sube 12 puntos»: puntos porcentuales de una tasa, o puntos de un índice o de una cifra en puntos (la prima de riesgo, en puntos básicos).
+  if (c.u.familia === 'puntos') return us.familia === 'pct' || us.familia === 'puntos' || us.familia === 'num';
   return compatibles(c.u, us);
 }
 

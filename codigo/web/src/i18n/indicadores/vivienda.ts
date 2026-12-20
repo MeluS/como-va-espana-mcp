@@ -606,4 +606,40 @@ export default {
     gl: ["Compravendas de vivenda protexida", "Número de vivendas protexidas compradas (con prezo máximo e requisitos fixados pola administración) inscritas ese mes nos rexistros da propiedade."],
     eu: ["Babes ofizialeko etxebizitzen salerosketak", "Hilabete horretan jabetza-erregistroetan inskribatutako kopurua: erositako babes ofizialeko etxebizitzak (administrazioak ezarritako gehieneko prezioarekin eta baldintzekin)."],
   },
+  "hogares-propiedad": {
+    en: ["Households living in their own home", "Percentage of households that live in a home they own, with or without a mortgage, according to the Living Conditions Survey."],
+    ca: ["Llars que viuen en casa pròpia", "Percentatge de les llars que viuen en un habitatge de la seva propietat, amb hipoteca o sense, segons l'Enquesta de Condicions de Vida."],
+    gl: ["Fogares que viven en casa propia", "Porcentaxe dos fogares que viven nunha vivenda da súa propiedade, con ou sen hipoteca, segundo a Enquisa de Condicións de Vida."],
+    eu: ["Etxe propioan bizi diren etxeak", "Beren jabetzako etxebizitzan, hipotekarekin edo gabe, bizi diren etxeen ehunekoa, Bizi Baldintzen Inkestaren arabera."],
+  },
+  "hogares-propiedad-sin-hipoteca": {
+    en: ["Households owning their home outright", "Percentage of households that live in a home they own with no outstanding mortgage, according to the Living Conditions Survey."],
+    ca: ["Llars amb casa pròpia ja pagada", "Percentatge de les llars que viuen en un habitatge de la seva propietat sense hipoteca pendent, segons l'Enquesta de Condicions de Vida."],
+    gl: ["Fogares con casa propia xa pagada", "Porcentaxe dos fogares que viven nunha vivenda da súa propiedade sen hipoteca pendente, segundo a Enquisa de Condicións de Vida."],
+    eu: ["Etxe propioa ordainduta duten etxeak", "Hipotekarik gabeko beren jabetzako etxebizitzan bizi diren etxeen ehunekoa, Bizi Baldintzen Inkestaren arabera."],
+  },
+  "hogares-propiedad-con-hipoteca": {
+    en: ["Households paying a mortgage", "Percentage of households that live in a home they own that they are still paying off with a mortgage, according to the Living Conditions Survey."],
+    ca: ["Llars que paguen una hipoteca", "Percentatge de les llars que viuen en un habitatge de la seva propietat que encara paguen amb una hipoteca, segons l'Enquesta de Condicions de Vida."],
+    gl: ["Fogares que pagan unha hipoteca", "Porcentaxe dos fogares que viven nunha vivenda da súa propiedade que aínda están a pagar cunha hipoteca, segundo a Enquisa de Condicións de Vida."],
+    eu: ["Hipoteka ordaintzen duten etxeak", "Oraindik hipoteka batekin ordaintzen ari diren beren jabetzako etxebizitzan bizi diren etxeen ehunekoa, Bizi Baldintzen Inkestaren arabera."],
+  },
+  "hogares-alquiler-mercado": {
+    en: ["Households renting at market price", "Percentage of households that rent their home at market price, according to the Living Conditions Survey."],
+    ca: ["Llars de lloguer a preu de mercat", "Percentatge de les llars que viuen de lloguer i paguen un preu de mercat, segons l'Enquesta de Condicions de Vida."],
+    gl: ["Fogares de aluguer a prezo de mercado", "Porcentaxe dos fogares que viven de aluguer e pagan un prezo de mercado, segundo a Enquisa de Condicións de Vida."],
+    eu: ["Merkatu-prezioan alokatzen duten etxeak", "Alokairuan bizi diren eta merkatu-prezioa ordaintzen duten etxeen ehunekoa, Bizi Baldintzen Inkestaren arabera."],
+  },
+  "hogares-alquiler-reducido": {
+    en: ["Households renting below market price", "Percentage of households that rent their home below market price (social housing, old controlled rents or from a relative), according to the Living Conditions Survey."],
+    ca: ["Llars de lloguer per sota del preu de mercat", "Percentatge de les llars que viuen de lloguer per menys del preu de mercat (lloguer social, de renda antiga o d'un familiar), segons l'Enquesta de Condicions de Vida."],
+    gl: ["Fogares de aluguer por debaixo do prezo de mercado", "Porcentaxe dos fogares que viven de aluguer por menos do prezo de mercado (aluguer social, de renda antiga ou dun familiar), segundo a Enquisa de Condicións de Vida."],
+    eu: ["Merkatu-prezioaren azpitik alokatzen duten etxeak", "Merkatu-prezioa baino gutxiago ordainduz (alokairu soziala, errenta zaharrekoa edo senide batena) alokairuan bizi diren etxeen ehunekoa, Bizi Baldintzen Inkestaren arabera."],
+  },
+  "hogares-cesion": {
+    en: ["Households living in a home provided free", "Percentage of households that live free of charge in a home provided by a relative, an employer or someone else, according to the Living Conditions Survey."],
+    ca: ["Llars que viuen en una casa cedida", "Percentatge de les llars que viuen gratis en un habitatge cedit per un familiar, l'empresa o una altra persona, segons l'Enquesta de Condicions de Vida."],
+    gl: ["Fogares que viven nunha casa cedida", "Porcentaxe dos fogares que viven de balde nunha vivenda cedida por un familiar, a empresa ou outra persoa, segundo a Enquisa de Condicións de Vida."],
+    eu: ["Lagatako etxean bizi diren etxeak", "Senide batek, enpresak edo beste norbaitek doan lagatako etxebizitzan bizi diren etxeen ehunekoa, Bizi Baldintzen Inkestaren arabera."],
+  },
 } satisfies Record<string, Fila>;

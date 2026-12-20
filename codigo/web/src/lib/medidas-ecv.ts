@@ -9,7 +9,29 @@ const fuentes = {
   arope: { nombre:'Riesgo de pobreza o exclusión social (AROPE)', enlace:tabla('ilc_peps01n'), nota:'AROPE cuenta una sola vez a quien cumple al menos una de las tres condiciones. Los componentes se solapan. En la ECV española, los ingresos se refieren al año anterior al de la encuesta.' },
 };
 type Concepto = keyof typeof fuentes;
-type Medida = { concepto: Concepto; edad?: 'total'|'menores'|'adultos'|'mayores'|'otra'; umbral?: number; alquiler: boolean };
+type Medida = { concepto: Concepto; edad?: 'total'|'menores'|'adultos'|'mayores'|'otra'; umbral?: number; alquiler: boolean; grupo?: string };
+// Grupos con ficha propia (ECV del INE, desde el 20-12-2026): riesgo-pobreza-<grupo> (pobreza monetaria, umbral del 60 %)
+// y arope-<grupo>. El orden importa: «fuera de la UE» antes que «de la UE»; «sin hijos» antes que «con hijos».
+const GRUPOS: [string, RegExp][] = [
+  ['hombres', /\b(?:hombres|varones)\b/], ['mujeres', /\bmujeres\b/], ['menores-16', /\bmenores de (?:los )?16\b/],
+  ['16-29', /\b(?:de|entre) 16 (?:a|y) 29\b/], ['30-44', /\b(?:de|entre) 30 (?:a|y) 44\b/], ['45-64', /\b(?:de|entre) 45 (?:a|y) 64\b/],
+  ['18-64', /\b(?:de|entre) 18 (?:a|y) 64\b/],
+  ['estudios-primaria', /\bestudios primarios\b/], ['estudios-secundaria-1', /\b(?:la )?eso\b|\bprimera etapa de (?:la )?secundaria\b/],
+  ['estudios-secundaria-2', /\bbachillerato\b|\bfp de grado medio\b/], ['estudios-superior', /\bestudios (?:superiores|universitarios)\b/],
+  ['parados', /\b(?:parados|desempleados)\b/], ['otros-inactivos', /\binactivos que no son jubilados\b/], ['jubilados', /\bjubilados\b/],
+  ['espanoles', /\bespanoles\b/], ['extranjeros-no-ue', /\bextranjeros de fuera de la (?:ue|union europea)\b|\bno comunitarios\b/],
+  ['extranjeros-ue', /\bextranjeros de la (?:ue|union europea)\b|\bcomunitarios\b/],
+  ['hogar-unipersonal', /\bviven solos\b|\bhogares unipersonales\b/], ['hogar-pareja-sin-ninos', /\bparejas sin hijos\b/],
+  ['hogar-otros-sin-ninos', /\botros hogares sin ninos\b/], ['hogar-monoparental', /\bmonoparentales?\b/],
+  ['hogar-pareja-con-ninos', /\bparejas con hijos\b/], ['hogar-otros-con-ninos', /\botros hogares con ninos\b/],
+];
+const GRUPOS_AROPE = new Set(['hombres', 'mujeres', 'menores-16', '16-29', '30-44', '45-64', '18-64']);
+function grupoDe(m: Medida): string | null {
+  if (!m.grupo || m.alquiler || (m.umbral && m.umbral !== 60)) return null;
+  if (m.concepto === 'monetaria' && m.grupo !== '18-64') return 'riesgo-pobreza-' + m.grupo;
+  if (m.concepto === 'arope' && GRUPOS_AROPE.has(m.grupo)) return 'arope-' + m.grupo;
+  return null;
+}
 const aropePorEdad = { total:'riesgo-pobreza', menores:'pobreza-infantil', mayores:'pobreza-mayores' };
 // Los tres componentes del AROPE tienen ficha propia desde el 17-12-2026, para toda la población y con el umbral del 60 %
 // (la baja intensidad en el empleo, en su universo de 0 a 64 años). Otra edad, otro umbral o solo inquilinos: no.
@@ -46,19 +68,25 @@ function leer(texto: string): Medida | null {
   const edad = tramo || (limite && Number(limite[1]) !== 18) ? 'otra' : /\b(?:menores de (?:los )?18(?: anos)?|menores de edad|infantil)\b/.test(sujeto) ? 'menores'
     : /\b(?:adult[oa]s|(?:personas )?de 18 anos (?:o mas|en adelante))\b/.test(sujeto) ? 'adultos'
     : /\b(?:65 anos o mas|mayores de 65 anos)\b/.test(sujeto) ? 'mayores' : /\b(?:toda la poblacion|poblacion total|todas las edades)\b/.test(sujeto) ? 'total' : undefined;
-  return {concepto, edad, alquiler:/\b(?:inquilinos|alquiler)\b/.test(sujeto), ...(umbral ? {umbral:Number(umbral[1] ?? umbral[2])} : {})};
+  const grupo = GRUPOS.find(([, r]) => r.test(sujeto))?.[0];
+  return {concepto, edad, alquiler:/\b(?:inquilinos|alquiler)\b/.test(sujeto), ...(grupo ? {grupo} : {}), ...(umbral ? {umbral:Number(umbral[1] ?? umbral[2])} : {})};
 }
 
 // Solo se selecciona una ficha local si están expresos tanto la definición como el universo.
 export function indicadorEcv(consulta: string) {
   const medida = leer(consulta);
   if (!medida) return null;
+  const grupo = grupoDe(medida);
+  if (grupo) return grupo;
   if (medida.concepto === 'arope' && medida.edad !== 'adultos' && medida.edad !== 'otra') return aropePorEdad[medida.edad ?? 'total'];
   if (medida.concepto === 'monetaria' && !medida.edad && medida.alquiler && /precio de mercado/i.test(consulta) && (!medida.umbral || medida.umbral === 60)) return 'alquiler-riesgo-pobreza';
   return componenteDe(medida);
 }
 
 export function coberturaEcv(consulta: string, cita = '', id = '', periodo?: string) {
+  // El dato pedido por su identificador (arope-16-29, riesgo-pobreza-parados) ya dice su medida y su grupo.
+  const porId=/^(?:arope|riesgo-pobreza)-(.+)$/.exec(consulta);
+  if (!leer(cita) && porId && id===consulta && GRUPOS.some(([g]) => g===porId[1])) return null;
   const literal=leer(cita), pedida=leer(consulta);
   const medida=literal ?? pedida;
   if (!medida) {
@@ -68,6 +96,8 @@ export function coberturaEcv(consulta: string, cita = '', id = '', periodo?: str
     }
     return null;
   }
+  const grupo=grupoDe(medida);
+  if (grupo && (!id || id===grupo)) return null;
   const fuente=fuentes[medida.concepto];
   const externa=(motivo: string) => ({
     ...fuente, organismo:'Eurostat', nota:motivo+' '+fuente.nota,
