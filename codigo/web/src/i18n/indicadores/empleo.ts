@@ -4822,4 +4822,10 @@ export default {
     gl: ["Ocupados que pasan ao paro nun trimestre", "De cada 100 persoas que traballaban o trimestre anterior, cantas están no paro neste, segundo a EPA."],
     eu: ["Hiruhileko batean langabezian geratzen diren langileak", "Aurreko hiruhilekoan lanean ari ziren 100 pertsonatik zenbat dauden langabezian hiruhileko honetan, BJAren arabera."],
   },
+  "jornadas-largas-pct": {
+    en: ["Workers on 49 or more hours a week", "Share of people in work aged 16 or over who usually work 49 hours or more a week, according to the Labour Force Survey."],
+    ca: ["Ocupats que treballen 49 hores o més a la setmana", "Percentatge dels ocupats de 16 anys o més que treballen habitualment 49 hores o més a la setmana, segons l'EPA."],
+    gl: ["Ocupados que traballan 49 horas ou máis á semana", "Porcentaxe dos ocupados de 16 anos ou máis que traballan habitualmente 49 horas ou máis á semana, segundo a EPA."],
+    eu: ["Astean 49 ordu edo gehiago lan egiten duten langileak", "Ohiko moduan astean 49 ordu edo gehiago lan egiten duten 16 urteko edo gehiagoko langileen ehunekoa, BJAren arabera."],
+  },
 } satisfies Record<string, Fila>;

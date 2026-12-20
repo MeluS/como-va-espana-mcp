@@ -424,4 +424,16 @@ export default {
     gl: ["Mulleres nos consellos das grandes empresas", "Parte dos postos dos consellos de administración das maiores empresas cotizadas de España que ocupan mulleres. Recólleo o Instituto Europeo da Igualdade de Xénero e publícao Eurostat."],
     eu: ["Emakumeak enpresa handien kontseiluetan", "Espainiako burtsan kotizatzen duten enpresa handienen administrazio-kontseiluetako postuetatik emakumeek betetzen dutenen zatia. Genero Berdintasunerako Europako Institutuak biltzen du eta Eurostatek argitaratzen du."],
   },
+  "brecha-pobreza": {
+    en: ["Poverty gap (how far the poor fall below the threshold)", "How far people at risk of poverty fall short of the threshold: the gap between their median income and the threshold (60% of the median), as a percentage of the threshold. Calculated by Eurostat from the Living Conditions Survey sent by the INE."],
+    ca: ["Bretxa de la pobresa (com de lluny queden els pobres del llindar)", "Quant els falta a les persones en risc de pobresa per arribar al llindar: la distància entre els seus ingressos medians i el llindar (60 % de la mediana), en percentatge del llindar. Ho calcula Eurostat amb l'Enquesta de Condicions de Vida que li envia l'INE."],
+    gl: ["Fenda da pobreza (o lonxe que quedan os pobres do limiar)", "Canto lles falta ás persoas en risco de pobreza para chegar ao limiar: a distancia entre os seus ingresos medianos e o limiar (60 % da mediana), en porcentaxe do limiar. Calcúlao Eurostat coa Enquisa de Condicións de Vida que lle envía o INE."],
+    eu: ["Pobreziaren arrakala (pobreak atalasetik zein urrun dauden)", "Pobrezia-arriskuan daudenei atalasera iristeko falta zaiena: haien diru-sarrera medianoaren eta atalasearen (medianaren % 60) arteko tartea, atalasearen ehunekotan. Eurostatek kalkulatzen du INEk bidaltzen dion Bizi Baldintzen Inkestarekin."],
+  },
+  "renta-40-mas-pobre-pct": {
+    en: ["Income share of the bottom 40%", "Share of all household disposable income received by the 40% of the population with the lowest incomes (per consumption unit). With an equal split it would be 40%. Calculated by Eurostat from the Living Conditions Survey sent by the INE."],
+    ca: ["Part de la renda que arriba al 40 % amb menys ingressos", "Percentatge de tota la renda disponible de les llars que s'emporta el 40 % de la població amb menys ingressos (per unitat de consum). Si el repartiment fos igual, seria el 40 %. Ho calcula Eurostat amb l'Enquesta de Condicions de Vida que li envia l'INE."],
+    gl: ["Parte da renda que chega ao 40 % con menos ingresos", "Porcentaxe de toda a renda dispoñible dos fogares que leva o 40 % da poboación con menos ingresos (por unidade de consumo). Se o reparto fose igual, sería o 40 %. Calcúlao Eurostat coa Enquisa de Condicións de Vida que lle envía o INE."],
+    eu: ["Diru-sarrera gutxien dituen % 40ari iristen zaion errenta", "Diru-sarrera gutxien dituen biztanleriaren % 40ak etxeen errenta erabilgarri osotik hartzen duen ehunekoa (kontsumo-unitateko). Banaketa berdina balitz, % 40 izango litzateke. Eurostatek kalkulatzen du INEk bidaltzen dion Bizi Baldintzen Inkestarekin."],
+  },
 } satisfies Record<string, Fila>;

@@ -408,6 +408,12 @@ const TOPICS: Topic[] = [
   { k: ['dinero que espana paga a la ue', 'dinero que paga espana a la ue', 'pagos a la ue en la balanza de pagos'], ids: ['balanza-pagos-ue', 'balanza-flujos-ue'] },
   { k: ['saldo del dinero que va y viene de la ue', 'flujos con la ue en la balanza de pagos'], ids: ['balanza-flujos-ue', 'balanza-ingresos-ue', 'balanza-pagos-ue'] },
   { k: ['cuantos bancos hay', 'numero de bancos', 'numero de entidades de credito', 'cuantas entidades de credito hay'], ids: ['numero-entidades-credito', 'numero-bancos-espanoles', 'numero-sucursales-bancos-extranjeros', 'numero-entidades-deposito'] },
+  { k: ['cuantas camas de uci hay', 'camas de uci', 'camas de cuidados intensivos', 'plazas de uci'], ids: ['camas-uci-100mil'] },
+  { k: ['cuantos psiquiatras hay', 'psiquiatras', 'numero de psiquiatras'], ids: ['psiquiatras-100mil'] },
+  { k: ['cuantos pediatras hay', 'pediatras', 'numero de pediatras'], ids: ['pediatras-100mil'] },
+  { k: ['cuantos medicos de familia hay', 'medicos de familia', 'medicos de cabecera'], ids: ['medicos-familia-100mil'] },
+  { k: ['cuantos policias hay', 'numero de policias', 'policias por habitante'], ids: ['policias-100mil'] },
+  { k: ['cuantos jueces hay', 'numero de jueces', 'jueces por habitante'], ids: ['jueces-100mil'] },
   { k: ['tarjetas revolving', 'interes de las tarjetas', 'tipo de interes de las tarjetas', 'tae de las tarjetas'], ids: ['tipo-tarjetas-credito'] },
   { k: ['presupuesto de la ue', 'contribuyente neto', 'cuanto aporta espana a la ue', 'cuanto recibe espana de la ue', 'saldo con la ue', 'fondos europeos', 'dinero de europa', 'next generation'], ids: ['ue-saldo-presupuesto', 'ue-saldo-con-ngeu', 'ue-gasto-espana', 'ue-ngeu-espana', 'ue-aportacion-espana'] },
   { k: ['sueldo del alcalde', 'sueldo alcalde', 'cuanto cobra el alcalde', 'cuanto gana el alcalde', 'salario del alcalde', 'sueldo de los alcaldes', 'alcaldes que mas cobran'], ids: ['sueldo-alcalde'] },
@@ -947,6 +953,8 @@ const TOPICS: Topic[] = [
   { k: ['base de cotizacion por comunidad', 'base de cotizacion por comunidades', 'base media de cotizacion por comunidad autonoma'], ids: ['base-cotizacion-media', 'base-cotizacion-media-autonomos'] },
   { k: ['pobreza discapacidad', 'pobreza y discapacidad', 'pobreza de las personas con discapacidad', 'discapacidad y exclusion', 'discapacidad en riesgo de pobreza'], ids: ['pobreza-exclusion-discapacidad'] },
   { k: ['gasto en discapacidad', 'gasto discapacidad', 'prestaciones por discapacidad', 'gasto en invalidez'], ids: ['gasto-discapacidad-pib'] },
+  // Sin esta clave, «gasto en prestaciones sociales» acaba en el dato por habitante en vez del peso en el PIB.
+  { k: ['gasto en prestaciones sociales', 'gasto en las prestaciones sociales'], ids: ['gasto-proteccion-social-pib', 'gasto-proteccion-social-habitante'] },
   { k: ['cortas de madera', 'madera cortada', 'madera que se corta', 'tala de arboles', 'produccion de madera'], ids: ['cortas-madera'] },
   { k: ['perdidas por el clima', 'perdidas economicas por el clima', 'danos del cambio climatico', 'coste de los desastres naturales', 'desastres naturales', 'coste de las inundaciones', 'perdidas por fenomenos climaticos', 'danos climaticos'], ids: ['perdidas-clima', 'perdidas-clima-habitante'] },
   { k: ['economia circular', 'tasa de circularidad', 'circularidad', 'materiales reciclados', 'materiales que se reutilizan'], ids: ['tasa-circularidad'] },
@@ -1530,6 +1538,8 @@ export function parse(q: string, ix: AskIndex): Parsed {
 /** Páginas de la web que se piden con estas frases. Solo para el buscador de la web (extrasWeb): no cambian lo que
  *  `parse` entiende, que comparten el chat y el MCP. */
 const PAGINAS_WEB: { k: string[]; t: string; u: string }[] = [
+  // «impuestos» ya lo toman los datos de recaudación: la calculadora va delante por la frase entera.
+  { k: ['a donde van mis impuestos', 'a donde van los impuestos', 'en que se gastan mis impuestos', 'en que se gastan los impuestos', 'recibo de impuestos'], t: 'Tu recibo de impuestos: lo que pagas y a qué se dedica', u: '/calculadoras/recibo-de-impuestos/' },
   { k: ['acertaron las previsiones', 'aciertos de las previsiones', 'fallaron las previsiones', 'errores de las previsiones'], t: '¿Acertaron las previsiones?', u: '/previsiones/aciertos/' },
   { k: ['donde vivir', 'donde se vive mejor', 'donde vivirias mejor', 'donde viviria mejor', 'mejor sitio para vivir', 'mejor lugar para vivir', 'mejor ciudad para vivir', 'donde mudarme', 'a donde mudarme', 'calidad de vida'], t: '¿Dónde vivirías mejor?', u: '/donde-vivir/' },
   { k: ['mapa interactivo', 'mapa de espana', 'en el mapa', 'mapa'], t: 'Mapa de España con datos oficiales', u: '/mapa/' },

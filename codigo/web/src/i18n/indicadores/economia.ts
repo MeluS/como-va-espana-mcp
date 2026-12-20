@@ -1930,4 +1930,16 @@ export default {
     gl: ["Horas traballadas polos asalariados por territorio", "Horas que traballan no ano as persoas por conta allea, en millóns, segundo a Contabilidade Rexional. Cifra de cada comunidade na Contabilidade Rexional do INE; o último ano é un avance."],
     eu: ["Soldatapekoek lan egindako orduak lurraldearen arabera", "Besteren kontura lan egiten dutenek urtean lan egindako orduak, milioika, Eskualde Kontabilitatearen arabera. Erkidego bakoitzaren zifra INEren Eskualde Kontabilitatean; azken urtea aurrerapena da."],
   },
+  "importaciones-paises-pobres-pct": {
+    en: ["Imports from least developed countries", "Share of Spain's imports from outside the EU that come from the UN's least developed countries (such as Bangladesh, Cambodia or Mozambique). Calculated by Eurostat from foreign trade statistics."],
+    ca: ["Compres als països menys desenvolupats", "Part del que Espanya importa de fora de la UE que ve dels països menys desenvolupats de la llista de l'ONU (com Bangladesh, Cambodja o Moçambic). Ho calcula Eurostat amb les estadístiques de comerç exterior."],
+    gl: ["Compras aos países menos desenvolvidos", "Parte do que España importa de fóra da UE que vén dos países menos desenvolvidos da lista da ONU (como Bangladesh, Camboxa ou Mozambique). Calcúlao Eurostat coas estatísticas de comercio exterior."],
+    eu: ["Garapen txikieneko herrialdeei egindako erosketak", "Espainiak EBtik kanpo inportatzen duenetik NBEren zerrendako garapen txikieneko herrialdeetatik (Bangladesh, Kanbodia edo Mozambike, adibidez) datorren zatia. Eurostatek kalkulatzen du kanpo-merkataritzako estatistikekin."],
+  },
+  "investigacion-agraria-publica": {
+    en: ["Public funding for agricultural research", "Money that government budgets allocate in the year to research and development in agriculture, livestock, fishing and forestry. Collected by Eurostat from the R&D budget appropriations Spain reports."],
+    ca: ["Diners públics per a recerca agrària", "Diners que els pressupostos de les administracions dediquen l'any a recerca i desenvolupament en agricultura, ramaderia, pesca i forests. Ho recull Eurostat amb els crèdits pressupostaris d'R+D que li envia Espanya."],
+    gl: ["Diñeiro público para investigación agraria", "Diñeiro que os orzamentos das administracións dedican no ano a investigación e desenvolvemento en agricultura, gandaría, pesca e montes. Recólleo Eurostat cos créditos orzamentarios de I+D que lle envía España."],
+    eu: ["Nekazaritza-ikerketarako diru publikoa", "Administrazioen aurrekontuek urtean nekazaritzako, abeltzaintzako, arrantzako eta mendietako ikerketa eta garapenari ematen dioten dirua. Eurostatek biltzen du Espainiak bidaltzen dizkion I+Gko aurrekontu-kredituekin."],
+  },
 } satisfies Record<string, Fila>;
