@@ -258,6 +258,8 @@ export const TEXTOS_SECCION: Record<string, Cuatro> = {
   'Cuántos trabajan por cuenta ajena': ['How many are employees', "Quants treballen per compte d'altri", 'Cantos traballan por conta allea', 'Zenbatek egiten duten lan besteren kontura'],
   'La temporalidad por sexo y edad': ['Temporary employment by sex and age', 'La temporalitat per sexe i edat', 'A temporalidade por sexo e idade', 'Behin-behinekotasuna, sexuaren eta adinaren arabera'],
   'Asalariados por tipo de contrato': ['Employees by type of contract', 'Assalariats per tipus de contracte', 'Asalariados por tipo de contrato', 'Soldatapekoak, kontratu motaren arabera'],
+  'Por qué dejaron su último empleo': ['Why they left their last job', 'Per què van deixar la seva última feina', 'Por que deixaron o seu último emprego', 'Zergatik utzi zuten azken lana'],
+  'Quiénes querrían trabajar más horas': ['Who would like to work more hours', 'Qui voldria treballar més hores', 'Quen querería traballar máis horas', 'Nork egin nahiko lukeen lan ordu gehiago'],
   'Crecimiento': ['Growth', 'Creixement', 'Crecemento', 'Hazkundea'],
   'Industria y construcción, mes a mes': ['Industry and construction, month by month', 'Indústria i construcció, mes a mes', 'Industria e construción, mes a mes', 'Industria eta eraikuntza, hilabetez hilabete'],
   'Comercio electrónico de las empresas': ['E-commerce by companies', 'Comerç electrònic de les empreses', 'Comercio electrónico das empresas', 'Enpresen merkataritza elektronikoa'],
