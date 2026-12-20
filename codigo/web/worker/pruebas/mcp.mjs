@@ -287,7 +287,7 @@ await caso('consultar_territorio', { lugar: 'España' }, 'aviso', (o) => assert.
 await caso('buscar_indicadores', { seccion: 'servicios-publicos', limite: 100, saltar: 100 }, 'ok', (o) => {
   assert.ok(o.encontrados > 100, `servicios públicos tiene ${o.encontrados}: la prueba necesita una sección de más de 100`);
   assert.equal(o.desde_el, 101, 'no dice desde qué resultado empieza');
-  assert.equal(o.indicadores?.length, o.encontrados - 100, 'la segunda página no trae el resto');
+  assert.equal(o.indicadores?.length, Math.min(100, o.encontrados - 100), 'la segunda página no trae lo que toca');
 });
 await caso('buscar_indicadores', { seccion: 'empleo', limite: 10 }, 'ok', (o) => assert.ok(o.nota?.includes('saltar: 10'), 'la nota no dice cómo ver los siguientes'));
 // «por habitante» lleva también a la población: primero lo que la frase nombra (los médicos, el PIB por habitante).

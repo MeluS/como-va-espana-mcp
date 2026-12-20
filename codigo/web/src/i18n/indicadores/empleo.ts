@@ -4774,4 +4774,52 @@ export default {
     gl: ["Soldo neto de unha parella con dous fillos e dous soldos medios", "O que lle queda ao ano a unha parella con dous fillos e dous soldos medios, despois de pagar o IRPF e as cotizacións e de cobrar as axudas por fillos que lle correspondan. É un caso tipo que calcula Eurostat coas normas de impostos e prestacións de cada ano, non unha media do que cobra a xente."],
     eu: ["Soldata garbia: bi seme-alaba eta batez besteko bi soldata dituen bikotearena", "Urtean geratzen zaiona (bi seme-alaba eta batez besteko bi soldata dituen bikotearena), PFEZa eta kotizazioak ordaindu ondoren eta dagozkion seme-alabengatiko laguntzak jaso ondoren. Eurostatek urte bakoitzeko zerga eta prestazio arauekin kalkulatzen duen kasu-eredua da, ez jendeak kobratzen duenaren batez bestekoa."],
   },
+  "ocupados-pasan-inactividad": {
+    en: ["Workers who leave the labour force", "People aged 16 or over who were working the previous quarter and now neither work nor look for work (retirement, study, caring…), according to the Labour Force Survey, in thousands."],
+    ca: ["Ocupats que deixen de treballar i de buscar feina", "Persones de 16 anys o més que treballaven el trimestre anterior i ara ni treballen ni busquen feina (jubilació, estudis, cures…), segons l'EPA, en milers."],
+    gl: ["Ocupados que deixan de traballar e de buscar", "Persoas de 16 anos ou máis que traballaban o trimestre anterior e agora nin traballan nin buscan emprego (xubilación, estudos, coidados…), segundo a EPA, en miles."],
+    eu: ["Lana utzi eta bilatzeari uzten diotenak", "16 urteko edo gehiagoko pertsonak, BJAren arabera (aurreko hiruhilekoan lanean ari ziren eta orain ez dute lanik egiten ez bilatzen (erretiroa, ikasketak, zaintza…)), milakatan."],
+  },
+  "inactivos-encuentran-empleo": {
+    en: ["Inactive people who start working", "People aged 16 or over who neither worked nor looked for work the previous quarter and now work, according to the Labour Force Survey, in thousands."],
+    ca: ["Inactius que comencen a treballar", "Persones de 16 anys o més que ni treballaven ni buscaven feina el trimestre anterior i ara treballen, segons l'EPA, en milers."],
+    gl: ["Inactivos que comezan a traballar", "Persoas de 16 anos ou máis que nin traballaban nin buscaban emprego o trimestre anterior e agora traballan, segundo a EPA, en miles."],
+    eu: ["Lanean hasten diren inaktiboak", "16 urteko edo gehiagoko pertsonak, BJAren arabera (aurreko hiruhilekoan ez zuten lanik egiten ez bilatzen, eta orain lanean ari dira), milakatan."],
+  },
+  "inactivos-pasan-paro": {
+    en: ["Inactive people who start looking for work", "People aged 16 or over who neither worked nor looked for work the previous quarter and are now looking, according to the Labour Force Survey, in thousands."],
+    ca: ["Inactius que comencen a buscar feina", "Persones de 16 anys o més que ni treballaven ni buscaven feina el trimestre anterior i ara en busquen, segons l'EPA, en milers."],
+    gl: ["Inactivos que comezan a buscar traballo", "Persoas de 16 anos ou máis que nin traballaban nin buscaban emprego o trimestre anterior e agora búscano, segundo a EPA, en miles."],
+    eu: ["Lana bilatzen hasten diren inaktiboak", "16 urteko edo gehiagoko pertsonak, BJAren arabera (aurreko hiruhilekoan ez zuten lanik egiten ez bilatzen, eta orain bilatzen ari dira), milakatan."],
+  },
+  "parados-dejan-buscar": {
+    en: ["Unemployed people who stop looking for work", "People aged 16 or over who were unemployed the previous quarter and are no longer looking for work, according to the Labour Force Survey, in thousands."],
+    ca: ["Aturats que deixen de buscar feina", "Persones de 16 anys o més que eren a l'atur el trimestre anterior i ara ja no busquen feina, segons l'EPA, en milers."],
+    gl: ["Parados que deixan de buscar traballo", "Persoas de 16 anos ou máis que estaban no paro o trimestre anterior e agora xa non buscan emprego, segundo a EPA, en miles."],
+    eu: ["Lana bilatzeari uzten dioten langabeak", "16 urteko edo gehiagoko pertsonak, BJAren arabera (aurreko hiruhilekoan langabezian zeuden eta orain ez dute lanik bilatzen), milakatan."],
+  },
+  "tasa-salida-paro": {
+    en: ["Share of unemployed finding work each quarter", "Out of every 100 people unemployed the previous quarter, how many are working in this one, according to the Labour Force Survey."],
+    ca: ["Aturats que troben feina en un trimestre", "De cada 100 persones a l'atur el trimestre anterior, quantes treballen en aquest, segons l'EPA."],
+    gl: ["Parados que atopan traballo nun trimestre", "De cada 100 persoas no paro o trimestre anterior, cantas traballan neste, segundo a EPA."],
+    eu: ["Hiruhileko batean lana aurkitzen duten langabeak", "Aurreko hiruhilekoan langabezian zeuden 100 pertsonatik zenbat ari diren lanean hiruhileko honetan, BJAren arabera."],
+  },
+  "tasa-salida-paro-hombres": {
+    en: ["Share of unemployed men finding work each quarter", "Out of every 100 men unemployed the previous quarter, how many are working in this one, according to the Labour Force Survey."],
+    ca: ["Aturats que troben feina en un trimestre: homes", "De cada 100 homes a l'atur el trimestre anterior, quants treballen en aquest, segons l'EPA."],
+    gl: ["Parados que atopan traballo nun trimestre: homes", "De cada 100 homes no paro o trimestre anterior, cantos traballan neste, segundo a EPA."],
+    eu: ["Hiruhileko batean lana aurkitzen duten langabeak: gizonak", "Aurreko hiruhilekoan langabezian zeuden 100 gizonetik zenbat ari diren lanean hiruhileko honetan, BJAren arabera."],
+  },
+  "tasa-salida-paro-mujeres": {
+    en: ["Share of unemployed women finding work each quarter", "Out of every 100 women unemployed the previous quarter, how many are working in this one, according to the Labour Force Survey."],
+    ca: ["Aturades que troben feina en un trimestre: dones", "De cada 100 dones a l'atur el trimestre anterior, quantes treballen en aquest, segons l'EPA."],
+    gl: ["Paradas que atopan traballo nun trimestre: mulleres", "De cada 100 mulleres no paro o trimestre anterior, cantas traballan neste, segundo a EPA."],
+    eu: ["Hiruhileko batean lana aurkitzen duten langabeak: emakumeak", "Aurreko hiruhilekoan langabezian zeuden 100 emakumetik zenbat ari diren lanean hiruhileko honetan, BJAren arabera."],
+  },
+  "tasa-perdida-empleo": {
+    en: ["Share of workers becoming unemployed each quarter", "Out of every 100 people working the previous quarter, how many are unemployed in this one, according to the Labour Force Survey."],
+    ca: ["Ocupats que passen a l'atur en un trimestre", "De cada 100 persones que treballaven el trimestre anterior, quantes són a l'atur en aquest, segons l'EPA."],
+    gl: ["Ocupados que pasan ao paro nun trimestre", "De cada 100 persoas que traballaban o trimestre anterior, cantas están no paro neste, segundo a EPA."],
+    eu: ["Hiruhileko batean langabezian geratzen diren langileak", "Aurreko hiruhilekoan lanean ari ziren 100 pertsonatik zenbat dauden langabezian hiruhileko honetan, BJAren arabera."],
+  },
 } satisfies Record<string, Fila>;
