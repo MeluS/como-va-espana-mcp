@@ -87,7 +87,14 @@ export type Fetch =
   /** Suma de los últimos `n` periodos (12 meses, 4 trimestres), para series con mucha estacionalidad. */
   | { kind: "rolling"; of: Fetch; n: number; scale?: number }
   /** Precio medio diario de la electricidad en el mercado mayorista (OMIE). Descarga incremental. */
-  | { kind: "aeat"; tax: "total" | "irpf" | "sociedades" | "iva" | "especiales" }
+  | {
+      kind: "aeat";
+      tax: "total" | "irpf" | "sociedades" | "iva" | "especiales" | "irnr" | "hidrocarburos" | "tabaco" | "alcohol" | "cerveza"
+        | "electricidad" | "envases-plastico" | "primas-seguros" | "trafico-exterior"
+        | "transacciones-financieras" | "servicios-digitales" | "juego" | "medioambientales";
+      /** En millones de euros en vez de miles de millones (impuestos pequeños). */
+      millones?: boolean;
+    }
   | { kind: "embalses"; uso?: "Consuntivo" | "Hidroeléctrico"; cuencas?: boolean }
   | { kind: "cgpj"; file: string; sheet: string; block?: string }
   /** Series trimestrales del informe «Efecto de la crisis en los órganos judiciales» (CGPJ). `sheet` es una expresión regular sobre el nombre de la hoja. */

@@ -106,7 +106,7 @@ async function resumen(ctx, args) {
     tipo: art.tipo ?? 'articulo', generado_con_ia: art.ia === true,
     periodo_informe: art.periodo_informe, periodo_informe_texto: art.periodo_informe_texto, publicado_fuente: art.publicado_fuente,
     graficas_editoriales: art.graficas_editoriales, comparaciones_editoriales: art.comparaciones_editoriales,
-    contexto_indicadores_oficiales: art.contexto_indicadores_oficiales,
+    contexto_indicadores_oficiales: contextoBreve(art.contexto_indicadores_oficiales),
     ...(art.organismo === 'ocu' ? { fuente: { nombre: 'OCU', oficial: false, url: art.url } } : {}),
     enlace: `${SITE}/informes/${art.slug}/`, informe_original: art.fuentes.find((f) => /\.pdf(\?|$)/i.test(f)) ?? art.url,
     como_seguir: `\`informes_de_organismos\` con \`articulo: "${art.slug}"\` da el texto entero, las gráficas y comparaciones disponibles, las series oficiales de contexto y sus fuentes.`,
@@ -121,6 +121,12 @@ async function resumen(ctx, args) {
     datos_actualizados: ix.actualizado, enlace: SITE,
     como_citar: `Datos oficiales de España, con la fuente indicada en cada cifra, ${VIA} (${SITE}).`,
   }), lo_ultimo: ultimoSinRepetir(portadaVigente(P.semana, ctx.ahora)) };
+}
+
+/** El resumen solo anticipa el contexto del informe: cada serie sin sus observaciones (que `informes_de_organismos` da enteras), para no pasar del tope de la respuesta. */
+export function contextoBreve(contexto) {
+  if (!Array.isArray(contexto)) return contexto;
+  return contexto.map(({ puntos: _puntos, ...serie }) => serie);
 }
 
 /** `puntos` ya cuenta cada titular con su periodo, fuente y fechas: la lista `titulares` (la de la portada) lo repetía y pesaba la mitad de la respuesta. */

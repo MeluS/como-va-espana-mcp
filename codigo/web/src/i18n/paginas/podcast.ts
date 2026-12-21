@@ -15,6 +15,7 @@ export const CAPITULOS_PODCAST: Record<string, [string, string, string, string]>
   'La cifra de la semana': ['The figure of the week', 'La xifra de la setmana', 'A cifra da semana', 'Asteko zifra'],
   'También esta semana': ['Also this week', 'També aquesta setmana', 'Tamén esta semana', 'Aste honetan, baita ere'],
   'La luz': ['Electricity', 'La llum', 'A luz', 'Argindarra'],
+  'Leyes nuevas': ['New laws', 'Lleis noves', 'Leis novas', 'Lege berriak'],
   'Publicado esta semana': ['Published this week', 'Publicat aquesta setmana', 'Publicado esta semana', 'Aste honetan argitaratua'],
   'Próximos días': ['Coming days', 'Propers dies', 'Próximos días', 'Datozen egunak'],
   'Cierre': ['Closing', 'Tancament', 'Peche', 'Amaiera'],

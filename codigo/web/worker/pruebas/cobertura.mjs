@@ -625,7 +625,8 @@ const vacio = (v) => v === undefined || v === null || v === '' || (Array.isArray
 // el PR 952 al empezar los territorios), se repite una vez con una conexión nueva: la respuesta se comprueba igual.
 async function traer(url, opts) {
   try { return await fetch(url, opts); } catch (e) {
-    if (e?.cause?.code !== 'UND_ERR_SOCKET') throw e;
+    // Una conexión que el Worker ya cerró tras una pausa: UND_ERR_SOCKET al leer, EPIPE o ECONNRESET al escribir.
+    if (!['UND_ERR_SOCKET', 'EPIPE', 'ECONNRESET'].includes(e?.cause?.code)) throw e;
     await espera(500);
     return fetch(url, opts);
   }
