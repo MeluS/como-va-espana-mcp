@@ -282,6 +282,7 @@ export const UNIDADES: Record<string, [string, string, string, string]> = {
   'índice (2015 = 100)': ['index (2015 = 100)', 'índex (2015 = 100)', 'índice (2015 = 100)', 'indizea (2015 = 100)'],
   'índice (2021 = 100)': ['index (2021 = 100)', 'índex (2021 = 100)', 'índice (2021 = 100)', 'indizea (2021 = 100)'],
   'órdenes': ['orders', 'ordres', 'ordes', 'agindu'],
+  '€ al trimestre': ['€ a quarter', '€ el trimestre', '€ ao trimestre', '€ hiruhilekoan'],
   '€ al año': ['€ a year', '€ l\'any', '€ ao ano', '€ urtean'],
   '€ por crédito': ['€ per credit', '€ per crèdit', '€ por crédito', '€ kredituko'],
   'euros constantes por habitante': ['constant euros per person', 'euros constants per habitant', 'euros constantes por habitante', 'euro konstante biztanleko'],

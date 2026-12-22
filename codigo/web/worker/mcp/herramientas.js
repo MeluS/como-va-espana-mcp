@@ -1778,18 +1778,20 @@ async function compararPresidentes(ctx, args) {
   const quien = (key) => { const p = pres.get(key); return { presidente: p.name, partido: p.party_short, mandato: `${fechaLarga(p.start)} – ${p.end ? fechaLarga(p.end) : 'hoy'}`, anos_en_el_cargo: p.years, lo_que_le_toco: p.ctx }; };
   const aviso = C.aviso;
   if (!args.indicador) {
-    let porArea = {};
+    const porArea = {};
     for (const i of C.inds) (porArea[i.ar] ??= []).push({ id: i.id, nombre: i.n });
-    // Con más de mil datos comparables, la lista con nombres no cabe en una respuesta: van solo los identificadores.
-    const soloIds = JSON.stringify(porArea).length > 40_000;
-    if (soloIds) porArea = Object.fromEntries(Object.entries(porArea).map(([a, l]) => [a, l.map((x) => x.id)]));
+    // Con más de dos mil datos comparables, la lista entera no cabe en una respuesta: van los primeros de cada área y cuántos son.
+    const POR_AREA = 25;
+    const enTotal = Object.fromEntries(Object.entries(porArea).map(([a, l]) => [a, l.length]));
+    const recortada = Object.values(enTotal).some((n) => n > POR_AREA);
+    for (const a of Object.keys(porArea)) porArea[a] = porArea[a].slice(0, POR_AREA);
     return {
       aviso_de_contexto: aviso,
       presidentes: B.presidents.map((p) => quien(p.key)),
       tabla_de_mandatos: B.table.map((row) => ({ dato: row.label, indicador: row.id, ...Object.fromEntries(B.presidents.map((p) => [p.short, row.cells[p.key]])) })),
       como_leer_la_tabla: 'En «A → B», A es el valor al empezar el mandato y B al acabar (o ahora). Los porcentajes sueltos son el cambio en el mandato; «al año», la media anual.',
       indicadores_que_se_pueden_comparar: porArea,
-      ...(soloIds ? { nota_indicadores: `Son ${C.inds.length}, por áreas y solo con su identificador, que ya dice cuál es; el nombre lo da \`buscar_indicadores\`.` } : {}),
+      ...(recortada ? { indicadores_en_total: enTotal, nota_indicadores: `Son ${C.inds.length}; aquí van los ${POR_AREA} primeros de cada área. Los demás se encuentran con \`buscar_indicadores\` (por \`consulta\` o por \`seccion\`) y se comparan igual, con su \`id\` en \`indicador\`.` } : {}),
       como_seguir: 'Pasa `indicador` para ver uno de ellos con cada presidente. `balance_presidente` da el balance entero de uno.',
       reglas: REGLAS, metodo: METODO, enlace: `${SITE}/balance/comparar/`, ...enLenguas(args.idioma, compararHref),
       como_citar: `Comparativa de mandatos con datos oficiales, ${VIA} (${SITE}/balance/comparar/). ${aviso}`,

@@ -1022,7 +1022,9 @@ await caso('consultar_territorio', { lugar: 'Ourense', tipo: 'provincia', indica
 await caso('comparar_presidentes', {}, 'ok', (o) => {
   const l = Object.values(o.indicadores_que_se_pueden_comparar ?? {}).flat();
   assert.ok(l.length > 100 && l.some((x) => (x.id ?? x) === 'tasa-paro'), 'comparativa de presidentes: falta la lista de indicadores');
-  assert.ok(typeof l[0] !== 'string' || /buscar_indicadores/.test(o.nota_indicadores ?? ''), 'comparativa de presidentes: solo identificadores sin decirlo');
+  const enTotal = Object.values(o.indicadores_en_total ?? {}).reduce((a, n) => a + n, 0);
+  assert.ok(l.every((x) => x.id && x.nombre) && (enTotal ? enTotal > l.length && /buscar_indicadores/.test(o.nota_indicadores ?? '') : !o.nota_indicadores), 'comparativa de presidentes: lista recortada sin decirlo');
+  assert.ok(JSON.stringify(o).length < 60_000, 'comparativa de presidentes: la respuesta vuelve a rozar el tope');
 });
 for (const i of ['tasa de paro', 'deuda pública', 'ipc', 'precio de la vivienda', 'pib']) await caso('comparar_presidentes', { indicador: i });
 await caso('comparar_presidentes', { indicador: 'unicornios' }, 'aviso');
