@@ -1034,6 +1034,18 @@ for (const p of ['Sánchez', 'Rajoy', 'Zapatero', 'Aznar', 'pedro sanchez', 'Jos
 await caso('balance_presidente', { presidente: 'González' }, 'ok', (o) => assert.equal(o.presidente?.nombre, 'Felipe González', JSON.stringify(o).slice(0, 300)));
 await caso('balance_presidente', { presidente: 'Sánchez', area: 'empleo', todos: true });
 await caso('balance_presidente', { presidente: 'Rajoy', valoracion: 'peor' });
+// El balance entero de un mandato reciente tiene miles de indicadores y decenas de páginas: la última se tiene que poder
+// pedir. El 22-12-2026 `pagina` admitía hasta 20, este balance tenía 39 y la página 20 mandaba pedir una 21 que se rechazaba.
+let ultimaDelBalance = 1;
+await caso('balance_presidente', { presidente: 'Sánchez', desde_gobierno: '2023', todos: true }, 'ok', (o) => {
+  assert.ok(o.pagina?.de > 1 && o.pagina.siguiente, JSON.stringify(o.pagina));
+  ultimaDelBalance = o.pagina.de;
+});
+await caso('balance_presidente', { presidente: 'Sánchez', desde_gobierno: '2023', todos: true, pagina: ultimaDelBalance }, 'ok', (o) => {
+  assert.equal(o.pagina?.numero, ultimaDelBalance);
+  assert.ok(!o.pagina.siguiente && o.indicadores.length > 0, JSON.stringify(o.pagina));
+});
+await caso('balance_presidente', { presidente: 'Sánchez', desde_gobierno: '2023', todos: true, pagina: ultimaDelBalance + 1 }, 'aviso');
 await caso('balance_presidente', { presidente: 'Sánchez', desde_gobierno: '2023', area: 'Servicios públicos' }, 'ok', (o) => {
   assert.ok(o.pagina?.de > 1 && o.pagina.numero === 1 && o.indicadores.length < o.pagina.indicadores_en_total, JSON.stringify(o.pagina));
 });

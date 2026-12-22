@@ -23,8 +23,12 @@ const URL_MCP = process.env.MCP_URL ?? `${WEB}/mcp`;
 const LOCAL = ['127.0.0.1', 'localhost', '[::1]'].includes(new URL(WEB).hostname);
 const RAIZ = new URL('../../../', import.meta.url).pathname;
 const DIST = path.join(RAIZ, 'web/dist');
-// En producción se hacen unas 200 consultas por minuto para dejar margen al resto del tráfico.
-const PAUSA = LOCAL ? 0 : 300;
+// En producción pasan 200 ms entre el comienzo de una consulta al MCP y el de la siguiente, vayan en fila o a la vez:
+// 300 por minuto, por debajo de las 450 que el servidor deja a cada cliente (worker/mcp/limites.js).
+const PAUSA = LOCAL ? 0 : 200;
+// En producción los indicadores se comprueban de varios en varios. De uno en uno, con 3.600 datos, la prueba pasaba de
+// una hora, `produccion.py` la cortaba a los 15 minutos y la noche se quedó sin ella del 20 al 22-12-2026.
+const PARALELO = Math.max(1, Number(process.env.PARALELO ?? (LOCAL ? 1 : 6)));
 const MUESTRA_MUNICIPIOS = Number(process.env.MUNICIPIOS ?? (LOCAL ? 60 : 12));
 
 // --- Lo que se declara a mano ---------------------------------------------------------------------------------
@@ -590,11 +594,19 @@ const falla = (m) => { fallos.push(m); if (fallos.length <= 60) console.error(`�
 const espera = (ms) => new Promise((r) => setTimeout(r, ms));
 let id = 0;
 const memo = new Map();
+let turno = 0;
+/** Espera a que toque la siguiente consulta: los turnos se reparten al llamar, así que valen también en paralelo. */
+async function esperarTurno() {
+  if (!PAUSA) return;
+  const ahora = Date.now();
+  turno = Math.max(ahora, turno + PAUSA);
+  if (turno > ahora) await espera(turno - ahora);
+}
 
 async function llamar(name, args = {}) {
   const k = `${name} ${JSON.stringify(args)}`;
   if (memo.has(k)) return memo.get(k);
-  if (PAUSA) await espera(PAUSA);
+  await esperarTurno();
   let o = null;
   let error = null;
   for (let intento = 0; intento < 3; intento++) {
@@ -761,14 +773,14 @@ async function indicadores() {
   if (!revision.catalogo || catalogo.o?.version_catalogo !== revision.catalogo ||
       catalogo.o?.total_indicadores !== lista.indicators.length) falla('La revisión, el MCP y la descarga de indicadores no coinciden.');
   const revisadas = LOCAL ? JSON.parse(fs.readFileSync(path.join(RAIZ, 'data/estado/revision-fuentes.json'), 'utf8')).series : {};
-  for (const ind of lista.indicators) {
+  const uno = async (ind) => {
     const r = await llamar('consultar_indicador', { indicador: ind.id, max_puntos: 1 });
-    if (r.error) { falla(`Indicador ${ind.id}: el MCP da error: ${r.error}`); continue; }
+    if (r.error) { falla(`Indicador ${ind.id}: el MCP da error: ${r.error}`); return; }
     const huella = manifiesto.archivos['/datos/' + ind.id + '.json']?.sha256;
     if (!huella || r.o?.integridad?.sha256_json !== huella || r.o.integridad.version_catalogo !== revision.catalogo)
       falla('Huella del JSON distinta en el MCP para ' + ind.id);
     const p = r.o?.ultimo_dato?.periodo_texto;
-    if (!p) { falla(`Indicador ${ind.id}: el MCP no da el periodo del último dato.`); continue; }
+    if (!p) { falla(`Indicador ${ind.id}: el MCP no da el periodo del último dato.`); return; }
     const u = r.o.ultimo_dato;
     const nota = revisadas[ind.id];
     if (nota) {
@@ -783,9 +795,9 @@ async function indicadores() {
     for (const parte of [u.periodo_texto, ind.last.origen?.nombre ?? r.o.fuente?.nombre, r.o.enlace, u.texto?.replace(/ \([^)]*\)$/, '')]) if (!parte || !r.o.como_citar?.includes(parte)) falla(`Indicador ${ind.id}: la cita no conserva cifra, periodo, fuente y enlace.`);
     periodoMcp.set(ind.id, p);
     const html = await pagina(`/indicador/${ind.id}/`);
-    if (!html) { falla(`Indicador ${ind.id}: la web no tiene su ficha.`); continue; }
+    if (!html) { falla(`Indicador ${ind.id}: la web no tiene su ficha.`); return; }
     const m = html.match(/class="ptag ptag-grande[^"]*" title="([^"]*)"/);
-    if (!m) { falla(`Indicador ${ind.id}: su ficha no enseña el periodo con la etiqueta grande.`); continue; }
+    if (!m) { falla(`Indicador ${ind.id}: su ficha no enseña el periodo con la etiqueta grande.`); return; }
     const w = periodoDe(desescapar(m[1]));
     if (!igual(w, p)) falla(`Indicador ${ind.id}: la web enseña ${w} y el MCP da ${p}.`);
     else n++;
@@ -794,7 +806,9 @@ async function indicadores() {
     const rm = r.o?.contexto_historico?.texto ?? null;
     if ((rw ? desescapar(rw[1]) : null) !== rm) falla(`Indicador ${ind.id}: la ficha dice «${rw ? desescapar(rw[1]) : 'nada'}» del récord y el MCP «${rm ?? 'nada'}».`);
     else if (rm) records++;
-  }
+  };
+  const cola = [...lista.indicators];
+  await Promise.all(Array.from({ length: PARALELO }, async () => { for (let ind; (ind = cola.shift());) await uno(ind); }));
   console.log(`Indicadores: ${n} de ${lista.indicators.length} con el mismo valor, unidad, fuente, estado, cita y periodo; ${records} con el mismo récord.`);
 }
 
