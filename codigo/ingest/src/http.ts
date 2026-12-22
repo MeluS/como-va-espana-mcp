@@ -1,6 +1,13 @@
 const UA = "comovaespana-ingest/0.1 (+https://xn--comovaespaa-beb.es)";
 const MAX_ESPERA = 120_000;
 
+// `fetch` manda «accept-language: *» si no se le dice otra cosa, y desde diciembre de 2026 el servicio SDMX de la OCDE
+// contesta a eso con un error 500 (con «en», o sin la cabecera, da el dato). A las demás fuentes no se les cambia nada.
+export function cabeceras(url: string): Record<string, string> {
+  const base = { "user-agent": UA, accept: "application/json, text/csv;q=0.9, */*;q=0.5" };
+  return new URL(url).hostname === "sdmx.oecd.org" ? { ...base, "accept-language": "en" } : base;
+}
+
 function esperaIndicada(valor: string | null): number {
   if (!valor) return 0;
   if (/^\d+$/.test(valor)) return Number(valor) * 1000;
@@ -27,7 +34,7 @@ async function descargar<T>(url: string, tries: number, leer: (r: Response) => P
     let espera = 1500 * 2 ** i;
     try {
       const res = await fetch(url, {
-        headers: { "user-agent": UA, accept: "application/json, text/csv;q=0.9, */*;q=0.5" },
+        headers: cabeceras(url),
         signal: AbortSignal.timeout(300_000),
       });
       if (res.ok) {
