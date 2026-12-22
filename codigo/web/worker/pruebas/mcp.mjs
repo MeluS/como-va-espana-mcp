@@ -1039,7 +1039,8 @@ await caso('balance_presidente', { presidente: 'Sánchez', desde_gobierno: '2023
 });
 await caso('balance_presidente', { presidente: 'Sánchez', desde_gobierno: '2023', area: 'Servicios públicos', pagina: 2 }, 'ok', (o) => assert.equal(o.pagina?.numero, 2));
 await caso('balance_presidente', { presidente: 'Sánchez', desde_gobierno: '2023', area: 'Servicios públicos', pagina: 20 }, 'aviso');
-await caso('balance_presidente', { presidente: 'Rajoy', area: 'Cuentas públicas', pagina: 2 }, 'aviso');
+// Una lista que cabe entera no tiene página 2. Con González, que tiene pocos datos: las de los demás crecen con el catálogo.
+await caso('balance_presidente', { presidente: 'González', area: 'Cuentas públicas', pagina: 2 }, 'aviso');
 await caso('balance_presidente', { presidente: 'Franco' }, 'aviso');
 await caso('proximas_publicaciones', {});
 await caso('proximas_publicaciones', { dias: 60 });

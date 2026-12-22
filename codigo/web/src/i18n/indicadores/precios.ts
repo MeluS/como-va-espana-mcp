@@ -1415,4 +1415,16 @@ export default {
     gl: ["Inflación sen os cambios de impostos", "Suba anual dos prezos se os impostos (IVE, impostos especiais) non cambiasen. A diferenza coa inflación xeral é o que moveron os prezos as subas ou baixadas de impostos."],
     eu: ["Inflazioa zerga-aldaketarik gabe", "Prezioen urteko igoera, zergak (BEZa, zerga bereziak) aldatu izan ez balira. Inflazio orokorrarekiko aldea zerga-igoerek edo -jaitsierek prezioak zenbat mugitu dituzten da."],
   },
+  "precio-cajetilla-tabaco": {
+    en: ["Average price of a pack of cigarettes", "What a pack of cigarettes costs on average at the tobacconist's, taxes included. In mainland Spain and the Balearic Islands: this tax does not apply in the Canary Islands, Ceuta and Melilla."],
+    ca: ["Preu mitjà d'un paquet de tabac", "El que costa de mitjana un paquet de cigarrets a l'estanc, amb impostos. A la Península i les Balears: a Canàries, Ceuta i Melilla aquest impost no s'aplica."],
+    gl: ["Prezo medio dunha caixa de tabaco", "O que custa de media unha caixa de cigarros no estanco, con impostos. Na Península e Baleares: en Canarias, Ceuta e Melilla este imposto non se aplica."],
+    eu: ["Tabako-pakete baten batez besteko prezioa", "Zigarro-pakete batek estankoan batez beste balio duena, zergak barne. Penintsulan eta Balearretan: Kanarietan, Ceutan eta Melillan ez da zerga hau aplikatzen."],
+  },
+  "precio-coche-nuevo-sin-impuestos": {
+    en: ["Average price of a new car, before tax", "What a car registered for the first time costs on average, without VAT or registration tax. VAT at 21% adds 210 euros per 1,000. The Basque Country and Navarre are not included."],
+    ca: ["Preu mitjà d'un cotxe nou, sense impostos", "El que costa de mitjana un cotxe que es matricula per primera vegada, sense l'IVA ni l'impost de matriculació. Amb l'IVA del 21 % són uns 210 euros més per cada 1.000. Sense el País Basc ni Navarra."],
+    gl: ["Prezo medio dun coche novo, sen impostos", "O que custa de media un coche que se matricula por primeira vez, sen o IVE nin o imposto de matriculación. Co IVE do 21 % son uns 210 euros máis por cada 1.000. Sen o País Vasco nin Navarra."],
+    eu: ["Auto berri baten batez besteko prezioa, zergarik gabe", "Lehen aldiz matrikulatzen den auto batek batez beste balio duena, BEZik eta matrikulazio-zergarik gabe. % 21eko BEZarekin, 210 euro gehiago 1.000 euro bakoitzeko. Euskadi eta Nafarroa gabe."],
+  },
 } satisfies Record<string, Fila>;
