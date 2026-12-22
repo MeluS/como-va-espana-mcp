@@ -39,6 +39,14 @@ const SS: T4 = {
   gl: 'con todo o sistema: INSS, Instituto Social da Mariña e mutuas.',
   eu: 'sistema osoarekin: INSS, Itsasoko Gizarte Institutua eta mutuak.',
 };
+// La Seguridad Social revisó la estadística de incapacidad temporal el 21-12-2026 y lo anterior quedó como archivo que
+// acaba en septiembre de 2026; la serie recalculada desde 2018 está anunciada. Se quita al pasar a la metodología nueva.
+const IT_ANTIGUA: T4 = {
+  en: "Social Security changed how it calculates this statistic on 21 December 2026 and has not yet published the recalculated series: these figures follow the previous method, which ends in September 2026.",
+  ca: "La Seguretat Social va canviar la manera de calcular aquesta estadística el 21 de desembre de 2026 i encara no ha publicat la sèrie recalculada: aquestes xifres són les de la metodologia anterior, que acaba el setembre de 2026.",
+  gl: "A Seguridade Social cambiou a forma de calcular esta estatística o 21 de decembro de 2026 e aínda non publicou a serie recalculada: estas cifras son as da metodoloxía anterior, que remata en setembro de 2026.",
+  eu: "Gizarte Segurantzak estatistika hau kalkulatzeko modua aldatu zuen 2026ko abenduaren 21ean, eta oraindik ez du serie birkalkulatua argitaratu: zifra hauek aurreko metodologiarenak dira, 2026ko irailean amaitzen dena.",
+};
 const MILES: T4 = { en: 'in thousands.', ca: 'en milers.', gl: 'en miles.', eu: 'milakatan.' };
 const SECTOR = (n: [string, string, string, string], que: [string, string, string, string]): Fila => ({
   en: [`Employed in ${n[0]}`, `People working in ${que[0]}, ${MILES.en}`],
@@ -211,22 +219,22 @@ export default {
     eu: ["Lanean hildakoak 100.000 langileko", `Lanaldian izandako lan-istripu hilgarriak, lan-istripuen estaldura duten Gizarte Segurantzako 100.000 afiliatuko (Lan Ministerioak kalkulatzen duen intzidentzia-indizea). Tamaina desberdineko erkidegoak eta probintziak alderatzeko aukera ematen du, nahiz eta txikietan asko igo eta jaisten den urte batetik bestera, kasu gutxi direlako. ${AUTONOMOS.eu.replace('zenean:', 'zenean (2,5 milioi langile baino gehiago):')}`],
   },
   "bajas-incidencia": {
-    en: ["New sick leaves", `Sick leaves due to illness or accident (temporary incapacity) starting in the month per 1,000 protected workers, counting common ones and those due to workplace accidents or occupational diseases. It is the incidence published by Social Security, ${SS.en} It rises every winter with the flu.`],
-    ca: ["Baixes laborals noves", `Baixes per malaltia o accident (incapacitat temporal) que comencen durant el mes per cada 1.000 treballadors protegits, comptant les comunes i les d'accident de treball o malaltia professional. És la incidència que publica la Seguretat Social, ${SS.ca} Puja cada hivern amb la grip.`],
-    gl: ["Baixas laborais novas", `Baixas por enfermidade ou accidente (incapacidade temporal) que comezan no mes por cada 1.000 traballadores protexidos, contando as comúns e as de accidente de traballo ou enfermidade profesional. É a incidencia que publica a Seguridade Social, ${SS.gl} Sobe cada inverno coa gripe.`],
-    eu: ["Lan-baja berriak", `Hilean hasten diren gaixotasun edo istripuagatiko bajak (aldi baterako ezintasuna) babestutako 1.000 langileko, arruntak eta lan-istripu edo gaixotasun profesionalagatikoak kontuan hartuta. Gizarte Segurantzak argitaratzen duen intzidentzia da, ${SS.eu} Neguero igotzen da gripearekin.`],
+    en: ["New sick leaves", `Sick leaves due to illness or accident (temporary incapacity) starting in the month per 1,000 protected workers, counting common ones and those due to workplace accidents or occupational diseases. It is the incidence published by Social Security, ${SS.en} It rises every winter with the flu. ${IT_ANTIGUA.en}`],
+    ca: ["Baixes laborals noves", `Baixes per malaltia o accident (incapacitat temporal) que comencen durant el mes per cada 1.000 treballadors protegits, comptant les comunes i les d'accident de treball o malaltia professional. És la incidència que publica la Seguretat Social, ${SS.ca} Puja cada hivern amb la grip. ${IT_ANTIGUA.ca}`],
+    gl: ["Baixas laborais novas", `Baixas por enfermidade ou accidente (incapacidade temporal) que comezan no mes por cada 1.000 traballadores protexidos, contando as comúns e as de accidente de traballo ou enfermidade profesional. É a incidencia que publica a Seguridade Social, ${SS.gl} Sobe cada inverno coa gripe. ${IT_ANTIGUA.gl}`],
+    eu: ["Lan-baja berriak", `Hilean hasten diren gaixotasun edo istripuagatiko bajak (aldi baterako ezintasuna) babestutako 1.000 langileko, arruntak eta lan-istripu edo gaixotasun profesionalagatikoak kontuan hartuta. Gizarte Segurantzak argitaratzen duen intzidentzia da, ${SS.eu} Neguero igotzen da gripearekin. ${IT_ANTIGUA.eu}`],
   },
   "bajas-prevalencia": {
-    en: ["Workers on sick leave", `Workers still on sick leave due to illness or accident (temporary incapacity) on the last day of the month per 1,000 protected workers. It is the prevalence published by Social Security, ${SS.en}`],
-    ca: ["Treballadors de baixa", `Treballadors que continuen de baixa per malaltia o accident (incapacitat temporal) l'últim dia del mes per cada 1.000 treballadors protegits. És la prevalença que publica la Seguretat Social, ${SS.ca}`],
-    gl: ["Traballadores de baixa", `Traballadores que seguen de baixa por enfermidade ou accidente (incapacidade temporal) o último día do mes por cada 1.000 traballadores protexidos. É a prevalencia que publica a Seguridade Social, ${SS.gl}`],
-    eu: ["Bajan dauden langileak", `Hilabeteko azken egunean gaixotasun edo istripuagatik (aldi baterako ezintasuna) bajan jarraitzen duten langileak, babestutako 1.000 langileko. Gizarte Segurantzak argitaratzen duen prebalentzia da, ${SS.eu}`],
+    en: ["Workers on sick leave", `Workers still on sick leave due to illness or accident (temporary incapacity) on the last day of the month per 1,000 protected workers. It is the prevalence published by Social Security, ${SS.en} ${IT_ANTIGUA.en}`],
+    ca: ["Treballadors de baixa", `Treballadors que continuen de baixa per malaltia o accident (incapacitat temporal) l'últim dia del mes per cada 1.000 treballadors protegits. És la prevalença que publica la Seguretat Social, ${SS.ca} ${IT_ANTIGUA.ca}`],
+    gl: ["Traballadores de baixa", `Traballadores que seguen de baixa por enfermidade ou accidente (incapacidade temporal) o último día do mes por cada 1.000 traballadores protexidos. É a prevalencia que publica a Seguridade Social, ${SS.gl} ${IT_ANTIGUA.gl}`],
+    eu: ["Bajan dauden langileak", `Hilabeteko azken egunean gaixotasun edo istripuagatik (aldi baterako ezintasuna) bajan jarraitzen duten langileak, babestutako 1.000 langileko. Gizarte Segurantzak argitaratzen duen prebalentzia da, ${SS.eu} ${IT_ANTIGUA.eu}`],
   },
   "bajas-duracion": {
-    en: ["Average length of sick leave", `Days that sick leaves due to illness or accident (temporary incapacity) ending in the month lasted on average, according to Social Security, ${SS.en}`],
-    ca: ["Durada mitjana de les baixes laborals", `Dies que van durar de mitjana les baixes per malaltia o accident (incapacitat temporal) que van acabar durant el mes, segons la Seguretat Social, ${SS.ca}`],
-    gl: ["Duración media das baixas laborais", `Días que duraron de media as baixas por enfermidade ou accidente (incapacidade temporal) que remataron no mes, segundo a Seguridade Social, ${SS.gl}`],
-    eu: ["Lan-bajen batez besteko iraupena", `Hilean amaitutako gaixotasun edo istripuagatiko bajek (aldi baterako ezintasuna) batez beste iraun zituzten egunak, Gizarte Segurantzaren arabera, ${SS.eu}`],
+    en: ["Average length of sick leave", `Days that sick leaves due to illness or accident (temporary incapacity) ending in the month lasted on average, according to Social Security, ${SS.en} ${IT_ANTIGUA.en}`],
+    ca: ["Durada mitjana de les baixes laborals", `Dies que van durar de mitjana les baixes per malaltia o accident (incapacitat temporal) que van acabar durant el mes, segons la Seguretat Social, ${SS.ca} ${IT_ANTIGUA.ca}`],
+    gl: ["Duración media das baixas laborais", `Días que duraron de media as baixas por enfermidade ou accidente (incapacidade temporal) que remataron no mes, segundo a Seguridade Social, ${SS.gl} ${IT_ANTIGUA.gl}`],
+    eu: ["Lan-bajen batez besteko iraupena", `Hilean amaitutako gaixotasun edo istripuagatiko bajek (aldi baterako ezintasuna) batez beste iraun zituzten egunak, Gizarte Segurantzaren arabera, ${SS.eu} ${IT_ANTIGUA.eu}`],
   },
   "accidentes-trabajo-incidencia": {
     en: ["Workplace accidents per 100,000 workers", `Workplace accidents with sick leave during working hours per 100,000 workers registered with Social Security with occupational accident cover, as an annual average (Ministry of Labour incidence rate). It does not count commuting accidents (in itinere) or those without sick leave. ${AUTONOMOS.en}`],
@@ -3473,10 +3481,10 @@ export default {
     eu: ["Urteko batez besteko soldata aldi baterako kontratuarekin", "Soldatapeko baten urteko batez besteko irabazi gordina (aldi baterako kontratuarekin), INEren Soldata Egituraren Urteko Inkestaren arabera."],
   },
   "salario-anual-edad-menos-20": {
-    en: ["Average annual wage of under-20s", "Average gross annual earnings of an employee of under-20s, according to the INE's Annual Wage Structure Survey."],
-    ca: ["Salari mitjà anual dels menors de 20 anys", "Guany brut mitjà a l'any d'un assalariat dels menors de 20 anys, segons l'Enquesta Anual d'Estructura Salarial de l'INE."],
-    gl: ["Salario medio anual dos menores de 20 anos", "Ganancia bruta media ao ano dun asalariado dos menores de 20 anos, segundo a Enquisa Anual de Estrutura Salarial do INE."],
-    eu: ["Urteko batez besteko soldata 20 urtetik beherakoena", "Soldatapeko baten urteko batez besteko irabazi gordina (20 urtetik beherakoena), INEren Soldata Egituraren Urteko Inkestaren arabera."],
+    en: ["Average annual wage of under-20s", "Average gross annual earnings of an employee of under-20s, according to the INE's Annual Wage Structure Survey. In the years when the sample is between 100 and 500 people (2011 to 2017, 2020 and 2021), the INE warns that the figure is not very precise."],
+    ca: ["Salari mitjà anual dels menors de 20 anys", "Guany brut mitjà a l'any d'un assalariat dels menors de 20 anys, segons l'Enquesta Anual d'Estructura Salarial de l'INE. Els anys en què la mostra és d'entre 100 i 500 persones (del 2011 al 2017, el 2020 i el 2021), l'INE avisa que la xifra és poc precisa."],
+    gl: ["Salario medio anual dos menores de 20 anos", "Ganancia bruta media ao ano dun asalariado dos menores de 20 anos, segundo a Enquisa Anual de Estrutura Salarial do INE. Nos anos en que a mostra é de entre 100 e 500 persoas (de 2011 a 2017, 2020 e 2021), o INE avisa de que a cifra é pouco precisa."],
+    eu: ["Urteko batez besteko soldata 20 urtetik beherakoena", "Soldatapeko baten urteko batez besteko irabazi gordina (20 urtetik beherakoena), INEren Soldata Egituraren Urteko Inkestaren arabera. Lagina 100 eta 500 pertsona artekoa den urteetan (2011tik 2017ra, 2020an eta 2021ean), INEk ohartarazten du zifra ez dela oso zehatza."],
   },
   "salario-anual-edad-20-24": {
     en: ["Average annual wage of employees aged 20 to 24", "Average gross annual earnings of an employee of employees aged 20 to 24, according to the INE's Annual Wage Structure Survey."],
@@ -3569,10 +3577,10 @@ export default {
     eu: ["Urteko batez besteko soldata soldatapeko amerikarrena", "Soldatapeko baten urteko batez besteko irabazi gordina (soldatapeko amerikarrena), INEren Soldata Egituraren Urteko Inkestaren arabera."],
   },
   "salario-anual-nacionalidad-otros-paises": {
-    en: ["Average annual wage of employees from other countries", "Average gross annual earnings of an employee of employees from other countries, according to the INE's Annual Wage Structure Survey."],
-    ca: ["Salari mitjà anual dels assalariats d'altres països", "Guany brut mitjà a l'any d'un assalariat dels assalariats d'altres països, segons l'Enquesta Anual d'Estructura Salarial de l'INE."],
-    gl: ["Salario medio anual dos asalariados doutros países", "Ganancia bruta media ao ano dun asalariado dos asalariados doutros países, segundo a Enquisa Anual de Estrutura Salarial do INE."],
-    eu: ["Urteko batez besteko soldata beste herrialde batzuetako soldatapekoena", "Soldatapeko baten urteko batez besteko irabazi gordina (beste herrialde batzuetako soldatapekoena), INEren Soldata Egituraren Urteko Inkestaren arabera."],
+    en: ["Average annual wage of employees from other countries", "Average gross annual earnings of an employee of employees from other countries, according to the INE's Annual Wage Structure Survey. In the years when the sample is between 100 and 500 people (2008 to 2016), the INE warns that the figure is not very precise."],
+    ca: ["Salari mitjà anual dels assalariats d'altres països", "Guany brut mitjà a l'any d'un assalariat dels assalariats d'altres països, segons l'Enquesta Anual d'Estructura Salarial de l'INE. Els anys en què la mostra és d'entre 100 i 500 persones (del 2008 al 2016), l'INE avisa que la xifra és poc precisa."],
+    gl: ["Salario medio anual dos asalariados doutros países", "Ganancia bruta media ao ano dun asalariado dos asalariados doutros países, segundo a Enquisa Anual de Estrutura Salarial do INE. Nos anos en que a mostra é de entre 100 e 500 persoas (de 2008 a 2016), o INE avisa de que a cifra é pouco precisa."],
+    eu: ["Urteko batez besteko soldata beste herrialde batzuetako soldatapekoena", "Soldatapeko baten urteko batez besteko irabazi gordina (beste herrialde batzuetako soldatapekoena), INEren Soldata Egituraren Urteko Inkestaren arabera. Lagina 100 eta 500 pertsona artekoa den urteetan (2008tik 2016ra), INEk ohartarazten du zifra ez dela oso zehatza."],
   },
   "asalariados-smi-hasta-1": {
     en: ["Employees earning up to 1 minimum wages", "Share of employees whose annual earnings are up to 1 times the year's national minimum wage."],
