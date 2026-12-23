@@ -43,7 +43,7 @@ It is in [Claude's connector directory](https://claude.ai/directory/connectors/c
 
 ## What it is
 
-[¿Cómo va España?](https://comovaespana.es) ("How is Spain doing?") brings together the country's official data on a single website, without opinion: <!-- inicio:n_en -->3630+<!-- fin:n_en --> indicators with their full history, the figure for every municipality, province and region, the comparison with the European Union, each Prime Minister's record, the Government, Congress, elections, polls, the CIS, the laws in the BOE and the state budget.
+[¿Cómo va España?](https://comovaespana.es) ("How is Spain doing?") brings together the country's official data on a single website, without opinion: <!-- inicio:n_en -->3760<!-- fin:n_en --> indicators with their full history, the figure for every municipality, province and region, the comparison with the European Union, each Prime Minister's record, the Government, Congress, elections, polls, the CIS, the laws in the BOE and the state budget.
 
 The MCP server gives all of that to your assistant. Instead of answering from memory, it looks up today's figure and tells you where it comes from.
 
@@ -69,9 +69,9 @@ The MCP server gives all of that to your assistant. Instead of answering from me
 The list is rebuilt every day from the server itself, so it always matches what it gives.
 
 <!-- inicio:datos -->
-**3638 indicators** in 14 sections. Click a section to see its indicators, their official source, how often they are published, since when there is a series and at which levels they are given. Each name links to its page on the website, with the latest value and its period. Indicator and source names are in Spanish, as the server gives them.
+**3760 indicators** in 14 sections. Click a section to see its indicators, their official source, how often they are published, since when there is a series and at which levels they are given. Each name links to its page on the website, with the latest value and its period. Indicator and source names are in Spanish, as the server gives them.
 
-<details><summary><b>Employment</b> (889)</summary>
+<details><summary><b>Employment</b> (901)</summary>
 
 | Indicator | Source | Frequency | Since | Also by |
 |---|---|---|---|---|
@@ -745,6 +745,18 @@ The list is rebuilt every day from the server itself, so it always matches what 
 | [Bajas de demandas de empleo](https://comovaespana.es/indicador/bajas-demandas-empleo/) | SEPE, Estadística de demandantes de empleo, puestos de trabajo y colocaciones (el último mes, de su estadística mensual; la serie larga, vía Banco de España, Boletín Estadístico 24.16) | monthly | 2005-05 | Spain |
 | [Puestos de trabajo ofrecidos a los servicios públicos de empleo](https://comovaespana.es/indicador/puestos-trabajo-ofrecidos/) | SEPE, Estadística de demandantes de empleo, puestos de trabajo y colocaciones (el último mes, de su estadística mensual; la serie larga, vía Banco de España, Boletín Estadístico 24.16) | monthly | 2005-05 | Spain |
 | [Colocaciones registradas](https://comovaespana.es/indicador/colocaciones/) | SEPE, Estadística de demandantes de empleo, puestos de trabajo y colocaciones (el último mes, de su estadística mensual; la serie larga, vía Banco de España, Boletín Estadístico 24.16) | monthly | 2005-05 | Spain |
+| [Subida del salario anual de quienes siguen trabajando](https://comovaespana.es/indicador/subida-sueldo-siguen-trabajando/) | Agencia Tributaria, Movilidad del mercado de trabajo en las fuentes tributarias | annual | 2014 | region, province |
+| [Subida del salario anual de quienes siguen trabajando, de 18 a 25 años](https://comovaespana.es/indicador/subida-sueldo-siguen-trabajando-18-25/) | Agencia Tributaria, Movilidad del mercado de trabajo en las fuentes tributarias | annual | 2016 | Spain |
+| [Subida del salario anual de quienes siguen trabajando, de 26 a 35 años](https://comovaespana.es/indicador/subida-sueldo-siguen-trabajando-26-35/) | Agencia Tributaria, Movilidad del mercado de trabajo en las fuentes tributarias | annual | 2016 | Spain |
+| [Subida del salario anual de quienes siguen trabajando, de 36 a 45 años](https://comovaespana.es/indicador/subida-sueldo-siguen-trabajando-36-45/) | Agencia Tributaria, Movilidad del mercado de trabajo en las fuentes tributarias | annual | 2016 | Spain |
+| [Subida del salario anual de quienes siguen trabajando, de 46 a 55 años](https://comovaespana.es/indicador/subida-sueldo-siguen-trabajando-46-55/) | Agencia Tributaria, Movilidad del mercado de trabajo en las fuentes tributarias | annual | 2016 | Spain |
+| [Subida del salario anual de quienes siguen trabajando, de 56 a 65 años](https://comovaespana.es/indicador/subida-sueldo-siguen-trabajando-56-65/) | Agencia Tributaria, Movilidad del mercado de trabajo en las fuentes tributarias | annual | 2016 | Spain |
+| [Personas que empiezan a cobrar un salario](https://comovaespana.es/indicador/nuevos-asalariados-hacienda/) | Agencia Tributaria, Movilidad del mercado de trabajo en las fuentes tributarias | annual | 2014 | region, province |
+| [Asalariados que el año anterior no lo eran](https://comovaespana.es/indicador/nuevos-asalariados-hacienda-pct/) | Agencia Tributaria, Movilidad del mercado de trabajo en las fuentes tributarias | annual | 2014 | region, province |
+| [Asalariados que al año siguiente ya no cobran un salario](https://comovaespana.es/indicador/dejan-ser-asalariados-pct/) | Agencia Tributaria, Movilidad del mercado de trabajo en las fuentes tributarias | annual | 2014 | region, province |
+| [Asalariados que llegan de otra comunidad](https://comovaespana.es/indicador/llegan-asalariados-otra-comunidad/) | Agencia Tributaria, Movilidad del mercado de trabajo en las fuentes tributarias | annual | 2014 | region, province |
+| [Asalariados que se van a otra comunidad](https://comovaespana.es/indicador/asalariados-cambian-comunidad-pct/) | Agencia Tributaria, Movilidad del mercado de trabajo en las fuentes tributarias | annual | 2014 | region, province |
+| [Asalariados que se van a otra provincia](https://comovaespana.es/indicador/asalariados-cambian-provincia-pct/) | Agencia Tributaria, Movilidad del mercado de trabajo en las fuentes tributarias | annual | 2014 | region, province |
 | [Personas que cobraron un salario en el año, según Hacienda](https://comovaespana.es/indicador/asalariados-hacienda/) | Agencia Tributaria, Mercado de trabajo y pensiones en las fuentes tributarias | annual | 2011 | region, province |
 | [Salario medio anual declarado a Hacienda](https://comovaespana.es/indicador/salario-medio-hacienda/) | Agencia Tributaria, Mercado de trabajo y pensiones en las fuentes tributarias | annual | 2011 | region, province |
 | [Salario medio anual de los hombres, según Hacienda](https://comovaespana.es/indicador/salario-medio-hacienda-hombres/) | Agencia Tributaria, Mercado de trabajo y pensiones en las fuentes tributarias | annual | 2011 | region, province |
@@ -1114,10 +1126,10 @@ The list is rebuilt every day from the server itself, so it always matches what 
 | [Importaciones de servicios de África (últimos 4 trimestres)](https://comovaespana.es/indicador/importaciones-servicios-africa/) | Banco de España, balanza de pagos: servicios por tipo y por países (Boletín Estadístico, cuadros 17.4a y 17.4b) | quarterly | 2013-Q4 | Spain |
 | [Exportaciones a la Unión Europea](https://comovaespana.es/indicador/exportaciones-ue/) | Banco de España, comercio exterior con datos de Aduanas (Boletín Estadístico, cuadros 18.1 a 18.5) | monthly | 1991-01 | Spain |
 | [Importaciones de la Unión Europea](https://comovaespana.es/indicador/importaciones-ue/) | Banco de España, comercio exterior con datos de Aduanas (Boletín Estadístico, cuadros 18.1 a 18.5) | monthly | 1991-01 | Spain |
-| [Exportaciones a la zona euro](https://comovaespana.es/indicador/exportaciones-zona-euro/) | Banco de España, comercio exterior con datos de Aduanas (Boletín Estadístico, cuadros 18.1 a 18.5) | monthly | 1992-01 | Spain |
-| [Importaciones de la zona euro](https://comovaespana.es/indicador/importaciones-zona-euro/) | Banco de España, comercio exterior con datos de Aduanas (Boletín Estadístico, cuadros 18.1 a 18.5) | monthly | 1992-01 | Spain |
-| [Exportaciones a los países de la UE sin euro](https://comovaespana.es/indicador/exportaciones-ue-sin-euro/) | Banco de España, comercio exterior con datos de Aduanas (Boletín Estadístico, cuadros 18.1 a 18.5) | monthly | 1992-01 | Spain |
-| [Importaciones de los países de la UE sin euro](https://comovaespana.es/indicador/importaciones-ue-sin-euro/) | Banco de España, comercio exterior con datos de Aduanas (Boletín Estadístico, cuadros 18.1 a 18.5) | monthly | 1992-01 | Spain |
+| [Exportaciones a la zona euro](https://comovaespana.es/indicador/exportaciones-zona-euro/) | Banco de España, comercio exterior con datos de Aduanas (Boletín Estadístico, cuadros 18.1 a 18.5) | monthly | 2017-09 | Spain |
+| [Importaciones de la zona euro](https://comovaespana.es/indicador/importaciones-zona-euro/) | Banco de España, comercio exterior con datos de Aduanas (Boletín Estadístico, cuadros 18.1 a 18.5) | monthly | 2017-09 | Spain |
+| [Exportaciones a los países de la UE sin euro](https://comovaespana.es/indicador/exportaciones-ue-sin-euro/) | Banco de España, comercio exterior con datos de Aduanas (Boletín Estadístico, cuadros 18.1 a 18.5) | monthly | 2017-09 | Spain |
+| [Importaciones de los países de la UE sin euro](https://comovaespana.es/indicador/importaciones-ue-sin-euro/) | Banco de España, comercio exterior con datos de Aduanas (Boletín Estadístico, cuadros 18.1 a 18.5) | monthly | 2017-09 | Spain |
 | [Exportaciones a Alemania](https://comovaespana.es/indicador/exportaciones-alemania/) | Banco de España, comercio exterior con datos de Aduanas (Boletín Estadístico, cuadros 18.1 a 18.5) | monthly | 1987-01 | Spain |
 | [Importaciones de Alemania](https://comovaespana.es/indicador/importaciones-alemania/) | Banco de España, comercio exterior con datos de Aduanas (Boletín Estadístico, cuadros 18.1 a 18.5) | monthly | 1987-01 | Spain |
 | [Exportaciones a Francia](https://comovaespana.es/indicador/exportaciones-francia/) | Banco de España, comercio exterior con datos de Aduanas (Boletín Estadístico, cuadros 18.1 a 18.5) | monthly | 1987-01 | Spain |
@@ -1463,7 +1475,7 @@ The list is rebuilt every day from the server itself, so it always matches what 
 
 </details>
 
-<details><summary><b>Businesses and households</b> (715)</summary>
+<details><summary><b>Businesses and households</b> (755)</summary>
 
 | Indicator | Source | Frequency | Since | Also by |
 |---|---|---|---|---|
@@ -1760,6 +1772,46 @@ The list is rebuilt every day from the server itself, so it always matches what 
 | [Margen de las empresas de seguridad privada sobre sus ventas](https://comovaespana.es/indicador/margen-contable-seguridad/) | Observatorio de Márgenes Empresariales (Agencia Tributaria, Banco de España y Ministerio de Economía) | annual | 2009 | Spain |
 | [Margen de las empresas en los últimos doce meses, según el IVA](https://comovaespana.es/indicador/margen-iva-empresas/) | Observatorio de Márgenes Empresariales (Agencia Tributaria, Banco de España y Ministerio de Economía) | quarterly | 2009-Q4 | Spain |
 | [Margen de las empresas sin la energía en los últimos doce meses, según el IVA](https://comovaespana.es/indicador/margen-iva-empresas-sin-energia/) | Observatorio de Márgenes Empresariales (Agencia Tributaria, Banco de España y Ministerio de Economía) | quarterly | 2009-Q4 | Spain |
+| [Empresas que declaran el impuesto sobre sociedades](https://comovaespana.es/indicador/sociedades-declarantes/) | Agencia Tributaria, Cuentas anuales no consolidadas del Impuesto sobre Sociedades | annual | 2018 | region |
+| [Empresas que cierran el año con beneficios](https://comovaespana.es/indicador/sociedades-con-beneficios-pct/) | Agencia Tributaria, Cuentas anuales no consolidadas del Impuesto sobre Sociedades | annual | 2018 | region |
+| [Beneficios de las empresas que ganan dinero](https://comovaespana.es/indicador/beneficio-declarado-sociedades/) | Agencia Tributaria, Cuentas anuales no consolidadas del Impuesto sobre Sociedades | annual | 2018 | region |
+| [Pérdidas de las empresas que pierden dinero](https://comovaespana.es/indicador/perdidas-declaradas-sociedades/) | Agencia Tributaria, Cuentas anuales no consolidadas del Impuesto sobre Sociedades | annual | 2018 | Spain |
+| [Impuesto de sociedades que corresponde a las empresas de cada año](https://comovaespana.es/indicador/impuesto-sociedades-importe/) | Agencia Tributaria, Cuentas anuales no consolidadas del Impuesto sobre Sociedades | annual | 2018 | region |
+| [Impuesto de sociedades por cada 100 euros de beneficio](https://comovaespana.es/indicador/impuesto-sociedades-sobre-beneficio-pct/) | Agencia Tributaria, Cuentas anuales no consolidadas del Impuesto sobre Sociedades | annual | 2018 | Spain |
+| [Empresas de la agricultura, la ganadería y la pesca que cierran el año con beneficios](https://comovaespana.es/indicador/sociedades-con-beneficios-pct-agricultura/) | Agencia Tributaria, Cuentas anuales no consolidadas del Impuesto sobre Sociedades | annual | 2018 | Spain |
+| [Beneficios de las empresas de la agricultura, la ganadería y la pesca que ganan dinero](https://comovaespana.es/indicador/beneficio-declarado-sociedades-agricultura/) | Agencia Tributaria, Cuentas anuales no consolidadas del Impuesto sobre Sociedades | annual | 2018 | Spain |
+| [Empresas de la energía, el agua y las minas que cierran el año con beneficios](https://comovaespana.es/indicador/sociedades-con-beneficios-pct-energia-agua/) | Agencia Tributaria, Cuentas anuales no consolidadas del Impuesto sobre Sociedades | annual | 2018 | Spain |
+| [Beneficios de las empresas de la energía, el agua y las minas que ganan dinero](https://comovaespana.es/indicador/beneficio-declarado-sociedades-energia-agua/) | Agencia Tributaria, Cuentas anuales no consolidadas del Impuesto sobre Sociedades | annual | 2018 | Spain |
+| [Empresas de la industria que cierran el año con beneficios](https://comovaespana.es/indicador/sociedades-con-beneficios-pct-industria/) | Agencia Tributaria, Cuentas anuales no consolidadas del Impuesto sobre Sociedades | annual | 2018 | Spain |
+| [Beneficios de las empresas de la industria que ganan dinero](https://comovaespana.es/indicador/beneficio-declarado-sociedades-industria/) | Agencia Tributaria, Cuentas anuales no consolidadas del Impuesto sobre Sociedades | annual | 2018 | Spain |
+| [Empresas de la construcción y las inmobiliarias que cierran el año con beneficios](https://comovaespana.es/indicador/sociedades-con-beneficios-pct-construccion-inmobiliarias/) | Agencia Tributaria, Cuentas anuales no consolidadas del Impuesto sobre Sociedades | annual | 2018 | Spain |
+| [Beneficios de las empresas de la construcción y las inmobiliarias que ganan dinero](https://comovaespana.es/indicador/beneficio-declarado-sociedades-construccion-inmobiliarias/) | Agencia Tributaria, Cuentas anuales no consolidadas del Impuesto sobre Sociedades | annual | 2018 | Spain |
+| [Empresas del comercio, los talleres y el transporte que cierran el año con beneficios](https://comovaespana.es/indicador/sociedades-con-beneficios-pct-comercio-transporte/) | Agencia Tributaria, Cuentas anuales no consolidadas del Impuesto sobre Sociedades | annual | 2018 | Spain |
+| [Beneficios de las empresas del comercio, los talleres y el transporte que ganan dinero](https://comovaespana.es/indicador/beneficio-declarado-sociedades-comercio-transporte/) | Agencia Tributaria, Cuentas anuales no consolidadas del Impuesto sobre Sociedades | annual | 2018 | Spain |
+| [Empresas de la información y las comunicaciones que cierran el año con beneficios](https://comovaespana.es/indicador/sociedades-con-beneficios-pct-informacion-comunicaciones/) | Agencia Tributaria, Cuentas anuales no consolidadas del Impuesto sobre Sociedades | annual | 2018 | Spain |
+| [Beneficios de las empresas de la información y las comunicaciones que ganan dinero](https://comovaespana.es/indicador/beneficio-declarado-sociedades-informacion-comunicaciones/) | Agencia Tributaria, Cuentas anuales no consolidadas del Impuesto sobre Sociedades | annual | 2018 | Spain |
+| [Empresas de las finanzas y los seguros que cierran el año con beneficios](https://comovaespana.es/indicador/sociedades-con-beneficios-pct-finanzas/) | Agencia Tributaria, Cuentas anuales no consolidadas del Impuesto sobre Sociedades | annual | 2018 | Spain |
+| [Beneficios de las empresas de las finanzas y los seguros que ganan dinero](https://comovaespana.es/indicador/beneficio-declarado-sociedades-finanzas/) | Agencia Tributaria, Cuentas anuales no consolidadas del Impuesto sobre Sociedades | annual | 2018 | Spain |
+| [Empresas de servicios a empresas que cierran el año con beneficios](https://comovaespana.es/indicador/sociedades-con-beneficios-pct-servicios-empresas/) | Agencia Tributaria, Cuentas anuales no consolidadas del Impuesto sobre Sociedades | annual | 2018 | Spain |
+| [Beneficios de las empresas de servicios a empresas que ganan dinero](https://comovaespana.es/indicador/beneficio-declarado-sociedades-servicios-empresas/) | Agencia Tributaria, Cuentas anuales no consolidadas del Impuesto sobre Sociedades | annual | 2018 | Spain |
+| [Empresas de la educación, la sanidad y los servicios sociales que cierran el año con beneficios](https://comovaespana.es/indicador/sociedades-con-beneficios-pct-servicios-sociales/) | Agencia Tributaria, Cuentas anuales no consolidadas del Impuesto sobre Sociedades | annual | 2018 | Spain |
+| [Beneficios de las empresas de la educación, la sanidad y los servicios sociales que ganan dinero](https://comovaespana.es/indicador/beneficio-declarado-sociedades-servicios-sociales/) | Agencia Tributaria, Cuentas anuales no consolidadas del Impuesto sobre Sociedades | annual | 2018 | Spain |
+| [Empresas de la hostelería, el ocio y los servicios personales que cierran el año con beneficios](https://comovaespana.es/indicador/sociedades-con-beneficios-pct-servicios-personales-ocio/) | Agencia Tributaria, Cuentas anuales no consolidadas del Impuesto sobre Sociedades | annual | 2018 | Spain |
+| [Beneficios de las empresas de la hostelería, el ocio y los servicios personales que ganan dinero](https://comovaespana.es/indicador/beneficio-declarado-sociedades-servicios-personales-ocio/) | Agencia Tributaria, Cuentas anuales no consolidadas del Impuesto sobre Sociedades | annual | 2018 | Spain |
+| [Empresas sin asalariados que cierran el año con beneficios](https://comovaespana.es/indicador/sociedades-con-beneficios-pct-sin-asalariados/) | Agencia Tributaria, Cuentas anuales no consolidadas del Impuesto sobre Sociedades | annual | 2018 | Spain |
+| [Beneficios de las empresas sin asalariados que ganan dinero](https://comovaespana.es/indicador/beneficio-declarado-sociedades-sin-asalariados/) | Agencia Tributaria, Cuentas anuales no consolidadas del Impuesto sobre Sociedades | annual | 2018 | Spain |
+| [Empresas de 1 a 9 trabajadores que cierran el año con beneficios](https://comovaespana.es/indicador/sociedades-con-beneficios-pct-1-9-trabajadores/) | Agencia Tributaria, Cuentas anuales no consolidadas del Impuesto sobre Sociedades | annual | 2018 | Spain |
+| [Beneficios de las empresas de 1 a 9 trabajadores que ganan dinero](https://comovaespana.es/indicador/beneficio-declarado-sociedades-1-9-trabajadores/) | Agencia Tributaria, Cuentas anuales no consolidadas del Impuesto sobre Sociedades | annual | 2018 | Spain |
+| [Empresas de 10 a 99 trabajadores que cierran el año con beneficios](https://comovaespana.es/indicador/sociedades-con-beneficios-pct-10-99-trabajadores/) | Agencia Tributaria, Cuentas anuales no consolidadas del Impuesto sobre Sociedades | annual | 2018 | Spain |
+| [Beneficios de las empresas de 10 a 99 trabajadores que ganan dinero](https://comovaespana.es/indicador/beneficio-declarado-sociedades-10-99-trabajadores/) | Agencia Tributaria, Cuentas anuales no consolidadas del Impuesto sobre Sociedades | annual | 2018 | Spain |
+| [Empresas de 100 a 250 trabajadores que cierran el año con beneficios](https://comovaespana.es/indicador/sociedades-con-beneficios-pct-100-250-trabajadores/) | Agencia Tributaria, Cuentas anuales no consolidadas del Impuesto sobre Sociedades | annual | 2018 | Spain |
+| [Beneficios de las empresas de 100 a 250 trabajadores que ganan dinero](https://comovaespana.es/indicador/beneficio-declarado-sociedades-100-250-trabajadores/) | Agencia Tributaria, Cuentas anuales no consolidadas del Impuesto sobre Sociedades | annual | 2018 | Spain |
+| [Empresas de más de 250 trabajadores que cierran el año con beneficios](https://comovaespana.es/indicador/sociedades-con-beneficios-pct-mas-250-trabajadores/) | Agencia Tributaria, Cuentas anuales no consolidadas del Impuesto sobre Sociedades | annual | 2018 | Spain |
+| [Beneficios de las empresas de más de 250 trabajadores que ganan dinero](https://comovaespana.es/indicador/beneficio-declarado-sociedades-mas-250-trabajadores/) | Agencia Tributaria, Cuentas anuales no consolidadas del Impuesto sobre Sociedades | annual | 2018 | Spain |
+| [Cerveza que se consume en España](https://comovaespana.es/indicador/cerveza-consumo/) | Agencia Tributaria, Informe anual de Impuestos Especiales | annual | 1995 | Spain |
+| [Ginebra, ron, whisky y otros licores que se consumen en España](https://comovaespana.es/indicador/bebidas-espirituosas-consumo/) | Agencia Tributaria, Informe anual de Impuestos Especiales | annual | 1995 | Spain |
+| [Cajetillas de tabaco que se venden](https://comovaespana.es/indicador/cigarrillos-cajetillas/) | Agencia Tributaria, Informe anual de Impuestos Especiales | annual | 1995 | Spain |
+| [Tabaco de liar que se vende](https://comovaespana.es/indicador/tabaco-liar-consumo/) | Agencia Tributaria, Informe anual de Impuestos Especiales | annual | 2004 | Spain |
 | [Rendimiento medio de los autónomos en el IRPF](https://comovaespana.es/indicador/rendimiento-medio-autonomos/) | Agencia Tributaria, Estadística de los rendimientos de actividades económicas en el IRPF (tributación de la actividad por modalidad de determinación del rendimiento y comunidad autónoma) | annual | 2007 | region |
 | [Coches matriculados (últimos 12 meses)](https://comovaespana.es/indicador/matriculaciones-turismos/) | Dirección General de Tráfico (vía Banco de España) | monthly | 1960-12 | Spain |
 | [Vehículos eléctricos e híbridos matriculados (últimos 12 meses)](https://comovaespana.es/indicador/matriculaciones-electrificados/) | Dirección General de Tráfico (vía Banco de España) | monthly | 2021-12 | Spain |
@@ -2185,7 +2237,7 @@ The list is rebuilt every day from the server itself, so it always matches what 
 
 </details>
 
-<details><summary><b>Prices</b> (257)</summary>
+<details><summary><b>Prices</b> (259)</summary>
 
 | Indicator | Source | Frequency | Since | Also by |
 |---|---|---|---|---|
@@ -2373,6 +2425,8 @@ The list is rebuilt every day from the server itself, so it always matches what 
 | [Precios de importación: electricidad y gas, variación anual](https://comovaespana.es/indicador/precios-importacion-electricidad-gas/) | INE, Índices de Precios de Exportación y de Importación de Productos Industriales | monthly | 2006-01 | Spain |
 | [Precios de exportación, variación anual](https://comovaespana.es/indicador/precios-exportacion/) | INE, Índices de Precios de Exportación y de Importación de Productos Industriales | monthly | 2006-01 | Spain |
 | [Precios de importación, variación anual](https://comovaespana.es/indicador/precios-importacion/) | INE, Índices de Precios de Exportación y de Importación de Productos Industriales | monthly | 2006-01 | Spain |
+| [Precio medio de una cajetilla de tabaco](https://comovaespana.es/indicador/precio-cajetilla-tabaco/) | Agencia Tributaria, Informe anual de Impuestos Especiales | annual | 1995 | Spain |
+| [Precio medio de un coche nuevo, sin impuestos](https://comovaespana.es/indicador/precio-coche-nuevo-sin-impuestos/) | Agencia Tributaria, Informe anual de Impuestos Especiales | annual | 2008 | region |
 | [Precios industriales, variación anual](https://comovaespana.es/indicador/precios-industriales/) | INE, Índices de Precios Industriales | monthly | 1976-01 | region, EU average, EU countries |
 | [Precios industriales de los bienes de consumo, variación anual](https://comovaespana.es/indicador/precios-industriales-consumo/) | INE, Índices de Precios Industriales | monthly | 1976-01 | region, EU average, EU countries |
 | [Precios industriales: otras industrias extractivas (canteras, arena, sal), variación anual](https://comovaespana.es/indicador/precios-industriales-otras-extractivas/) | INE, Índices de Precios Industriales | monthly | 1976-01 | EU average, EU countries |
@@ -2449,7 +2503,7 @@ The list is rebuilt every day from the server itself, so it always matches what 
 
 </details>
 
-<details><summary><b>Housing</b> (139)</summary>
+<details><summary><b>Housing</b> (145)</summary>
 
 | Indicator | Source | Frequency | Since | Also by |
 |---|---|---|---|---|
@@ -2558,6 +2612,12 @@ The list is rebuilt every day from the server itself, so it always matches what 
 | [Viviendas turísticas sobre el total](https://comovaespana.es/indicador/viviendas-turisticas-pct/) | INE, Viviendas turísticas en España (estadística experimental) | half-yearly | 2020-08 | region, province, municipality |
 | [Viviendas vacías](https://comovaespana.es/indicador/viviendas-vacias-pct/) | INE, Censo de Población y Viviendas 2021 (viviendas según su intensidad de uso) | census | 2021 | region, province, municipality |
 | [Viviendas que no son residencia habitual](https://comovaespana.es/indicador/viviendas-no-principales-pct/) | INE, Censo de Población y Viviendas 2021 (viviendas principales y no principales) | census | 2021 | province, municipality |
+| [Viviendas que venden los particulares, según la renta](https://comovaespana.es/indicador/pisos-vendidos-particulares/) | Agencia Tributaria, Estadística de viviendas transmitidas en el IRPF (ventas de particulares por comunidad autónoma y provincia) | annual | 2024 | region, province |
+| [Precio medio de las viviendas que venden los particulares](https://comovaespana.es/indicador/precio-venta-piso-particulares/) | Agencia Tributaria, Estadística de viviendas transmitidas en el IRPF (ventas de particulares por comunidad autónoma y provincia) | annual | 2024 | region, province |
+| [Precio por metro cuadrado de las viviendas que venden los particulares](https://comovaespana.es/indicador/precio-venta-piso-particulares-m2/) | Agencia Tributaria, Estadística de viviendas transmitidas en el IRPF (ventas de particulares por comunidad autónoma y provincia) | annual | 2024 | region, province |
+| [Lo que costó en su día la vivienda que se vende](https://comovaespana.es/indicador/precio-compra-piso-vendido-particulares/) | Agencia Tributaria, Estadística de viviendas transmitidas en el IRPF (ventas de particulares por comunidad autónoma y provincia) | annual | 2024 | region, province |
+| [Cuánto más cara se vende la vivienda de lo que costó](https://comovaespana.es/indicador/revalorizacion-piso-vendido-particulares/) | Agencia Tributaria, Estadística de viviendas transmitidas en el IRPF (ventas de particulares por comunidad autónoma y provincia) | annual | 2024 | region, province |
+| [Viviendas que se venden por menos de lo que costaron](https://comovaespana.es/indicador/pisos-vendidos-con-perdidas-pct/) | Agencia Tributaria, Estadística de viviendas transmitidas en el IRPF (ventas de particulares por comunidad autónoma y provincia) | annual | 2024 | region, province |
 | [Viviendas alquiladas declaradas en el IRPF](https://comovaespana.es/indicador/viviendas-alquiladas-irpf/) | Agencia Tributaria, Estadística de viviendas declaradas en el IRPF (rentabilidad y precios de alquiler por comunidad autónoma y provincia) | annual | 2023 | region, province |
 | [Viviendas de particulares alquiladas](https://comovaespana.es/indicador/viviendas-alquiladas-irpf-pct/) | Agencia Tributaria, Estadística de viviendas declaradas en el IRPF (rentabilidad y precios de alquiler por comunidad autónoma y provincia) | annual | 2023 | region, province |
 | [Rentabilidad bruta del alquiler declarado en el IRPF](https://comovaespana.es/indicador/rentabilidad-alquiler-irpf/) | Agencia Tributaria, Estadística de viviendas declaradas en el IRPF (rentabilidad y precios de alquiler por comunidad autónoma y provincia) | annual | 2023 | region, province |
@@ -2595,7 +2655,7 @@ The list is rebuilt every day from the server itself, so it always matches what 
 
 </details>
 
-<details><summary><b>Public finances</b> (164)</summary>
+<details><summary><b>Public finances</b> (226)</summary>
 
 | Indicator | Source | Frequency | Since | Also by |
 |---|---|---|---|---|
@@ -2746,6 +2806,68 @@ The list is rebuilt every day from the server itself, so it always matches what 
 | [Criptomonedas en el impuesto sobre el patrimonio](https://comovaespana.es/indicador/patrimonio-declarado-criptomonedas/) | Agencia Tributaria, Estadística de los declarantes del Impuesto sobre el Patrimonio | annual | 2021 | Spain |
 | [Personas que declaran criptomonedas en el impuesto sobre el patrimonio](https://comovaespana.es/indicador/declarantes-patrimonio-criptomonedas/) | Agencia Tributaria, Estadística de los declarantes del Impuesto sobre el Patrimonio | annual | 2021 | Spain |
 | [Deudas de quienes declaran el impuesto sobre el patrimonio](https://comovaespana.es/indicador/patrimonio-declarado-deudas/) | Agencia Tributaria, Estadística de los declarantes del Impuesto sobre el Patrimonio | annual | 2011 | Spain |
+| [Declaraciones de la renta](https://comovaespana.es/indicador/declaraciones-renta/) | Agencia Tributaria, Estadística de los declarantes del IRPF (resumen del impuesto por conceptos) | annual | 2009 | Spain |
+| [Declaraciones de la renta que presentan mujeres](https://comovaespana.es/indicador/declaraciones-renta-mujeres-pct/) | Agencia Tributaria, Estadística de los declarantes del IRPF (resumen del impuesto por conceptos) | annual | 2009 | Spain |
+| [Declaraciones de la renta con hijos](https://comovaespana.es/indicador/declaraciones-renta-con-hijos-pct/) | Agencia Tributaria, Estadística de los declarantes del IRPF (resumen del impuesto por conceptos) | annual | 2009 | Spain |
+| [Declaraciones de la renta con reducción por ser conjuntas](https://comovaespana.es/indicador/declaraciones-renta-conjuntas-pct/) | Agencia Tributaria, Estadística de los declarantes del IRPF (resumen del impuesto por conceptos) | annual | 2009 | Spain |
+| [Declaraciones de la renta a las que no les toca pagar IRPF](https://comovaespana.es/indicador/declaraciones-renta-sin-impuesto-pct/) | Agencia Tributaria, Estadística de los declarantes del IRPF (resumen del impuesto por conceptos) | annual | 2009 | Spain |
+| [Lo que tributa de media cada declaración de la renta](https://comovaespana.es/indicador/base-imponible-media-renta/) | Agencia Tributaria, Estadística de los declarantes del IRPF (resumen del impuesto por conceptos) | annual | 2009 | Spain |
+| [Declaraciones de la renta que salen a pagar](https://comovaespana.es/indicador/declaraciones-renta-a-pagar-pct/) | Agencia Tributaria, Estadística de los declarantes del IRPF (resumen del impuesto por conceptos) | annual | 2015 | Spain |
+| [Lo que hay que pagar en la declaración de la renta](https://comovaespana.es/indicador/importe-renta-a-pagar/) | Agencia Tributaria, Estadística de los declarantes del IRPF (resumen del impuesto por conceptos) | annual | 2015 | Spain |
+| [Lo que hay que pagar de media en cada declaración de la renta](https://comovaespana.es/indicador/media-renta-a-pagar/) | Agencia Tributaria, Estadística de los declarantes del IRPF (resumen del impuesto por conceptos) | annual | 2015 | Spain |
+| [Declaraciones de la renta que salen a devolver](https://comovaespana.es/indicador/declaraciones-renta-a-devolver-pct/) | Agencia Tributaria, Estadística de los declarantes del IRPF (resumen del impuesto por conceptos) | annual | 2015 | Spain |
+| [Lo que devuelve Hacienda en la declaración de la renta](https://comovaespana.es/indicador/importe-renta-a-devolver/) | Agencia Tributaria, Estadística de los declarantes del IRPF (resumen del impuesto por conceptos) | annual | 2015 | Spain |
+| [Lo que devuelve Hacienda de media en cada declaración de la renta](https://comovaespana.es/indicador/media-renta-a-devolver/) | Agencia Tributaria, Estadística de los declarantes del IRPF (resumen del impuesto por conceptos) | annual | 2015 | Spain |
+| [Declaraciones de la renta con aportaciones a planes de pensiones](https://comovaespana.es/indicador/declarantes-planes-pensiones/) | Agencia Tributaria, Estadística de los declarantes del IRPF (resumen del impuesto por conceptos) | annual | 2009 | Spain |
+| [Dinero que se mete en planes de pensiones, según la renta](https://comovaespana.es/indicador/aportaciones-planes-pensiones-renta/) | Agencia Tributaria, Estadística de los declarantes del IRPF (resumen del impuesto por conceptos) | annual | 2009 | Spain |
+| [Aportación media a un plan de pensiones, según la renta](https://comovaespana.es/indicador/aportacion-media-plan-pensiones/) | Agencia Tributaria, Estadística de los declarantes del IRPF (resumen del impuesto por conceptos) | annual | 2009 | Spain |
+| [Declaraciones de la renta con intereses, dividendos o seguros de ahorro](https://comovaespana.es/indicador/declarantes-ahorros-renta/) | Agencia Tributaria, Estadística de los declarantes del IRPF (resumen del impuesto por conceptos) | annual | 2009 | Spain |
+| [Intereses y dividendos que se declaran en la renta](https://comovaespana.es/indicador/rendimientos-ahorro-renta/) | Agencia Tributaria, Estadística de los declarantes del IRPF (resumen del impuesto por conceptos) | annual | 2009 | Spain |
+| [Intereses y dividendos por declaración que los tiene](https://comovaespana.es/indicador/rendimiento-medio-ahorro-renta/) | Agencia Tributaria, Estadística de los declarantes del IRPF (resumen del impuesto por conceptos) | annual | 2009 | Spain |
+| [Declaraciones de la renta con ingresos por alquilar inmuebles](https://comovaespana.es/indicador/declarantes-alquileres-renta/) | Agencia Tributaria, Estadística de los declarantes del IRPF (resumen del impuesto por conceptos) | annual | 2016 | Spain |
+| [Alquileres que cobran los caseros particulares, según la renta](https://comovaespana.es/indicador/ingresos-alquileres-renta/) | Agencia Tributaria, Estadística de los declarantes del IRPF (resumen del impuesto por conceptos) | annual | 2016 | Spain |
+| [Alquileres que cobra al año cada casero, según la renta](https://comovaespana.es/indicador/ingreso-medio-alquileres-renta/) | Agencia Tributaria, Estadística de los declarantes del IRPF (resumen del impuesto por conceptos) | annual | 2016 | Spain |
+| [Declaraciones de la renta con ingresos de un negocio o como autónomo](https://comovaespana.es/indicador/declarantes-actividades-economicas-renta/) | Agencia Tributaria, Estadística de los declarantes del IRPF (resumen del impuesto por conceptos) | annual | 2009 | Spain |
+| [Lo que declaran ganar de media los negocios y autónomos en la renta](https://comovaespana.es/indicador/rendimiento-medio-actividades-economicas-renta/) | Agencia Tributaria, Estadística de los declarantes del IRPF (resumen del impuesto por conceptos) | annual | 2009 | Spain |
+| [Declaraciones de la renta con cuotas a un sindicato](https://comovaespana.es/indicador/declarantes-cuota-sindical/) | Agencia Tributaria, Estadística de los declarantes del IRPF (resumen del impuesto por conceptos) | annual | 2013 | Spain |
+| [Cuotas a sindicatos que se declaran en la renta](https://comovaespana.es/indicador/cuotas-sindicales-renta/) | Agencia Tributaria, Estadística de los declarantes del IRPF (resumen del impuesto por conceptos) | annual | 2013 | Spain |
+| [Cuota media a un sindicato, según la renta](https://comovaespana.es/indicador/cuota-sindical-media/) | Agencia Tributaria, Estadística de los declarantes del IRPF (resumen del impuesto por conceptos) | annual | 2013 | Spain |
+| [Declaraciones de la renta con cuotas a un colegio profesional](https://comovaespana.es/indicador/declarantes-cuota-colegio-profesional/) | Agencia Tributaria, Estadística de los declarantes del IRPF (resumen del impuesto por conceptos) | annual | 2013 | Spain |
+| [Cuota media a un colegio profesional, según la renta](https://comovaespana.es/indicador/cuota-media-colegio-profesional/) | Agencia Tributaria, Estadística de los declarantes del IRPF (resumen del impuesto por conceptos) | annual | 2013 | Spain |
+| [Declaraciones de la renta con pensión de alimentos a los hijos](https://comovaespana.es/indicador/declarantes-pension-alimentos-hijos/) | Agencia Tributaria, Estadística de los declarantes del IRPF (resumen del impuesto por conceptos) | annual | 2009 | Spain |
+| [Pensión de alimentos media a los hijos, según la renta](https://comovaespana.es/indicador/pension-alimentos-media-hijos/) | Agencia Tributaria, Estadística de los declarantes del IRPF (resumen del impuesto por conceptos) | annual | 2009 | Spain |
+| [Declaraciones de la renta con deducción por la compra de la vivienda](https://comovaespana.es/indicador/declarantes-deduccion-vivienda/) | Agencia Tributaria, Estadística de los declarantes del IRPF (resumen del impuesto por conceptos) | annual | 2009 | Spain |
+| [Lo que se ahorra en la renta por la deducción por la compra de la vivienda](https://comovaespana.es/indicador/deduccion-vivienda-importe/) | Agencia Tributaria, Estadística de los declarantes del IRPF (resumen del impuesto por conceptos) | annual | 2009 | Spain |
+| [Declaraciones de la renta con deducciones de su comunidad autónoma](https://comovaespana.es/indicador/declarantes-deducciones-autonomicas/) | Agencia Tributaria, Estadística de los declarantes del IRPF (resumen del impuesto por conceptos) | annual | 2009 | Spain |
+| [Lo que se ahorra en la renta por las deducciones de las comunidades autónomas](https://comovaespana.es/indicador/deducciones-autonomicas-importe/) | Agencia Tributaria, Estadística de los declarantes del IRPF (resumen del impuesto por conceptos) | annual | 2009 | Spain |
+| [Declaraciones de la renta con deducción por maternidad](https://comovaespana.es/indicador/declarantes-deduccion-maternidad/) | Agencia Tributaria, Estadística de los declarantes del IRPF (resumen del impuesto por conceptos) | annual | 2009 | Spain |
+| [Lo que se ahorra en la renta por la deducción por maternidad](https://comovaespana.es/indicador/deduccion-maternidad-importe/) | Agencia Tributaria, Estadística de los declarantes del IRPF (resumen del impuesto por conceptos) | annual | 2009 | Spain |
+| [Declaraciones de la renta con ayuda por gastos de guardería](https://comovaespana.es/indicador/declarantes-deduccion-guarderia/) | Agencia Tributaria, Estadística de los declarantes del IRPF (resumen del impuesto por conceptos) | annual | 2019 | Spain |
+| [Ayuda media por gastos de guardería en la renta](https://comovaespana.es/indicador/deduccion-guarderia-media/) | Agencia Tributaria, Estadística de los declarantes del IRPF (resumen del impuesto por conceptos) | annual | 2019 | Spain |
+| [Declaraciones de la renta con deducción por familia numerosa](https://comovaespana.es/indicador/declarantes-deduccion-familia-numerosa/) | Agencia Tributaria, Estadística de los declarantes del IRPF (resumen del impuesto por conceptos) | annual | 2015 | Spain |
+| [Lo que se ahorra en la renta por la deducción por familia numerosa](https://comovaespana.es/indicador/deduccion-familia-numerosa-importe/) | Agencia Tributaria, Estadística de los declarantes del IRPF (resumen del impuesto por conceptos) | annual | 2015 | Spain |
+| [Declaraciones de la renta con deducción por un hijo con discapacidad](https://comovaespana.es/indicador/declarantes-deduccion-hijo-discapacidad/) | Agencia Tributaria, Estadística de los declarantes del IRPF (resumen del impuesto por conceptos) | annual | 2015 | Spain |
+| [Empresas y autónomos que declaran el IVA](https://comovaespana.es/indicador/declarantes-iva/) | Agencia Tributaria, Estadística por partidas del Impuesto sobre el Valor Añadido | annual | 2011 | region, province |
+| [Negocios que declaran el IVA](https://comovaespana.es/indicador/declarantes-iva-empresas/) | Agencia Tributaria, Estadística por partidas del Impuesto sobre el Valor Añadido | annual | 2011 | Spain |
+| [Profesionales que declaran el IVA](https://comovaespana.es/indicador/declarantes-iva-profesionales/) | Agencia Tributaria, Estadística por partidas del Impuesto sobre el Valor Añadido | annual | 2011 | Spain |
+| [Propietarios que alquilan locales y declaran el IVA](https://comovaespana.es/indicador/declarantes-iva-arrendadores/) | Agencia Tributaria, Estadística por partidas del Impuesto sobre el Valor Añadido | annual | 2011 | Spain |
+| [Agricultores y ganaderos que declaran el IVA](https://comovaespana.es/indicador/declarantes-iva-agricultores/) | Agencia Tributaria, Estadística por partidas del Impuesto sobre el Valor Añadido | annual | 2011 | Spain |
+| [Autónomos que pagan el IVA por módulos](https://comovaespana.es/indicador/declarantes-iva-modulos/) | Agencia Tributaria, Estadística por partidas del Impuesto sobre el Valor Añadido | annual | 2011 | Spain |
+| [Ventas con IVA que declaran las empresas](https://comovaespana.es/indicador/ventas-con-iva/) | Agencia Tributaria, Estadística por partidas del Impuesto sobre el Valor Añadido | annual | 2011 | Spain |
+| [Ventas al IVA del 4 % o menos](https://comovaespana.es/indicador/ventas-iva-superreducido-pct/) | Agencia Tributaria, Estadística por partidas del Impuesto sobre el Valor Añadido | annual | 2011 | Spain |
+| [Ventas al IVA reducido (10 %)](https://comovaespana.es/indicador/ventas-iva-reducido-pct/) | Agencia Tributaria, Estadística por partidas del Impuesto sobre el Valor Añadido | annual | 2011 | Spain |
+| [Ventas al IVA general (21 %)](https://comovaespana.es/indicador/ventas-iva-general-pct/) | Agencia Tributaria, Estadística por partidas del Impuesto sobre el Valor Añadido | annual | 2011 | Spain |
+| [Recargo de equivalencia que pagan los comercios](https://comovaespana.es/indicador/recargo-equivalencia-iva/) | Agencia Tributaria, Estadística por partidas del Impuesto sobre el Valor Añadido | annual | 2011 | Spain |
+| [IVA que piden de vuelta las empresas](https://comovaespana.es/indicador/iva-devuelto/) | Agencia Tributaria, Estadística por partidas del Impuesto sobre el Valor Añadido | annual | 2011 | Spain |
+| [Parte del precio de una cajetilla de tabaco que son impuestos](https://comovaespana.es/indicador/impuestos-cajetilla-tabaco-pct/) | Agencia Tributaria, Informe anual de Impuestos Especiales | annual | 1995 | Spain |
+| [Impuestos que se pagan por cada litro de gasolina](https://comovaespana.es/indicador/impuestos-gasolina-litro/) | Agencia Tributaria, Informe anual de Impuestos Especiales | annual | 1995 | Spain |
+| [Parte del precio de la gasolina que son impuestos](https://comovaespana.es/indicador/impuestos-gasolina-pct/) | Agencia Tributaria, Informe anual de Impuestos Especiales | annual | 1995 | Spain |
+| [Impuestos que se pagan por cada litro de gasóleo](https://comovaespana.es/indicador/impuestos-gasoleo-litro/) | Agencia Tributaria, Informe anual de Impuestos Especiales | annual | 1995 | Spain |
+| [Parte del precio del gasóleo que son impuestos](https://comovaespana.es/indicador/impuestos-gasoleo-pct/) | Agencia Tributaria, Informe anual de Impuestos Especiales | annual | 1995 | Spain |
+| [Lo que Hacienda devuelve a los transportistas por el gasóleo](https://comovaespana.es/indicador/devolucion-gasoleo-transportistas/) | Agencia Tributaria, Informe anual de Impuestos Especiales | annual | 2007 | Spain |
+| [Lo que Hacienda devuelve a los agricultores y ganaderos por el gasóleo](https://comovaespana.es/indicador/devolucion-gasoleo-agricultores/) | Agencia Tributaria, Informe anual de Impuestos Especiales | annual | 2007 | Spain |
+| [Impuesto de matriculación que paga de media un coche](https://comovaespana.es/indicador/impuesto-matriculacion-medio-pct/) | Agencia Tributaria, Informe anual de Impuestos Especiales | annual | 2008 | region |
+| [Coches nuevos que no pagan impuesto de matriculación](https://comovaespana.es/indicador/coches-sin-impuesto-matriculacion-pct/) | Agencia Tributaria, Informe anual de Impuestos Especiales | annual | 2008 | region |
 | [IRPF medio por declaración de la renta](https://comovaespana.es/indicador/irpf-medio-declarante/) | Agencia Tributaria, Estadística de los declarantes del IRPF (resumen del impuesto y distribución por comunidades autónomas) | annual | 2017 | Spain |
 | [Saldo público de cada trimestre](https://comovaespana.es/indicador/deficit-trimestral-pib/) | INE, Cuentas Trimestrales no Financieras de los Sectores Institucionales | quarterly | 1999-Q1 | EU average, EU countries |
 | [Sueldo del alcalde](https://comovaespana.es/indicador/sueldo-alcalde/) | Ministerio para la Transformación Digital y de la Función Pública, ISPA (retribuciones de los cargos electos de las entidades locales) | annual | 2024 | region, province, municipality |

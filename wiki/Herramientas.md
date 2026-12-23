@@ -297,9 +297,9 @@ El balance de mandato de un presidente del Gobierno (Aznar, Zapatero, Rajoy o S�
 | `presidente` | texto | sí | Apellido o nombre del presidente: Sánchez, Rajoy, Zapatero o Aznar. |
 | `area` | texto | no | Todos los indicadores de un área: Empleo, Economía, Precios, Vivienda, Cuentas públicas... |
 | `valoracion` | uno de: `mejor`, `peor`, `sin_cambio`, `sin_valorar` | no | Solo los indicadores con esa valoración. |
-| `todos` | sí o no (`true`/`false`) | no | Todos los indicadores del balance (más de 200 en los mandatos recientes) en vez de los principales. |
+| `todos` | sí o no (`true`/`false`) | no | Todos los indicadores del balance (miles en los mandatos recientes, en decenas de páginas) en vez de los principales. |
 | `desde_gobierno` | texto | no | Año en que empezó uno de sus gobiernos (por ejemplo 2020 o 2023 para Sánchez), para contar el balance desde ahí y no desde el principio. |
-| `pagina` | número entero, de 1 a 20 | no | Si la respuesta trae `pagina` (una lista larga, como un área entera), el número de página que se quiere (1 por defecto). |
+| `pagina` | número entero, de 1 a 500 | no | Si la respuesta trae `pagina` (una lista larga, como un área entera), el número de página que se quiere (1 por defecto). |
 | `idioma` | uno de: `es`, `en`, `ca`, `gl`, `eu` | no | Lengua en la que habla la persona (`es`, `en`, `ca`, `gl` o `eu`). Con ella, el nombre y la página en otra lengua (`en_ingles`, `otras_lenguas`) van solo en esa lengua, o no van si es `es`; sin ella, van las cuatro. |
 
 ## Gobierno, Congreso y elecciones
