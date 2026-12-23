@@ -15,6 +15,7 @@ import { SITE_NAME } from '../../src/lib/reuse.ts';
 import { cargar, cargarLineas, cargarIndice } from './datos.js';
 import { Aviso, terminos, registroDe, metaDe, buscarLineas, sinVacios } from './comun.js';
 import { hrefTabla } from '../../src/lib/tablas-fuentes.ts';
+import { AVISO_TERCEROS, terceroSospechoso } from './contenido.js';
 
 const UA = 'Mozilla/5.0 (compatible; comovaespana-mcp/1.0; +https://comovaespana.es/mcp/)';
 const SITIO_WEB = 'https://comovaespana.es';
@@ -687,6 +688,7 @@ async function buscarDatasets(ctx, args) {
   }
   const j = comoJson(r.texto)?.result;
   if (r.estado !== 200 || !j) throw new Aviso('El portal europeo de datos no ha respondido bien ahora mismo. Inténtalo dentro de un momento.', { ...MODO, url });
+  // Las fichas las escribe cada editor: una con órdenes para el asistente se retira sola.
   const conjuntos = (j.results ?? []).map((d) => {
     const mod = (d.modified ?? d.issued ?? '').slice(0, 10) || null;
     const dias = mod ? Math.floor((hoy - Date.parse(mod)) / 864e5) : null;
@@ -704,12 +706,12 @@ async function buscarDatasets(ctx, args) {
       enlace, enlace_original: ficha ?? enlace ?? acceso ?? descarga,
       enlace_acceso: acceso ?? descarga ?? ficha ?? enlace, enlace_descarga: descarga,
     });
-  });
+  }).filter((x) => !terceroSospechoso(x));
   const fechaHttp = Date.parse(r.cabeceras.get('date') ?? '');
   const edadHttp = r.cabeceras.get('age');
   return sinVacios({
     ...MODO, consulta: q, ambito: ambito === 'espana' ? 'España (datos.gob.es y los portales de España recogidos en data.europa.eu)' : 'Toda Europa (data.europa.eu)',
-    encontrados: Number.isSafeInteger(j.count) && j.count >= 0 ? j.count : null, mostrados: conjuntos.length, conjuntos,
+    encontrados: Number.isSafeInteger(j.count) && j.count >= 0 ? j.count : null, mostrados: conjuntos.length, conjuntos, texto_de_terceros: AVISO_TERCEROS,
     nota: conjuntos.length
       ? 'El catálogo ordena los conjuntos por parecido con la consulta. `enlace_original` lleva a la ficha del editor o, si este no la declara, a la ficha del catálogo en `enlace`. `enlace_acceso` lleva al servicio o a la ficha de acceso. `enlace_descarga` es la dirección de descarga declarada por el editor, que puede exigir autorización.'
       : `No hay ningún conjunto que encaje con «${q}». Prueba con otras palabras o con \`ambito: "europa"\`.`,
