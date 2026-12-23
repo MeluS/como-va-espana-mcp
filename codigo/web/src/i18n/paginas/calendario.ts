@@ -83,6 +83,10 @@ export const TEXTOS_CAL: Record<string, Cuatro> = {
   'Ventas de las empresas de servicios': ['Service sector turnover', 'Vendes de les empreses de serveis', 'Vendas das empresas de servizos', 'Zerbitzu-enpresen salmentak'],
   'Morosidad del crédito': ['Non-performing loans', 'Morositat del crèdit', 'Morosidade do crédito', 'Kredituen berankortasuna'],
   'Balanza de pagos': ['Balance of payments', 'Balança de pagaments', 'Balanza de pagamentos', 'Ordainketa-balantza'],
+  'Balanza de pagos del trimestre': ['Quarterly balance of payments', 'Balança de pagaments del trimestre', 'Balanza de pagamentos do trimestre', 'Hiruhilekoko ordainketa-balantza'],
+  'Deuda externa': ['External debt', 'Deute extern', 'Débeda externa', 'Kanpo-zorra'],
+  'Crédito por actividades y oficinas bancarias': ['Lending by industry and bank branches', 'Crèdit per activitats i oficines bancàries', 'Crédito por actividades e oficinas bancarias', 'Kreditua jardueraren arabera eta banku-bulegoak'],
+  'Emisiones de gases de efecto invernadero del trimestre': ['Quarterly greenhouse gas emissions', "Emissions de gasos d'efecte hivernacle del trimestre", 'Emisións de gases de efecto invernadoiro do trimestre', 'Hiruhilekoko berotegi-efektuko gasen isuriak'],
   'Ventas de la industria': ['Industrial sales', 'Vendes de la indústria', 'Vendas da industria', 'Industriaren salmentak'],
   // Fuentes y organismos
   'INE': ['INE', 'INE', 'INE', 'INE'],
