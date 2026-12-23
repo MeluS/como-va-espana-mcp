@@ -1631,9 +1631,12 @@ async function sobre(ctx, args) {
     const E = await leer(ctx, '/mcp-datos/erratas.json', 'la fe de erratas');
     const enlace = `${SITE}/erratas/`;
     if (ver === 'erratas') {
+      // De la más reciente a la más antigua, como /erratas/: el fichero no va en ese orden (las correcciones nuevas se
+      // añaden al final) y, tal cual, las últimas quedaban fuera de las que se dan por defecto.
+      const porFecha = [...E.erratas].sort((x, y) => String(y.fecha).localeCompare(String(x.fecha)));
       return {
-        que_es: 'Los errores de la web que se han corregido: qué decía, qué dice ahora y por qué.',
-        correcciones: E.erratas.slice(0, args.limite ?? 20).map((e) => sinVacios({ fecha: e.fecha, tipo: e.tipo, titulo: e.titulo, antes: e.antes, ahora: e.ahora, donde: (e.donde ?? []).map((d) => `${SITE}${d}`), origen: e.origen })),
+        que_es: 'Los errores de la web que se han corregido: qué decía, qué dice ahora y por qué. Van de la corrección más reciente a la más antigua.',
+        correcciones: porFecha.slice(0, args.limite ?? 20).map((e) => sinVacios({ fecha: e.fecha, tipo: e.tipo, titulo: e.titulo, antes: e.antes, ahora: e.ahora, donde: (e.donde ?? []).map((d) => `${SITE}${d}`), origen: e.origen })),
         como_avisar_de_un_error: `${enlace}#avisar`, enlace, como_citar: `Fe de erratas de ${SITE_NAME} (${enlace}).`,
       };
     }

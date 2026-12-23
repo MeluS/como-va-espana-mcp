@@ -1858,6 +1858,19 @@ await caso('glosario', { indicador: 'tasa-paro' }, 'ok', (o) => {
 await caso('glosario', { indicador: 'paro registrado' }, 'ok', (o) => assert.equal(o.id, 'paro-registrado'));
 await caso('glosario', { indicador: 'zzzqqq' }, 'aviso');
 for (const ver of ['general', 'fuentes', 'erratas', 'revisiones', 'cambios', 'prensa']) await caso('sobre_los_datos', { ver });
+// La fe de erratas va de la corrección más reciente a la más antigua, como /erratas/. El fichero no va en ese orden (las
+// nuevas se añaden al final) y, tal cual, el 22-12-2026 las cuatro últimas quedaban fuera de las 20 que se dan por defecto.
+await caso('sobre_los_datos', { ver: 'erratas' }, 'ok', async (o) => {
+  const fechas = o.correcciones.map((c) => c.fecha);
+  const todas = (await llamar('sobre_los_datos', { ver: 'erratas', limite: 50 })).o.correcciones.map((c) => c.fecha);
+  assert.deepEqual(todas, [...todas].sort().reverse(), `sobre_los_datos erratas: no van por fecha (${todas.slice(0, 6)})`);
+  assert.deepEqual(fechas, todas.slice(0, fechas.length), `sobre_los_datos erratas: las que da por defecto no son las más recientes (${fechas.slice(0, 4)} y ${todas.slice(0, 4)})`);
+  // Contra el Worker local se conoce el fichero entero del que sale (contra producción puede ir un guardado por detrás).
+  if (hayDist && /^(127\.0\.0\.1|localhost)$/.test(new URL(URL_MCP).hostname)) {
+    const guardadas = JSON.parse(fs.readFileSync(`${DIST}mcp-datos/erratas.json`, 'utf8')).erratas.map((e) => e.fecha).sort().reverse();
+    assert.deepEqual(fechas, guardadas.slice(0, fechas.length), `sobre_los_datos erratas: la más reciente guardada es del ${guardadas[0]} y la primera que da, del ${fechas[0]}`);
+  }
+});
 // Sala de prensa: los diez errores con su ejemplo (cada cifra con su periodo entre paréntesis) y el kit con los logos.
 await caso('sobre_los_datos', { ver: 'prensa' }, 'ok', (o) => {
   const e = o.errores_frecuentes?.errores ?? [];
