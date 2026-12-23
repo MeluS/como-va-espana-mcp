@@ -325,7 +325,7 @@ const TOPICS: Topic[] = [
   { k: ['viviendas que venden los particulares', 'pisos que venden los particulares', 'ventas de pisos entre particulares'], ids: ['pisos-vendidos-particulares', 'precio-venta-piso-particulares'] },
   { k: ['rentabilidad del alquiler por provincia', 'rentabilidad alquiler irpf', 'viviendas alquiladas', 'pisos alquilados', 'alquiler en la renta', 'alquiler declarado', 'caseros'], ids: ['rentabilidad-alquiler-irpf', 'viviendas-alquiladas-irpf-pct', 'viviendas-alquiladas-irpf'] },
   { k: ['reclamaciones a los bancos', 'reclamaciones bancarias', 'quejas bancos', 'reclamar al banco', 'reclamaciones banco de espana'], ids: ['reclamaciones-bancos-10mil', 'reclamaciones-bancos'] },
-  { k: ['morosidad', 'morosidad hipoteca', 'impago hipoteca', 'hipoteca impagada', 'hipoteca sin pagar', 'credito dudoso', 'dudosidad'], ids: ['hipotecas-morosidad'] },
+  { k: ['morosidad', 'morosidad hipoteca', 'impago hipoteca', 'hipoteca impagada', 'hipoteca sin pagar', 'dudosidad'], ids: ['hipotecas-morosidad'] },
   { k: ['rentabilidad alquiler', 'rentabilidad vivienda', 'rentabilidad piso', 'rendimiento alquiler', 'rentable alquilar', 'invertir vivienda', 'invertir piso', 'inversion vivienda'], ids: ['alquiler-rentabilidad-bruta'] },
   { k: ['euribor'], ids: ['euribor-12m', 'euribor-12m-diario'] },
   { k: ['irph', 'indice de referencia de prestamos hipotecarios'], ids: ['irph', 'irph-zona-euro'] },
@@ -421,7 +421,7 @@ const TOPICS: Topic[] = [
   { k: ['impuesto', 'recaudacion', 'recauda hacienda', 'recauda'], ids: ['recaudacion-total', 'presion-fiscal'] },
   { k: ['iva'], ids: ['recaudacion-iva'] },
   { k: ['impuesto de no residentes', 'irnr', 'impuesto sobre la renta de no residentes'], ids: ['recaudacion-irnr'] },
-  { k: ['impuesto sobre hidrocarburos', 'impuesto de hidrocarburos', 'impuesto sobre los carburantes', 'recaudacion de los carburantes', 'impuestos de la gasolina'], ids: ['recaudacion-hidrocarburos'] },
+  { k: ['impuesto sobre hidrocarburos', 'impuesto de hidrocarburos', 'impuesto sobre los carburantes', 'recaudacion de los carburantes', 'impuestos de la gasolina'], ids: ['recaudacion-hidrocarburos', 'impuestos-gasolina-litro'] },
   { k: ['consumo de cerveza', 'cuanta cerveza se bebe', 'cuanta cerveza se bebe en espana', 'litros de cerveza'], ids: ['cerveza-consumo'] },
   { k: ['consumo de alcohol', 'cuanto alcohol se bebe en espana', 'consumo de ginebra', 'consumo de whisky', 'consumo de licores'], ids: ['bebidas-espirituosas-consumo', 'cerveza-consumo'] },
   { k: ['cajetillas de tabaco', 'cajetillas vendidas', 'cuanto tabaco se vende', 'ventas de tabaco', 'consumo de tabaco', 'tabaco que se vende'], ids: ['cigarrillos-cajetillas', 'tabaco-liar-consumo'] },
@@ -838,7 +838,7 @@ const TOPICS: Topic[] = [
   { k: ['pisa'], ids: ['pisa-matematicas', 'pisa-lectura', 'pisa-ciencias'] },
   { k: ['juzgado', 'justicia', 'asunto pendiente', 'atasco judicial'], ids: ['justicia-asuntos-pendientes', 'justicia-congestion'] },
   { k: ['prestacion por desempleo', 'prestaciones por desempleo', 'cobran el paro', 'cuantos cobran el paro', 'cobrar el paro', 'cobra el paro', 'cuanta gente cobra el paro', 'gente que cobra el paro', 'cobrando el paro', 'subsidio de desempleo', 'tasa de cobertura', 'cobertura del paro', 'paro contributivo'], ids: ['prestaciones-desempleo', 'prestaciones-desempleo-cobertura', 'prestaciones-desempleo-contributiva'] },
-  { k: ['metro', 'viajeros del metro', 'autobus urbano', 'autobuses urbanos', 'transporte publico', 'transporte urbano', 'cercanias', 'alta velocidad', 'ave', 'cuanta gente usa el metro'], ids: ['viajeros-metro', 'viajeros-autobus-urbano', 'viajeros-transporte-urbano', 'viajeros-cercanias', 'viajeros-alta-velocidad'] },
+  { k: ['metro', 'viajeros del metro', 'autobus urbano', 'autobuses urbanos', 'transporte publico', 'transporte urbano', 'cercanias', 'alta velocidad', 'ave', 'cuanta gente usa el metro'], ids: ['viajeros-metro', 'viajeros-autobus-urbano', 'viajeros-transporte-urbano', 'viajeros-cercanias', 'viajeros-alta-velocidad', 'viajeros-transporte-total'] },
   { k: ['aeropuerto', 'aeropuertos', 'pasajeros de avion', 'barajas', 'el prat', 'aena'], ids: ['pasajeros-aeropuertos', 'operaciones-aeropuertos', 'mercancias-aeropuertos', 'pasajeros-puertos', 'cruceristas', 'mercancias-puertos'] },
   { k: ['vuelos', 'cuantos vuelos', 'operaciones aeropuertos', 'aterrizajes y despegues', 'trafico aereo'], ids: ['operaciones-aeropuertos', 'pasajeros-aeropuertos'] },
   { k: ['cemento', 'consumo de cemento', 'consumo aparente de cemento'], ids: ['consumo-cemento'] },
@@ -938,7 +938,7 @@ const TOPICS: Topic[] = [
   { k: ['credito al consumo', 'prestamo personal', 'prestamos personales', 'interes prestamo', 'tipo credito consumo'], ids: ['tipo-credito-consumo'] },
   { k: ['prestamos a empresas', 'credito a empresas', 'financiacion empresas', 'interes prestamos empresas'], ids: ['tipo-credito-empresas'] },
   { k: ['depositos', 'deposito a plazo', 'plazo fijo', 'cuanto pagan los bancos', 'rentabilidad depositos', 'interes depositos'], ids: ['tipo-depositos-plazo'] },
-  { k: ['morosidad', 'creditos dudosos', 'impagos bancos', 'morosidad bancaria', 'tasa de morosidad'], ids: ['morosidad-credito', 'hipotecas-morosidad'] },
+  { k: ['morosidad', 'creditos dudosos', 'credito dudoso', 'impagos bancos', 'morosidad bancaria', 'tasa de morosidad'], ids: ['morosidad-credito', 'hipotecas-morosidad'] },
   { k: ['oficinas bancarias', 'sucursales bancarias', 'cierre de oficinas', 'cierre de sucursales', 'bancos en los pueblos', 'exclusion financiera', 'cuantas oficinas'], ids: ['oficinas-bancarias'] },
   { k: ['credito bancario', 'credito a empresas', 'prestamos de los bancos', 'deuda con los bancos', 'credito por provincia', 'cuanto prestan los bancos'], ids: ['credito-hogares-empresas'] },
   { k: ['depositos bancarios', 'ahorro en los bancos', 'dinero en los bancos', 'depositos por provincia', 'cuanto dinero hay en los bancos'], ids: ['depositos-hogares-empresas'] },
@@ -1033,7 +1033,7 @@ const TOPICS: Topic[] = [
   { k: ['turistas extranjeros en hoteles', 'extranjeros en hoteles', 'turistas nacionales en hoteles', 'espanoles en hoteles'], ids: ['pernoctaciones-hoteleras-extranjeros', 'pernoctaciones-hoteleras-residentes', 'viajeros-hoteles-extranjeros', 'viajeros-hoteles-residentes'] },
   { k: ['empleados en hoteles', 'trabajadores de hoteles', 'empleo en hoteles', 'hoteles abiertos', 'plazas hoteleras'], ids: ['personal-hoteles', 'hoteles-abiertos', 'plazas-hoteleras', 'ocupacion-hotelera-plazas'] },
   { k: ['hoteles de cinco estrellas', 'hoteles de lujo', 'pernoctaciones por categoria'], ids: ['pernoctaciones-hoteles-cinco-estrellas', 'pernoctaciones-hoteles-cuatro-estrellas', 'pernoctaciones-hoteles-tres-estrellas', 'pernoctaciones-hoteles-hostales-dos-tres'] },
-  { k: ['turistas britanicos', 'turistas alemanes', 'turistas franceses', 'turistas por pais', 'de donde vienen los turistas'], ids: ['pernoctaciones-hoteles-reino-unido', 'pernoctaciones-hoteles-alemania', 'pernoctaciones-hoteles-francia', 'pernoctaciones-hoteles-estados-unidos'] },
+  { k: ['turistas britanicos', 'turistas alemanes', 'turistas franceses', 'turistas por pais', 'de donde vienen los turistas'], ids: ['pernoctaciones-hoteles-reino-unido', 'pernoctaciones-hoteles-alemania', 'pernoctaciones-hoteles-francia', 'pernoctaciones-hoteles-estados-unidos', 'turistas-alemanes', 'turistas-franceses'] },
   { k: ['ocupacion de los campings', 'ocupacion de casas rurales', 'ocupacion de apartamentos turisticos', 'viajeros en campings'], ids: ['ocupacion-campings', 'ocupacion-turismo-rural', 'ocupacion-apartamentos', 'viajeros-campings'] },
   { k: ['precios de exportacion por tipo de bien', 'precios de exportacion de la energia', 'precios de importacion de la energia', 'precios de importacion por tipo de bien'], ids: ['precios-importacion-energia', 'precios-exportacion-energia', 'precios-importacion-consumo', 'precios-exportacion-consumo'] },
   { k: ['obra civil', 'produccion de la obra civil', 'construccion de edificios', 'produccion de edificios'], ids: ['produccion-construccion-ingenieria-civil', 'produccion-construccion-edificios', 'produccion-construccion-especializada', 'produccion-construccion'] },
@@ -1253,6 +1253,176 @@ const TOPICS: Topic[] = [
 ];
 
 /** Páginas que no son un dato: se enlazan cuando la pregunta las nombra. */
+// Frases de un tema que nombran un dato que no es el primero de su lista: ese va delante. Sin esto, «cercanías» daba los
+// viajeros del metro y «turistas alemanes», las noches de hotel de los británicos (revisión del 23-12-2026).
+export const PRINCIPAL = new Map<string, string>(Object.entries({
+  'afiliados-erte-fuerza-mayor': ['erte por fuerza mayor'],
+  'afiliados-erte-mecanismo-red': ['erte del mecanismo red', 'mecanismo red'],
+  'afiliados-erte-reduccion-jornada': ['erte con reduccion de jornada'],
+  'base-cotizacion-media-hombres': ['base de cotizacion de los hombres', 'base de cotizacion hombres'],
+  'discapacidad-tasa-empleo': ['empleo discapacidad'],
+  'asalariados-hacienda': ['cuantos asalariados hay segun hacienda'],
+  'prestacion-desempleo-media-hacienda': ['prestacion media de desempleo al ano'],
+  'cobertura-1gbps': ['1 gbps'],
+  'deuda-estado-banco-espana': ['deuda del banco de espana'],
+  'pension-media-hombres': ['pension hombres'],
+  'impuestos-gasolina-litro': ['impuestos por litro de gasolina', 'cuantos impuestos se pagan por la gasolina', 'impuestos de la gasolina'],
+  'recaudacion-cerveza': ['impuesto sobre la cerveza'],
+  'turismos-electricos-pct': ['venta coches electricos', 'electricos matriculados'],
+  'puntualidad-ave-larga-distancia': ['puntualidad ave'],
+  'vacunacion-vph-13-chicas': ['papiloma'],
+  'imagen-ue-positiva': ['imagen de la ue'],
+  'ue-aportacion-espana': ['cuanto aporta espana a la ue'],
+  'ue-ngeu-espana': ['next generation'],
+  'consumo-glp': ['gases licuados del petroleo', 'glp'],
+  'puntos-recarga-rapida': ['recarga rapida'],
+  'demanda-electrica-hab': ['electricidad por habitante'],
+  'consumo-gas-generacion': ['gas para generar electricidad', 'ciclos combinados'],
+  'cotizaciones-empresas-pib': ['cotizaciones de la empresa', 'seguridad social que paga la empresa'],
+  'cotizaciones-trabajadores-pib': ['cotizaciones de los trabajadores'],
+  'recetas-envases': ['envases de medicamentos'],
+  'corrupcion-condenas-pct': ['condenas por corrupcion'],
+  'personas-viajeras': ['personas que viajan'],
+  'ocupacion-hotelera': ['ocupacion hotelera'],
+  'llegadas-irregulares-canarias': ['llegadas a canarias', 'ruta canaria'],
+  'matrimonios': ['matrimonios'],
+  'edad-primer-matrimonio': ['edad para casarse', 'a que edad se casan'],
+  'deuda-externa-pib': ['cuanto debe espana al exterior', 'deuda con el exterior'],
+  'tasa-cobertura-alta-tecnologia': ['tasa de cobertura de alta tecnologia'],
+  'exportaciones-bienes-tic': ['exportaciones de electronica'],
+  'importaciones-bienes-tic': ['importaciones de electronica'],
+  'microempresas-banda-ancha-movil-pct': ['microempresas con banda ancha movil'],
+  'microempresas-medios-sociales-pct': ['microempresas en redes sociales'],
+  'microempresas-cloud-pct': ['microempresas en la nube'],
+  'investigadores-universidades': ['investigadores universitarios'],
+  'investigacion-aplicada-pct': ['investigacion aplicada'],
+  'desarrollo-experimental-pct': ['desarrollo experimental'],
+  'aportacion-media-plan-pensiones': ['aportacion media a planes de pensiones'],
+  'ingreso-medio-alquileres-renta': ['cuanto ganan los caseros'],
+  'turismos-15-anos-pct': ['coches viejos', 'antiguedad de los coches'],
+  'renta-p80-p20': ['p80 p20', 'p80'],
+  'temperatura-anomalia': ['anomalia termica', 'anomalia de temperatura'],
+  'cocaina-adultos': ['cocaina'],
+  'necesidades-medicas-lista-espera': ['no ir al medico por la lista de espera'],
+  'violencia-genero-ordenes-proteccion': ['ordenes de proteccion'],
+  'atenpro-usuarias': ['atenpro'],
+  'huerfanos-violencia-genero': ['huerfanos violencia de genero'],
+  'graduacion-bachillerato': ['graduacion en bachillerato', 'acaban bachillerato'],
+  'graduacion-fp-medio': ['titulados de fp', 'graduados en fp', 'fp de grado medio'],
+  'graduacion-fp-superior': ['fp de grado superior'],
+  'prestaciones-desempleo-cobertura': ['tasa de cobertura', 'cobertura del paro'],
+  'viajeros-autobus-urbano': ['autobus urbano', 'autobuses urbanos'],
+  'viajeros-transporte-total': ['transporte publico'],
+  'viajeros-transporte-urbano': ['transporte urbano'],
+  'viajeros-cercanias': ['cercanias'],
+  'viajeros-alta-velocidad': ['alta velocidad', 'ave'],
+  'ivtm-turismo': ['impuesto de circulacion', 'impuesto de vehiculos', 'ivtm', 'sello del coche'],
+  'icio-tipo': ['icio', 'impuesto de obras', 'impuesto de construcciones'],
+  'ayto-saldo-habitante': ['deficit del ayuntamiento', 'superavit del ayuntamiento'],
+  'ayto-impuestos-habitante': ['impuestos municipales'],
+  'despidos-colectivos': ['despido colectivo', 'despidos colectivos'],
+  'convenios-jornada': ['jornada laboral', 'jornada pactada'],
+  'dependencia-ayuda-domicilio': ['ayuda a domicilio'],
+  'justicia-duracion-despidos': ['juicio por despido'],
+  'emisiones-pm10': ['emisiones de pm10'],
+  'emisiones-co': ['monoxido de carbono'],
+  'emisiones-gei-trimestre': ['emisiones trimestrales'],
+  'particulas-pm10': ['pm10'],
+  'ventas-servicios-restauracion': ['facturacion de bares y restaurantes', 'ventas de bares y restaurantes'],
+  'saldo-exterior': ['saldo exterior', 'superavit exterior', 'deficit exterior'],
+  'hipotecas-novaciones': ['hipotecas renegociadas'],
+  'solares-transmitidos': ['solares vendidos'],
+  'fincas-rusticas-transmitidas': ['fincas rusticas vendidas'],
+  'otras-urbanas-transmitidas': ['locales vendidos'],
+  'turistas-alemanes': ['turistas alemanes'],
+  'turistas-franceses': ['turistas franceses'],
+  'precios-exportacion-energia': ['precios de exportacion de la energia'],
+  'produccion-construccion-edificios': ['construccion de edificios', 'produccion de edificios'],
+  'renta-disponible-nacional-variacion': ['renta disponible nacional'],
+  'pib-consumo-hogares-servicios': ['consumo de los hogares en servicios'],
+  'ventas-comercio-equipo-personal': ['ventas de las tiendas de ropa'],
+  'ventas-comercio-estaciones-servicio': ['ventas de las gasolineras'],
+  'ventas-comercio-internet': ['ventas por internet'],
+  'ventas-comercio-unilocalizadas': ['ventas del pequeno comercio', 'comercio de barrio'],
+  'ventas-comercio-salud': ['ventas de las farmacias'],
+  'precio-material-acero': ['precio del acero'],
+  'muertes-empresas': ['muertes de empresas'],
+  'base-cotizacion-media-oficiales-peones': ['cuanto cotizan los peones'],
+} as Record<string, string[]>).flatMap(([id, frases]) => frases.map((k): [string, string] => [k, id])));
+
+// Frases corrientes que no llegaban a un indicador que sí está (revisión del 23-12-2026). Cada una lleva la medida entera:
+// una palabra suelta («banca», «ropa») cambiaría lo que responden otras preguntas.
+const GENTILICIOS: [plural: string, residentes: string | null, nacionalidad?: string, afiliados?: string][] = [
+  ['marroquies', 'marroqui', 'marroquies', 'marruecos'], ['colombianos', 'colombiana', 'colombianos', 'colombia'], ['rumanos', 'rumana', 'rumanos', 'rumania'],
+  ['venezolanos', 'venezolana', 'venezolanos', 'venezuela'], ['italianos', 'italiana', undefined, 'italia'], ['peruanos', 'peruana', 'peruanos', 'peru'],
+  ['britanicos', 'britanica'], ['chinos', 'china', undefined, 'china'], ['ucranianos', 'ucraniana', undefined, 'ucrania'], ['hondurenos', 'hondurena', 'hondurenos', 'honduras'],
+  ['argentinos', 'argentina', 'argentinos'], ['alemanes', 'alemana'], ['ecuatorianos', 'ecuatoriana', 'ecuatorianos', 'ecuador'], ['franceses', 'francesa'],
+  ['paraguayos', 'paraguaya'], ['pakistanies', 'pakistani', 'pakistanies'], ['portugueses', 'portuguesa'], ['senegaleses', 'senegalesa'], ['rusos', 'rusa'],
+  ['brasilenos', 'brasilena'], ['argelinos', 'argelina'], ['bulgaros', 'bulgara'], ['cubanos', 'cubana', 'cubanos'], ['indios', 'india'],
+  ['africanos', 'africa'], ['sudamericanos', 'sudamerica', 'sudamericanos'], ['asiaticos', 'asia', 'asiaticos'], ['centroamericanos', 'centroamerica-caribe'],
+  ['dominicanos', null, 'dominicanos'], ['bolivianos', null, 'bolivianos'],
+];
+const DE_LA_CALLE: Topic[] = [
+  ...GENTILICIOS.flatMap(([g, residentes, nacionalidad, afiliados]): Topic[] => [
+    ...(residentes ? [{ k: [`${g} en espana`, `${g} viven`, `${g} viven en espana`, `${g} hay`, `${g} hay en espana`], ids: [`residentes-nacionalidad-${residentes}`] }] : []),
+    ...(nacionalidad ? [{ k: [`${g} han conseguido la nacionalidad`, `${g} han obtenido la nacionalidad`, `${g} con nacionalidad espanola`], ids: [`nacionalidades-${nacionalidad}`] }] : []),
+    ...(afiliados ? [{ k: [`${g} afiliados a la seguridad social`, `${g} cotizando`, `${g} trabajan en espana`], ids: [`afiliados-nacionalidad-${afiliados}`] }] : []),
+  ]),
+  ...([['alemania', 'a', 'de'], ['francia', 'a', 'de'], ['italia', 'a', 'de'], ['reino unido', 'al', 'del'], ['estados unidos', 'a', 'de'], ['china', 'a', 'de'], ['japon', 'a', 'de']] as const).flatMap(([pais, a, de]): Topic[] => [
+    { k: ['exporta', 'exportan', 'exportamos', 'vende', 'vendemos'].map((v) => `${v} ${a} ${pais}`), ids: [`exportaciones-${pais.replace(' ', '-')}`] },
+    { k: ['importa', 'importan', 'importamos', 'compra', 'compramos'].map((v) => `${v} ${de} ${pais}`), ids: [`importaciones-${pais.replace(' ', '-')}`] },
+  ]),
+  // Sueldo de un oficio: el grupo de ocupación o de actividad del INE que lo recoge, con su nombre puesto en la respuesta.
+  ...([[['camarero', 'camareros'], 'salario-anual-hosteleria'], [['peon', 'peones'], 'salario-anual-ocupacion-peones'],
+    [['albanil', 'albaniles'], 'salario-anual-ocupacion-cualificados-construccion'], [['camionero', 'camioneros', 'conductor', 'conductores'], 'salario-anual-ocupacion-conductores'],
+    [['directivo', 'directivos', 'gerente', 'gerentes'], 'salario-anual-ocupacion-directivos'], [['dependiente', 'dependientes'], 'salario-anual-ocupacion-restauracion-comercio']] as [string[], string][]).map(([oficios, id]): Topic => (
+    { k: oficios.flatMap((o) => ['gana un', 'ganan los', 'cobra un', 'cobran los', 'sueldo de un', 'sueldo de los', 'salario de un', 'salario de los'].map((v) => `${v} ${o}`)), ids: [id] })),
+  ...([['industria', ['la industria']], ['energia', ['energia']], ['comercio', ['comercio', 'el comercio']], ['transporte', ['transporte', 'transportes']], ['hosteleria', ['hosteleria', 'la hosteleria']], ['inmobiliarias', ['inmobiliarias']]] as [string, string[]][]).map(([id, xs]): Topic => (
+    { k: xs.flatMap((x) => [`cuantas empresas de ${x}`, `cuantas empresas hay de ${x}`, `cuantas empresas hay en ${x}`, `numero de empresas de ${x}`]), ids: [`empresas-${id}`] })),
+  ...(['15-44', '45-64', '65-79'].map((t): Topic => {
+    const [a, b] = t.split('-');
+    return { k: ['muertes', 'muertos', 'defunciones', 'fallecidos'].flatMap((w) => [`${w} entre ${a} y ${b} anos`, `${w} de ${a} a ${b} anos`]), ids: [`defunciones-${t}`] };
+  })),
+  { k: ['cuanta gente fuma', 'gente que fuma', 'cuantas personas fuman', 'personas que fuman', 'cuantos espanoles fuman', 'fuma'], ids: ['fumadores-diarios', 'estudiantes-tabaco'] },
+  { k: ['cuanta gente toma cocaina', 'cuanta gente consume cocaina', 'gente que consume cocaina', 'consumo de cocaina', 'cuantas personas consumen cocaina'], ids: ['cocaina-adultos'] },
+  { k: ['cuanta gente toma cannabis', 'cuanta gente fuma cannabis', 'cuanta gente fuma porros', 'cuanta gente consume cannabis'], ids: ['cannabis-adultos', 'estudiantes-cannabis'] },
+  { k: ['gana la gente de 26 a 35 anos', 'cobra la gente de 26 a 35 anos', 'sueldo de 26 a 35 anos', 'salario de 26 a 35 anos'], ids: ['salario-medio-hacienda-26-35'] },
+  { k: ['sueldo medio en la banca', 'salario medio en la banca', 'sueldo en la banca', 'salario en la banca', 'sueldo de los banqueros', 'cobra un empleado de banca'], ids: ['salario-anual-financieras'] },
+  { k: ['ganan las mujeres en la agricultura', 'cobran las mujeres en la agricultura', 'ganan las mujeres en el campo', 'cobran las mujeres en el campo'], ids: ['salario-medio-hacienda-agricultura-mujeres'] },
+  { k: ['empleados publicos en sanidad', 'empleados publicos hay en sanidad', 'empleados publicos hay en la sanidad', 'empleados publicos de la sanidad'], ids: ['afiliados-empleo-publico-sanidad'] },
+  { k: ['empleados publicos en educacion', 'empleados publicos hay en educacion', 'empleados publicos hay en la educacion', 'empleados publicos de la educacion'], ids: ['afiliados-empleo-publico-educacion'] },
+  { k: ['llevan mas de 2 anos buscando trabajo', 'llevan mas de dos anos buscando trabajo', 'llevan mas de 2 anos en paro', 'llevan mas de dos anos en paro', 'parados llevan mas de 2 anos buscando trabajo', 'parados llevan mas de dos anos buscando trabajo'], ids: ['parados-busqueda-mas-2-anos'] },
+  { k: ['paro de los jovenes de 25 a 29 anos', 'jovenes de 25 a 29 anos en paro', 'paro entre los jovenes de 25 a 29 anos'], ids: ['tasa-paro-25-29'] },
+  { k: ['trabajan a tiempo parcial porque no encuentran otra cosa', 'tiempo parcial porque no encuentran otra cosa', 'tiempo parcial porque no encuentran jornada completa', 'tiempo parcial porque no encuentran trabajo a jornada completa'], ids: ['parcial-involuntario-pct'] },
+  { k: ['emisiones de la agricultura', 'emisiones de la ganaderia', 'emisiones del campo', 'contamina la agricultura', 'contamina la ganaderia', 'contamina el campo'], ids: ['emisiones-gei-agricultura'] },
+  { k: ['emisiones de la industria', 'contamina la industria'], ids: ['emisiones-gei-industria'] },
+  { k: ['puntualidad de los trenes de media distancia', 'puntualidad media distancia'], ids: ['puntualidad-media-distancia'] },
+  { k: ['plaguicidas', 'rios contaminados con plaguicidas', 'plaguicidas en los rios', 'pesticidas en los rios'], ids: ['plaguicidas-rios-pct'] },
+  { k: ['turistas se alojan en pisos de alquiler', 'turistas en pisos de alquiler', 'turistas se alojan en viviendas de alquiler'], ids: ['turistas-vivienda-alquiler'] },
+  { k: ['turistas se alojan en hoteles', 'turistas que van a hoteles'], ids: ['turistas-alojados-hoteles'] },
+  { k: ['turistas de estados unidos', 'turistas americanos', 'turistas norteamericanos'], ids: ['turistas-estadounidenses'] },
+  { k: ['turistas holandeses'], ids: ['turistas-neerlandeses'] },
+  ...['italianos', 'nordicos', 'belgas', 'irlandeses', 'portugueses', 'suizos'].map((g): Topic => ({ k: [`turistas ${g}`], ids: [`turistas-${g}`] })),
+  { k: ['gastan los turistas en comida', 'gastan los turistas en comer', 'gasto de los turistas en comida'], ids: ['gasto-turistas-comida'] },
+  { k: ['cuanto dinero tienen los hogares en el banco', 'cuanto dinero tienen los espanoles en el banco', 'cuanto dinero tiene la gente en el banco', 'dinero tienen los hogares en el banco', 'dinero tienen los espanoles en el banco', 'dinero tiene la gente en el banco'], ids: ['depositos-hogares-saldo', 'ahorro-hogares-depositos'] },
+  { k: ['interes paga espana por su deuda', 'interes paga el estado por su deuda', 'interes paga espana por la deuda', 'interes pagamos por la deuda'], ids: ['deuda-estado-tipo-medio', 'intereses-deuda-pib'] },
+  { k: ['lleva hacienda por litro de gasoleo', 'lleva hacienda por litro de diesel', 'impuestos del gasoleo', 'impuestos del diesel', 'impuestos por litro de gasoleo', 'impuestos por litro de diesel'], ids: ['impuestos-gasoleo-litro'] },
+  { k: ['lleva hacienda por litro de gasolina'], ids: ['impuestos-gasolina-litro', 'impuestos-gasolina-pct'] },
+  { k: ['tienen mas de 30 millones'], ids: ['declarantes-patrimonio-mas-30-millones', 'declarantes-patrimonio'] },
+  { k: ['anos se firman las hipotecas', 'anos son las hipotecas', 'anos se piden las hipotecas', 'duracion de las hipotecas', 'plazo de las hipotecas'], ids: ['plazo-hipotecas-vivienda'] },
+  { k: ['edad se casan los espanoles', 'edad se casa la gente'], ids: ['edad-primer-matrimonio'] },
+  { k: ['empresas que tienen beneficios', 'empresas tienen beneficios', 'empresas que dan beneficios'], ids: ['sociedades-con-beneficios-pct', 'perdidas-declaradas-sociedades'] },
+  { k: ['precio de los alimentos', 'precios de los alimentos', 'precio de la comida', 'precios de la comida', 'precio de la alimentacion'], ids: ['ipc-grupo-alimentos', 'ipc-alimentos-elaborados', 'ipc-alimentos-sin-elaborar'] },
+  { k: ['subido la ropa', 'sube la ropa', 'precio de la ropa', 'precios de la ropa', 'inflacion de la ropa'], ids: ['ipc-subgrupo-vestido', 'ipc-grupo-vestido'] },
+  { k: ['subido los hospitales', 'precio de los hospitales', 'inflacion de los hospitales'], ids: ['ipc-subgrupo-hospitales'] },
+  { k: ['gastan las familias en internet y movil', 'gastan los hogares en internet y movil', 'gasto en internet y movil', 'gasto en telefono e internet', 'gastan las familias en telefono e internet'], ids: ['gasto-hogar-comunicaciones'] },
+  { k: ['resultados de pisa', 'informe pisa', 'nota en pisa'], ids: ['pisa-matematicas', 'pisa-lectura', 'pisa-ciencias'] },
+  { k: ['extranjeros tienen permiso de residencia', 'permisos de residencia hay', 'extranjeros con permiso de residencia'], ids: ['permisos-residencia-vigentes', 'permisos-residencia-nuevos'] },
+  { k: ['fondos europeos de recuperacion'], ids: ['fondos-recuperacion-territorio', 'fondos-recuperacion-por-habitante', 'fondos-recuperacion-obligaciones'] },
+  { k: ['llegadas de inmigrantes en patera', 'inmigrantes en patera', 'inmigrantes llegan en patera'], ids: ['llegadas-irregulares', 'llegadas-irregulares-canarias'] },
+  { k: ['mujeres atendidas por atenpro'], ids: ['atenpro-usuarias'] },
+];
+
 const PAGES: { k: string[]; t: string; u: string }[] = [
   { k: ['quien gobierna', 'gobierna', 'gobierno autonomico', 'presidente autonomico', 'presidenta'], t: 'Quién gobierna en cada comunidad', u: '/gobierno/comunidades/' },
   { k: ['ministros', 'ministro', 'ministra', 'consejo de ministros', 'gobierno'], t: 'El Gobierno y sus ministros', u: '/gobierno/' },
@@ -1289,7 +1459,10 @@ const PAGES: { k: string[]; t: string; u: string }[] = [
 
 const keyOf = (phrase: string) => tokens(phrase).filter((w) => !STOP.has(w)).map(stem);
 let compiled: { key: string[]; t: Topic; n: number }[] | null = null;
-const topics = () => (compiled ??= TOPICS.flatMap((t, n) => t.k.map((k) => ({ key: keyOf(k), t, n }))).filter((x) => x.key.length > 0));
+const topics = () => (compiled ??= [...TOPICS, ...DE_LA_CALLE].flatMap((t, n) => t.k.map((k) => {
+  const id = PRINCIPAL.get(k);
+  return { key: keyOf(k), t: id && t.ids.includes(id) ? { ...t, ids: [id, ...t.ids.filter((x) => x !== id)] } : t, n };
+})).filter((x) => x.key.length > 0));
 
 // En el alquiler la referencia son los portales: el nombre del dato oficial no cambia ese orden. Tampoco en
 // «energía renovable» y «viviendas turísticas», que son también la forma corriente de preguntar por el tema:
@@ -1319,6 +1492,18 @@ function nombreEntero(ix: AskIndex, seq: string[]): { id: string; from: number; 
     }
   }
   return mejor;
+}
+
+const aniosCache = new WeakMap<AskIndex, RegExp[]>();
+/** Los años que forman parte del nombre de un indicador, con la palabra que llevan delante («umbral de 2008»). */
+function aniosDeNombre(ix: AskIndex): RegExp[] {
+  let lista = aniosCache.get(ix);
+  if (!lista) {
+    const frases = Object.values(ix.ind).flatMap((i) => [...norm(i[0]).matchAll(/([a-z]+(?: de)?) ([12]\d{3}(?:-[12]\d{3})?)(?![\d-])/g)].map((m) => `${m[1]}|${m[2]}`));
+    lista = [...new Set(frases)].map((f) => { const [antes, anio] = f.split('|'); return new RegExp(`\\b(${antes}) ${anio}(?![\\d-])`, 'g'); });
+    aniosCache.set(ix, lista);
+  }
+  return lista;
 }
 
 const ARTICLE = /^(el|la|los|las|a|o|l|els|les|es|sa|ses|as|os) /;
@@ -1449,8 +1634,10 @@ export function parse(q: string, ix: AskIndex): Parsed {
     .replace(/\b[tq]\s*(\d)[-\s]*(?:de\s+)?([12]\d{3})\b/g, '$2-Q$1')
     .replace(/\b(\d)[º.ª]*\s*(?:trimestre|t|q)[-\s]*(?:de\s+)?([12]\d{3})\b/g, '$2-Q$1')
     .replace(mesAnio, (_, mes, anio) => anio + '-' + String(meses.findIndex(m => m.startsWith(mes)) + 1).padStart(2, '0'));
+  // «Riesgo de pobreza con el umbral de 2008», «Fondos de cohesión 2021-2027»: ese año es parte del nombre, no el periodo pedido.
+  const sinNombres = aniosDeNombre(ix).reduce((t, re) => t.replace(re, '$1 '), normalizada);
   const fechas: string[] = [];
-  const sinFechas = normalizada.replace(/\b[12]\d{3}(?:-[QS]\d|-\d{2}(?:-\d{2})?)?\b/g, fecha => {
+  const sinFechas = sinNombres.replace(/\b[12]\d{3}(?:-[QS]\d|-\d{2}(?:-\d{2})?)?\b/g, fecha => {
     fechas.push(fecha);
     return ' ';
   });
@@ -1685,6 +1872,8 @@ export function parse(q: string, ix: AskIndex): Parsed {
     }
     else out.unknown = left;
   }
+  // «Vino» es relleno como verbo («¿cuánta gente vino?»), pero «exportaciones de vino» pide un producto.
+  if (out.ids.length && /\bde(?:l)? vino\b/.test(consulta) && !norm(ix.ind[out.ids[0]][0]).includes('vino')) out.unknown.push('vino');
   // Palabras que en otras preguntas son de relleno cambian aquí la unidad solicitada.
   const medida = out.ids[0] ?? '';
   if (/^(?:dgoj-|licencias-mujeres|bibliotecas-|aesan-)/.test(medida) &&
@@ -1805,7 +1994,7 @@ function vocabulario(ix: AskIndex): Map<number, string[]> {
   if (v) return v;
   const todas = new Set<string>();
   const meter = (frase: string) => { for (const w of tokens(frase)) if (w.length >= 4 && !STOP.has(w) && !FILLER.has(w)) todas.add(w); };
-  for (const t of TOPICS) t.k.forEach(meter);
+  for (const t of [...TOPICS, ...DE_LA_CALLE]) t.k.forEach(meter);
   for (const pg of [...PAGES, ...PAGINAS_WEB]) pg.k.forEach(meter);
   for (const i of Object.values(ix.ind)) meter(i[0]);
   for (const k of namesOf(ix).keys()) meter(k);
