@@ -1,6 +1,6 @@
 {
   "que_es": "Copia del código del servidor MCP de ¿Cómo va España? (https://comovaespana.es/mcp), hecha sola desde el repositorio de la web.",
-  "ficheros": 297,
+  "ficheros": 303,
   "paquetes_npm": {
     "@modelcontextprotocol/server": "2.4.0",
     "astro": "^7.4.13",
@@ -101,6 +101,8 @@
     "web/src/i18n/paginas/rutas.ts",
     "web/src/i18n/paginas/simulador.ts",
     "web/src/i18n/paginas/sueldos.ts",
+    "web/src/i18n/paginas/terremotos-lugares.ts",
+    "web/src/i18n/paginas/terremotos.ts",
     "web/src/i18n/paginas/tramitacion.ts",
     "web/src/i18n/paginas/votaciones.ts",
     "web/src/i18n/secciones.ts",
@@ -237,6 +239,8 @@
     "web/src/lib/suma-anual.ts",
     "web/src/lib/tablas-fuentes.ts",
     "web/src/lib/temas.ts",
+    "web/src/lib/terremotos-ign.ts",
+    "web/src/lib/terremotos-mapa.ts",
     "web/src/lib/territories.ts",
     "web/src/lib/titular.ts",
     "web/src/lib/titulares-data.ts",
@@ -294,6 +298,7 @@
     "web/worker/mcp/politica.js",
     "web/worker/mcp/recogida.js",
     "web/worker/mcp/reto-municipio.js",
+    "web/worker/mcp/terremotos.js",
     "web/worker/mcp/titulares-portada.js",
     "web/worker/noticias.js",
     "web/worker/plantilla-correo.js",
@@ -304,6 +309,7 @@
     "web/worker/pruebas/mcp-indicadores.mjs",
     "web/worker/pruebas/mcp.mjs",
     "web/worker/rutas.js",
-    "web/worker/socios.js"
+    "web/worker/socios.js",
+    "web/worker/terremotos.js"
   ]
 }

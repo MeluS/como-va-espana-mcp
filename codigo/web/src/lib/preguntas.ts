@@ -448,6 +448,7 @@ const TOPICS: Topic[] = [
   { k: ['irpf'], ids: ['recaudacion-irpf'] },
   { k: ['irpf medio', 'irpf de media', 'cuanto se paga de irpf', 'cuanto se paga de renta', 'cuanto pagamos de irpf', 'irpf por declarante', 'irpf por declaracion', 'cuota media del irpf', 'irpf cada declarante', 'paga de irpf cada declarante', 'irpf por cada declarante'], ids: ['irpf-medio-declarante', 'recaudacion-irpf'] },
   { k: ['incendios', 'incendios forestales', 'hectareas quemadas', 'superficie quemada', 'cuanto se ha quemado', 'fuegos forestales'], ids: ['superficie-quemada'] },
+  { k: ['terremotos', 'terremoto', 'seismos', 'seismo', 'sismos', 'cuantos terremotos', 'actividad sismica', 'temblores'], ids: ['terremotos-magnitud-3'] },
   { k: ['fondos de recuperacion', 'fondos next generation', 'plan de recuperacion', 'prtr', 'mrr', 'mecanismo de recuperacion', 'fondos ngeu'], ids: ['fondos-recuperacion-territorio', 'fondos-recuperacion-por-habitante', 'fondos-recuperacion-obligaciones', 'fondos-recuperacion-beneficiarios'] },
   { k: ['electricos matriculados', 'enchufables', 'hibridos enchufables', 'vehiculo electrico', 'venta coches electricos'], ids: ['turismos-enchufables-pct', 'turismos-electricos-pct', 'turismos-enchufables-matriculados'] },
   { k: ['puntualidad', 'retrasos tren', 'trenes puntuales', 'retraso cercanias', 'retrasos cercanias', 'rodalies', 'puntualidad renfe', 'puntualidad ave', 'trenes con retraso'], ids: ['puntualidad-cercanias', 'puntualidad-ave-larga-distancia', 'puntualidad-media-distancia'] },
@@ -1426,6 +1427,7 @@ const DE_LA_CALLE: Topic[] = [
 const PAGES: { k: string[]; t: string; u: string }[] = [
   { k: ['quien gobierna', 'gobierna', 'gobierno autonomico', 'presidente autonomico', 'presidenta'], t: 'Quién gobierna en cada comunidad', u: '/gobierno/comunidades/' },
   { k: ['ministros', 'ministro', 'ministra', 'consejo de ministros', 'gobierno'], t: 'El Gobierno y sus ministros', u: '/gobierno/' },
+  { k: ['terremotos', 'terremoto', 'seismos', 'seismo', 'ultimos terremotos', 'terremotos hoy', 'terremoto hoy', 'mapa de terremotos', 'sismos', 'temblor', 'temblores', 'mayor terremoto', 'terremotos en españa'], t: 'Terremotos en España: los últimos, por año y el mayor de cada uno', u: '/terremotos/' },
   { k: ['precios del dia', 'precios de hoy', 'mercados del dia', 'mercados hoy', 'cotizaciones de hoy'], t: 'Precios y mercados del día', u: '/mercados/del-dia/' },
   { k: ['renta y edad', 'ciudades mas ricas y mas jovenes', 'ciudades envejecidas y renta'], t: 'Renta y edad media en las ciudades grandes, una frente a otra', u: '/historias/renta-y-edad/' },
   { k: ['paro y renta', 'renta y paro', 'ciudades ricas y paro', 'ciudades pobres y paro'], t: 'Paro y renta en las ciudades grandes, uno frente a otra', u: '/historias/paro-y-renta/' },

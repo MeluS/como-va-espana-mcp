@@ -821,7 +821,7 @@ async function terremotosIgn(ctx, args, dia) {
     ...MODO, tipo: 'terremotos', consultado_el: dia, zona_horaria: 'UTC', terremotos_en_la_lista: todos.length, el_mayor: mayor,
     ...(ws.length ? { consulta: args.consulta, encontrados: elegidos.length } : {}),
     terremotos: elegidos.slice(0, Math.min(args.limite ?? 25, 60)),
-    nota: 'El IGN publica en su canal los últimos terremotos sentidos o de magnitud destacable de España, Portugal, el norte de Marruecos y el Atlántico cercano. `fecha_hora` es la hora de origen en UTC. Con `consulta` se filtra por zona («Granada», «Alborán»).',
+    nota: 'El IGN publica en su canal los últimos terremotos sentidos o de magnitud destacable de España, Portugal, el norte de Marruecos y el Atlántico cercano. `fecha_hora` es la hora de origen en UTC. Con `consulta` se filtra por zona («Granada», «Alborán»). Todos los de magnitud 2 o más de los últimos 30 días, cuántos hay cada año y el mayor de cada uno: `datos_a_fondo` con `tema: "terremotos"`.',
     fuente: { organismo: 'Instituto Geográfico Nacional (IGN)', api: 'GeoRSS de sismología', enlace: 'https://www.ign.es/web/ign/portal/sis-catalogo-terremotos' },
     como_citar: `Terremotos recientes, consultados el ${dia}. Fuente: Instituto Geográfico Nacional (https://www.ign.es/web/ign/portal/sis-catalogo-terremotos).`,
   });

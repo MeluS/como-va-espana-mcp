@@ -1422,6 +1422,16 @@ await caso('datos_a_fondo', { tema: 'espana_en_el_mundo', consulta: 'esperanza d
 });
 // Cuña fiscal y pensión frente al último sueldo (OCDE).
 await caso('datos_a_fondo', { tema: 'espana_en_el_mundo', consulta: 'cuña fiscal' }, 'ok', (o) => assert.ok(o.id === 'cuna-fiscal' && /coste laboral/.test(o.unidad ?? '') && o.puesto_de_mayor_a_menor, `cuña fiscal: ${JSON.stringify(o).slice(0, 300)}`));
+// Terremotos (/terremotos/): los últimos con su fecha, el año en curso frente al mismo tramo del anterior y el mayor de cada año.
+await caso('datos_a_fondo', { tema: 'terremotos', idioma: 'eu' }, 'ok', (o) => {
+  assert.ok(o.otras_lenguas?.eu?.enlace?.endsWith('/eu/lurrikarak/') && !o.en_ingles, JSON.stringify(o.otras_lenguas));
+  assert.ok(o.ultimos_30_dias.ultimos.length > 0 && o.ultimos_30_dias.ultimos.every((x) => x.magnitud >= 2 && /\(\d{1,2} de [a-z]+ de \d{4}, \d{2}:\d{2}\)$/.test(x.texto)), `últimos: ${JSON.stringify(o.ultimos_30_dias).slice(0, 400)}`);
+  assert.ok(o.en_lo_que_va_de_ano.terremotos >= 0 && o.en_lo_que_va_de_ano.mismo_periodo_del_ano_anterior >= 0, 'lo que va de año');
+  const lorca = o.por_anio.find((a) => a.anio === 2011);
+  assert.ok(/Magnitud 5,1, al noreste de Lorca \(Murcia\) \(11 de mayo de 2011/.test(lorca.el_mayor) && lorca.de_ellos_en_canarias > 100, JSON.stringify(lorca));
+});
+await caso('datos_a_fondo', { tema: 'terremotos', consulta: '2021' }, 'ok', (o) => assert.ok(o.por_anio.length === 1 && o.por_anio[0].terremotos > 2000 && !o.ultimos_30_dias, JSON.stringify(o).slice(0, 300)));
+await caso('consultar_indicador', { indicador: 'terremotos-magnitud-3' }, 'ok', (o) => assert.ok(/^\d{4}$/.test(o.ultimo_dato?.periodo ?? '') && o.en_lo_que_va_de_ano?.anio === Number(o.ultimo_dato.periodo) + 1 && o.los_ultimos_y_los_mayores, JSON.stringify(o.en_lo_que_va_de_ano)));
 // Precios y mercados del día (/mercados/del-dia/): cada precio con su fecha, su cambio y si es mejor o peor para el bolsillo.
 await caso('datos_a_fondo', { tema: 'precios_del_dia', idioma: 'ca' }, 'ok', (o) => assert.ok(o.otras_lenguas?.ca?.enlace?.endsWith('/ca/mercats/del-dia/') && !o.en_ingles, JSON.stringify(o.otras_lenguas)));
 await caso('datos_a_fondo', { tema: 'precios_del_dia' }, 'ok', (o) => {

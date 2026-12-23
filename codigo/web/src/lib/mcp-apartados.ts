@@ -794,6 +794,7 @@ export function ficherosMcp(): Map<string, () => string> {
   f.set('catalogo-bde.txt', catalogoBdeLineas);
   f.set('sequia.json', () => json(readData('agua/sequia.json')));
   f.set('incendios-mayores.json', () => json(readData('medio-ambiente/incendios-effis/mayores.json')));
+  f.set('terremotos.json', () => json(readData('medio-ambiente/terremotos.json')));
   f.set('importaciones-origen.json', () => json(readData('energia/importaciones-origen.json')));
   f.set('presupuesto-ue.json', () => json(readData('europa/presupuesto-ue.json')));
   f.set('corrupcion-trimestres.json', () => json(readData('justicia/corrupcion-trimestres.json')));

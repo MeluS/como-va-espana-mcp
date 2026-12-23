@@ -558,6 +558,7 @@ export const TEXTOS_SECCION: Record<string, Cuatro> = {
   'Agua embalsada': ['Water in reservoirs', 'Aigua embassada', 'Auga encorada', 'Urtegietako ura'],
   'El agua del grifo: consumo y precio': ['Tap water: consumption and price', 'L\'aigua de l\'aixeta: consum i preu', 'A auga da billa: consumo e prezo', 'Txorrotako ura: kontsumoa eta prezioa'],
   'Basura y reciclaje': ['Waste and recycling', 'Escombraries i reciclatge', 'Lixo e reciclaxe', 'Zaborra eta birziklatzea'],
+  'Terremotos': ['Earthquakes', 'Terratrèmols', 'Terremotos', 'Lurrikarak'],
   'Incendios forestales': ['Forest fires', 'Incendis forestals', 'Incendios forestais', 'Baso-suteak'],
   'Gasolina y gasóleo que se venden': ['Petrol and diesel sold', 'Gasolina i gasoil que es venen', 'Gasolina e gasóleo que se venden', 'Saltzen den gasolina eta gasolioa'],
   'Queroseno, butano, fuelóleo y reservas de petróleo': ["Kerosene, butane, fuel oil and oil reserves", "Querosè, butà, fueloil i reserves de petroli", "Queroseno, butano, fuelóleo e reservas de petróleo", "Kerosenoa, butanoa, fuel-olioa eta petrolio-erreserbak"],

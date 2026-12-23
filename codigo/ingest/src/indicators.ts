@@ -13282,6 +13282,17 @@ export const INDICATORS: IndicatorDef[] = [
     ccaa: { kind: "static", script: "scripts/incendios_effis.py" },
     prov: { kind: "static", script: "scripts/incendios_effis.py" },
   },
+  // Terremotos: catálogo del IGN, magnitud 3 o más (`ingest/scripts/terremotos_ign.py`).
+  {
+    id: "terremotos-magnitud-3", section: "energia-clima", name: "Terremotos de magnitud 3 o más", unit: "terremotos", decimals: 0,
+    frequency: "anual", better: "neutral", delta: "pct",
+    source: "Instituto Geográfico Nacional (IGN), Catálogo de terremotos",
+    source_url: "https://www.ign.es/web/ign/portal/sis-catalogo-terremotos",
+    description: "Terremotos de magnitud 3 o más en un año con el epicentro en tierra de España o en el mar a menos de 12 millas de su costa, por comunidad y provincia. Más terremotos no quiere decir más peligro: el recuento sube cuando hay una serie sísmica, como las de El Hierro (2011 a 2013) o la erupción de La Palma (2021), y casi ninguno se nota o hace daño. Los menores de magnitud 3 no se cuentan, porque cuántos se detectan depende de las estaciones que haya cerca. Cuenta propia con el catálogo del IGN, que corrige las magnitudes después. Desde 2003, el primer año entero con la escala actual. La serie trae años completos; lo que va del año en curso se da aparte.",
+    fetch: { kind: "static", script: "scripts/terremotos_ign.py" },
+    ccaa: { kind: "static", script: "scripts/terremotos_ign.py" },
+    prov: { kind: "static", script: "scripts/terremotos_ign.py" },
+  },
   // Calidad del aire: partículas que miden las estaciones oficiales, de los datos validados que publica el MITECO cada año
   // (`ingest/scripts/calidad_aire.py`).
   ...([

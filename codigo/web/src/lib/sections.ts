@@ -82,6 +82,7 @@ export const SUBAPARTADOS: Record<string, { href: string; name: string }[]> = {
   empleo: [{ href: '/indicador/tasa-paro/', name: 'Paro' }, { href: '/indicador/afiliados-ss/', name: 'Afiliados' }, { href: '/indicador/salario-medio/', name: 'Salarios' }],
   precios: [{ href: '/inflacion/#mapa', name: 'El mapa de la inflación' }, { href: '/inflacion/#tu-inflacion', name: 'Tu inflación' }, { href: '/mercados/del-dia/', name: 'Precios del día' }, { href: '/indicador/gasolina-95-estaciones/', name: 'Gasolina' }, { href: '/precios/supermercados/', name: 'Supermercados · OCU' }, { href: '/precios/navidad/', name: 'Alimentos de Navidad' }],
   mercados: [{ href: '/mercados/del-dia/', name: 'Precios y mercados del día' }],
+  'energia-clima': [{ href: '/terremotos/', name: 'Terremotos' }],
   'empresas-hogares': [{ href: '/empresas-hogares/solvencia/', name: 'Solvencia familiar · OCU' }],
   desigualdad: [{ href: '/empresas-hogares/solvencia/', name: 'Solvencia familiar · OCU' }],
   vivienda: [{ href: '/vivienda/#esfuerzo', name: 'Lo que se lleva el alquiler' }, { href: '/vivienda/#anuncios', name: 'Alquiler anunciado' }, { href: '/vivienda/#compra', name: 'Comprar' }, { href: '/vivienda/#desahucios', name: 'Desahucios' }],

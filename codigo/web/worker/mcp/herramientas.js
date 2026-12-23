@@ -18,6 +18,7 @@ import { europaDe } from '../../src/lib/regiones-ue.ts';
 import { trafico24hDe } from '../../src/lib/trafico-24h.ts';
 import { accidentesAvanceDe } from '../../src/lib/accidentes-avance.ts';
 import { sequiaDe } from '../../src/lib/embalses.ts';
+import { terremotosEsteAno } from './terremotos.js';
 import { aeropuertosDe, puertosDe, AEROPUERTOS_IDS, PUERTOS_IDS } from '../../src/lib/transporte-detalle.ts';
 const UE_PRESUPUESTO_IDS = ['ue-saldo-presupuesto', 'ue-saldo-con-ngeu', 'ue-gasto-espana', 'ue-ngeu-espana', 'ue-aportacion-espana'];
 import { METRICS, valueOf, capText, ladoTexto } from '../../src/lib/municipios.ts';
@@ -622,6 +623,12 @@ async function consultarIndicador(ctx, args) {
   if (x.id === 'superficie-quemada' && !args.publicado_el) {
     const m = await cargar(ctx, '/mcp-datos/incendios-mayores.json');
     if (m?.anios) out.mayores_incendios = { actualizado: m.updated_at?.slice(0, 10), que_es: `Los incendios forestales de ${m.minimo_ha} ha o más que más han quemado cada año, con el municipio donde empezaron (un incendio grande suele pasar a otros) y la parte de lo quemado en la Red Natura 2000. Medidos por satélite: no es la estadística oficial del Ministerio para la Transición Ecológica.`, por_anio: m.anios, fuente: m.fuente, enlace: `${SITE}/indicador/superficie-quemada/#mayores-incendios` };
+  }
+  // Terremotos: lo que va de año (la serie son los años completos) y dónde están los últimos y el mayor de cada año.
+  if (x.id === 'terremotos-magnitud-3' && !args.publicado_el) {
+    const d = await cargar(ctx, '/mcp-datos/terremotos.json');
+    if (d?.en_curso) out.en_lo_que_va_de_ano = { ...terremotosEsteAno(d), aviso: 'La serie trae solo años completos: no compares lo que va de año con un año entero.', fuente: d.fuente, url_fuente: d.url, enlace: `${SITE}/terremotos/` };
+    out.los_ultimos_y_los_mayores = 'Los de los últimos 30 días, el mayor de cada año y los históricos: `datos_a_fondo` con `tema: "terremotos"`.';
   }
   // Gas y crudo: de qué países vienen, el último mes y los últimos doce (CORES).
   if (['importaciones-gas', 'importaciones-crudo', 'consumo-gas-natural'].includes(x.id) && !args.publicado_el) {

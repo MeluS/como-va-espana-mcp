@@ -280,6 +280,7 @@ export const UNIDADES: Record<string, [string, string, string, string]> = {
   'viajeros': ['passengers', 'viatgers', 'viaxeiros', 'bidaiari'],
   'excursiones': ['day trips', 'excursions', 'excursións', 'txango'],
   'viajes': ['trips', 'viatges', 'viaxes', 'bidaia'],
+  'terremotos': ['earthquakes', 'terratrèmols', 'terremotos', 'lurrikara'],
   'viviendas': ['homes', 'habitatges', 'vivendas', 'etxebizitza'],
   'índice (dic. 2011 = 100)': ['index (Dec 2011 = 100)', 'índex (des. 2011 = 100)', 'índice (dec. 2011 = 100)', 'indizea (2011ko abendua = 100)'],
   'índice (2013 = 100)': ['index (2013 = 100)', 'índex (2013 = 100)', 'índice (2013 = 100)', 'indizea (2013 = 100)'],

@@ -517,6 +517,7 @@ export const SECTION_PAGES: Record<string, SectionPage> = {
       { title: 'Subvenciones para el medio ambiente', ids: ['subvenciones-ambientales', 'subvenciones-ambientales-renovables', 'subvenciones-ambientales-ahorro-energia', 'subvenciones-ambientales-aire-clima', 'subvenciones-ambientales-aguas', 'subvenciones-ambientales-residuos', 'subvenciones-ambientales-biodiversidad', 'subvenciones-ambientales-hogares', 'subvenciones-ambientales-capital'] },
       { title: 'Daños por inundaciones', ids: ['ccs-inundaciones-expedientes', 'ccs-inundaciones-indemnizaciones'] },
       { title: 'Incendios forestales', ids: ['superficie-quemada'] },
+      { title: 'Terremotos', ids: ['terremotos-magnitud-3'] },
       { title: 'Bosques y daños del clima', ids: ['cortas-madera', 'perdidas-clima', 'perdidas-clima-habitante'] },
       { title: 'Gasolina y gasóleo que se venden', ids: ['consumo-gasolina', 'consumo-gasoleo-a', 'consumo-gasoleo-agricola', 'consumo-gasoleo-calefaccion'] },
       { title: 'Queroseno, butano, fuelóleo y reservas de petróleo', ids: ['consumo-queroseno-aviacion', 'consumo-glp', 'consumo-glp-envasado', 'consumo-fueloleos', 'consumo-productos-petroliferos', 'existencias-petroleo'] },
