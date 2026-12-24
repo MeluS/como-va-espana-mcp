@@ -1598,6 +1598,9 @@ export function islaConParoIstac(texto: string, tipoIsla = false): boolean {
     || (tipoIsla && new RegExp('^' + isla + '$').test(lugar));
 }
 
+const DEUDA_MUNICIPAL = 'ayto-deuda-habitante';
+const DEUDA_GENERAL = new Set(['deuda-pib', 'deuda-publica-por-habitante']);
+
 export function parse(q: string, ix: AskIndex): Parsed {
   const consulta = norm(q);
   const meses = 'enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split(' ');
@@ -1611,6 +1614,8 @@ export function parse(q: string, ix: AskIndex): Parsed {
     .replace(/\binstituto nacional de ciberseguridad\b/g, 'incibe')
     .replace(/\b(?:a lo largo de(?:l)?|durante todo el) ano\b/g, 'durante el ano')
     .replace(/\bsegun (?:los )?datos oficiales\b/g, ' ')
+    // La gente la llama de las dos formas, y los nombres de los datos dicen «según Hacienda».
+    .replace(/\bsegun la agencia tributaria\b/g, 'segun hacienda')
     // «El año pasado» es el último año entero; «que / con el año pasado» compara y se deja.
     .replace(/\b(?:del|el) ultimo trimestre\b/g, ' ')
     .replace(/\b(?:del|el) mes pasado\b/g, () => {
@@ -1807,6 +1812,9 @@ export function parse(q: string, ix: AskIndex): Parsed {
     if (want) out.nivelPedido = want;
     out.place = pick;
     out.also = list.filter((p) => p !== pick);
+    // «Deuda en Santa Olalla del Cala»: la de su ayuntamiento, no la de su comunidad. Solo si el nombre es de un municipio:
+    // «deuda de Madrid» sigue siendo la de la comunidad.
+    if (pick.level === 'muni' && DEUDA_GENERAL.has(out.ids[0]) && hasLevel(ix, DEUDA_MUNICIPAL, 'muni')) out.ids = [DEUDA_MUNICIPAL, ...out.ids.filter((x) => x !== DEUDA_MUNICIPAL)];
   }
 
   // Por nombre: un indicador cuyo nombre tenga todas las palabras. Se usa si no hay tema de la lista, o si lo hay
@@ -1916,6 +1924,10 @@ const PAGINAS_WEB: { k: string[]; t: string; u: string }[] = [
   { k: ['a donde van mis impuestos', 'a donde van los impuestos', 'en que se gastan mis impuestos', 'en que se gastan los impuestos', 'recibo de impuestos'], t: 'Tu recibo de impuestos: lo que pagas y a qué se dedica', u: '/calculadoras/recibo-de-impuestos/' },
   { k: ['acertaron las previsiones', 'aciertos de las previsiones', 'fallaron las previsiones', 'errores de las previsiones'], t: '¿Acertaron las previsiones?', u: '/previsiones/aciertos/' },
   { k: ['donde vivir', 'donde se vive mejor', 'donde vivirias mejor', 'donde viviria mejor', 'mejor sitio para vivir', 'mejor lugar para vivir', 'mejor ciudad para vivir', 'donde mudarme', 'a donde mudarme', 'calidad de vida'], t: '¿Dónde vivirías mejor?', u: '/donde-vivir/' },
+  // Vistas en «Sin resultados» del panel (24-12-2026). La web no dice quién lo hizo mejor: lleva a las cifras de cada mandato.
+  { k: ['que partido gestiona mejor', 'que partido gobierna mejor', 'quien gestiona mejor', 'que presidente gestiono mejor', 'mejor presidente', 'peor presidente', 'que gobierno gestiono mejor'], t: 'Comparar presidentes: los mismos datos en cada mandato', u: '/balance/comparar/' },
+  { k: ['cada cuanto se actualiza', 'cada cuanto se actualizan', 'cuando se actualiza', 'cuando se actualizan'], t: 'Calendario de datos oficiales', u: '/calendario/' },
+  { k: ['se actualiza la web', 'se actualizan los datos', 'se actualiza solo', 'esta actualizado', 'estan actualizados'], t: 'Estado de los datos: cada dato, vigilado', u: '/estado/' },
   { k: ['mapa interactivo', 'mapa de espana', 'en el mapa', 'mapa'], t: 'Mapa de España con datos oficiales', u: '/mapa/' },
   { k: ['sueldo del alcalde', 'cuanto cobra el alcalde', 'sueldo de los alcaldes', 'cuanto cobran los alcaldes', 'sueldo alcalde'], t: 'Sueldo del alcalde de cada municipio', u: '/gobierno/sueldos/#alcalde' },
   { k: ['grafica a medida', 'hacer una grafica', 'crear una grafica', 'mi propia grafica', 'hacer un grafico', 'crear un grafico'], t: 'Gráfica a medida: elige el dato, los lugares y los años', u: '/grafica-a-medida/' },
@@ -1953,6 +1965,8 @@ export function extrasWeb(q: string, p: Parsed, ix: AskIndex): { delante: { t: s
   const delante: { t: string; u: string; k: string }[] = [];
   const detras: { t: string; u: string; k: string }[] = [];
   for (const pg of PAGINAS_WEB) if (pg.k.some((k) => texto.includes(` ${tokens(k).join(' ')} `))) delante.push({ t: pg.t, u: pg.u, k: 'Página' });
+  // «¿Se actualiza?» a secas pregunta por la web; con algo detrás («se actualiza el alquiler»), por ese dato.
+  if (/^ (?:se actualizan?|actualizado) $/.test(texto)) delante.push({ t: 'Estado de los datos: cada dato, vigilado', u: '/estado/', k: 'Página' });
   const inf = informeDe(p.place, ix);
   if (inf) (INFORME.test(all.join(' ')) || !p.ids.length ? delante : detras).push(inf);
   if (p.ids.length && SUPERLATIVO.test(all.join(' ')) && (!p.place || p.place.level === 'es')) {
