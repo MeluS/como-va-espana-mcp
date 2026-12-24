@@ -41,7 +41,7 @@ Está en el [directorio de conectores de Claude](https://claude.ai/directory/con
 
 ## Qué es
 
-[¿Cómo va España?](https://comovaespana.es) reúne en una sola web los datos oficiales del país, sin opinión: <!-- inicio:n_es -->3760<!-- fin:n_es --> indicadores con su serie histórica, el dato de cada municipio, provincia y comunidad, la comparación con la Unión Europea, el balance de cada presidente, el Gobierno, el Congreso, las elecciones, las encuestas, el CIS, las leyes del BOE y los Presupuestos.
+[¿Cómo va España?](https://comovaespana.es) reúne en una sola web los datos oficiales del país, sin opinión: <!-- inicio:n_es -->más de 3760<!-- fin:n_es --> indicadores con su serie histórica, el dato de cada municipio, provincia y comunidad, la comparación con la Unión Europea, el balance de cada presidente, el Gobierno, el Congreso, las elecciones, las encuestas, el CIS, las leyes del BOE y los Presupuestos.
 
 El servidor MCP da todo eso a tu asistente. En lugar de contestar de memoria, consulta el dato de hoy y te dice de dónde sale.
 
@@ -67,7 +67,7 @@ El servidor MCP da todo eso a tu asistente. En lugar de contestar de memoria, co
 La lista se rehace sola cada día a partir del propio servidor, así que siempre coincide con lo que da.
 
 <!-- inicio:datos -->
-**3760 indicadores** en 14 secciones. Pulsa en una sección para ver sus indicadores, su fuente oficial, cada cuánto se publican, desde cuándo hay serie y a qué niveles se dan. Cada nombre enlaza a su ficha en la web, con el último dato y su periodo.
+**3761 indicadores** en 14 secciones. Pulsa en una sección para ver sus indicadores, su fuente oficial, cada cuánto se publican, desde cuándo hay serie y a qué niveles se dan. Cada nombre enlaza a su ficha en la web, con el último dato y su periodo.
 
 <details><summary><b>Empleo</b> (901)</summary>
 
@@ -3688,7 +3688,7 @@ La lista se rehace sola cada día a partir del propio servidor, así que siempre
 
 </details>
 
-<details><summary><b>Energía y clima</b> (206)</summary>
+<details><summary><b>Energía y clima</b> (207)</summary>
 
 | Indicador | Fuente | Frecuencia | Desde | También por |
 |---|---|---|---|---|
@@ -3823,6 +3823,7 @@ La lista se rehace sola cada día a partir del propio servidor, así que siempre
 | [Comida que se tira en el campo y la pesca](https://comovaespana.es/indicador/desperdicio-alimentos-hab-campo/) | Eurostat | anual | 2020 | media UE, países UE |
 | [Basura sin separar por habitante](https://comovaespana.es/indicador/residuos-mezclados-hab/) | INE, Estadística sobre la recogida y tratamiento de residuos urbanos | anual | 2010 | comunidad |
 | [Superficie quemada en incendios forestales](https://comovaespana.es/indicador/superficie-quemada/) | Comisión Europea, Copernicus, Sistema Europeo de Información sobre Incendios Forestales (EFFIS) | anual | 2008 | comunidad, provincia |
+| [Terremotos de magnitud 3 o más](https://comovaespana.es/indicador/terremotos-magnitud-3/) | Instituto Geográfico Nacional (IGN), Catálogo de terremotos | anual | 2003 | comunidad, provincia |
 | [Partículas finas en el aire (PM2,5)](https://comovaespana.es/indicador/particulas-pm25/) | Ministerio para la Transición Ecológica, datos oficiales de calidad del aire (redes de las comunidades y los ayuntamientos); media de las estaciones, cálculo propio | anual | 2022 | comunidad, provincia, municipio |
 | [Partículas en el aire (PM10)](https://comovaespana.es/indicador/particulas-pm10/) | Ministerio para la Transición Ecológica, datos oficiales de calidad del aire (redes de las comunidades y los ayuntamientos); media de las estaciones, cálculo propio | anual | 2022 | comunidad, provincia, municipio |
 | [Consumo de gasolina](https://comovaespana.es/indicador/consumo-gasolina/) | CORES (Corporación de Reservas Estratégicas de Productos Petrolíferos) | mensual | 1997-01 | comunidad, provincia |
@@ -4085,7 +4086,7 @@ Hay más configuraciones listas para copiar (Windsurf, Gemini CLI, Codex, prueba
 | `titulares_de_prensa` | Cómo titulan los medios la misma noticia, con la orientación de cada medio según el CIS. Solo titulares y enlaces. |
 | `medios_de_comunicacion` | Los medios y la orientación que les atribuye el público según el estudio 3511 del CIS (de 1 a 10). |
 | `contratos_y_subvenciones` | Licitaciones, adjudicatarios, convocatorias de ayudas y mayores beneficiarios. |
-| `datos_a_fondo` | Los apartados propios de la web: piramide de poblacion, nacidos en el extranjero, ejecucion de la inversion, propiedad del alquiler, viviendas sin residentes, inquilinos por nacionalidad, espana en el mundo, previsiones del fmi, generacion electrica, inflacion por hogar, mapa de la inflacion, lo que se lleva el alquiler, coste de vida, embalses, precios de los alimentos, consumo de alimentos, zonas tensionadas, comercio exterior, telecomunicaciones, presion y esfuerzo fiscal, precios del dia, clima. |
+| `datos_a_fondo` | Los apartados propios de la web: piramide de poblacion, nacidos en el extranjero, ejecucion de la inversion, propiedad del alquiler, viviendas sin residentes, inquilinos por nacionalidad, espana en el mundo, previsiones del fmi, generacion electrica, inflacion por hogar, mapa de la inflacion, lo que se lleva el alquiler, coste de vida, embalses, precios de los alimentos, consumo de alimentos, zonas tensionadas, comercio exterior, telecomunicaciones, presion y esfuerzo fiscal, precios del dia, clima, terremotos. |
 | `calculadoras` | El sueldo neto de un bruto anual (IRPF y cotización de 2026), cuánto ha subido la vida, sueldo frente a precios, cuota de la hipoteca y años de sueldo para un piso. |
 | `calcular_tu_inflacion` | La inflación de un hogar con su propia cesta, por provincia o comunidad. |
 | `parametros_oficiales` | Salario mínimo, IPREM, IRAV, IRPH, interés legal, pensiones, IVA, butano y gas, con la norma y el enlace al BOE. |
@@ -4183,7 +4184,7 @@ Full English version: **[README.en.md](README.en.md)**.
 **¿Cómo va España?** ("How is Spain doing?") is a free, remote, read-only MCP server with Spain's official statistics, always with their source and period.
 
 - **URL:** `https://comovaespana.es/mcp` (Streamable HTTP, no authentication, no API key)
-- **What's inside:** <!-- inicio:n_en -->3760<!-- fin:n_en --> indicators (unemployment, GDP, inflation, housing, debt, pensions, wages, energy...) with full history, for every municipality, province and region, compared with the EU; each Prime Minister's term; Government, Congress votes, election results, polls, CIS surveys, laws (BOE), the state budget, public contracts and grants, and press headlines kept in separate tools.
+- **What's inside:** <!-- inicio:n_en -->3760+<!-- fin:n_en --> indicators (unemployment, GDP, inflation, housing, debt, pensions, wages, energy...) with full history, for every municipality, province and region, compared with the EU; each Prime Minister's term; Government, Congress votes, election results, polls, CIS surveys, laws (BOE), the state budget, public contracts and grants, and press headlines kept in separate tools.
 - **Sources:** INE, Eurostat, Bank of Spain, ECB, Social Security, SEPE, BOE, Congress, Ministry of the Interior, CIS, OECD, IMF and other public bodies. Updated daily.
 - **Every answer** carries `fuente` (official source), `enlace` (link to the page), `como_citar` (ready-made citation), the exact source series code and whether the figure is provisional.
 - **<!-- inicio:h_en -->55<!-- fin:h_en --> tools**, including `search` and `fetch` for ChatGPT research connectors, and charts rendered in-chat via MCP Apps.

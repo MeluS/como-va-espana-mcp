@@ -43,7 +43,7 @@ It is in [Claude's connector directory](https://claude.ai/directory/connectors/c
 
 ## What it is
 
-[¿Cómo va España?](https://comovaespana.es) ("How is Spain doing?") brings together the country's official data on a single website, without opinion: <!-- inicio:n_en -->3760<!-- fin:n_en --> indicators with their full history, the figure for every municipality, province and region, the comparison with the European Union, each Prime Minister's record, the Government, Congress, elections, polls, the CIS, the laws in the BOE and the state budget.
+[¿Cómo va España?](https://comovaespana.es) ("How is Spain doing?") brings together the country's official data on a single website, without opinion: <!-- inicio:n_en -->3760+<!-- fin:n_en --> indicators with their full history, the figure for every municipality, province and region, the comparison with the European Union, each Prime Minister's record, the Government, Congress, elections, polls, the CIS, the laws in the BOE and the state budget.
 
 The MCP server gives all of that to your assistant. Instead of answering from memory, it looks up today's figure and tells you where it comes from.
 
@@ -69,7 +69,7 @@ The MCP server gives all of that to your assistant. Instead of answering from me
 The list is rebuilt every day from the server itself, so it always matches what it gives.
 
 <!-- inicio:datos -->
-**3760 indicators** in 14 sections. Click a section to see its indicators, their official source, how often they are published, since when there is a series and at which levels they are given. Each name links to its page on the website, with the latest value and its period. Indicator and source names are in Spanish, as the server gives them.
+**3761 indicators** in 14 sections. Click a section to see its indicators, their official source, how often they are published, since when there is a series and at which levels they are given. Each name links to its page on the website, with the latest value and its period. Indicator and source names are in Spanish, as the server gives them.
 
 <details><summary><b>Employment</b> (901)</summary>
 
@@ -3690,7 +3690,7 @@ The list is rebuilt every day from the server itself, so it always matches what 
 
 </details>
 
-<details><summary><b>Energy and climate</b> (206)</summary>
+<details><summary><b>Energy and climate</b> (207)</summary>
 
 | Indicator | Source | Frequency | Since | Also by |
 |---|---|---|---|---|
@@ -3825,6 +3825,7 @@ The list is rebuilt every day from the server itself, so it always matches what 
 | [Comida que se tira en el campo y la pesca](https://comovaespana.es/indicador/desperdicio-alimentos-hab-campo/) | Eurostat | annual | 2020 | EU average, EU countries |
 | [Basura sin separar por habitante](https://comovaespana.es/indicador/residuos-mezclados-hab/) | INE, Estadística sobre la recogida y tratamiento de residuos urbanos | annual | 2010 | region |
 | [Superficie quemada en incendios forestales](https://comovaespana.es/indicador/superficie-quemada/) | Comisión Europea, Copernicus, Sistema Europeo de Información sobre Incendios Forestales (EFFIS) | annual | 2008 | region, province |
+| [Terremotos de magnitud 3 o más](https://comovaespana.es/indicador/terremotos-magnitud-3/) | Instituto Geográfico Nacional (IGN), Catálogo de terremotos | annual | 2003 | region, province |
 | [Partículas finas en el aire (PM2,5)](https://comovaespana.es/indicador/particulas-pm25/) | Ministerio para la Transición Ecológica, datos oficiales de calidad del aire (redes de las comunidades y los ayuntamientos); media de las estaciones, cálculo propio | annual | 2022 | region, province, municipality |
 | [Partículas en el aire (PM10)](https://comovaespana.es/indicador/particulas-pm10/) | Ministerio para la Transición Ecológica, datos oficiales de calidad del aire (redes de las comunidades y los ayuntamientos); media de las estaciones, cálculo propio | annual | 2022 | region, province, municipality |
 | [Consumo de gasolina](https://comovaespana.es/indicador/consumo-gasolina/) | CORES (Corporación de Reservas Estratégicas de Productos Petrolíferos) | monthly | 1997-01 | region, province |
@@ -4087,7 +4088,7 @@ There are more ready-to-copy configurations (Windsurf, Gemini CLI, Codex, a `cur
 | `titulares_de_prensa` | How the media headline the same story, with each outlet's orientation according to the CIS. Headlines and links only. |
 | `medios_de_comunicacion` | The media and the orientation the public attributes to them according to CIS study 3511 (from 1 to 10). |
 | `contratos_y_subvenciones` | Tenders, contractors, grant calls and largest beneficiaries. |
-| `datos_a_fondo` | The website's in-depth sections: piramide de poblacion, nacidos en el extranjero, ejecucion de la inversion, propiedad del alquiler, viviendas sin residentes, inquilinos por nacionalidad, espana en el mundo, previsiones del fmi, generacion electrica, inflacion por hogar, mapa de la inflacion, lo que se lleva el alquiler, coste de vida, embalses, precios de los alimentos, consumo de alimentos, zonas tensionadas, comercio exterior, telecomunicaciones, presion y esfuerzo fiscal, precios del dia, clima. |
+| `datos_a_fondo` | The website's in-depth sections: piramide de poblacion, nacidos en el extranjero, ejecucion de la inversion, propiedad del alquiler, viviendas sin residentes, inquilinos por nacionalidad, espana en el mundo, previsiones del fmi, generacion electrica, inflacion por hogar, mapa de la inflacion, lo que se lleva el alquiler, coste de vida, embalses, precios de los alimentos, consumo de alimentos, zonas tensionadas, comercio exterior, telecomunicaciones, presion y esfuerzo fiscal, precios del dia, clima, terremotos. |
 | `calculadoras` | Net salary from a gross annual salary (2026 income tax and contributions), how much prices have risen, wages against prices, mortgage payment and years of salary to buy a flat. |
 | `calcular_tu_inflacion` | A household's inflation with its own basket, by province or region. |
 | `parametros_oficiales` | Minimum wage, IPREM, IRAV, IRPH, legal interest rate, pensions, VAT, butane and gas, with the regulation and the BOE link. |
