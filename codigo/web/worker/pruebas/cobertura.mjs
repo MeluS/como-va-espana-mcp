@@ -81,6 +81,8 @@ const DATOS = {
   'medio-ambiente/clima-normales.json': ['donde_vivir', { sol: 3, invierno: 2 }, 'primeros.0.por_que.0.texto'],
   'medio-ambiente/incendios-effis/mayores.json': ['consultar_indicador', { indicador: 'superficie-quemada' }, 'mayores_incendios'],
   'medio-ambiente/incendios-effis/*.json': { fuera: 'incendios de cada año sin la geometría, que incendios_effis.py guarda para sumar; lo que suman llega en consultar_indicador y consultar_territorio (superficie-quemada)' },
+  'medio-ambiente/riesgos-naturales.json': ['datos_a_fondo', { tema: 'riesgos_naturales' }, 'desastres_que_mas_costaron.0'],
+  'medio-ambiente/zonas-inundables.json': ['datos_a_fondo', { tema: 'riesgos_naturales', consulta: 'Paiporta' }, 'municipios_en_zona_inundable.0.en_zona_inundable'],
   'medio-ambiente/terremotos.json': ['datos_a_fondo', { tema: 'terremotos' }, 'por_anio.0.el_mayor'],
   'europa/presupuesto-ue.json': ['consultar_indicador', { indicador: 'ue-saldo-presupuesto' }, 'presupuesto_ue'],
   'justicia/balances-criminalidad.json': ['consultar_indicador', { indicador: 'criminalidad-infracciones', desde:'2025-Q4', hasta:'2025-Q4' }, 'dato_del_intervalo'],
@@ -191,6 +193,7 @@ const DATOS = {
 
 const SECCION = (slug) => ['resumen_de_espana', {}, null, slug];
 const PAGINAS = {
+  'riesgos-naturales': ['datos_a_fondo', { tema: 'riesgos_naturales' }, 'en_zona_inundable.personas'],
   terremotos: ['datos_a_fondo', { tema: 'terremotos' }, 'ultimos_30_dias.ultimos'],
   'revision.json': ['buscar_indicadores', {}, 'version_catalogo'],
   'lgtbi': ['fuentes_lgtbi', {}, 'fuentes'],
@@ -543,6 +546,11 @@ const SUBPAGINAS = {
   'eu/legeak/izapidetzea': ['iniciativas_legislativas', {}, 'otras_lenguas.eu.enlace'],
   'municipio/plantilla': { fuera: 'plantilla que el Worker rellena con la ficha de los municipios pequeños (consultar_territorio)' },
   'precios/navidad': ['estudios_consumo', { fuente: 'ocu', consulta: 'navidad' }, 'estudios'],
+  'riesgos-naturales/municipios.json': ['datos_a_fondo', { tema: 'riesgos_naturales', consulta: 'Paiporta' }, 'municipios_en_zona_inundable'],
+  'en/natural-hazards': ['datos_a_fondo', { tema: 'riesgos_naturales' }, 'en_ingles.enlace'],
+  'ca/riscos-naturals': ['datos_a_fondo', { tema: 'riesgos_naturales' }, 'otras_lenguas.ca.enlace'],
+  'gl/riscos-naturais': ['datos_a_fondo', { tema: 'riesgos_naturales' }, 'otras_lenguas.gl.enlace'],
+  'eu/arrisku-naturalak': ['datos_a_fondo', { tema: 'riesgos_naturales' }, 'otras_lenguas.eu.enlace'],
   'en/earthquakes': ['datos_a_fondo', { tema: 'terremotos' }, 'en_ingles.enlace'],
   'ca/terratremols': ['datos_a_fondo', { tema: 'terremotos' }, 'otras_lenguas.ca.enlace'],
   'gl/terremotos': ['datos_a_fondo', { tema: 'terremotos' }, 'otras_lenguas.gl.enlace'],

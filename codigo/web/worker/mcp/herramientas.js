@@ -19,6 +19,7 @@ import { trafico24hDe } from '../../src/lib/trafico-24h.ts';
 import { accidentesAvanceDe } from '../../src/lib/accidentes-avance.ts';
 import { sequiaDe } from '../../src/lib/embalses.ts';
 import { terremotosEsteAno } from './terremotos.js';
+import { inundableDeMunicipio } from './riesgos.js';
 import { aeropuertosDe, puertosDe, AEROPUERTOS_IDS, PUERTOS_IDS } from '../../src/lib/transporte-detalle.ts';
 const UE_PRESUPUESTO_IDS = ['ue-saldo-presupuesto', 'ue-saldo-con-ngeu', 'ue-gasto-espana', 'ue-ngeu-espana', 'ue-aportacion-espana'];
 import { METRICS, valueOf, capText, ladoTexto } from '../../src/lib/municipios.ts';
@@ -1335,6 +1336,22 @@ async function consultarTerritorio(ctx, args) {
   let nivel = l.nivel;
   let codigo = l.codigo;
   let donde = cabeceraLugar(l);
+  // La gente en zona inundable de un municipio está en la página de riesgos naturales, sumada de los mismos mapas.
+  const deZona = nivel === 'muni' ? { 'poblacion-zona-inundable': 'n100', 'poblacion-zona-inundable-500': 'n500' }[x.id] : null;
+  if (deZona) {
+    const z = await inundableDeMunicipio(ctx, codigo);
+    const enlace = `${SITE}/riesgos-naturales/#zona-inundable`;
+    if (!z) throw new Aviso(`${l.nombre} no sale en los mapas de zona inundable, que solo cubren los tramos de río estudiados. No quiere decir que no haya riesgo.`, { lugar: donde, enlace });
+    const fuente = fuenteDe(x, 'prov');
+    return sinVacios({
+      lugar: donde, indicador: { id: x.id, nombre: x.n, unidad: x.u }, ultimo_dato: ultimo(x, z.periodo, z[deZona]),
+      porcentaje_de_sus_habitantes: deZona === 'n100' && z.pct !== null ? Math.round(z.pct * 10) / 10 : null,
+      nota: 'Suma propia de los mapas del Ministerio, solo de los ríos y los tramos estudiados: un sitio que no sale no está a salvo. No hay serie por años.',
+      avisos, fuente, enlace, enlace_indicador: indicatorUrl(x.id),
+      como_citar: `${x.n} en ${l.nombre}: ${valueText(x.ind, z[deZona])} (${z.periodo}). Fuente: ${fuenteCita(x, fuente.nombre)}, ${VIA} (${enlace}).`, licencia: licenciaDato(x),
+      ...otrosLugares(lista, l),
+    });
+  }
   if (!(x.lv & bit[nivel])) {
     if (args.tipo) throw new Aviso(`«${x.n}» no está disponible para ${args.tipo} «${l.nombre}».`, {
       lugar: donde, este_indicador_existe_por: nivelesDe(x), como_seguir: 'Consulta la ficha del lugar sin indicador para ver sus series disponibles.',

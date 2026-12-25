@@ -135,7 +135,7 @@ export async function probarIndicadores({ caso, llamar, leer }) {
     for (const [org, periodo, claves] of [
       ['fogasa', '2026-11', ['expedientes', 'trabajadores', 'salarios', 'indemnizaciones', 'importe']],
       ['oepm', '2026-11', ['patentes', 'modelos-utilidad', 'marcas', 'nombres-comerciales']],
-      ['ccs', '2025', ['inundaciones-expedientes', 'inundaciones-indemnizaciones']],
+      ['ccs', '2025', ['inundaciones-expedientes', 'inundaciones-indemnizaciones', 'terremotos-expedientes', 'terremotos-indemnizaciones', 'temporales-expedientes', 'temporales-indemnizaciones']],
       ['aepd', '2025-12', ['notificaciones']],
       ['aemps', '2026-S1', ['suministro', 'impacto-mayor']],
     ]) {

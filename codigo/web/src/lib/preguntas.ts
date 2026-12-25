@@ -154,7 +154,7 @@ const TOPICS: Topic[] = [
   { k: ['marcas nacionales', 'marca nacional', 'solicitudes de marcas', 'marcas oepm'], ids: ['oepm-marcas'] },
   { k: ['nombres comerciales', 'nombre comercial'], ids: ['oepm-nombres-comerciales'] },
   { k: ['oepm', 'propiedad industrial'], ids: ['oepm-patentes', 'oepm-modelos-utilidad', 'oepm-marcas', 'oepm-nombres-comerciales'], weak: true },
-  { k: ['indemnizaciones por inundaciones', 'indemnizacion por inundacion', 'consorcio de compensacion de seguros', 'ccs'], ids: ['ccs-inundaciones-indemnizaciones', 'ccs-inundaciones-expedientes'] },
+  { k: ['indemnizaciones por inundaciones', 'indemnizacion por inundacion', 'consorcio de compensacion de seguros', 'ccs', 'pago el consorcio por inundaciones', 'consorcio por inundaciones'], ids: ['ccs-inundaciones-indemnizaciones', 'ccs-inundaciones-expedientes'] },
   { k: ['inundaciones', 'inundacion', 'expedientes por inundaciones'], ids: ['ccs-inundaciones-expedientes', 'ccs-inundaciones-indemnizaciones'] },
   { k: ['aepd', 'agencia espanola de proteccion de datos', 'brecha de datos', 'brechas de datos personales', 'notificaciones de brechas'], ids: ['aepd-notificaciones'] },
   { k: ['suministro de impacto mayor', 'impacto mayor aemps'], ids: ['aemps-impacto-mayor'] },
@@ -448,6 +448,9 @@ const TOPICS: Topic[] = [
   { k: ['irpf'], ids: ['recaudacion-irpf'] },
   { k: ['irpf medio', 'irpf de media', 'cuanto se paga de irpf', 'cuanto se paga de renta', 'cuanto pagamos de irpf', 'irpf por declarante', 'irpf por declaracion', 'cuota media del irpf', 'irpf cada declarante', 'paga de irpf cada declarante', 'irpf por cada declarante'], ids: ['irpf-medio-declarante', 'recaudacion-irpf'] },
   { k: ['incendios', 'incendios forestales', 'hectareas quemadas', 'superficie quemada', 'cuanto se ha quemado', 'fuegos forestales'], ids: ['superficie-quemada'] },
+  { k: ['zona inundable', 'zonas inundables', 'gente en zona inundable', 'viven en zona inundable', 'vive en zona inundable', 'vivo en zona inundable', 'cuanta gente vive en zona inundable', 'poblacion en zona inundable', 'riesgo de inundacion'], ids: ['poblacion-zona-inundable', 'poblacion-zona-inundable-500'] },
+  { k: ['indemnizaciones por terremotos', 'danos por terremotos', 'expedientes por terremotos', 'consorcio por terremotos', 'pago el consorcio por terremotos'], ids: ['ccs-terremotos-indemnizaciones', 'ccs-terremotos-expedientes'] },
+  { k: ['indemnizaciones por temporales', 'danos por temporales', 'expedientes por temporales', 'temporales de viento', 'consorcio por temporales', 'pago el consorcio por temporales'], ids: ['ccs-temporales-indemnizaciones', 'ccs-temporales-expedientes'] },
   { k: ['terremotos', 'terremoto', 'seismos', 'seismo', 'sismos', 'cuantos terremotos', 'actividad sismica', 'temblores'], ids: ['terremotos-magnitud-3'] },
   { k: ['fondos de recuperacion', 'fondos next generation', 'plan de recuperacion', 'prtr', 'mrr', 'mecanismo de recuperacion', 'fondos ngeu'], ids: ['fondos-recuperacion-territorio', 'fondos-recuperacion-por-habitante', 'fondos-recuperacion-obligaciones', 'fondos-recuperacion-beneficiarios'] },
   { k: ['electricos matriculados', 'enchufables', 'hibridos enchufables', 'vehiculo electrico', 'venta coches electricos'], ids: ['turismos-enchufables-pct', 'turismos-electricos-pct', 'turismos-enchufables-matriculados'] },
@@ -1427,6 +1430,7 @@ const DE_LA_CALLE: Topic[] = [
 const PAGES: { k: string[]; t: string; u: string }[] = [
   { k: ['quien gobierna', 'gobierna', 'gobierno autonomico', 'presidente autonomico', 'presidenta'], t: 'Quién gobierna en cada comunidad', u: '/gobierno/comunidades/' },
   { k: ['ministros', 'ministro', 'ministra', 'consejo de ministros', 'gobierno'], t: 'El Gobierno y sus ministros', u: '/gobierno/' },
+  { k: ['riesgos naturales', 'desastres naturales', 'catastrofes naturales', 'volcan de la palma', 'volcanes de la palma', 'erupcion de la palma', 'volcanes activos', 'volcan activo', 'volcanes', 'volcan', 'erupciones', 'erupcion', 'zona inundable', 'zonas inundables', 'inundaciones', 'inundacion', 'dana', 'gota fria', 'riadas', 'temporales'], t: 'Riesgos naturales: inundaciones, volcanes y temporales', u: '/riesgos-naturales/' },
   { k: ['terremotos', 'terremoto', 'seismos', 'seismo', 'ultimos terremotos', 'terremotos hoy', 'terremoto hoy', 'mapa de terremotos', 'sismos', 'temblor', 'temblores', 'mayor terremoto', 'terremotos en españa'], t: 'Terremotos en España: los últimos, por año y el mayor de cada uno', u: '/terremotos/' },
   { k: ['precios del dia', 'precios de hoy', 'mercados del dia', 'mercados hoy', 'cotizaciones de hoy'], t: 'Precios y mercados del día', u: '/mercados/del-dia/' },
   { k: ['renta y edad', 'ciudades mas ricas y mas jovenes', 'ciudades envejecidas y renta'], t: 'Renta y edad media en las ciudades grandes, una frente a otra', u: '/historias/renta-y-edad/' },
@@ -1742,8 +1746,9 @@ export function parse(q: string, ix: AskIndex): Parsed {
       if (medidas.length === 1 && ix.ind['fogasa-' + medidas[0]]) out.ids = ['fogasa-' + medidas[0]];
     }
     if (out.ids[0]?.startsWith('ccs-')) {
-      if (/\b(indemnizaciones|indemnizacion|indemnizo|importe|euros)\b/.test(texto)) out.ids = ['ccs-inundaciones-indemnizaciones'];
-      else if (all.includes('expedientes')) out.ids = ['ccs-inundaciones-expedientes'];
+      const causa = /\b(terremotos?|seismos?)\b/.test(texto) ? 'terremotos' : /\b(temporal|temporales|viento|tornados?)\b/.test(texto) ? 'temporales' : 'inundaciones';
+      if (/\b(indemnizaciones|indemnizacion|indemnizo|pago|pagado|paga|importe|euros)\b/.test(texto)) out.ids = [`ccs-${causa}-indemnizaciones`];
+      else if (all.includes('expedientes')) out.ids = [`ccs-${causa}-expedientes`];
     }
     if (out.ids[0]?.startsWith('aemps-') && texto.includes('impacto mayor')) out.ids = ['aemps-impacto-mayor'];
     out.ids = out.ids.filter(id => ix.ind[id]);
@@ -1868,7 +1873,7 @@ export function parse(q: string, ix: AskIndex): Parsed {
         if (id === 'cine-recaudacion') return !/^(?:recaudaron|recaudo|ingresos|cines|salas|cine|euros|dinero)$/.test(w);
         if (id?.startsWith('fogasa-')) return !/^(?:fogasa|pago|pagado|pagados|abonados|abono|abonado|euros|dinero|importe|recibieron|cobraron|pagos|tramito|fondo|garantia|salarial)$/.test(w) && w !== id.slice(7);
         if (id?.startsWith('oepm-')) return !/^(?:solicitudes|solicitaron|recibio|pidieron|presentaron|ante|oepm)$/.test(w);
-        if (id?.startsWith('ccs-')) return !/^(?:expedientes|indemnizo|indemnizaciones|importe|euros|consorcio|ccs|inundaciones|inundacion|tramito|bienes|danos)$/.test(w);
+        if (id?.startsWith('ccs-')) return !/^(?:expedientes|indemnizo|pago|pagado|paga|indemnizaciones|importe|euros|consorcio|ccs|inundaciones|inundacion|terremotos?|temporal|temporales|viento|tramito|bienes|danos)$/.test(w);
         if (id === 'aepd-notificaciones') return !/^(?:aepd|recibio|notificaciones|brechas|personales|notificaron)$/.test(w);
         if (id?.startsWith('aemps-')) return !/^(?:presentaciones|medicamentos|suministro|problemas|impacto|mayor|aemps|comerciales)$/.test(w);
         if (!id?.startsWith('incibe-')) return !GENERICAS.has(w);
@@ -1919,7 +1924,13 @@ export function parse(q: string, ix: AskIndex): Parsed {
 
 /** Páginas de la web que se piden con estas frases. Solo para el buscador de la web (extrasWeb): no cambian lo que
  *  `parse` entiende, que comparten el chat y el MCP. */
-const PAGINAS_WEB: { k: string[]; t: string; u: string }[] = [
+const PAGINAS_WEB: { k: string[]; t: string; u: string; delante?: boolean }[] = [
+  // Lo que se busca por su nombre y no es una serie: va delante aunque haya una cifra (la de la provincia, la del último año).
+  { k: ['zona inundable', 'zonas inundables', 'riesgo de inundacion'], t: 'Gente en zona inundable, municipio a municipio', u: '/riesgos-naturales/#zona-inundable', delante: true },
+  { k: ['inundaciones', 'inundacion', 'dana', 'gota fria', 'riadas', 'consorcio de compensacion de seguros'], t: 'Inundaciones: los años y los desastres que más costaron', u: '/riesgos-naturales/#inundaciones', delante: true },
+  { k: ['volcanes', 'volcan', 'erupcion', 'erupciones', 'tajogaite', 'timanfaya', 'teneguia', 'tagoro', 'chinyero', 'cumbre vieja'], t: 'Las erupciones de Canarias', u: '/riesgos-naturales/#volcanes', delante: true },
+  { k: ['temporales de viento', 'temporal de viento', 'temporales de lluvia', 'tornados', 'tornado', 'borrasca', 'borrascas'], t: 'Los temporales que más costaron', u: '/riesgos-naturales/#desastres', delante: true },
+  { k: ['ultimo terremoto', 'ultimos terremotos', 'terremotos hoy', 'terremoto hoy', 'terremoto de', 'terremotos recientes', 'mayor terremoto'], t: 'Terremotos en España: los últimos y el mayor de cada año', u: '/terremotos/', delante: true },
   // «impuestos» ya lo toman los datos de recaudación: la calculadora va delante por la frase entera.
   { k: ['a donde van mis impuestos', 'a donde van los impuestos', 'en que se gastan mis impuestos', 'en que se gastan los impuestos', 'recibo de impuestos'], t: 'Tu recibo de impuestos: lo que pagas y a qué se dedica', u: '/calculadoras/recibo-de-impuestos/' },
   { k: ['acertaron las previsiones', 'aciertos de las previsiones', 'fallaron las previsiones', 'errores de las previsiones'], t: '¿Acertaron las previsiones?', u: '/previsiones/aciertos/' },
@@ -1959,12 +1970,12 @@ const PAGINAS_WEB: { k: string[]; t: string; u: string }[] = [
 /** Lo que el buscador de la web añade a lo que entiende `parse`: las páginas que la pregunta nombra, el informe
  *  «Cómo va <lugar>» y, en «¿dónde hay más paro?», la clasificación de municipios y el mapa. `delante` va antes que los
  *  resultados por nombre; `detras`, con las páginas de al lado. */
-export function extrasWeb(q: string, p: Parsed, ix: AskIndex): { delante: { t: string; u: string; k: string }[]; detras: { t: string; u: string; k: string }[] } {
+export function extrasWeb(q: string, p: Parsed, ix: AskIndex): { delante: { t: string; u: string; k: string; delante?: boolean }[]; detras: { t: string; u: string; k: string }[] } {
   const all = tokens(q);
   const texto = ` ${all.join(' ')} `;
-  const delante: { t: string; u: string; k: string }[] = [];
+  const delante: { t: string; u: string; k: string; delante?: boolean }[] = [];
   const detras: { t: string; u: string; k: string }[] = [];
-  for (const pg of PAGINAS_WEB) if (pg.k.some((k) => texto.includes(` ${tokens(k).join(' ')} `))) delante.push({ t: pg.t, u: pg.u, k: 'Página' });
+  for (const pg of PAGINAS_WEB) if (pg.k.some((k) => texto.includes(` ${tokens(k).join(' ')} `))) delante.push({ t: pg.t, u: pg.u, k: 'Página', ...(pg.delante ? { delante: true } : {}) });
   // «¿Se actualiza?» a secas pregunta por la web; con algo detrás («se actualiza el alquiler»), por ese dato.
   if (/^ (?:se actualizan?|actualizado) $/.test(texto)) delante.push({ t: 'Estado de los datos: cada dato, vigilado', u: '/estado/', k: 'Página' });
   const inf = informeDe(p.place, ix);

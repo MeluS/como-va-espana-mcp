@@ -33,6 +33,7 @@ import { TERMS } from './glosario';
 import { fichasTecnicas } from './ficha-tecnica';
 import { SECTIONS, PORTADA, SPECIAL } from './sections';
 import { SECTION_PAGES } from './section-pages';
+import { danosNaturales, zonasInundables } from './riesgos-datos';
 import { loadMundo, loadPrevisiones, rankingsMundo } from './mundo-data';
 import { EN_LA_WEB, valorM, puestoTexto } from './mundo';
 import { datosImpuestos } from './impuestos';
@@ -794,6 +795,7 @@ export function ficherosMcp(): Map<string, () => string> {
   f.set('catalogo-bde.txt', catalogoBdeLineas);
   f.set('sequia.json', () => json(readData('agua/sequia.json')));
   f.set('incendios-mayores.json', () => json(readData('medio-ambiente/incendios-effis/mayores.json')));
+  f.set('riesgos-naturales.json', () => json({ danos: danosNaturales(), zonas: zonasInundables() }));
   f.set('terremotos.json', () => json(readData('medio-ambiente/terremotos.json')));
   f.set('importaciones-origen.json', () => json(readData('energia/importaciones-origen.json')));
   f.set('presupuesto-ue.json', () => json(readData('europa/presupuesto-ue.json')));

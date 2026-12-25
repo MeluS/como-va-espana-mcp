@@ -73,6 +73,8 @@ const APARTADOS = [
   [/ (mix electrico|generacion electrica|produccion electrica|electricidad|nuclear(es)?|eolica|fotovoltaica|ciclos? combinados?|centrales) /, 'tema:generacion_electrica', 'Con qué se produce la electricidad en España y en cada comunidad', '/energia-clima/#generacion'],
   [/ (coste (de )?(la )?vida( real)?|ipc real|inflacion real|ipc (con|que incluya) (la )?vivienda|inflacion (de los )?inquilinos|inflacion (de quien|del que) (compra|alquila)) /, 'tema:coste_de_vida', 'El coste de vida real según cómo se paga la casa (cálculo propio con Fotocasa e INE)', '/inflacion/#coste-vida'],
   [/ (inflacion (de|por|segun) (cada )?(tipo de )?hogar(es)?|ipc (personal|de cada hogar)|mi inflacion|tu inflacion|inflacion (de los )?(pobres|ricos|jubilados)) /, 'tema:inflacion_por_hogar', 'La inflación de cada tipo de hogar (cálculo propio con el IPC y la EPF del INE)', '/inflacion/#hogares'],
+  [/ (riesgos? naturales|desastres?( naturales)?|catastrofes?( naturales)?|inundacion(es)?|zonas? inundables?|danas?|gota fria|riadas?|volcan(es)?|erupcion(es)?|tajogaite|timanfaya|teneguia|temporal(es)? de viento|borrascas?|consorcio de compensacion( de seguros)?) /, 'tema:riesgos_naturales', 'Riesgos naturales: inundaciones, zona inundable por municipio, volcanes y temporales', '/riesgos-naturales/'],
+  [/ (terremotos?|seismos?|sismos?|actividad sismica) /, 'tema:terremotos', 'Terremotos en España: los últimos, cuántos hay cada año y el mayor', '/terremotos/'],
   [/ (metodologia|licencia|erratas|fiabilidad|quien hace) /, 'sobre', `Cómo se hace ${SITE_NAME}: reglas, fuentes y licencia`, '/metodologia/'],
 ];
 
@@ -217,7 +219,7 @@ async function idDeDireccion(ctx, raw) {
     }
     throw new Aviso('No existe una ficha territorial con esa dirección. Usa el id de search.');
   }
-  const fijo = { noticias: 'noticias', 'contratos-subvenciones': 'contratos', glosario: 'glosario', metodologia: 'sobre', 'datos-abiertos': 'sobre', erratas: 'sobre' }[a];
+  const fijo = { 'riesgos-naturales': 'tema:riesgos_naturales', terremotos: 'tema:terremotos', noticias: 'noticias', 'contratos-subvenciones': 'contratos', glosario: 'glosario', metodologia: 'sobre', 'datos-abiertos': 'sobre', erratas: 'sobre' }[a];
   return fijo ?? `seccion:${a}`;
 }
 

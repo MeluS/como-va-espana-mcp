@@ -13293,6 +13293,18 @@ export const INDICATORS: IndicatorDef[] = [
     ccaa: { kind: "static", script: "scripts/terremotos_ign.py" },
     prov: { kind: "static", script: "scripts/terremotos_ign.py" },
   },
+  // Zonas inundables: mapas de riesgo del MITECO, habitantes afectados (`ingest/scripts/zonas_inundables.py`).
+  ...([["", "Población en zona inundable", "100", "de probabilidad media (periodo de retorno de 100 años: un 1 % de probabilidad cada año)"],
+    ["-500", "Población en zona inundable en crecidas excepcionales", "500", "excepcional (periodo de retorno de 500 años: un 0,2 % de probabilidad cada año)"]] as const).map(([sufijo, name, q, cual]): IndicatorDef => ({
+    id: `poblacion-zona-inundable${sufijo}`, section: "energia-clima", name, unit: "personas", decimals: 0,
+    frequency: "anual", better: "neutral", delta: "pct",
+    source: "Ministerio para la Transición Ecológica, Sistema Nacional de Cartografía de Zonas Inundables",
+    source_url: `https://www.miteco.gob.es/es/cartografia-y-sig/ide/descargas/agua/riesgo-inundacion-fluvial-t${q}.html`,
+    description: `Personas que viven donde llegaría el agua en una crecida de los ríos ${cual}, por comunidad y provincia. Suma propia de los mapas de riesgo del Ministerio, que solo cubren los tramos estudiados por tener más riesgo: un sitio que no sale no está a salvo. No cuenta las inundaciones por el mar. Los estudios se hicieron entre 2011 y 2024, y el periodo es el año en que el Ministerio actualizó el mapa. No es una serie: cuando se actualice, un cambio puede venir de que se estudian más tramos.`,
+    fetch: { kind: "static", script: "scripts/zonas_inundables.py" },
+    ccaa: { kind: "static", script: "scripts/zonas_inundables.py" },
+    prov: { kind: "static", script: "scripts/zonas_inundables.py" },
+  })),
   // Calidad del aire: partículas que miden las estaciones oficiales, de los datos validados que publica el MITECO cada año
   // (`ingest/scripts/calidad_aire.py`).
   ...([
@@ -18988,6 +19000,14 @@ export const INDICATORS: IndicatorDef[] = [
     "Expedientes de daños en bienes por inundación según el año del siniestro, descontadas anulaciones y denegaciones. Una inundación puede generar muchos expedientes."),
   estadistica("ccs", "inundaciones-indemnizaciones", "Indemnizaciones del Consorcio por inundaciones", "€",
     "Importes pagados o provisionados por daños en bienes, según el año del siniestro. Toda la serie está en euros de cierre del último año publicado. Solo cubre los expedientes del Consorcio."),
+  estadistica("ccs", "terremotos-expedientes", "Expedientes del Consorcio por terremotos", "expedientes",
+    "Expedientes de daños en bienes por terremoto según el año del siniestro, descontadas anulaciones y denegaciones. Casi todos son de 2011, el año del terremoto de Lorca. Un terremoto puede generar muchos expedientes."),
+  estadistica("ccs", "terremotos-indemnizaciones", "Indemnizaciones del Consorcio por terremotos", "€",
+    "Importes pagados o provisionados por daños en bienes por terremotos, según el año del siniestro. Toda la serie está en euros de cierre del último año publicado. Solo cubre los bienes asegurados."),
+  estadistica("ccs", "temporales-expedientes", "Expedientes del Consorcio por temporales de viento", "expedientes",
+    "Expedientes de daños en bienes por tempestad ciclónica atípica (viento extraordinario o tornados) según el año del siniestro, descontadas anulaciones y denegaciones. Hasta 1986 incluye también daños de lluvia directa, pedrisco y nieve, que hoy no cubre el Consorcio."),
+  estadistica("ccs", "temporales-indemnizaciones", "Indemnizaciones del Consorcio por temporales de viento", "€",
+    "Importes pagados o provisionados por daños en bienes por tempestad ciclónica atípica (viento extraordinario o tornados), según el año del siniestro. Toda la serie está en euros de cierre del último año publicado. Hasta 1986 incluye también daños de lluvia directa, pedrisco y nieve. El viento que no llega a ese umbral lo paga la aseguradora de cada uno."),
   estadistica("aepd", "notificaciones", "Notificaciones de brechas de datos personales a la AEPD", "notificaciones",
     "Notificaciones recibidas por todos los canales, incluidas las modificaciones. Cada mes usa el último cuadro disponible que lo recoge. Una misma brecha puede generar varias notificaciones. Esta cifra no se suma a los incidentes de INCIBE."),
   estadistica("aemps", "suministro", "Presentaciones de medicamentos con problemas de suministro", "presentaciones",

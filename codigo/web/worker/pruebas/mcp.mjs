@@ -1422,6 +1422,32 @@ await caso('datos_a_fondo', { tema: 'espana_en_el_mundo', consulta: 'esperanza d
 });
 // Cuña fiscal y pensión frente al último sueldo (OCDE).
 await caso('datos_a_fondo', { tema: 'espana_en_el_mundo', consulta: 'cuña fiscal' }, 'ok', (o) => assert.ok(o.id === 'cuna-fiscal' && /coste laboral/.test(o.unidad ?? '') && o.puesto_de_mayor_a_menor, `cuña fiscal: ${JSON.stringify(o).slice(0, 300)}`));
+// Riesgos naturales (/riesgos-naturales/): daños pagados, zona inundable y volcanes, con el periodo en cada texto.
+await caso('datos_a_fondo', { tema: 'riesgos_naturales', idioma: 'ca' }, 'ok', (o) => {
+  assert.ok(o.otras_lenguas?.ca?.enlace?.endsWith('/ca/riscos-naturals/') && !o.en_ingles, JSON.stringify(o.otras_lenguas));
+  assert.ok(Object.values(o.pagado_el_ultimo_ano).every((x) => /\(\d{4}\)$/.test(x.texto)), JSON.stringify(o.pagado_el_ultimo_ano));
+  assert.ok(o.en_zona_inundable.en_crecidas_excepcionales > o.en_zona_inundable.personas && o.en_zona_inundable.texto.endsWith(`(${o.en_zona_inundable.periodo})`), JSON.stringify(o.en_zona_inundable).slice(0, 300));
+  assert.ok(/Comunitat Valenciana \(DANA\).*\(octubre y noviembre de 2024\)$/.test(o.desastres_que_mas_costaron[0]), o.desastres_que_mas_costaron[0]);
+  assert.ok(o.erupciones_desde_el_siglo_xv[0].startsWith('Tajogaite, La Palma'), 'erupciones');
+});
+await caso('datos_a_fondo', { tema: 'riesgos_naturales', consulta: '2011' }, 'ok', (o) => assert.ok(o.pagado_por_danos_en_bienes.terremoto.euros > 5e8 && o.erupciones[0].volcan === 'Tagoro' && !o.en_zona_inundable, JSON.stringify(o).slice(0, 400)));
+await caso('datos_a_fondo', { tema: 'riesgos_naturales', consulta: 'paiporta' }, 'ok', (o) => assert.ok(o.municipios_en_zona_inundable[0].lugar === 'Paiporta' && /\(\d{4}\)$/.test(o.municipios_en_zona_inundable[0].texto), JSON.stringify(o).slice(0, 300)));
+await caso('datos_a_fondo', { tema: 'riesgos_naturales', consulta: 'Murcia' }, 'ok', (o) => assert.ok(o.provincia.porcentaje_de_sus_habitantes > 10 && o.municipios_de_la_provincia.length > 3, JSON.stringify(o).slice(0, 300)));
+await caso('datos_a_fondo', { tema: 'riesgos_naturales', consulta: 'Villanueva del Unicornio' }, 'aviso', (t) => assert.ok(/No quiere decir que no haya riesgo/.test(JSON.stringify(t)), JSON.stringify(t)));
+// Como lo escribe la gente: la causa sola, con su lugar, o el municipio con su provincia.
+for (const [consulta, bien] of [
+  ['DANA de Valencia', (o) => /DANA.*2024\)$/.test(o.desastres[0].texto)], ['inundaciones', (o) => o.los_anos_mas_caros.length === 5 && o.en_zona_inundable.personas > 1e6 && !o.erupciones],
+  ['inundaciones en Valencia', (o) => o.provincia && o.desastres.every((s) => s.causas.includes('inundacion'))], ['volcán de La Palma', (o) => o.erupciones.every((e) => e.isla === 'La Palma')],
+  ['última erupción', (o) => o.erupciones[0].volcan === 'Tajogaite'], ['terremoto de Lorca', (o) => o.desastres[0].anio === 2011 && /terremotos/.test(o.aviso)], ['terremotos 2011', (o) => Object.keys(o.pagado_por_danos_en_bienes).join() === 'terremoto'],
+  ['zona inundable Paiporta', (o) => o.municipios_en_zona_inundable[0].lugar === 'Paiporta'], ['Paiporta (Valencia)', (o) => o.municipios_en_zona_inundable[0].lugar === 'Paiporta'],
+  ['provincia de Murcia', (o) => o.provincia.codigo_ine === '30'], ['Mas de las Matas', (o) => o.municipios_en_zona_inundable[0].lugar === 'Mas de las Matas'],
+]) await caso('datos_a_fondo', { tema: 'riesgos_naturales', consulta }, 'ok', (o) => assert.ok(bien(o), `${consulta}: ${JSON.stringify(o).slice(0, 300)}`));
+// La serie va por provincias, pero la cifra del municipio sale de los mismos mapas: nunca la de la provincia en su lugar.
+await caso('consultar_territorio', { lugar: 'Paiporta', indicador: 'poblacion-zona-inundable' }, 'ok', (o) => assert.ok(o.lugar.codigo === '46186' && o.ultimo_dato.valor < 25_000 && /\(\d{4}\)$/.test(o.ultimo_dato.texto) && o.porcentaje_de_sus_habitantes > 1, JSON.stringify(o).slice(0, 300)));
+await caso('consultar_territorio', { lugar: 'Almenar de Soria', indicador: 'poblacion-zona-inundable' }, 'aviso', (t) => assert.ok(/No quiere decir que no haya riesgo/.test(JSON.stringify(t)), JSON.stringify(t)));
+for (const [query, id] of [['riesgos naturales', 'tema:riesgos_naturales'], ['volcanes', 'tema:riesgos_naturales'], ['DANA Valencia', 'tema:riesgos_naturales'], ['zona inundable', 'tema:riesgos_naturales'], ['terremotos', 'tema:terremotos']])
+  await caso('search', { query }, 'ok', (o) => assert.ok(o.results[0].id === id, `${query}: ${JSON.stringify(o.results.slice(0, 2))}`));
+await caso('fetch', { id: 'https://comovaespana.es/riesgos-naturales/' }, 'ok', (o) => assert.ok(/zona inundable/.test(o.text) && o.url.endsWith('/riesgos-naturales/'), o.title));
 // Terremotos (/terremotos/): los últimos con su fecha, el año en curso frente al mismo tramo del anterior y el mayor de cada año.
 await caso('datos_a_fondo', { tema: 'terremotos', idioma: 'eu' }, 'ok', (o) => {
   assert.ok(o.otras_lenguas?.eu?.enlace?.endsWith('/eu/lurrikarak/') && !o.en_ingles, JSON.stringify(o.otras_lenguas));

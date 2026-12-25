@@ -519,6 +519,8 @@ export const TEXTOS_SECCION: Record<string, Cuatro> = {
   'Cuánto tarda la justicia': ['How long justice takes', 'Quant triga la justícia', 'Canto tarda a xustiza', 'Zenbat behar duen justiziak'],
   'Fondo de Garantía Salarial': ['Wage Guarantee Fund', 'Fons de Garantia Salarial', 'Fondo de Garantía Salarial', 'Soldatak Bermatzeko Funtsa'],
   'Propiedad industrial': ['Industrial property', 'Propietat industrial', 'Propiedade industrial', 'Jabetza industriala'],
+  'Gente en zona inundable': ['People in flood zones', 'Gent en zona inundable', 'Xente en zona inundable', 'Uholde-arriskuko eremuetan bizi direnak'],
+  'Daños por terremotos y temporales de viento': ['Earthquake and windstorm damage', 'Danys per terratrèmols i temporals de vent', 'Danos por terremotos e temporais de vento', 'Lurrikarek eta haize-ekaitzek eragindako kalteak'],
   'Daños por inundaciones': ['Flood damage', 'Danys per inundacions', 'Danos por inundacións', 'Uholdeek eragindako kalteak'],
   'Suministro de medicamentos': ['Medicine supply', 'Subministrament de medicaments', 'Subministración de medicamentos', 'Sendagaien hornidura'],
   'Ciberseguridad': ['Cybersecurity', 'Ciberseguretat', 'Ciberseguridade', 'Zibersegurtasuna'],
