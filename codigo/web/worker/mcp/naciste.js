@@ -13,6 +13,7 @@ import { nacisteHref } from '../../src/i18n/paginas/naciste.ts';
 import { juegosHref } from '../../src/i18n/paginas/juegos.ts';
 import { cadena, temasCadena, contrarreloj, semillaNueva, semillaValida, VIDAS, SEGUNDOS } from '../../src/lib/juegos-libres.ts';
 import { libreHref } from '../../src/i18n/paginas/juegos-libres.ts';
+import { juegosHoy } from '../juegos-uso.js';
 
 async function naciste(ctx, args) {
   const D = await cargar(ctx, '/desde-que-naciste/datos.json');
@@ -105,6 +106,12 @@ async function juegos(ctx, args) {
     if (G) out.ano = { juego: '¿En qué año?', como_jugar: `Da los tres datos y pide un año entre ${G.desde} y ${G.hasta}. Si acierta, 100 puntos; 15 menos por cada año de diferencia.`, datos: G.datos.map((d) => `${d.tema}: ${d.texto}`), solucion: G.ano, detalle: G.datos.map((d) => `${d.tema}: ${d.texto} (${d.periodo}, ${fuenteCorta(d.fuente)})`) };
   }
   if (cual === 'todos' || cual === 'mas_o_menos') out.mas_o_menos = 'Las cinco preguntas de «¿Más o menos?» se piden con la herramienta `juego_mas_o_menos`.';
+  // «Cómo ha jugado España hoy»: lo mismo que enseña la portada de los juegos, solo de los juegos con partidas suficientes.
+  if (fecha === hoyEnEspana() && ctx.env?.DB) {
+    const H = await juegosHoy(ctx.env, ctx.ahora).catch(() => null);
+    const filas = (H?.juegos ?? []).filter((j) => cual === 'todos' || j.id === cual).map((j) => ({ juego: JUEGOS.find((x) => x.id === j.id)?.nombre ?? j.id, partidas: j.partidas, media_de_puntos: j.media }));
+    if (filas.length) out.como_ha_jugado_espana = { que_es: `Media de puntos (de 0 a 100) de las partidas terminadas hoy en la web. Son recuentos anónimos y solo salen los juegos con ${H.minimo} partidas o más.`, juegos: filas };
+  }
   out.enlace = `${SITE}/juegos/${fecha === hoyEnEspana() ? '' : `?practica=${fecha}`}`;
   Object.assign(out, enLenguas(args.idioma, (l) => juegosHref(l), fecha === hoyEnEspana() ? '' : `?practica=${fecha}`));
   out.aviso = fecha === hoyEnEspana() ? null : 'Es el juego de otro día: las cifras son las del último dato publicado hoy.';
@@ -173,7 +180,7 @@ export const NACISTE = [{
 }, {
   nombre: 'juegos_del_dia',
   titulo: 'Juegos de hoy: Ordena, La provincia misteriosa, La gráfica sin título, Afina y ¿En qué año?',
-  descripcion: 'Los juegos diarios de la web (/juegos/), los mismos para todos y con el último dato publicado: «Ordena» (cinco provincias o comunidades de más a menos en un dato), «La provincia misteriosa» (adivinarla con pistas de datos, con la distancia y el rumbo de cada intento), «La gráfica sin título» (qué dato de España dibuja una serie de al menos quince años, entre cuatro), «Afina» (acertar una cifra) y «¿En qué año?» (tres datos de un mismo año). Trae cada juego con su solución, periodo y fuente. Úsalo cuando la persona quiera jugar: juega por turnos y no enseñes la solución antes de que conteste. Para las preguntas de «¿Más o menos?», `juego_mas_o_menos`. `en_ingles` y `otras_lenguas` enlazan los juegos en inglés, catalán, gallego y euskera.',
+  descripcion: 'Los juegos diarios de la web (/juegos/), los mismos para todos y con el último dato publicado: «Ordena» (cinco provincias o comunidades de más a menos en un dato), «La provincia misteriosa» (adivinarla con pistas de datos, con la distancia y el rumbo de cada intento), «La gráfica sin título» (qué dato de España dibuja una serie de al menos quince años, entre cuatro), «Afina» (acertar una cifra) y «¿En qué año?» (tres datos de un mismo año). Trae cada juego con su solución, periodo y fuente. Úsalo cuando la persona quiera jugar: juega por turnos y no enseñes la solución antes de que conteste. Para las preguntas de «¿Más o menos?», `juego_mas_o_menos`. `en_ingles` y `otras_lenguas` enlazan los juegos en inglés, catalán, gallego y euskera. Si hoy ya hay partidas suficientes, `como_ha_jugado_espana` da la media de puntos de cada juego (recuentos anónimos).',
   entrada: z.object({
     juego: z.enum(['todos', 'ordena', 'provincia', 'grafica', 'afina', 'ano']).optional().describe('Un juego («ordena», «provincia», «grafica», «afina», «ano») o «todos» (por defecto).'),
     fecha: z.string().max(10).optional().describe('Día del juego, AAAA-MM-DD. Por defecto, hoy en España. Elige un día anterior para practicar. No vale un día futuro.'),

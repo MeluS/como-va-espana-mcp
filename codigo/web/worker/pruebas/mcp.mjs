@@ -1557,6 +1557,20 @@ await caso('juegos_del_dia', { juego: 'ano', fecha: '2026-12-12' }, 'ok', (o) =>
 await caso('juego_mas_o_menos', { idioma: 'ca' }, 'ok', (o) => assert.ok(o.otras_lenguas?.ca?.enlace?.endsWith('/ca/jocs/mes-o-menys/') && !o.en_ingles, `más o menos en catalán: ${JSON.stringify(o.otras_lenguas)}`));
 await caso('juego_mas_o_menos', { idioma: 'es' }, 'ok', (o) => assert.ok(!o.en_ingles && !o.otras_lenguas, 'en castellano, sin enlaces a otras lenguas'));
 await caso('juegos_del_dia', { fecha: '2026-12-01' }, 'aviso');
+// «Cómo ha jugado España hoy»: con 30 partidas terminadas de un juego, el MCP da su media, la misma que /api/juegos/hoy.
+{
+  const base = new URL(URL_MCP).origin;
+  const fin = { juego: 'ano', evento: 'fin', valor: 70, lengua: 'es' };
+  for (let k = 0; k < 10; k++) await fetch(`${base}/api/juegos/uso`, { method: 'POST', headers: { 'content-type': 'application/json', 'user-agent': 'Mozilla/5.0 (prueba)' }, body: JSON.stringify({ eventos: [fin, fin, fin] }) });
+  const h = await (await fetch(`${base}/api/juegos/hoy`)).json();
+  const ano = h.juegos.find((j) => j.id === 'ano');
+  assert.ok(ano && ano.partidas >= 30 && ano.media === 70 && h.minimo === 30, `/api/juegos/hoy: ${JSON.stringify(h)}`);
+  await caso('juegos_del_dia', {}, 'ok', (o) => {
+    const f = o.como_ha_jugado_espana?.juegos?.find((j) => j.juego === '¿En qué año?');
+    assert.ok(f && f.partidas === ano.partidas && f.media_de_puntos === 70 && /anónimos/.test(o.como_ha_jugado_espana.que_es), `como_ha_jugado_espana: ${JSON.stringify(o.como_ha_jugado_espana)}`);
+  });
+  await caso('juegos_del_dia', { juego: 'ordena' }, 'ok', (o) => assert.ok(!o.como_ha_jugado_espana?.juegos?.some((j) => j.juego !== 'Ordena'), 'solo el juego pedido'));
+}
 // Juegos libres: la misma semilla da la misma partida; cada eslabón encadena con el anterior y lleva su cifra y el periodo.
 await caso('juego_libre', { juego: 'cadena', tema: 'alquiler-fotocasa', semilla: 'abc123', preguntas: 6 }, 'ok', (o) => {
   assert.ok(o.eslabones.length === 6 && o.tema === 'alquiler-fotocasa' && o.periodo && /Fotocasa/.test(o.dato), `cadena: ${JSON.stringify(o).slice(0, 300)}`);
