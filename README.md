@@ -67,7 +67,7 @@ El servidor MCP da todo eso a tu asistente. En lugar de contestar de memoria, co
 La lista se rehace sola cada día a partir del propio servidor, así que siempre coincide con lo que da.
 
 <!-- inicio:datos -->
-**3761 indicadores** en 14 secciones. Pulsa en una sección para ver sus indicadores, su fuente oficial, cada cuánto se publican, desde cuándo hay serie y a qué niveles se dan. Cada nombre enlaza a su ficha en la web, con el último dato y su periodo.
+**3767 indicadores** en 14 secciones. Pulsa en una sección para ver sus indicadores, su fuente oficial, cada cuánto se publican, desde cuándo hay serie y a qué niveles se dan. Cada nombre enlaza a su ficha en la web, con el último dato y su periodo.
 
 <details><summary><b>Empleo</b> (901)</summary>
 
@@ -3688,7 +3688,7 @@ La lista se rehace sola cada día a partir del propio servidor, así que siempre
 
 </details>
 
-<details><summary><b>Energía y clima</b> (207)</summary>
+<details><summary><b>Energía y clima</b> (213)</summary>
 
 | Indicador | Fuente | Frecuencia | Desde | También por |
 |---|---|---|---|---|
@@ -3824,6 +3824,8 @@ La lista se rehace sola cada día a partir del propio servidor, así que siempre
 | [Basura sin separar por habitante](https://comovaespana.es/indicador/residuos-mezclados-hab/) | INE, Estadística sobre la recogida y tratamiento de residuos urbanos | anual | 2010 | comunidad |
 | [Superficie quemada en incendios forestales](https://comovaespana.es/indicador/superficie-quemada/) | Comisión Europea, Copernicus, Sistema Europeo de Información sobre Incendios Forestales (EFFIS) | anual | 2008 | comunidad, provincia |
 | [Terremotos de magnitud 3 o más](https://comovaespana.es/indicador/terremotos-magnitud-3/) | Instituto Geográfico Nacional (IGN), Catálogo de terremotos | anual | 2003 | comunidad, provincia |
+| [Población en zona inundable](https://comovaespana.es/indicador/poblacion-zona-inundable/) | Ministerio para la Transición Ecológica, Sistema Nacional de Cartografía de Zonas Inundables | anual | 2024 | comunidad, provincia |
+| [Población en zona inundable en crecidas excepcionales](https://comovaespana.es/indicador/poblacion-zona-inundable-500/) | Ministerio para la Transición Ecológica, Sistema Nacional de Cartografía de Zonas Inundables | anual | 2024 | comunidad, provincia |
 | [Partículas finas en el aire (PM2,5)](https://comovaespana.es/indicador/particulas-pm25/) | Ministerio para la Transición Ecológica, datos oficiales de calidad del aire (redes de las comunidades y los ayuntamientos); media de las estaciones, cálculo propio | anual | 2022 | comunidad, provincia, municipio |
 | [Partículas en el aire (PM10)](https://comovaespana.es/indicador/particulas-pm10/) | Ministerio para la Transición Ecológica, datos oficiales de calidad del aire (redes de las comunidades y los ayuntamientos); media de las estaciones, cálculo propio | anual | 2022 | comunidad, provincia, municipio |
 | [Consumo de gasolina](https://comovaespana.es/indicador/consumo-gasolina/) | CORES (Corporación de Reservas Estratégicas de Productos Petrolíferos) | mensual | 1997-01 | comunidad, provincia |
@@ -3866,6 +3868,10 @@ La lista se rehace sola cada día a partir del propio servidor, así que siempre
 | [Consumo de electricidad por habitante](https://comovaespana.es/indicador/demanda-electrica-hab/) | Red Eléctrica, REData: evolución de la demanda eléctrica | anual | 2013 | comunidad |
 | [Expedientes del Consorcio por inundaciones](https://comovaespana.es/indicador/ccs-inundaciones-expedientes/) | Consorcio de Compensación de Seguros (CCS), estadística de riesgos extraordinarios | anual | 1971 | España |
 | [Indemnizaciones del Consorcio por inundaciones](https://comovaespana.es/indicador/ccs-inundaciones-indemnizaciones/) | Consorcio de Compensación de Seguros (CCS), estadística de riesgos extraordinarios | anual | 1971 | España |
+| [Expedientes del Consorcio por terremotos](https://comovaespana.es/indicador/ccs-terremotos-expedientes/) | Consorcio de Compensación de Seguros (CCS), estadística de riesgos extraordinarios | anual | 1971 | España |
+| [Indemnizaciones del Consorcio por terremotos](https://comovaespana.es/indicador/ccs-terremotos-indemnizaciones/) | Consorcio de Compensación de Seguros (CCS), estadística de riesgos extraordinarios | anual | 1971 | España |
+| [Expedientes del Consorcio por temporales de viento](https://comovaespana.es/indicador/ccs-temporales-expedientes/) | Consorcio de Compensación de Seguros (CCS), estadística de riesgos extraordinarios | anual | 1971 | España |
+| [Indemnizaciones del Consorcio por temporales de viento](https://comovaespana.es/indicador/ccs-temporales-indemnizaciones/) | Consorcio de Compensación de Seguros (CCS), estadística de riesgos extraordinarios | anual | 1971 | España |
 | [Tierras de cultivo ecológico](https://comovaespana.es/indicador/superficie-ecologica-pct/) | Eurostat; el último año, Ministerio de Agricultura, Pesca y Alimentación (Estadísticas de producción ecológica, provisional) | anual | 2000 | media UE, países UE |
 | [Territorio protegido](https://comovaespana.es/indicador/espacios-protegidos-pct/) | Eurostat | anual | 2011 | media UE, países UE |
 | [Energía consumida por habitante](https://comovaespana.es/indicador/consumo-energia-final-hab/) | Eurostat | anual | 2005 | media UE, países UE |
@@ -4086,7 +4092,7 @@ Hay más configuraciones listas para copiar (Windsurf, Gemini CLI, Codex, prueba
 | `titulares_de_prensa` | Cómo titulan los medios la misma noticia, con la orientación de cada medio según el CIS. Solo titulares y enlaces. |
 | `medios_de_comunicacion` | Los medios y la orientación que les atribuye el público según el estudio 3511 del CIS (de 1 a 10). |
 | `contratos_y_subvenciones` | Licitaciones, adjudicatarios, convocatorias de ayudas y mayores beneficiarios. |
-| `datos_a_fondo` | Los apartados propios de la web: piramide de poblacion, nacidos en el extranjero, ejecucion de la inversion, propiedad del alquiler, viviendas sin residentes, inquilinos por nacionalidad, espana en el mundo, previsiones del fmi, generacion electrica, inflacion por hogar, mapa de la inflacion, lo que se lleva el alquiler, coste de vida, embalses, precios de los alimentos, consumo de alimentos, zonas tensionadas, comercio exterior, telecomunicaciones, presion y esfuerzo fiscal, precios del dia, clima, terremotos. |
+| `datos_a_fondo` | Los apartados propios de la web: piramide de poblacion, nacidos en el extranjero, ejecucion de la inversion, propiedad del alquiler, viviendas sin residentes, inquilinos por nacionalidad, espana en el mundo, previsiones del fmi, generacion electrica, inflacion por hogar, mapa de la inflacion, lo que se lleva el alquiler, coste de vida, embalses, precios de los alimentos, consumo de alimentos, zonas tensionadas, comercio exterior, telecomunicaciones, presion y esfuerzo fiscal, precios del dia, clima, terremotos, riesgos naturales. |
 | `calculadoras` | El sueldo neto de un bruto anual (IRPF y cotización de 2026), cuánto ha subido la vida, sueldo frente a precios, cuota de la hipoteca y años de sueldo para un piso. |
 | `calcular_tu_inflacion` | La inflación de un hogar con su propia cesta, por provincia o comunidad. |
 | `parametros_oficiales` | Salario mínimo, IPREM, IRAV, IRPH, interés legal, pensiones, IVA, butano y gas, con la norma y el enlace al BOE. |
