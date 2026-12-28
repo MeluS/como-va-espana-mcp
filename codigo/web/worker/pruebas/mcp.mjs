@@ -1719,7 +1719,7 @@ await caso('historias', {}, 'ok', async (o) => {
 for (const h of OTRAS_HISTORIAS) await caso('historias', { historia: h.historia }, 'ok', async (o) => { assert.equal(o.titular, h.titular); await historiaComoLaPagina(o); });
 await caso('historias', { historia: 'paro-y-renta', ciudad: 'Vigo' }, 'ok', (o) => { assert.equal(o.ciudad.ciudad, 'Vigo'); assert.match(o.ciudad.texto, /% de tasa de paro \(\d{4}\)/); assert.match(o.ciudad.texto, /€ de renta por persona \(\d{4}\)/); });
 await caso('historias', { historia: 'Criminalidad y renta', ciudad: 'Getafe' }, 'ok', (o) => { assert.equal(o.historia, 'criminalidad-y-renta'); assert.match(o.ciudad.texto, /infracciones por 1\.000 habitantes \(/); });
-await caso('historias', { ciudad: 'Getafe', orden: 'x', limite: 3 }, 'ok', (o) => { assert.equal(o.ciudad.ciudad, 'Getafe'); assert.match(o.ciudad.texto, /\(\d{4}\)/); assert.equal(o.ciudades.primeras.length, 3); });
+await caso('historias', { ciudad: 'Getafe', orden: 'x', limite: 3 }, 'ok', (o) => { assert.equal(o.ciudad.ciudad, 'Getafe'); for (const d of [o.dato_vertical, o.dato_horizontal]) { assert.match(d.periodo_texto, /\d{4}$/); assert.ok(o.ciudad.texto.includes(`(${d.periodo_texto})`), `el periodo de «${d.nombre}» junto a la cifra: ${o.ciudad.texto}`); } assert.equal(o.ciudades.primeras.length, 3); });
 await caso('historias', { ciudad: 'Villanueva de la Nada' }, 'aviso');
 await caso('historias', { historia: 'no-existe' }, 'aviso');
 await caso('calculadoras', { calculo: 'cuota_hipoteca', mes_a: '2021-01', mes_b: '2023-01', diferencial: 0 }, 'ok', (o) => {
