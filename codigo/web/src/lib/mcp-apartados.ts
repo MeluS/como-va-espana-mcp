@@ -120,6 +120,8 @@ function elecciones() {
     fuente_territorios: ix?.source ?? null, fuente_territorios_url: ix?.source_url ?? null, nota_territorios: ix?.note ?? null,
     elecciones: (h?.elections ?? []).map((e: any) => ({
       fecha: e.date, legislatura: e.legislature, estado: e.status ?? 'definitivo', censo: e.census, votantes: e.voters, participacion: e.turnout_pct, nota_participacion: e.turnout_note ?? null, corte_noche: e.no_abroad ? e.count_time : null,
+      // Los escaños que cambiaron en el escrutinio general, con el voto exterior: los del Congreso de hoy.
+      escanos_con_voto_exterior: (() => { const c = loadCongreso(); return e.status === 'provisional' && c?.election_date === e.date && c.escanos_noche ? Object.fromEntries(c.seats.filter((s: any) => s.party in c.escanos_noche).map((s: any) => [s.party, s.seats])) : null; })(),
       // Con el escrutinio provisional, la participación de los residentes en España según Interior (la que da la noche electoral).
       residentes: e.status === 'provisional' ? (() => { const t = readData<any>(`elecciones/${e.date}.ccaa.json`); return t?.total?.[1] ? { censo: t.total[1], votantes: t.total[2], participacion: Math.round((t.total[2] / t.total[1]) * 10000) / 100, fuente: t.source, fuente_url: t.source_url } : null; })() : null,
       validos: e.valid ?? null, blancos: e.blank ?? null, blancos_pct: e.blank_pct ?? null, nulos: e.invalid ?? null, escanos: e.total_seats, mayoria: e.majority, ganador: e.winner,

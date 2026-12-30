@@ -491,7 +491,7 @@ async function resultadosElecciones(ctx, args) {
     const max = args.limite ?? 20;
     return {
       eleccion: cabecera(e),
-      ...(e.estado === 'provisional' ? { aviso: 'Escrutinio provisional: las cifras pueden cambiar con el recuento definitivo.' } : {}),
+      ...(e.estado === 'provisional' ? { aviso: `Escrutinio provisional: las cifras pueden cambiar con el recuento definitivo.${e.escanos_con_voto_exterior ? ` Son los escaños de la noche electoral. Con el voto exterior cambiaron estos: ${Object.entries(e.escanos_con_voto_exterior).map(([p, s]) => `${p}, ${s}`).join('; ')}. El reparto del Congreso de hoy está en \`congreso_de_los_diputados\`.` : ''}` } : {}),
       participacion: pct(e.participacion, 2), censo: e.censo, votantes: e.votantes, escanos_en_juego: e.escanos, mayoria_absoluta: e.mayoria, candidatura_mas_votada: e.ganador,
       resultados: e.resultados.slice(0, max).map((x) => ({ candidatura: x[0], nombre: x[1], votos: x[2], voto_pct: x[3], escanos: x[4] })),
       ...(e.otros ? { resto_de_candidaturas: sinVacios({ votos: e.otros.votes, voto_pct: e.otros.pct, candidaturas: e.otros.lists }) } : {}),
